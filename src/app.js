@@ -139,7 +139,7 @@ function diagnose(field,n){
   if(common)return common[1];
   const scale=(field.scales||[]).find(s=>near(field,n/s.factor,field.expected));
   if(scale)return `Wartość jest poprawna w ${scale.unit}. Pole wymaga ${field.unit}: ${scale.factor>1?`podziel wynik przez ${scale.factor}`:`pomnóż wynik przez ${Math.round(1/scale.factor)}`}.`;
-  if(field.expected>0&&near(field,-n,field.expected))return "Wartość bezwzględna jest poprawna. Polecenie pyta o ilość, więc podaj liczbę dodatnią. Znak minus wynika z przyjętej konwencji, a nie z błędu w obliczeniach.";
+  if(field.expected>0&&near(field,-n,field.expected))return "Wartość bezwzględna jest poprawna. Sprawdź znak w równaniu oraz to, jaką wielkość podajesz w tym polu.";
   return "Wynik różni się od klucza. Skorzystaj ze wskazówki i sprawdź zależność oraz jednostkę.";
 }
 

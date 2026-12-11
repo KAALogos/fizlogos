@@ -25,7 +25,8 @@ const bundles = [
           "Znajdź dwa nachylone fragmenty wykresu o tym samym przyroście temperatury.","I.7, VI.3, VI.5"),
         {...quiz("21.3","Wpływ masy na wykres ogrzewania","W powtórzeniu ogrzano dwukrotnie mniejszą masę lodu od tej samej temperatury początkowej i z tą samą mocą. Który wykres pokazuje poprawną zmianę?",["Wybierz wykres"],["D"],1,[
           "Przy połowie masy ogrzewanie o dany przyrost temperatury i topnienie trwają o połowę krócej. Temperatura topnienia jest taka sama."
-        ],"Porównaj osobno długość poziomego odcinka i nachylenie obu odcinków ogrzewania.","I.7, VI.5–VI.6"),choices:["A","B","C","D"],extra:"cke-options",single:true}
+        ],"Porównaj osobno długość poziomego odcinka i nachylenie obu odcinków ogrzewania.","I.7, VI.5–VI.6"),choices:["A","B","C","D"],extra:"cke-options",single:true,
+          extraAlt:"Cztery wykresy temperatury od czasu. Fioletowa krzywa przedstawia powtórzenie, zielona próbę wyjściową. Poziome odcinki są na tej samej wysokości. A: fioletowe odcinki ogrzewania są bardziej strome, a poziomy odcinek jest dłuższy. B: odcinki ogrzewania są mniej strome, a poziomy odcinek jest krótszy. C: odcinki ogrzewania są mniej strome, a poziomy odcinek jest dłuższy. D: odcinki ogrzewania są bardziej strome, a poziomy odcinek jest krótszy."}
       ]
     },
     cke2:{

@@ -18,7 +18,7 @@ bundles.push(
         openTask("18.2","Wyprowadzenie warunku równowagi mostka","Wyprowadź wzór R_x/R = l_1/l_2 podany we wstępie. Powołaj się na odpowiednie zależności lub prawa fizyczne, niezbędne do wyprowadzenia tego wzoru. Pole kontrolne: oblicz R_x dla R = 30 Ω i l_1 : l_2 = 3 : 2.",[
           num("R_x",45,"Ω",{"20":"Odwrócono stosunek długości. Opór R_x leży po stronie odcinka l_1, więc R_x/R = l_1/l_2."},0.1)],2,
           "Gdy U_{BS} = 0, z II prawa Kirchhoffa U_{AB} = U_{AS} oraz U_{BC} = U_{SC}. Prąd przez amperomierz nie płynie, więc przez R_x i R płynie ten sam prąd I_B, a przez drut – prąd I_S. Z prawa Ohma: R_x·I_B = R_{AS}·I_S oraz R·I_B = R_{SC}·I_S, stąd R_x/R = R_{AS}/R_{SC}. Opór jednorodnego drutu jest proporcjonalny do długości, więc R_{AS}/R_{SC} = l_1/l_2. Dla danych kontrolnych R_x = 30 Ω·3/2 = 45 Ω.",
-          ["Zapisałem, że przy U_{BS} = 0 napięcia na R_x i na odcinku AS są równe oraz napięcia na R i na odcinku SC są równe.","Zauważyłem, że przez R_x i R płynie ten sam prąd, a przez obie części drutu – inny, wspólny prąd.","Wykorzystałem proporcjonalność oporu drutu do jego długości."],
+          ["Zapisałem, że przy U_{BS} = 0 napięcia na R_x i na odcinku AS są równe oraz napięcia na R i na odcinku SC są równe.","Zauważyłem, że przez R_x i R płynie prąd o natężeniu I_B, a przez obie części drutu płynie prąd o natężeniu I_S.","Wykorzystałem proporcjonalność oporu drutu do jego długości."],
           "Zacznij od tego, co oznacza zerowe napięcie między B i S dla napięć na obu gałęziach.","I.7, VIII.3, VIII.10, VIII.12, VI.12 (SP)",
           "Pole liczbowe sprawdza tylko zastosowanie wyprowadzonego wzoru. Wyprowadzenie oceń według kryteriów."),
         openTask("18.3","Moc wydzielana na oporniku R_x","W pewnym doświadczeniu z mostkiem Wheatstone’a użyto oporu R = 20,00 Ω, napięcia zasilającego U = 6,00 V oraz jednorodnego drutu oporowego. Mostek był zrównoważony, gdy stosunek długości części AS i SC drutu wynosił l_1 : l_2 = 2. Oblicz moc wydzielaną (w postaci ciepła Joule’a–Lenza) na oporniku R_x w sytuacji, gdy mostek był zrównoważony. Zapisz obliczenia.",[
@@ -35,7 +35,7 @@ bundles.push(
       tasks:[
         openTask("8","Opór wewnętrzny źródła","Oblicz R_w. Zapisz obliczenia.",[
           num("R_w",1.67,"Ω",{"10":"Pominięto prąd płynący przez opornik ℛ_2. Przez ℛ_1 i źródło płynie suma prądów z obu gałęzi równoległych.","11.67":"Przyjęto, że przez źródło płynie prąd 0,8 A wskazany przez amperomierz. To tylko prąd jednej z gałęzi równoległych."},0.02)],4,
-          "Napięcie na amperomierzu: U_A = I_A·R_A = 0,8·5 V = 4 V. Tyle samo wynosi napięcie na ℛ_2: I_2 = 4 V/10 Ω = 0,4 A. Z I prawa Kirchhoffa przez źródło i ℛ_1 płynie I_1 = I_A + I_2 = 1,2 A. Z II prawa Kirchhoffa: ℰ = I_1·R_1 + I_A·R_A + I_1·R_w, czyli 24 = 18 + 4 + 1,2·R_w, skąd R_w ≈ 1,67 Ω.",
+          "Napięcie na amperomierzu wynosi U_A = I_A·R_A = 0,8·5 V = 4 V. Napięcie na ℛ_2 także wynosi 4 V, więc I_2 = 4 V/10 Ω = 0,4 A. Z I prawa Kirchhoffa przez źródło i ℛ_1 płynie I_1 = I_A + I_2 = 1,2 A. Z II prawa Kirchhoffa ℰ = I_1·R_1 + I_A·R_A + I_1·R_w. Stąd R_w = (24 V − 18 V − 4 V)/1,2 A ≈ 1,67 Ω.",
           ["Obliczyłem I_2 z równości napięć na gałęziach równoległych.","Zastosowałem I prawo Kirchhoffa: I_1 = I_A + I_2.","Zapisałem II prawo Kirchhoffa dla oczka ze źródłem i wyznaczyłem R_w."],
           "Gałęzie z amperomierzem i z ℛ_2 mają wspólne końce. Co z tego wynika dla napięć?","I.7, VIII.7, VIII.10, VIII.12, VIII.13")
       ]
@@ -70,8 +70,8 @@ bundles.push(
       alt:"Schemat obwodu: bateria (ℰ, R_w) z wyłącznikiem K, amperomierz A, opornik z suwakiem. Od punktu X prąd płynie przez amperomierz do opornika; suwak w punkcie Y łączy się przewodem z punktem Z na końcu opornika. Woltomierz V dołączony między X i Z.",
       intro:"Uczniowie wyznaczali siłę elektromotoryczną ℰ baterii oraz jej opór wewnętrzny R_w. Zbudowali obwód złożony z tej baterii, woltomierza, amperomierza, opornika z przesuwanym suwakiem oraz wyłącznika K (zobacz rysunek). Przyjmij, że opór suwaka jest równy 0. Dla różnych położeń suwaka uczniowie mierzyli natężenie I prądu przepływającego przez opornik oraz napięcie U na tym oporniku. Niepewność pomiaru napięcia wynosiła ΔU = ±0,1 V, natężenie prądu mierzono z niepewnością ΔI = ±1 mA. Wyniki przedstawili na diagramie współrzędnych (I, U) w postaci punktów pomiarowych z odcinkami niepewności.",
       tasks:[
-        openTask("17.1","Napięcie na części opornika","Wykaż, że napięcie U_{XZ} pomiędzy punktami X i Z jest równe napięciu U_{XY} na części opornika pomiędzy punktami X i Y. Powołaj się na odpowiednie zależności fizyczne, uzasadniające to stwierdzenie.",[],2,
-          "Suwak nie ma oporu, więc cały prąd od punktu Y do Z płynie przez suwak, a przez część opornika YZ prąd nie płynie. Napięcie między Y i Z wynosi U_{YZ} = I_{suwak}·0 = 0. Napięcia na elementach połączonych szeregowo się dodają: U_{XZ} = U_{XY} + U_{YZ} = U_{XY}.",
+        openTask("17.1","Napięcie na części opornika","Przyjmij, że amperomierz jest idealny (ma zerowy opór). Wykaż, że napięcie U_{XZ} pomiędzy punktami X i Z jest równe napięciu U_{XY} na części opornika pomiędzy punktami X i Y. Powołaj się na odpowiednie zależności fizyczne, uzasadniające to stwierdzenie.",[],2,
+          "Suwak nie ma oporu, więc cały prąd od punktu Y do Z płynie przez suwak, a przez część opornika YZ prąd nie płynie. Napięcie między Y i Z wynosi U_{YZ} = I_{suwak}·0 = 0. Spadek napięcia na idealnym amperomierzu także wynosi 0. Dodając spadki napięć od X do Z, otrzymujemy U_{XZ} = U_{XY} + U_{YZ} = U_{XY}.",
           ["Stwierdziłem, że od punktu Y cały prąd płynie przez suwak o zerowym oporze.","Wykazałem, że U_{YZ} = 0.","Powołałem się na dodawanie napięć: U_{XZ} = U_{XY} + U_{YZ}."],
           "Ile wynosi opór zastępczy połączenia równoległego suwaka o oporze 0 i części YZ opornika?","VIII.2, VIII.10, VIII.12, VIII.13"),
         {...sketchTask(openTask("17.2","Prosta najlepiej dopasowana","Na podstawie modelu zjawiska uczniowie przyjęli, że zależność U(I) jest liniowa: U = −|a|·I + b. Na wykresie narysuj prostą najlepiej dopasowaną do punktów pomiarowych oraz oblicz współczynniki a i b tej prostej. Zapisz niezbędne obliczenia.",[
@@ -95,7 +95,7 @@ bundles.push(
       intro:"Uczniowie budowali różne obwody elektryczne, w których jako źródło napięcia wykorzystali baterię ℬ o sile elektromotorycznej ℰ = 4,5 V i oporze wewnętrznym r_w = 0,5 Ω.",
       tasks:[
         openTask("8.1","Moc żarówki zasilanej z baterii","W pierwszym doświadczeniu do baterii ℬ podłączono żarówkę o napięciu znamionowym U_z = 4,5 V i mocy znamionowej P_z = 3,5 W. Żarówka świeciła. Zakładamy, że zmiany napięcia na żarówce nie wpływają na jej opór elektryczny. Oblicz moc wydzielaną na żarówce podczas jej świecenia. Zapisz obliczenia.",[
-          num("P",2.95,"W",{"3.5":"Podano moc znamionową. Część siły elektromotorycznej odkłada się na oporze wewnętrznym baterii, więc napięcie na żarówce jest mniejsze niż 4,5 V.","3.22":"Obliczono moc całkowitą źródła ℰ·I. Na żarówce wydziela się tylko I²·R."},0.051)],3,
+          num("P",2.95,"W",{"3.5":"Podano moc znamionową. Część siły elektromotorycznej odkłada się na oporze wewnętrznym baterii, więc napięcie na żarówce jest mniejsze niż 4,5 V.","3.22":"Obliczono moc całkowitą źródła ℰ·I. Na żarówce wydziela się tylko I²·R."},0.05)],3,
           "Opór żarówki z danych znamionowych: R = U_z²/P_z = 4,5²/3,5 Ω ≈ 5,79 Ω. Z II prawa Kirchhoffa: I = ℰ/(r_w + R) = 4,5/(0,5 + 5,79) A ≈ 0,716 A. Moc na żarówce: P = I²·R ≈ 0,716²·5,79 W ≈ 2,97 W. Akceptowane wyniki: od 2,9 W do 3,0 W.",
           ["Wyznaczyłem opór żarówki z danych znamionowych.","Wyznaczyłem natężenie prądu z II prawa Kirchhoffa, uwzględniając r_w.","Obliczyłem P = I²·R."],
           "Opór żarówki jest stały. Wyznacz go z danych znamionowych, a potem natężenie prądu w obwodzie z baterią.","VIII.7, VIII.8, VIII.9, VIII.12"),
@@ -135,7 +135,7 @@ bundles.push(
           "Amplituda napięcia U_{WZ} jest równa"
         ],["dwa pełne okresy sinusoidy","cztery jednakowe łuki o tym samym znaku","U_{max}"],2,[
           "Napięcie wejściowe jest sinusoidalne o okresie T, więc w przedziale od 0 do 2T mieści się dokładnie dwa pełne okresy.",
-          "Mostek odwraca co drugi półokres: w każdym półokresie przez opornik prąd płynie w tę samą stronę, więc napięcie na nim ma stały znak. Powstają cztery łuki, każdy trwający T/2.",
+          "Mostek odwraca co drugi półokres. Powstają cztery łuki o tym samym znaku i czasie trwania T/2. Oba wykresy mają zera w chwilach 0, T/2, T, 3T/2 i 2T. W oznaczeniach CKE oba wykresy w pierwszym półokresie mają ten sam znak, zależny od przyjętej konwencji napięcia.",
           "Diody uznajemy za idealne, więc w każdej chwili |U_{WZ}| = |U_{XY}|, a amplituda wynosi U_{max}."
         ],"Przypomnij sobie z zadania 20.1, w którą stronę płynie prąd przez opornik w każdym półokresie.","I.6, VIII.2, VIII.14, IX.12"),[
           ["jeden okres sinusoidy","dwa pełne okresy sinusoidy","cztery pełne okresy sinusoidy"],

@@ -66,8 +66,20 @@ with sync_playwright() as pw:
                 page.screenshot(path=f"{shots}/pr-{t}-{side}.png", full_page=True)
     assert checked == total, checked
     assert page.locator("#progress").inner_text() == f"{total} / {total} oddanych"
+
+    # Klucz CKE, czerwiec 2025, zadanie 8.1: przedział domknięty [2,9; 3,0] W.
+    page.locator("#toc summary", has_text="Siła elektromotoryczna i opór wewnętrzny").click()
+    page.locator('#part-tabs [data-part="cke3"]').click()
+    panel = page.locator('.panel[data-side="cke3"]')
+    panel.locator('[data-task="0"]').click()
+    for value, expected_correct in (("2,9", 1), ("2,97", 1), ("3,0", 1), ("2,899", 0), ("3,001", 0)):
+        panel.locator('[data-value="0"]').fill(value)
+        panel.locator('[data-action="check"]').click()
+        message = panel.locator("[data-message]").inner_text()
+        assert f"{expected_correct}/1 poprawnych wyników" in message, (value, message)
+
     # typowe błędy i rysunki
-    for t, side, j, i, val, frag in ((21,'cke',1,0,"20","Odwrócono"),(21,'cke',2,0,"0,9","całe napięcie"),(21,'cke2',0,0,"10","Pominięto"),(21,'cke2',0,0,"11,67","jednej z gałęzi"),
+    for t, side, j, i, val, frag in ((21,'cke',1,0,"20","Odwrócono"),(21,'cke',2,0,"0,9","całe napięcie"),(21,'cke2',0,0,"10","Pominięto"),(21,'cke2',0,0,"11,67","jednej z gałęzi"),(21,'cke2',0,0,"-1,67","Sprawdź znak w równaniu"),
                                      (22,'cke',1,0,"6,4","przedłuż"),(22,'cke',2,0,"0,2","opornika 𝒯"),(22,'cke2',1,1,"2,5","osi U"),(22,'cke2',1,0,"-0,0013","amperach"),(22,'cke3',0,0,"3,5","znamionową"),(22,'cke3',0,0,"3,22","ℰ·I")):
         page.evaluate(f"goTo({t},'{side}',{{scroll:false}});state.tabs['{t}-{side}']={j};update()")
         panel = page.locator(f'.panel[data-side="{side}"]')
