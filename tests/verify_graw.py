@@ -63,6 +63,18 @@ with sync_playwright() as pw:
                 page.screenshot(path=f"{shots}/graw-{t}-{side}.png", full_page=True)
     assert checked == total, checked
     assert page.locator("#progress").inner_text() == f"{total} / {total} oddanych"
+
+    # Informator CKE 5.1 i 5.2 dopuszcza wartości wewnątrz przedziałów otwartych.
+    page.evaluate("goTo(12,'cke2',{scroll:false})")
+    panel = page.locator('.panel[data-side="cke2"]')
+    for task, cases in enumerate((("0,60", "0,62", "0,64"), ("34", "35,23", "36"))):
+        panel.locator(f'[data-task="{task}"]').click()
+        for value, expected_correct in zip(cases, (0, 1, 0)):
+            panel.locator('[data-value="0"]').fill(value)
+            panel.locator('[data-action="check"]').click()
+            message = panel.locator("[data-message]").inner_text()
+            assert f"{expected_correct}/1 poprawnych wyników" in message, (value, message)
+
     # common errors and figures
     page.evaluate("goTo(12,'cke',{scroll:false});state.tabs['12-cke']=2;update()")
     panel = page.locator('.panel[data-side="cke"]')

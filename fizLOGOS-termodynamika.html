@@ -3275,12 +3275,12 @@ bundles.push(
       intro:"Wenus i Ziemia obiegają Słońce po orbitach, które z dobrym przybliżeniem możemy uznać za kołowe. Rysunek przedstawia położenie względne orbit obu planet z zachowaniem skali. Okres obiegu Ziemi wynosi T_Z = 1 rok, a każda z planet oddziałuje tylko ze Słońcem. W arkuszu dane odczytuje się linijką: zmierzone na wydruku średnice orbit wynoszą 8,7 cm (Wenus) i 12,0 cm (Ziemia).",
       tasks:[
         openTask("5.1","Okres obiegu Wenus","Oblicz okres obiegu Wenus dookoła Słońca. Wynik podaj w latach ziemskich, zaokrąglony do dwóch cyfr znaczących. Zapisz obliczenia.",[
-          num("T_W",0.62,"rok",{"0.73":"To stosunek promieni orbit. Z III prawa Keplera okres zależy od promienia w potędze 3/2.","0.53":"To kwadrat stosunku promieni. W III prawie Keplera T² ∼ r³, więc T ∼ r^{3/2}.","0.85":"To pierwiastek ze stosunku promieni. Potrzebna jest potęga 3/2."},0.02)],2,
+          {...num("T_W",0.62,"rok",{"0.73":"To stosunek promieni orbit. Z III prawa Keplera okres zależy od promienia w potędze 3/2.","0.53":"To kwadrat stosunku promieni. W III prawie Keplera T² ∼ r³, więc T ∼ r^{3/2}.","0.85":"To pierwiastek ze stosunku promieni. Potrzebna jest potęga 3/2."},0.02),openRange:[0.6,0.64]}],2,
           "Z III prawa Keplera T_W²/r_W³ = T_Z²/r_Z³, więc T_W = (r_W/r_Z)^{3/2}·T_Z. Stosunek promieni równa się stosunkowi średnic: 8,7/12,0 = 0,725 (dla podanych pomiarów). T_W ≈ 0,725^{3/2}·1 rok ≈ 0,62 roku.",
           ["Zapisałem III prawo Keplera dla Wenus i Ziemi.","Stosunek promieni wyznaczyłem z pomiaru średnic na rysunku w skali."],
           "Na rysunku w skali stosunki długości są takie same jak w rzeczywistości.","I.7, I.15, IV.5"),
         openTask("5.2","Prędkość orbitalna Wenus","Prędkość orbitalna Ziemi wynosi ok. 30 km/s. Oblicz wartość prędkości liniowej Wenus w ruchu orbitalnym względem Słońca. Zapisz obliczenia.",[
-          num("v_W",35,"km/s",{"41.4":"Prędkość orbitalna jest odwrotnie proporcjonalna do pierwiastka z promienia, a nie do promienia.","25.5":"Odwrócono stosunek: orbita Wenus jest mniejsza, więc Wenus porusza się szybciej.","21.8":"Pomnożono prędkość Ziemi przez r_W/r_Z, czyli przyjęto proporcjonalność prostą do promienia; prawidłowo v ∼ 1/√r."},1)],2,
+          {...num("v_W",35,"km/s",{"41.4":"Prędkość orbitalna jest odwrotnie proporcjonalna do pierwiastka z promienia, a nie do promienia.","25.5":"Odwrócono stosunek: orbita Wenus jest mniejsza, więc Wenus porusza się szybciej.","21.8":"Pomnożono prędkość Ziemi przez r_W/r_Z, czyli przyjęto proporcjonalność prostą do promienia; prawidłowo v ∼ 1/√r."},1),openRange:[34,36]}],2,
           "Siła grawitacji jest siłą dośrodkową: mv²/r = GM_{S}m/r², więc v = √(GM_S/r) i v_W/v_Z = √(r_Z/r_W). v_W ≈ 30 km/s·√(12,0/8,7) ≈ 35 km/s.",
           ["Wyprowadziłem prędkość orbitalną z warunku: siła grawitacji jest siłą dośrodkową.","Użyłem stosunku promieni z rysunku."],
           "Im bliżej Słońca, tym silniejsza grawitacja i tym większa prędkość potrzebna do ruchu po okręgu.","I.7, I.15, IV.4")
@@ -6854,18 +6854,21 @@ function evaluate(task,answer){
     const score=task.method?null:task.max===2&&matches.length===3?Math.max(0,count-1):count===matches.length?task.max:0;
     return {matches,count,score};
   }
-  const matches=task.fields.map((field,i)=>near(field,parseNumber(answer.values[i]),field.expected));
+  const matches=task.fields.map((field,i)=>matchesExpected(field,parseNumber(answer.values[i])));
   return {matches,count:matches.filter(Boolean).length,score:null};
 }
 
 const near=(field,observed,target)=>Number.isFinite(observed)&&Math.abs(observed-target)<=field.tol+1e-9;
+const matchesExpected=(field,observed)=>field.openRange
+  ?observed>field.openRange[0]&&observed<field.openRange[1]
+  :near(field,observed,field.expected);
 
 function diagnose(field,n){
   const common=Object.entries(field.common).find(([value])=>near(field,n,Number(value)));
   if(common)return common[1];
-  const scale=(field.scales||[]).find(s=>near(field,n/s.factor,field.expected));
+  const scale=(field.scales||[]).find(s=>matchesExpected(field,n/s.factor));
   if(scale)return `Wartość jest poprawna w ${scale.unit}. Pole wymaga ${field.unit}: ${scale.factor>1?`podziel wynik przez ${scale.factor}`:`pomnóż wynik przez ${Math.round(1/scale.factor)}`}.`;
-  if(field.expected>0&&near(field,-n,field.expected))return "Wartość bezwzględna jest poprawna. Sprawdź znak w równaniu oraz to, jaką wielkość podajesz w tym polu.";
+  if(field.expected>0&&matchesExpected(field,-n))return "Wartość bezwzględna jest poprawna. Sprawdź znak w równaniu oraz to, jaką wielkość podajesz w tym polu.";
   return "Wynik różni się od klucza. Skorzystaj ze wskazówki i sprawdź zależność oraz jednostkę.";
 }
 
@@ -7126,7 +7129,7 @@ function feedbackMarkup(task,answer,coaching){
   const list=matches.map((ok,i)=>{
     const field=task.fields[i];
     const n=parseNumber(answer.values[i]);
-    const adjusted=(field.scales||[]).some(scale=>near(field,n/scale.factor,field.expected));
+    const adjusted=(field.scales||[]).some(scale=>matchesExpected(field,n/scale.factor));
     const message=ok?"Wynik jest poprawny.":carried[i]?"Twój wynik zgadza się z bilansem, jeśli użyjesz pracy wpisanej w zadaniu 2.2.":!coaching?.probes?.length||adjusted?diagnose(field,n):
       "Sprawdź jeden krok poniżej. Zacznij od tego, którego nie jesteś pewien.";
     return `<li><strong>${rich(field.label)}</strong> · ${rich(message)}</li>`;

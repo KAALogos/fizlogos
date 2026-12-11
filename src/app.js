@@ -128,18 +128,21 @@ function evaluate(task,answer){
     const score=task.method?null:task.max===2&&matches.length===3?Math.max(0,count-1):count===matches.length?task.max:0;
     return {matches,count,score};
   }
-  const matches=task.fields.map((field,i)=>near(field,parseNumber(answer.values[i]),field.expected));
+  const matches=task.fields.map((field,i)=>matchesExpected(field,parseNumber(answer.values[i])));
   return {matches,count:matches.filter(Boolean).length,score:null};
 }
 
 const near=(field,observed,target)=>Number.isFinite(observed)&&Math.abs(observed-target)<=field.tol+1e-9;
+const matchesExpected=(field,observed)=>field.openRange
+  ?observed>field.openRange[0]&&observed<field.openRange[1]
+  :near(field,observed,field.expected);
 
 function diagnose(field,n){
   const common=Object.entries(field.common).find(([value])=>near(field,n,Number(value)));
   if(common)return common[1];
-  const scale=(field.scales||[]).find(s=>near(field,n/s.factor,field.expected));
+  const scale=(field.scales||[]).find(s=>matchesExpected(field,n/s.factor));
   if(scale)return `Wartość jest poprawna w ${scale.unit}. Pole wymaga ${field.unit}: ${scale.factor>1?`podziel wynik przez ${scale.factor}`:`pomnóż wynik przez ${Math.round(1/scale.factor)}`}.`;
-  if(field.expected>0&&near(field,-n,field.expected))return "Wartość bezwzględna jest poprawna. Sprawdź znak w równaniu oraz to, jaką wielkość podajesz w tym polu.";
+  if(field.expected>0&&matchesExpected(field,-n))return "Wartość bezwzględna jest poprawna. Sprawdź znak w równaniu oraz to, jaką wielkość podajesz w tym polu.";
   return "Wynik różni się od klucza. Skorzystaj ze wskazówki i sprawdź zależność oraz jednostkę.";
 }
 
@@ -400,7 +403,7 @@ function feedbackMarkup(task,answer,coaching){
   const list=matches.map((ok,i)=>{
     const field=task.fields[i];
     const n=parseNumber(answer.values[i]);
-    const adjusted=(field.scales||[]).some(scale=>near(field,n/scale.factor,field.expected));
+    const adjusted=(field.scales||[]).some(scale=>matchesExpected(field,n/scale.factor));
     const message=ok?"Wynik jest poprawny.":carried[i]?"Twój wynik zgadza się z bilansem, jeśli użyjesz pracy wpisanej w zadaniu 2.2.":!coaching?.probes?.length||adjusted?diagnose(field,n):
       "Sprawdź jeden krok poniżej. Zacznij od tego, którego nie jesteś pewien.";
     return `<li><strong>${rich(field.label)}</strong> · ${rich(message)}</li>`;
