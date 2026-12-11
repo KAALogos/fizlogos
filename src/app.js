@@ -128,7 +128,8 @@ function evaluate(task,answer){
     const score=task.method?null:task.max===2&&matches.length===3?Math.max(0,count-1):count===matches.length?task.max:0;
     return {matches,count,score};
   }
-  const matches=task.fields.map((field,i)=>matchesExpected(field,parseNumber(answer.values[i])));
+  const matches=task.fields.map((field,i)=>task.anyField&&!String(answer.values[i]??"").trim()
+    ?null:matchesExpected(field,parseNumber(answer.values[i])));
   return {matches,count:matches.filter(Boolean).length,score:null};
 }
 
@@ -401,6 +402,7 @@ function feedbackMarkup(task,answer,coaching){
   if(!task.fields.length)return '<div class="response"><strong>Uzasadnienie zapisane.</strong><p>Porównaj je z rozwiązaniem i kryteriami poniżej.</p></div>';
   const carried=state.topic===1&&task.id==="2.3"?carriedWork(task,answer):[];
   const list=matches.map((ok,i)=>{
+    if(ok===null)return "";
     const field=task.fields[i];
     const n=parseNumber(answer.values[i]);
     const adjusted=(field.scales||[]).some(scale=>matchesExpected(field,n/scale.factor));
@@ -409,7 +411,7 @@ function feedbackMarkup(task,answer,coaching){
     return `<li><strong>${rich(field.label)}</strong> · ${rich(message)}</li>`;
   }).join("");
   const previous=carried.filter(Boolean);
-  return `<div class="response"><strong>${count}/${matches.length} poprawnych wyników</strong><ul>${list}</ul></div>
+  return `<div class="response"><strong>${count}/${matches.filter(ok=>ok!==null).length} poprawnych wyników</strong><ul>${list}</ul></div>
   ${previous.length?`<aside class="carried"><strong>Sprawdź pracę w zadaniu 2.2</strong>
   <ul>${previous.map(row=>`<li>${rich(row)}</li>`).join("")}</ul>
   <button type="button" class="quiet" data-action="previous-work">Wróć do zadania 2.2</button></aside>`:""}`;
@@ -664,10 +666,12 @@ $("panels").addEventListener("click",event=>{
       btn.closest(".panel").querySelector("[data-message]").innerHTML='<div class="response error">Zapisz uzasadnienie w polu „Tok rozumowania”.</div>';return;
     }
     const size=task.correct?.length??task.fields.length;
-    if(Array.from({length:size},(_,i)=>String(answer.values[i]??"").trim()).some(v=>!v)){
-      btn.closest(".panel").querySelector("[data-message]").innerHTML='<div class="response error">Uzupełnij wszystkie pola odpowiedzi.</div>';return;
+    const entries=Array.from({length:size},(_,i)=>String(answer.values[i]??"").trim());
+    if(task.anyField?entries.every(v=>!v):entries.some(v=>!v)){
+      const instruction=task.anyField?"Uzupełnij co najmniej jedno pole odpowiedzi.":"Uzupełnij wszystkie pola odpowiedzi.";
+      btn.closest(".panel").querySelector("[data-message]").innerHTML=`<div class="response error">${instruction}</div>`;return;
     }
-    if(task.fields&&task.fields.some((_,i)=>!Number.isFinite(parseNumber(answer.values[i])))){
+    if(task.fields&&entries.some(value=>value&&!Number.isFinite(parseNumber(value)))){
       btn.closest(".panel").querySelector("[data-message]").innerHTML='<div class="response error">Wpisz liczbę, ułamek lub zapis w postaci 3,36e2. Jednostka jest podana przy polu.</div>';return;
     }
     answer.checked=true;state.attempted[idOf(side)]=true;update({focusSelector:`${prefix}[data-action="check"]`});

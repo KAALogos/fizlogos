@@ -75,6 +75,47 @@ with sync_playwright() as pw:
             message = panel.locator("[data-message]").inner_text()
             assert f"{expected_correct}/1 poprawnych wyników" in message, (value, message)
 
+    # CKE czerwiec 2025, 4.2: oba sposoby są samodzielnymi rozwiązaniami.
+    page.evaluate("goTo(13,'cke4',{scroll:false});state.tabs['13-cke4']=1;update()")
+    panel = page.locator('.panel[data-side="cke4"]')
+    for first, second, expected in (
+        ("", "", "co najmniej jedno pole"), ("5,15", "", "1/1 poprawnych wyników"),
+        ("", "6,3", "1/1 poprawnych wyników"), ("5,15", "6,31", "2/2 poprawnych wyników"),
+        ("5,15", "błąd", "Wpisz liczbę"), ("4", "6,3", "1/2 poprawnych wyników"),
+    ):
+        panel.locator('[data-value="0"]').fill(first)
+        panel.locator('[data-value="1"]').fill(second)
+        panel.locator('[data-action="check"]').click()
+        message = panel.locator('[data-message]').inner_text()
+        assert expected in message, (first, second, message)
+    panel.locator('[data-value="0"]').fill("")
+    panel.locator('[data-action="check"]').click()
+    page.reload()
+    page.locator("#part-tabs button").first.wait_for()
+    page.evaluate("goTo(13,'cke4',{scroll:false});state.tabs['13-cke4']=1;update()")
+    assert "1/1 poprawnych wyników" in panel.locator('[data-message]').inner_text()
+
+    # W zadaniach z wymaganą precyzją sprawdź wynik po zaokrągleniu.
+    for topic, side, task, raw, rounded in (
+        (12, "cke", 2, "2,67", "2,7"), (13, "cke5", 0, "0,442", "0,44"),
+        (13, "cke5", 1, "67,697", "67,7"), (14, "cke3", 2, "371,4", "370"),
+    ):
+        page.evaluate(f"goTo({topic},'{side}',{{scroll:false}});state.tabs['{topic}-{side}']={task};update()")
+        panel = page.locator(f'.panel[data-side="{side}"]')
+        for value, expected_correct in ((raw, 0), (rounded, 1)):
+            panel.locator('[data-value="0"]').fill(value)
+            panel.locator('[data-action="check"]').click()
+            message = panel.locator('[data-message]').inner_text()
+            assert f"{expected_correct}/1 poprawnych wyników" in message, (value, message)
+
+    page.evaluate("goTo(14,'cke3',{scroll:false});state.tabs['14-cke3']=1;update()")
+    panel = page.locator('.panel[data-side="cke3"]')
+    for value, expected in (("25800", "km/s"), ("0,0864", "prędkości światła"), ("10", "różni się od klucza")):
+        panel.locator('[data-value="0"]').fill(value)
+        panel.locator('[data-action="check"]').click()
+        message = panel.locator('[data-message]').inner_text()
+        assert expected in message, (value, message)
+
     # common errors and figures
     page.evaluate("goTo(12,'cke',{scroll:false});state.tabs['12-cke']=2;update()")
     panel = page.locator('.panel[data-side="cke"]')
