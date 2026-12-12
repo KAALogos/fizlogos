@@ -174,6 +174,12 @@ with sync_playwright() as pw:
     """)
     assert counts == [39, 39, 282, 117], counts
 
+    optics_figures = {
+        "FO01": "Czoła fal emitowanych",
+        "FO02": "Załamanie na granicy",
+        "FO03": "Interferencja za dwiema szczelinami",
+        "FO04": "Dwa układy z soczewką",
+    }
     for code, expected in OWN.items():
         topic = page.evaluate("code => bundles.findIndex(bundle => bundle.code === code)", code)
         assert topic >= 24
@@ -184,6 +190,28 @@ with sync_playwright() as pw:
         assert page.evaluate("topic => intros[topic].title", topic) == title
         assert intro.locator("h4").count() >= 2
         assert "^{" not in intro.inner_text()
+        if code in optics_figures:
+            figure = intro.get_by_role("img", name=optics_figures[code], exact=False)
+            assert figure.is_visible()
+            assert figure.evaluate("node => node.localName") == "svg"
+        if code == "FO03":
+            lab = page.locator("#sim-lab")
+            assert lab.get_by_role("img", name="Wykres względnego natężenia", exact=False).is_visible()
+            assert lab.locator('[data-result="light"]').inner_text() == "100,0%"
+            assert lab.locator('[data-result="spacing"]').inner_text() == "2,00 mm"
+            probe = lab.get_by_role("slider", name="Punkt pomiaru", exact=False)
+            for _ in range(10):
+                probe.press("ArrowLeft")
+            assert probe.get_attribute("aria-valuetext") == "1,0 mm"
+            assert lab.locator('[data-result="light"]').inner_text() == "0,0%"
+            lab.get_by_role("slider", name="Rozstaw szczelin", exact=False).press("End")
+            assert lab.locator('[data-result="spacing"]').inner_text() == "1,33 mm"
+            lab.get_by_role("button", name="Ustawienia początkowe").click()
+            assert lab.locator('[data-result="light"]').inner_text() == "100,0%"
+            page.locator("#mode").click()
+            assert lab.is_hidden()
+            page.locator("#mode").click()
+            assert lab.is_visible()
         answer = intro.locator(".intro-question details")
         assert answer.count() >= 1
         answer.first.locator("summary").click()

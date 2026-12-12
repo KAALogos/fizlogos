@@ -435,11 +435,171 @@ def f_second_law():
     return svg(710, 305, "".join(b))
 
 
+def course_figure_svg(code, height, title, body):
+    content = [f"<title>{title}</title>", f'<rect width="610" height="{height}" fill="{PAPER}"/>', *body]
+    return re.sub(r'(?<=id=")[\w-]+|(?<=url\(#)[\w-]+',
+                  lambda match: f"{code}-{'arrow' if match[0] == 'ar' else match[0]}",
+                  svg(610, height, "\n".join(content)))
+
+
+def f_doppler():
+    center_x, wave_step = 322, 27
+    body = []
+    for top, drift, title in (
+        (12, 0, "A. Źródło nieruchome"),
+        (280, 9, "B. Źródło porusza się w prawo"),
+    ):
+        center_y = top + 139
+        body += [rect(12, top, 586, 258, PAPER, GRID, 1, 4),
+                 text(28, top + 28, title, "start", 18, weight="bold"),
+                 line(92, center_y, 552, center_y, GRID, 1.2, dash="5 4")]
+        for age in (3, 2, 1):
+            emission_x = center_x - age * drift
+            body += [f'<circle cx="{emission_x}" cy="{center_y}" r="{age * wave_step}"'
+                     f' fill="none" stroke="{ACC}" stroke-width="2.4"/>']
+            if drift:
+                body.append(f'<circle cx="{emission_x}" cy="{center_y}" r="2.3" fill="{ACC}"/>')
+        body += [f'<circle cx="{center_x}" cy="{center_y}" r="5" fill="{HEAT}"/>',
+                 text(center_x + 6, center_y + 15, "S", "start", 13, HEAT, weight="bold")]
+        if drift:
+            body += [line(416, center_y, 494, center_y, HEAT, 2.4, arrow=True),
+                     text(455, center_y - 11, "prędkość vₛ", size=13, c=HEAT, italic=True)]
+
+        for sign, step, label in (
+            (-1, wave_step + drift, "λ za źródłem" if drift else "λ₀"),
+            (1, wave_step - drift, "λ przed źródłem" if drift else "λ₀"),
+        ):
+            start = center_x + sign * 2 * step
+            end = center_x + sign * 3 * step
+            for x in (start, end):
+                body.append(line(x, center_y + 4, x, top + 226, METAL, 1, dash="4 4"))
+                body.append(line(x, top + 222, x, top + 230, INK, 1.5))
+            body += [line(start, top + 226, end, top + 226, INK, 1.8),
+                     text((start + end) / 2, top + 247, label, size=13)]
+    return course_figure_svg("fo01", 550, "Efekt Dopplera dla punktowego źródła dźwięku", body)
+
+
+def f_refraction():
+    n_glass, n_air = 1.5, 1.0
+    critical = math.asin(n_air / n_glass)
+    body = [rect(12, 12, 586, 238, PAPER, GRID, 1, 4),
+            text(28, 40, "A. Od szkła do powietrza", "start", 18, weight="bold")]
+    for x, angle, label in (
+        (172, math.radians(30), "Padanie pod kątem 30°"),
+        (444, critical, "Kąt graniczny ≈ 41,8°"),
+    ):
+        y = 137
+        beta = math.asin(min(1, n_glass * math.sin(angle) / n_air))
+        dx, dy = 62 * math.sin(angle), 62 * math.cos(angle)
+        body += [rect(x - 126, y, 252, 67, FILL, "none"),
+                 line(x - 126, y, x + 126, y, INK, 1.5),
+                 line(x, y - 64, x, y + 67, METAL, 1.4, dash="5 3"),
+                 text(x - 120, y - 8, "powietrze", "start", 12),
+                 text(x - 120, y + 57, "szkło", "start", 12),
+                 line(x - dx, y + dy, x, y, ACC, 2.6, arrow=True),
+                 line(x, y, x + dx, y + dy, ACC, 2.6, arrow=True),
+                 line(x, y, x + 78 * math.sin(beta), y - 78 * math.cos(beta), HEAT, 2.6, arrow=True),
+                 text(x - 36, y + 25, "α", size=13, c=ACC, italic=True),
+                 text(x, 230, label, size=13)]
+        if angle < critical:
+            body.append(text(x + 54, y - 25, "β ≈ 48,6°", "start", 12, HEAT))
+        else:
+            body.append(text(x + 35, y - 13, "β = 90°", "start", 12, HEAT))
+
+    left, right, center_y, core_height, run = 56, 548, 369, 34, 160
+    upper, lower = center_y - core_height / 2, center_y + core_height / 2
+    body += [rect(12, 262, 586, 204, PAPER, GRID, 1, 4),
+             text(28, 290, "B. Światłowód", "start", 18, weight="bold"),
+             rect(left, 327, right - left, 84, FILL, INK, 1.2),
+             rect(left, upper, right - left, core_height, "#E4EDF2", INK, 1.2),
+             text(left, 319, "Płaszcz n = 1,44", "start", 13),
+             text(right, 319, "Rdzeń n = 1,48", "end", 13)]
+    ray = [(left, center_y), (left + run / 2, upper), (left + 1.5 * run, lower),
+           (left + 2.5 * run, upper), (right, upper + (right - left - 2.5 * run) * core_height / run)]
+    for start, end in zip(ray, ray[1:]):
+        body.append(line(*start, *end, ACC, 2.6, arrow=True))
+    body += [line(ray[2][0], lower - 32, ray[2][0], lower + 20, INK, 1, dash="4 4"),
+             text(302, 443, "Kąt padania ≈ 78° > kąt graniczny ≈ 76,6°", size=13)]
+
+    body += [rect(12, 478, 586, 170, PAPER, GRID, 1, 4),
+             text(28, 507, "C. Dwa polaryzatory", "start", 18, weight="bold")]
+    for y, crossed in ((545, False), (608, True)):
+        for x, horizontal in ((196, False), (350, crossed)):
+            body.append(rect(x - 22, y - 20, 44, 40, FILL, INK, 1.3, 2))
+            body.append(line(x - 15, y, x + 15, y, ACC, 2.7) if horizontal
+                        else line(x, y - 15, x, y + 15, ACC, 2.7))
+        body += [line(82, y, 165, y, ACC, 2.4, arrow=True),
+                 line(222, y, 319, y, ACC, 2.4, arrow=True),
+                 text(263, y - 8, "I₁", size=13),
+                 text(378, y - 12, "90°" if crossed else "0°", "start", 12)]
+        if crossed:
+            body.append(text(497, y + 5, "I = 0", size=14, weight="bold"))
+        else:
+            body += [line(380, y, 448, y, ACC, 2.4, arrow=True),
+                     text(497, y + 5, "I = I₁", size=14, weight="bold")]
+    return course_figure_svg("fo02", 660, "Załamanie, światłowód i polaryzacja", body)
+
+
+def f_interference():
+    screen, center_y, pitch = 303, 178, 26
+    body = [rect(12, 12, 586, 332, PAPER, GRID, 1, 4),
+            text(28, 40, "A. Dwie spójne szczeliny", "start", 18, weight="bold"),
+            text(113, 65, "Szczeliny", size=13),
+            text(screen + 5, 65, "Ekran", size=13),
+            text(456, 65, "Profil natężenia", size=13),
+            line(56, center_y, 566, center_y, METAL, 1.1, dash="5 4")]
+    for start, end in ((71, 127), (139, 217), (229, 285)):
+        body.append(line(113, start, 113, end, INK, 3))
+    body += [line(113, 133, screen, center_y - pitch, ACC, 2.6),
+             line(113, 223, screen, center_y - pitch, HEAT, 2.6),
+             text(197, 138, "r₁", size=13, c=ACC, weight="bold"),
+             text(197, 207, "r₂", size=13, c=HEAT, weight="bold"),
+             text(316, center_y - pitch - 7, "P", "start", 13, weight="bold"),
+             text(143, 321, "Δr = r₂ − r₁", size=13),
+             text(444, 321, "I / Iₘₐₓ", size=13)]
+    profile_origin, profile_width = 373, 184
+    curve, stops = [], []
+    for step in range(-52, 53):
+        u = step / 13
+        y = center_y - u * pitch
+        intensity = math.cos(math.pi * u) ** 2
+        curve.append(f"{profile_origin + intensity * profile_width:.1f},{y:.1f}")
+        stops.append(f'<stop offset="{(4 - u) / 8:.5f}" stop-color="{ACC}"'
+                     f' stop-opacity="{1 - intensity:.3f}"/>')
+    body += ['<defs><linearGradient id="screen-light" x2="0%" y2="100%">'
+             + "".join(reversed(stops)) + "</linearGradient></defs>",
+             rect(screen, center_y - 4 * pitch, 12, 8 * pitch, "url(#screen-light)", METAL, 1),
+             f'<circle cx="{screen}" cy="{center_y - pitch}" r="3.2" fill="{INK}"/>',
+             line(profile_origin, 73, profile_origin, 283, INK, 1),
+             line(profile_origin, 294, profile_origin + profile_width + 12, 294, INK, 1.4, arrow=True),
+             text(profile_origin, 313, "0", size=12),
+             text(profile_origin + profile_width, 313, "1", size=12),
+             text(353, center_y + 5, "m = 0", "end", 12),
+             f'<polyline points="{" ".join(curve)}" fill="none" stroke="{ACC}" stroke-width="2.5"/>',
+             text(303, 336, "Idealizacja wąskich szczelin. Geometria po lewej poza skalą.", size=11)]
+
+    body += [rect(12, 356, 586, 260, PAPER, GRID, 1, 4),
+             text(28, 385, "B. Siatka dyfrakcyjna", "start", 18, weight="bold"),
+             text(28, 409, "Przykład: λ/d = 0,40, padanie prostopadłe", "start", 13),
+             line(54, 512, 157, 512, ACC, 2.6, arrow=True),
+             line(164, 435, 164, 589, INK, 2.4, dash="6 3")]
+    # The origin sits in the grating plane, with the positive order above the axis.
+    for order in (-2, -1, 0, 1, 2):
+        angle = math.asin(0.4 * order)
+        dx = 95 * math.cos(angle)
+        dy = 95 * math.sin(angle)
+        body += [line(164, 512, 164 + dx, 512 - dy, ACC, 2.4, arrow=True),
+                 text(177 + dx, 517 - dy, f"m = {order:+d}" if order else "m = 0", "start", 13)]
+    body += [text(390, 487, "d sin θ = mλ", "start", 15),
+             text(390, 514, "|mλ/d| ≤ 1", "start", 14),
+             text(390, 545, "Rząd 3 jest niemożliwy", "start", 12)]
+    return course_figure_svg("fo03", 628, "Interferencja i rzędy siatki dyfrakcyjnej", body)
+
+
 def f_lens_images():
     focal_length, object_height = 12, 4
     scale, origin_x = 8, 240
-    body = ['<title>Soczewka skupiająca. Obraz rzeczywisty i pozorny</title>',
-            '<rect width="610" height="552" fill="#FCFBF8"/>']
+    body = []
 
     for top, distance, title, result in (
         (12, 18, "A. Obraz rzeczywisty", "Odwrócony, wysokość 2× · ekran 36 cm za soczewką"),
@@ -518,11 +678,7 @@ def f_lens_images():
              text(195, 537, "przedłużenie", "start", 13),
              line(355, 532, 383, 532, HEAT, 2.4, arrow=True),
              text(391, 537, "przedmiot lub obraz", "start", 13)]
-    return svg(610, 552, "\n".join(body)).replace('id="ar"', 'id="fo04-arrow"').replace(
-        'url(#ar)', 'url(#fo04-arrow)'
-    ).replace('<pattern id="hatch"', '<pattern id="fo04-hatch"').replace(
-        '<radialGradient id="sphere-grad"', '<radialGradient id="fo04-sphere-grad"'
-    )
+    return course_figure_svg("fo04", 552, "Soczewka skupiająca. Obraz rzeczywisty i pozorny", body)
 
 
 def f_reversibility():
@@ -538,6 +694,9 @@ def f_reversibility():
     return svg(570, 280, "".join(b))
 
 FIGURES = {
+    "fo01-doppler": (f_doppler, "Czoła fal emitowanych przez nieruchome i poruszające się źródła."),
+    "fo02-zalamanie": (f_refraction, "Załamanie, całkowite wewnętrzne odbicie i polaryzacja."),
+    "fo03-interferencja": (f_interference, "Interferencja w układzie dwóch szczelin i rzędy siatki."),
     "fo04-soczewka": (f_lens_images, "Konstrukcja obrazu rzeczywistego i pozornego w soczewce skupiającej."),
     "t3-cylindry": (f_cylinders, "Dwa cylindry z gazem. W cylindrze A tłok przesuwa się w dół, energia przez pracę dopływa do gazu. W cylindrze B tłok przesuwa się w górę, energia odpływa od gazu."),
     "t3-tlok": (lambda: f_piston_area(), "Cylinder z tłokiem o powierzchni S przesuniętym o h. Dodatkowa objętość ΔV = S·h, siła gazu F = p·S skierowana w górę."),

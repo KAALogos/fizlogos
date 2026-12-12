@@ -8,7 +8,7 @@ Poniższe zestawienie uwzględnia pakiet Magnetyzm i planszę o soczewkach. Kurs
 
 ### Obecne ilustracje
 
-Wersja kursu zawiera **89 schematów SVG w teorii, 3 ilustracje SVG w interaktywnym omówieniu pracy gazu, 75 wycinków PNG CKE i 21 autorskich SVG w zadaniach**. Siedem działów (II–VIII) ma też statyczny rysunek w nagłówku (`drawHero` w `src/app.js`). Szkicownik Canvas w zadaniach pozwala wprowadzać odpowiedzi. Interaktywne omówienia topnienia i pracy gazu w Termodynamice zmieniają zaznaczenia oraz objaśnienia po wyborze etapu.
+Wersja kursu zawiera **92 schematy SVG w teorii, 3 ilustracje SVG w interaktywnym omówieniu pracy gazu, 75 wycinków PNG CKE i 21 autorskich SVG w zadaniach**. Siedem działów (II–VIII) ma też statyczny rysunek w nagłówku (`drawHero` w `src/app.js`). Szkicownik Canvas w zadaniach pozwala wprowadzać odpowiedzi. Interaktywne omówienia topnienia i pracy gazu w Termodynamice zmieniają zaznaczenia oraz objaśnienia po wyborze etapu.
 
 | Dział | Schematy lekcji w `src/figures/` | Ilustracje zadań w `src/assets/` |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Wersja kursu zawiera **89 schematów SVG w teorii, 3 ilustracje SVG w interaktyw
 | VII. Elektrostatyka | 13 `e-*` · oddziaływanie i zachowanie ładunku, pole, indukcja, klatka Faradaya, ostrze, dielektryk, ekwipotencjalne, ruch ładunku, praca i kondensator | 7 PNG CKE `e-*` lub `eYYMM-*`, 3 SVG `e01`–`e03` |
 | VIII. Prąd elektryczny | 6 `p-*` · połączenia, mostek Wheatstone’a, charakterystyka źródła, mierniki, dioda i prostownik | 9 PNG CKE `p-*` lub `pYYMM-*` |
 | IX. Magnetyzm | 3 `mg01-*`–`mg03-*` · źródła pola, tory ładunków i ramka silnika, indukcja i transformator | 0 |
-| X. Fale i optyka | 1 `fo04-soczewka` · konstrukcja obrazu rzeczywistego i pozornego w soczewce skupiającej | 0 |
+| X. Fale i optyka | 4 `fo01-*`–`fo04-*` · czoła fal i Doppler, załamanie i polaryzacja, prążki i siatka, konstrukcja obrazów w soczewce | 0 |
 | XI. Fizyka atomowa | 0 | 0 |
 | XII. Fizyka relatywistyczna i jądrowa | 0 | 0 |
 
@@ -29,7 +29,7 @@ Dokładne przypisanie każdego schematu do lekcji jest zapisane w `src/intros.md
 
 ### Obecne animacje i symulacje
 
-Osiem symulacji Canvas stworzył **Antigravity** w commicie `ae1b20b` z 10 grudnia 2026 r. Dwie kolejne opracował **ChatGPT** dla pakietu Magnetyzm. Pliki w `src/modules/` zawierają równania, grafikę dynamiczną SVG i style. Wszystkie dziesięć symulacji jest dostępnych w teorii w trybie nauki. [Dokumentacja Antigravity](HANDOFF_LAYOUT_I_SIMS.md)
+Osiem symulacji Canvas stworzył **Antigravity** w commicie `ae1b20b` z 10 grudnia 2026 r. Dwie kolejne opracował **ChatGPT** dla pakietu Magnetyzm, a **Codex** dodał model interferencji dla dwóch szczelin. Wszystkie jedenaście symulacji jest dostępnych w teorii w trybie nauki. [Dokumentacja Antigravity](HANDOFF_LAYOUT_I_SIMS.md)
 
 | Dział i temat | Istniejąca symulacja |
 | --- | --- |
@@ -43,10 +43,11 @@ Osiem symulacji Canvas stworzył **Antigravity** w commicie `ae1b20b` z 10 grudn
 | VI · 04 | Silnik cieplny i pompa ciepła, przepływy energii i granice sprawności |
 | IX · MG02 | Siła Lorentza, dwa rzuty toru, znak ładunku, indukcja, promień i energia kinetyczna |
 | IX · MG03 | Ruch magnesu wzdłuż osi cewki, wspólne wykresy strumienia i SEM oraz znak prądu |
+| X · FO03 | Interferencja za dwiema szczelinami, długość fali, rozstaw szczelin i odległość ekranu, pomiar różnicy dróg i natężenia |
 
 ### Docelowe ilustracje
 
-Do wykonania pozostało **11 plansz**, po jednej dla każdej lekcji bez schematów w działach I oraz X–XII. Każda plansza może mieć zestaw powiązanych paneli.
+Do wykonania pozostało **8 plansz**, po jednej dla każdej lekcji bez schematów w działach I, XI i XII. Każda plansza może mieć zestaw powiązanych paneli.
 
 [Gotowy prompt dla Nano Banana](PROMPT-NANO-BANANA.txt) obejmuje dwanaście tematów. Pierwsza próba FO04 posłużyła za odniesienie dla dwupanelowego układu. Geometrię promieni i skalę odtworzono z równania cienkiej soczewki w `tools/intro_figures.py`. Następne plansze można wywołać kodem tematu w tym samym czacie.
 
@@ -54,9 +55,6 @@ Do wykonania pozostało **11 plansz**, po jednej dla każdej lekcji bez schemat�
 | --- | --- |
 | W01 · Wielkości, jednostki i wykresy | Te same dane jako tabela, wykres położenia i schemat ruchu. Dwa odcinki o przeciwnych nachyleniach, oznaczone jednostki i zwrot osi. |
 | W02 · Pomiar i niepewność | Układ pomiarowy ze sprężyną oraz wykres wydłużenia z kreskami niepewności i porównaniem z modelem proporcjonalnym. |
-| FO01 · Fale i Doppler | Czoła fal punktowego źródła w spoczynku i ruchu. Zaznaczone długości fali przed źródłem i za nim. |
-| FO02 · Odbicie, załamanie i polaryzacja | Przejście promienia przez granicę ośrodków z normalną, kątem granicznym i przekrojem światłowodu. Obok osie dwóch polaryzatorów. |
-| FO03 · Dyfrakcja i interferencja | Dwie szczeliny, konstrukcja różnicy dróg i odpowiadający jej rozkład natężenia. Osobny panel siatki i rzędów maksimów. |
 | FA01 · Fotony i widmo wodoru | Poziomy energetyczne wodoru i trzy reprezentatywne przejścia, powiązane z liniami widma i zakresem promieniowania. |
 | FA02 · Fotoefekt i fale materii | Schemat fotokomórki, wykres energii kinetycznej od częstotliwości, a w drugim panelu pojedyncze trafienia i gęstość prążków na ekranie. |
 | FJ01 · Względność i energia | Porównanie pomiaru czasu własnego z pomiarem w drugim układzie na modelu zegara świetlnego. Osobny schemat bilansu energii spoczynkowej. |
@@ -68,7 +66,7 @@ W działach II–VIII docelowo zachować użyteczne wykresy, schematy obwodów i
 
 ### Docelowe animacje i symulacje
 
-Proponowany zakres to **20 symulacji w 12 działach**. Dziesięć jest już w kursie. Poniżej wymieniono dziesięć pozostałych. Obsługa i styl istniejących symulacji są wzorcem.
+Proponowany zakres to **20 symulacji w 12 działach**. Jedenaście jest już w kursie. Poniżej wymieniono dziewięć pozostałych. Obsługa i styl istniejących symulacji są wzorcem.
 
 | Temat | Co steruje doświadczeniem i jaki wynik pokazuje |
 | --- | --- |
@@ -77,7 +75,6 @@ Proponowany zakres to **20 symulacji w 12 działach**. Dziesięć jest już w ku
 | D2 · Wahadło i sprężyna | Zmiana długości wahadła, masy lub sztywności sprężyny zależnie od modelu. Ruch, wykres wychylenia i pomiar okresu. |
 | E3 · Ruch ładunku w polu | Zmiana znaku ładunku, natężenia pola i prędkości początkowej. Tor oraz wektory siły i prędkości. |
 | P2 · Źródło pod obciążeniem | Zmiana oporu odbiornika i oporu wewnętrznego. Prąd, napięcie zaciskowe, moce oraz punkt na wykresie `U(I)`. |
-| FO03 · Interferencja | Zmiana długości fali i odległości między szczelinami. Różnica dróg, położenie maksimów i wykres natężenia. |
 | FO04 · Soczewki | Przesuwanie przedmiotu i zmiana ogniskowej. Promienie konstrukcyjne, położenie, orientacja i powiększenie obrazu. |
 | FA02 · Fotoefekt | Zmiana częstotliwości i natężenia światła oraz wybór pracy wyjścia. Próg emisji, względna liczba emitowanych elektronów i maksymalna energia kinetyczna. |
 | FJ01 · Zegar świetlny | Zmiana prędkości układu względem obserwatora. Porównanie drogi impulsu, czasu własnego i czasu w drugim układzie. |

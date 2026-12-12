@@ -133,6 +133,10 @@ Powierzchnia falowa łączy punkty w tej samej fazie. Na wodzie widoczne linie g
 
 W dźwięku prędkości mierz względem ośrodka. Dla radialnego zbliżania i nieruchomego obserwatora f' = f·v/(v − v_s). Przemieszczający się obserwator przy nieruchomym źródle spotyka grzbiety częściej, więc f' = f(v + v_o)/v przy zbliżaniu. Przy oddalaniu zmień odpowiedni znak. Te wzory klasyczne przyjmują stałą prędkość fali względem ośrodka oraz ruch wzdłuż linii źródło–odbiorca.
 
+:::rysunek fo01-doppler
+Czoła fal emitowanych co okres T przez źródło w spoczynku i przez źródło biegnące w prawo. Każdy okrąg ma środek tam, gdzie źródło znajdowało się w chwili emisji. W przykładzie źródło pokonuje w jednym okresie jedną trzecią drogi przebytej przez falę. Odstęp przed źródłem wynosi 2/3 długości fali dla źródła w spoczynku, a za źródłem 4/3. Nieruchomy odbiornik przed źródłem rejestruje w tym modelu dwukrotnie wyższą częstotliwość niż odbiornik z tyłu.
+:::
+
 Dla światła w próżni stosuj względną prędkość źródła i obserwatora. Przy oddalaniu z prędkością radialną u znacznie mniejszą od c przybliżony względny wzrost długości fali wynosi Δλ/λ ≈ u/c. Np. przesunięcie linii o 0,40 nm ku czerwieni przy λ = 400 nm odpowiada u ≈ 0,001c. Dopplerowski pomiar prędkości gwiazd odróżnia się od interpretacji przesunięcia kosmologicznego dalekich galaktyk.
 
 **Przykład.** Źródło 600 Hz jedzie w stronę nieruchomego mikrofonu z 20 m/s. Dla dźwięku o prędkości 340 m/s mikrofon odbierze 600·340/320 Hz ≈ 638 Hz. Przy tej samej prędkości oddalania byłoby 600·340/360 Hz ≈ 567 Hz.
@@ -154,6 +158,10 @@ Całkowite wewnętrzne odbicie występuje dla przejścia od większego n do mnie
 
 W pryzmacie współczynnik załamania zależy od długości fali. W zakresie normalnej dyspersji typowego szkła fiolet odchyla się bardziej niż czerwień. Fala świetlna jest poprzeczna. Kierunek polaryzacji liniowej określa kierunek drgań E. Idealny polaryzator przepuszcza połowę natężenia światła niespolaryzowanego. Po tym pierwszym polaryzatorze analizator pod kątem θ przepuszcza I = I₁ cos²θ. Odbite światło może być częściowo spolaryzowane.
 
+:::rysunek fo02-zalamanie
+Załamanie na granicy szkła i powietrza, prowadzenie światła w rdzeniu i działanie polaryzatorów. Promień ze szkła o n = 1,50 przy padaniu pod kątem 30° wychodzi do powietrza pod kątem 48,6° od normalnej. Przy kącie granicznym 41,8° promień załamany biegnie wzdłuż granicy. W pokazanym światłowodzie kąt padania na granicę rdzenia i płaszcza wynosi 78°, co przekracza tamtejszy kąt graniczny około 76,6°. Dla dwóch idealnych polaryzatorów osie równoległe przepuszczają całe I₁ spod pierwszego polaryzatora, a osie prostopadłe dają I = 0.
+:::
+
 Tęcza główna powstaje, gdy światło słoneczne załamuje się przy wejściu do kropli, odbija wewnątrz i ponownie załamuje przy wyjściu. Dyspersja rozdziela barwy. Błękit nieba wynika z silniejszego rozpraszania krótszych fal w atmosferze, a przy długiej drodze przez powietrze bezpośrednio obserwowane Słońce czerwienieje. Rozpraszanie można uwidocznić, kierując białą wiązkę przez wodę z niewielką ilością mleka i porównując barwę wiązki z boku oraz za naczyniem. To model poglądowy, ponieważ cząstki zawiesiny różnią się od cząsteczek powietrza.
 
 **Próby optyczne.** W bryle z półkolistym przekrojem poprowadź wiązkę przez środek krzywizny, aby na krzywiźnie kąt padania był zerowy. Na płaskiej powierzchni wyznacz wtedy kąt graniczny, obserwując zanik promienia załamanego. Rozszczepienie obserwuj, kierując światło białe przez pryzmat na ekran. Polaryzację możesz wykazać przez obrót dwóch polaryzatorów względem siebie i zapis zmian jasności. Wiązkę lasera kieruj na ekran z dala od oczu.
@@ -174,6 +182,10 @@ W cienkiej warstwie porównujesz także zmiany fazy przy odbiciu. Przy padaniu p
 ### Dwie szczeliny, siatka i pomiar długości fali
 
 Dla padania prostopadłego główne maksima siatki spełniają d sin θ = mλ. d to okres siatki. Jeżeli podano 500 rys/mm, d = (1/500) mm = 2 μm. Dopuszczalne rzędy spełniają |mλ/d| ≤ 1. Na płaskim ekranie oddalonym o L punkt w odległości y od osi odpowiada tan θ = y/L. Dla małych kątów sin θ ≈ tan θ. Przy dużych kątach użyj sin θ = y/√(L² + y²).
+
+:::rysunek fo03-interferencja
+Interferencja za dwiema szczelinami i rzędy siatki dyfrakcyjnej. Drogi r₁ i r₂ zbiegają się na ekranie w punkcie P, gdzie w przykładzie Δr = λ. Jasny prążek w P odpowiada maksimum wykresu natężenia. Profil dwóch wąskich szczelin pokazuje przybliżenie dla małych kątów z pominięciem obwiedni. Przy λ/d = 0,40 siatka daje maksima rzędów 0, ±1 i ±2. Rząd trzeci dawałby wartość |sin θ| = 1,20.
+:::
 
 **Porównanie doświadczeń.** Jedna szczelina daje widoczne ugięcie, a bieg prążków dla dwóch szczelin wynika z różnicy dróg oraz obwiedni pojedynczej szczeliny. Przy siatce ustaw wiązkę prostopadle i mierz równorzędne maksima po obu stronach osi, aby ograniczyć błąd ustalenia środka. Laser daje wiązkę o dużej spójności i małym rozrzucie długości fal. Przy świetle białym boczne rzędy rozdzielają się na barwy.
 

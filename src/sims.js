@@ -1431,6 +1431,148 @@ function mountTorqueSim(root) {
   return { stop: () => {}, redraw: draw };
 }
 
+function mountInterferenceSim(root) {
+  root.innerHTML = `
+    <article class="sim-card">
+      <div class="sim-head">
+        <div>
+          <p class="sim-kicker">Symulacja · Fale i optyka</p>
+          <h3 class="sim-title">Prążki za dwiema szczelinami</h3>
+        </div>
+        <button type="button" class="quiet sim-play" data-reset>Ustawienia początkowe</button>
+      </div>
+      <div class="sim-pane">
+        <div class="sim-pane-head"><strong>Natężenie i obraz na ekranie</strong></div>
+        <canvas class="sim-canvas" role="img" aria-label="Wykres względnego natężenia i jasne prążki na ekranie"></canvas>
+      </div>
+      <div class="sim-controls">
+        <label class="sim-range-wrap">
+          <span>Długość fali <i>λ</i> <b class="mono" data-value="wave" aria-hidden="true"></b></span>
+          <input type="range" min="400" max="700" step="10" value="600" data-param="wave">
+        </label>
+        <label class="sim-range-wrap">
+          <span>Rozstaw szczelin <i>d</i> <b class="mono" data-value="gap" aria-hidden="true"></b></span>
+          <input type="range" min="150" max="450" step="25" value="300" data-param="gap">
+        </label>
+        <label class="sim-range-wrap">
+          <span>Odległość ekranu <i>L</i> <b class="mono" data-value="distance" aria-hidden="true"></b></span>
+          <input type="range" min="0.75" max="1.5" step="0.05" value="1" data-param="distance">
+        </label>
+        <label class="sim-range-wrap">
+          <span>Punkt pomiaru <i>y</i> <b class="mono" data-value="position" aria-hidden="true"></b></span>
+          <input type="range" min="-10" max="10" step="0.1" value="2" data-param="position">
+        </label>
+      </div>
+      <div class="sim-telemetry">
+        <div><span>Różnica dróg <i>Δr</i></span><strong class="mono" data-result="path"></strong></div>
+        <div><span>Różnica dróg / <i>λ</i></span><strong class="mono" data-result="phase"></strong></div>
+        <div><span>Natężenie <i>I</i> / <i>I</i><sub>max</sub></span><strong class="mono" data-result="light"></strong></div>
+        <div><span>Odstęp prążków ≈ <i>Lλ</i> / <i>d</i></span><strong class="mono" data-result="spacing"></strong></div>
+      </div>
+      <p class="sim-hint">Dwie wąskie szczeliny są oświetlone zgodnie w fazie. Wykres pomija obwiednię dyfrakcyjną. Zmień rozstaw szczelin i porównaj odległość między maksimami.</p>
+    </article>`;
+  const canvas = root.querySelector("canvas");
+  const parameters = [...root.querySelectorAll("[data-param]")];
+  const parameterOutputs = [...root.querySelectorAll("[data-value]")];
+  const resultOutputs = [...root.querySelectorAll("[data-result]")];
+  const labels = [[0, "nm"], [0, "µm"], [2, "m"], [1, "mm"]];
+
+  function draw() {
+    const [waveNm, gapUm, distance, positionMm] = parameters.map(input => Number(input.value));
+    const wave = waveNm * 1e-9;
+    const gap = gapUm * 1e-6;
+    const pathDifference = yMm => {
+      const y = yMm * 1e-3;
+      return gap * y / Math.hypot(distance, y);
+    };
+    const intensity = yMm => Math.cos(Math.PI * pathDifference(yMm) / wave) ** 2;
+    const delta = pathDifference(positionMm);
+    const values = [
+      `${fmtPl(delta * 1e9, 1)} nm`,
+      fmtPl(delta / wave, 2),
+      `${fmtPl(100 * intensity(positionMm), 1)}%`,
+      `${fmtPl(1000 * distance * wave / gap, 2)} mm`,
+    ];
+    parameters.forEach((input, index) => {
+      const [decimals, unit] = labels[index];
+      const display = `${fmtPl(input.value, decimals)} ${unit}`;
+      parameterOutputs[index].textContent = display;
+      input.setAttribute("aria-valuetext", display);
+    });
+    resultOutputs.forEach((output, index) => { output.textContent = values[index]; });
+
+    const fitted = fitCanvas(canvas, 215);
+    if (!fitted) return;
+    const { ctx, w, h } = fitted;
+    const p = simPalette();
+    const left = 38, right = w - 24, top = 29, base = 136;
+    const width = right - left;
+    const screenY = 171, screenHeight = 24;
+    const xAt = yMm => left + width * (yMm + 10) / 20;
+    const yAt = relativeIntensity => base - (base - top) * relativeIntensity;
+    ctx.fillStyle = p.surface;
+    ctx.fillRect(0, 0, w, h);
+    drawGrid(ctx, left, top, width, base - top, 4, 2, p);
+    ctx.font = "12px sans-serif";
+    ctx.fillStyle = p.ink;
+    ctx.fillText("I / Imax", left, 17);
+    ctx.textAlign = "right";
+    ctx.fillText("1", left - 7, top + 4);
+    ctx.fillText("0", left - 7, base + 4);
+    ctx.textAlign = "center";
+    for (const tick of [-10, -5, 0, 5, 10]) {
+      ctx.fillText(String(tick), xAt(tick), base + 16);
+    }
+    ctx.fillText("y [mm]", (left + right) / 2, h - 5);
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#132232";
+    ctx.fillRect(left, screenY, width, screenHeight);
+    ctx.fillStyle = "#fff9e6";
+    ctx.strokeStyle = p.cke;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    const samples = Math.ceil(width);
+    for (let column = 0; column <= samples; column++) {
+      const fraction = column / samples;
+      const relativeIntensity = intensity(fraction * 20 - 10);
+      const x = left + fraction * width;
+      const y = yAt(relativeIntensity);
+      if (column === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+      if (column < samples) {
+        ctx.globalAlpha = relativeIntensity;
+        ctx.fillRect(x, screenY, width / samples + 0.3, screenHeight);
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.stroke();
+    const selectedX = xAt(positionMm);
+    const selectedY = yAt(intensity(positionMm));
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = p.heat;
+    ctx.beginPath();
+    ctx.moveTo(selectedX, selectedY);
+    ctx.lineTo(selectedX, screenY - 5);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = p.surface;
+    ctx.beginPath();
+    ctx.arc(selectedX, selectedY, 4, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  for (const input of parameters) input.addEventListener("input", draw);
+  root.querySelector("[data-reset]").addEventListener("click", () => {
+    for (const input of parameters) input.value = input.defaultValue;
+    draw();
+  });
+  const observer = new ResizeObserver(draw);
+  observer.observe(canvas);
+  draw();
+  return { stop: () => observer.disconnect(), redraw: draw };
+}
+
 const SIMS = {
   0: mountMeltingSim,
   1: mountPistonSim,
@@ -1441,7 +1583,8 @@ const SIMS = {
   11: mountRollingSim,
   13: mountKeplerSim,
   [bundles.findIndex(({ code }) => code === "MG02")]: FizMG.mountLorentz,
-  [bundles.findIndex(({ code }) => code === "MG03")]: FizMG.mountInduction
+  [bundles.findIndex(({ code }) => code === "MG03")]: FizMG.mountInduction,
+  [bundles.findIndex(({ code }) => code === "FO03")]: mountInterferenceSim
 };
 
 let currentSimTopic = null;
