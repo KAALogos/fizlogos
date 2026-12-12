@@ -110,8 +110,9 @@ const taskFor = side => bundles[state.topic][side].tasks[selected(side)];
 const canCompare = () => Boolean(bundles[state.topic].cke&&bundles[state.topic].own);
 const coachingFor = side => state.exam?null:[meltingCoaching,workCoaching][state.topic]?.[side]?.[selected(side)]??extraCoaching[`${state.topic}-${side}-${selected(side)}`];
 
-function parseNumber(raw) {
+function parseNumber(raw,acceptPercent=false) {
   const cleaned=String(raw).trim().replace(/\s/g,"").replaceAll(",",".").replaceAll("−","-").replaceAll("×","*").replaceAll("·","*");
+  if(acceptPercent&&cleaned.endsWith("%"))return parseNumber(cleaned.slice(0,-1))/100;
   const literal="[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?";
   const fraction=new RegExp(`^(${literal})/(${literal})$`);
   const power=new RegExp(`^(${literal})\\*10\\^([+-]?\\d+)$`);
@@ -129,7 +130,7 @@ function evaluate(task,answer){
     return {matches,count,score};
   }
   const matches=task.fields.map((field,i)=>task.anyField&&!String(answer.values[i]??"").trim()
-    ?null:matchesExpected(field,parseNumber(answer.values[i])));
+    ?null:matchesExpected(field,parseNumber(answer.values[i],field.acceptPercent)));
   return {matches,count:matches.filter(Boolean).length,score:null};
 }
 
@@ -138,11 +139,14 @@ const matchesExpected=(field,observed)=>field.openRange
   ?observed>field.openRange[0]&&observed<field.openRange[1]
   :near(field,observed,field.expected);
 
-function diagnose(field,n){
+function diagnose(field,n,scale){
   const common=Object.entries(field.common).find(([value])=>near(field,n,Number(value)));
   if(common)return common[1];
-  const scale=(field.scales||[]).find(s=>matchesExpected(field,n/s.factor));
-  if(scale)return `Wartość jest poprawna w ${scale.unit}. Pole wymaga ${field.unit}: ${scale.factor>1?`podziel wynik przez ${scale.factor}`:`pomnóż wynik przez ${Math.round(1/scale.factor)}`}.`;
+  if(scale){
+    if(field.acceptPercent&&scale.unit==="%")return "Zapisz wynik jako ułamek albo dopisz znak %.";
+    const format=field.unit||"ułamka";
+    return `Wartość jest poprawna w ${scale.unit}. Pole wymaga ${format}: ${scale.factor>1?`podziel wynik przez ${scale.factor}`:`pomnóż wynik przez ${Math.round(1/scale.factor)}`}.`;
+  }
   if(field.expected>0&&matchesExpected(field,-n))return "Wartość bezwzględna jest poprawna. Sprawdź znak w równaniu oraz to, jaką wielkość podajesz w tym polu.";
   return "Wynik różni się od klucza. Skorzystaj ze wskazówki i sprawdź zależność oraz jednostkę.";
 }
@@ -385,7 +389,7 @@ function choicesMarkup(task,answer,side){
 function fieldsMarkup(task,answer){
   return task.fields.map((field,i)=>`<label class="number-row"><span>${rich(field.label)}</span>
     <span class="number-box"><input data-value="${i}" value="${esc(answer.values[i])}" autocomplete="off" inputmode="text"
-      placeholder="np. 2,5" spellcheck="false"><span class="unit">${rich(field.unit)}</span></span></label>`).join("");
+      placeholder="${field.acceptPercent?"ułamek lub %":"np. 2,5"}" spellcheck="false"><span class="unit">${rich(field.unit)}</span></span></label>`).join("");
 }
 
 function feedbackMarkup(task,answer,coaching){
@@ -404,9 +408,11 @@ function feedbackMarkup(task,answer,coaching){
   const list=matches.map((ok,i)=>{
     if(ok===null)return "";
     const field=task.fields[i];
-    const n=parseNumber(answer.values[i]);
-    const adjusted=(field.scales||[]).some(scale=>matchesExpected(field,n/scale.factor));
-    const message=ok?"Wynik jest poprawny.":carried[i]?"Twój wynik zgadza się z bilansem, jeśli użyjesz pracy wpisanej w zadaniu 2.2.":!coaching?.probes?.length||adjusted?diagnose(field,n):
+    const raw=answer.values[i];
+    const n=parseNumber(raw,field.acceptPercent);
+    const scale=field.acceptPercent&&String(raw).trimEnd().endsWith("%")
+      ?undefined:field.scales?.find(item=>matchesExpected(field,n/item.factor));
+    const message=ok?"Wynik jest poprawny.":carried[i]?"Twój wynik zgadza się z bilansem, jeśli użyjesz pracy wpisanej w zadaniu 2.2.":!coaching?.probes?.length||scale?diagnose(field,n,scale):
       "Sprawdź jeden krok poniżej. Zacznij od tego, którego nie jesteś pewien.";
     return `<li><strong>${rich(field.label)}</strong> · ${rich(message)}</li>`;
   }).join("");
@@ -671,7 +677,7 @@ $("panels").addEventListener("click",event=>{
       const instruction=task.anyField?"Uzupełnij co najmniej jedno pole odpowiedzi.":"Uzupełnij wszystkie pola odpowiedzi.";
       btn.closest(".panel").querySelector("[data-message]").innerHTML=`<div class="response error">${instruction}</div>`;return;
     }
-    if(task.fields&&entries.some(value=>value&&!Number.isFinite(parseNumber(value)))){
+    if(task.fields&&entries.some((value,i)=>value&&!Number.isFinite(parseNumber(value,task.fields[i].acceptPercent)))){
       btn.closest(".panel").querySelector("[data-message]").innerHTML='<div class="response error">Wpisz liczbę, ułamek lub zapis w postaci 3,36e2. Jednostka jest podana przy polu.</div>';return;
     }
     answer.checked=true;state.attempted[idOf(side)]=true;update({focusSelector:`${prefix}[data-action="check"]`});
