@@ -137,7 +137,7 @@ function evaluate(task,answer){
 const near=(field,observed,target)=>Number.isFinite(observed)&&Math.abs(observed-target)<=field.tol+1e-9;
 const matchesExpected=(field,observed)=>field.openRange
   ?observed>field.openRange[0]&&observed<field.openRange[1]
-  :near(field,observed,field.expected);
+  :near(field,observed,field.expected)||field.acceptedValues?.includes(observed)===true;
 
 function diagnose(field,n,scale){
   const common=Object.entries(field.common).find(([value])=>near(field,n,Number(value)));

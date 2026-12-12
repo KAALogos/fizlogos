@@ -97,8 +97,8 @@ bundles.push(
           "Czas spadania t = √(2h/g) rośnie z wysokością, a h_A < h_B.",
           "Jedyną siłą jest siła grawitacji, więc przyspieszenie jest pionowe."
         ],"Od czego zależy czas spadania w rzucie poziomym?","II.3, II.7, II.16"),
-        openTask("1.2","Prędkość kulki K_B","Oblicz v_{0B} – wartość prędkości początkowej kulki K_B. Zapisz obliczenia.",[num("v_{0B}",1.46,"m/s",{},0.03)],4,
-          "t_A = √(2h_A/g) ≈ 1,01 s, więc K_A przebywa poziomo x_A = 3,0 m/s · 1,01 s ≈ 3,03 m. K_B musi przebyć 4,8 m − 3,03 m ≈ 1,77 m w czasie t_B = √(2h_B/g) ≈ 1,21 s. v_{0B} ≈ 1,77 m / 1,21 s ≈ 1,46 m/s.",
+        openTask("1.2","Prędkość kulki K_B","Oblicz v_{0B} – wartość prędkości początkowej kulki K_B. Zapisz obliczenia.",[{...num("v_{0B}",1.46,"m/s",{},0.03),acceptedValues:[1.5]}],4,
+          "t_A = √(2h_A/g) ≈ 1,01 s, więc K_A przebywa poziomo x_A = 3,0 m/s · 1,01 s ≈ 3,03 m. K_B musi przebyć 4,8 m − 3,03 m ≈ 1,77 m w czasie t_B = √(2h_B/g) ≈ 1,21 s. v_{0B} ≈ 1,77 m / 1,21 s ≈ 1,46 m/s. Po zaokrągleniu do dwóch cyfr znaczących otrzymujemy 1,5 m/s.",
           ["Obliczyłem czasy spadania obu kulek.","Wyznaczyłem zasięg kulki K_A.","Zasięg kulki K_B to d − x_A.","Podzieliłem zasięg K_B przez czas jej lotu."],
           "Punkt P dzieli odległość d na zasięgi obu kulek.","I.7, II.4, II.7, II.16")
       ]
@@ -190,8 +190,8 @@ bundles.push(
       intro:"Do końca nierozciągliwej nici o długości l zamocowano niewielkie ciało B o masie m. Drugi koniec nici jest nieruchomy w punkcie S. Ciało B porusza się po okręgu o środku S w płaszczyźnie pionowej. Działają na nie tylko siła grawitacji F_g i siła reakcji nici F_n. Pomijamy opory ruchu i masę nici, ciało traktujemy jako punkt materialny, układ odniesienia jest inercjalny, a pole grawitacyjne jednorodne.",
       tasks:[
         sketchTask({...openTask("2.1","Środek okręgu","Na rysunku przedstawiono wektory prędkości v_1 i v_2 ciała B w dwóch różnych chwilach. Długość boku kratki odpowiada umownej jednostce odległości. Wyznacz konstrukcyjnie środek S okręgu i podaj długość l promienia w jednostkach kratki. Środek S leży w punkcie kratowym.",[num("l",10,"kratek",{},0.01)],2,
-          "Promień w punkcie ruchu jest prostopadły do prędkości. Proste prostopadłe do v_1 i v_2, poprowadzone przez początki wektorów, przecinają się w punkcie S. Odległość S od obu punktów wynosi 10 kratek.",
-          ["Narysowałem proste prostopadłe do obu wektorów prędkości.","Środek okręgu leży na przecięciu tych prostych."],
+          "Proste prostopadłe do v_1 i v_2, poprowadzone przez początki wektorów, przecinają się w punkcie S. Można też przeciąć jedną z tych prostych z symetralną odcinka łączącego początki wektorów. Odległość S od obu punktów wynosi 10 kratek.",
+          ["Narysowałem dwie proste prostopadłe do prędkości albo jedną taką prostą i symetralną odcinka między początkami wektorów.","Wyznaczyłem S na przecięciu prostych i odczytałem promień równy 10 kratek."],
           "Prędkość w ruchu po okręgu jest styczna do okręgu, a styczna jest prostopadła do promienia.","I.5–I.6, II.11"),extra:"m2605-2r",extraAlt:"Kratka z dwoma wektorami: v_1 poziomy, skierowany w prawo, w górnej części; v_2 skierowany w lewo i w górę, w lewej dolnej części."}),
         pick(quiz("2.2","Siły w najniższym punkcie","Na którym rysunku (A–D) prawidłowo przedstawiono siły działające na ciało B, gdy przechodzi ono przez najniższe położenie?",["Wybierz rysunek"],["B"],1,[
           "W najniższym punkcie wypadkowa F_n − F_g jest siłą dośrodkową skierowaną do S, więc F_n > F_g, a obie siły leżą na pionie."
@@ -240,13 +240,13 @@ bundles.push(
           "h = v_{0}t + gt²/2, czyli 4,905t² + 3,2t − 1,8 = 0. Dodatnie rozwiązanie: t = (−3,2 + √(3,2² + 4·4,905·1,8))/(2·4,905) ≈ 0,36 s.",
           ["Zapisałem równanie drogi w ruchu jednostajnie przyspieszonym z prędkością początkową.","Rozwiązałem równanie kwadratowe i wybrałem dodatni pierwiastek."],
           "To ruch jednostajnie przyspieszony z prędkością początkową skierowaną w dół.","I.4, II.4"),
-        openTask("2.2","Prędkość przed uderzeniem","Wykaż, że wartość prędkości kulki tuż przed pierwszym uderzeniem w podłoże wynosi v_1 ≈ 6,75 m/s.",[num("v_1",6.75,"m/s",{"5.94":"Pominięto energię kinetyczną na wysokości h. Kulka ma tam prędkość v_0."},0.03)],2,
-          "Z zasady zachowania energii: mv_0²/2 + mgh = mv_1²/2, więc v_1 = √(v_0² + 2gh) = √(3,2² + 2·9,81·1,8) m/s ≈ 6,75 m/s.",
-          ["Zapisałem zasadę zachowania energii mechanicznej.","Uwzględniłem energię kinetyczną początkową."],
+        openTask("2.2","Prędkość przed uderzeniem","Wykaż, że wartość prędkości kulki tuż przed pierwszym uderzeniem w podłoże wynosi v_1 ≈ 6,75 m/s.",[{...num("v_1",6.75,"m/s",{"5.94":"Pominięto energię kinetyczną na wysokości h. Kulka ma tam prędkość v_0."},0.03),acceptedValues:[6.7]}],2,
+          "Z zasady zachowania energii: mv_0²/2 + mgh = mv_1²/2, więc v_1 = √(v_0² + 2gh) = √(3,2² + 2·9,81·1,8) m/s ≈ 6,75 m/s. Z zaokrąglonym czasem t ≈ 0,36 s równanie v_1 = v_0 + gt daje około 6,73 m/s. Informator podaje dla tej metody 6,7 m/s po zaokrągleniu.",
+          ["Zastosowałem bilans energii albo równanie v_1 = v_0 + gt z obliczonym czasem.","Uwzględniłem prędkość początkową."],
           "Energia mechaniczna na wysokości h składa się z energii potencjalnej i kinetycznej.","I.4, II.20"),
         openTask("2.3","Siła reakcji podłoża","Oblicz wartość siły reakcji podłoża działającej na kulkę podczas zderzenia. Zapisz obliczenia. Możesz przyjąć v_1 ≈ 6,75 m/s.",[num("F_R",632.4,"N",{"630":"Pominięto siłę grawitacji. Siła wypadkowa to F_R − F_g, więc F_R = mΔv/Δt + mg.","340":"Przyjęto, że kulka się zatrzymuje. Kulka odbija się, więc zmiana prędkości to v_1 + v_2.","47.5":"Odjęto wartości prędkości. Zwroty prędkości przed odbiciem i po nim są przeciwne, więc Δv = v_1 + v_2."},1)],3,
-          "Po zderzeniu zostaje 75% energii: v_2 = v_1·√0,75 ≈ 5,85 m/s. Oś skierowana w górę: m(v_2 + v_1)/Δt = F_R − mg. F_R = 0,25 kg · 12,6 m/s / 0,005 s + 2,45 N ≈ 630 N + 2,45 N ≈ 632 N (klucz CKE podaje 633 N; obie wartości są akceptowane).",
-          ["Wyznaczyłem prędkość po odbiciu z bilansu energii.","Zapisałem II zasadę dynamiki w postaci Δp/Δt = F_R + F_g.","Uwzględniłem zmianę zwrotu prędkości."],
+          "Po zderzeniu zostaje 75% energii, więc v_2 = v_1·√0,75 ≈ 5,85 m/s. Przy osi skierowanej w górę m(v_2 + v_1)/Δt = F_R − mg. Z prędkościami 6,75 m/s i 5,85 m/s otrzymujemy F_R ≈ 632,5 N, czyli około 633 N jak w Informatorze. Użycie niezaokrąglonych prędkości daje około 632,2 N.",
+          ["Wyznaczyłem prędkość po odbiciu z bilansu energii.","Zapisałem II zasadę dynamiki. Dla osi w górę Δp/Δt = F_R − mg.","Uwzględniłem zmianę zwrotu prędkości."],
           "Zmiana pędu uwzględnia zmianę zwrotu prędkości. Na kulkę działają dwie siły.","I.5, II.14, II.20")
       ]
     },
@@ -267,7 +267,7 @@ bundles.push(
     },
     cke4:{
       step:"Informator 3",name:"Zderzenie na poduszce powietrznej",source:"Informator CKE · zadanie 3",...links("INF",20,21),img:"m-inf3",
-      alt:"Diagram położeń widzianych z góry na kratce: ciało A w położeniach A1–A6, ciało B w położeniach B1–B6. A1–A3 leżą na poziomej prostej, B1–B3 pokrywają się z A3; po zderzeniu A odchyla się w dół, a B w górę.",
+      alt:"Diagram położeń widzianych z góry na kratce. A1–A3 leżą na poziomej prostej. B1, B2 i B3 to jeden punkt po prawej stronie A3. Po zderzeniu ciało A porusza się w prawo i w dół, a ciało B w prawo i w górę.",
       intro:"Ciało A o masie 200 g poruszało się na poduszce powietrznej bez oporów ruchu i zderzyło się z początkowo nieruchomym ciałem B. Po zderzeniu oba ciała poruszały się dalej bez oporów, w płaszczyźnie poziomej. Ruch fotografowano z góry w jednakowych odstępach czasu (zdjęcia 1–6) i nałożono zdjęcia na siebie. Położenia ciała A oznaczono A1–A6, a ciała B – B1–B6; zapis B1–B3 oznacza, że te położenia się pokrywały. Ruch odbywa się w układzie inercjalnym.",
       tasks:[
         openTask("3.1","Masa ciała B","Wykaż, że masa ciała B wynosi 250 g. Wykonaj potrzebne pomiary na diagramie i obliczenia.",[num("m_B",250,"g",{"200":"To masa ciała A."},8,[{factor:0.001,unit:"kg"}])],3,
@@ -315,7 +315,7 @@ bundles.push(
           "Nie ma wpływu. Ciśnienie atmosferyczne to 101 300 Pa, a ciśnienie par rtęci 0,16 Pa. Względna różnica wysokości wynosi 0,16/101 300 ≈ 1,6·10⁻⁶: h bez poprawki ≈ 762,3141 mm, z poprawką ≈ 762,3129 mm. Obie wartości do czterech cyfr znaczących dają 762,3 mm.",
           ["Porównałem rząd wielkości obu ciśnień.","Odniosłem poprawkę do liczby cyfr znaczących wyniku."],
           "Porównaj 0,16 Pa z 101 300 Pa. Na której cyfrze znaczącej pojawi się różnica?","I.15"),
-        openTask("24.3","Wysokość słupa rtęci","Ciśnienie atmosferyczne wynosi 1013 hPa, gęstość rtęci 13,55·10³ kg/m³, a g = 9,807 m/s². Oblicz wysokość słupa rtęci. Wynik zaokrąglij do czterech cyfr znaczących. Zapisz obliczenia.",[num("h",762.3,"mm",{"7.623":"Ciśnienie podano w hektopaskalach. Przelicz je na paskale: 1013 hPa = 101 300 Pa."},0.15,[{factor:0.001,unit:"m"},{factor:0.1,unit:"cm"}])],2,
+        openTask("24.3","Wysokość słupa rtęci","Ciśnienie atmosferyczne wynosi 1013 hPa, gęstość rtęci 13,55·10³ kg/m³, a g = 9,807 m/s². Oblicz wysokość słupa rtęci. Wynik zaokrąglij do czterech cyfr znaczących. Zapisz obliczenia.",[num("h",762.3,"mm",{"7.623":"Ciśnienie podano w hektopaskalach. Przelicz je na paskale: 1013 hPa = 101 300 Pa."},0,[{factor:0.001,unit:"m"},{factor:0.1,unit:"cm"}])],2,
           "Ciśnienia na tym samym poziomie rtęci wewnątrz i na zewnątrz rurki są równe: p_at = ρgh + p_pary ≈ ρgh. h = 101 300 Pa / (13 550 kg/m³ · 9,807 m/s²) ≈ 0,7623 m = 762,3 mm.",
           ["Przyrównałem ciśnienia na tym samym poziomie cieczy.","Zastosowałem p = ρgh i przeliczyłem jednostki."],
           "W połączonej nieruchomej cieczy o tej samej gęstości ciśnienie na tym samym poziomie jest jednakowe (warunek równowagi hydrostatycznej).","I.15, II.24")
@@ -347,7 +347,7 @@ Object.assign(bundles.find(b=>b.code==="M1"),{
           "Czas wyznacza ruch pionowy. W poziomie kulka porusza się ruchem jednostajnym.","II.3, II.4, II.7"),
         openTask("1.3","Wznoszenie w rzucie pionowym","W drugiej próbie oblicz czas od wyrzucenia do najwyższego punktu oraz wysokość maksymalną nad podłogą. Wysokość podaj do 0,001 m.",[
           num("t_w",0.5,"s",{"1":"To czas powrotu do wysokości początkowej, a nie czas wznoszenia."},0.005),
-          num("h_max",6.131,"m",{"1.226":"To przyrost wysokości, nie wysokość nad podłogą.","4.905":"To wysokość początkowa; uwzględnij wzniesienie."},0.001)],2,
+          num("h_max",6.131,"m",{"1.226":"To przyrost wysokości, nie wysokość nad podłogą.","4.905":"To wysokość początkowa; uwzględnij wzniesienie."},0)],2,
           "0 = 4,905 − 9,81·t_w, więc t_w = 0,5 s. Δy = 4,905·0,5 − 9,81·0,5²/2 = 1,22625 m. h_max = 4,905 + 1,22625 = 6,13125 m ≈ 6,131 m.",
           [],
           "W najwyższym punkcie składowa pionowa prędkości znika, a wysokość jest sumą wysokości startu i wzniesienia.","II.3, II.4, II.6")
@@ -374,9 +374,9 @@ Object.assign(bundles.find(b=>b.code==="M2"),{
           [],
           "Związek p_x = mv_x pozwala przeliczyć wykres pędu na wykres prędkości.","I.7, II.5, II.6, II.14"),
         sketchTask(openTask("2.3","Równowaga i graniczne tarcie na równi","Oblicz wartość reakcji równi, wartość tarcia statycznego potrzebną do utrzymania wózka oraz maksymalne tarcie statyczne. Podaj wyniki do 0,01 N. Rozstrzygnij, czy wózek może pozostać w spoczynku. Narysuj diagram sił.",[
-          num("F_r",15.7,"N",{"19.62":"To wartość siły grawitacji; reakcja odpowiada jej składowej normalnej."},0.01),
-          num("F_ts",11.77,"N",{"12.56":"To graniczne tarcie, a nie wartość konieczna do równowagi."},0.01),
-          num("F_ts,max",12.56,"N",{"3.92":"Użyto współczynnika tarcia kinetycznego zamiast statycznego."},0.01)],3,
+          num("F_r",15.7,"N",{"19.62":"To wartość siły grawitacji; reakcja odpowiada jej składowej normalnej."},0),
+          num("F_ts",11.77,"N",{"12.56":"To graniczne tarcie, a nie wartość konieczna do równowagi."},0),
+          num("F_ts,max",12.56,"N",{"3.92":"Użyto współczynnika tarcia kinetycznego zamiast statycznego."},0)],3,
           "F_g = 2·9,81 = 19,62 N. F_r = 19,62·0,8 = 15,696 N. Do spoczynku potrzeba F_ts = 19,62·0,6 = 11,772 N w górę równi. F_ts,max = 0,8·15,696 = 12,5568 N. Ponieważ potrzebne tarcie nie przekracza granicy, spoczynek jest możliwy. Na diagramie F_g pionowo w dół, F_r prostopadle od równi, F_ts w górę równi.",
           [],
           "Rozłóż grawitację na dwie składowe. Następnie osobno sprawdź granicę tarcia statycznego.","I.6, II.12, II.13, II.17, II.23"))
@@ -392,21 +392,21 @@ Object.assign(bundles.find(b=>b.code==="M3"),{
     tasks:[
         sketchTask(openTask("3.1","Kinematyka tarczy","Oblicz liczbę obrotów tarczy w ciągu 7 s oraz wartość przyspieszenia dośrodkowego i stycznego punktu na brzegu w chwili 2 s. Przyspieszenia podaj do 0,01 m/s². Narysuj oba wektory przyspieszenia w punkcie P, a następnie ich sumę.",[
           num("liczba obrotów",5,"",{"7":"Cały czas potraktowano jak ruch z końcową prędkością kątową."},0.005),
-          num("a_r",4.93,"m/s²",{"1.57":"To szybkość punktu na brzegu, a nie przyspieszenie dośrodkowe."},0.01),
-          num("a_s",0.79,"m/s²",{"1.57":"To wartość przyspieszenia kątowego; pomnóż ją przez promień."},0.01)],3,
+          num("a_r",4.93,"m/s²",{"1.57":"To szybkość punktu na brzegu, a nie przyspieszenie dośrodkowe."},0),
+          num("a_s",0.79,"m/s²",{"1.57":"To wartość przyspieszenia kątowego; pomnóż ją przez promień."},0)],3,
           "Po 4 s ω = (π/2)·4 = 2π rad/s, a Δφ_1 = (π/2)·4²/2 = 4π rad (2 obroty). Przez 3 s ruchu jednostajnego Δφ_2 = 6π rad (3 obroty). Razem 5. W chwili 2 s ω = π rad/s; a_r = π²·0,5 ≈ 4,9348 m/s², a_s = (π/2)·0,5 ≈ 0,7854 m/s². W P a_r w lewo ku O, a_s w górę zgodnie z ruchem; a jest przekątną równoległoboku.",
           [],
           "Wyznacz kąt obrotu osobno dla obu etapów. W chwili 2 s użyj chwilowej ω, a nie końcowej wartości po 4 s.","I.5, I.6, II.8, II.9, II.11, III.2, III.4")),
         openTask("3.2","Napięcie nici w pionowym okręgu","Oblicz iloraz kwadratów szybkości w najniższym i najwyższym punkcie oraz iloraz wartości napięcia nici w tych punktach. Pierwszy wynik podaj do 0,001.",[
-          num("v_dół²/v_góra²",2.333,"",{"1.333":"To przyrost kwadratu szybkości podzielony przez jego wartość na górze. Uwzględnij wartość początkową."},0.001),
+          num("v_dół²/v_góra²",2.333,"",{"1.333":"To przyrost kwadratu szybkości podzielony przez jego wartość na górze. Uwzględnij wartość początkową."},0),
           num("F_n,dół/F_n,góra",4,"",{"2":"Sprawdź znak grawitacji w równaniu na górze.","2.333":"Stosunek napięć nie jest równy stosunkowi kwadratów szybkości; działa także grawitacja."},0.01)],2,
           "Różnica wysokości = 2l, więc v_dół² = v_góra² + 4gl = 7gl. Stosunek kwadratów szybkości wynosi 7/3 ≈ 2,333. Na dole F_n,dół − mg = 7mg, czyli F_n,dół = 8mg. Na górze F_n,góra + mg = 3mg, czyli F_n,góra = 2mg. Napięcie pozostaje dodatnie; iloraz wynosi 4.",
           [],
           "Zastosuj zachowanie energii między skrajnymi położeniami, następnie zapisz oddzielne równania radialne.","II.9, II.11, II.13, II.20"),
         openTask("3.3","Graniczne napięcie linki","Oblicz największe przyspieszenie kulki podczas pionowego podnoszenia w górę, a w doświadczeniu z wahadłem stożkowym – największą prędkość kątową i odpowiadającą jej częstotliwość. Przyspieszenie i częstotliwość podaj do 0,001 jednostki.",[
-          num("a_max",5.886,"m/s²",{"15.696":"To iloraz dopuszczalnego napięcia i masy. Odejmij przyspieszenie g wynikające z grawitacji."},0.001),
+          num("a_max",5.886,"m/s²",{"15.696":"To iloraz dopuszczalnego napięcia i masy. Odejmij przyspieszenie g wynikające z grawitacji."},0),
           num("ω_max",4,"rad/s",{"16":"Otrzymano kwadrat prędkości kątowej; wyciągnij pierwiastek."},0.005),
-          num("f_max",0.637,"Hz",{"4":"To prędkość kątowa w rad/s, a nie częstotliwość w Hz."},0.001)],3,
+          num("f_max",0.637,"Hz",{"4":"To prędkość kątowa w rad/s, a nie częstotliwość w Hz."},0)],3,
           "Podnoszenie: a_max = 9,81/0,625 − 9,81 = 5,886 m/s². Wahadło: F_n sin θ = mω²l sin θ. Dla θ > 0, ω² = F_n/(ml) = 9,81/(0,625·0,981) = 16 s⁻². Stąd ω_max = 4 rad/s, f_max = 4/(2π) ≈ 0,637 Hz. Równowaga pionowa daje cos θ = mg/F_n = 0,625, a więc rozwiązanie jest wykonalne.",
           [],
           "Porównaj rolę całego napięcia przy podnoszeniu z rolą jego składowej poziomej przy ruchu po okręgu.","II.8, II.9, II.10, II.12, II.13")
@@ -418,7 +418,7 @@ Object.assign(bundles.find(b=>b.code==="M4"),{
   own:{
     name:"Impuls siły, zderzenie wózków i odbicie kulki",source:"fizLOGOS · wiązka M04",img:"m04",
     alt:"Trzy panele. A: wektory prędkości od wspólnego początku: [1; 1] m/s przed i [4; 5] m/s po 0,5 s. B: przed zderzeniem wózek A z prędkością [5; 0] m/s i nieruchomy wózek B; po zderzeniu A z prędkością [1; −2] m/s, B z prędkością [2; 1] m/s. C: kulka rzucona w dół z wysokości 5,095 m, przy podłodze prędkość v_1 w dół i po odbiciu v_2 w górę, czas kontaktu 0,1 s.",
-    intro:"Na poziomym stole bez oporów badano ruch wózków oraz w osobnym doświadczeniu odbicie metalowej kulki. W próbie 1 wózek o masie 2 kg miał przed działaniem stałej siły prędkość [1; 1] m/s, a po 0,5 s prędkość [4; 5] m/s. Siły pionowe równoważą się. W próbie 2 wózek A o masie 2 kg i prędkości [5; 0] m/s zderza się z nieruchomym wózkiem B. Po zderzeniu prędkości to v_A = [1; −2] m/s i v_B = [2; 1] m/s. W próbie 3 kulkę o masie 0,5 kg rzucono pionowo w dół z wysokości 5,095 m z szybkością 0,19 m/s. W czasie odbicia trwającego 0,1 s straciła 36% energii mechanicznej; przyjmij ten sam poziom wysokości bezpośrednio przed i po kontakcie, średnią siłę reakcji podłoża w czasie kontaktu, g = 9,81 m/s². Pomijamy opory i obrót ciał.",
+    intro:"Na poziomym stole bez oporów badano ruch wózków oraz w osobnym doświadczeniu odbicie metalowej kulki. W próbie 1 wózek o masie 2 kg miał przed działaniem stałej siły prędkość [1; 1] m/s, a po 0,5 s prędkość [4; 5] m/s. Siły pionowe równoważą się. W próbie 2 wózek A o masie 2 kg i prędkości [5; 0] m/s zderza się z nieruchomym wózkiem B. Po zderzeniu prędkości to v_A = [1; −2] m/s i v_B = [2; 1] m/s. W próbie 3 kulkę o masie 0,5 kg rzucono pionowo w dół z wysokości 5,095 m z szybkością 0,19 m/s. Odbicie trwało 0,1 s, a energia kinetyczna kulki tuż po odbiciu była o 36% mniejsza niż tuż przed uderzeniem. Przyjmij g = 9,81 m/s². Pomijamy opory i obrót ciał.",
     tasks:[
         openTask("4.1","Składowe i wartość siły wypadkowej","Wyznacz składowe siły wypadkowej i jej wartość podczas pierwszej próby.",[
           num("F_Wx",12,"N",{"16":"Użyto końcowej składowej prędkości zamiast jej zmiany."},0.01),
@@ -437,7 +437,7 @@ Object.assign(bundles.find(b=>b.code==="M4"),{
           num("t_lotu",1,"s",{},0.002),
           num("v_1",10,"m/s",{},0.005),
           num("v_2",8,"m/s",{"6.4":"Energia kinetyczna jest proporcjonalna do kwadratu szybkości, nie do szybkości."},0.005),
-          num("F_R",94.91,"N",{"90":"To wartość siły wypadkowej; uwzględnij także grawitację.","14.91":"Odjęto szybkości, chociaż prędkości mają przeciwne zwroty."},0.01)],4,
+          num("F_R",94.91,"N",{"90":"To wartość siły wypadkowej; uwzględnij także grawitację.","14.91":"Odjęto szybkości, chociaż prędkości mają przeciwne zwroty."},0)],4,
           "5,095 = 0,19t + 4,905t². Dodatni pierwiastek to t = 1 s. v_1 = 0,19 + 9,81·1 = 10 m/s; także v_1² = 0,19² + 2·9,81·5,095 = 100. v_2 = √0,64·10 = 8 m/s. Przy osi w górę Δv_y = 8 − (−10) = 18 m/s. F_R − mg = 0,5·18/0,1 = 90 N; F_R = 90 + 4,905 = 94,905 N ≈ 94,91 N.",
           [],
           "Rozdziel swobodny lot od kontaktu z podłożem. W czasie kontaktu uwzględnij zmianę zwrotu i obie siły.","II.3, II.4, II.13, II.14, II.20")
@@ -454,7 +454,7 @@ Object.assign(bundles.find(b=>b.code==="M5"),{
         openTask("5.1","Zanurzenie i gęstość cieczy","Wyznacz objętość części pływaka zanurzonej w wodzie, gęstość cieczy X oraz wartość siły wyporu działającej na pływak podczas swobodnego pływania. Siłę podaj do 0,001 N.",[
           num("V_zan,w",1.2,"dm³",{"2":"To objętość całkowita pływaka, nie objętość zanurzona."},0.005),
           num("ρ_X",800,"kg/m³",{"1250":"Odwrócono stosunek wypieranych objętości. Pływak wypiera więcej cieczy X niż wody."},0.5),
-          num("F_w",11.772,"N",{"19.62":"To wypór przy pełnym zanurzeniu w wodzie. Pływak pływa swobodnie."},0.001)],3,
+          num("F_w",11.772,"N",{"19.62":"To wypór przy pełnym zanurzeniu w wodzie. Pływak pływa swobodnie."},0)],3,
           "F_w = mg. W wodzie V_zan,w = m/ρ_w = 1,2/1000 = 0,0012 m³ = 1,2 dm³. W cieczy X ρ_X = 1,2/0,0015 = 800 kg/m³. W obu cieczach F_w = 1,2·9,81 = 11,772 N.",
           [],
           "W każdym przypadku siła wyporu równoważy siłę grawitacji. Użyj tylko objętości zanurzonej.","II.13, II.25"),
@@ -465,8 +465,8 @@ Object.assign(bundles.find(b=>b.code==="M5"),{
           [],
           "Prawo Pascala wiąże przyrosty ciśnienia, nie siły. Skorzystaj z pól powierzchni obu tłoków.","II.13, II.24"),
         openTask("5.3","Wysokość słupa cieczy i dokładność wyniku","Oblicz wysokość słupa cieczy, najpierw z uwzględnieniem ciśnienia pary, a potem bez niego. Obie wysokości podaj w milimetrach do czterech cyfr znaczących. Oceń, czy pominięcie ciśnienia pary zmienia wynik przy tej dokładności.",[
-          num("h z poprawką",1000,"mm",{"1":"Podano wynik w metrach, a pole wymaga milimetrów.","1001":"To wynik po pominięciu ciśnienia pary."},0.05),
-          num("h bez poprawki",1001,"mm",{"1000":"W tym polu nie odejmuj ciśnienia pary."},0.05)],2,
+          num("h z poprawką",1000,"mm",{"1":"Podano wynik w metrach, a pole wymaga milimetrów.","1001":"To wynik po pominięciu ciśnienia pary."},0),
+          num("h bez poprawki",1001,"mm",{"1000":"W tym polu nie odejmuj ciśnienia pary."},0)],2,
           "Z poprawką: h = (98 150 − 50)/(10 000·9,81) = 1 m = 1,000·10³ mm. Bez poprawki: h_0 = 98 150/98 100 m ≈ 1,000509684 m = 1000,509684 mm ≈ 1001 mm. Po zaokrągleniu do czterech cyfr znaczących wyniki są różne. W tym przypadku ciśnienia pary nie można pominąć przy wymaganej dokładności.",
           [],
           "Zapisz równowagę ciśnień w obu wariantach, zachowaj dodatkowe cyfry do końca i dopiero wtedy porównaj zaokrąglone wysokości.","I.15, II.24")
