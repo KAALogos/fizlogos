@@ -7,10 +7,21 @@ target = (root / "fizLOGOS-termodynamika.html").as_uri()
 edge = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
 browser_path = environ.get("FIZLOGOS_BROWSER") or (str(edge) if edge.exists() else None)
 shots = environ.get("FIZLOGOS_SHOTS")
+SOURCE_ANSWERS = {
+    ("E1", "cke"): (("A",), ("0,9142",)),
+    ("E1", "cke2"): ((2,),),
+    ("E2", "cke"): (("B", "2"), ("dodatni",)),
+    ("E3", "cke"): ((8,), (63,)),
+    ("E3", "cke2"): (("A", "1"), ("0,089",)),
+    ("E1", "own"): (("-59,93", "-79,91", "99,89"), ("2,997", "3,996", "4,994"), ("3,996",)),
+    ("E2", "own"): (("dodatni", "przyciągają się"), (32, -24), ("ujemny",)),
+    ("E3", "own"): ((5, 13), ("1,25", "2,5"), (9, 20)),
+}
+METHOD_TASKS = {("E2", "cke", "15.2"): 3, ("E2", "own", "2.1"): 2, ("E2", "own", "2.3"): 2}
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=browser_path, headless=True)
-    page = browser.new_page(viewport={"width": 1390, "height": 1024})
+    page = browser.new_page(viewport={"width": 1390, "height": 1024}, offline=True)
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(target + "#elektrostatyka")
@@ -25,12 +36,16 @@ with sync_playwright() as pw:
     assert toc.count() == 3
     if shots: page.screenshot(path=f"{shots}/el-start.png", full_page=True)
     topics = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Elektrostatyka')")
+    regressions = []
     checked = 0
     for t in topics:
+        code = page.evaluate(f"bundles[{t}].code")
         sides = page.evaluate(f"sidesOf(bundles[{t}])")
         for side in sides:
             page.evaluate(f"goTo({t},'{side}',{{scroll:false}})")
             n = page.evaluate(f"bundles[{t}]['{side}'].tasks.length")
+            answers = SOURCE_ANSWERS[code, side]
+            assert len(answers) == n
             info = page.locator(f'#part-tabs [data-part="{side}"] small').inner_text()
             assert info == f"0/{n} sprawdzone", info
             for j in range(n):
@@ -38,30 +53,39 @@ with sync_playwright() as pw:
                 task = page.evaluate(f"bundles[{t}]['{side}'].tasks[{j}]")
                 panel = page.locator(f'.panel[data-side="{side}"]')
                 if task.get("correct"):
-                    for i, ch in enumerate(task["correct"]):
+                    for i, ch in enumerate(answers[j]):
                         panel.locator(f'input[name="{side}-{i}"][value="{ch}"]').check()
-                elif task["fields"]:
-                    for i, f in enumerate(task["fields"]):
-                        panel.locator(f'[data-value="{i}"]').fill(str(f["expected"]).replace(".", ","))
                 else:
-                    panel.locator("[data-note]").fill("Opis rozwiązania.")
-                if task.get("drawing"):
+                    assert len(answers[j]) == len(task["fields"])
+                    for i, value in enumerate(answers[j]):
+                        panel.locator(f'[data-value="{i}"]').fill(str(value))
+                case = (code, side, task["id"])
+                if case in {("E1", "cke2", "6"), ("E3", "cke", "9.1"), ("E1", "own", "1.1"),
+                            ("E1", "own", "1.3"), ("E3", "own", "3.1")}:
                     assert panel.locator(".sketch canvas").count() == 1
+                    if panel.locator("[data-method]").count() == 0:
+                        regressions.append(f"Brak kryteriów szkicu w {case}")
                 panel.locator('[data-action="check"]').click()
                 msg = panel.locator("[data-message]").inner_text()
-                if task.get("correct"):
+                criteria = METHOD_TASKS.get(case)
+                if criteria:
+                    k = len(answers[j])
+                    if (f"{k}/{k} poprawnych wskazań" not in msg or "pkt" in msg
+                        or panel.locator("[data-note]").count() != 1
+                        or panel.locator("[data-method]").count() != criteria):
+                        regressions.append(f"Punktacja lub brak kryteriów uzasadnienia w {case}: {msg}")
+                elif task.get("correct"):
                     assert f"{task['max']}/{task['max']} pkt" in msg, (t, side, j, msg)
-                elif task["fields"]:
-                    k = len(task["fields"])
-                    assert f"{k}/{k} poprawnych" in msg, (t, side, j, msg)
                 else:
-                    assert "Uzasadnienie zapisane" in msg, msg
+                    k = len(answers[j])
+                    assert f"{k}/{k} poprawnych" in msg, (t, side, j, msg)
                 assert "^{" not in page.locator("main").text_content(), (t, side, j)
                 checked += 1
             if shots:
                 page.evaluate(f"state.tabs['{t}-{side}']=0;update()")
                 page.screenshot(path=f"{shots}/el-{t}-{side}.png", full_page=True)
     assert checked == total, checked
+    assert not regressions, "\n".join(regressions)
     assert page.locator("#progress").inner_text() == f"{total} / {total} oddanych"
     # typowe błędy i rysunki
     for t, side, j, i, val, frag in ((18,'cke',1,0,"1,914","odjąć"),(18,'cke2',0,0,"0,5","a√2/2"),(20,'cke',1,0,"104","0,6"),(20,'cke2',1,0,"0,126","pole pod wykresem"),
@@ -101,7 +125,7 @@ with sync_playwright() as pw:
     page.evaluate("goTo(18,'cke',{scroll:false})")
     page.reload(); page.locator("#part-tabs button").first.wait_for()
     assert page.locator("#progress").inner_text() == f"{total} / {total} oddanych"
-    mobile = browser.new_page(viewport={"width": 390, "height": 839})
+    mobile = browser.new_page(viewport={"width": 390, "height": 839}, offline=True)
     mobile.goto(target + "#elektrostatyka"); mobile.locator("#part-tabs button").first.wait_for()
     if shots: mobile.screenshot(path=f"{shots}/el-mobile.png", full_page=True)
     assert not errors, errors
