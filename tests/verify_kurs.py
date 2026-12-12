@@ -174,11 +174,15 @@ with sync_playwright() as pw:
     """)
     assert counts == [39, 39, 282, 117], counts
 
-    optics_figures = {
+    theory_figures = {
+        "W01": "Ten sam ruch przedstawiony",
+        "W02": "Pomiar wydłużenia sprężyny",
         "FO01": "Czoła fal emitowanych",
         "FO02": "Załamanie na granicy",
         "FO03": "Interferencja za dwiema szczelinami",
         "FO04": "Dwa układy z soczewką",
+        "FA01": "Poziomy wodoru od",
+        "FA02": "Fotoemisja z katody",
     }
     for code, expected in OWN.items():
         topic = page.evaluate("code => bundles.findIndex(bundle => bundle.code === code)", code)
@@ -190,8 +194,8 @@ with sync_playwright() as pw:
         assert page.evaluate("topic => intros[topic].title", topic) == title
         assert intro.locator("h4").count() >= 2
         assert "^{" not in intro.inner_text()
-        if code in optics_figures:
-            figure = intro.get_by_role("img", name=optics_figures[code], exact=False)
+        if code in theory_figures:
+            figure = intro.get_by_role("img", name=theory_figures[code], exact=False)
             assert figure.is_visible()
             assert figure.evaluate("node => node.localName") == "svg"
         if code == "FO03":

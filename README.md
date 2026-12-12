@@ -8,11 +8,11 @@ Poniższe zestawienie uwzględnia pakiet Magnetyzm i planszę o soczewkach. Kurs
 
 ### Obecne ilustracje
 
-Wersja kursu zawiera **92 schematy SVG w teorii, 3 ilustracje SVG w interaktywnym omówieniu pracy gazu, 75 wycinków PNG CKE i 21 autorskich SVG w zadaniach**. Siedem działów (II–VIII) ma też statyczny rysunek w nagłówku (`drawHero` w `src/app.js`). Szkicownik Canvas w zadaniach pozwala wprowadzać odpowiedzi. Interaktywne omówienia topnienia i pracy gazu w Termodynamice zmieniają zaznaczenia oraz objaśnienia po wyborze etapu.
+Wersja kursu zawiera **96 schematów SVG w teorii, 3 ilustracje SVG w interaktywnym omówieniu pracy gazu, 75 wycinków PNG CKE i 21 autorskich SVG w zadaniach**. Siedem działów (II–VIII) ma też statyczny rysunek w nagłówku (`drawHero` w `src/app.js`). Szkicownik Canvas w zadaniach pozwala wprowadzać odpowiedzi. Interaktywne omówienia topnienia i pracy gazu w Termodynamice zmieniają zaznaczenia oraz objaśnienia po wyborze etapu.
 
 | Dział | Schematy lekcji w `src/figures/` | Ilustracje zadań w `src/assets/` |
 | --- | --- | --- |
-| I. Metody i pomiary | 0 | 0 |
+| I. Metody i pomiary | 2 `w01-*` i `w02-*` · wykres, tabela i przebieg ruchu, pomiar wydłużenia i porównanie z modelem | 0 |
 | II. Mechanika | 17 `mech-*` · tor i przemieszczenie, przyspieszenie, rzut, siły, równia, ruch po okręgu, pęd i zderzenia, naczynia połączone, prasa, wypór i barometr | 19 PNG CKE `m-*` lub `mYYMM-*`, 5 SVG `m01`–`m05` |
 | III. Bryła sztywna | 7 `b-*` · środek masy, klucz, para sił, tarcza, nawijanie, punkty i napęd toczącego się koła | 10 PNG CKE `b-*` lub `bYYMM-*`, 3 SVG `b01`–`b03` |
 | IV. Grawitacja | 11 `g-*` · siła i pole, orbity i energia, geostacjonarność, moment pędu, skala przestrzeni, prawo Hubble’a i widmo | 14 PNG CKE `g-*` lub `gYYMM-*`, 3 SVG `g01`–`g03` |
@@ -22,7 +22,7 @@ Wersja kursu zawiera **92 schematy SVG w teorii, 3 ilustracje SVG w interaktywny
 | VIII. Prąd elektryczny | 6 `p-*` · połączenia, mostek Wheatstone’a, charakterystyka źródła, mierniki, dioda i prostownik | 9 PNG CKE `p-*` lub `pYYMM-*` |
 | IX. Magnetyzm | 3 `mg01-*`–`mg03-*` · źródła pola, tory ładunków i ramka silnika, indukcja i transformator | 0 |
 | X. Fale i optyka | 4 `fo01-*`–`fo04-*` · czoła fal i Doppler, załamanie i polaryzacja, prążki i siatka, konstrukcja obrazów w soczewce | 0 |
-| XI. Fizyka atomowa | 0 | 0 |
+| XI. Fizyka atomowa | 2 `fa01-*` i `fa02-*` · poziomy wodoru, widmo Balmera, próg fotoemisji i interferencja elektronów | 0 |
 | XII. Fizyka relatywistyczna i jądrowa | 0 | 0 |
 
 Dokładne przypisanie każdego schematu do lekcji jest zapisane w `src/intros.md` lub `src/intros_kurs.md` jako `:::rysunek nazwa`. W plikach `src/tasks*.js` pole `img` wskazuje ilustrację wiązki, a `extra` ilustrację podzadania. Są tam także opisy i odsyłacze do arkuszy. `src/figures/` zawiera SVG do teorii, a `src/assets/` zasoby używane w zadaniach. Litery `YYMM` oznaczają rok i miesiąc arkusza.
@@ -47,16 +47,12 @@ Osiem symulacji Canvas stworzył **Antigravity** w commicie `ae1b20b` z 10 grudn
 
 ### Docelowe ilustracje
 
-Do wykonania pozostało **8 plansz**, po jednej dla każdej lekcji bez schematów w działach I, XI i XII. Każda plansza może mieć zestaw powiązanych paneli.
+Do wykonania pozostały **4 plansze**, po jednej dla każdej lekcji bez schematu w dziale XII. Każda plansza może mieć zestaw powiązanych paneli.
 
 [Gotowy prompt dla Nano Banana](PROMPT-NANO-BANANA.txt) obejmuje dwanaście tematów. Pierwsza próba FO04 posłużyła za odniesienie dla dwupanelowego układu. Geometrię promieni i skalę odtworzono z równania cienkiej soczewki w `tools/intro_figures.py`. Następne plansze można wywołać kodem tematu w tym samym czacie.
 
 | Temat | Plansza do wykonania |
 | --- | --- |
-| W01 · Wielkości, jednostki i wykresy | Te same dane jako tabela, wykres położenia i schemat ruchu. Dwa odcinki o przeciwnych nachyleniach, oznaczone jednostki i zwrot osi. |
-| W02 · Pomiar i niepewność | Układ pomiarowy ze sprężyną oraz wykres wydłużenia z kreskami niepewności i porównaniem z modelem proporcjonalnym. |
-| FA01 · Fotony i widmo wodoru | Poziomy energetyczne wodoru i trzy reprezentatywne przejścia, powiązane z liniami widma i zakresem promieniowania. |
-| FA02 · Fotoefekt i fale materii | Schemat fotokomórki, wykres energii kinetycznej od częstotliwości, a w drugim panelu pojedyncze trafienia i gęstość prążków na ekranie. |
 | FJ01 · Względność i energia | Porównanie pomiaru czasu własnego z pomiarem w drugim układzie na modelu zegara świetlnego. Osobny schemat bilansu energii spoczynkowej. |
 | FJ02 · Nuklidy i energia wiązania | Zapis nuklidu, bilans A i Z w rozpadach α i β oraz osobno emisja γ. Obok krzywa energii wiązania na nukleon. |
 | FJ03 · Promieniotwórczość i datowanie | Krzywa zaniku liczby jąder z kolejnymi okresami połowicznymi i przykład graficznego odczytu wieku z pozostałej frakcji. |

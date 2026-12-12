@@ -442,6 +442,94 @@ def course_figure_svg(code, height, title, body):
                   svg(610, height, "\n".join(content)))
 
 
+def f_motion_data():
+    times = (1, 3, 5, 7, 9)
+    positions = (2, 8, 14, 10, 6)
+    axis = Axes(71, 231, 470, 160, (0, 10), (0, 16))
+    body = [rect(12, 12, 586, 258, PAPER, GRID, 1, 4),
+            text(28, 40, "A. Położenie w funkcji czasu", "start", 18, weight="bold"),
+            axis.draw([1, 3, 5, 7, 9], [0, 4, 8, 12, 16], "", "x [m]"),
+            text(568, 253, "t [s]", "end", 12)]
+    points = [axis.p(t, x) for t, x in zip(times, positions)]
+    body += [line(*points[0], *points[2], ACC, 2.8),
+             line(*points[2], *points[-1], HEAT, 2.8),
+             text(195, 115, "+3 m/s", size=13, c=ACC, weight="bold"),
+             text(435, 104, "−2 m/s", size=13, c=HEAT, weight="bold")]
+    for x, y in points:
+        body.append(f'<circle cx="{x}" cy="{y}" r="4" fill="{PAPER}" stroke="{INK}" stroke-width="1.5"/>')
+
+    body += [rect(12, 282, 586, 142, PAPER, GRID, 1, 4),
+             text(28, 310, "B. Dane z wykresu", "start", 18, weight="bold"),
+             line(31, 371, 575, 371, GRID, 1.2),
+             text(36, 355, "t [s]", "start", 13, weight="bold"),
+             text(36, 398, "x [m]", "start", 13, weight="bold")]
+    for index, (t, x) in enumerate(zip(times, positions)):
+        column = 168 + index * 92
+        body += [text(column, 355, str(t), size=14), text(column, 398, str(x), size=14)]
+
+    body += [rect(12, 436, 586, 151, PAPER, GRID, 1, 4),
+             text(28, 464, "C. Zwrot ruchu na osi położenia", "start", 18, weight="bold")]
+    axis = Axes(70, 548, 470, 1, (0, 16), (0, 1))
+    body += [line(70, 548, 555, 548, INK, 1.5, arrow=True),
+             text(570, 572, "x [m]", "end", 12)]
+    start, turn, end = [axis.p(value, 0)[0] for value in (positions[0], positions[2], positions[-1])]
+    body += [line(start, 497, turn, 497, ACC, 2.8, arrow=True),
+             line(turn, 525, end, 525, HEAT, 2.8, arrow=True)]
+    for x, label in ((start, "2"), (end, "6"), (turn, "14")):
+        body += [line(x, 541, x, 554, INK, 1.3), text(x, 572, label, size=13)]
+    return course_figure_svg("w01", 599, "Dane tego samego ruchu na wykresie, w tabeli i na osi", body)
+
+
+def f_spring_measurements():
+    body = [rect(12, 12, 586, 238, PAPER, GRID, 1, 4),
+            text(28, 40, "A. Pomiar wydłużenia sprężyny", "start", 18, weight="bold"),
+            line(116, 72, 299, 72, INK, 3),
+            line(116, 72, 116, 216, INK, 3),
+            line(86, 216, 145, 216, INK, 3),
+            line(265, 72, 265, 84, INK, 1.7),
+            rect(331, 84, 27, 128, FILL, INK, 1.2)]
+    spring = ["265,84", "265,92"]
+    for turn in range(13):
+        x = 252 if turn % 2 == 0 else 278
+        spring.append(f"{x},{95 + turn * 6}")
+    spring += ["265,176", "265,185"]
+    body += [f'<polyline points="{" ".join(spring)}" fill="none" stroke="{ACC}" stroke-width="2.4"/>',
+             rect(243, 185, 44, 28, "#E4EDF2", INK, 1.4, 2),
+             line(287, 185, 355, 185, HEAT, 1.7),
+             line(252, 131, 355, 131, METAL, 1.3, dash="5 4")]
+    for index in range(13):
+        y = 86 + index * 9
+        body.append(line(332, y, 343 if index % 3 == 0 else 338, y, INK, 1))
+    body += [text(370, 135, "odczyt bez obciążenia", "start", 12),
+             text(370, 189, "odczyt z obciążeniem", "start", 12, HEAT),
+             text(184, 203, "obciążnik", size=12),
+             line(224, 199, 240, 199, INK, 1.4, arrow=True),
+             text(304, 235, "Wydłużenie to różnica dwóch odczytów.", size=12)]
+
+    axis = Axes(75, 521, 469, 183, (0, 2.2), (0, 4.5))
+    body += [rect(12, 262, 586, 333, PAPER, GRID, 1, 4),
+             text(28, 290, "B. Wyniki i model proporcjonalny", "start", 18, weight="bold"),
+             axis.draw([0, 0.5, 1, 1.5, 2], [0, 1, 2, 3, 4], "", "Δl [cm]"),
+             line(*axis.p(0, 0), *axis.p(2.15, 4.3), ACC, 2.2),
+             text(562, 542, "F [N]", "end", 12)]
+    uncertainty = 0.10
+    for force, extension in ((0.5, 1.04), (1.0, 1.93), (1.5, 3.06), (2.0, 4.02)):
+        x, y = axis.p(force, extension)
+        _, low = axis.p(force, extension - uncertainty)
+        _, high = axis.p(force, extension + uncertainty)
+        body += [line(x, low, x, high, HEAT, 1.9),
+                 line(x - 5, low, x + 5, low, HEAT, 1.6),
+                 line(x - 5, high, x + 5, high, HEAT, 1.6),
+                 f'<circle cx="{x}" cy="{y}" r="3" fill="{HEAT}"/>']
+    body += [line(36, 567, 53, 567, ACC, 2.2),
+             text(60, 571, "model 2,00 cm/N", "start", 12),
+             line(339, 559, 339, 574, HEAT, 1.8),
+             line(335, 559, 343, 559, HEAT, 1.4),
+             line(335, 574, 343, 574, HEAT, 1.4),
+             text(350, 571, "niepewność ±0,10 cm", "start", 12)]
+    return course_figure_svg("w02", 607, "Pomiar wydłużenia i porównanie z modelem sprężyny", body)
+
+
 def f_doppler():
     center_x, wave_step = 322, 27
     body = []
@@ -681,6 +769,101 @@ def f_lens_images():
     return course_figure_svg("fo04", 552, "Soczewka skupiająca. Obraz rzeczywisty i pozorny", body)
 
 
+def f_hydrogen_spectrum():
+    energies = {n: -13.6 / n ** 2 for n in range(2, 6)}
+    transitions = [(3, 232, "#B62D31", "#F56164"),
+                   (4, 313, "#08798D", "#62D4E1"),
+                   (5, 394, "#6243A1", "#AB87FB")]
+    axis = Axes(71, 296, 485, 222, (0, 1), (-4, 0))
+    body = [rect(12, 12, 586, 310, PAPER, GRID, 1, 4),
+            text(28, 40, "A. Poziomy energetyczne wodoru", "start", 18, weight="bold"),
+            line(71, 296, 71, 61, INK, 1.6, arrow=True),
+            text(82, 65, "E [eV]", "start", 13)]
+    for energy in (0, -1, -2, -3, -4):
+        x, y = axis.p(0, energy)
+        body += [line(x, y, x + 485, y, GRID, 1, dash="4 4"),
+                 text(x - 9, y + 4, fmt(energy), "end", 12)]
+    body += [line(124, 74, 438, 74, METAL, 1.4, dash="6 4"),
+             text(449, 78, "próg jonizacji", "start", 13)]
+    for n, energy in energies.items():
+        _, y = axis.p(0, energy)
+        body += [line(124, y, 438, y, INK, 1.6),
+                 text(449, y + 4, f"n = {n}", "start", 13)]
+    _, final_y = axis.p(0, energies[2])
+    for n, x, color, _ in transitions:
+        _, y = axis.p(0, energies[n])
+        body.append(line(x, y + 2, x, final_y - 2, color, 3, arrow=True))
+    body.append(text(125, 311, "Zakres osi od −4 eV. Stan podstawowy ma E = −13,6 eV.", "start", 11))
+
+    left, right, base = 62, 544, 470
+    axis = Axes(left, base, right - left, 60, (400, 700), (0, 1))
+    body += [rect(12, 334, 586, 188, PAPER, GRID, 1, 4),
+             text(28, 362, "B. Trzy linie serii Balmera", "start", 18, weight="bold"),
+             rect(left, 415, right - left, 38, "#171923", "none", 0, 2),
+             line(left, base, right + 13, base, INK, 1.5, arrow=True),
+             text(566, 507, "λ [nm]", "end", 12)]
+    for tick in range(400, 701, 50):
+        x, _ = axis.p(tick, 0)
+        body += [line(x, base - 4, x, base + 4, INK, 1.2), text(x, base + 22, str(tick), size=12)]
+    for n, _, color, spectrum_color in transitions:
+        wavelength = 1240 / (energies[n] - energies[2])
+        x, _ = axis.p(wavelength, 0)
+        body += [line(x, 415, x, 453, spectrum_color, 4),
+                 text(x, 390, f"{n} → 2", size=13, c=color, weight="bold"),
+                 text(x, 407, f"{wavelength:.0f} nm", size=11, c=color)]
+    return course_figure_svg("fa01", 534, "Wodór. Poziomy energetyczne i widmo Balmera", body)
+
+
+def f_photoelectric():
+    body = [rect(12, 12, 586, 199, PAPER, GRID, 1, 4),
+            text(28, 40, "A. Emisja w fotokomórce", "start", 18, weight="bold"),
+            rect(172, 65, 346, 91, "#E4EDF2", INK, 1.4, 36),
+            text(344, 83, "próżnia", size=11),
+            line(238, 95, 238, 143, INK, 4),
+            line(465, 95, 465, 143, INK, 4),
+            line(60, 75, 235, 109, HEAT, 2.8, arrow=True),
+            text(119, 68, "foton hf", size=13, c=HEAT, italic=True),
+            line(242, 119, 445, 119, ACC, 2.8, arrow=True),
+            text(352, 109, "elektron", size=13, c=ACC),
+            line(238, 143, 238, 166, INK, 1.3),
+            line(465, 143, 465, 166, INK, 1.3),
+            text(238, 187, "oświetlona katoda", size=13),
+            text(465, 187, "anoda", size=13)]
+
+    body += [rect(12, 223, 586, 254, PAPER, GRID, 1, 4),
+             text(28, 251, "B. Energia kinetyczna fotoelektronów", "start", 18, weight="bold"),
+             text(330, 300, "Praca wyjścia W = 2,20 eV", "start", 12)]
+    axis = Axes(77, 419, 452, 117, (0, 10), (0, 2))
+    body += [axis.draw([0, 2, 4, 6, 8, 10], [0, 1, 2], "", "E_{k,max} [eV]"),
+             text(548, 457, "f [10¹⁴ Hz]", "end", 12)]
+    h, work = 0.41356677, 2.20
+    threshold = work / h
+    x0, y0 = axis.p(threshold, 0)
+    x1, y1 = axis.p(10, h * 10 - work)
+    body += [line(x0, y0, x1, y1, ACC, 2.8),
+             f'<circle cx="{x0:.1f}" cy="{y0:.1f}" r="3.8" fill="{ACC}"/>',
+             text(x0, 458, f"próg ≈ {fmt(round(threshold, 2))}", size=12, c=ACC),
+             text(167, 368, "Brak emisji", size=12, c=HEAT)]
+
+    body += [rect(12, 489, 586, 220, PAPER, GRID, 1, 4),
+             text(28, 517, "C. Pojedyncze trafienia elektronów", "start", 18, weight="bold"),
+             rect(55, 539, 500, 94, "#E4EDF2", METAL, 1.2),
+             text(55, 691, "Gęstość trafień rośnie w położeniach maksimów interferencji.", "start", 12)]
+    rng = random.Random(72)
+    count = 0
+    while count < 280:
+        x = rng.random()
+        if rng.random() <= math.cos(5 * math.pi * x) ** 2:
+            y = rng.uniform(543, 629)
+            body.append(f'<circle cx="{58 + x * 494:.2f}" cy="{y:.2f}" r="1.25" fill="{ACC}"/>')
+            count += 1
+    for maximum in range(6):
+        x = 58 + maximum * 494 / 5
+        body.append(line(x, 636, x, 650, ACC, 1.6))
+    body.append(text(305, 668, "położenia maksimów modelu", size=11, c=ACC))
+    return course_figure_svg("fa02", 721, "Fotoefekt zewnętrzny i interferencja elektronów", body)
+
+
 def f_reversibility():
     b = [cylinder(60, 40, 110, 170, 100, seed=8, label="bez tarcia, powoli"),
          line(115, 92, 115, 70, ACC, 2, arrow=True), line(115, 120, 115, 142, ACC, 2, arrow=True),
@@ -694,10 +877,14 @@ def f_reversibility():
     return svg(570, 280, "".join(b))
 
 FIGURES = {
+    "w01-ruch-z-danych": (f_motion_data, "Wykres, tabela oraz tor tego samego ruchu."),
+    "w02-pomiar-sprezyny": (f_spring_measurements, "Wydłużenie sprężyny i niepewność pomiarowa."),
     "fo01-doppler": (f_doppler, "Czoła fal emitowanych przez nieruchome i poruszające się źródła."),
     "fo02-zalamanie": (f_refraction, "Załamanie, całkowite wewnętrzne odbicie i polaryzacja."),
     "fo03-interferencja": (f_interference, "Interferencja w układzie dwóch szczelin i rzędy siatki."),
     "fo04-soczewka": (f_lens_images, "Konstrukcja obrazu rzeczywistego i pozornego w soczewce skupiającej."),
+    "fa01-widmo-wodoru": (f_hydrogen_spectrum, "Poziomy wodoru i trzy widzialne linie Balmera."),
+    "fa02-fotoefekt": (f_photoelectric, "Fotokomórka, próg fotoemisji i rozkład trafień elektronów."),
     "t3-cylindry": (f_cylinders, "Dwa cylindry z gazem. W cylindrze A tłok przesuwa się w dół, energia przez pracę dopływa do gazu. W cylindrze B tłok przesuwa się w górę, energia odpływa od gazu."),
     "t3-tlok": (lambda: f_piston_area(), "Cylinder z tłokiem o powierzchni S przesuniętym o h. Dodatkowa objętość ΔV = S·h, siła gazu F = p·S skierowana w górę."),
     "t3-pole": (f_pv_curve, "Wykres p(V): krzywa od X (2 dm³; 150 kPa) do Y (4 dm³; 75 kPa), kierunek od Y do X. Obszar pod krzywą przybliżony wąskimi prostokątami."),
