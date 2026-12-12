@@ -25,7 +25,7 @@ Wersja kursu zawiera **88 schematów SVG w teorii, 3 ilustracje SVG w interaktyw
 | XI. Fizyka atomowa | 0 | 0 |
 | XII. Fizyka relatywistyczna i jądrowa | 0 | 0 |
 
-Dokładne przypisanie każdego schematu do lekcji jest zapisane w `src/intros.md` jako `:::rysunek nazwa`. W plikach `src/tasks*.js` pole `img` wskazuje ilustrację wiązki, a `extra` ilustrację podzadania. Są tam także opisy i odsyłacze do arkuszy. `src/figures/` zawiera SVG do teorii, a `src/assets/` zasoby używane w zadaniach. Litery `YYMM` oznaczają rok i miesiąc arkusza.
+Dokładne przypisanie każdego schematu do lekcji jest zapisane w `src/intros.md` lub `src/intros_kurs.md` jako `:::rysunek nazwa`. W plikach `src/tasks*.js` pole `img` wskazuje ilustrację wiązki, a `extra` ilustrację podzadania. Są tam także opisy i odsyłacze do arkuszy. `src/figures/` zawiera SVG do teorii, a `src/assets/` zasoby używane w zadaniach. Litery `YYMM` oznaczają rok i miesiąc arkusza.
 
 ### Obecne animacje i symulacje
 
@@ -47,6 +47,8 @@ Osiem symulacji Canvas stworzył **Antigravity** w commicie `ae1b20b` z 10 grudn
 ### Docelowe ilustracje
 
 Do wykonania pozostało **12 plansz**, po jednej dla każdej lekcji bez schematów w działach I oraz X–XII. Każda plansza może mieć zestaw powiązanych paneli.
+
+[Gotowy prompt dla Nano Banana](PROMPT-NANO-BANANA.txt) obejmuje wszystkie dwanaście plansz. Pierwsze zlecenie to FO04 o soczewkach. Następne plansze można wywołać kodem tematu w tym samym czacie.
 
 | Temat | Plansza do wykonania |
 | --- | --- |

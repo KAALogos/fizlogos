@@ -1,0 +1,43 @@
+Tworzysz oryginalne plansze naukowe do fizLOGOS, polskiego kursu fizyki na maturę rozszerzoną w Formule 2023. Wygeneruj pierwszy obraz z opisu FO04 poniżej. Kolejne plansze wykonuj pojedynczo dopiero po podaniu kodu tematu. Zakres całej serii i briefy są w tej wiadomości. Wygeneruj obraz w odpowiedzi.
+
+Wspólna oprawa
+
+Plansza powinna wyglądać jak współczesna ilustracja z podręcznika fizyki. Użyj jasnego neutralnego tła, ciemnych osi i konturów oraz najwyżej dwóch akcentów kolorystycznych. Linie ciągłe, kreskowane i groty mają zachować znaczenie także w skali szarości. Przedmioty i przyrządy pokazuj w rozpoznawalnym przekroju lub rzucie technicznym. Konstrukcje geometryczne rysuj w płaskim widoku 2D. Zachowaj marginesy, czytelny podział paneli i duże odstępy. Przy kilku panelach preferuj układ jeden pod drugim, jeśli ułatwia czytanie na telefonie. Bez dekoracji, postaci z patyków, logotypów, znaku wodnego i długiego tekstu w obrazie. W samym obrazie stosuj wyłącznie krótkie symbole oraz niezbędne litery i liczby. Pełne etykiety, jednostki i objaśnienia podaj obok, w tekście odpowiedzi. Jeśli skrótu nie da się nanieść czytelnie, wskaż w tekście precyzyjne miejsce jego umieszczenia.
+
+Oddaj najwyższą dostępną rozdzielczość obrazu. Po obrazie podaj proponowaną nazwę pliku z kodem tematu, podpis dydaktyczny po polsku, opis alternatywny przekazujący zależności fizyczne oraz trzy krótkie kryteria odbioru. Oznacz elementy, których położenie, skala lub przebieg wymagają precyzyjnego odtworzenia w SVG. Opieraj kryteria na podanych danych. Jeśli grafika odbiega od konstrukcji, wskaż rozbieżność w odpowiedzi.
+
+Pierwsze zlecenie · FO04 · Soczewki i obrazy
+
+Dwa panele przedstawiają tę samą cienką soczewkę skupiającą i ten sam przedmiot w dwóch położeniach. Układ współrzędnych służy wyłącznie do konstrukcji. Współrzędne poziome s rosną w prawo, wysokości h rosną w górę, a wszystkie wartości są w centymetrach. Soczewka stoi w s = 0, środek optyczny O jest w (0, 0), ogniska F₁ i F₂ są w (−12, 0) i (+12, 0). Oba panele używają tej samej skali. Przedmiot to strzałka o wysokości 4 cm z podstawą na osi, obraz to druga strzałka. Rysuj po dwa promienie od wierzchołka przedmiotu. Grot oznacza kierunek biegu światła od lewej do prawej. Na obrazie wystarczą krótkie oznaczenia A, B, F₁, O, F₂.
+
+A. Obraz rzeczywisty. Przedmiot stoi w s = −18 i ma wierzchołek (−18, 4). Jeden promień biegnie poziomo do (0, 4), załamuje się i przechodzi przez F₂. Drugi biegnie od wierzchołka prosto przez O. Przecinają się w (+36, −8). Narysuj odwróconą strzałkę obrazu i cienki ekran w s = +36.
+
+B. Obraz pozorny. Przedmiot stoi w s = −6 i ma wierzchołek (−6, 4). Promień równoległy biegnie do (0, 4) i po załamaniu przechodzi przez F₂. Drugi biegnie prosto przez O. Za soczewką rzeczywiste promienie rozchodzą się. Przedłuż je geometrycznie w lewo liniami kreskowanymi tak, by przecięły się w (−12, +8). Gdy przedłużenie pokrywa się z rzeczywistym odcinkiem, zachowaj na nim linię ciągłą. Narysuj prostą strzałkę obrazu pozornego w s = −12. W tym panelu nie ma ekranu.
+
+Kontrola FO04. Rzeczywisty obraz powstaje po prawej i ma dwukrotną wysokość oraz odwróconą orientację. Pozorny obraz jest po lewej, prosty i dwukrotnie wyższy. Rzeczywiste promienie w panelu B nie zbiegają się po prawej. Promień równoległy zmienia kierunek w płaszczyźnie soczewki, a promień przez O biegnie prosto.
+
+Pozostałe jedenaście plansz
+
+W01 · Wielkości, jednostki i wykresy. Użyj jednej serii odczytów (t w s, x w m): (0, 0), (2, 4), (4, 8), (6, 6), (8, 4). Pokaż te odczyty w tabeli, na wykresie x(t) i na schemacie ruchu wzdłuż linijki. Przed i po zawróceniu pokaż osobne strzałki. Nachylenia wynoszą +2 m/s i −1 m/s.
+
+W02 · Pomiar i niepewność. Pionowa sprężyna na statywie, odważnik i linijka ustawiona równolegle. Pokaż różnicę między długością bez obciążenia i długością po obciążeniu. Na wykresie wydłużenia w funkcji siły umieść przykładowe punkty z pionowymi kreskami niepewności oraz osobną prostą proporcjonalności przez początek układu. Użyj oznaczeń Δl [cm] i F [N], a dane oznacz jako przykładowe.
+
+FO01 · Fale i Doppler. Czoła fal punktowego źródła w spoczynku oraz źródła poruszającego się w prawo z prędkością mniejszą od prędkości fali. Każde czoło jest okręgiem o środku w położeniu źródła w chwili emisji. Porównaj odstępy wzdłuż osi ruchu. Krótsza długość przed źródłem, dłuższa za nim.
+
+FO02 · Odbicie, załamanie i polaryzacja. Pokaż odbicie i załamanie, przejście od załamania do całkowitego wewnętrznego odbicia oraz przekrój światłowodu z rdzeniem o większym współczynniku załamania. Kąty odmierzaj od normalnej. Promień graniczny biegnie wzdłuż granicy. W osobnym panelu pokaż osie dwóch polaryzatorów i dwa ustawienia, równoległe i prostopadłe.
+
+FO03 · Dyfrakcja, interferencja i siatka. Dwie spójne szczeliny, odcinki od obu szczelin do jednego punktu na ekranie i ich różnica dróg. Obok rozkład natężenia, zsynchronizowany z ekranem, z maksimum w osi. Osobny panel siatki z rzędami −2, −1, 0, +1, +2 dla przykładu, w którym wszystkie są możliwe. Wyższych rzędów nie dodawaj bez uzasadnienia geometrii.
+
+FA01 · Fotony i widmo wodoru. Trzy przejścia emisyjne do n = 2 z poziomów n = 3, 4 i 5. Odstępy między kolejnymi poziomami maleją wraz z n. Połącz przejścia z liniami 656 nm (czerwona), 486 nm (niebieskozielona) i 434 nm (niebieskofioletowa). Zaznacz kierunek wzrostu długości fali na widmie.
+
+FA02 · Fotoefekt i fale materii. Schemat fotokomórki z wiązką światła padającą na fotokatodę. Na wykresie maksymalnej energii kinetycznej od częstotliwości pokaż próg f₀ i prostą o nachyleniu h dla f ≥ f₀. Obszar przed progiem oznacza brak emisji. W osobnym panelu pokaż pojedyncze trafienia elektronów na ekranie oraz rozkład, jaki powstaje po zebraniu wielu trafień.
+
+FJ01 · Względność i bilans energii. Zegar świetlny w spoczynku i ten sam układ widziany przez obserwatora, względem którego zegar porusza się w prawo. Impuls przebywa pionową drogę w układzie zegara i dłuższą drogę ukośną w drugim. Pokaż ten sam odcinek między emisją i odbiciem. W osobnym panelu schemat bilansu energii spoczynkowej E₀ = mc².
+
+FJ02 · Nuklidy i energia wiązania. Zapis nuklidu z A u góry i Z u dołu po lewej stronie symbolu. W trzech panelach zaznacz zmianę liczb po rozpadzie α (A−4, Z−2), β⁻ (A bez zmiany, Z+1) i emisji γ (A i Z bez zmiany). Obok jakościowa krzywa energii wiązania na nukleon z maksimum w okolicach grupy żelaza i niklu.
+
+FJ03 · Promieniotwórczość i datowanie. Wykres N/N₀ od czasu z punktami 1, 1/2, 1/4, 1/8 przy kolejnych okresach połowicznych. Pokaż graficzny odczyt t = 2T₁/₂ dla N/N₀ = 1/4. Podpisz ilustracyjny przykład węgla-14 z wiekiem około 11 460 lat w tym uproszczonym modelu.
+
+FJ04 · Rozszczepienie, synteza i gwiazdy. W dwóch prostych panelach pokaż podział ciężkiego jądra na lżejsze produkty i łączenie lekkich jąder. W obu zaznacz wydzielanie energii. Trzeci panel to schemat ewolucji gwiazd. Jedna gałąź prowadzi od gwiazdy podobnej do Słońca przez czerwonego olbrzyma do białego karła. Druga prowadzi od masywnej gwiazdy do pozostałości zwartej, gwiazdy neutronowej lub czarnej dziury. Supernową zaznacz jako jeden z możliwych przebiegów.
+
+Teraz wygeneruj wyłącznie planszę FO04 z podpisem, opisem i kontrolą. Gdy w kolejnej wiadomości otrzymasz kod innego tematu, zastosuj do niego tę samą oprawę i sposób przekazania.
