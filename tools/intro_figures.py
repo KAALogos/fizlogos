@@ -435,6 +435,96 @@ def f_second_law():
     return svg(710, 305, "".join(b))
 
 
+def f_lens_images():
+    focal_length, object_height = 12, 4
+    scale, origin_x = 8, 240
+    body = ['<title>Soczewka skupiająca. Obraz rzeczywisty i pozorny</title>',
+            '<rect width="610" height="552" fill="#FCFBF8"/>']
+
+    for top, distance, title, result in (
+        (12, 18, "A. Obraz rzeczywisty", "Odwrócony, wysokość 2× · ekran 36 cm za soczewką"),
+        (266, 6, "B. Obraz pozorny", "Prosty, wysokość 2× · 12 cm przed soczewką"),
+    ):
+        origin_y = top + 139
+
+        def point(s, h):
+            return origin_x + scale * s, origin_y - scale * h
+
+        def segment(start, end, color, width=2, arrow=False, dash=""):
+            return line(*point(*start), *point(*end), color, width, arrow, dash)
+
+        image_s = focal_length * distance / (distance - focal_length)
+        image_h = -object_height * image_s / distance
+        is_real = image_s > 0
+        panel = "real" if is_real else "virtual"
+        tip = (-distance, object_height)
+        body += [f'<g data-fo04-panel="{panel}">',
+                 rect(12, top, 586, 246, PAPER, GRID, 1, 4),
+                 text(28, top + 27, title, "start", 18, weight="bold"),
+                 text(28, top + 49, result, "start", 13)]
+
+        for s in (-18, -12, -6, 6, 12, 18, 24, 30, 36):
+            body.append(segment((s, -10), (s, 9), GRID, 1))
+            body.append(segment((s, -0.5), (s, 0.5), INK, 1))
+            if s == 36:
+                body.append(text(point(s, 0)[0] - 8, origin_y + 20, "36", "end", size=13))
+            elif s not in (6, 18, 30):
+                body.append(text(point(s, 0)[0], origin_y + 20, str(s).replace("-", "−"), size=13))
+        for h in (-8, -4, 4, 8):
+            _, y = point(0, h)
+            body += [segment((-24, h), (41, h), GRID, 1),
+                     text(43, y + 5, str(h).replace("-", "−"), "end", 12)]
+
+        body += [segment((-24, 0), (42, 0), INK, 1.6, arrow=True),
+                 text(585, origin_y + 22, "s [cm]", "end", 13),
+                 text(origin_x + 14, top + 69, "h [cm]", "start", 12),
+                 f'<path d="M{origin_x} {top+61}V{top+223} '
+                 f'M{origin_x-7} {top+72}l7 -11 7 11 '
+                 f'M{origin_x-7} {top+212}l7 11 7 -11" '
+                 f'fill="none" stroke="{INK}" stroke-width="2"/>',
+                 text(origin_x - 8, origin_y + 19, "O", "end", 13, italic=True)]
+
+        if is_real:
+            screen_x = point(image_s, 0)[0]
+            body += [rect(screen_x, top + 64, 5, 151, FILL, INK, 1),
+                     text(screen_x + 13, top + 82, "ekran", "start", 12)]
+            central_end = refracted_end = (image_s, image_h)
+        else:
+            body += [segment((image_s, image_h), tip, ACC, 2, dash="6 4"),
+                     segment((image_s, image_h), (0, object_height), ACC, 2, dash="6 4")]
+            central_end = (15, -object_height * 15 / distance)
+            refracted_end = (27, object_height * (1 - 27 / focal_length))
+
+        body += [segment((-distance, 0), tip, HEAT, 2.4, arrow=True),
+                 segment((image_s, 0), (image_s, image_h), HEAT, 2.4,
+                         arrow=True, dash="" if is_real else "5 3"),
+                 '<g data-fo04-ray="central">' + segment(tip, central_end, ACC, 2.7) + '</g>',
+                 '<g data-fo04-ray="parallel">' + segment(tip, (0, object_height), ACC, 2.7)
+                 + segment((0, object_height), refracted_end, ACC, 2.7) + '</g>',
+                 segment((-4, object_height), (-2, object_height), ACC, 2, arrow=True),
+                 segment((5, -object_height * 5 / distance), (7, -object_height * 7 / distance),
+                         ACC, 2, arrow=True),
+                 segment((5, object_height * (1 - 5 / focal_length)),
+                         (7, object_height * (1 - 7 / focal_length)), ACC, 2, arrow=True)]
+        for s, label in ((-focal_length, "F₁"), (focal_length, "F₂")):
+            x, y = point(s, 0)
+            body += [f'<circle cx="{x}" cy="{y}" r="3" fill="{INK}"/>',
+                     text(x - 7, y - 10, label, "end", 14, italic=True)]
+        body.append("</g>")
+
+    body += [line(22, 532, 54, 532, ACC, 2.6),
+             text(61, 537, "promień", "start", 13),
+             line(156, 532, 188, 532, ACC, 2, dash="6 4"),
+             text(195, 537, "przedłużenie", "start", 13),
+             line(355, 532, 383, 532, HEAT, 2.4, arrow=True),
+             text(391, 537, "przedmiot lub obraz", "start", 13)]
+    return svg(610, 552, "\n".join(body)).replace('id="ar"', 'id="fo04-arrow"').replace(
+        'url(#ar)', 'url(#fo04-arrow)'
+    ).replace('<pattern id="hatch"', '<pattern id="fo04-hatch"').replace(
+        '<radialGradient id="sphere-grad"', '<radialGradient id="fo04-sphere-grad"'
+    )
+
+
 def f_reversibility():
     b = [cylinder(60, 40, 110, 170, 100, seed=8, label="bez tarcia, powoli"),
          line(115, 92, 115, 70, ACC, 2, arrow=True), line(115, 120, 115, 142, ACC, 2, arrow=True),
@@ -448,6 +538,7 @@ def f_reversibility():
     return svg(570, 280, "".join(b))
 
 FIGURES = {
+    "fo04-soczewka": (f_lens_images, "Konstrukcja obrazu rzeczywistego i pozornego w soczewce skupiającej."),
     "t3-cylindry": (f_cylinders, "Dwa cylindry z gazem. W cylindrze A tłok przesuwa się w dół, energia przez pracę dopływa do gazu. W cylindrze B tłok przesuwa się w górę, energia odpływa od gazu."),
     "t3-tlok": (lambda: f_piston_area(), "Cylinder z tłokiem o powierzchni S przesuniętym o h. Dodatkowa objętość ΔV = S·h, siła gazu F = p·S skierowana w górę."),
     "t3-pole": (f_pv_curve, "Wykres p(V): krzywa od X (2 dm³; 150 kPa) do Y (4 dm³; 75 kPa), kierunek od Y do X. Obszar pod krzywą przybliżony wąskimi prostokątami."),

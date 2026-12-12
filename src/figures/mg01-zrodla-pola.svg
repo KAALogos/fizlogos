@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="670" viewBox="0 0 1000 670" role="img" data-magnetism-figure=""><title id="mg01-title">Źródła pola magnetycznego</title><desc id="mg01-desc">Trzy panele: magnes z liniami pola od N do S na zewnątrz; przekrój prostego przewodnika z prądem ku obserwatorowi i polem przeciwnie do ruchu wskazówek zegara; zwojnica z prądem w dół na przedniej stronie i polem w prawo wewnątrz.</desc><defs>
+<marker id="mg01-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#1B4D6E"/></marker>
+<marker id="mg01-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#235C46"/></marker>
+<marker id="mg01-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#B83B24"/></marker>
+<marker id="mg01-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#171614"/></marker>
+<marker id="mg01-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#9A671F"/></marker>
+</defs>
+<rect width="1000" height="670" fill="#F6F3EC"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#171614">
+<text x="30" y="34" font-size="15" fill="#235C46" text-anchor="start" font-weight="700">fizLOGOS  /  IX. MAGNETYZM  /  MG01</text>
+<text x="30" y="72" font-size="30" fill="#171614" text-anchor="start" font-weight="700">Źródła pola magnetycznego</text>
+<path d="M30 90L970 90" fill="none" stroke="#DDD6C9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="110" width="300" height="490" rx="3" fill="#FCFBF8" stroke="#DDD6C9" stroke-width="1"/>
+<text x="45" y="137" font-size="16" fill="#235C46" text-anchor="start" font-weight="700">A</text>
+<text x="73" y="137" font-size="19" fill="#171614" text-anchor="start" font-weight="700">Magnes trwały</text>
+<rect x="350" y="110" width="300" height="490" rx="3" fill="#FCFBF8" stroke="#DDD6C9" stroke-width="1"/>
+<text x="365" y="137" font-size="16" fill="#235C46" text-anchor="start" font-weight="700">B</text>
+<text x="393" y="137" font-size="19" fill="#171614" text-anchor="start" font-weight="700">Prosty przewodnik</text>
+<rect x="670" y="110" width="300" height="490" rx="3" fill="#FCFBF8" stroke="#DDD6C9" stroke-width="1"/>
+<text x="685" y="137" font-size="16" fill="#235C46" text-anchor="start" font-weight="700">C</text>
+<text x="713" y="137" font-size="19" fill="#171614" text-anchor="start" font-weight="700">Zwojnica</text>
+<rect x="104" y="304" width="76.0" height="58" rx="0" fill="#D9E5EB" stroke="#171614" stroke-width="1.5"/>
+<rect x="180.0" y="304" width="76.0" height="58" rx="0" fill="#EFD8D0" stroke="#171614" stroke-width="1.5"/>
+<text x="142.0" y="340.0" font-size="21" fill="#1B4D6E" text-anchor="middle" font-weight="700">S</text>
+<text x="218.0" y="340.0" font-size="21" fill="#B83B24" text-anchor="middle" font-weight="700">N</text>
+<path d="M256 322 C298.5 242.0 245 224 180 224" fill="none" stroke="#1B4D6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg01-b)"/>
+<path d="M180 224 C115 224 61.5 242.0 104 322" fill="none" stroke="#1B4D6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M256 345 C298.5 418.0 245 441 180 441" fill="none" stroke="#1B4D6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg01-b)"/>
+<path d="M180 441 C115 441 61.5 418.0 104 345" fill="none" stroke="#1B4D6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M256 317 C304.5 224.5 245 189 180 189" fill="none" stroke="#1B4D6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg01-b)"/>
+<path d="M180 189 C115 189 55.5 224.5 104 317" fill="none" stroke="#1B4D6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M256 349 C304.5 435.5 245 476 180 476" fill="none" stroke="#1B4D6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg01-b)"/>
+<path d="M180 476 C115 476 55.5 435.5 104 349" fill="none" stroke="#1B4D6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M256 312 C310.5 207.0 245 154 180 154" fill="none" stroke="#1B4D6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg01-b)"/>
+<path d="M180 154 C115 154 49.5 207.0 104 312" fill="none" stroke="#1B4D6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M256 353 C310.5 453.0 245 511 180 511" fill="none" stroke="#1B4D6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg01-b)"/>
+<path d="M180 511 C115 511 49.5 453.0 104 353" fill="none" stroke="#1B4D6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M163 348L215 348" fill="none" stroke="#1B4D6E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg01-b)"/>
+<text x="180" y="541" font-size="15" fill="#1B4D6E" text-anchor="middle" font-weight="400">B na zewnątrz: N → S</text>
+<text x="180" y="568" font-size="16" fill="#1B4D6E" text-anchor="middle" font-weight="400">Wewnątrz: S → N</text>
+<ellipse cx="500" cy="333" rx="48" ry="48" stroke="#1B4D6E" fill="none" stroke-width="2"/>
+<path d="M510.47502190788174 286.15692243213095 A48 48 0 0 0 489.52497809211826 286.15692243213095" fill="none" stroke="#1B4D6E" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg01-b)"/>
+<ellipse cx="500" cy="333" rx="82" ry="82" stroke="#1B4D6E" fill="none" stroke-width="2"/>
+<path d="M517.8948290926313 252.97640915489035 A82 82 0 0 0 482.1051709073687 252.97640915489035" fill="none" stroke="#1B4D6E" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg01-b)"/>
+<ellipse cx="500" cy="333" rx="113" ry="113" stroke="#1B4D6E" fill="none" stroke-width="2"/>
+<path d="M524.6599474081382 222.72358822564158 A113 113 0 0 0 475.34005259186176 222.72358822564158" fill="none" stroke="#1B4D6E" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg01-b)"/>
+<ellipse cx="500" cy="333" rx="26" ry="26" stroke="#171614" fill="#D6C1A0" stroke-width="2"/>
+<ellipse cx="500" cy="333" rx="13" ry="13" stroke="#171614" fill="#F6F3EC" stroke-width="1.8"/>
+<ellipse cx="500" cy="333" rx="2.7" ry="2.7" stroke="#171614" fill="#171614" stroke-width="1"/>
+<text x="500" y="376" font-size="17" fill="#171614" text-anchor="middle" font-weight="700">I</text>
+<text x="500" y="177" font-size="15" fill="#171614" text-anchor="middle" font-weight="400">Widok wzdłuż przewodnika</text>
+<text x="500" y="482" font-size="16" fill="#1B4D6E" text-anchor="middle" font-weight="400">B: okręgi współśrodkowe</text>
+<text x="500" y="508" font-size="16" fill="#171614" text-anchor="middle" font-weight="400">Reguła prawej dłoni</text>
+<ellipse cx="389" cy="549" rx="10" ry="10" stroke="#171614" fill="#F6F3EC" stroke-width="1.8"/>
+<ellipse cx="389" cy="549" rx="2.7" ry="2.7" stroke="#171614" fill="#171614" stroke-width="1"/>
+<text x="406" y="555" font-size="15" fill="#171614" text-anchor="start" font-weight="400">do obserwatora</text>
+<ellipse cx="389" cy="578" rx="10" ry="10" stroke="#171614" fill="#F6F3EC" stroke-width="1.8"/>
+<path d="M384.2 573.2L393.8 582.8" fill="none" stroke="#171614" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M384.2 582.8L393.8 573.2" fill="none" stroke="#171614" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="406" y="584" font-size="15" fill="#171614" text-anchor="start" font-weight="400">od obserwatora</text>
+<rect x="710" y="285" width="220" height="96" rx="5" fill="#E8E3D8" stroke="#DDD6C9" stroke-width="1"/>
+<path d="M730 285 C706 285 706 381 730 381" fill="none" stroke="#9A671F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M730 285 C752 285 752 381 730 381" fill="none" stroke="#9A671F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M757 285 C733 285 733 381 757 381" fill="none" stroke="#9A671F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M757 285 C779 285 779 381 757 381" fill="none" stroke="#9A671F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M784 285 C760 285 760 381 784 381" fill="none" stroke="#9A671F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M784 285 C806 285 806 381 784 381" fill="none" stroke="#9A671F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M811 285 C787 285 787 381 811 381" fill="none" stroke="#9A671F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M811 285 C833 285 833 381 811 381" fill="none" stroke="#9A671F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M838 285 C814 285 814 381 838 381" fill="none" stroke="#9A671F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M838 285 C860 285 860 381 838 381" fill="none" stroke="#9A671F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M865 285 C841 285 841 381 865 381" fill="none" stroke="#9A671F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M865 285 C887 285 887 381 865 381" fill="none" stroke="#9A671F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M892 285 C868 285 868 381 892 381" fill="none" stroke="#9A671F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M892 285 C914 285 914 381 892 381" fill="none" stroke="#9A671F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M919 285 C895 285 895 381 919 381" fill="none" stroke="#9A671F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M919 285 C941 285 941 381 919 381" fill="none" stroke="#9A671F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M710 316L935 316" fill="none" stroke="#1B4D6E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg01-b)"/>
+<path d="M710 350L935 350" fill="none" stroke="#1B4D6E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg01-b)"/>
+<path d="M827 299L827 361" fill="none" stroke="#9A671F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg01-o)"/>
+<text x="842" y="337" font-size="17" fill="#9A671F" text-anchor="start" font-weight="700">I</text>
+<path d="M930 300 C965 260.0 897 205 820 205" fill="none" stroke="#1B4D6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg01-b)"/>
+<path d="M820 205 C743 205 675 260.0 710 300" fill="none" stroke="#1B4D6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M930 365 C965 405.0 897 461 820 461" fill="none" stroke="#1B4D6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg01-b)"/>
+<path d="M820 461 C743 461 675 405.0 710 365" fill="none" stroke="#1B4D6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M930 300 C965 240.5 897 166 820 166" fill="none" stroke="#1B4D6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg01-b)"/>
+<path d="M820 166 C743 166 675 240.5 710 300" fill="none" stroke="#1B4D6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M930 365 C965 424.5 897 500 820 500" fill="none" stroke="#1B4D6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg01-b)"/>
+<path d="M820 500 C743 500 675 424.5 710 365" fill="none" stroke="#1B4D6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="697" y="405" font-size="19" fill="#1B4D6E" text-anchor="start" font-weight="700">S</text>
+<text x="939" y="405" font-size="19" fill="#B83B24" text-anchor="start" font-weight="700">N</text>
+<text x="820" y="548" font-size="15" fill="#9A671F" text-anchor="middle" font-weight="400">I na przedniej stronie: w dół</text>
+<text x="820" y="574" font-size="16" fill="#1B4D6E" text-anchor="middle" font-weight="400">B wewnątrz: w prawo</text>
+<path d="M30 615L970 615" fill="none" stroke="#DDD6C9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="644" font-size="17" fill="#171614" text-anchor="start" font-weight="400">Linie pola B są zamknięte.  ⊙ — do obserwatora;  ⊗ — od obserwatora.</text>
+</g></svg>

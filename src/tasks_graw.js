@@ -19,7 +19,7 @@ bundles.push(
           ["Zapisałem warunek: siła grawitacji jest siłą dośrodkową.","Powiązałem prędkość z okresem: v = 2πr/T.","Podstawiłem promień orbity, a nie promień planety."],
           "Masa satelity skraca się, więc okres zależy tylko od masy planety i promienia orbity.","I.2, I.7, II.8, II.9, IV.4, IV.5"),
         openTask("6.3","Przyspieszenie na powierzchni planety","Oblicz g_P – wartość przyspieszenia grawitacyjnego na powierzchni planety P. Wynik podaj zaokrąglony do dwóch cyfr znaczących. Zapisz obliczenia.",[
-          num("g_P",2.7,"m/s²",{"0.67":"Użyto promienia orbity. Na powierzchni odległość od środka wynosi R = 1000 km."},0.05)],2,
+          num("g_P",2.7,"m/s²",{"0.67":"Użyto promienia orbity. Na powierzchni odległość od środka wynosi R = 1000 km.","2.6696":"To wynik przed zaokrągleniem. Podaj go z dwiema cyframi znaczącymi.","2.67":"Wynik ma trzy cyfry znaczące. Zaokrąglij go do dwóch."},0)],2,
           "Dla ciała przy powierzchni mg_P = GMm/R², więc g_P = GM/R² = 6,674·10^{−11}·4,0·10^{22}/(10^6)² m/s² ≈ 2,7 m/s².",
           ["Z II zasady dynamiki zapisałem mg_P = GMm/R² dla ciała swobodnie spadającego przy powierzchni.","Wyraziłem promień planety w metrach."],
           "Przyspieszenie grawitacyjne na powierzchni zależy od masy planety i kwadratu jej promienia.","I.7, I.15, II.13, IV.1, IV.2")
@@ -31,12 +31,12 @@ bundles.push(
       intro:"Wenus i Ziemia obiegają Słońce po orbitach, które z dobrym przybliżeniem możemy uznać za kołowe. Rysunek przedstawia położenie względne orbit obu planet z zachowaniem skali. Okres obiegu Ziemi wynosi T_Z = 1 rok, a każda z planet oddziałuje tylko ze Słońcem. W arkuszu dane odczytuje się linijką: zmierzone na wydruku średnice orbit wynoszą 8,7 cm (Wenus) i 12,0 cm (Ziemia).",
       tasks:[
         openTask("5.1","Okres obiegu Wenus","Oblicz okres obiegu Wenus dookoła Słońca. Wynik podaj w latach ziemskich, zaokrąglony do dwóch cyfr znaczących. Zapisz obliczenia.",[
-          num("T_W",0.62,"rok",{"0.73":"To stosunek promieni orbit. Z III prawa Keplera okres zależy od promienia w potędze 3/2.","0.53":"To kwadrat stosunku promieni. W III prawie Keplera T² ∼ r³, więc T ∼ r^{3/2}.","0.85":"To pierwiastek ze stosunku promieni. Potrzebna jest potęga 3/2."},0.02)],2,
+          {...num("T_W",0.62,"rok",{"0.73":"To stosunek promieni orbit. Z III prawa Keplera okres zależy od promienia w potędze 3/2.","0.53":"To kwadrat stosunku promieni. W III prawie Keplera T² ∼ r³, więc T ∼ r^{3/2}.","0.85":"To pierwiastek ze stosunku promieni. Potrzebna jest potęga 3/2."},0.02),openRange:[0.6,0.64]}],2,
           "Z III prawa Keplera T_W²/r_W³ = T_Z²/r_Z³, więc T_W = (r_W/r_Z)^{3/2}·T_Z. Stosunek promieni równa się stosunkowi średnic: 8,7/12,0 = 0,725 (dla podanych pomiarów). T_W ≈ 0,725^{3/2}·1 rok ≈ 0,62 roku.",
           ["Zapisałem III prawo Keplera dla Wenus i Ziemi.","Stosunek promieni wyznaczyłem z pomiaru średnic na rysunku w skali."],
           "Na rysunku w skali stosunki długości są takie same jak w rzeczywistości.","I.7, I.15, IV.5"),
         openTask("5.2","Prędkość orbitalna Wenus","Prędkość orbitalna Ziemi wynosi ok. 30 km/s. Oblicz wartość prędkości liniowej Wenus w ruchu orbitalnym względem Słońca. Zapisz obliczenia.",[
-          num("v_W",35,"km/s",{"41.4":"Prędkość orbitalna jest odwrotnie proporcjonalna do pierwiastka z promienia, a nie do promienia.","25.5":"Odwrócono stosunek: orbita Wenus jest mniejsza, więc Wenus porusza się szybciej.","21.8":"Pomnożono prędkość Ziemi przez r_W/r_Z, czyli przyjęto proporcjonalność prostą do promienia; prawidłowo v ∼ 1/√r."},1)],2,
+          {...num("v_W",35,"km/s",{"41.4":"Prędkość orbitalna jest odwrotnie proporcjonalna do pierwiastka z promienia, a nie do promienia.","25.5":"Odwrócono stosunek: orbita Wenus jest mniejsza, więc Wenus porusza się szybciej.","21.8":"Pomnożono prędkość Ziemi przez r_W/r_Z, czyli przyjęto proporcjonalność prostą do promienia; prawidłowo v ∼ 1/√r."},1),openRange:[34,36]}],2,
           "Siła grawitacji jest siłą dośrodkową: mv²/r = GM_{S}m/r², więc v = √(GM_S/r) i v_W/v_Z = √(r_Z/r_W). v_W ≈ 30 km/s·√(12,0/8,7) ≈ 35 km/s.",
           ["Wyprowadziłem prędkość orbitalną z warunku: siła grawitacji jest siłą dośrodkową.","Użyłem stosunku promieni z rysunku."],
           "Im bliżej Słońca, tym silniejsza grawitacja i tym większa prędkość potrzebna do ruchu po okręgu.","I.7, I.15, IV.4")
@@ -153,12 +153,12 @@ bundles.push(
         pick(quiz("4.1","Energia na orbicie kołowej","Energię potencjalną określamy względem nieskończoności: E_p(∞) = 0. Dla satelity w ruchu po orbicie kołowej iloraz E_p/E_k wynosi: A. −2  B. 0,5  C. 2  D. −0,5",["Wybierz odpowiedź"],["A"],1,[
           "Na orbicie kołowej mv²/r = GMm/r², więc E_k = GMm/(2r), a E_p = −GMm/r. Iloraz E_p/E_k = −2."
         ],"Wyraź energię kinetyczną przez G, M, m i r z warunku ruchu po okręgu.","IV.4, IV.7"),["A","B","C","D"]),
-        openTask("4.2","Prędkość w punkcie wspólnym","Wartość prędkości jednego z satelitów w punkcie P jest równa 6,3 km/s. Ustal, który z satelitów – S1 czy S2 – ma w punkcie P taką prędkość. Wykonaj obliczenia i zapisz odpowiedź.",[
+        {...openTask("4.2","Prędkość w punkcie wspólnym","Wartość prędkości jednego z satelitów w punkcie P jest równa 6,3 km/s. Ustal, który z satelitów – S1 czy S2 – ma w punkcie P taką prędkość. Wykonaj obliczenia i zapisz odpowiedź. Do sprawdzenia liczbowego wystarczy wpisać wynik dla jednego satelity. W toku rozumowania zapisz, który satelita ma zadaną prędkość, i uzasadnij wybór.",[
           num("Prędkość satelity S1",5.15,"km/s",{"26.6":"To kwadrat prędkości w (km/s)². Wyciągnij pierwiastek."},0.06),
           num("Prędkość satelity S2 w punkcie P",6.31,"km/s",{"5.15":"To prędkość na orbicie kołowej. Satelita S2 ma w perygeum większą prędkość.","2.1":"To prędkość S2 w apogeum A (v_{2P}/3); w P prędkość jest większa."},0.06)],3,
-          "S1: v_1 = √(GM_Z/r_P) = √(3,985·10^{14}/1,5·10^7) m/s ≈ 5,15 km/s ≠ 6,3 km/s. S2: z zasad zachowania energii i momentu pędu v_{2P} = √(2GM_{Z}r_A/((r_A + r_P)r_P)) = v_1·√1,5 ≈ 6,3 km/s (kontrola: v_{2A} = v_{2P}r_P/r_A). Prędkość 6,3 km/s ma w punkcie P satelita S2.",
-          ["Obliczyłem prędkość orbitalną satelity S1 z warunku: siła grawitacji jest siłą dośrodkową.","Porównałem wynik z 6,3 km/s i zapisałem odpowiedź.","Prędkość S2 w P sprawdziłem zasadami zachowania energii i momentu pędu."],
-          "W punkcie wspólnym obu orbit satelita na elipsie wychodzącej dalej od Ziemi musi mieć większą prędkość niż satelita na okręgu.","IV.3, IV.4"),
+          "Sposób z S1: v_1 = √(GM_Z/r_P) = √(3,985·10^{14}/1,5·10^7) m/s ≈ 5,15 km/s ≠ 6,3 km/s. Sposób z S2: z zasad zachowania energii i momentu pędu v_{2P} = √(2GM_{Z}r_A/((r_A + r_P)r_P)) ≈ 6,3 km/s (kontrola: v_{2A} = v_{2P}r_P/r_A). W obu sposobach wniosek jest ten sam: prędkość 6,3 km/s ma w punkcie P satelita S2.",
+          ["Uzasadniłem wynik dla co najmniej jednego satelity: warunkiem ruchu kołowego dla S1 albo zachowaniem energii i momentu pędu dla S2.","Porównałem wynik z 6,3 km/s i wskazałem właściwego satelitę."],
+          "W punkcie wspólnym obu orbit satelita na elipsie wychodzącej dalej od Ziemi musi mieć większą prędkość niż satelita na okręgu.","IV.3, IV.4"),anyField:true},
         openTask("4.3","Stosunek okresów obiegu","Okres obiegu satelity S1 oznaczamy T_1, a satelity S2 – T_2. Oblicz iloraz T_1/T_2. Zapisz obliczenia.",[
           num("T_1/T_2",0.354,"",{"2.83":"To iloraz T_2/T_1. Polecenie pyta o T_1/T_2.","0.5":"To stosunek półosi orbit. Okresy są w stosunku tych długości do potęgi 3/2.","0.192":"Użyto r_A zamiast półosi wielkiej a_2 = (r_P + r_A)/2 = 2r_P."},0.005)],3,
           "Półoś wielka orbity S2: a_2 = (r_P + r_A)/2 = 2r_P; promień orbity S1 to r_P. Z III prawa Keplera T_1/T_2 = (r_P/a_2)^{3/2} = (1/2)^{3/2} ≈ 0,35.",
@@ -172,12 +172,12 @@ bundles.push(
       intro:"Planeta karłowata Eris obiega Słońce po orbicie eliptycznej w czasie około 557 lat ziemskich. Prędkość planety w peryhelium wynosi v_P = 5,81 km/s, a w aphelium v_A = 2,25 km/s. Wektory prędkości w aphelium i peryhelium są prostopadłe do promienia wodzącego. III prawo Keplera dla orbit eliptycznych ma postać T²/a³ = const, gdzie a jest półosią wielką. Kształt orbity opisuje mimośród e = c/a; zachodzi r_A + r_P = 2a oraz r_A − r_P = 2c.",
       tasks:[
         openTask("7.1","Mimośród orbity Eris","Oblicz mimośród orbity Eris. Wykorzystaj podane informacje o elipsie oraz odpowiednie zasady fizyczne. Wynik podaj zaokrąglony do dwóch cyfr znaczących.",[
-          num("e",0.44,"",{"0.39":"To stosunek prędkości v_A/v_P. Mimośród to (1 − v_A/v_P)/(1 + v_A/v_P).","2.58":"To stosunek v_P/v_A. Mimośród orbity jest mniejszy od 1."},0.005)],3,
+          num("e",0.44,"",{"0.39":"To stosunek prędkości v_A/v_P. Mimośród to (1 − v_A/v_P)/(1 + v_A/v_P).","2.58":"To stosunek v_P/v_A. Mimośród orbity jest mniejszy od 1.","0.442":"Wynik ma trzy cyfry znaczące. Zaokrąglij go do dwóch."},0)],3,
           "e = c/a = (r_A − r_P)/(r_A + r_P) = (1 − r_P/r_A)/(1 + r_P/r_A). Z zasady zachowania momentu pędu mv_{P}r_P = mv_{A}r_A, więc r_P/r_A = v_A/v_P = 2,25/5,81 ≈ 0,387. e ≈ 0,613/1,387 ≈ 0,44.",
           ["Wyraziłem mimośród przez r_P i r_A.","Zastąpiłem stosunek odległości stosunkiem prędkości z zasady zachowania momentu pędu."],
           "Stosunek odległości w peryhelium i aphelium jest odwrotnością stosunku prędkości w tych punktach.","I.7, I.15, I.19, III.6, III.7, IV.6"),
         openTask("7.2","Półoś wielka orbity Eris","Oblicz długość półosi wielkiej a orbity Eris. Wynik podaj w jednostkach astronomicznych, zaokrąglony do trzech cyfr znaczących. Zapisz obliczenia.",[
-          num("a_E",67.7,"au",{"23.6":"To pierwiastek kwadratowy z 557. Z III prawa Keplera a = T^{2/3}.","8.23":"To pierwiastek sześcienny z 557. Najpierw podnieś okres do kwadratu."},0.2)],2,
+          num("a_E",67.7,"au",{"23.6":"To pierwiastek kwadratowy z 557. Z III prawa Keplera a = T^{2/3}.","8.23":"To pierwiastek sześcienny z 557. Najpierw podnieś okres do kwadratu.","67.697":"Zaokrąglij obliczoną półoś wielką do trzech cyfr znaczących."},0)],2,
           "Z III prawa Keplera dla Eris i Ziemi: a_E³/T_E² = a_Z³/T_Z². a_E = (557)^{2/3}·1 au ≈ 67,7 au.",
           ["Zapisałem III prawo Keplera dla Eris i Ziemi.","Użyłem T_Z = 1 rok i a_Z = 1 au."],
           "Dla ciał o pomijalnej masie krążących wokół Słońca zachodzi w przybliżeniu T²/(1 rok)² = a³/(1 au)³.","I.7, I.15, I.19, IV.5"),
@@ -235,12 +235,12 @@ bundles.push(
           "Z c = λf większa długość fali oznacza mniejszą częstotliwość, f < f_Z. Według wzorów Dopplera f < f_Z zachodzi, gdy źródło się oddala."
         ],"Porównaj długości fal odpowiadających sobie linii i przejdź do częstotliwości przez c = λf.","I.7, X.12"),rowChoices:[["A","B"],["1","2"]]},
         openTask("9.2","Prędkość oddalania się źródła","Oblicz prędkość oddalania się źródła promieniowania od detektora. Zapisz obliczenia.",[
-          num("v",2.59e7,"m/s",{"27160000":"To przybliżenie v = c·Δλ/λ_Z, słuszne dla v ≪ c. Polecenie podaje dokładny wzór Dopplera.","25900":"Wynik jest w km/s. Pole wymaga m/s.","0.0864":"To iloraz v/c. Pomnóż przez prędkość światła."},5e5)],3,
+          num("v",2.59e7,"m/s",{"27160000":"To przybliżenie v = c·Δλ/λ_Z, słuszne dla v ≪ c. Polecenie podaje dokładny wzór Dopplera."},5e5,[{factor:1/1000,unit:"km/s"},{factor:1/3e8,unit:"jednostkach prędkości światła"}])],3,
           "Z f = f_Z√((1 − v/c)/(1 + v/c)) i c = λf: λ = λ_Z√((1 + v/c)/(1 − v/c)). Stąd v = c(λ² − λ_Z²)/(λ² + λ_Z²). Dla L_1: v = 3·10^8·(530² − 486²)/(530² + 486²) m/s ≈ 2,6·10^7 m/s.",
           ["Przekształciłem wzór Dopplera z częstotliwości na długości fal.","Wyznaczyłem v z równania.","Odczytałem długości fal jednej pary linii z rysunków."],
-          "Każda para linii daje ten sam wynik, bo przesunięcie jest proporcjonalne.","I.7, I.15, X.12"),
+          "Każda para linii daje około 2,6·10^7 m/s. Niewielkie różnice wynikają z zaokrąglenia odczytów długości fal.","I.7, I.15, X.12"),
         openTask("9.3","Odległość źródła","Inne źródło oddala się od obserwatora z prędkością około 26 000 km/s, a ruch względny wynika tylko z rozszerzania się Wszechświata. Oblicz odległość źródła od detektora. Przyjmij stałą Hubble’a H = 70 km/(s·Mpc). Wynik podaj zaokrąglony do dwóch cyfr znaczących.",[
-          num("d",370,"Mpc",{"0.0027":"Odwrócono iloraz: d = v/H.","1820000":"Pomnożono v przez H. Z prawa Hubble’a d = v/H."},5)],2,
+          num("d",370,"Mpc",{"0.0027":"Odwrócono iloraz: d = v/H.","1820000":"Pomnożono v przez H. Z prawa Hubble’a d = v/H.","371.4":"Zaokrąglij obliczoną odległość do dwóch cyfr znaczących."},0)],2,
           "Z prawa Hubble’a v = Hd, więc d = v/H = 26 000 km/s / 70 km/(s·Mpc) ≈ 370 Mpc.",
           ["Zastosowałem prawo Hubble’a d = v/H.","Zachowałem zgodność jednostek: km/s i km/(s·Mpc)."],
           "Stała Hubble’a mówi, o ile szybciej oddala się galaktyka na każdy megaparsek odległości.","I.2, I.15, IV.10")
@@ -261,7 +261,7 @@ Object.assign(bundles.find(b=>b.code==="G1"),{
         "g_A = v_A²/r_A = 4000²/(4·10^{6}) = 4 m/s². GM = g_{A}r_A². Zatem g(R) = g_A·(r_A/R)² = 4·(4000/2000)² = 16 m/s².",
         [],"Połącz przyspieszenie dośrodkowe z polem grawitacyjnym. Następnie porównaj odległości od środka planety.","II.9, IV.1, IV.2, IV.4"),
       openTask("1.2","Okres obiegu próbnika","Oblicz okres obiegu próbnika po orbicie A. Wynik podaj w sekundach, zaokrąglony do całych sekund.",[
-        num("T_A",6283,"s",{"1000":"Podzielono promień przez prędkość; droga w pełnym obiegu to 2πr.","3142":"Użyto promienia planety zamiast promienia orbity.","12566":"Użyto średnicy zamiast promienia we wzorze 2πr."},1)],1,
+        num("T_A",6283,"s",{"1000":"Podzielono promień przez prędkość; droga w pełnym obiegu to 2πr.","3142":"Użyto promienia planety zamiast promienia orbity.","12566":"Użyto średnicy zamiast promienia we wzorze 2πr."},0.5)],1,
         "T_A = 2πr_A/v_A = 2π·4·10^{6}/4000 s = 2000π s ≈ 6283 s.",
         [],"Przy pełnym obiegu próbnik przebywa obwód okręgu.","II.8, II.9, IV.4, I.15"),
       openTask("1.3","Energia zmiany orbity i prędkość ucieczki","Próbnik przeniesiono z orbity A na B. Oblicz pracę netto siły ciągu w MJ. Następnie oblicz prędkość ucieczki z odległości r_B w km/s (prędkość całkowitą, nie jej przyrost).",[
@@ -314,7 +314,7 @@ Object.assign(bundles.find(b=>b.code==="G3"),{
         [],"W późniejszej epoce skala wszystkich odległości jest większa o ten sam czynnik.","I.19, IV.10"),
       openTask("3.3","Przesunięcie widma i prędkość źródła","Dla źródła N oblicz z oraz dokładną radialną prędkość oddalania w km/s. Użyj zależności λ_obs/λ_emit = √((1+β)/(1−β)), gdzie β = v/c. Prędkość zaokrąglij do całych km/s.",[
         num("z",0.01,"",{"1.01":"Podano stosunek długości fal, czyli 1+z, zamiast z.","0.009901":"Różnicę długości fal podzielono przez długość obserwowaną, zamiast emitowanej."},0.00002),
-        num("v",2985,"km/s",{"3000":"Zastosowano przybliżenie v ≈ cz; zadanie wymaga dokładnego wzoru.","1492.5":"W dokładnym wzorze błędnie wprowadzono dodatkowy czynnik 1/2.","-2985":"Odwrócono znak: źródło oddala się od detektora."},1)],2,
+        num("v",2985,"km/s",{"3000":"Zastosowano przybliżenie v ≈ cz; zadanie wymaga dokładnego wzoru.","1492.5":"W dokładnym wzorze błędnie wprowadzono dodatkowy czynnik 1/2.","-2985":"Odwrócono znak: źródło oddala się od detektora."},0.5)],2,
         "z = (505−500)/500 = 0,01. Po podniesieniu równania Dopplera do kwadratu i wyznaczeniu β: v = c·(λ_obs²−λ_emit²)/(λ_obs²+λ_emit²) = 300000·(505²−500²)/(505²+500²) km/s ≈ 2985 km/s. Przybliżenie daje 3000 km/s, czyli około 0,5% więcej.",
         [],"Po obliczeniu z przekształć dokładny wzór Dopplera; pamiętaj, że β jest bezwymiarowe.","I.15, X.12")
     ]

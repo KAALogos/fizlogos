@@ -1,12 +1,12 @@
 """Zamienia src/intros.md na src/intros.js (tablica HTML wstępów, jeden na temat).
 
 Format źródła:
-  ## Temat N <nagłówek>     – początek wstępu dla tematu N (1–3)
+  ## Temat N <nagłówek>     – początek wstępu dla tematu N w kolejności plików zadań
   ### <nagłówek sekcji>
   akapity, listy "1." i "-", tabele Markdown, **pogrubienie**
   :::dlaczego <etykieta> … :::   – rozwijane wyjaśnienie
   :::pytanie … Odpowiedź: … ::: – pytanie z odpowiedzią do odsłonięcia
-  :::rysunek <klucz> … ::: – SVG z src/figures/<klucz>.svg, treść = tekst alternatywny
+  :::rysunek <klucz> [szeroki] … ::: – SVG z src/figures/<klucz>.svg, treść = tekst alternatywny
 """
 import html
 import json
@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "src" / "intros.md"
+SOURCES = [ROOT / "src" / name for name in ("intros.md", "intros_kurs.md")]
 OUT = ROOT / "src" / "intros.js"
 
 
@@ -64,11 +64,16 @@ def blocks(lines):
                 answer = ([first] if first else []) + body[k + 1 :]
                 out.append(f'<div class="intro-question">{blocks(body[:k])}<details><summary>Odpowiedź</summary>{blocks(answer)}</details></div>')
             elif kind == "rysunek":
-                key = label.strip()
+                key, _, layout = label.strip().partition(" ")
+                if layout not in ("", "szeroki"):
+                    raise ValueError(f"Nieznany układ rysunku {layout!r}")
                 alt = plain(" ".join(b.strip() for b in body if b.strip()))
                 art = (ROOT / "src" / "figures" / f"{key}.svg").read_text("utf8")
                 art = art.replace("<svg ", f'<svg aria-label="{html.escape(alt)}" ', 1)
-                out.append(f'<figure class="intro-figure">{art}</figure>')
+                figure = ('class="intro-figure intro-figure-wide" tabindex="0"'
+                          ' aria-label="Plansza z przewijaniem poziomym"' if layout
+                          else 'class="intro-figure"')
+                out.append(f'<figure {figure}>{art}</figure>')
             else:
                 raise ValueError(f"Nieznany blok {kind!r}")
             i = j + 1
@@ -111,15 +116,18 @@ def blocks(lines):
 
 
 def convert(text):
-    intros = [None] * 21
     parts = re.split(r"^## Temat (\d+)[ \t]*(.*)$", text, flags=re.M)
+    intros = [None] * max(map(int, parts[1::3]), default=0)
     for n, title, body in zip(parts[1::3], parts[2::3], parts[3::3]):
-        intros[int(n) - 1] = {"title": title.strip(), "html": blocks(body.splitlines())}
+        index = int(n) - 1
+        if index < 0 or intros[index] is not None:
+            raise ValueError(f"Nieprawidłowy lub powtórzony numer tematu {n}")
+        intros[index] = {"title": title.strip(), "html": blocks(body.splitlines())}
     return intros
 
 
 if __name__ == "__main__":
-    data = convert(SRC.read_text("utf8"))
+    data = convert("\n".join(path.read_text("utf8") for path in SOURCES))
     figs = {f.stem: f.read_text("utf8") for f in sorted((ROOT / "src" / "figures").glob("lekcja-*.svg"))}
     OUT.write_text("const intros = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n"
                    + "const lessonFigures = " + json.dumps(figs, ensure_ascii=False) + ";\n", encoding="utf8")

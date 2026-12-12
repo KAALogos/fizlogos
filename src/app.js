@@ -23,11 +23,28 @@ function applyTheme(theme){
   });
 })();
 const sidesOf = b => Object.keys(b).filter(key=>/^(cke\d*|own)$/.test(key)).sort((x,y)=>(x==="own")-(y==="own")||x.localeCompare(y,undefined,{numeric:true}));
-const SECTIONS = [{name:"Mechanika",slug:"mechanika",dzial:"II"},{name:"Bryła sztywna",slug:"bryla",dzial:"III"},{name:"Grawitacja",slug:"grawitacja",dzial:"IV"},{name:"Drgania",slug:"drgania",dzial:"V"},{name:"Termodynamika",slug:"termodynamika",dzial:"VI"},{name:"Elektrostatyka",slug:"elektrostatyka",dzial:"VII"},{name:"Prąd elektryczny",slug:"prad",dzial:"VIII"}];
+const SECTIONS = [
+  {name:"Metody i pomiary",slug:"metody",dzial:"I"},
+  {name:"Mechanika",slug:"mechanika",dzial:"II",diagram:true},
+  {name:"Bryła sztywna",slug:"bryla",dzial:"III",diagram:true},
+  {name:"Grawitacja",slug:"grawitacja",dzial:"IV",diagram:true},
+  {name:"Drgania",slug:"drgania",dzial:"V",diagram:true},
+  {name:"Termodynamika",slug:"termodynamika",dzial:"VI",diagram:true},
+  {name:"Elektrostatyka",slug:"elektrostatyka",dzial:"VII",diagram:true},
+  {name:"Prąd elektryczny",slug:"prad",dzial:"VIII",diagram:true},
+  {name:"Magnetyzm",slug:"magnetyzm",dzial:"IX"},
+  {name:"Fale i optyka",slug:"fale-optyka",dzial:"X"},
+  {name:"Fizyka atomowa",slug:"atomowa",dzial:"XI"},
+  {name:"Fizyka jądrowa",slug:"jadrowa",dzial:"XII"}
+];
 const sectionOf = t => bundles[t].section||"Termodynamika";
 const sectionInfo = name => SECTIONS.find(s=>s.name===name);
 const ORDER = SECTIONS.flatMap(s=>bundles.map((_,i)=>i).filter(i=>sectionOf(i)===s.name));
 const topicsIn = name => ORDER.filter(t=>sectionOf(t)===name);
+const availableSections = SECTIONS.filter(section=>topicsIn(section.name).length);
+const sectionButtons = current => availableSections.map(section=>
+  `<button type="button" data-section-go="${section.name}" aria-pressed="${section.name===current}">${section.dzial}.&nbsp;${section.name}</button>`
+).join("");
 const numOf = t => topicsIn(sectionOf(t)).indexOf(t)+1;
 const allKeys = bundles.flatMap((b,i)=>sidesOf(b).flatMap(side=>b[side].tasks.map((_,j)=>`${i}-${side}-${j}`)));
 function migrate(data){
@@ -53,7 +70,7 @@ const validTopic = t => Number.isInteger(t)&&Boolean(bundles[t]);
 const startTopic = () => {
   if(validTopic(cache.topic)&&(!hashSection||sectionOf(cache.topic)===hashSection.name))return cache.topic;
   if(hashSection)return validTopic(lastTopic[hashSection.name])&&sectionOf(lastTopic[hashSection.name])===hashSection.name?lastTopic[hashSection.name]:topicsIn(hashSection.name)[0];
-  return ORDER[0];
+  return topicsIn("Mechanika")[0];
 };
 const state = {
   order:2,
@@ -110,8 +127,9 @@ const taskFor = side => bundles[state.topic][side].tasks[selected(side)];
 const canCompare = () => Boolean(bundles[state.topic].cke&&bundles[state.topic].own);
 const coachingFor = side => state.exam?null:[meltingCoaching,workCoaching][state.topic]?.[side]?.[selected(side)]??extraCoaching[`${state.topic}-${side}-${selected(side)}`];
 
-function parseNumber(raw) {
+function parseNumber(raw,acceptPercent=false) {
   const cleaned=String(raw).trim().replace(/\s/g,"").replaceAll(",",".").replaceAll("−","-").replaceAll("×","*").replaceAll("·","*");
+  if(acceptPercent&&cleaned.endsWith("%"))return parseNumber(cleaned.slice(0,-1))/100;
   const literal="[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?";
   const fraction=new RegExp(`^(${literal})/(${literal})$`);
   const power=new RegExp(`^(${literal})\\*10\\^([+-]?\\d+)$`);
@@ -128,18 +146,25 @@ function evaluate(task,answer){
     const score=task.method?null:task.max===2&&matches.length===3?Math.max(0,count-1):count===matches.length?task.max:0;
     return {matches,count,score};
   }
-  const matches=task.fields.map((field,i)=>near(field,parseNumber(answer.values[i]),field.expected));
+  const matches=task.fields.map((field,i)=>task.anyField&&!String(answer.values[i]??"").trim()
+    ?null:matchesExpected(field,parseNumber(answer.values[i],field.acceptPercent)));
   return {matches,count:matches.filter(Boolean).length,score:null};
 }
 
 const near=(field,observed,target)=>Number.isFinite(observed)&&Math.abs(observed-target)<=field.tol+1e-9;
+const matchesExpected=(field,observed)=>field.openRange
+  ?observed>field.openRange[0]&&observed<field.openRange[1]
+  :near(field,observed,field.expected)||field.acceptedValues?.includes(observed)===true;
 
-function diagnose(field,n){
+function diagnose(field,n,scale){
   const common=Object.entries(field.common).find(([value])=>near(field,n,Number(value)));
   if(common)return common[1];
-  const scale=(field.scales||[]).find(s=>near(field,n/s.factor,field.expected));
-  if(scale)return `Wartość jest poprawna w ${scale.unit}. Pole wymaga ${field.unit}: ${scale.factor>1?`podziel wynik przez ${scale.factor}`:`pomnóż wynik przez ${Math.round(1/scale.factor)}`}.`;
-  if(field.expected>0&&near(field,-n,field.expected))return "Wartość bezwzględna jest poprawna. Polecenie pyta o ilość, więc podaj liczbę dodatnią. Znak minus wynika z przyjętej konwencji, a nie z błędu w obliczeniach.";
+  if(scale){
+    if(field.acceptPercent&&scale.unit==="%")return "Zapisz wynik jako ułamek albo dopisz znak %.";
+    const format=field.unit||"ułamka";
+    return `Wartość jest poprawna w ${scale.unit}. Pole wymaga ${format}: ${scale.factor>1?`podziel wynik przez ${scale.factor}`:`pomnóż wynik przez ${Math.round(1/scale.factor)}`}.`;
+  }
+  if(field.expected>0&&matchesExpected(field,-n))return "Wartość bezwzględna jest poprawna. Sprawdź znak w równaniu oraz to, jaką wielkość podajesz w tym polu.";
   return "Wynik różni się od klucza. Skorzystaj ze wskazówki i sprawdź zależność oraz jednostkę.";
 }
 
@@ -148,6 +173,7 @@ function themeVar(name,fallback){
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim()||fallback;
 }
 function drawHero(name="Termodynamika"){
+  if(!sectionInfo(name)?.diagram)return;
   const canvas=$("hero-diagram"), c=canvas.getContext("2d");
   if(!c||heroFor===name)return;
   heroFor=name;c.clearRect(0,0,canvas.width,canvas.height);
@@ -223,13 +249,17 @@ function renderChrome(){
   const b=bundles[state.topic], sec=sectionInfo(sectionOf(state.topic));
   state.lastTopic[sec.name]=state.topic;
   document.title=`fizLOGOS · ${sec.name}`;
-  $("section-title").textContent=sec.name;drawHero(sec.name);
+  $("section-title").textContent=sec.name;
+  const hero=$("hero-diagram").closest(".hero-inner");
+  hero.classList.toggle("hero-inner-without-diagram",!sec.diagram);
+  hero.querySelector(".hero-art").hidden=!sec.diagram;
+  drawHero(sec.name);
   $("section-eyebrow").textContent=`Matura z fizyki · Dział ${sec.dzial}`;
-  $("sections").innerHTML=SECTIONS.filter(s=>topicsIn(s.name).length).map(s=>`<button type="button" data-section-go="${s.name}" aria-pressed="${s===sec}">${s.name}</button>`).join("");
+  $("sections").innerHTML=sectionButtons(sec.name);
   if(location.hash!==`#${sec.slug}`)try{history.replaceState(null,"",`#${sec.slug}`);}catch{/* plik lokalny */}
   $("topic-tag").textContent=b.tag;
   $("topic-title").textContent=b.title;
-  $("transfer").textContent=b.transfer;
+  $("transfer").textContent=b.transfer??"";
   const part=partOf(state.topic), theory=part==="theory";
   $("part-tabs").innerHTML=stepsOf(state.topic).map((step,i)=>{
     const done=stepDone(state.topic,step);
@@ -266,9 +296,9 @@ function renderToc(){
   const item=(t,step)=>step==="theory"
     ?sectionsOf(t).map((title,i)=>`<li><button type="button" data-toc-go="${t}:theory" data-section="${i}">${title}</button></li>`).join("")
     :bundles[t][step].tasks.map((task,j)=>`<li><button type="button" data-toc-go="${t}:${step}" data-subtask="${j}" aria-current="${t===state.topic&&step===part&&!state.compare&&j===(Number.isInteger(state.tabs[`${t}-${step}`])?state.tabs[`${t}-${step}`]:0)?"true":"false"}"><span class="toc-id">${task.id}</span> ${rich(task.title)}${state.attempted[`${t}-${step}-${j}`]?' <span class="toc-done" aria-label="sprawdzone">✓</span>':""}</button></li>`).join("");
-  const current=sectionOf(state.topic), shown=SECTIONS.filter(s=>topicsIn(s.name).length);
+  const current=sectionOf(state.topic);
   toc.innerHTML=`<div class="toc-head"><strong>Spis treści</strong><button type="button" class="toc-close" data-toc-close aria-label="Zamknij spis treści">×</button></div>
-  ${shown.length>1?`<div class="toc-sections" role="group" aria-label="Działy">${shown.map(s=>`<button type="button" data-section-go="${s.name}" aria-pressed="${s.name===current}">${s.name}</button>`).join("")}</div>`:""}
+  ${availableSections.length>1?`<div class="toc-sections" role="group" aria-label="Działy">${sectionButtons(current)}</div>`:""}
   <ol class="toc-topics">${topicsIn(current).map(t=>{
     const b=bundles[t], steps=stepsOf(t), done=steps.filter(step=>stepDone(t,step)).length;
     return `<li><details data-topic-toc="${t}" ${t===state.topic||tocOpen.has(String(t))?"open":""}><summary data-topic-sum="${t}" aria-current="${t===state.topic}"${t===state.topic?' class="toc-current"':""}><span class="toc-no">${numOf(t)}</span><span class="toc-title">${rich(b.title)}</span><small>${done===steps.length?"ukończony":`${done}/${steps.length} kroków`}</small></summary>
@@ -330,8 +360,10 @@ function renderIntro(){
   const box=$("topic-intro"), intro=intros[state.topic];
   box.hidden=!intro||partOf(state.topic)!=="theory";
   if(box.hidden){box.replaceChildren();return;}
+  const firstSide=sidesOf(bundles[state.topic])[0];
+  const label=firstSide==="own"?"Zadania fizLOGOS":"Zadania CKE";
   box.innerHTML=`<div class="intro-box"><div class="intro-body">${intro.html}</div>
-    <div class="intro-next"><button type="button" class="check" data-go="${state.topic}:cke">Dalej: Zadania CKE <span aria-hidden="true">→</span></button></div></div>`;
+    <div class="intro-next"><button type="button" class="check" data-go="${state.topic}:${firstSide}">Dalej: ${label} <span aria-hidden="true">→</span></button></div></div>`;
 }
 
 function renderScienceLesson(){
@@ -381,7 +413,7 @@ function choicesMarkup(task,answer,side){
 function fieldsMarkup(task,answer){
   return task.fields.map((field,i)=>`<label class="number-row"><span>${rich(field.label)}</span>
     <span class="number-box"><input data-value="${i}" value="${esc(answer.values[i])}" autocomplete="off" inputmode="text"
-      placeholder="np. 2,5" spellcheck="false"><span class="unit">${rich(field.unit)}</span></span></label>`).join("");
+      placeholder="${field.acceptPercent?"ułamek lub %":"np. 2,5"}" spellcheck="false"><span class="unit">${rich(field.unit)}</span></span></label>`).join("");
 }
 
 function feedbackMarkup(task,answer,coaching){
@@ -390,7 +422,7 @@ function feedbackMarkup(task,answer,coaching){
   const {matches,count,score}=evaluate(task,answer);
   if(task.correct){
     const message=score===null
-      ?`${count}/${matches.length} poprawnych wskazań. Punkty zależą też od uzasadnienia.`
+      ?`${count}/${matches.length} poprawnych wskazań. Punkty zależą też od ${task.drawing?"szkicu":"uzasadnienia"}.`
       :`${score}/${task.max} pkt · ${count}/${matches.length} poprawnych wskazań`;
     if(coaching?.probes?.length&&count!==matches.length)return '<div class="response learn-feedback"><strong>Spróbuj jeszcze raz</strong><p>Sprawdź swój krok poniżej albo odsłoń wskazówkę.</p></div>';
     return `<div class="response"><strong>${message}</strong><ul>${matches.map((ok,i)=>`<li><strong>${task.single?"Wybór":`Wiersz ${i+1}`}</strong> · ${ok?"Poprawnie":"Sprawdź: "+rich(task.correct[i])}. ${rich(task.explanations[i])}</li>`).join("")}</ul></div>`;
@@ -398,15 +430,18 @@ function feedbackMarkup(task,answer,coaching){
   if(!task.fields.length)return '<div class="response"><strong>Uzasadnienie zapisane.</strong><p>Porównaj je z rozwiązaniem i kryteriami poniżej.</p></div>';
   const carried=state.topic===1&&task.id==="2.3"?carriedWork(task,answer):[];
   const list=matches.map((ok,i)=>{
+    if(ok===null)return "";
     const field=task.fields[i];
-    const n=parseNumber(answer.values[i]);
-    const adjusted=(field.scales||[]).some(scale=>near(field,n/scale.factor,field.expected));
-    const message=ok?"Wynik jest poprawny.":carried[i]?"Twój wynik zgadza się z bilansem, jeśli użyjesz pracy wpisanej w zadaniu 2.2.":!coaching?.probes?.length||adjusted?diagnose(field,n):
+    const raw=answer.values[i];
+    const n=parseNumber(raw,field.acceptPercent);
+    const scale=field.acceptPercent&&String(raw).trimEnd().endsWith("%")
+      ?undefined:field.scales?.find(item=>matchesExpected(field,n/item.factor));
+    const message=ok?"Wynik jest poprawny.":carried[i]?"Twój wynik zgadza się z bilansem, jeśli użyjesz pracy wpisanej w zadaniu 2.2.":!coaching?.probes?.length||scale?diagnose(field,n,scale):
       "Sprawdź jeden krok poniżej. Zacznij od tego, którego nie jesteś pewien.";
     return `<li><strong>${rich(field.label)}</strong> · ${rich(message)}</li>`;
   }).join("");
   const previous=carried.filter(Boolean);
-  return `<div class="response"><strong>${count}/${matches.length} poprawnych wyników</strong><ul>${list}</ul></div>
+  return `<div class="response"><strong>${count}/${matches.filter(ok=>ok!==null).length} poprawnych wyników</strong><ul>${list}</ul></div>
   ${previous.length?`<aside class="carried"><strong>Sprawdź pracę w zadaniu 2.2</strong>
   <ul>${previous.map(row=>`<li>${rich(row)}</li>`).join("")}</ul>
   <button type="button" class="quiet" data-action="previous-work">Wróć do zadania 2.2</button></aside>`:""}`;
@@ -661,10 +696,12 @@ $("panels").addEventListener("click",event=>{
       btn.closest(".panel").querySelector("[data-message]").innerHTML='<div class="response error">Zapisz uzasadnienie w polu „Tok rozumowania”.</div>';return;
     }
     const size=task.correct?.length??task.fields.length;
-    if(Array.from({length:size},(_,i)=>String(answer.values[i]??"").trim()).some(v=>!v)){
-      btn.closest(".panel").querySelector("[data-message]").innerHTML='<div class="response error">Uzupełnij wszystkie pola odpowiedzi.</div>';return;
+    const entries=Array.from({length:size},(_,i)=>String(answer.values[i]??"").trim());
+    if(task.anyField?entries.every(v=>!v):entries.some(v=>!v)){
+      const instruction=task.anyField?"Uzupełnij co najmniej jedno pole odpowiedzi.":"Uzupełnij wszystkie pola odpowiedzi.";
+      btn.closest(".panel").querySelector("[data-message]").innerHTML=`<div class="response error">${instruction}</div>`;return;
     }
-    if(task.fields&&task.fields.some((_,i)=>!Number.isFinite(parseNumber(answer.values[i])))){
+    if(task.fields&&entries.some((value,i)=>value&&!Number.isFinite(parseNumber(value,task.fields[i].acceptPercent)))){
       btn.closest(".panel").querySelector("[data-message]").innerHTML='<div class="response error">Wpisz liczbę, ułamek lub zapis w postaci 3,36e2. Jednostka jest podana przy polu.</div>';return;
     }
     answer.checked=true;state.attempted[idOf(side)]=true;update({focusSelector:`${prefix}[data-action="check"]`});

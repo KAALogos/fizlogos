@@ -276,13 +276,18 @@ with sync_playwright() as pw:
         panel.locator("[data-action=check]").click()
         return panel.locator("[data-message]").inner_text()
     assert "1/1 poprawnych" in answer4("cke", 3, ["4/27"])
+    assert "1/1 poprawnych" in answer4("cke", 3, ["14,8 %"])
     assert "względem ciepła pobranego" in answer4("cke", 3, ["0,174"])
-    assert "Wartość jest poprawna w %" in answer4("cke", 3, ["14,8"])
+    assert "dopisz znak %" in answer4("cke", 3, ["14,8"])
+    assert "względem ciepła pobranego" in answer4("cke", 3, ["17,4%"])
     assert "1/1 poprawnych" in answer4("cke2", 2, ["0,12"])
+    assert "1/1 poprawnych" in answer4("cke2", 2, ["12%"])
     assert "Cp = 5R/2" in answer4("cke2", 2, ["0,19"])
     assert "1/1 poprawnych" in answer4("cke3", 1, ["660"])
     assert "1/1 poprawnych" in answer4("cke4", 2, ["4290"])
+    assert "Wpisz liczbę" in answer4("cke4", 2, ["4290%"])
     assert "kelwinach" in answer4("cke4", 2, ["51180"])
+    assert "Wpisz liczbę" in answer4("own", 0, ["1200", "6000", "20%"])
     assert "2/2 poprawnych" in answer4("own", 2, ["4", "10"])
     assert "Cp" in answer4("own", 0, ["1200", "4200", "0,2"])
     assert "przeciwne znaki" in answer4("own", 1, ["1200", "1800"])
@@ -312,6 +317,90 @@ with sync_playwright() as pw:
     adiab.locator("[data-action=check]").click()
     assert "2/2 pkt" in adiab.locator("[data-message]").inner_text()
     assert not errors, errors
+
+    # Odpowiedzi przepisane z oficjalnych kluczy, z jednostkami wskazanymi w polach.
+    cke_tasks = [
+        (0, "cke", [("21.1", ("336",)), ("21.2", ("2",)), ("21.3", "D")]),
+        (0, "cke2", [("6", ("0,47",))]),
+        (1, "cke", [("6.1", "PP"), ("6.2", ("25/4",)), ("6.3", ("2100",))]),
+        (1, "cke2", [("7.1", "PFP"), ("7.2", ("1,67",)), ("7.3", ("124",))]),
+        (2, "cke", [("6.1", "PFP"), ("6.2", ("1", "3", "3/2")), ("6.3", ("5",))]),
+        (2, "cke2", [("7.1", "PP"), ("7.2", ("1203",)), ("7.3", "C")]),
+        (3, "cke", [("6.1", "B"), ("6.2", "PP"), ("6.3", ("2/3",)), ("6.4", ("14,8%",))]),
+        (3, "cke2", [("5.1", "PP"), ("5.2", ("1/2",)), ("5.3", ("12%",))]),
+        (3, "cke3", [
+            ("22.1", "ΔU = 0; |W_spr| > |W_roz|, więc |Q_odd| > |Q_pob|."),
+            ("22.2", ("660",)),
+        ]),
+        (3, "cke4", [("23.1", "A"), ("23.2", "PFF"), ("23.3", ("4290",))]),
+    ]
+    official = browser.new_page(viewport={"width": 1440, "height": 1024})
+    official.goto(target)
+    for topic, side, entries in cke_tasks:
+        go(official, topic, side)
+        panel = official.locator(f'.panel[data-side="{side}"]')
+        assert panel.locator("[data-task]").count() == len(entries)
+        for i, (number, expected) in enumerate(entries):
+            step = panel.locator(f'[data-task="{i}"]')
+            step.click()
+            assert step.inner_text().split()[0] == number, (topic, side, number)
+            maximum = panel.locator(".points").inner_text().split("–")[-1].split()[0]
+            if isinstance(expected, tuple):
+                for j, value in enumerate(expected):
+                    panel.locator(f'input[data-value="{j}"]').fill(value)
+                result = f"{len(expected)}/{len(expected)} poprawnych wyników"
+            elif number == "22.1":
+                panel.locator("[data-note]").fill(expected)
+                result = "Uzasadnienie zapisane"
+            else:
+                for j, choice in enumerate(expected):
+                    panel.locator(f'input[data-value="{j}"][value="{choice}"]').check()
+                result = f"{maximum}/{maximum} pkt"
+            panel.locator("[data-action=check]").click()
+            message = panel.locator("[data-message]").inner_text()
+            assert result in message, (topic, side, number, message)
+    assert official.locator("#progress").inner_text() == "28 / 40 oddanych"
+    panel.locator(".solution summary").click()
+    assert "w nagłówku zadania" in panel.locator(".solution .task-standard").inner_text().lower()
+    assert "przy 2 pkt" in panel.locator(".solution .task-standard").inner_text()
+    panel.locator('[data-task="0"]').click()
+    panels_alt = panel.locator(".task-extra img").get_attribute("alt")
+    assert "B: kierunki prac jak w A" in panels_alt
+    assert "C: praca rozprężania wpływa, praca sprężania wypływa" in panels_alt
+    go(official, 2)
+    sketch = official.locator(".panel.cke")
+    sketch.locator('[data-task="1"]').click()
+    assert sketch.locator("canvas").is_visible()
+    sketch.locator(".solution summary").click()
+    assert "łuku izotermy przechodzącego przez X" in sketch.locator(".solution .task-standard").inner_text()
+    author_answers = (
+        (("200",), ("100",), ("4/3",)),
+        (("5",), ("450", "600"), ("1650", "1800")),
+        ("PFF", ("4/9",), "0−"),
+        (("1200", "6000", "0,20"), ("600", "1800"), ("4", "10")),
+    )
+    for topic, tasks in enumerate(author_answers):
+        go(official, topic, "own")
+        panel = official.locator('.panel[data-side="own"]')
+        assert panel.locator("[data-task]").count() == len(tasks)
+        for task, values in enumerate(tasks):
+            panel.locator(f'[data-task="{task}"]').click()
+            if isinstance(values, tuple):
+                for i, value in enumerate(values):
+                    panel.locator(f'input[data-value="{i}"]').fill(value)
+                expected = f"{len(values)}/{len(values)} poprawnych wyników"
+            else:
+                for i, value in enumerate(values):
+                    panel.locator(f'input[data-value="{i}"][value="{value}"]').check()
+                expected = f"{len(values)}/{len(values)} poprawnych wskazań"
+            panel.locator("[data-action=check]").click()
+            assert expected in panel.locator("[data-message]").inner_text(), (topic, task, expected)
+            if values == "0−":
+                panel.locator(".solution summary").click()
+                assert panel.locator("[data-method]").count() == 2
+    assert official.locator("#progress").inner_text() == "40 / 40 oddanych"
+    official.close()
+
     mobile = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     mobile.goto(target)
     mobile.locator('#part-tabs [data-part="cke"]').click()
@@ -392,4 +481,4 @@ with sync_playwright() as pw:
     saved = old.evaluate("JSON.parse(localStorage.getItem('fizlogos.termolab.v1'))")
     assert saved["order"] == 2 and "2-own-1" in saved["answers"] and saved["attempted"]["0-cke-0"]
     browser.close()
-print("OK: 40 podzadań, wstęp do tematu 4, wskazówki do nowych zadań CKE, wiązka T04 (7 nowych wiązek CKE), kroki teoria/CKE/fizLOGOS, spis treści, przeniesienie starych zapisów, wstępy do 3 tematów, 2 lekcje, stopnie pomocy, błędna odpowiedź i błąd przeniesiony, przejście do CKE, zapis odpowiedzi, tryby i telefon")
+print("OK: 40 podzadań (28 CKE sprawdzone z kluczami), wstęp do tematu 4, wskazówki do zadań CKE, wiązka T04, kroki teoria/CKE/fizLOGOS, spis treści, przeniesienie starych zapisów, wstępy do 3 tematów, 2 lekcje, stopnie pomocy, błędna odpowiedź i błąd przeniesiony, przejście do CKE, zapis odpowiedzi, tryby i telefon")
