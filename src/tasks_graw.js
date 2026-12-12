@@ -261,7 +261,7 @@ Object.assign(bundles.find(b=>b.code==="G1"),{
         "g_A = v_A²/r_A = 4000²/(4·10^{6}) = 4 m/s². GM = g_{A}r_A². Zatem g(R) = g_A·(r_A/R)² = 4·(4000/2000)² = 16 m/s².",
         [],"Połącz przyspieszenie dośrodkowe z polem grawitacyjnym. Następnie porównaj odległości od środka planety.","II.9, IV.1, IV.2, IV.4"),
       openTask("1.2","Okres obiegu próbnika","Oblicz okres obiegu próbnika po orbicie A. Wynik podaj w sekundach, zaokrąglony do całych sekund.",[
-        num("T_A",6283,"s",{"1000":"Podzielono promień przez prędkość; droga w pełnym obiegu to 2πr.","3142":"Użyto promienia planety zamiast promienia orbity.","12566":"Użyto średnicy zamiast promienia we wzorze 2πr."},1)],1,
+        num("T_A",6283,"s",{"1000":"Podzielono promień przez prędkość; droga w pełnym obiegu to 2πr.","3142":"Użyto promienia planety zamiast promienia orbity.","12566":"Użyto średnicy zamiast promienia we wzorze 2πr."},0.5)],1,
         "T_A = 2πr_A/v_A = 2π·4·10^{6}/4000 s = 2000π s ≈ 6283 s.",
         [],"Przy pełnym obiegu próbnik przebywa obwód okręgu.","II.8, II.9, IV.4, I.15"),
       openTask("1.3","Energia zmiany orbity i prędkość ucieczki","Próbnik przeniesiono z orbity A na B. Oblicz pracę netto siły ciągu w MJ. Następnie oblicz prędkość ucieczki z odległości r_B w km/s (prędkość całkowitą, nie jej przyrost).",[
@@ -314,7 +314,7 @@ Object.assign(bundles.find(b=>b.code==="G3"),{
         [],"W późniejszej epoce skala wszystkich odległości jest większa o ten sam czynnik.","I.19, IV.10"),
       openTask("3.3","Przesunięcie widma i prędkość źródła","Dla źródła N oblicz z oraz dokładną radialną prędkość oddalania w km/s. Użyj zależności λ_obs/λ_emit = √((1+β)/(1−β)), gdzie β = v/c. Prędkość zaokrąglij do całych km/s.",[
         num("z",0.01,"",{"1.01":"Podano stosunek długości fal, czyli 1+z, zamiast z.","0.009901":"Różnicę długości fal podzielono przez długość obserwowaną, zamiast emitowanej."},0.00002),
-        num("v",2985,"km/s",{"3000":"Zastosowano przybliżenie v ≈ cz; zadanie wymaga dokładnego wzoru.","1492.5":"W dokładnym wzorze błędnie wprowadzono dodatkowy czynnik 1/2.","-2985":"Odwrócono znak: źródło oddala się od detektora."},1)],2,
+        num("v",2985,"km/s",{"3000":"Zastosowano przybliżenie v ≈ cz; zadanie wymaga dokładnego wzoru.","1492.5":"W dokładnym wzorze błędnie wprowadzono dodatkowy czynnik 1/2.","-2985":"Odwrócono znak: źródło oddala się od detektora."},0.5)],2,
         "z = (505−500)/500 = 0,01. Po podniesieniu równania Dopplera do kwadratu i wyznaczeniu β: v = c·(λ_obs²−λ_emit²)/(λ_obs²+λ_emit²) = 300000·(505²−500²)/(505²+500²) km/s ≈ 2985 km/s. Przybliżenie daje 3000 km/s, czyli około 0,5% więcej.",
         [],"Po obliczeniu z przekształć dokładny wzór Dopplera; pamiętaj, że β jest bezwymiarowe.","I.15, X.12")
     ]

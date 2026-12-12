@@ -373,6 +373,32 @@ with sync_playwright() as pw:
     assert sketch.locator("canvas").is_visible()
     sketch.locator(".solution summary").click()
     assert "łuku izotermy przechodzącego przez X" in sketch.locator(".solution .task-standard").inner_text()
+    author_answers = (
+        (("200",), ("100",), ("4/3",)),
+        (("5",), ("450", "600"), ("1650", "1800")),
+        ("PFF", ("4/9",), "0−"),
+        (("1200", "6000", "0,20"), ("600", "1800"), ("4", "10")),
+    )
+    for topic, tasks in enumerate(author_answers):
+        go(official, topic, "own")
+        panel = official.locator('.panel[data-side="own"]')
+        assert panel.locator("[data-task]").count() == len(tasks)
+        for task, values in enumerate(tasks):
+            panel.locator(f'[data-task="{task}"]').click()
+            if isinstance(values, tuple):
+                for i, value in enumerate(values):
+                    panel.locator(f'input[data-value="{i}"]').fill(value)
+                expected = f"{len(values)}/{len(values)} poprawnych wyników"
+            else:
+                for i, value in enumerate(values):
+                    panel.locator(f'input[data-value="{i}"][value="{value}"]').check()
+                expected = f"{len(values)}/{len(values)} poprawnych wskazań"
+            panel.locator("[data-action=check]").click()
+            assert expected in panel.locator("[data-message]").inner_text(), (topic, task, expected)
+            if values == "0−":
+                panel.locator(".solution summary").click()
+                assert panel.locator("[data-method]").count() == 2
+    assert official.locator("#progress").inner_text() == "40 / 40 oddanych"
     official.close()
 
     mobile = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)

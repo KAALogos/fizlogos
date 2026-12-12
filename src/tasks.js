@@ -41,7 +41,7 @@ const bundles = [
     },
     own:{
       name:"Ogrzewanie próbki ze stratami energii",source:"fizLOGOS · wiązka T02",img:"own-2",
-      alt:"Wykres temperatury próbki od czasu, z poziomym odcinkiem BC przy 30 stopniach.",
+      alt:"Wykres temperatury próbki w stopniach Celsjusza od czasu w sekundach. Odcinki łączą A: 0 s, 20 °C; B: 60 s, 30 °C; C: 260 s, 30 °C; D: 340 s, 40 °C.",
       intro:"Próbkę czystej substancji o masie 80,0 g ogrzewano grzałką o mocy 48,0 W. W każdej sekundzie 8,0 J energii trafiało do otoczenia, a resztę otrzymywała próbka.",
       tasks:[
         openTask("1.1","Czas topnienia","Wskaż odcinek topnienia i wyznacz jego czas trwania.",[num("Czas topnienia",200,"s",{"260":"Odczytałeś chwilę końca topnienia. Zacznij liczyć od początku odcinka BC."})],1,
@@ -109,7 +109,7 @@ const bundles = [
     },
     own:{
       name:"Praca i ciepło w przemianach gazu",source:"fizLOGOS · wiązka T03",img:"own-3",
-      alt:"Wykres p(V) z dwiema drogami od A do B: odcinkiem AB i łamaną ACB.",
+      alt:"Wykres ciśnienia w kPa od objętości w dm³. Punkty A: 2 dm³, 100 kPa; C: 2 dm³, 200 kPa; B: 5 dm³, 200 kPa. Drogi od A do B biegną po odcinku AB i po łamanej ACB.",
       intro:"Gaz doskonały o C_v = 3R/2 może przejść z A do B po prostej AB lub po łamanej ACB. W_g oznacza pracę wykonaną przez gaz.",
       tasks:[
         openTask("2.1","Stosunek temperatur","Oblicz T_B/T_A. Uzasadnij, czy ten stosunek zależy od drogi.",[num("T_B / T_A",5,"",{"6.25":"Zależność T ∝ V² obowiązuje tylko wtedy, gdy przedłużenie prostej przechodzi przez początek układu. Prosta AB przecina oś ciśnienia powyżej zera. Porównaj iloczyny pV.","2":"To stosunek ciśnień. Temperatura zależy od iloczynu pV.","2.5":"To stosunek objętości. Temperatura zależy od iloczynu pV."})],2,
@@ -182,7 +182,7 @@ const bundles = [
     },
     own:{
       name:"Przemiany gazu w cylindrze",source:"fizLOGOS · wiązka T01",img:"own-1",
-      alt:"Autorski wykres ciśnienia w kPa od temperatury w kelwinach, A → B → C → D.",
+      alt:"Wykres ciśnienia w kPa od temperatury w kelwinach. Odcinki łączą A: 300 K, 100 kPa; B: 450 K, 150 kPa; C: 450 K, 225 kPa; D: 300 K, 225 kPa.",
       intro:"Ustalona ilość gazu doskonałego przechodzi kolejno przez stany A → B → C → D. Kolejne stany na wykresie łączą odcinki proste.",
       tasks:[
         quiz("3.1","Właściwości przemian gazowych","Wybierz prawdę lub fałsz w każdym wierszu.",[
@@ -199,7 +199,8 @@ const bundles = [
         {...quiz("3.3","Znaki pracy gazu","Wybierz znak pracy wykonanej przez gaz w obu przemianach. Następnie uzasadnij wybór.",["A → B","B → C"],["0","−"],2,[
           "T/p jest stałe. Objętość się nie zmienia, więc gaz nie wykonuje pracy.",
           "Przy stałym T wzrost p oznacza spadek V. Praca wykonana przez sprężany gaz jest ujemna."
-        ],"Praca gazu zależy od kierunku zmiany objętości. Oblicz lub porównaj T/p w stanach końcowych.","VI.8, VI.11–VI.12"),choices:["+","0","−"],method:true}
+        ],"Praca gazu zależy od kierunku zmiany objętości. Oblicz lub porównaj T/p w stanach końcowych.","VI.8, VI.11–VI.12"),choices:["+","0","−"],method:true,
+          checks:["A → B: uzasadniłem zerową pracę stałą objętością przy stałym T/p.","B → C: uzasadniłem ujemną pracę gazu zmniejszaniem się objętości przy stałej temperaturze."]}
       ]
     }
   },

@@ -7,10 +7,15 @@ target = (root / "fizLOGOS-termodynamika.html").as_uri()
 edge = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
 browser_path = environ.get("FIZLOGOS_BROWSER") or (str(edge) if edge.exists() else None)
 shots = environ.get("FIZLOGOS_SHOTS")
+AUTHOR_ANSWERS = {
+    "G1": (("4", "16"), ("6283",), ("200", "4")),
+    "G2": (("4000", "16000"), ("1",), ("8",)),
+    "G3": (("60", "3600"), ("60", "72"), ("0,01", "2985")),
+}
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=browser_path, headless=True)
-    page = browser.new_page(viewport={"width": 1390, "height": 1024})
+    page = browser.new_page(viewport={"width": 1390, "height": 1024}, offline=True)
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(target + "#grawitacja")
@@ -27,17 +32,25 @@ with sync_playwright() as pw:
     topics = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Grawitacja')")
     checked = 0
     for t in topics:
+        code = page.evaluate(f"bundles[{t}].code")
         sides = page.evaluate(f"sidesOf(bundles[{t}])")
         for side in sides:
             page.evaluate(f"goTo({t},'{side}',{{scroll:false}})")
             n = page.evaluate(f"bundles[{t}]['{side}'].tasks.length")
+            if side == "own":
+                assert len(AUTHOR_ANSWERS[code]) == n
             info = page.locator(f'#part-tabs [data-part="{side}"] small').inner_text()
             assert info == f"0/{n} sprawdzone", info
             for j in range(n):
                 page.evaluate(f"state.tabs['{t}-{side}']={j};update()")
                 task = page.evaluate(f"bundles[{t}]['{side}'].tasks[{j}]")
                 panel = page.locator(f'.panel[data-side="{side}"]')
-                if task.get("correct"):
+                if side == "own":
+                    values = AUTHOR_ANSWERS[code][j]
+                    assert len(values) == len(task["fields"])
+                    for i, value in enumerate(values):
+                        panel.locator(f'[data-value="{i}"]').fill(value)
+                elif task.get("correct"):
                     for i, ch in enumerate(task["correct"]):
                         panel.locator(f'input[name="{side}-{i}"][value="{ch}"]').check()
                 elif task["fields"]:
@@ -63,6 +76,19 @@ with sync_playwright() as pw:
                 page.screenshot(path=f"{shots}/graw-{t}-{side}.png", full_page=True)
     assert checked == total, checked
     assert page.locator("#progress").inner_text() == f"{total} / {total} oddanych"
+
+    # Oba polecenia autorskie wymagają zaokrąglenia do jedności.
+    for topic, task, field, count, neighbors in (
+        (12, 1, 0, "0/1", ("6282", "6284")),
+        (14, 2, 1, "1/2", ("2984", "2986")),
+    ):
+        page.evaluate(f"goTo({topic},'own',{{scroll:false}});state.tabs['{topic}-own']={task};update()")
+        panel = page.locator('.panel[data-side="own"]')
+        for value in neighbors:
+            panel.locator(f'[data-value="{field}"]').fill(value)
+            panel.locator('[data-action="check"]').click()
+            message = panel.locator("[data-message]").inner_text()
+            assert f"{count} poprawnych wyników" in message, (value, message)
 
     # Informator CKE 5.1 i 5.2 dopuszcza wartości wewnątrz przedziałów otwartych.
     page.evaluate("goTo(12,'cke2',{scroll:false})")
