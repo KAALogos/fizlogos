@@ -163,8 +163,8 @@ with sync_playwright() as pw:
     page.goto(URI + "#metody")
     page.locator("#part-tabs button").first.wait_for()
     assert page.locator("#section-title").inner_text() == "Metody i pomiary"
-    labels = page.locator("#sections button").all_text_contents()
-    assert labels == page.locator("#toc .toc-sections button").all_text_contents()
+    labels = page.locator("#toc .toc-sections button").all_text_contents()
+    assert not page.locator("#sections").is_visible()
     assert [label.split(".")[0] for label in labels] == [
         "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII",
     ]

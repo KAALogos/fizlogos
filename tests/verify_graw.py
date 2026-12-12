@@ -22,7 +22,7 @@ with sync_playwright() as pw:
     page.locator("#part-tabs button").first.wait_for()
     assert page.title() == "fizLOGOS · Grawitacja", page.title()
     assert page.locator("#section-title").inner_text() == "Grawitacja"
-    assert page.locator("#sections button").count() == 12
+    assert page.locator("#toc .toc-sections button").count() == 12
     total = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Grawitacja').reduce((n,t)=>n+sidesOf(bundles[t]).reduce((m,s)=>m+bundles[t][s].tasks.length,0),0)")
     assert total == 39, total
     assert page.locator("#progress").inner_text() == f"0 / {total} oddanych", page.locator("#progress").inner_text()

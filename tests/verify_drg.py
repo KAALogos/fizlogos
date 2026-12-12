@@ -33,7 +33,7 @@ with sync_playwright() as pw:
     page.locator("#part-tabs button").first.wait_for()
     assert page.title() == "fizLOGOS · Drgania", page.title()
     assert page.locator("#section-title").inner_text() == "Drgania"
-    assert page.locator("#sections button").count() == 12
+    assert page.locator("#toc .toc-sections button").count() == 12
     total = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Drgania').reduce((n,t)=>n+sidesOf(bundles[t]).reduce((m,s)=>m+bundles[t][s].tasks.length,0),0)")
     assert total == 21, total
     assert page.locator("#progress").inner_text() == f"0 / {total} oddanych", page.locator("#progress").inner_text()

@@ -2163,6 +2163,49 @@ body[data-mode="exam"] .sim-lab {
   }
 }
 
+/* Status sprawdzenia: poprawnie / do poprawy / ocena według kryteriów */
+.toc-done.is-bad, .task-nav .done.is-bad { color: var(--accent-heat); }
+.toc-done.is-manual, .task-nav .done.is-manual { color: var(--muted); }
+.task-nav button[aria-current="step"] .done.is-bad { color: #ffb4a6; }
+.task-nav button[aria-current="step"] .done.is-manual { color: var(--bg); opacity: 0.8; }
+.part-tabs button[data-done="bad"]:not([aria-pressed="true"]) .part-no {
+  background: var(--accent-heat-soft);
+  color: var(--accent-heat);
+  border-color: var(--accent-heat);
+}
+
+/* Jedna lista działów: w spisie treści; w nagłówku tylko przycisk na wąskim ekranie */
+.section-switch {
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: var(--radius);
+}
+.section-switch:hover { background: var(--plate); }
+@media (min-width: 1000px) {
+  .sections { display: none; }
+}
+
+/* Telefon: wszystkie kroki widoczne, bez przewijania w bok */
+@media (max-width: 710px) {
+  .part-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow-x: visible;
+  }
+  .part-tabs button {
+    min-width: 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .part-tabs button:nth-of-type(even) { border-left: 1px solid var(--border); }
+  .part-tabs button:nth-of-type(-n+2) { border-top: 0; }
+  .part-tabs button:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
+}
+
 .intro-body:has(> .intro-figure-wide) {
   max-width: none;
 }
@@ -7845,6 +7888,17 @@ const stepName = (topic,step,short=false) => {
 };
 const stepsOf = topic => state.exam||!intros[topic]?sidesOf(bundles[topic]):["theory",...sidesOf(bundles[topic])];
 const sideAttempts = (topic,side) => bundles[topic][side].tasks.filter((_,j)=>state.attempted[`${topic}-${side}-${j}`]).length;
+const taskStatus = key => {
+  if(!state.attempted[key])return null;
+  const [t,side,j]=key.split("-"), task=bundles[t]?.[side]?.tasks[j], ans=state.answers[key];
+  if(!task||!ans||(!task.correct&&!task.fields.length))return "manual";
+  const graded=evaluate(task,{...ans,values:ans.values??[]}).matches.filter(m=>m!==null);
+  return graded.length&&graded.every(Boolean)?"ok":"bad";
+};
+const MARKS = {ok:["✓","poprawnie"],bad:["✗","do poprawy"],manual:["✎","zapisane, oceń według kryteriów"]};
+const markOf = (st,cls) => st?`<span class="${cls} is-${st}" aria-label="${MARKS[st][1]}">${MARKS[st][0]}</span>`:"";
+const sideBad = (topic,side) => bundles[topic][side].tasks.filter((_,j)=>taskStatus(`${topic}-${side}-${j}`)==="bad").length;
+const stepBad = (topic,step) => step!=="theory"&&sideBad(topic,step)>0;
 const stepDone = (topic,step) => step==="theory"?state.seen[topic]===true:sideAttempts(topic,step)===bundles[topic][step].tasks.length;
 const partOf = topic => {
   const steps=stepsOf(topic), saved=state.parts[topic];
@@ -8003,17 +8057,17 @@ function renderChrome(){
   hero.querySelector(".hero-art").hidden=!sec.diagram;
   drawHero(sec.name);
   $("section-eyebrow").textContent=`Matura z fizyki · Dział ${sec.dzial}`;
-  $("sections").innerHTML=sectionButtons(sec.name);
+  $("sections").innerHTML=availableSections.length>1?`<button type="button" class="section-switch" data-open-sections aria-controls="toc">Wszystkie działy (${availableSections.length}) ▾</button>`:"";
   if(location.hash!==`#${sec.slug}`)try{history.replaceState(null,"",`#${sec.slug}`);}catch{/* plik lokalny */}
   $("topic-tag").textContent=b.tag;
   $("topic-title").textContent=b.title;
   $("transfer").textContent=b.transfer??"";
   const part=partOf(state.topic), theory=part==="theory";
   $("part-tabs").innerHTML=stepsOf(state.topic).map((step,i)=>{
-    const done=stepDone(state.topic,step);
-    const info=step==="theory"?`${intros[state.topic].html.match(/<h4>/g).length} sekcji`:`${sideAttempts(state.topic,step)}/${bundles[state.topic][step].tasks.length} sprawdzone`;
+    const bad=stepBad(state.topic,step), done=stepDone(state.topic,step)?(bad?"bad":"true"):"false";
+    const info=step==="theory"?`${intros[state.topic].html.match(/<h4>/g).length} sekcji`:`${sideAttempts(state.topic,step)}/${bundles[state.topic][step].tasks.length} sprawdzone${bad?` · ${sideBad(state.topic,step)} do poprawy`:""}`;
     return `${i?'<span class="part-arrow" aria-hidden="true">→</span>':""}<button type="button" data-part="${step}" aria-pressed="${step===part}" data-done="${done}">
-      <span class="part-no">${done?"✓":i+1}</span><span><strong><span class="wide-label">${stepName(state.topic,step)}</span><span class="narrow-label">${stepName(state.topic,step,true)}</span></strong><small>${info}</small></span></button>`;
+      <span class="part-no">${done==="true"?"✓":done==="bad"?"✗":i+1}</span><span><strong><span class="wide-label">${stepName(state.topic,step)}</span><span class="narrow-label">${stepName(state.topic,step,true)}</span></strong><small>${info}</small></span></button>`;
   }).join("");
   $("compare").hidden=theory||!canCompare()||!["cke","own"].includes(part);
   $("compare").setAttribute("aria-pressed",state.compare);
@@ -8043,14 +8097,14 @@ function renderToc(){
   toc.querySelectorAll("details[data-topic-toc]").forEach(node=>node.querySelector("summary").getAttribute("aria-current")==="true"?tocOpen.delete(node.dataset.topicToc):node.open?tocOpen.add(node.dataset.topicToc):tocOpen.delete(node.dataset.topicToc));
   const item=(t,step)=>step==="theory"
     ?sectionsOf(t).map((title,i)=>`<li><button type="button" data-toc-go="${t}:theory" data-section="${i}">${title}</button></li>`).join("")
-    :bundles[t][step].tasks.map((task,j)=>`<li><button type="button" data-toc-go="${t}:${step}" data-subtask="${j}" aria-current="${t===state.topic&&step===part&&!state.compare&&j===(Number.isInteger(state.tabs[`${t}-${step}`])?state.tabs[`${t}-${step}`]:0)?"true":"false"}"><span class="toc-id">${task.id}</span> ${rich(task.title)}${state.attempted[`${t}-${step}-${j}`]?' <span class="toc-done" aria-label="sprawdzone">✓</span>':""}</button></li>`).join("");
+    :bundles[t][step].tasks.map((task,j)=>`<li><button type="button" data-toc-go="${t}:${step}" data-subtask="${j}" aria-current="${t===state.topic&&step===part&&!state.compare&&j===(Number.isInteger(state.tabs[`${t}-${step}`])?state.tabs[`${t}-${step}`]:0)?"true":"false"}"><span class="toc-id">${task.id}</span> ${rich(task.title)}${state.attempted[`${t}-${step}-${j}`]?" "+markOf(taskStatus(`${t}-${step}-${j}`),"toc-done"):""}</button></li>`).join("");
   const current=sectionOf(state.topic);
   toc.innerHTML=`<div class="toc-head"><strong>Spis treści</strong><button type="button" class="toc-close" data-toc-close aria-label="Zamknij spis treści">×</button></div>
   ${availableSections.length>1?`<div class="toc-sections" role="group" aria-label="Działy">${sectionButtons(current)}</div>`:""}
   <ol class="toc-topics">${topicsIn(current).map(t=>{
     const b=bundles[t], steps=stepsOf(t), done=steps.filter(step=>stepDone(t,step)).length;
     return `<li><details data-topic-toc="${t}" ${t===state.topic||tocOpen.has(String(t))?"open":""}><summary data-topic-sum="${t}" aria-current="${t===state.topic}"${t===state.topic?' class="toc-current"':""}><span class="toc-no">${numOf(t)}</span><span class="toc-title">${rich(b.title)}</span><small>${done===steps.length?"ukończony":`${done}/${steps.length} kroków`}</small></summary>
-    <ol class="toc-steps">${steps.map(step=>`<li><button type="button" class="toc-step" data-toc-go="${t}:${step}" aria-current="${t===state.topic&&step===part?"location":"false"}">${stepName(t,step)}${stepDone(t,step)?' <span class="toc-done" aria-label="ukończone">✓</span>':""}</button>
+    <ol class="toc-steps">${steps.map(step=>`<li><button type="button" class="toc-step" data-toc-go="${t}:${step}" aria-current="${t===state.topic&&step===part?"location":"false"}">${stepName(t,step)}${stepDone(t,step)?" "+markOf(stepBad(t,step)?"bad":"ok","toc-done"):""}</button>
       ${t===state.topic&&step===part?`<ol class="toc-items">${item(t,step)}</ol>`:""}</li>`).join("")}</ol></details></li>`;}).join("")}</ol>`;
   spyToc();
 }
@@ -8073,7 +8127,7 @@ function setToc(open){
   if(open){renderToc();$("toc").querySelector('button[aria-current="true"],button[aria-current="location"]')?.scrollIntoView({block:"center"});}
 }
 $("toc-toggle").addEventListener("click",()=>setToc(!$("toc").classList.contains("open")));
-document.addEventListener("click",event=>{if($("toc").classList.contains("open")&&!event.target.closest("#toc,#toc-toggle"))setToc(false);});
+document.addEventListener("click",event=>{if($("toc").classList.contains("open")&&!event.target.closest("#toc,#toc-toggle,[data-open-sections]"))setToc(false);});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&$("toc").classList.contains("open")){setToc(false);$("toc-toggle").focus();}});
 let spyQueued=false;
 window.addEventListener("scroll",()=>{if(spyQueued)return;spyQueued=true;requestAnimationFrame(()=>{spyQueued=false;spyToc();});},{passive:true});
@@ -8103,7 +8157,7 @@ function goSection(name){
   const saved=state.lastTopic[name], t=validTopic(saved)&&sectionOf(saved)===name?saved:topicsIn(name)[0];
   goTo(t,partOf(t),{scroll:false});
 }
-$("sections").addEventListener("click",event=>{const btn=event.target.closest("[data-section-go]");if(btn)goSection(btn.dataset.sectionGo);});
+$("sections").addEventListener("click",event=>{if(event.target.closest("[data-open-sections]")){setToc(true);$("toc").scrollTop=0;}});
 function renderIntro(){
   const box=$("topic-intro"), intro=intros[state.topic];
   box.hidden=!intro||partOf(state.topic)!=="theory";
@@ -8264,7 +8318,7 @@ function renderPanel(side){
       ${b.img?diagram(b.img,b.alt):""}
       <div class="meta-links">${official?(b.paper?`<a href="${b.paper}" target="_blank" rel="noopener">Oryginał CKE ↗</a>${state.exam?"":`<a href="${b.key}" target="_blank" rel="noopener">Klucz CKE ↗</a>`}`:`<span>Arkusz ${rich(b.sheet)}</span>`):"<span>Formuła 2023 · PP 2024</span>"}</div>
       <div class="task-nav" aria-label="Podzadania ${official?"CKE":"fizLOGOS"}">${b.tasks.map((t,i)=>`<button type="button" data-task="${i}" aria-current="${i===selected(side)?"step":"false"}">${t.id}
-       ${state.answers[idOf(side,i)]?.checked?'<span class="done" aria-label="zapisane">✓</span>':""}</button>`).join("")}</div>
+       ${state.answers[idOf(side,i)]?.checked?markOf(taskStatus(idOf(side,i))??"manual","done"):""}</button>`).join("")}</div>
       <div class="task-head"><h4>${rich(task.title)}</h4><span class="points">0–${task.max} pkt</span></div>
       <p class="prompt">${rich(task.prompt)}</p>
       ${coach?`<aside class="plain-brief"><strong>Co masz zrobić?</strong><p>${rich(coach.plain)}</p></aside>

@@ -45,7 +45,7 @@ with sync_playwright() as pw:
     page.locator("#part-tabs button").first.wait_for()
     assert page.title() == "fizLOGOS · Mechanika", page.title()
     assert page.locator("#section-title").inner_text() == "Mechanika"
-    assert page.locator("#sections button").count() == 12
+    assert page.locator("#toc .toc-sections button").count() == 12
     assert page.locator("#progress").inner_text() == "0 / 54 oddanych", page.locator("#progress").inner_text()
     toc = page.locator("#toc .toc-topics > li")
     assert toc.count() == 5
@@ -143,10 +143,10 @@ with sync_playwright() as pw:
     # navigation across sections
     page.evaluate("goTo(8,'own',{scroll:false})")
     assert "Bryła sztywna · Temat 1" in page.locator("#next-step").inner_text(), page.locator("#next-step").inner_text()
-    page.locator("#sections [data-section-go='Termodynamika']").click()
+    page.locator("#toc .toc-sections [data-section-go='Termodynamika']").click()
     assert page.title() == "fizLOGOS · Termodynamika" and page.url.endswith("#termodynamika")
     assert page.locator("#progress").inner_text() == "0 / 40 oddanych"
-    page.locator("#sections [data-section-go='Mechanika']").click()
+    page.locator("#toc .toc-sections [data-section-go='Mechanika']").click()
     assert page.evaluate("state.topic") == 8
     page.reload(); page.locator("#part-tabs button").first.wait_for()
     assert page.evaluate("state.topic") == 8 and page.locator("#progress").inner_text() == "54 / 54 oddanych"

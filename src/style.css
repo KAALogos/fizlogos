@@ -2155,3 +2155,46 @@ body[data-mode="exam"] .sim-lab {
     transition: none !important;
   }
 }
+
+/* Status sprawdzenia: poprawnie / do poprawy / ocena według kryteriów */
+.toc-done.is-bad, .task-nav .done.is-bad { color: var(--accent-heat); }
+.toc-done.is-manual, .task-nav .done.is-manual { color: var(--muted); }
+.task-nav button[aria-current="step"] .done.is-bad { color: #ffb4a6; }
+.task-nav button[aria-current="step"] .done.is-manual { color: var(--bg); opacity: 0.8; }
+.part-tabs button[data-done="bad"]:not([aria-pressed="true"]) .part-no {
+  background: var(--accent-heat-soft);
+  color: var(--accent-heat);
+  border-color: var(--accent-heat);
+}
+
+/* Jedna lista działów: w spisie treści; w nagłówku tylko przycisk na wąskim ekranie */
+.section-switch {
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: var(--radius);
+}
+.section-switch:hover { background: var(--plate); }
+@media (min-width: 1000px) {
+  .sections { display: none; }
+}
+
+/* Telefon: wszystkie kroki widoczne, bez przewijania w bok */
+@media (max-width: 710px) {
+  .part-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow-x: visible;
+  }
+  .part-tabs button {
+    min-width: 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .part-tabs button:nth-of-type(even) { border-left: 1px solid var(--border); }
+  .part-tabs button:nth-of-type(-n+2) { border-top: 0; }
+  .part-tabs button:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
+}
