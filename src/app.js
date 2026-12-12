@@ -398,7 +398,7 @@ function feedbackMarkup(task,answer,coaching){
   const {matches,count,score}=evaluate(task,answer);
   if(task.correct){
     const message=score===null
-      ?`${count}/${matches.length} poprawnych wskazań. Punkty zależą też od uzasadnienia.`
+      ?`${count}/${matches.length} poprawnych wskazań. Punkty zależą też od ${task.drawing?"szkicu":"uzasadnienia"}.`
       :`${score}/${task.max} pkt · ${count}/${matches.length} poprawnych wskazań`;
     if(coaching?.probes?.length&&count!==matches.length)return '<div class="response learn-feedback"><strong>Spróbuj jeszcze raz</strong><p>Sprawdź swój krok poniżej albo odsłoń wskazówkę.</p></div>';
     return `<div class="response"><strong>${message}</strong><ul>${matches.map((ok,i)=>`<li><strong>${task.single?"Wybór":`Wiersz ${i+1}`}</strong> · ${ok?"Poprawnie":"Sprawdź: "+rich(task.correct[i])}. ${rich(task.explanations[i])}</li>`).join("")}</ul></div>`;
