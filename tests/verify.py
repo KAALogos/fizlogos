@@ -117,9 +117,9 @@ with sync_playwright() as pw:
     cke.locator('[data-task="2"]').click()
     assert cke.locator(".diagram").count() == 2
     cke.locator(".diagram.task-extra").click()
-    assert page.locator("dialog").is_visible()
+    assert page.locator("#zoom").is_visible()
     page.keyboard.press("Escape")
-    assert not page.locator("dialog").is_visible()
+    assert not page.locator("#zoom").is_visible()
     cke.locator('input[value="D"]').check()
     cke.locator("[data-action=check]").click()
     assert "1/1 pkt" in cke.locator("[data-message]").inner_text()

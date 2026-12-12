@@ -2198,3 +2198,115 @@ body[data-mode="exam"] .sim-lab {
   .part-tabs button:nth-of-type(-n+2) { border-top: 0; }
   .part-tabs button:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
 }
+
+/* Karta wzorów CKE – panel boczny */
+dialog.formulas {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(620px, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--ink);
+  display: none;
+  flex-direction: column;
+}
+dialog.formulas[open] { display: flex; }
+.formulas-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.formulas-head h2 { margin: 0; font-size: 21px; line-height: 1.2; }
+.formulas-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.formulas-tools input {
+  flex: 1 1 220px;
+  min-width: 0;
+  font: inherit;
+  font-size: 15px;
+  padding: 7px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--ink);
+}
+.formulas-scope { display: flex; }
+.formulas-scope button, .f-empty button {
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+}
+.formulas-scope button:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+.formulas-scope button:last-child { border-radius: 0 var(--radius) var(--radius) 0; border-left: 0; }
+.formulas-scope button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.formulas-list { flex: 1; overflow-y: auto; padding: 4px 20px 16px; }
+.f-group h3 {
+  margin: 18px 0 6px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-cke);
+}
+.f-group ul { list-style: none; margin: 0; padding: 0; }
+.formula { border-bottom: 1px solid var(--border); }
+.f-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 9px 0;
+}
+summary.f-row { cursor: pointer; list-style: none; }
+summary.f-row::-webkit-details-marker { display: none; }
+summary.f-row .f-name::before { content: "▸ "; color: var(--muted); }
+details[open] > summary.f-row .f-name::before { content: "▾ "; }
+.f-name { font-size: 14px; line-height: 1.4; color: var(--muted); }
+.f-expr { font-family: var(--font-serif, Georgia, serif); font-size: 16.5px; line-height: 1.5; color: var(--ink); }
+.vec { position: relative; display: inline-block; }
+.vec::after {
+  content: "→";
+  position: absolute;
+  left: 50%;
+  top: -0.72em;
+  transform: translateX(-50%);
+  font-size: 0.62em;
+  font-style: normal;
+  line-height: 1;
+}
+.f-info { padding: 2px 0 12px; font-size: 14px; }
+.f-symbols { border-collapse: collapse; width: 100%; }
+.f-symbols caption { text-align: left; font-weight: 600; padding-bottom: 4px; }
+.f-symbols th, .f-symbols td { text-align: left; padding: 3px 10px 3px 0; vertical-align: top; border-top: 1px solid var(--border); }
+.f-symbols th { font-family: var(--font-serif, Georgia, serif); font-weight: 400; white-space: nowrap; }
+.f-when { margin: 8px 0 0; }
+.f-empty { padding: 18px 0; color: var(--muted); }
+.formulas-foot {
+  margin: 0;
+  padding: 10px 20px 14px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+@media (max-width: 560px) {
+  .f-row { grid-template-columns: 1fr; }
+}
+.f-note { margin: 16px 0 4px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }

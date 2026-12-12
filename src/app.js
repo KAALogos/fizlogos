@@ -720,3 +720,38 @@ $("panels").addEventListener("click",event=>{
 });
 $("zoom").addEventListener("click",event=>{if(event.target===$("zoom"))$("zoom").close();});
 update();
+
+// Karta wzorów CKE: wzory bieżącego działu, wyszukiwanie w całej karcie, opisy symboli (poza trybem egzaminu)
+const formulaHtml = value => rich(value).replace(/→\{([^}]+)\}/g,'<span class="vec">$1</span>');
+const formulaKey = value => String(value).replace(/→\{([^}]+)\}/g,"$1").replace(/[_^]\{([^}]+)\}/g,"$1").replace(/[_^]/g,"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").toLowerCase();
+const formulaState = {scope:"dzial",q:""};
+function formulaItem([id,,,name,expr]){
+  const info=!state.exam&&KARTA_OPISY[id];
+  const head=`<span class="f-name">${formulaHtml(name)}</span><span class="f-expr">${formulaHtml(expr)}</span>`;
+  if(!info)return `<li class="formula" data-formula="${id}"><div class="f-row">${head}</div></li>`;
+  const symbols=(info.symbole||[]).map(([sym,desc,unit])=>`<tr><th scope="row">${formulaHtml(sym)}</th><td>${formulaHtml(desc)}</td><td>${formulaHtml(unit||"")}</td></tr>`).join("");
+  return `<li class="formula" data-formula="${id}"><details><summary class="f-row">${head}</summary><div class="f-info">${symbols?`<table class="f-symbols"><caption>Symbole</caption><tbody>${symbols}</tbody></table>`:""}${info.warunki?`<p class="f-when"><strong>Kiedy stosować:</strong> ${formulaHtml(info.warunki)}</p>`:""}</div></details></li>`;
+}
+function renderFormulas(){
+  const sec=sectionInfo(sectionOf(state.topic)), q=formulaKey(formulaState.q.trim());
+  const inScope=d=>formulaState.scope==="all"||q||d.split(" ").includes(sec.slug);
+  const starts=t=>formulaKey(t).split(/[^a-z0-9ąćęńóśźżα-ωℰ]+/).some(w=>w.startsWith(q))||(q.includes(" ")&&formulaKey(t).includes(q));
+  const hit=(group,name,expr)=>!q||starts(group)||starts(name)||formulaKey(expr).replace(/\s+/g,"").includes(q.replace(/\s+/g,""));
+  const rows=KARTA.filter(r=>inScope(r[2])&&hit(r[1],r[3],r[4]));
+  const groups=[...new Set(rows.map(r=>r[1]))];
+  const consts=STALE.filter(([n,v,d])=>inScope(d)&&hit("",n,v));
+  $("formulas-title").textContent=formulaState.scope==="all"||q?"Karta wzorów":`Karta wzorów · ${sec.dzial}. ${sec.name}`;
+  $("formulas-list").innerHTML=(groups.map(g=>`<section class="f-group"><h3>${esc(g)}</h3><ul>${rows.filter(r=>r[1]===g).map(formulaItem).join("")}</ul></section>`).join("")
+    +(consts.length?`<section class="f-group"><h3>Stałe i jednostki</h3><ul>${consts.map(([n,v])=>`<li class="formula"><div class="f-row"><span class="f-name">${formulaHtml(n)}</span><span class="f-expr">${formulaHtml(v)}</span></div></li>`).join("")}</ul></section>`:""))
+    ||`<p class="f-empty">${q?"Brak wzoru pasującego do wyszukiwania.":"Na karcie CKE nie ma wzorów przypisanych do tego działu."} <button type="button" data-scope="all">Pokaż całą kartę</button></p>`;
+  $("formulas-list").insertAdjacentHTML("beforeend",`<p class="f-note">${esc(KARTA_UWAGA)}</p>`);
+  document.querySelectorAll("#formulas [data-scope]").forEach(btn=>btn.setAttribute("aria-pressed",btn.dataset.scope===formulaState.scope&&!q));
+}
+$("formulas-pdf").href=KARTA_PDF;
+$("formulas-open").addEventListener("click",()=>{formulaState.q="";$("formulas-q").value="";renderFormulas();$("formulas").showModal();$("formulas-q").focus();});
+$("formulas").addEventListener("click",event=>{
+  if(event.target===$("formulas")||event.target.closest("[data-formulas-close]")){$("formulas").close();return;}
+  const scope=event.target.closest("[data-scope]");
+  if(scope){formulaState.scope=scope.dataset.scope;formulaState.q="";$("formulas-q").value="";renderFormulas();}
+});
+$("formulas-q").addEventListener("input",event=>{formulaState.q=event.target.value;renderFormulas();});

@@ -51,6 +51,7 @@
         <div><p class="small-tag" id="topic-tag"></p><h2 id="topic-title"></h2></div>
         <div class="controls">
           <button type="button" id="compare" class="mode" aria-pressed="false">Obie wiązki obok siebie</button>
+          <button type="button" id="formulas-open" class="mode" aria-haspopup="dialog" aria-controls="formulas">Karta wzorów</button>
           <button type="button" id="mode" class="mode" aria-pressed="false" title="Tryb egzaminu ukrywa wskazówki i klucz">Tryb nauki</button>
         </div>
       </div>
@@ -73,6 +74,15 @@
   </nav>
 </footer>
 <button type="button" id="toc-toggle" class="toc-toggle" aria-expanded="false" aria-controls="toc" aria-label="Spis treści"><span aria-hidden="true">☰</span> <span class="toc-where" id="toc-where">Spis treści</span></button>
+<dialog id="formulas" class="formulas" aria-labelledby="formulas-title">
+  <header class="formulas-head"><h2 id="formulas-title">Karta wzorów</h2><button type="button" class="close" data-formulas-close aria-label="Zamknij kartę wzorów">×</button></header>
+  <div class="formulas-tools">
+    <input type="search" id="formulas-q" placeholder="Szukaj: moc, opór, R_w…" aria-label="Szukaj wzoru" autocomplete="off">
+    <div class="formulas-scope" role="group" aria-label="Zakres"><button type="button" data-scope="dzial" aria-pressed="true">Ten dział</button><button type="button" data-scope="all" aria-pressed="false">Cała karta</button></div>
+  </div>
+  <div id="formulas-list" class="formulas-list"></div>
+  <p class="formulas-foot"><a id="formulas-pdf" target="_blank" rel="noopener">Karta wzorów CKE (PDF) ↗</a></p>
+</dialog>
 <dialog id="zoom"><form method="dialog"><button class="close" value="close" aria-label="Zamknij wykres">×</button></form><img alt=""></dialog>
 <script>const ART=__IMAGES__;
 __TASKS__
