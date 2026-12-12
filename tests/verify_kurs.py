@@ -1,0 +1,136 @@
+from os import environ
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+
+ROOT = Path(__file__).resolve().parents[1]
+URI = (ROOT / "fizLOGOS-termodynamika.html").as_uri()
+EDGE = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
+BROWSER = environ.get("FIZLOGOS_BROWSER") or (str(EDGE) if EDGE.exists() else None)
+
+# Results checked against the exercise data or the published CKE key.
+OWN = {
+    "W01": ((0.4, -0.2), (1.4, 0.2), (0.8,)),
+    "W02": ((2, 0.1, 5), (3.8, 4.2), None),
+    "MG01": ((6.667,), (4,), None),
+    "MG02": ((12.8, 2), (1,), (0.12,)),
+    "MG03": ((2, 4), None, (23, 23 * 2**0.5, 0.15, 34.5)),
+    "FO01": ((0.5, 1000 / 680), (16, 4), (722.5, 320 / 680)),
+    "FO02": ((19.47, 400), (41.81,), (20,)),
+    "FO03": ((16.26, 700), (3, 0.811), (125,)),
+    "FO04": ((30, 10 / 3), (-60, 3), None),
+    "FA01": ((2.55, 1240 / 2.55), (1.36,), (5800, 16)),
+    "FA02": ((1240 / 2.3,), (0.8,), (3,)),
+    "FJ01": ((10, 8), (1.1 / 1.3,), (511, 180)),
+    "FJ02": ((222, 87, 135), (0.00239, 2.226), (-4.6575,)),
+    "FJ03": ((6,), (35,), (17190,)),
+    "FJ04": ((2,), (224, 1120), None),
+}
+CKE = {
+    "MG03": (("P", "P", "P"), None),
+    "FO02": ((5,),),
+    "FO03": ((0.064,),),
+    "FA01": ((0.145,), None, (7.25,)),
+    "FA02": (("maleją", "maleje"), (1.334,), (0.0106,), None),
+    "FJ03": (None, (0.21,), (164.23793,)),
+}
+
+
+def verify_panel(page, side, expected):
+    page.locator(f'#part-tabs [data-part="{side}"]').click()
+    panel = page.locator(f'.panel[data-side="{side}"]')
+    if side == "cke":
+        links = panel.locator(".meta-links a")
+        assert links.count() == 2
+        assert all(
+            "bip.cke.gov.pl/attachments/download/10000#page=" in href
+            for href in links.evaluate_all("anchors => anchors.map(a => a.href)")
+        )
+    assert panel.locator("[data-task]").count() == len(expected)
+    for index, values in enumerate(expected):
+        panel.locator(f'[data-task="{index}"]').click()
+        if values is None:
+            panel.locator("[data-note]").fill("Zapis próby i ocena według jawnych kryteriów.")
+        elif isinstance(values[0], str):
+            for n, value in enumerate(values):
+                panel.locator(f'input[name="{side}-{n}"][value="{value}"]').check()
+        else:
+            for n, value in enumerate(values):
+                panel.locator(f'[data-value="{n}"]').fill(f"{value:.8g}".replace(".", ","))
+        panel.locator('[data-action="hint"]').click()
+        assert panel.locator("[data-message]").inner_text().strip()
+        panel.locator('[data-action="check"]').click()
+        message = panel.locator("[data-message]").inner_text()
+        if values is None:
+            assert "Uzasadnienie zapisane" in message, message
+        elif isinstance(values[0], str):
+            assert " pkt" in message and "0/" not in message, message
+        else:
+            assert f"{len(values)}/{len(values)} poprawnych" in message, message
+        solution = panel.locator(".solution")
+        solution.locator("summary").click()
+        assert solution.locator("p").first.is_visible()
+        assert "^{" not in panel.inner_text()
+    page.locator("#part-tabs [data-part='theory']").click()
+
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=BROWSER, headless=True)
+    page = browser.new_page(viewport={"width": 1400, "height": 940}, offline=True)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(URI + "#metody")
+    page.locator("#part-tabs button").first.wait_for()
+    assert page.locator("#section-title").inner_text() == "Metody i pomiary"
+    assert page.locator("#sections button").count() == 12
+    counts = page.evaluate("""
+      [intros.length, bundles.length, allKeys.length,
+       allKeys.filter(key => key.includes('-own-')).length]
+    """)
+    assert counts == [39, 39, 282, 117], counts
+
+    for code, expected in OWN.items():
+        topic = page.evaluate("code => bundles.findIndex(bundle => bundle.code === code)", code)
+        assert topic >= 24
+        page.evaluate("topic => goTo(topic, 'theory', {scroll:false})", topic)
+        intro = page.locator("#topic-intro")
+        assert intro.is_visible()
+        title = page.locator("#topic-title").inner_text()
+        assert page.evaluate("topic => intros[topic].title", topic) == title
+        assert intro.locator("h4").count() >= 2
+        assert "^{" not in intro.inner_text()
+        answer = intro.locator(".intro-question details")
+        assert answer.count() >= 1
+        answer.first.locator("summary").click()
+        assert answer.first.locator("p").is_visible()
+        intro.get_by_role("button", name="Dalej: Zadania CKE" if code in CKE else "Dalej: Zadania fizLOGOS").click()
+        assert page.locator(f'.panel[data-side="{"cke" if code in CKE else "own"}"]').is_visible()
+        page.locator("#part-tabs [data-part='theory']").click()
+        if code in CKE:
+            verify_panel(page, "cke", CKE[code])
+        verify_panel(page, "own", expected)
+
+    page.locator("#part-tabs [data-part='own']").click()
+    page.locator("#mode").click()
+    assert page.locator("#topic-intro").is_hidden()
+    assert page.locator(".solution, [data-action=hint]").count() == 0
+    page.locator("#mode").click()
+    page.reload()
+    assert page.locator("#section-title").inner_text() == "Fizyka jądrowa"
+    assert page.locator('#part-tabs [data-part="own"][aria-pressed="true"]').is_visible()
+    assert page.locator("#progress").inner_text() == "15 / 15 oddanych"
+    assert page.locator("#next-step").is_hidden()
+
+    mobile = browser.new_page(viewport={"width": 390, "height": 830}, offline=True)
+    mobile.goto(URI + "#fale-optyka")
+    mobile.locator("#toc-toggle").click()
+    mobile.locator("#toc summary", has_text="Soczewki").click()
+    mobile.locator("#toc").wait_for(state="hidden")
+    mobile.locator("#part-tabs [data-part='own']").click()
+    mobile.locator('.panel [data-task="2"]').click()
+    assert mobile.locator(".sketch canvas").is_visible()
+    assert mobile.evaluate("document.documentElement.scrollWidth === window.innerWidth")
+    assert not errors, errors
+    browser.close()
+    print("OK kurs: 12 działów, 39 tematów, 45 nowych zadań autorskich i 14 podzadań CKE")

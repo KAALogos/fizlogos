@@ -45,7 +45,7 @@ with sync_playwright() as pw:
     page.locator("#part-tabs button").first.wait_for()
     assert page.title() == "fizLOGOS · Mechanika", page.title()
     assert page.locator("#section-title").inner_text() == "Mechanika"
-    assert page.locator("#sections button").count() == 7
+    assert page.locator("#sections button").count() == 12
     assert page.locator("#progress").inner_text() == "0 / 54 oddanych", page.locator("#progress").inner_text()
     toc = page.locator("#toc .toc-topics > li")
     assert toc.count() == 5

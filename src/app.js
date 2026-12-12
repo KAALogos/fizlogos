@@ -23,7 +23,20 @@ function applyTheme(theme){
   });
 })();
 const sidesOf = b => Object.keys(b).filter(key=>/^(cke\d*|own)$/.test(key)).sort((x,y)=>(x==="own")-(y==="own")||x.localeCompare(y,undefined,{numeric:true}));
-const SECTIONS = [{name:"Mechanika",slug:"mechanika",dzial:"II"},{name:"Bryła sztywna",slug:"bryla",dzial:"III"},{name:"Grawitacja",slug:"grawitacja",dzial:"IV"},{name:"Drgania",slug:"drgania",dzial:"V"},{name:"Termodynamika",slug:"termodynamika",dzial:"VI"},{name:"Elektrostatyka",slug:"elektrostatyka",dzial:"VII"},{name:"Prąd elektryczny",slug:"prad",dzial:"VIII"}];
+const SECTIONS = [
+  {name:"Metody i pomiary",slug:"metody",dzial:"I"},
+  {name:"Mechanika",slug:"mechanika",dzial:"II",diagram:true},
+  {name:"Bryła sztywna",slug:"bryla",dzial:"III",diagram:true},
+  {name:"Grawitacja",slug:"grawitacja",dzial:"IV",diagram:true},
+  {name:"Drgania",slug:"drgania",dzial:"V",diagram:true},
+  {name:"Termodynamika",slug:"termodynamika",dzial:"VI",diagram:true},
+  {name:"Elektrostatyka",slug:"elektrostatyka",dzial:"VII",diagram:true},
+  {name:"Prąd elektryczny",slug:"prad",dzial:"VIII",diagram:true},
+  {name:"Magnetyzm",slug:"magnetyzm",dzial:"IX"},
+  {name:"Fale i optyka",slug:"fale-optyka",dzial:"X"},
+  {name:"Fizyka atomowa",slug:"atomowa",dzial:"XI"},
+  {name:"Fizyka jądrowa",slug:"jadrowa",dzial:"XII"}
+];
 const sectionOf = t => bundles[t].section||"Termodynamika";
 const sectionInfo = name => SECTIONS.find(s=>s.name===name);
 const ORDER = SECTIONS.flatMap(s=>bundles.map((_,i)=>i).filter(i=>sectionOf(i)===s.name));
@@ -53,7 +66,7 @@ const validTopic = t => Number.isInteger(t)&&Boolean(bundles[t]);
 const startTopic = () => {
   if(validTopic(cache.topic)&&(!hashSection||sectionOf(cache.topic)===hashSection.name))return cache.topic;
   if(hashSection)return validTopic(lastTopic[hashSection.name])&&sectionOf(lastTopic[hashSection.name])===hashSection.name?lastTopic[hashSection.name]:topicsIn(hashSection.name)[0];
-  return ORDER[0];
+  return topicsIn("Mechanika")[0];
 };
 const state = {
   order:2,
@@ -156,6 +169,7 @@ function themeVar(name,fallback){
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim()||fallback;
 }
 function drawHero(name="Termodynamika"){
+  if(!sectionInfo(name)?.diagram)return;
   const canvas=$("hero-diagram"), c=canvas.getContext("2d");
   if(!c||heroFor===name)return;
   heroFor=name;c.clearRect(0,0,canvas.width,canvas.height);
@@ -231,13 +245,17 @@ function renderChrome(){
   const b=bundles[state.topic], sec=sectionInfo(sectionOf(state.topic));
   state.lastTopic[sec.name]=state.topic;
   document.title=`fizLOGOS · ${sec.name}`;
-  $("section-title").textContent=sec.name;drawHero(sec.name);
+  $("section-title").textContent=sec.name;
+  const hero=$("hero-diagram").closest(".hero-inner");
+  hero.classList.toggle("hero-inner-without-diagram",!sec.diagram);
+  hero.querySelector(".hero-art").hidden=!sec.diagram;
+  drawHero(sec.name);
   $("section-eyebrow").textContent=`Matura z fizyki · Dział ${sec.dzial}`;
   $("sections").innerHTML=SECTIONS.filter(s=>topicsIn(s.name).length).map(s=>`<button type="button" data-section-go="${s.name}" aria-pressed="${s===sec}">${s.name}</button>`).join("");
   if(location.hash!==`#${sec.slug}`)try{history.replaceState(null,"",`#${sec.slug}`);}catch{/* plik lokalny */}
   $("topic-tag").textContent=b.tag;
   $("topic-title").textContent=b.title;
-  $("transfer").textContent=b.transfer;
+  $("transfer").textContent=b.transfer??"";
   const part=partOf(state.topic), theory=part==="theory";
   $("part-tabs").innerHTML=stepsOf(state.topic).map((step,i)=>{
     const done=stepDone(state.topic,step);
@@ -338,8 +356,10 @@ function renderIntro(){
   const box=$("topic-intro"), intro=intros[state.topic];
   box.hidden=!intro||partOf(state.topic)!=="theory";
   if(box.hidden){box.replaceChildren();return;}
+  const firstSide=sidesOf(bundles[state.topic])[0];
+  const label=firstSide==="own"?"Zadania fizLOGOS":"Zadania CKE";
   box.innerHTML=`<div class="intro-box"><div class="intro-body">${intro.html}</div>
-    <div class="intro-next"><button type="button" class="check" data-go="${state.topic}:cke">Dalej: Zadania CKE <span aria-hidden="true">→</span></button></div></div>`;
+    <div class="intro-next"><button type="button" class="check" data-go="${state.topic}:${firstSide}">Dalej: ${label} <span aria-hidden="true">→</span></button></div></div>`;
 }
 
 function renderScienceLesson(){

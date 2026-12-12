@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "src" / "intros.md"
+SOURCES = [ROOT / "src" / name for name in ("intros.md", "intros_kurs.md")]
 OUT = ROOT / "src" / "intros.js"
 
 
@@ -122,7 +122,7 @@ def convert(text):
 
 
 if __name__ == "__main__":
-    data = convert(SRC.read_text("utf8"))
+    data = convert("\n".join(path.read_text("utf8") for path in SOURCES))
     figs = {f.stem: f.read_text("utf8") for f in sorted((ROOT / "src" / "figures").glob("lekcja-*.svg"))}
     OUT.write_text("const intros = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n"
                    + "const lessonFigures = " + json.dumps(figs, ensure_ascii=False) + ";\n", encoding="utf8")

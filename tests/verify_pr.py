@@ -10,14 +10,17 @@ shots = environ.get("FIZLOGOS_SHOTS")
 SOURCE_ANSWERS = {
     ("P1", "cke"): (("C", "3"), (45,), ("0,4",)),
     ("P1", "cke2"): (("1,67",),),
+    ("P1", "own"): ((4, "4,5"), (9, "1,5", 3), ("13,5", "30,375")),
     ("P2", "cke"): (("B",), (8, 10), ("0,8",)),
     ("P2", "cke2"): ((), ("-1,3", "4,8"), ("1,3", "4,8")),
     ("P2", "cke3"): (("2,97",), ("B", "3")),
+    ("P2", "own"): ((9, 2), (9, "4,5", "66,7"), ("maleje", "rośnie")),
     ("P3", "cke"): (
         ("AB i DC", "CB i DA", "od W do Z"),
         ("dwa pełne okresy sinusoidy", "cztery jednakowe łuki o tym samym znaku", "U_{max}"),
     ),
     ("P3", "cke2"): (("C",),),
+    ("P3", "own"): (("6,5", 100), (10, 30, 20), ("1,2",)),
 }
 THEORY = (
     ("Prawa Kirchhoffa i opór zastępczy", 4, 2, "6,0 V"),
@@ -34,9 +37,9 @@ with sync_playwright() as pw:
     page.locator("#part-tabs button").first.wait_for()
     assert page.title() == "fizLOGOS · Prąd elektryczny", page.title()
     assert page.locator("#section-title").inner_text() == "Prąd elektryczny"
-    assert page.locator("#sections button").count() == 7
+    assert page.locator("#sections button").count() == 12
     total = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Prąd elektryczny').reduce((n,t)=>n+sidesOf(bundles[t]).reduce((m,s)=>m+bundles[t][s].tasks.length,0),0)")
-    assert total == 15, total
+    assert total == 24, total
     assert page.locator("#progress").inner_text() == f"0 / {total} oddanych", page.locator("#progress").inner_text()
     toc = page.locator("#toc .toc-topics > li")
     assert toc.count() == 3

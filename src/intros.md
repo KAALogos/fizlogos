@@ -16,6 +16,10 @@ Q_1 + Q_2 = 0
 
 Przyjmujemy Q > 0 dla ciała pobierającego ciepło i Q < 0 dla ciała oddającego ciepło. Gdy używamy dodatnich wartości bezwzględnych, zapisujemy Q_odd = Q_pob.
 
+**Rozszerzalność cieplna.** Mały przyrost długości jednorodnego pręta opisuje Δl = αl₀ΔT. Dla ciała o małym izotropowym odkształceniu i dla cieczy używa się ΔV = βV₀ΔT, przy czym dla izotropowego ciała stałego β ≈ 3α. Gaz przy stałym ciśnieniu spełnia V/T = const. Pręt o l₀ = 2,0 m, α = 12·10^{-6} K^{-1} i ΔT = 50 K wydłuża się o 1,2 mm. W demonstracji ogrzana wcześniej swobodnie przechodząca metalowa kula może przestać przechodzić przez zimny pierścień. Porównanie powtarza się po ostygnięciu.
+
+Woda przy ciśnieniu atmosferycznym ma największą gęstość w pobliżu 4°C. Przy ochładzaniu poniżej 4°C staje się mniej gęsta, a lód pływa i izoluje leżącą niżej wodę. Duże ciepło właściwe wody ogranicza wahania temperatury zbiorników, a duże ciepło parowania umożliwia skuteczne chłodzenie przez parowanie.
+
 :::rysunek t2-ciala
 Układ izolowany: ciało A o temperaturze 65°C przekazuje ciepło ciału B o temperaturze 18°C. Q_1 < 0, Q_2 > 0.
 :::
@@ -1571,6 +1575,8 @@ Jest to równanie wektorowe. Wypadkowa to suma sił działających na jedno cia�
 
 III zasada: siły wzajemnego oddziaływania dwóch ciał mają równe wartości i przeciwne zwroty, ale działają na różne ciała. Nie równoważą się na diagramie jednego ciała. Układ poruszający się ze stałą prędkością względem układu inercjalnego także jest inercjalny. Układ hamującego autobusu nim nie jest.
 
+W klasycznym opisie przy przekształceniu Galileusza odejmujesz prędkość nowego układu od prędkości ciała, a przyspieszenie pozostaje takie samo. Według zasady względności Galileusza doświadczenie mechaniczne wykonane wewnątrz układu inercjalnego nie rozstrzyga o jego prędkości jednostajnej względem innego układu inercjalnego. W układzie o przyspieszeniu a_ukł możesz zapisać równanie ruchu, dodając siłę bezwładności −ma_ukł. W demonstracji z pionowym wahadłem w wózku odchyla się ono przeciwnie do przyspieszenia wózka. Wystarczy porównać położenie nici przy stałej prędkości i podczas przyspieszania.
+
 :::rysunek mech-2-1-sily
 Wózek widziany z góry. Z jego środka wychodzą siła F_1 = 6 N w prawo i siła F_2 = 8 N w górę rysunku. Przekątna równoległoboku zbudowanego na tych siłach to wypadkowa F_W = 10 N.
 :::
@@ -2090,6 +2096,8 @@ W naczyniu z wodą (ρ = 1000 kg/m³) porównujemy ciśnienia na głębokościac
 :::dlaczego Ciśnienie i głębokość
 Ciśnienie rośnie z głębokością wskutek ciężaru cieczy. W połączonej nieruchomej cieczy różnica ciśnień na tym samym poziomie wywołałaby przepływ, więc przy równowadze nie występuje.
 :::
+
+W naczyniach połączonych jednakowa ciecz o tym samym ciśnieniu nad obu swobodnymi powierzchniami ustala ten sam poziom. Jeżeli w jednej gałęzi rurki U nad granicą cieczy jest słup oleju o wysokości h_o i gęstości ρ_o, a w drugiej słup wody nad tym samym poziomem sięga h_w, w równowadze ρ_o h_o = ρ_w h_w. Dla 12 cm oleju o gęstości 800 kg/m³ otrzymujesz 9,6 cm słupa wody.
 
 :::pytanie
 Dwa czujniki w oleju o gęstości 800 kg/m³ znajdują się 0,25 m jeden pod drugim. Jaka jest różnica ciśnień?
@@ -4313,6 +4321,8 @@ Napięcie U_{AB} = φ_A − φ_B jest różnicą potencjałów między punktami 
 
 Dla jednorodnego przewodnika o stałym przekroju R = ρ·l/S. Opór rośnie z długością l i maleje z polem przekroju S. Opór właściwy ρ zależy od materiału i temperatury.
 
+Jednostką oporu właściwego jest Ω·m. W metalach nośnikami są elektrony, w elektrolicie prąd przenoszą jony dodatnie i ujemne, a w zjonizowanym gazie mogą go przenosić zarówno elektrony, jak i jony. Ruch ładunków ujemnych w jedną stronę wnosi taki sam zwrot umownego prądu jak ruch ładunków dodatnich w stronę przeciwną.
+
 **Przykład rozwiązany**
 
 W ciągu 12 s przepływa 1,8 C. Stałe natężenie wynosi I = 1,8 C/12 s = 0,15 A. Jeśli odbiornik ma opór 15 Ω, spadek napięcia wynosi 0,15 A·15 Ω = 2,25 V.
@@ -4342,6 +4352,8 @@ Między A i B u góry jest jedna droga przez R₁ i R₂. Na dolnym schemacie te
 W połączeniu **szeregowym** między opornikami nie ma rozgałęzienia. Przez każdy płynie to samo natężenie, a spadki napięć się sumują. Opór zastępczy wynosi R_z = R_1 + R_2.
 
 W połączeniu **równoległym** oporniki mają wspólne oba końce. Napięcie w gałęziach jest jednakowe, a natężenie całkowite jest sumą natężeń w gałęziach. Stąd 1/R_z = 1/R_1 + 1/R_2. Przy dwóch dodatnich oporach opór zastępczy jest mniejszy od każdego z nich.
+
+**Porównanie połączeń.** W zestawie niskonapięciowym zmierz prąd przy jednym oporniku, a potem przy dwóch takich samych opornikach połączonych szeregowo lub równolegle. Dla tego samego napięcia model przewiduje odpowiednio połowę i dwukrotność prądu z pierwszej próby. Napięcia dwóch idealnych ogniw połączonych szeregowo zgodnie się dodają, a przy połączeniu przeciwnym odejmują.
 
 **Przykład rozwiązany**
 
@@ -4513,6 +4525,8 @@ Dla stałego napięcia i prądu przekazana energia wynosi E = U·I·t. Moc P = E
 
 W modelu źródła moc dostarczana przez idealną część wynosi ℰ·I. Odbiornik otrzymuje U·I, a wewnątrz źródła wydziela się I²·R_w. Dla żarówki opór przy parametrach znamionowych wynosi U_z²/P_z. Użycie tej samej wartości przy innym napięciu wymaga założenia, że opór uznajemy za stały.
 
+**Instalacja domowa.** Odbiorniki w typowym obwodzie domowym tworzą równoległe gałęzie. Włączenie dodatkowej gałęzi zwiększa prąd pobierany z zasilania. Przewód ochronny łączy dostępne przewodzące części urządzenia z systemem ochronnym. Wyłącznik różnicowoprądowy porównuje prądy wpływające i wypływające przewodami roboczymi. Ich różnica może świadczyć o prądzie odpływającym poza obwodem i wywołać odłączenie. Osobne zabezpieczenie nadprądowe reaguje na przeciążenie lub zwarcie. Schemat ten analizuj modelowo, a pomiary wykonuj jedynie w przeznaczonym do tego układzie niskonapięciowym.
+
 **Przykład rozwiązany**
 
 Źródło ma ℰ = 10 V i R_w = 2 Ω. Dla obciążenia 8 Ω prąd wynosi 1 A. W odbiorniku wydziela się 8 W, a w źródle 2 W. Bilans mocy wynosi 8 W + 2 W = 10 W = ℰ·I.
@@ -4566,6 +4580,8 @@ Symbol diody z anodą po lewej i katodą zaznaczoną pionową kreską po prawej.
 :::
 
 W kierunku przewodzenia anoda ma wyższy potencjał niż katoda. W kierunku zaporowym wyższy potencjał ma katoda. W **modelu diody idealnej** przewodząca dioda ma zerowy spadek napięcia, a zaporowa zachowuje się jak przerwa. W diodzie rzeczywistej prąd w kierunku przewodzenia rośnie silnie wraz z napięciem, a w kierunku zaporowym jest bardzo mały przed przebiciem. Odczytując schemat, pamiętaj, że kreska symbolu oznacza katodę.
+
+W diodzie LED rekombinacja elektronu i dziury może dać foton. Materiał półprzewodnika decyduje o typowej energii fotonu, a więc również o barwie światła. Rezystor włączony szeregowo ogranicza prąd LED. Charakterystykę I(U) diody można wyznaczyć na zestawie niskonapięciowym z ograniczeniem prądu. Dla kolejnych nastaw zapisz napięcie na diodzie i prąd w gałęzi. Zacznij od zera i stosuj zakresy zestawu. Wykres dla kierunku przewodzenia pokazuje silny wzrost I po osiągnięciu określonego zakresu napięć, podczas gdy prostoliniowy wykres opornika ma stałe nachylenie.
 
 **Przykład rozwiązany**
 

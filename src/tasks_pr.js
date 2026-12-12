@@ -158,3 +158,75 @@ bundles.push(
     }
   }
 );
+
+Object.assign(bundles.find(bundle => bundle.code === "P1"), {
+  transfer: "Po mostku Wheatstone’a przejdź do obwodu z dwiema gałęziami i sprawdź, jak zmiana w jednej gałęzi wpływa na cały układ.",
+  own: {
+    name: "Dwie gałęzie i jeden przewód zasilający",
+    source: "fizLOGOS · wiązka P01",
+    intro: "Idealne źródło 18 V zasila opornik 2 Ω połączony szeregowo z dwiema gałęziami równoległymi. W pierwszej jest opornik 6 Ω, w drugiej 3 Ω.",
+    tasks: [
+      openTask("1.1", "Opór i prąd całkowity", "Oblicz opór zastępczy całego obwodu i natężenie prądu pobieranego ze źródła.", [
+        num("R_z", 4, "Ω", {}, 0.02), num("I", 4.5, "A", {}, 0.02)
+      ], 2, "Układ równoległy ma opór 6·3/(6 + 3) Ω = 2 Ω. Z opornikiem szeregowym daje 4 Ω. I = 18 V/4 Ω = 4,5 A.",
+      ["Najpierw zastąpiłem obie gałęzie jednym opornikiem."], "Zacznij od elementów podłączonych między tę samą parę węzłów.", "VIII.3, VIII.13"),
+      openTask("1.2", "Prądy w gałęziach", "Oblicz napięcie na układzie równoległym i natężenie prądu w każdej gałęzi. Sprawdź I prawo Kirchhoffa.", [
+        num("U_r", 9, "V", {}, 0.02), num("I_6", 1.5, "A", {}, 0.02), num("I_3", 3, "A", {}, 0.02)
+      ], 3, "Opornik szeregowy ma spadek 4,5 A·2 Ω = 9 V, więc na obu gałęziach jest 9 V. I_6 = 9/6 A = 1,5 A i I_3 = 9/3 A = 3 A. Ich suma to 4,5 A.",
+      ["Porównałem sumę prądów gałęzi z natężeniem prądu ze źródła."], "Napięcie na gałęziach jest wspólne. Wyznacz je z II prawa Kirchhoffa.", "VIII.3, VIII.10, VIII.12"),
+      openTask("1.3", "Przerwa w jednej gałęzi", "Gałąź z opornikiem 3 Ω odłączono. Oblicz nową moc opornika 6 Ω oraz porównaj ją z mocą przed odłączeniem.", [
+        num("P_przed", 13.5, "W", {}, 0.03), num("P_po", 30.375, "W", {}, 0.06)
+      ], 3, "P_przed = 9²/6 W = 13,5 W. Po odłączeniu pozostają oporniki 2 Ω i 6 Ω szeregowo. I = 18/8 A = 2,25 A, więc P_po = 2,25²·6 W ≈ 30,38 W. Całkowity prąd spadł, a napięcie na oporniku 6 Ω wzrosło do 13,5 V.",
+      ["Przeliczyłem napięcie lub prąd po zmianie połączenia.", "Wyjaśniłem, dlaczego mniejszy prąd całkowity nie przesądza o mocy w tej gałęzi."], "Po odłączeniu gałęzi wyznacz ponownie prąd płynący przez opornik 6 Ω.", "VIII.8, VIII.10, VIII.12, VIII.13")
+    ]
+  }
+});
+
+Object.assign(bundles.find(bundle => bundle.code === "P2"), {
+  transfer: "W obu wiązkach parametry źródła wynikają z zależności U(I). Tutaj wykorzystasz je także do bilansu mocy i oceny sprawności.",
+  own: {
+    name: "Źródło pod zmiennym obciążeniem",
+    source: "fizLOGOS · wiązka P02",
+    intro: "Dla tego samego źródła przy I = 0,25 A zmierzono U = 8,5 V, a przy I = 0,75 A zmierzono U = 7,5 V. Przyjmij model ze stałym oporem wewnętrznym, pomijalne opory przewodów i dokładne dane modelowe.",
+    tasks: [
+      openTask("2.1", "Parametry źródła z dwóch pomiarów", "Wyznacz siłę elektromotoryczną i opór wewnętrzny źródła.", [
+        num("ℰ", 9, "V", {}, 0.02), num("r_w", 2, "Ω", {}, 0.02)
+      ], 2, "Nachylenie wykresu U(I) jest równe (7,5 − 8,5)/(0,75 − 0,25) V/A = −2 Ω. Z U = ℰ − Ir_w wynika r_w = 2 Ω. Podstawienie pierwszej pary daje ℰ = 8,5 V + 0,25 A·2 Ω = 9 V.",
+      ["Powiązałem nachylenie z −r_w i rzędną dla I = 0 z ℰ."], "W obliczeniu nachylenia zachowaj tę samą kolejność punktów w liczniku i mianowniku.", "I.9, VIII.7, VIII.12"),
+      openTask("2.2", "Bilans mocy", "Do źródła podłączono pojedynczy opornik 4 Ω. Oblicz moc odbiornika, moc strat wewnątrz źródła i sprawność przekazywania energii do odbiornika w procentach.", [
+        num("P_R", 9, "W", {}, 0.04), num("P_strat", 4.5, "W", {}, 0.04), num("η", 66.667, "%", {}, 0.15)
+      ], 3, "I = 9/(4 + 2) A = 1,5 A. P_R = I²R = 9 W, a P_strat = I²r_w = 4,5 W. Całkowita moc to 13,5 W. η = 9/13,5 ≈ 66,7%.",
+      ["W mianowniku sprawności użyłem sumy obu mocy."], "Przez opór wewnętrzny i odbiornik płynie ten sam prąd.", "VIII.7, VIII.8, VIII.12"),
+      {...rows(quiz("2.3", "Moc czy sprawność", "Opornik 4 Ω zastąpiono opornikiem 7 Ω. Wskaż, jak zmieniają się moc odbiornika i sprawność. Uzasadnij wybory rachunkiem.", [
+        "Moc odbiornika", "Sprawność przekazywania energii"
+      ], ["maleje", "rośnie"], 2, [
+        "Nowe natężenie to 9/(7 + 2) A = 1 A. Nowa moc wynosi 7 W, czyli mniej niż 9 W.",
+        "Nowa sprawność wynosi 7/(7 + 2) ≈ 77,8%, czyli więcej niż 66,7%."
+      ], "Wyznacz najpierw nowy prąd. Sprawność można uprościć, skracając I².", "VIII.7, VIII.8, VIII.12"), [["rośnie","maleje","nie zmienia się"],["rośnie","maleje","nie zmienia się"]]),
+        method: true, checks: ["Porównałem wartości mocy i sprawności w obu układach."]}
+    ]
+  }
+});
+
+Object.assign(bundles.find(bundle => bundle.code === "P3"), {
+  transfer: "Po analizie mostka idealnego uwzględnij spadek napięcia na rzeczywistych diodach i odczytaj punkty przebiegu wyprostowanego.",
+  own: {
+    name: "Mostek z dwoma spadkami napięcia",
+    source: "fizLOGOS · wiązka P03",
+    intro: "Napięcie wejściowe mostka wynosi u(t) = 8 V·sin(2πft), gdzie f = 25 Hz. Każda przewodząca dioda ma stały spadek napięcia 0,75 V. W półokresie tor prądu przez opornik 65 Ω obejmuje dwie diody. Układ nie ma kondensatora wygładzającego. Napięcie wyjściowe mierz od bieguna dodatniego względem ujemnego.",
+    tasks: [
+      openTask("3.1", "Szczyt przebiegu wyprostowanego", "Oblicz największe napięcie i natężenie prądu na odbiorniku.", [
+        num("U_max", 6.5, "V", {}, 0.02), num("I_max", 100, "mA", {}, 0.3)
+      ], 2, "W maksimum wejścia napięcie na dwóch diodach wynosi 2·0,75 V = 1,50 V. U_max = 8,00 V − 1,50 V = 6,50 V. I_max = 6,50 V/65 Ω = 0,100 A = 100 mA.",
+      ["Odjąłem spadki napięć na obu diodach i przeliczyłem wynik na miliampery."], "Policz spadek w całym przewodzącym torze, a następnie zastosuj prawo Ohma do odbiornika.", "VIII.3, VIII.12, VIII.14"),
+      sketchTask(openTask("3.2", "Okres napięcia wyjściowego", "Naszkicuj napięcie wyjściowe w pierwszych 40 ms. Zaznacz chwile obu maksimów i podaj okres przebiegu na wyjściu.", [
+        num("t_1", 10, "ms", {}, 0.1), num("t_2", 30, "ms", {}, 0.1), num("T_wyj", 20, "ms", {}, 0.1)
+      ], 3, "T_wej = 40 ms. Wartości bezwzględne maksimów wejścia wypadają przy T_wej/4 i 3T_wej/4, czyli w 10 i 30 ms. Na wyjściu występują dwa dodatnie piki o wysokości 6,5 V i odstępie 20 ms. Przez krótkie odcinki wokół 0, 20 i 40 ms napięcie wyjściowe jest równe zero.",
+      ["Zaznaczyłem dwa dodatnie piki o wysokości 6,5 V.", "Pomiędzy pikami zaznaczyłem odcinek zerowy, a nie punktowe minimum."], "Narysuj przebieg |u(t)|, obniż o 1,50 V, a wszystkie wartości poniżej zera zastąp zerem.", "I.6, VIII.12, VIII.14, IX.12")),
+      openTask("3.3", "Próg przewodzenia", "Wyznacz chwilę pierwszego włączenia toru przewodzącego po t = 0. Wynik podaj w ms z dokładnością do 0,1 ms.", [
+        num("t", 1.2, "ms", {}, 0.05)
+      ], 2, "Próg występuje dla 8·sin(2π·25t) = 1,50. Na rosnącym zboczu t = arcsin(1,50/8)/(50π) ≈ 0,001201 s ≈ 1,2 ms. Wcześniej prąd w tym modelu jest równy zero.",
+      ["Wziąłem pod uwagę dwa spadki napięcia.", "Wyznaczyłem pierwsze rozwiązanie równania na rosnącym zboczu."], "Ustaw kalkulator na radiany, jeżeli w argumencie sinusa korzystasz z 2πft.", "VIII.12, VIII.14, IX.12")
+    ]
+  }
+});

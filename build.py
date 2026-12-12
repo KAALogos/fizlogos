@@ -16,7 +16,10 @@ def build(output):
     }
     replacements = {
         "__STYLE__": (SOURCE / "style.css").read_text("utf8"),
-        "__TASKS__": "\n".join((SOURCE / name).read_text("utf8") for name in ("tasks.js", "tasks_mech.js", "tasks_bryla.js", "tasks_graw.js", "tasks_drg.js", "tasks_el.js", "tasks_pr.js")),
+        "__TASKS__": "\n".join((SOURCE / name).read_text("utf8") for name in (
+            "tasks.js", "tasks_mech.js", "tasks_bryla.js", "tasks_graw.js",
+            "tasks_drg.js", "tasks_el.js", "tasks_pr.js", "tasks_kurs.js",
+        )),
         "__COACHING__": (SOURCE / "coaching.js").read_text("utf8"),
         "__INTROS__": (SOURCE / "intros.js").read_text("utf8"),
         "__SIMS__": (SOURCE / "sims.js").read_text("utf8"),
