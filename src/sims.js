@@ -1439,7 +1439,9 @@ const SIMS = {
   6: mountCircleSim,
   9: mountTorqueSim,
   11: mountRollingSim,
-  13: mountKeplerSim
+  13: mountKeplerSim,
+  [bundles.findIndex(({ code }) => code === "MG02")]: FizMG.mountLorentz,
+  [bundles.findIndex(({ code }) => code === "MG03")]: FizMG.mountInduction
 };
 
 let currentSimTopic = null;

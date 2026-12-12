@@ -75,6 +75,86 @@ def verify_panel(page, side, expected):
     page.locator("#part-tabs [data-part='theory']").click()
 
 
+def verify_magnetism(page):
+    def show_topic(code):
+        page.evaluate(
+            """code => goTo(bundles.findIndex(bundle => bundle.code === code),
+              'theory', {scroll:false})""",
+            code,
+        )
+        figure = page.locator("#topic-intro .intro-figure-wide svg")
+        assert figure.is_visible()
+        assert figure.get_attribute("aria-label")
+        assert figure.evaluate(
+            "svg => svg.parentElement.scrollWidth === svg.parentElement.clientWidth"
+        )
+
+    lab = page.locator("#sim-lab")
+    show_topic("MG01")
+    assert lab.is_hidden()
+
+    show_topic("MG02")
+    for theme in ("laboratorium", "antracyt", "monografia"):
+        page.locator(f'[data-theme-pick="{theme}"]').click()
+        assert page.locator("html").get_attribute("data-theme") == theme
+        assert lab.locator("svg").is_visible()
+
+    assert "Fᵧ = 2,000 mN" in lab.locator(".mg-summary").inner_text()
+    lab.get_by_role("combobox", name="Znak ładunku").select_option("-1")
+    assert "Fᵧ = −2,000 mN" in lab.locator(".mg-summary").inner_text()
+    field = lab.get_by_role("slider", name="Indukcja B")
+    field.press("Home")
+    assert "Siła wynosi zero" in lab.locator(".mg-summary").inner_text()
+    field.press("End")
+    lab.get_by_role("slider", name="Kąt α względem osi pola").press("End")
+    assert "Siła wynosi zero" in lab.locator(".mg-summary").inner_text()
+    assert "2,000 mJ" in lab.locator(".mg-read").inner_text()
+
+    show_topic("MG03")
+    page.clock.install()
+    position = lab.get_by_role("slider", name="Położenie magnesu x")
+    speed = lab.get_by_role("slider", name="Prędkość ruchu u")
+    speed.press("Home")
+    assert "SEM dodatnia" in lab.locator(".mg-summary").inner_text()
+    speed.press("End")
+    assert "SEM ujemna" in lab.locator(".mg-summary").inner_text()
+    speed.fill("0")
+    assert "SEM = 0" in lab.locator(".mg-summary").inner_text()
+
+    # From the left edge, 0.01 m/s advances ~0.00017 m per frame at 60 Hz.
+    # Rounding to the slider step after each frame would leave x at −0.4 m.
+    position.press("Home")
+    speed.press("ArrowRight")
+    lab.get_by_role("button", name="Odtwórz").press("Enter")
+    page.clock.run_for(600)
+    assert -0.396 <= float(position.input_value()) <= -0.393
+    lab.get_by_role("button", name="Pauza").press("Enter")
+    paused = position.input_value()
+    page.clock.run_for(400)
+    assert position.input_value() == paused
+    position.fill("0.399")
+    speed.press("End")
+    lab.get_by_role("button", name="Odtwórz").press("Enter")
+    page.clock.run_for(100)
+    assert float(position.input_value()) == 0.4
+    assert float(speed.input_value()) == 0
+
+    lab.get_by_role("button", name="Od początku").click()
+    lab.get_by_role("button", name="Odtwórz").click()
+    page.locator("#mode").click()
+    assert lab.is_hidden()
+    assert lab.locator(".mg-lab").count() == 0
+    page.clock.run_for(100)
+    page.locator("#mode").click()
+    show_topic("MG03")
+    assert lab.get_by_role("button", name="Odtwórz").is_visible()
+    lab.get_by_role("button", name="Odtwórz").click()
+    show_topic("MG01")
+    page.clock.run_for(100)
+    assert lab.is_hidden()
+    assert lab.locator(".mg-lab").count() == 0
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=BROWSER, headless=True)
     page = browser.new_page(viewport={"width": 1400, "height": 940}, offline=True)
@@ -131,6 +211,25 @@ with sync_playwright() as pw:
     mobile.locator('.panel [data-task="2"]').click()
     assert mobile.locator(".sketch canvas").is_visible()
     assert mobile.evaluate("document.documentElement.scrollWidth === window.innerWidth")
+
+    magnetism = browser.new_page(viewport={"width": 1400, "height": 940}, offline=True)
+    magnetism.on("pageerror", lambda error: errors.append(str(error)))
+    magnetism.goto(URI + "#magnetyzm")
+    verify_magnetism(magnetism)
+
+    mobile = browser.new_page(
+        viewport={"width": 390, "height": 830}, is_mobile=True, has_touch=True, offline=True,
+    )
+    mobile.on("pageerror", lambda error: errors.append(str(error)))
+    mobile.goto(URI + "#magnetyzm")
+    mobile.evaluate("goTo(bundles.findIndex(b => b.code === 'MG02'), 'theory', {scroll:false})")
+    for selector in (".mg-visual", "#topic-intro .intro-figure-wide"):
+        assert mobile.locator(selector).evaluate("area => area.scrollWidth > area.clientWidth")
+    assert mobile.evaluate("document.documentElement.scrollWidth === window.innerWidth")
+    mobile.get_by_role("button", name="Odtwórz").tap()
+    assert mobile.get_by_role("button", name="Pauza").is_visible()
+    mobile.get_by_role("button", name="Pauza").tap()
     assert not errors, errors
     browser.close()
     print("OK kurs: 12 działów, 39 tematów, 45 nowych zadań autorskich i 14 podzadań CKE")
+    print("OK magnetyzm: 3 plansze, 2 symulacje, 3 motywy, sterowanie, tryb egzaminu i telefon")

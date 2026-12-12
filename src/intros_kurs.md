@@ -48,6 +48,10 @@ Pole magnetyczne opisuje wektor indukcji B w teslach. W wybranym punkcie zwrot B
 
 Wokół prostoliniowego przewodnika linie pola tworzą okręgi. Ustaw kciuk prawej dłoni zgodnie z umownym zwrotem prądu, a zgięte palce wskażą zwrot pola. W długiej zwojnicy zgięte palce wskazują zwrot prądu w zwojach, a kciuk wskazuje zwrot pola wewnątrz. Zmiana zwrotu prądu odwraca oba pola. Dla długiego cienkiego przewodnika w próżni B = μ₀I/(2πr); w problemach z kilkoma przewodnikami dodawaj wektory pól.
 
+:::rysunek mg01-zrodla-pola szeroki
+Pole magnetyczne trzech źródeł. A. Linie pola magnesu biegną na zewnątrz od N po prawej do S po lewej, a wewnątrz od S do N. B. Prąd w przewodniku płynie ku obserwatorowi, a linie pola biegną przeciwnie do wskazówek zegara. C. Na przedniej stronie zwojnicy prąd płynie w dół, więc pole w środku jest skierowane w prawo. Kropka oznacza zwrot ku obserwatorowi, a krzyżyk od obserwatora.
+:::
+
 W środku długiej ciasno nawiniętej zwojnicy bez rdzenia B ≈ μ₀(N/l)I, gdzie N/l jest liczbą zwojów na metr. Przy tej samej długości i prądzie dwukrotna liczba zwojów daje dwa razy większą indukcję. **Przykład.** Dla N = 300, l = 0,30 m i I = 2,0 A otrzymujemy B ≈ 4π·10^{-7} T·m/A·1000 m^{-1}·2,0 A ≈ 2,5 mT.
 
 Magnetosfera odchyla wiele naładowanych cząstek wiatru słonecznego. Część cząstek dociera w rejony okołobiegunowe i wzbudza składniki atmosfery, które emitują światło zorzy. Cząstka neutralna nie podlega bezpośrednio sile Lorentza.
@@ -79,6 +83,10 @@ Dla dwóch długich równoległych przewodników w odległości d pierwszy wytwa
 
 W ramce w polu siły po przeciwnych stronach mogą utworzyć parę sił. Dla N zwojów jej moment wynosi τ = NBIS sin β, gdzie β jest kątem normalnej do ramki z polem. W prostym silniku prądu stałego komutator odwraca prąd co pół obrotu, podtrzymując obrót. Oddawana praca mechaniczna pochodzi z pobieranej energii elektrycznej.
 
+:::rysunek mg02-lorentz-silnik szeroki
+A. Pole jest skierowane w głąb kartki. Oba ładunki poruszają się początkowo w prawo. Siła na ładunek dodatni jest początkowo skierowana w górę, a na ujemny w dół. B. Pole między biegunami jest skierowane w prawo. Prąd w lewym boku ramki płynie ku obserwatorowi, w prawym od obserwatora. Siła na lewy bok jest skierowana w górę, a na prawy w dół, więc para sił obraca ramkę zgodnie z ruchem wskazówek zegara.
+:::
+
 :::pytanie
 Proton i elektron wlatują prostopadle do tego samego pola z równą wartością prędkości. Który tor ma większy promień?
 Odpowiedź: Proton. Wartości bezwzględne ładunków są równe, więc promień jest proporcjonalny do masy. Znak ładunku odpowiada za przeciwny zwrot zakrzywienia.
@@ -99,6 +107,10 @@ Druga demonstracja wykorzystuje dwie nieruchome cewki. Pierwszą zasil ze źród
 Przy równomiernym obrocie ramki w jednorodnym polu Φ zmienia się sinusoidalnie, a wartość bezwzględna SEM osiąga maksimum wtedy, gdy |dΦ/dt| jest największe. Prądnica zamienia pracę mechaniczną na energię elektryczną. Dla przebiegu sinusoidalnego U_sk = U_max/√2 oraz I_sk = I_max/√2. Na oporniku średnia moc wynosi U_sk²/R = I_sk²R. Z częstotliwości wyznaczasz okres T = 1/f. W sieci 50 Hz okres wynosi 20 ms i przebieg zmienia znak co 10 ms.
 
 Transformator idealny spełnia U₂/U₁ = N₂/N₁ i I₂/I₁ = N₁/N₂. Zakładamy wspólny zmienny strumień i pomijalne straty. Stały prąd po ustaleniu nie indukuje napięcia po stronie wtórnej. Przy przesyle tej samej mocy podwyższenie napięcia zmniejsza prąd oraz straty I²R w linii.
+
+:::rysunek mg03-indukcja-transformator szeroki
+A. Cewka jest po prawej stronie północnego bieguna magnesu. Normalna cewki wskazuje w prawo. Patrząc od prawej, dodatni obieg biegnie przeciwnie do wskazówek zegara. Zbliżanie zwiększa strumień i daje ujemną SEM, postój daje zerową SEM, a oddalanie zmniejsza strumień i daje dodatnią SEM. B. Zamknięty rdzeń transformatora łączy uzwojenie pierwotne zasilane napięciem przemiennym i uzwojenie wtórne z rezystorem. Strzałki pokazują chwilowy zwrot strumienia.
+:::
 
 Zmienne pola elektryczne i magnetyczne mogą rozchodzić się jako fala elektromagnetyczna. W próżni E, B i kierunek propagacji są wzajemnie prostopadłe, a prędkość wynosi c. Od fal radiowych do gamma częstotliwość rośnie, a długość w próżni maleje.
 

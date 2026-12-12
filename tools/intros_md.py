@@ -6,7 +6,7 @@ Format źródła:
   akapity, listy "1." i "-", tabele Markdown, **pogrubienie**
   :::dlaczego <etykieta> … :::   – rozwijane wyjaśnienie
   :::pytanie … Odpowiedź: … ::: – pytanie z odpowiedzią do odsłonięcia
-  :::rysunek <klucz> … ::: – SVG z src/figures/<klucz>.svg, treść = tekst alternatywny
+  :::rysunek <klucz> [szeroki] … ::: – SVG z src/figures/<klucz>.svg, treść = tekst alternatywny
 """
 import html
 import json
@@ -64,11 +64,16 @@ def blocks(lines):
                 answer = ([first] if first else []) + body[k + 1 :]
                 out.append(f'<div class="intro-question">{blocks(body[:k])}<details><summary>Odpowiedź</summary>{blocks(answer)}</details></div>')
             elif kind == "rysunek":
-                key = label.strip()
+                key, _, layout = label.strip().partition(" ")
+                if layout not in ("", "szeroki"):
+                    raise ValueError(f"Nieznany układ rysunku {layout!r}")
                 alt = plain(" ".join(b.strip() for b in body if b.strip()))
                 art = (ROOT / "src" / "figures" / f"{key}.svg").read_text("utf8")
                 art = art.replace("<svg ", f'<svg aria-label="{html.escape(alt)}" ', 1)
-                out.append(f'<figure class="intro-figure">{art}</figure>')
+                figure = ('class="intro-figure intro-figure-wide" tabindex="0"'
+                          ' aria-label="Plansza z przewijaniem poziomym"' if layout
+                          else 'class="intro-figure"')
+                out.append(f'<figure {figure}>{art}</figure>')
             else:
                 raise ValueError(f"Nieznany blok {kind!r}")
             i = j + 1
