@@ -4,11 +4,11 @@ Kurs dla matury rozszerzonej z fizyki w Formule 2023 według podstawy programowe
 
 ## Ilustracje i animacje fizLOGOS
 
-Poniższe zestawienie uwzględnia zintegrowany pakiet Magnetyzm i służy do kontynuacji projektu w czacie GPT. Kurs ma działać samodzielnie, z ilustracjami naukowymi i symulacjami osadzonymi w konkretnych lekcjach.
+Poniższe zestawienie uwzględnia pakiet Magnetyzm i planszę o soczewkach. Kurs ma działać samodzielnie, z ilustracjami naukowymi i symulacjami osadzonymi w konkretnych lekcjach.
 
 ### Obecne ilustracje
 
-Wersja kursu zawiera **88 schematów SVG w teorii, 3 ilustracje SVG w interaktywnym omówieniu pracy gazu, 75 wycinków PNG CKE i 21 autorskich SVG w zadaniach**. Siedem działów (II–VIII) ma też statyczny rysunek w nagłówku (`drawHero` w `src/app.js`). Szkicownik Canvas w zadaniach pozwala wprowadzać odpowiedzi. Interaktywne omówienia topnienia i pracy gazu w Termodynamice zmieniają zaznaczenia oraz objaśnienia po wyborze etapu.
+Wersja kursu zawiera **89 schematów SVG w teorii, 3 ilustracje SVG w interaktywnym omówieniu pracy gazu, 75 wycinków PNG CKE i 21 autorskich SVG w zadaniach**. Siedem działów (II–VIII) ma też statyczny rysunek w nagłówku (`drawHero` w `src/app.js`). Szkicownik Canvas w zadaniach pozwala wprowadzać odpowiedzi. Interaktywne omówienia topnienia i pracy gazu w Termodynamice zmieniają zaznaczenia oraz objaśnienia po wyborze etapu.
 
 | Dział | Schematy lekcji w `src/figures/` | Ilustracje zadań w `src/assets/` |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Wersja kursu zawiera **88 schematów SVG w teorii, 3 ilustracje SVG w interaktyw
 | VII. Elektrostatyka | 13 `e-*` · oddziaływanie i zachowanie ładunku, pole, indukcja, klatka Faradaya, ostrze, dielektryk, ekwipotencjalne, ruch ładunku, praca i kondensator | 7 PNG CKE `e-*` lub `eYYMM-*`, 3 SVG `e01`–`e03` |
 | VIII. Prąd elektryczny | 6 `p-*` · połączenia, mostek Wheatstone’a, charakterystyka źródła, mierniki, dioda i prostownik | 9 PNG CKE `p-*` lub `pYYMM-*` |
 | IX. Magnetyzm | 3 `mg01-*`–`mg03-*` · źródła pola, tory ładunków i ramka silnika, indukcja i transformator | 0 |
-| X. Fale i optyka | 0 | 0 |
+| X. Fale i optyka | 1 `fo04-soczewka` · konstrukcja obrazu rzeczywistego i pozornego w soczewce skupiającej | 0 |
 | XI. Fizyka atomowa | 0 | 0 |
 | XII. Fizyka relatywistyczna i jądrowa | 0 | 0 |
 
@@ -46,9 +46,9 @@ Osiem symulacji Canvas stworzył **Antigravity** w commicie `ae1b20b` z 10 grudn
 
 ### Docelowe ilustracje
 
-Do wykonania pozostało **12 plansz**, po jednej dla każdej lekcji bez schematów w działach I oraz X–XII. Każda plansza może mieć zestaw powiązanych paneli.
+Do wykonania pozostało **11 plansz**, po jednej dla każdej lekcji bez schematów w działach I oraz X–XII. Każda plansza może mieć zestaw powiązanych paneli.
 
-[Gotowy prompt dla Nano Banana](PROMPT-NANO-BANANA.txt) obejmuje wszystkie dwanaście plansz. Pierwsze zlecenie to FO04 o soczewkach. Następne plansze można wywołać kodem tematu w tym samym czacie.
+[Gotowy prompt dla Nano Banana](PROMPT-NANO-BANANA.txt) obejmuje dwanaście tematów. Pierwsza próba FO04 posłużyła za odniesienie dla dwupanelowego układu. Geometrię promieni i skalę odtworzono z równania cienkiej soczewki w `tools/intro_figures.py`. Następne plansze można wywołać kodem tematu w tym samym czacie.
 
 | Temat | Plansza do wykonania |
 | --- | --- |
@@ -57,7 +57,6 @@ Do wykonania pozostało **12 plansz**, po jednej dla każdej lekcji bez schemat�
 | FO01 · Fale i Doppler | Czoła fal punktowego źródła w spoczynku i ruchu. Zaznaczone długości fali przed źródłem i za nim. |
 | FO02 · Odbicie, załamanie i polaryzacja | Przejście promienia przez granicę ośrodków z normalną, kątem granicznym i przekrojem światłowodu. Obok osie dwóch polaryzatorów. |
 | FO03 · Dyfrakcja i interferencja | Dwie szczeliny, konstrukcja różnicy dróg i odpowiadający jej rozkład natężenia. Osobny panel siatki i rzędów maksimów. |
-| FO04 · Soczewki i obrazy | Konstrukcje promieni dla obrazu rzeczywistego i pozornego z ogniskami, osią, soczewką i przedłużeniami promieni. |
 | FA01 · Fotony i widmo wodoru | Poziomy energetyczne wodoru i trzy reprezentatywne przejścia, powiązane z liniami widma i zakresem promieniowania. |
 | FA02 · Fotoefekt i fale materii | Schemat fotokomórki, wykres energii kinetycznej od częstotliwości, a w drugim panelu pojedyncze trafienia i gęstość prążków na ekranie. |
 | FJ01 · Względność i energia | Porównanie pomiaru czasu własnego z pomiarem w drugim układzie na modelu zegara świetlnego. Osobny schemat bilansu energii spoczynkowej. |

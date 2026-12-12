@@ -41,6 +41,10 @@ const sectionOf = t => bundles[t].section||"Termodynamika";
 const sectionInfo = name => SECTIONS.find(s=>s.name===name);
 const ORDER = SECTIONS.flatMap(s=>bundles.map((_,i)=>i).filter(i=>sectionOf(i)===s.name));
 const topicsIn = name => ORDER.filter(t=>sectionOf(t)===name);
+const availableSections = SECTIONS.filter(section=>topicsIn(section.name).length);
+const sectionButtons = current => availableSections.map(section=>
+  `<button type="button" data-section-go="${section.name}" aria-pressed="${section.name===current}">${section.dzial}.&nbsp;${section.name}</button>`
+).join("");
 const numOf = t => topicsIn(sectionOf(t)).indexOf(t)+1;
 const allKeys = bundles.flatMap((b,i)=>sidesOf(b).flatMap(side=>b[side].tasks.map((_,j)=>`${i}-${side}-${j}`)));
 function migrate(data){
@@ -251,7 +255,7 @@ function renderChrome(){
   hero.querySelector(".hero-art").hidden=!sec.diagram;
   drawHero(sec.name);
   $("section-eyebrow").textContent=`Matura z fizyki · Dział ${sec.dzial}`;
-  $("sections").innerHTML=SECTIONS.filter(s=>topicsIn(s.name).length).map(s=>`<button type="button" data-section-go="${s.name}" aria-pressed="${s===sec}">${s.name}</button>`).join("");
+  $("sections").innerHTML=sectionButtons(sec.name);
   if(location.hash!==`#${sec.slug}`)try{history.replaceState(null,"",`#${sec.slug}`);}catch{/* plik lokalny */}
   $("topic-tag").textContent=b.tag;
   $("topic-title").textContent=b.title;
@@ -292,9 +296,9 @@ function renderToc(){
   const item=(t,step)=>step==="theory"
     ?sectionsOf(t).map((title,i)=>`<li><button type="button" data-toc-go="${t}:theory" data-section="${i}">${title}</button></li>`).join("")
     :bundles[t][step].tasks.map((task,j)=>`<li><button type="button" data-toc-go="${t}:${step}" data-subtask="${j}" aria-current="${t===state.topic&&step===part&&!state.compare&&j===(Number.isInteger(state.tabs[`${t}-${step}`])?state.tabs[`${t}-${step}`]:0)?"true":"false"}"><span class="toc-id">${task.id}</span> ${rich(task.title)}${state.attempted[`${t}-${step}-${j}`]?' <span class="toc-done" aria-label="sprawdzone">✓</span>':""}</button></li>`).join("");
-  const current=sectionOf(state.topic), shown=SECTIONS.filter(s=>topicsIn(s.name).length);
+  const current=sectionOf(state.topic);
   toc.innerHTML=`<div class="toc-head"><strong>Spis treści</strong><button type="button" class="toc-close" data-toc-close aria-label="Zamknij spis treści">×</button></div>
-  ${shown.length>1?`<div class="toc-sections" role="group" aria-label="Działy">${shown.map(s=>`<button type="button" data-section-go="${s.name}" aria-pressed="${s.name===current}">${s.name}</button>`).join("")}</div>`:""}
+  ${availableSections.length>1?`<div class="toc-sections" role="group" aria-label="Działy">${sectionButtons(current)}</div>`:""}
   <ol class="toc-topics">${topicsIn(current).map(t=>{
     const b=bundles[t], steps=stepsOf(t), done=steps.filter(step=>stepDone(t,step)).length;
     return `<li><details data-topic-toc="${t}" ${t===state.topic||tocOpen.has(String(t))?"open":""}><summary data-topic-sum="${t}" aria-current="${t===state.topic}"${t===state.topic?' class="toc-current"':""}><span class="toc-no">${numOf(t)}</span><span class="toc-title">${rich(b.title)}</span><small>${done===steps.length?"ukończony":`${done}/${steps.length} kroków`}</small></summary>

@@ -194,6 +194,12 @@ Dla soczewki skupiającej promień biegnący równolegle do osi po przejściu tr
 
 Gdy x > 2f, soczewka skupiająca tworzy obraz rzeczywisty, pomniejszony i odwrócony. Gdy f < x < 2f, obraz jest rzeczywisty, powiększony i odwrócony. Przy x = f promienie od punktu przedmiotu wychodzą równolegle. Gdy 0 < x < f, obraz jest pozorny, prosty i powiększony. Dla rzeczywistego przedmiotu soczewka rozpraszająca daje obraz pozorny, prosty i pomniejszony.
 
+:::rysunek fo04-soczewka
+Dwa układy z soczewką skupiającą o ogniskowej 12 cm. Przy odległości przedmiotu 18 cm promienie przecinają się 36 cm za soczewką, na ekranie. Obraz jest odwrócony i ma dwukrotną wysokość przedmiotu. Gdy przedmiot stoi 6 cm przed soczewką, za soczewką promienie się rozchodzą. Ich kreskowane przedłużenia przecinają się 12 cm przed soczewką. Obraz jest prosty i dwukrotnie wyższy. W obu układach promień przez środek soczewki biegnie po prostej.
+:::
+
+W obu panelach s to położenie wzdłuż osi, liczone od soczewki i rosnące w prawo. Odległość przedmiotu x z równania soczewki jest dodatnia, więc dla przedmiotu po lewej x = −s. Kreskowane odcinki pokazują, skąd pozornie wychodzą promienie.
+
 Dla zwykłej dwuwypukłej soczewki w powietrzu większa krzywizna powierzchni oznacza mocniejsze skupianie i krótszą ogniskową. Przy tej samej geometrii większa różnica współczynników załamania materiału soczewki i ośrodka również zwiększa zdolność skupiającą. Zanurzenie typowej szklanej soczewki w wodzie zmniejsza tę różnicę i wydłuża jej ogniskową.
 
 **Pomiar.** Ustaw podświetlony przedmiot, soczewkę i ekran wzdłuż osi. Przesuwaj ekran do uzyskania ostrego obrazu, zmierz x oraz y od płaszczyzny soczewki i oblicz f = xy/(x + y). Powtórz dla kilku położeń. Dla odległego przedmiotu x jest dużo większe od f, a wtedy y ≈ f. Zdolność skupiająca D = 1/f w m^{-1}, czyli w dioptriach.

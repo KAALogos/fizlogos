@@ -163,7 +163,11 @@ with sync_playwright() as pw:
     page.goto(URI + "#metody")
     page.locator("#part-tabs button").first.wait_for()
     assert page.locator("#section-title").inner_text() == "Metody i pomiary"
-    assert page.locator("#sections button").count() == 12
+    labels = page.locator("#sections button").all_text_contents()
+    assert labels == page.locator("#toc .toc-sections button").all_text_contents()
+    assert [label.split(".")[0] for label in labels] == [
+        "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII",
+    ]
     counts = page.evaluate("""
       [intros.length, bundles.length, allKeys.length,
        allKeys.filter(key => key.includes('-own-')).length]
@@ -207,7 +211,12 @@ with sync_playwright() as pw:
     mobile.locator("#toc-toggle").click()
     mobile.locator("#toc summary", has_text="Soczewki").click()
     mobile.locator("#toc").wait_for(state="hidden")
+    lens_figure = mobile.get_by_role("img", name="Dwa układy z soczewką", exact=False)
+    assert lens_figure.is_visible()
+    assert lens_figure.locator("[data-fo04-panel]").count() == 2
+    assert mobile.evaluate("document.documentElement.scrollWidth === window.innerWidth")
     mobile.locator("#part-tabs [data-part='own']").click()
+    assert lens_figure.is_hidden()
     mobile.locator('.panel [data-task="2"]').click()
     assert mobile.locator(".sketch canvas").is_visible()
     assert mobile.evaluate("document.documentElement.scrollWidth === window.innerWidth")
