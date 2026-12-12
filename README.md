@@ -8,6 +8,8 @@ Otwórz `fizLOGOS-termodynamika.html` w przeglądarce. Plik zawiera kod i ilustr
 
 Po zmianie źródeł uruchom `python build.py`. Po zmianie wstępów (`src/intros.md`) albo rysunków (`tools/intro_figures.py`) najpierw uruchom `python tools/intro_figures.py` i `python tools/intros_md.py`. Do budowania wystarcza standardowa biblioteka Pythona 3.10 lub nowszego.
 
+Schematy do wstępów z prądu elektrycznego odtwarza `python tools/pr_figures.py`. Po ich odtworzeniu uruchom `python tools/intros_md.py`, a następnie `python build.py`.
+
 Test przeglądarkowy uruchom przez `python tests/verify.py` po zainstalowaniu Playwrighta. Na Windows test używa Edge, jeśli jest wykryty. Można wskazać inny plik wykonywalny Chromium zmienną `FIZLOGOS_BROWSER` lub zainstalować przeglądarkę Playwright poleceniem `python -m playwright install chromium`.
 
 ## Źródła i zakres testu

@@ -1,7 +1,7 @@
 """Zamienia src/intros.md na src/intros.js (tablica HTML wstępów, jeden na temat).
 
 Format źródła:
-  ## Temat N <nagłówek>     – początek wstępu dla tematu N (1–3)
+  ## Temat N <nagłówek>     – początek wstępu dla tematu N w kolejności plików zadań
   ### <nagłówek sekcji>
   akapity, listy "1." i "-", tabele Markdown, **pogrubienie**
   :::dlaczego <etykieta> … :::   – rozwijane wyjaśnienie
@@ -111,10 +111,13 @@ def blocks(lines):
 
 
 def convert(text):
-    intros = [None] * 21
     parts = re.split(r"^## Temat (\d+)[ \t]*(.*)$", text, flags=re.M)
+    intros = [None] * max(map(int, parts[1::3]), default=0)
     for n, title, body in zip(parts[1::3], parts[2::3], parts[3::3]):
-        intros[int(n) - 1] = {"title": title.strip(), "html": blocks(body.splitlines())}
+        index = int(n) - 1
+        if index < 0 or intros[index] is not None:
+            raise ValueError(f"Nieprawidłowy lub powtórzony numer tematu {n}")
+        intros[index] = {"title": title.strip(), "html": blocks(body.splitlines())}
     return intros
 
 

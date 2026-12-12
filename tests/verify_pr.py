@@ -7,10 +7,27 @@ target = (root / "fizLOGOS-termodynamika.html").as_uri()
 edge = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
 browser_path = environ.get("FIZLOGOS_BROWSER") or (str(edge) if edge.exists() else None)
 shots = environ.get("FIZLOGOS_SHOTS")
+SOURCE_ANSWERS = {
+    ("P1", "cke"): (("C", "3"), (45,), ("0,4",)),
+    ("P1", "cke2"): (("1,67",),),
+    ("P2", "cke"): (("B",), (8, 10), ("0,8",)),
+    ("P2", "cke2"): ((), ("-1,3", "4,8"), ("1,3", "4,8")),
+    ("P2", "cke3"): (("2,97",), ("B", "3")),
+    ("P3", "cke"): (
+        ("AB i DC", "CB i DA", "od W do Z"),
+        ("dwa pełne okresy sinusoidy", "cztery jednakowe łuki o tym samym znaku", "U_{max}"),
+    ),
+    ("P3", "cke2"): (("C",),),
+}
+THEORY = (
+    ("Prawa Kirchhoffa i opór zastępczy", 4, 2, "6,0 V"),
+    ("Siła elektromotoryczna i opór wewnętrzny", 4, 2, "12 W"),
+    ("Półprzewodniki i dioda", 3, 2, "+3,0 V"),
+)
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=browser_path, headless=True)
-    page = browser.new_page(viewport={"width": 1390, "height": 1024})
+    page = browser.new_page(viewport={"width": 1390, "height": 1024}, offline=True)
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(target + "#prad")
@@ -24,6 +41,32 @@ with sync_playwright() as pw:
     toc = page.locator("#toc .toc-topics > li")
     assert toc.count() == 3
     if shots: page.screenshot(path=f"{shots}/pr-start.png", full_page=True)
+    intro = page.locator("#topic-intro")
+    for i, (title, sections, figures, answer) in enumerate(THEORY):
+        if i:
+            page.locator("#toc summary", has_text=title).click()
+        assert intro.is_visible(), f"Brak wstępu: {title}"
+        assert page.locator("#panels").is_hidden()
+        assert intro.locator("h4").count() == sections
+        assert intro.locator(".intro-question").count() == 2 * sections
+        assert intro.locator("figure svg[role='img'][aria-label]").count() == figures
+        assert toc.nth(i).locator("[data-section]").count() == sections
+        last_answer = intro.locator(".intro-question details").last
+        assert last_answer.locator("p").is_hidden()
+        last_answer.locator("summary").focus()
+        last_answer.locator("summary").press("Enter")
+        assert last_answer.locator("p").is_visible()
+        assert answer in last_answer.locator("p").inner_text()
+        intro.get_by_role("button", name="Dalej: Zadania CKE").click()
+        assert intro.is_hidden()
+        assert page.locator("#panels").is_visible()
+    page.locator("#part-tabs [data-part='theory']").click()
+    page.locator("#mode").click()
+    assert intro.is_hidden()
+    assert page.locator("#part-tabs [data-part='theory']").count() == 0
+    page.locator("#mode").click()
+    assert intro.is_visible()
+
     topics = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Prąd elektryczny')")
     checked = 0
     for t in topics:
@@ -31,6 +74,9 @@ with sync_playwright() as pw:
         for side in sides:
             page.evaluate(f"goTo({t},'{side}',{{scroll:false}})")
             n = page.evaluate(f"bundles[{t}]['{side}'].tasks.length")
+            code = page.evaluate(f"bundles[{t}].code")
+            answers = SOURCE_ANSWERS[code, side]
+            assert len(answers) == n
             info = page.locator(f'#part-tabs [data-part="{side}"] small').inner_text()
             assert info == f"0/{n} sprawdzone", info
             for j in range(n):
@@ -38,13 +84,14 @@ with sync_playwright() as pw:
                 task = page.evaluate(f"bundles[{t}]['{side}'].tasks[{j}]")
                 panel = page.locator(f'.panel[data-side="{side}"]')
                 if task.get("correct"):
-                    for i, ch in enumerate(task["correct"]):
+                    for i, ch in enumerate(answers[j]):
                         panel.locator(f'input[name="{side}-{i}"][value="{ch}"]').check()
                 elif task["fields"]:
-                    for i, f in enumerate(task["fields"]):
-                        panel.locator(f'[data-value="{i}"]').fill(str(f["expected"]).replace(".", ","))
+                    assert len(answers[j]) == len(task["fields"])
+                    for i, value in enumerate(answers[j]):
+                        panel.locator(f'[data-value="{i}"]').fill(str(value))
                 else:
-                    panel.locator("[data-note]").fill("Opis rozwiązania.")
+                    panel.locator("[data-note]").fill("Idealny suwak zwiera Y z Z, więc U_YZ = 0 i U_XZ = U_XY.")
                 if task.get("drawing"):
                     assert panel.locator(".sketch canvas").count() == 1
                 panel.locator('[data-action="check"]').click()
@@ -104,9 +151,16 @@ with sync_playwright() as pw:
     page.evaluate("goTo(21,'cke',{scroll:false})")
     page.reload(); page.locator("#part-tabs button").first.wait_for()
     assert page.locator("#progress").inner_text() == f"{total} / {total} oddanych"
-    mobile = browser.new_page(viewport={"width": 390, "height": 839})
+    mobile = browser.new_page(viewport={"width": 390, "height": 839}, offline=True)
     mobile.goto(target + "#prad"); mobile.locator("#part-tabs button").first.wait_for()
+    assert mobile.locator("#topic-intro").is_visible()
+    mobile.locator("#toc-toggle").click()
+    mobile.locator("#toc summary", has_text=THEORY[-1][0]).click()
+    mobile.locator("#toc").wait_for(state="hidden")
+    assert mobile.locator("#topic-intro h4").last.inner_text() == "3.3 Prostownik mostkowy"
+    assert mobile.locator("#topic-intro figure svg").last.is_visible()
+    assert mobile.evaluate("document.documentElement.scrollWidth === window.innerWidth")
     if shots: mobile.screenshot(path=f"{shots}/pr-mobile.png", full_page=True)
     assert not errors, errors
-    print(f"OK prąd elektryczny: {checked} podzadań sprawdzonych kluczem, {imgs} ilustracji")
+    print(f"OK prąd elektryczny: {checked} podzadań, {imgs} ilustracji, 3 wstępy i 6 schematów teorii")
     browser.close()

@@ -4296,3 +4296,320 @@ Dlaczego LED może świecić przez pewien czas po odłączeniu źródła napięc
 Odpowiedź:
 Kondensator przekazuje wcześniej zgromadzoną energię do obwodu, a napięcie na nim maleje podczas rozładowania.
 :::
+
+## Temat 22
+
+### 1.1 Natężenie, napięcie i opór
+
+:::pytanie
+Przez przekrój przewodu przepłynął taki sam ładunek jak poprzednio, ale w dwa razy krótszym czasie. Jak zmieniło się średnie natężenie?
+Odpowiedź:
+Wzrosło dwukrotnie, ponieważ I = ΔQ/Δt.
+:::
+
+Natężenie prądu I mówi, ile ładunku przepływa przez przekrój przewodnika w jednostce czasu. Jeden amper to jeden kulomb na sekundę. Umowny zwrot prądu odpowiada ruchowi ładunku dodatniego. W metalach elektrony przemieszczają się przeciwnie do tego zwrotu.
+
+Napięcie U_{AB} = φ_A − φ_B jest różnicą potencjałów między punktami A i B. Napięcie 1 V oznacza różnicę energii potencjalnej 1 J na każdy 1 C dodatniego ładunku. Dla opornika o stałym oporze prawo Ohma ma postać U = I·R, gdzie U to spadek napięcia w kierunku prądu. Jednostką oporu jest om, 1 Ω = 1 V/A.
+
+Dla jednorodnego przewodnika o stałym przekroju R = ρ·l/S. Opór rośnie z długością l i maleje z polem przekroju S. Opór właściwy ρ zależy od materiału i temperatury.
+
+**Przykład rozwiązany**
+
+W ciągu 12 s przepływa 1,8 C. Stałe natężenie wynosi I = 1,8 C/12 s = 0,15 A. Jeśli odbiornik ma opór 15 Ω, spadek napięcia wynosi 0,15 A·15 Ω = 2,25 V.
+
+**Przykład częściowo rozwiązany**
+
+Przez przewód płynie stały prąd o natężeniu 240 mA, czyli 0,240 A.
+
+:::pytanie
+Jaki ładunek przepływa przez jego przekrój przez 30 s?
+Odpowiedź:
+ΔQ = I·Δt = 0,240 A·30 s = 7,2 C.
+:::
+
+### 1.2 Połączenia szeregowe i równoległe
+
+:::pytanie
+Dwa oporniki mają wspólne oba końce. Którą wielkość mają wspólną, nawet jeżeli ich opory są różne?
+Odpowiedź:
+Napięcie, ponieważ między tymi samymi punktami występuje ta sama różnica potencjałów.
+:::
+
+:::rysunek p-polaczenia
+Między A i B u góry jest jedna droga przez R₁ i R₂. Na dolnym schemacie te same końce A i B łączą dwie drogi: górna przez R₁, dolna przez R₂.
+:::
+
+W połączeniu **szeregowym** między opornikami nie ma rozgałęzienia. Przez każdy płynie to samo natężenie, a spadki napięć się sumują. Opór zastępczy wynosi R_z = R_1 + R_2.
+
+W połączeniu **równoległym** oporniki mają wspólne oba końce. Napięcie w gałęziach jest jednakowe, a natężenie całkowite jest sumą natężeń w gałęziach. Stąd 1/R_z = 1/R_1 + 1/R_2. Przy dwóch dodatnich oporach opór zastępczy jest mniejszy od każdego z nich.
+
+**Przykład rozwiązany**
+
+Dla R_1 = 18 Ω i R_2 = 30 Ω połączonych szeregowo pod napięciem 12 V opór zastępczy wynosi 48 Ω, a prąd 0,25 A. Spadki napięć to 4,5 V i 7,5 V. Ich suma to 12 V.
+
+**Przykład częściowo rozwiązany**
+
+Te same oporniki połączono równolegle pod napięciem 9 V. Pierwszą gałęzią płynie 9 V/18 Ω = 0,50 A.
+
+:::pytanie
+Oblicz prąd w drugiej gałęzi, prąd całkowity i opór zastępczy.
+Odpowiedź:
+I_2 = 9 V/30 Ω = 0,30 A. I = 0,80 A, więc R_z = 9 V/0,80 A = 11,25 Ω.
+:::
+
+### 1.3 Węzły i oczka obwodu
+
+:::pytanie
+Do węzła wpływa 0,42 A. Jedną z dwóch gałęzi wypływa 0,17 A. Jakie natężenie ma prąd w drugiej gałęzi?
+Odpowiedź:
+0,25 A. W stanie ustalonym w węźle nie gromadzi się ładunek.
+:::
+
+**I prawo Kirchhoffa** wynika z zasady zachowania ładunku. Suma natężeń wpływających do węzła jest równa sumie natężeń z niego wypływających. W równaniu ze znakami można przypisać znak dodatni wszystkim prądom wpływającym i ujemny wypływającym.
+
+**II prawo Kirchhoffa** mówi, że suma zmian potencjału po przejściu zamkniętego oczka jest równa zeru w obwodzie stałoprądowym. W modelu idealnego źródła przejście od bieguna ujemnego do dodatniego daje +ℰ. Przejście przez rezystor zgodnie z przyjętym zwrotem prądu daje −I·R. W odwrotnych kierunkach zmieniają się znaki. Jeśli obliczone natężenie wyjdzie ujemne, rzeczywisty prąd płynie przeciwnie do założonej strzałki.
+
+**Przykład rozwiązany**
+
+Obwód ma dwa przeciwnie połączone idealne źródła 10 V i 4 V oraz oporniki 8 Ω i 12 Ω. W przyjętym kierunku obchodzenia oczka pierwszy wzrost potencjału to +10 V, a zmiana na drugim źródle to −4 V.
+
+10 V − 4 V − I·8 Ω − I·12 Ω = 0, więc I = 0,30 A.
+
+**Przykład częściowo rozwiązany**
+
+W węźle rozdziela się prąd 0,65 A. Jedna z gałęzi ma opór 20 Ω i napięcie 8 V, czyli prąd 0,40 A.
+
+:::pytanie
+Ile wynosi prąd w drugiej gałęzi? Jaki ma opór, skoro końce obu gałęzi są wspólne?
+Odpowiedź:
+I_2 = 0,65 A − 0,40 A = 0,25 A. Na drugiej gałęzi też odkłada się 8 V, więc R_2 = 8 V/0,25 A = 32 Ω.
+:::
+
+### 1.4 Dzielnik napięcia i równowaga mostka
+
+:::pytanie
+Dwa punkty obwodu mają ten sam potencjał. Jakie napięcie zmierzy między nimi woltomierz?
+Odpowiedź:
+0 V. Taka sama wartość potencjału w obu punktach oznacza zerową różnicę.
+:::
+
+:::rysunek p-mostek-oporowy
+Dwa dzielniki między szyną 9 V i szyną 0 V. W lewej gałęzi od góry 10 Ω, punkt M, 15 Ω. W prawej od góry 14 Ω, punkt N, 21 Ω. Pomiędzy M i N woltomierz.
+:::
+
+Oporniki połączone szeregowo dzielą napięcie proporcjonalnie do swoich oporów. Przyjmijmy potencjał dolnej szyny 0 V. W nieobciążonym dzielniku potencjał punktu między opornikami wynosi U·R_{dolny}/(R_{górny} + R_{dolny}).
+
+Mostek jest zrównoważony, gdy oba dzielniki mają takie same potencjały środkowe. Po zrównaniu dwóch wyrażeń wynika stąd równość stosunków oporu górnego do dolnego w obu dzielnikach. Wtedy w gałęzi pomiarowej nie płynie prąd. W mostku z suwakiem jednorodny drut o stałym przekroju ma opór proporcjonalny do długości odpowiedniego odcinka.
+
+**Przykład rozwiązany**
+
+W układzie z rysunku woltomierz traktujemy jako idealny. Potencjał M wynosi 9 V·15/(10 + 15) = 5,4 V, a potencjał N wynosi 9 V·21/(14 + 21) = 5,4 V. Różnica potencjałów jest równa zeru.
+
+**Przykład częściowo rozwiązany**
+
+W dolnej części prawej gałęzi zmieniono opór z 21 Ω na 28 Ω. Punkt M zachował potencjał 5,4 V.
+
+:::pytanie
+Czy potencjał N jest teraz wyższy, czy niższy od potencjału M? Ile wynosi U_{NM}?
+Odpowiedź:
+φ_N = 9 V·28/(14 + 28) = 6,0 V. Jest wyższy. U_{NM} = 6,0 V − 5,4 V = +0,6 V.
+:::
+
+## Temat 23
+
+### 2.1 Siła elektromotoryczna i źródło pod obciążeniem
+
+:::pytanie
+Czy napięcie na zaciskach baterii rozładowującej się przez opornik może być mniejsze niż napięcie tej baterii bez obciążenia?
+Odpowiedź:
+Tak. W modelu źródła z oporem wewnętrznym zewnętrzne napięcie maleje o I·R_w.
+:::
+
+Siła elektromotoryczna ℰ określa energię przekazywaną ładunkowi przez źródło na jednostkę ładunku. Wyraża się ją w woltach. Rzeczywiste źródło przybliżamy połączeniem szeregowym idealnego źródła ℰ i oporu wewnętrznego R_w. Dla źródła oddającego energię do odbiornika o oporze R, II prawo Kirchhoffa daje ℰ = I·R_w + I·R.
+
+Stąd I = ℰ/(R + R_w) i U = ℰ − I·R_w. Przy otwartym obwodzie I = 0, więc w tym modelu napięcie zaciskowe jest równe ℰ. Gdy w równaniu podstawimy R = 0, dostaniemy teoretyczny prąd zwarcia I_z = ℰ/R_w. Wyznacza się go z modelu albo z wykresu. Bezpośrednie zwarcie może uszkodzić źródło.
+
+**Przykład rozwiązany**
+
+ℰ = 9 V, R_w = 1,5 Ω, R = 4,5 Ω. Wtedy I = 9 V/6 Ω = 1,5 A, a U = 1,5 A·4,5 Ω = 6,75 V.
+
+**Przykład częściowo rozwiązany**
+
+Po zmianie obciążenia na 7,5 Ω opór całego obwodu wynosi 9 Ω.
+
+:::pytanie
+Oblicz prąd i napięcie zaciskowe po zmianie.
+Odpowiedź:
+I = 9 V/9 Ω = 1 A. U = 1 A·7,5 Ω = 7,5 V. Prąd jest mniejszy, więc spadek napięcia wewnątrz źródła jest mniejszy.
+:::
+
+### 2.2 Wykres napięcia zaciskowego
+
+:::pytanie
+Gdy natężenie rośnie o 1 A, napięcie zaciskowe maleje o 2,5 V. Co można wyznaczyć z tej informacji?
+Odpowiedź:
+Opór wewnętrzny R_w = 2,5 Ω. Jeden wolt na amper to jeden om.
+:::
+
+:::rysunek p-zrodlo-wykres
+Wykres U od I. Prosta od 10 V przy 0 A do 0 V przy 4 A przechodzi przez P (0,8 A, 8 V) oraz Q (2,4 A, 4 V).
+:::
+
+Na wykresie **U w funkcji I** równanie prostej U = a·I + b ma współczynniki a = −R_w oraz b = ℰ. Oś U przecinamy przy I = 0, a oś I przy U = 0. Prąd w punkcie przecięcia z osią I to prąd zwarcia w modelu. Jeśli zamienisz osie, nachylenie będzie mieć inne jednostki i inną interpretację.
+
+**Przykład rozwiązany**
+
+Weźmy punkty P i Q z prostej. a = (4 V − 8 V)/(2,4 A − 0,8 A) = −2,5 Ω. Stąd R_w = 2,5 Ω. Podstawienie punktu P do równania daje b = 8 V + 2,5 Ω·0,8 A = 10 V, czyli ℰ = 10 V.
+
+**Przykład częściowo rozwiązany**
+
+Na tym samym wykresie szukamy natężenia, dla którego napięcie wynosi 5 V. Równanie ma postać 5 V = 10 V − 2,5 Ω·I.
+
+:::pytanie
+Jakie otrzymasz natężenie? Dla jakiego natężenia model przewiduje U = 0?
+Odpowiedź:
+Dla U = 5 V otrzymujemy I = 2 A. Dla U = 0 otrzymujemy I_z = 4 A.
+:::
+
+### 2.3 Pomiary i niepewność
+
+:::pytanie
+Chcesz zmierzyć napięcie na odbiorniku, nie przerywając jego obwodu. Gdzie przyłączysz woltomierz?
+Odpowiedź:
+Równolegle, do dwu końców odbiornika. Amperomierz mierzący prąd odbiornika włącza się w jego gałąź szeregowo.
+:::
+
+:::rysunek p-mierniki
+Układ do badania źródła. Amperomierz A i regulowany opornik R są połączone w jednej gałęzi. Woltomierz V jest podłączony do obu zacisków źródła, równolegle do całej gałęzi.
+:::
+
+Woltomierz idealny ma nieskończenie duży opór, a idealny amperomierz zerowy. W praktyce duży opór woltomierza i mały opór amperomierza ograniczają wpływ pomiaru na obwód. Jeżeli opór amperomierza w zadaniu jest podany, uwzględnij spadek napięcia I·R_A. W układzie z rysunku woltomierz mierzy napięcie zaciskowe. Jest ono równe napięciu na R przy idealnym amperomierzu.
+
+Wyznaczając ℰ i R_w, zmieniamy obciążenie i nanosimy pary (I, U) wraz z niepewnościami. Wybieramy dwa odległe punkty z **dopasowanej prostej**. Punkty te mogą leżeć między punktami pomiarowymi. Gdy natężenie odczytano w miliamperach, przechodzimy na ampery przed wyznaczeniem nachylenia w omach.
+
+**Przykład rozwiązany**
+
+Przeliczając 250 mA na ampery, otrzymujemy 0,250 A. Spadek napięcia o 0,60 V przy wzroście prądu o 0,250 A odpowiada a = −0,60 V/0,250 A = −2,4 Ω.
+
+**Przykład częściowo rozwiązany**
+
+Dopasowanie dało a = (−2,4 ± 0,3) Ω i b = (6,2 ± 0,1) V.
+
+:::pytanie
+Zapisz końcowe wyniki wraz z niepewnościami.
+Odpowiedź:
+R_w = (2,4 ± 0,3) Ω i ℰ = (6,2 ± 0,1) V. Zmiana znaku wartości środkowej a nie zmienia jej niepewności.
+:::
+
+### 2.4 Moc odbiornika i straty w źródle
+
+:::pytanie
+Przez odbiornik i opór wewnętrzny źródła płynie to samo natężenie. Czy moc wydziela się na obu elementach?
+Odpowiedź:
+Tak. W każdym elemencie oporowym wydziela się moc I²·R odpowiednia do oporu tego elementu.
+:::
+
+Dla stałego napięcia i prądu przekazana energia wynosi E = U·I·t. Moc P = E/t = U·I. Dla opornika zapisujemy też P = I²·R = U²/R, używając napięcia **na tym oporniku**.
+
+W modelu źródła moc dostarczana przez idealną część wynosi ℰ·I. Odbiornik otrzymuje U·I, a wewnątrz źródła wydziela się I²·R_w. Dla żarówki opór przy parametrach znamionowych wynosi U_z²/P_z. Użycie tej samej wartości przy innym napięciu wymaga założenia, że opór uznajemy za stały.
+
+**Przykład rozwiązany**
+
+Źródło ma ℰ = 10 V i R_w = 2 Ω. Dla obciążenia 8 Ω prąd wynosi 1 A. W odbiorniku wydziela się 8 W, a w źródle 2 W. Bilans mocy wynosi 8 W + 2 W = 10 W = ℰ·I.
+
+**Przykład częściowo rozwiązany**
+
+Gdy obciążenie zmieniono na 3 Ω, moc dostarczana przez idealną część źródła wynosi 20 W.
+
+:::pytanie
+Ile mocy otrzymuje odbiornik i ile wydziela się wewnątrz źródła?
+Odpowiedź:
+I = 10 V/(3 Ω + 2 Ω) = 2 A. P_R = 2²·3 W = 12 W, P_w = 2²·2 W = 8 W. Suma wynosi 20 W.
+:::
+
+## Temat 24
+
+### 3.1 Opór metalu i półprzewodnika a temperatura
+
+:::pytanie
+Po ogrzaniu dwóch elementów w jednym prąd wzrósł, w drugim zmalał. Napięcie było stałe. Co można powiedzieć o ich oporach?
+Odpowiedź:
+Większy prąd oznacza mniejszy opór przy tym samym napięciu. W drugim elemencie opór wzrósł.
+:::
+
+W typowym metalu liczba swobodnych elektronów niewiele zmienia się z temperaturą. Przy ogrzewaniu silniejsze drgania sieci krystalicznej utrudniają ich ruch i opór zwykle rośnie. W półprzewodniku samoistnym przy wzroście temperatury powstaje więcej ruchomych elektronów i dziur. W typowym zakresie szkolnych doświadczeń wzrost liczby nośników dominuje i opór maleje. Tak zachowuje się też termistor NTC. Inne elementy półprzewodnikowe i inne zakresy temperatur mogą dawać odmienny przebieg.
+
+**Przykład rozwiązany**
+
+Przy 20 °C metalowy element i termistor NTC mają po 200 Ω. W 40 °C termistor ma 140 Ω, a metalowy element 220 Ω. Przy 2,8 V i pomijalnym nagrzewaniu przez prąd natężenie w termistorze rośnie z 14 mA do 20 mA. Natężenie w metalowym elemencie spada do około 13 mA.
+
+**Przykład częściowo rozwiązany**
+
+Przez termistor o oporze 140 Ω płynie prąd 20 mA. Źródło utrzymuje stałe natężenie. Po ochłodzeniu opór termistora rośnie do 200 Ω.
+
+:::pytanie
+Jak zmieni się napięcie na termistorze, jeśli przyjmiemy stałe natężenie i pomijalne samonagrzewanie?
+Odpowiedź:
+Wzrośnie z 2,8 V do 4,0 V, bo U = I·R.
+:::
+
+### 3.2 Dioda w kierunku przewodzenia i zaporowym
+
+:::pytanie
+Co trzeba sprawdzić w układzie z diodą przed zastosowaniem prawa Ohma do pozostałych elementów?
+Odpowiedź:
+Zwrot polaryzacji diody i model podany w zadaniu. Od tego zależy, czy przez gałąź może płynąć prąd oraz jakie napięcie przyjąć na diodzie.
+:::
+
+:::rysunek p-dioda
+Symbol diody z anodą po lewej i katodą zaznaczoną pionową kreską po prawej. Na górze znak plus przy anodzie, minus przy katodzie i strzałka umownego prądu od anody do katody. Na dole bieguny odwrócone.
+:::
+
+W kierunku przewodzenia anoda ma wyższy potencjał niż katoda. W kierunku zaporowym wyższy potencjał ma katoda. W **modelu diody idealnej** przewodząca dioda ma zerowy spadek napięcia, a zaporowa zachowuje się jak przerwa. W diodzie rzeczywistej prąd w kierunku przewodzenia rośnie silnie wraz z napięciem, a w kierunku zaporowym jest bardzo mały przed przebiciem. Odczytując schemat, pamiętaj, że kreska symbolu oznacza katodę.
+
+**Przykład rozwiązany**
+
+Źródło 5,0 V, rezystor 430 Ω i dioda są połączone szeregowo. Dla tej diody przyjmujemy w kierunku przewodzenia spadek 0,70 V. Zatem na oporniku odkłada się 4,30 V i płynie I = 4,30 V/430 Ω = 10 mA.
+
+**Przykład częściowo rozwiązany**
+
+Rozważ ten sam obwód w modelu diody idealnej. Przy przewodzeniu na rezystorze odkłada się pełne 5,0 V.
+
+:::pytanie
+Ile wynosi prąd w tym modelu przy przewodzeniu? Ile po odwróceniu diody?
+Odpowiedź:
+Przy przewodzeniu I = 5,0 V/430 Ω ≈ 11,6 mA. W kierunku zaporowym w modelu idealnym prąd wynosi 0 A.
+:::
+
+### 3.3 Prostownik mostkowy
+
+:::pytanie
+Czy wyprostowane napięcie z mostka Graetza jest stałe w czasie, jeśli układ nie ma żadnego filtra?
+Odpowiedź:
+Napięcie zachowuje biegunowość, a jego wartość się zmienia. Na wyjściu otrzymujemy napięcie pulsujące.
+:::
+
+W mostku z czterech diod oznaczmy wejście jako a, b, a wyjście jako p, n. Do p dochodzą katody dwóch diod, które mogą przewodzić z a albo z b. Od n odchodzą anody dwóch diod, które mogą przewodzić z n do a albo do b. Odbiornik łączymy między p i n.
+
+- Gdy potencjał a jest wyższy, droga prądu przez układ prowadzi kolejno przez a, diodę do p, odbiornik od p do n i diodę do b.
+- W drugiej połowie okresu wyższy potencjał jest na b. Prąd prowadzi przez b, drugą diodę do p, odbiornik od p do n i diodę do a.
+
+:::rysunek p-prostowanie
+Dwa wykresy na tej samej skali czasu. U góry sinusoida U_ab o okresie 20 ms i amplitudzie 6 V. Na dole U_pn dla idealnego mostka: dwa dodatnie łuki, zera przy 0, 10 i 20 ms, maksima 6 V przy 5 i 15 ms.
+:::
+
+Dla idealnych diod U_{pn} = |U_{ab}|. W każdej połowie okresu przewodzi inna para diod. Prąd w odbiorniku płynie w tym samym kierunku. W modelu rzeczywistym napięcie wyjściowe w czasie przewodzenia jest mniejsze o spadki napięcia na dwóch przewodzących diodach.
+
+**Przykład rozwiązany**
+
+Na rysunku okres napięcia wejściowego to 20 ms, więc jego częstotliwość wynosi 50 Hz. Łuki na wyjściu idealnego mostka powtarzają się co 10 ms, czyli z częstotliwością 100 Hz.
+
+**Przykład częściowo rozwiązany**
+
+W pewnej chwili napięcie U_{ab} wynosi −3,0 V. Ponieważ U_{ab} = φ_a − φ_b, wyższy potencjał ma b.
+
+:::pytanie
+Którędy prąd wraca do wejścia i ile wynosi U_{pn} w tej chwili dla diod idealnych?
+Odpowiedź:
+Prąd wraca z n przez przewodzącą diodę do a. Napięcie U_{pn} = |−3,0 V| = +3,0 V.
+:::

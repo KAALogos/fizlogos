@@ -1,0 +1,125 @@
+"""Rysuje schematy i wykresy do wstępów z prądu elektrycznego."""
+
+import math
+
+from intro_figures import ACC, FILL, GREEN, HEAT, INK, OUT, PAPER, Axes, line, rect, svg, text
+
+
+def dot(x, y, color=INK):
+    return f'<circle cx="{x}" cy="{y}" r="3.5" fill="{color}"/>'
+
+
+def resistor(x, y, label, vertical=False):
+    if vertical:
+        return rect(x - 9, y - 22, 18, 44, FILL) + text(x + 17, y + 5, label, "start")
+    return rect(x - 26, y - 9, 52, 18, FILL) + text(x, y - 16, label)
+
+
+def meter(x, y, symbol):
+    return (
+        f'<circle cx="{x}" cy="{y}" r="17" fill="{PAPER}" stroke="{INK}" stroke-width="1.6"/>'
+        + text(x, y + 6, symbol)
+    )
+
+
+def connections():
+    return svg(494, 237, "".join([
+        text(247, 25, "Połączenie szeregowe", weight="bold"),
+        line(60, 67, 434, 67), resistor(174, 67, "R_1"), resistor(320, 67, "R_2"),
+        dot(60, 67), dot(434, 67), text(43, 73, "A"), text(451, 73, "B"),
+        text(247, 115, "Połączenie równoległe", weight="bold"),
+        line(112, 150, 382, 150), line(112, 212, 382, 212),
+        line(112, 150, 112, 212), line(382, 150, 382, 212),
+        line(60, 181, 112, 181), line(382, 181, 434, 181),
+        resistor(247, 150, "R_1"), resistor(247, 212, "R_2"),
+        dot(60, 181), dot(112, 181), dot(382, 181), dot(434, 181),
+        text(43, 187, "A"), text(451, 187, "B"),
+    ]))
+
+
+def bridge_dividers():
+    body = [
+        line(71, 34, 400, 34), line(71, 235, 400, 235),
+        text(62, 40, "9 V", "end"), text(62, 241, "0 V", "end"),
+        line(144, 135, 344, 135), meter(244, 135, "V"),
+        text(128, 141, "M"), text(360, 141, "N"),
+    ]
+    for x, upper, lower in [(144, "10 Ω", "15 Ω"), (344, "14 Ω", "21 Ω")]:
+        body.extend([line(x, 34, x, 235), resistor(x, 77, upper, vertical=True),
+                     resistor(x, 191, lower, vertical=True),
+                     dot(x, 34), dot(x, 135), dot(x, 235)])
+    return svg(450, 259, "".join(body))
+
+
+def source_plot():
+    axes = Axes(51, 212, 378, 163, (0, 4), (0, 10))
+    body = [
+        axes.draw(range(5), range(0, 11, 2), "I [A]", "U [V]"),
+        line(*axes.p(0, 10), *axes.p(4, 0), ACC, 2.8),
+    ]
+    for label, current, voltage in [("P", 0.8, 8), ("Q", 2.4, 4)]:
+        x, y = axes.p(current, voltage)
+        body.extend([dot(x, y, ACC), text(x + 8, y - 8, label, "start", c=ACC)])
+    return svg(466, 248, "".join(body))
+
+
+def instruments():
+    return svg(460, 254, "".join([
+        line(65, 53, 400, 53), line(65, 53, 65, 220), line(400, 53, 400, 220),
+        line(65, 220, 219, 220), line(241, 220, 400, 220),
+        line(219, 212, 219, 228), line(241, 204, 241, 236),
+        text(210, 249, "−"), text(249, 249, "+"),
+        text(273, 245, "źródło", "start"),
+        line(65, 143, 400, 143),
+        meter(230, 53, "V"), resistor(160, 143, "R"), meter(310, 143, "A"),
+        line(143, 164, 177, 123, INK, 1.5, arrow=True),
+        dot(65, 143), dot(400, 143),
+    ]))
+
+
+def diode():
+    body = []
+    for y, title, left, right in [
+        (82, "Polaryzacja w kierunku przewodzenia", "+", "−"),
+        (201, "Polaryzacja w kierunku zaporowym", "−", "+"),
+    ]:
+        body.extend([
+            text(247, y - 52, title, weight="bold"), line(99, y, 395, y),
+            f'<path d="M225 {y-16} L257 {y} L225 {y+16} Z" fill="{PAPER}" stroke="{INK}" stroke-width="1.6"/>',
+            line(257, y - 16, 257, y + 16, INK, 2),
+            dot(99, y), dot(395, y), text(75, y + 7, left, size=20), text(419, y + 7, right, size=20),
+            text(99, y + 28, "anoda"), text(395, y + 28, "katoda"),
+        ])
+    body.extend([line(182, 59, 312, 59, ACC, 1.8, arrow=True), text(247, 50, "I", c=ACC)])
+    return svg(494, 247, "".join(body))
+
+
+def rectification():
+    body = []
+    for bottom, extent, is_output in [(150, (-6, 6), False), (316, (0, 6), True)]:
+        axes = Axes(59, bottom, 368, 92, (0, 20), extent)
+        label = "U_{pn} [V]" if is_output else "U_{ab} [V]"
+        body.append(axes.draw(range(0, 21, 5), (0, 6) if is_output else (-6, 0, 6), "", label))
+        body.append(text(427, bottom + 42, "t [ms]", "end"))
+        if not is_output:
+            body.append(line(*axes.p(0, 0), *axes.p(20, 0), INK, 1, dash="4 4"))
+        curve = []
+        for i in range(81):
+            wave = 6 * math.sin(i * math.tau / 80)
+            curve.append(axes.p(i / 4, abs(wave) if is_output else wave))
+        points = " ".join(f"{x:.1f},{y:.1f}" for x, y in curve)
+        color = GREEN if is_output else ACC
+        body.append(f'<polyline points="{points}" fill="none" stroke="{color}" stroke-width="2.8"/>')
+    return svg(465, 372, "".join(body))
+
+
+if __name__ == "__main__":
+    for key, draw in {
+        "p-polaczenia": connections,
+        "p-mostek-oporowy": bridge_dividers,
+        "p-zrodlo-wykres": source_plot,
+        "p-mierniki": instruments,
+        "p-dioda": diode,
+        "p-prostowanie": rectification,
+    }.items():
+        (OUT / f"{key}.svg").write_text(draw(), encoding="utf-8")
