@@ -1,77 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 594" role="img" font-size="15" font-family="Georgia,serif" fill="#171614"><defs><marker id="fj01-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L9.5 5L0 9.2L2.2 5z" fill="context-stroke"/></marker><pattern id="fj01-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#A89F90" stroke-width="1"/></pattern><radialGradient id="fj01-sphere-grad" cx="35%" cy="32%" r="68%"><stop offset="0%" stop-color="#FCFBF8"/><stop offset="55%" stop-color="#EAE3D5"/><stop offset="100%" stop-color="#CFC6B4"/></radialGradient></defs><title>Zegar świetlny dla v = 0,8c i bilans energii elektronu</title>
-<rect width="610" height="594" fill="#FCFBF8"/>
-<defs><linearGradient id="fj01-clock-mirror" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#D7DFE4"/><stop offset="50%" stop-color="#FCFBF8"/><stop offset="100%" stop-color="#9FB1BE"/></linearGradient><radialGradient id="fj01-photon-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#B83B24" stop-opacity="0.45"/><stop offset="100%" stop-color="#B83B24" stop-opacity="0"/></radialGradient></defs>
-<rect x="12" y="12" width="586" height="344" rx="4" fill="#FCFBF8" stroke="#DDD6C9" stroke-width="1"/>
-<text x="28.0" y="40.0" text-anchor="start" font-size="21.0" fill="#171614" font-weight="bold">A. Zegar świetlny · te same trzy zdarzenia</text>
-<text x="99.0" y="67.0" text-anchor="middle" font-size="15.0" fill="#1B4D6E" font-weight="bold">Układ zegara (v = 0)</text>
-<text x="388.0" y="67.0" text-anchor="middle" font-size="15.0" fill="#B83B24" font-weight="bold">Układ obserwatora (v = 0,8c)</text>
-<line x1="186.0" y1="54.0" x2="186.0" y2="310.0" stroke="#DDD6C9" stroke-width="1.1"/>
-<rect x="77" y="104" width="50" height="84" rx="0" fill="#F3EFE6" stroke="#C9C0B1" stroke-width="1.0"/>
-<rect x="73" y="97" width="58" height="7" rx="1" fill="url(#fj01-clock-mirror)" stroke="#171614" stroke-width="1.2"/>
-<rect x="73" y="188" width="58" height="7" rx="1" fill="url(#fj01-clock-mirror)" stroke="#171614" stroke-width="1.2"/>
-<line x1="58.0" y1="104.0" x2="58.0" y2="188.0" stroke="#171614" stroke-width="1.3"/>
-<line x1="53.0" y1="104.0" x2="63.0" y2="104.0" stroke="#171614" stroke-width="1.3"/>
-<line x1="53.0" y1="188.0" x2="63.0" y2="188.0" stroke="#171614" stroke-width="1.3"/>
-<text x="48.0" y="151.0" text-anchor="end" font-size="15.6" fill="#171614" font-style="italic">h</text>
-<line x1="94.0" y1="182.0" x2="94.0" y2="112.0" stroke="#B83B24" stroke-width="2.5" marker-end="url(#fj01-arrow)"/>
-<line x1="110.0" y1="110.0" x2="110.0" y2="180.0" stroke="#B83B24" stroke-width="2.5" marker-end="url(#fj01-arrow)"/>
-<circle cx="91.0" cy="188.0" r="8.5" fill="#1B4D6E" stroke="#FCFBF8" stroke-width="1.4"/><text x="91.0" y="192.2" text-anchor="middle" font-size="11.8" fill="#FCFBF8" font-weight="bold">1</text>
-<circle cx="102.0" cy="104.0" r="8.5" fill="#1B4D6E" stroke="#FCFBF8" stroke-width="1.4"/><text x="102.0" y="108.2" text-anchor="middle" font-size="11.8" fill="#FCFBF8" font-weight="bold">2</text>
-<circle cx="113.0" cy="188.0" r="8.5" fill="#1B4D6E" stroke="#FCFBF8" stroke-width="1.4"/><text x="113.0" y="192.2" text-anchor="middle" font-size="11.8" fill="#FCFBF8" font-weight="bold">3</text>
-<text x="102.0" y="248.0" text-anchor="middle" font-size="14.4" fill="#171614">droga = 2h</text>
-<text x="102.0" y="270.0" text-anchor="middle" font-size="14.4" fill="#171614">Δτ = 2h / c</text>
-<text x="102.0" y="293.0" text-anchor="middle" font-size="14.4" fill="#1B4D6E" font-weight="bold">przykład: 6,0 μs</text>
-<rect x="233" y="104" width="46" height="84" rx="0" fill="#F8F6F0" stroke="#DDD6C9" stroke-width="1.0"/>
-<rect x="229" y="97" width="54" height="7" rx="1" fill="url(#fj01-clock-mirror)" stroke="#6E685E" stroke-width="1.2"/>
-<rect x="229" y="188" width="54" height="7" rx="1" fill="url(#fj01-clock-mirror)" stroke="#6E685E" stroke-width="1.2"/>
-<text x="256.0" y="88.0" text-anchor="middle" font-size="13.8" fill="#5E5950">t = 0</text>
-<rect x="345.0" y="104" width="46" height="84" rx="0" fill="#F3EFE6" stroke="#C9C0B1" stroke-width="1.0"/>
-<rect x="341.0" y="97" width="54" height="7" rx="1" fill="url(#fj01-clock-mirror)" stroke="#171614" stroke-width="1.2"/>
-<rect x="341.0" y="188" width="54" height="7" rx="1" fill="url(#fj01-clock-mirror)" stroke="#171614" stroke-width="1.2"/>
-<text x="368.0" y="88.0" text-anchor="middle" font-size="13.8" fill="#171614" font-weight="bold">t = Δt/2</text>
-<rect x="457.00000000000006" y="104" width="46" height="84" rx="0" fill="#F8F6F0" stroke="#DDD6C9" stroke-width="1.0"/>
-<rect x="453.00000000000006" y="97" width="54" height="7" rx="1" fill="url(#fj01-clock-mirror)" stroke="#6E685E" stroke-width="1.2"/>
-<rect x="453.00000000000006" y="188" width="54" height="7" rx="1" fill="url(#fj01-clock-mirror)" stroke="#6E685E" stroke-width="1.2"/>
-<text x="480.0" y="88.0" text-anchor="middle" font-size="13.8" fill="#5E5950">t = Δt</text>
-<line x1="368.0" y1="104.0" x2="368.0" y2="188.0" stroke="#6E685E" stroke-width="1.4" stroke-dasharray="4 3"/>
-<polyline points="359.0,188.0 359.0,179.0 368.0,179.0" fill="none" stroke="#6E685E" stroke-width="1.2"/>
-<text x="376.0" y="151.0" text-anchor="start" font-size="15.0" fill="#6E685E" font-style="italic">h</text>
-<line x1="256.0" y1="207.0" x2="368.0" y2="207.0" stroke="#1B4D6E" stroke-width="1.5" marker-end="url(#fj01-arrow)"/>
-<line x1="256.0" y1="202.0" x2="256.0" y2="212.0" stroke="#1B4D6E" stroke-width="1.3"/>
-<text x="308.0" y="224.0" text-anchor="middle" font-size="13.4" fill="#1B4D6E">v·Δt/2 = (4/3)h</text>
-<line x1="384.0" y1="207.0" x2="472.0" y2="207.0" stroke="#B83B24" stroke-width="2.0" marker-end="url(#fj01-arrow)"/>
-<text x="428.0" y="224.0" text-anchor="middle" font-size="13.4" fill="#B83B24">ruch (v = 0,8c)</text>
-<line x1="256.0" y1="188.0" x2="368.0" y2="104.0" stroke="#B83B24" stroke-width="2.8"/>
-<line x1="368.0" y1="104.0" x2="480.0" y2="188.0" stroke="#B83B24" stroke-width="2.8"/>
-<line x1="303.0" y1="152.7" x2="318.7" y2="141.0" stroke="#B83B24" stroke-width="2.6" marker-end="url(#fj01-arrow)"/>
-<line x1="415.0" y1="139.3" x2="430.7" y2="151.0" stroke="#B83B24" stroke-width="2.6" marker-end="url(#fj01-arrow)"/>
-<circle cx="368.0" cy="104.0" r="15" fill="url(#fj01-photon-glow)"/>
-<g transform="rotate(-36.9 300.0 135.0)"><text x="300.0" y="135.0" text-anchor="middle" font-size="13.4" fill="#B83B24" font-weight="bold">c·Δt/2 = (5/3)h</text></g>
-<circle cx="256.0" cy="188.0" r="8.5" fill="#1B4D6E" stroke="#FCFBF8" stroke-width="1.4"/><text x="256.0" y="192.2" text-anchor="middle" font-size="11.8" fill="#FCFBF8" font-weight="bold">1</text>
-<circle cx="368.0" cy="104.0" r="8.5" fill="#1B4D6E" stroke="#FCFBF8" stroke-width="1.4"/><text x="368.0" y="108.2" text-anchor="middle" font-size="11.8" fill="#FCFBF8" font-weight="bold">2</text>
-<circle cx="480.0" cy="188.0" r="8.5" fill="#1B4D6E" stroke="#FCFBF8" stroke-width="1.4"/><text x="480.0" y="192.2" text-anchor="middle" font-size="11.8" fill="#FCFBF8" font-weight="bold">3</text>
-<text x="368.0" y="248.0" text-anchor="middle" font-size="14.4" fill="#171614">droga = (10/3)h ≈ 3,33h</text>
-<text x="368.0" y="270.0" text-anchor="middle" font-size="14.4" fill="#171614">Δt = γΔτ = (5/3)Δτ</text>
-<text x="368.0" y="293.0" text-anchor="middle" font-size="14.4" fill="#B83B24" font-weight="bold">przykład: 10,0 μs</text>
-<line x1="28.0" y1="312.0" x2="582.0" y2="312.0" stroke="#DDD6C9" stroke-width="1"/>
-<circle cx="132.0" cy="333.0" r="8.5" fill="#1B4D6E" stroke="#FCFBF8" stroke-width="1.4"/><text x="132.0" y="337.2" text-anchor="middle" font-size="11.8" fill="#FCFBF8" font-weight="bold">1</text>
-<text x="147.0" y="338.0" text-anchor="start" font-size="13.8" fill="#171614">emisja impulsu</text>
-<circle cx="282.0" cy="333.0" r="8.5" fill="#1B4D6E" stroke="#FCFBF8" stroke-width="1.4"/><text x="282.0" y="337.2" text-anchor="middle" font-size="11.8" fill="#FCFBF8" font-weight="bold">2</text>
-<text x="297.0" y="338.0" text-anchor="start" font-size="13.8" fill="#171614">odbicie od górnego lustra</text>
-<circle cx="478.0" cy="333.0" r="8.5" fill="#1B4D6E" stroke="#FCFBF8" stroke-width="1.4"/><text x="478.0" y="337.2" text-anchor="middle" font-size="11.8" fill="#FCFBF8" font-weight="bold">3</text>
-<text x="493.0" y="338.0" text-anchor="start" font-size="13.8" fill="#171614">powrót</text>
-<rect x="12" y="368" width="586" height="214" rx="4" fill="#FCFBF8" stroke="#DDD6C9" stroke-width="1"/>
-<text x="28.0" y="396.0" text-anchor="start" font-size="21.0" fill="#171614" font-weight="bold">B. Bilans energii elektronu przy v = 0,8c (γ = 5/3)</text>
-<path d="M56 442V436H554V442" fill="none" stroke="#171614" stroke-width="1.3"/>
-<text x="305.0" y="429.0" text-anchor="middle" font-size="15.0" fill="#171614" font-weight="bold">E = γmc² = (5/3)mc² ≈ 852 keV</text>
-<rect x="56" y="452" width="298.79999999999995" height="42" rx="0" fill="#E2ECF2" stroke="#1B4D6E" stroke-width="1.5"/>
-<rect x="354.79999999999995" y="452" width="199.20000000000005" height="42" rx="0" fill="#F7DCD4" stroke="#B83B24" stroke-width="1.5"/>
-<text x="205.4" y="478.0" text-anchor="middle" font-size="15.0" fill="#1B4D6E" font-weight="bold">E₀ = mc² = 511 keV</text>
-<text x="454.4" y="478.0" text-anchor="middle" font-size="15.0" fill="#B83B24" font-weight="bold">E<tspan baseline-shift="sub" font-size="72%">k</tspan> ≈ 341 keV</text>
-<line x1="56.0" y1="500.0" x2="56.0" y2="506.0" stroke="#171614" stroke-width="1.2"/>
-<text x="56.0" y="519.0" text-anchor="middle" font-size="13.2" fill="#171614">0</text>
-<line x1="354.8" y1="500.0" x2="354.8" y2="506.0" stroke="#171614" stroke-width="1.2"/>
-<text x="354.8" y="519.0" text-anchor="middle" font-size="13.2" fill="#171614">511 keV</text>
-<line x1="554.0" y1="500.0" x2="554.0" y2="506.0" stroke="#171614" stroke-width="1.2"/>
-<text x="554.0" y="519.0" text-anchor="end" font-size="13.2" fill="#171614">852 keV</text>
-<text x="305.0" y="558.0" text-anchor="middle" font-size="13.8" fill="#171614">W spoczynku (v = 0): E = E₀ = mc².   Tworzenie pary e<tspan baseline-shift="super" font-size="72%">−</tspan>e<tspan baseline-shift="super" font-size="72%">+</tspan>: 2m<tspan baseline-shift="sub" font-size="72%">e</tspan>c² = 1,022 MeV.</text></svg>
+<svg data-dual-style="quanta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 596" role="img" font-size="15" font-family="Georgia,serif" fill="#171614"><defs><marker id="fj01-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L9.5 5L0 9.2L2.2 5z" fill="context-stroke"/></marker><pattern id="fj01-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#A89F90" stroke-width="1"/></pattern><radialGradient id="fj01-sphere-grad" cx="35%" cy="32%" r="68%"><stop offset="0%" stop-color="#FCFBF8"/><stop offset="55%" stop-color="#EAE3D5"/><stop offset="100%" stop-color="#CFC6B4"/></radialGradient></defs><title>Zegar świetlny dla v = 0,8c i bilans energii elektronu</title>
+<rect width="610" height="596" fill="#FCFBF8"/>
+<text class="q-construct-text" x="20.0" y="32.0" text-anchor="start" font-size="13.5" font-family="Segoe UI,system-ui,sans-serif" fill="#244F7A" font-weight="bold">(a) Układ zegara (v = 0)</text>
+<ellipse class="q-shadow" cx="148.0" cy="171.0" rx="32.0" ry="4" fill="#E9E4DA"/>
+<rect class="q-fill" x="125.0" y="74.0" width="46" height="84" fill="#EDF3F8" stroke="none"/>
+<line class="q-construct" x1="125.0" y1="74.0" x2="125.0" y2="158.0" stroke="#244F7A" stroke-width="1.0"/>
+<line class="q-construct" x1="171.0" y1="74.0" x2="171.0" y2="158.0" stroke="#244F7A" stroke-width="1.0"/>
+<rect class="q-construct" x="121.0" y="69.0" width="54" height="5" rx="1" fill="#244F7A" stroke="#244F7A" stroke-width="1.2"/>
+<rect class="q-construct" x="121.0" y="158.0" width="54" height="5" rx="1" fill="#244F7A" stroke="#244F7A" stroke-width="1.2"/>
+<line class="q-muted" x1="88" y1="74" x2="88" y2="158" stroke="#6A645B" stroke-width="1.2"/>
+<line class="q-muted" x1="83" y1="74" x2="93" y2="74" stroke="#6A645B" stroke-width="1.2"/>
+<line class="q-muted" x1="83" y1="158" x2="93" y2="158" stroke="#6A645B" stroke-width="1.2"/>
+<text x="74.0" y="121.0" text-anchor="end" font-size="16.2" fill="#6A645B" font-style="italic">h</text>
+<line class="q-accent" x1="140" y1="152" x2="140" y2="82" stroke="#C45123" stroke-width="2.4" marker-end="url(#fj01-arrow)"/>
+<line class="q-accent" x1="156" y1="80" x2="156" y2="150" stroke="#C45123" stroke-width="2.4" marker-end="url(#fj01-arrow)"/>
+<circle class="q-badge" cx="138.0" cy="158.0" r="7.5" fill="#244F7A" stroke="#FCFBF8" stroke-width="1.4"/><text class="q-badge-text" x="138.0" y="161.6" text-anchor="middle" font-size="11.2" font-family="Segoe UI,system-ui,sans-serif" font-weight="bold" fill="#FCFBF8">1</text>
+<circle class="q-badge" cx="148.0" cy="74.0" r="7.5" fill="#244F7A" stroke="#FCFBF8" stroke-width="1.4"/><text class="q-badge-text" x="148.0" y="77.6" text-anchor="middle" font-size="11.2" font-family="Segoe UI,system-ui,sans-serif" font-weight="bold" fill="#FCFBF8">2</text>
+<circle class="q-badge" cx="158.0" cy="158.0" r="7.5" fill="#244F7A" stroke="#FCFBF8" stroke-width="1.4"/><text class="q-badge-text" x="158.0" y="161.6" text-anchor="middle" font-size="11.2" font-family="Segoe UI,system-ui,sans-serif" font-weight="bold" fill="#FCFBF8">3</text>
+<text x="276.0" y="94.0" text-anchor="start" font-size="13" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">Droga impulsu:</text>
+<text x="416.0" y="94.0" text-anchor="start" font-size="13.5" font-family="Segoe UI,system-ui,sans-serif" fill="#171614" font-weight="bold">2h</text>
+<text x="276.0" y="122.0" text-anchor="start" font-size="13" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">Czas własny:</text>
+<text x="416.0" y="122.0" text-anchor="start" font-size="13.5" font-family="Segoe UI,system-ui,sans-serif" fill="#171614" font-weight="bold">Δτ = 2h / c</text>
+<text x="276.0" y="150.0" text-anchor="start" font-size="13" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">Przykład z lekcji:</text>
+<text class="q-construct-text" x="416.0" y="150.0" text-anchor="start" font-size="13.5" font-family="Segoe UI,system-ui,sans-serif" fill="#244F7A" font-weight="bold">6,0 μs</text>
+<line x1="20.0" y1="196.0" x2="590.0" y2="196.0" stroke="#DDD6C9" stroke-width="1"/>
+<text class="q-accent-text" x="20.0" y="226.0" text-anchor="start" font-size="13.5" font-family="Segoe UI,system-ui,sans-serif" fill="#C45123" font-weight="bold">(b) Układ obserwatora (v = 0,8c)</text>
+<line class="q-ghost" x1="171.0" y1="276.0" x2="171.0" y2="360.0" stroke="#244F7A" stroke-width="1.0" stroke-dasharray="5 3" opacity="0.62"/>
+<line class="q-ghost" x1="215.0" y1="276.0" x2="215.0" y2="360.0" stroke="#244F7A" stroke-width="1.0" stroke-dasharray="5 3" opacity="0.62"/>
+<rect class="q-ghost" x="167.0" y="271.0" width="52" height="5" rx="1" fill="none" stroke="#244F7A" stroke-width="1.2" stroke-dasharray="5 3" opacity="0.62"/>
+<rect class="q-ghost" x="167.0" y="360.0" width="52" height="5" rx="1" fill="none" stroke="#244F7A" stroke-width="1.2" stroke-dasharray="5 3" opacity="0.62"/>
+<ellipse class="q-shadow" cx="305.0" cy="373.0" rx="31.0" ry="4" fill="#E9E4DA"/>
+<rect class="q-fill" x="283.0" y="276.0" width="44" height="84" fill="#EDF3F8" stroke="none"/>
+<line class="q-construct" x1="283.0" y1="276.0" x2="283.0" y2="360.0" stroke="#244F7A" stroke-width="1.0"/>
+<line class="q-construct" x1="327.0" y1="276.0" x2="327.0" y2="360.0" stroke="#244F7A" stroke-width="1.0"/>
+<rect class="q-construct" x="279.0" y="271.0" width="52" height="5" rx="1" fill="#244F7A" stroke="#244F7A" stroke-width="1.2"/>
+<rect class="q-construct" x="279.0" y="360.0" width="52" height="5" rx="1" fill="#244F7A" stroke="#244F7A" stroke-width="1.2"/>
+<line class="q-ghost" x1="395.0" y1="276.0" x2="395.0" y2="360.0" stroke="#244F7A" stroke-width="1.0" stroke-dasharray="5 3" opacity="0.62"/>
+<line class="q-ghost" x1="439.0" y1="276.0" x2="439.0" y2="360.0" stroke="#244F7A" stroke-width="1.0" stroke-dasharray="5 3" opacity="0.62"/>
+<rect class="q-ghost" x="391.0" y="271.0" width="52" height="5" rx="1" fill="none" stroke="#244F7A" stroke-width="1.2" stroke-dasharray="5 3" opacity="0.62"/>
+<rect class="q-ghost" x="391.0" y="360.0" width="52" height="5" rx="1" fill="none" stroke="#244F7A" stroke-width="1.2" stroke-dasharray="5 3" opacity="0.62"/>
+<text x="193.0" y="254.0" text-anchor="middle" font-size="12" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">t = 0</text>
+<text x="305.0" y="254.0" text-anchor="middle" font-size="12.5" font-family="Segoe UI,system-ui,sans-serif" fill="#171614" font-weight="bold">t = Δt / 2</text>
+<text x="417.0" y="254.0" text-anchor="middle" font-size="12" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">t = Δt</text>
+<line class="q-muted" x1="305" y1="276" x2="305" y2="360" stroke="#6A645B" stroke-width="1.2" stroke-dasharray="4 3"/>
+<polyline class="q-muted" points="296,360 296,351 305,351" fill="none" stroke="#6A645B" stroke-width="1.1"/>
+<text x="316.0" y="323.0" text-anchor="start" font-size="15.6" fill="#6A645B" font-style="italic">h</text>
+<line class="q-accent" x1="193" y1="360" x2="305" y2="276" stroke="#C45123" stroke-width="2.5"/>
+<line class="q-accent" x1="305" y1="276" x2="417" y2="360" stroke="#C45123" stroke-width="2.5"/>
+<line class="q-accent" x1="242.3" y1="323.0" x2="255.7" y2="313.0" stroke="#C45123" stroke-width="2.5" marker-end="url(#fj01-arrow)"/>
+<line class="q-accent" x1="354.3" y1="313.0" x2="367.7" y2="323.0" stroke="#C45123" stroke-width="2.5" marker-end="url(#fj01-arrow)"/>
+<g transform="rotate(-36.9 235.0 302.0)"><text class="q-accent-text" x="235.0" y="302.0" text-anchor="middle" font-size="12.5" font-family="Segoe UI,system-ui,sans-serif" fill="#C45123" font-weight="bold">c·Δt / 2</text></g>
+<circle class="q-badge" cx="193.0" cy="360.0" r="7.5" fill="#244F7A" stroke="#FCFBF8" stroke-width="1.4"/><text class="q-badge-text" x="193.0" y="363.6" text-anchor="middle" font-size="11.2" font-family="Segoe UI,system-ui,sans-serif" font-weight="bold" fill="#FCFBF8">1</text>
+<circle class="q-badge" cx="305.0" cy="276.0" r="7.5" fill="#244F7A" stroke="#FCFBF8" stroke-width="1.4"/><text class="q-badge-text" x="305.0" y="279.6" text-anchor="middle" font-size="11.2" font-family="Segoe UI,system-ui,sans-serif" font-weight="bold" fill="#FCFBF8">2</text>
+<circle class="q-badge" cx="417.0" cy="360.0" r="7.5" fill="#244F7A" stroke="#FCFBF8" stroke-width="1.4"/><text class="q-badge-text" x="417.0" y="363.6" text-anchor="middle" font-size="11.2" font-family="Segoe UI,system-ui,sans-serif" font-weight="bold" fill="#FCFBF8">3</text>
+<line class="q-construct" x1="193" y1="386" x2="305" y2="386" stroke="#244F7A" stroke-width="1.4" marker-end="url(#fj01-arrow)"/>
+<line class="q-construct" x1="193" y1="381" x2="193" y2="391" stroke="#244F7A" stroke-width="1.3"/>
+<text class="q-construct-text" x="249.0" y="405.0" text-anchor="middle" font-size="12.5" font-family="Segoe UI,system-ui,sans-serif" fill="#244F7A" font-weight="bold">v·Δt / 2</text>
+<line class="q-accent" x1="329" y1="386" x2="411" y2="386" stroke="#C45123" stroke-width="1.8" marker-end="url(#fj01-arrow)"/>
+<text class="q-accent-text" x="370.0" y="405.0" text-anchor="middle" font-size="12.5" font-family="Segoe UI,system-ui,sans-serif" fill="#C45123" font-weight="bold">v = 0,8c</text>
+<line x1="20.0" y1="428.0" x2="590.0" y2="428.0" stroke="#DDD6C9" stroke-width="1"/>
+<text class="q-construct-text" x="20.0" y="456.0" text-anchor="start" font-size="13.5" font-family="Segoe UI,system-ui,sans-serif" fill="#244F7A" font-weight="bold">(c) Trójkąt prędkości i dróg</text>
+<ellipse class="q-shadow" cx="112.0" cy="558.0" rx="56" ry="3.5" fill="#E9E4DA"/>
+<polygon class="q-fill" points="56,550 168,550 168,466" fill="#FAE7DF" stroke="none"/>
+<line class="q-construct" x1="56" y1="550" x2="168" y2="550" stroke="#244F7A" stroke-width="1.6"/>
+<line class="q-muted" x1="168" y1="550" x2="168" y2="466" stroke="#6A645B" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line class="q-accent" x1="56" y1="550" x2="168" y2="466" stroke="#C45123" stroke-width="2.4"/>
+<polyline class="q-muted" points="159,550 159,541 168,541" fill="none" stroke="#6A645B" stroke-width="1.1"/>
+<text x="178.0" y="512.0" text-anchor="start" font-size="12.5" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">h</text>
+<text class="q-construct-text" x="112.0" y="571.0" text-anchor="middle" font-size="12" font-family="Segoe UI,system-ui,sans-serif" fill="#244F7A" font-weight="bold">(4/3)h</text>
+<g transform="rotate(-36.9 100.0 502.0)"><text class="q-accent-text" x="100.0" y="502.0" text-anchor="middle" font-size="12" font-family="Segoe UI,system-ui,sans-serif" fill="#C45123" font-weight="bold">(5/3)h</text></g>
+<text x="214.0" y="502.0" text-anchor="start" font-size="12.5" font-family="Segoe UI,system-ui,sans-serif" fill="#171614" font-weight="bold">Δt = γΔτ</text>
+<text x="214.0" y="523.0" text-anchor="start" font-size="12" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">Δt = (5/3)Δτ</text>
+<text class="q-accent-text" x="214.0" y="544.0" text-anchor="start" font-size="13" font-family="Segoe UI,system-ui,sans-serif" fill="#C45123" font-weight="bold">→ 10,0 μs</text>
+<line x1="302.0" y1="444.0" x2="302.0" y2="578.0" stroke="#DDD6C9" stroke-width="1"/>
+<text class="q-construct-text" x="326.0" y="456.0" text-anchor="start" font-size="13.5" font-family="Segoe UI,system-ui,sans-serif" fill="#244F7A" font-weight="bold">Bilans energii elektronu</text>
+<path class="q-muted" d="M326 495V490H582V495" fill="none" stroke="#6A645B" stroke-width="1.1"/>
+<text x="454.0" y="484.0" text-anchor="middle" font-size="12" font-family="Segoe UI,system-ui,sans-serif" fill="#171614" font-weight="bold">E = γmc² ≈ 852 keV</text>
+<rect class="q-bar-rest" x="326" y="502" width="153.6" height="34" fill="#EDF3F8" stroke="#244F7A" stroke-width="1.4"/>
+<rect class="q-bar-kin" x="479.6" y="502" width="102.4" height="34" fill="#FAE7DF" stroke="#C45123" stroke-width="1.4"/>
+<text class="q-construct-text" x="402.8" y="523.0" text-anchor="middle" font-size="11.5" font-family="Segoe UI,system-ui,sans-serif" fill="#244F7A" font-weight="bold">E₀ = 511 keV</text>
+<text class="q-accent-text" x="530.8" y="523.0" text-anchor="middle" font-size="11.5" font-family="Segoe UI,system-ui,sans-serif" fill="#C45123" font-weight="bold">E<tspan baseline-shift="sub" font-size="72%">k</tspan> ≈ 341 keV</text>
+<text x="326.0" y="554.0" text-anchor="middle" font-size="11" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">0</text>
+<text x="479.6" y="554.0" text-anchor="middle" font-size="11" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">511</text>
+<text x="582.0" y="554.0" text-anchor="end" font-size="11" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">852 keV</text></svg>

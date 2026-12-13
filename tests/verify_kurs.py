@@ -217,6 +217,34 @@ with sync_playwright() as pw:
             assert lab.is_hidden()
             page.locator("#mode").click()
             assert lab.is_visible()
+        if code == "FJ01":
+            fig_wrap = intro.locator("figure.intro-figure").first
+            assert fig_wrap.get_attribute("data-fig-style") == "quanta"
+            fig_wrap.get_by_role("button", name="Feynman").click()
+            assert fig_wrap.get_attribute("data-fig-style") == "feynman"
+            fig_wrap.get_by_role("button", name="Quanta").click()
+            assert fig_wrap.get_attribute("data-fig-style") == "quanta"
+
+            lab = page.locator("#sim-lab")
+            assert lab.get_by_role("img", name="Symulacja zegara świetlnego", exact=False).is_visible()
+            assert lab.locator('[data-result="ratio"]').inner_text() == "1,67"
+            assert lab.locator('[data-result="observed"]').inner_text() == "10,0 μs"
+            lab.locator('[data-preset="0"]').click()
+            assert lab.locator('[data-result="ratio"]').inner_text() == "1,00"
+            assert lab.locator('[data-result="observed"]').inner_text() == "6,0 μs"
+            lab.locator('[data-preset="0.60"]').click()
+            assert lab.locator('[data-result="ratio"]').inner_text() == "1,25"
+            assert lab.locator('[data-result="observed"]').inner_text() == "7,5 μs"
+            lab.get_by_role("button", name="Statyczna").click()
+            assert lab.get_by_role("button", name="Statyczna").get_attribute("aria-pressed") == "true"
+            lab.get_by_role("button", name="Animacja").click()
+            assert lab.get_by_role("button", name="Animacja").get_attribute("aria-pressed") == "true"
+            lab.get_by_role("button", name="Od początku").click()
+            assert lab.locator('[data-result="observed"]').inner_text() == "10,0 μs"
+            page.locator("#mode").click()
+            assert lab.is_hidden()
+            page.locator("#mode").click()
+            assert lab.is_visible()
         answer = intro.locator(".intro-question details")
         assert answer.count() >= 1
         answer.first.locator("summary").click()

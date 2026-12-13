@@ -1573,6 +1573,495 @@ function mountInterferenceSim(root) {
   return { stop: () => observer.disconnect(), redraw: draw };
 }
 
+function mountLightClockSim(root) {
+  const TAU0 = 6.0;
+  const DIAL_SCALE = 15.0;
+  root.innerHTML = `
+    <article class="sim-card sim-ciechanowski">
+      <div class="sim-head">
+        <div>
+          <p class="sim-kicker">Doświadczenie · Fizyka relatywistyczna</p>
+          <h3 class="sim-title">Zegar świetlny</h3>
+        </div>
+        <div class="sim-head-actions">
+          <div class="sim-mode-switch" role="group" aria-label="Tryb wizualizacji">
+            <button type="button" data-view="anim" aria-pressed="true">Animacja</button>
+            <button type="button" data-view="static" aria-pressed="false">Statyczna</button>
+          </div>
+          <button type="button" class="quiet sim-play" data-action="play">Pauza</button>
+          <button type="button" class="quiet sim-play" data-reset>Od początku</button>
+        </div>
+      </div>
+      <div class="sim-pane">
+        <canvas class="sim-canvas" role="img" aria-label="Symulacja zegara świetlnego porównująca drogę światła oraz czas własny i czas obserwatora"></canvas>
+      </div>
+      <div class="sim-controls">
+        <label class="sim-range-wrap">
+          <span>Prędkość zegara <i>v</i> <b class="mono" data-value="speed" aria-hidden="true"></b></span>
+          <input type="range" min="0" max="0.90" step="0.05" value="0.80" data-param="speed">
+        </label>
+        <label class="sim-range-wrap" data-progress-wrap>
+          <span>Chwila pomiaru <i>t</i> <b class="mono" data-value="phase" aria-hidden="true"></b></span>
+          <input type="range" min="0" max="100" step="1" value="45" data-param="phase">
+        </label>
+      </div>
+      <div class="sim-presets" role="group" aria-label="Przykłady z lekcji">
+        <button type="button" class="sim-preset" data-preset="0" aria-pressed="false">v = 0</button>
+        <button type="button" class="sim-preset" data-preset="0.60" aria-pressed="false">v = 0,60c (γ = 1,25)</button>
+        <button type="button" class="sim-preset" data-preset="0.80" aria-pressed="true">v = 0,80c (γ = 5/3)</button>
+      </div>
+      <div class="sim-telemetry">
+        <div><span>Czynnik <i>γ</i></span><strong class="mono" data-result="gamma"></strong></div>
+        <div><span>Czas własny Δ<i>τ</i></span><strong class="mono" data-result="proper"></strong></div>
+        <div><span>Czas obserwatora Δ<i>t</i></span><strong class="mono" data-result="observed"></strong></div>
+        <div><span>Stosunek Δ<i>t</i> / Δ<i>τ</i></span><strong class="mono" data-result="ratio"></strong></div>
+      </div>
+      <p class="sim-hint">W obu układach <span class="sim-ink-heat">impuls światła</span> biegnie z tą samą prędkością c. Ruch zegara w prawo wydłuża <span class="sim-ink-heat">ukośną drogę światła</span>, więc między tymi samymi zdarzeniami mija dłuższy <span class="sim-ink-heat">czas obserwatora Δt</span> niż <span class="sim-ink-blue">czas własny Δτ</span>.</p>
+    </article>`;
+
+  const canvas = root.querySelector("canvas");
+  const speedInput = root.querySelector('[data-param="speed"]');
+  const phaseInput = root.querySelector('[data-param="phase"]');
+  const speedOut = root.querySelector('[data-value="speed"]');
+  const phaseOut = root.querySelector('[data-value="phase"]');
+  const progressWrap = root.querySelector("[data-progress-wrap]");
+  const playBtn = root.querySelector('[data-action="play"]');
+  const viewBtns = [...root.querySelectorAll("[data-view]")];
+  const presetBtns = [...root.querySelectorAll("[data-preset]")];
+  const outGamma = root.querySelector('[data-result="gamma"]');
+  const outProper = root.querySelector('[data-result="proper"]');
+  const outObserved = root.querySelector('[data-result="observed"]');
+  const outRatio = root.querySelector('[data-result="ratio"]');
+
+  let viewMode = "anim";
+  let playing = true;
+  let phase = 0.45;
+  let holdTimer = 0;
+  let rafId = 0;
+  let lastTs = null;
+  let stopped = false;
+
+  function drawWatchDial(ctx, cx, cy, r, valueUs, accent, label, p, isDark) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fillStyle = isDark ? "#141922" : p.surface;
+    ctx.fill();
+    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = isDark ? "rgba(255,255,255,0.2)" : p.borderStrong;
+    ctx.stroke();
+
+    // Ticks every 3 us on 15 us scale
+    for (let i = 0; i < 5; i++) {
+      const a = -Math.PI / 2 + (i / 5) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(cx + (r - 4) * Math.cos(a), cy + (r - 4) * Math.sin(a));
+      ctx.lineTo(cx + r * Math.cos(a), cy + r * Math.sin(a));
+      ctx.strokeStyle = isDark ? "rgba(255,255,255,0.28)" : p.subtle;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    const frac = Math.min(1, valueUs / DIAL_SCALE);
+    const startA = -Math.PI / 2;
+    const endA = startA + frac * Math.PI * 2;
+    if (frac > 0.005) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r - 6, startA, endA);
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 4.5;
+      ctx.lineCap = "round";
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + (r - 8) * Math.cos(endA), cy + (r - 8) * Math.sin(endA));
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.arc(cx, cy, 2.3, 0, Math.PI * 2);
+    ctx.fillStyle = accent;
+    ctx.fill();
+
+    ctx.font = "600 12px Segoe UI, system-ui, sans-serif";
+    ctx.fillStyle = isDark ? "#E6EDF3" : p.ink;
+    ctx.textAlign = "left";
+    ctx.fillText(label, cx + r + 10, cy + 4);
+    ctx.restore();
+  }
+
+  function drawClockBody(ctx, cx, yTop, yBot, halfW, ghost, p, isDark) {
+    ctx.save();
+    if (ghost) ctx.globalAlpha = 0.45;
+    ctx.fillStyle = isDark ? "rgba(255,255,255,0.04)" : "rgba(27,77,110,0.045)";
+    ctx.fillRect(cx - halfW + 4, yTop, halfW * 2 - 8, yBot - yTop);
+    ctx.strokeStyle = isDark ? "rgba(255,255,255,0.18)" : "rgba(23,22,20,0.18)";
+    ctx.lineWidth = 1;
+    if (ghost) ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.moveTo(cx - halfW + 4, yTop);
+    ctx.lineTo(cx - halfW + 4, yBot);
+    ctx.moveTo(cx + halfW - 4, yTop);
+    ctx.lineTo(cx + halfW - 4, yBot);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = ghost ? (isDark ? "#6E7681" : p.subtle) : (isDark ? "#D0D7DE" : p.cke);
+    ctx.fillRect(cx - halfW, yTop - 5, halfW * 2, 5);
+    ctx.fillRect(cx - halfW, yBot, halfW * 2, 5);
+    ctx.restore();
+  }
+
+  function drawPhoton(ctx, x, y, color) {
+    ctx.save();
+    const grad = ctx.createRadialGradient(x, y, 1, x, y, 12);
+    grad.addColorStop(0, color);
+    grad.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(x, y, 12, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(x, y, 4.2, 0, Math.PI * 2);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function updateTelemetry() {
+    const beta = Number(speedInput.value);
+    const gamma = 1 / Math.sqrt(1 - beta * beta);
+    const obsTotal = TAU0 * gamma;
+    const tObs = (viewMode === "static" ? 1 : phase) * obsTotal;
+    const betaStr = `${fmtPl(beta, 2)}c`;
+    speedOut.textContent = betaStr;
+    speedInput.setAttribute("aria-valuetext", betaStr);
+
+    const tStr = `${fmtPl(tObs, 1)} / ${fmtPl(obsTotal, 1)} μs`;
+    phaseOut.textContent = tStr;
+    phaseInput.setAttribute("aria-valuetext", `${fmtPl(tObs, 1)} mikrosekundy`);
+    phaseInput.value = String(Math.round(phase * 100));
+
+    outGamma.textContent = fmtPl(gamma, 2);
+    outProper.textContent = `${fmtPl(TAU0, 1)} μs`;
+    outObserved.textContent = `${fmtPl(obsTotal, 1)} μs`;
+    outRatio.textContent = fmtPl(gamma, 2);
+
+    presetBtns.forEach(btn => {
+      const target = Number(btn.dataset.preset);
+      btn.setAttribute("aria-pressed", String(Math.abs(target - beta) < 0.005));
+    });
+    return { beta, gamma, obsTotal, tObs };
+  }
+
+  function draw() {
+    if (stopped) return;
+    const { beta, gamma, obsTotal, tObs } = updateTelemetry();
+    const p = simPalette();
+    const isDark = document.documentElement.dataset.theme === "antracyt";
+    const mobile = canvas.getBoundingClientRect().width < 500;
+    const fitted = fitCanvas(canvas, mobile ? 395 : 295);
+    if (!fitted) return;
+    const { ctx, w, h } = fitted;
+
+    const surfaceBg = isDark ? "#0D1117" : p.surface;
+    const inkMain = isDark ? "#E6EDF3" : p.ink;
+    const inkMuted = isDark ? "#8B949E" : p.muted;
+    const blueCol = isDark ? "#58A6FF" : p.cke;
+    const heatCol = isDark ? "#F07152" : p.heat;
+    const lineSep = isDark ? "rgba(255,255,255,0.12)" : p.border;
+
+    ctx.fillStyle = surfaceBg;
+    ctx.fillRect(0, 0, w, h);
+
+    const leftZone = mobile
+      ? { x0: 14, x1: w - 14, yTop: 44, yBot: 118, dialY: 146 }
+      : { x0: 14, x1: w * 0.29, yTop: 62, yBot: 172, dialY: 236 };
+    const rightZone = mobile
+      ? { x0: 14, x1: w - 14, yTop: 212, yBot: 286, dialY: 356 }
+      : { x0: w * 0.31, x1: w - 14, yTop: 62, yBot: 172, dialY: 236 };
+
+    // Separator between frames
+    ctx.strokeStyle = lineSep;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    if (mobile) {
+      ctx.moveTo(16, 178);
+      ctx.lineTo(w - 16, 178);
+    } else {
+      ctx.moveTo(w * 0.3, 18);
+      ctx.lineTo(w * 0.3, h - 18);
+    }
+    ctx.stroke();
+
+    const clockH = leftZone.yBot - leftZone.yTop;
+    const rightSpan = rightZone.x1 - rightZone.x0 - 70;
+    const maxScaleH = beta > 0.01 ? Math.min(clockH, rightSpan / Math.max(2.6, 2 * beta * gamma)) : clockH;
+    const useH = Math.round(maxScaleH);
+    const yLTop = leftZone.yBot - useH;
+    const yLBot = leftZone.yBot;
+    const yRTop = rightZone.yBot - useH;
+    const yRBot = rightZone.yBot;
+    const halfW = mobile ? 20 : 24;
+
+    // Zone titles
+    ctx.font = "700 12px Segoe UI, system-ui, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillStyle = blueCol;
+    ctx.fillText("UKŁAD ZEGARA (v = 0)", leftZone.x0 + 4, mobile ? 24 : 28);
+    ctx.fillStyle = heatCol;
+    ctx.fillText(`UKŁAD OBSERWATORA (v = ${fmtPl(beta, 2)}c)`, rightZone.x0 + 4, mobile ? 198 : 28);
+
+    // Left stationary clock
+    const cxL = mobile ? w * 0.32 : (leftZone.x0 + leftZone.x1) / 2;
+    drawClockBody(ctx, cxL, yLTop, yLBot, halfW, false, p, isDark);
+
+    const tauDone = viewMode === "static" ? TAU0 : Math.min(TAU0, tObs);
+    const leftProgress = tauDone / TAU0;
+    const yPhotonL = leftProgress <= 0.5
+      ? yLBot - 2 * leftProgress * useH
+      : yLTop + 2 * (leftProgress - 0.5) * useH;
+
+    // Static or animated trail inside left clock
+    ctx.strokeStyle = heatCol;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    if (leftProgress <= 0.5) {
+      ctx.moveTo(cxL - 4, yLBot);
+      ctx.lineTo(cxL - 4, yPhotonL);
+      ctx.stroke();
+      if (viewMode === "anim") drawPhoton(ctx, cxL - 4, yPhotonL, heatCol);
+    } else {
+      ctx.moveTo(cxL - 4, yLBot);
+      ctx.lineTo(cxL - 4, yLTop);
+      ctx.moveTo(cxL + 4, yLTop);
+      ctx.lineTo(cxL + 4, yPhotonL);
+      ctx.stroke();
+      if (viewMode === "anim") drawPhoton(ctx, cxL + 4, yPhotonL, heatCol);
+    }
+
+    const dialLX = mobile ? w * 0.62 : cxL - 28;
+    drawWatchDial(ctx, dialLX, leftZone.dialY, mobile ? 19 : 22, tauDone, blueCol, `${fmtPl(tauDone, 1)} μs`, p, isDark);
+
+    // Right moving clock
+    const drift = useH * beta * gamma;
+    const centerR = (rightZone.x0 + rightZone.x1) / 2;
+    const x1 = centerR - drift;
+    const x2 = centerR;
+    const x3 = centerR + drift;
+
+    if (viewMode === "static") {
+      if (drift > 8) {
+        drawClockBody(ctx, x1, yRTop, yRBot, halfW, true, p, isDark);
+        drawClockBody(ctx, x3, yRTop, yRBot, halfW, true, p, isDark);
+      }
+      drawClockBody(ctx, x2, yRTop, yRBot, halfW, false, p, isDark);
+
+      // Geometry triangle
+      ctx.save();
+      ctx.strokeStyle = inkMuted;
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(x2, yRTop);
+      ctx.lineTo(x2, yRBot);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      if (drift > 14) {
+        ctx.strokeRect(x2 - 8, yRBot - 8, 8, 8);
+      }
+      ctx.restore();
+
+      // Diagonal light path
+      ctx.strokeStyle = heatCol;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(x1, yRBot);
+      ctx.lineTo(x2, yRTop);
+      ctx.lineTo(x3, yRBot);
+      ctx.stroke();
+
+      if (drift > 14) {
+        drawArrow(ctx, x1, yRBot, (x1 + x2) / 2 + 4, (yRBot + yRTop) / 2 - 3, heatCol, 2.6);
+        drawArrow(ctx, x2, yRTop, (x2 + x3) / 2 + 4, (yRTop + yRBot) / 2 + 3, heatCol, 2.6);
+        drawArrow(ctx, x1, yRBot + 18, x2, yRBot + 18, blueCol, 1.5);
+        ctx.font = "600 11.5px Segoe UI, system-ui, sans-serif";
+        ctx.fillStyle = blueCol;
+        ctx.textAlign = "center";
+        ctx.fillText("v·Δt/2", (x1 + x2) / 2, yRBot + 34);
+      } else {
+        ctx.font = "600 11.5px Segoe UI, system-ui, sans-serif";
+        ctx.fillStyle = inkMuted;
+        ctx.textAlign = "center";
+        ctx.fillText("brak ruchu (v = 0)", x2, yRBot + 24);
+      }
+
+      ctx.font = "600 11.5px Segoe UI, system-ui, sans-serif";
+      ctx.fillStyle = inkMuted;
+      ctx.textAlign = "center";
+      ctx.fillText("t = Δt / 2", x2, yRTop - 13);
+      if (drift > 44) {
+        ctx.fillText("t = 0", x1, yRTop - 13);
+        ctx.fillText("t = Δt", x3, yRTop - 13);
+      }
+    } else {
+      // Animation mode: ghost start + moving live clock
+      if (drift > 10) {
+        drawClockBody(ctx, x1, yRTop, yRBot, halfW, true, p, isDark);
+      }
+      const xNow = x1 + 2 * drift * phase;
+      drawClockBody(ctx, xNow, yRTop, yRBot, halfW, false, p, isDark);
+
+      const yPhotonR = phase <= 0.5
+        ? yRBot - 2 * phase * useH
+        : yRTop + 2 * (phase - 0.5) * useH;
+
+      // Trail of light path up to current instant
+      ctx.strokeStyle = heatCol;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(x1, yRBot);
+      if (phase <= 0.5) {
+        ctx.lineTo(xNow, yPhotonR);
+      } else {
+        ctx.lineTo(x2, yRTop);
+        ctx.lineTo(xNow, yPhotonR);
+      }
+      ctx.stroke();
+
+      // Subtle remaining path guide
+      ctx.save();
+      ctx.strokeStyle = isDark ? "rgba(240,113,82,0.22)" : "rgba(184,59,36,0.18)";
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(xNow, yPhotonR);
+      if (phase <= 0.5) {
+        ctx.lineTo(x2, yRTop);
+      }
+      ctx.lineTo(x3, yRBot);
+      ctx.stroke();
+      ctx.restore();
+
+      drawPhoton(ctx, xNow, yPhotonR, heatCol);
+
+      if (drift > 14) {
+        drawArrow(ctx, x1, yRBot + 18, xNow, yRBot + 18, blueCol, 1.4);
+      }
+    }
+
+    const dialRX = centerR - 32;
+    drawWatchDial(ctx, dialRX, rightZone.dialY, mobile ? 19 : 22, tObs, heatCol, `${fmtPl(tObs, 1)} μs`, p, isDark);
+  }
+
+  function step(ts) {
+    if (stopped || viewMode !== "anim" || !playing) return;
+    if (lastTs === null) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    const beta = Number(speedInput.value);
+    const gamma = 1 / Math.sqrt(1 - beta * beta);
+    if (holdTimer > 0) {
+      holdTimer -= dt;
+      if (holdTimer <= 0) phase = 0;
+    } else {
+      // Constant visual cycle rate scaled by gamma so speed c stays physically identical
+      phase += dt / (2.4 * gamma);
+      if (phase >= 1) {
+        phase = 1;
+        holdTimer = 0.75;
+      }
+    }
+    draw();
+    rafId = requestAnimationFrame(step);
+  }
+
+  function syncPlayState() {
+    cancelAnimationFrame(rafId);
+    lastTs = null;
+    playBtn.hidden = viewMode === "static";
+    progressWrap.style.opacity = viewMode === "static" ? "0.45" : "1";
+    phaseInput.disabled = viewMode === "static";
+    playBtn.textContent = playing ? "Pauza" : "Odtwórz";
+    if (viewMode === "anim" && playing && !stopped) {
+      rafId = requestAnimationFrame(step);
+    }
+  }
+
+  viewBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      viewMode = btn.dataset.view;
+      viewBtns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      syncPlayState();
+      draw();
+    });
+  });
+
+  playBtn.addEventListener("click", () => {
+    playing = !playing;
+    if (playing && phase >= 1) {
+      phase = 0;
+      holdTimer = 0;
+    }
+    syncPlayState();
+    draw();
+  });
+
+  speedInput.addEventListener("input", () => {
+    draw();
+  });
+
+  phaseInput.addEventListener("input", () => {
+    playing = false;
+    holdTimer = 0;
+    phase = Number(phaseInput.value) / 100;
+    syncPlayState();
+    draw();
+  });
+
+  presetBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      speedInput.value = btn.dataset.preset;
+      if (viewMode === "anim") {
+        phase = 0;
+        holdTimer = 0;
+        playing = true;
+        syncPlayState();
+      }
+      draw();
+    });
+  });
+
+  root.querySelector("[data-reset]").addEventListener("click", () => {
+    speedInput.value = speedInput.defaultValue;
+    phase = 0.45;
+    holdTimer = 0;
+    viewMode = "anim";
+    playing = true;
+    viewBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === "anim")));
+    syncPlayState();
+    draw();
+  });
+
+  const observer = new ResizeObserver(draw);
+  observer.observe(canvas);
+  syncPlayState();
+  draw();
+  return {
+    stop: () => {
+      stopped = true;
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+    },
+    redraw: draw
+  };
+}
+
 const SIMS = {
   0: mountMeltingSim,
   1: mountPistonSim,
@@ -1584,7 +2073,8 @@ const SIMS = {
   13: mountKeplerSim,
   [bundles.findIndex(({ code }) => code === "MG02")]: FizMG.mountLorentz,
   [bundles.findIndex(({ code }) => code === "MG03")]: FizMG.mountInduction,
-  [bundles.findIndex(({ code }) => code === "FO03")]: mountInterferenceSim
+  [bundles.findIndex(({ code }) => code === "FO03")]: mountInterferenceSim,
+  [bundles.findIndex(({ code }) => code === "FJ01")]: mountLightClockSim
 };
 
 let currentSimTopic = null;

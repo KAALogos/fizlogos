@@ -871,142 +871,143 @@ def f_light_clock():
     def sup(v):
         return f'<tspan baseline-shift="super" font-size="72%">{v}</tspan>'
 
-    def clock_housing(cx, y_top, y_bot, half_w=27, active=True):
-        glass = "#F3EFE6" if active else "#F8F6F0"
-        wall_col = METAL if active else GRID
-        mirror_col = INK if active else "#6E685E"
-        return [
-            rect(cx - half_w + 4, y_top, 2 * half_w - 8, y_bot - y_top, glass, wall_col, 1.0, 0),
-            rect(cx - half_w, y_top - 7, 2 * half_w, 7, "url(#clock-mirror)", mirror_col, 1.2, 1),
-            rect(cx - half_w, y_bot, 2 * half_w, 7, "url(#clock-mirror)", mirror_col, 1.2, 1),
-        ]
+    quanta_blue = "#244F7A"
+    quanta_orange = "#C45123"
+    quanta_fill = "#EDF3F8"
+    quanta_warm = "#FAE7DF"
+    quanta_shadow = "#E9E4DA"
+    muted = "#6A645B"
 
-    def badge(cx, cy, label, fill=ACC):
+    def open_clock(cx, y_top, y_bot, half_w=26, ghost=False):
+        cls_stroke = "q-ghost" if ghost else "q-construct"
+        dash = ' stroke-dasharray="5 3"' if ghost else ""
+        op = ' opacity="0.62"' if ghost else ""
+        mirror_fill = "none" if ghost else quanta_blue
+        out = []
+        if not ghost:
+            out.append(
+                f'<ellipse class="q-shadow" cx="{cx:.1f}" cy="{y_bot + 13:.1f}" rx="{half_w + 5:.1f}" ry="4" fill="{quanta_shadow}"/>'
+            )
+            out.append(
+                f'<rect class="q-fill" x="{cx - half_w + 4:.1f}" y="{y_top:.1f}" '
+                f'width="{2 * half_w - 8}" height="{y_bot - y_top}" fill="{quanta_fill}" stroke="none"/>'
+            )
+        out += [
+            f'<line class="{cls_stroke}" x1="{cx - half_w + 4:.1f}" y1="{y_top:.1f}" x2="{cx - half_w + 4:.1f}" y2="{y_bot:.1f}" stroke="{quanta_blue}" stroke-width="1.0"{dash}{op}/>',
+            f'<line class="{cls_stroke}" x1="{cx + half_w - 4:.1f}" y1="{y_top:.1f}" x2="{cx + half_w - 4:.1f}" y2="{y_bot:.1f}" stroke="{quanta_blue}" stroke-width="1.0"{dash}{op}/>',
+            f'<rect class="{cls_stroke}" x="{cx - half_w:.1f}" y="{y_top - 5:.1f}" width="{2 * half_w}" height="5" rx="1" fill="{mirror_fill}" stroke="{quanta_blue}" stroke-width="1.2"{dash}{op}/>',
+            f'<rect class="{cls_stroke}" x="{cx - half_w:.1f}" y="{y_bot:.1f}" width="{2 * half_w}" height="5" rx="1" fill="{mirror_fill}" stroke="{quanta_blue}" stroke-width="1.2"{dash}{op}/>',
+        ]
+        return out
+
+    def badge(cx, cy, label):
         return (
-            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="8.5" fill="{fill}" stroke="{PAPER}" stroke-width="1.4"/>'
-            + text(cx, cy + 4.2, label, "middle", 9.8, PAPER, weight="bold")
+            f'<circle class="q-badge" cx="{cx:.1f}" cy="{cy:.1f}" r="7.5" fill="{quanta_blue}" stroke="{PAPER}" stroke-width="1.4"/>'
+            + f'<text class="q-badge-text" x="{cx:.1f}" y="{cy + 3.6:.1f}" text-anchor="middle" font-size="11.2" font-family="Segoe UI,system-ui,sans-serif" font-weight="bold" fill="{PAPER}">{label}</text>'
         )
 
-    y_top, y_bot = 104, 188
-    h = y_bot - y_top  # 84 px
-    beta = 0.8
-    gamma = 1.0 / math.sqrt(1.0 - beta ** 2)  # 5/3
-    drift = h * beta * gamma  # 112.0 px
+    def label_sans(x, y, s, anchor="middle", size=12, c=INK, weight="", cls=""):
+        cls_attr = f' class="{cls}"' if cls else ""
+        w_attr = f' font-weight="{weight}"' if weight else ""
+        return (
+            f'<text{cls_attr} x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-size="{size}" '
+            f'font-family="Segoe UI,system-ui,sans-serif" fill="{c}"{w_attr}>{s}</text>'
+        )
 
+    # Strefa (a): Układ zegara (v = 0)
+    h = 84
+    y1_top, y1_bot = 74, 74 + h
+    cx0 = 148
     body = [
-        '<defs>'
-        '<linearGradient id="clock-mirror" x1="0%" y1="0%" x2="0%" y2="100%">'
-        '<stop offset="0%" stop-color="#D7DFE4"/><stop offset="50%" stop-color="#FCFBF8"/><stop offset="100%" stop-color="#9FB1BE"/>'
-        '</linearGradient>'
-        '<radialGradient id="photon-glow" cx="50%" cy="50%" r="50%">'
-        '<stop offset="0%" stop-color="#B83B24" stop-opacity="0.45"/><stop offset="100%" stop-color="#B83B24" stop-opacity="0"/>'
-        '</radialGradient>'
-        '</defs>',
-        rect(12, 12, 586, 344, PAPER, GRID, 1, 4),
-        text(28, 40, "A. Zegar świetlny · te same trzy zdarzenia", "start", 17.5, weight="bold"),
-        text(99, 67, "Układ zegara (v = 0)", size=12.5, c=ACC, weight="bold"),
-        text(388, 67, "Układ obserwatora (v = 0,8c)", size=12.5, c=HEAT, weight="bold"),
-        line(186, 54, 186, 310, GRID, 1.1),
+        label_sans(20, 32, "(a) Układ zegara (v = 0)", "start", 13.5, quanta_blue, "bold", "q-construct-text"),
+        *open_clock(cx0, y1_top, y1_bot, half_w=27, ghost=False),
+        f'<line class="q-muted" x1="88" y1="{y1_top}" x2="88" y2="{y1_bot}" stroke="{muted}" stroke-width="1.2"/>',
+        f'<line class="q-muted" x1="83" y1="{y1_top}" x2="93" y2="{y1_top}" stroke="{muted}" stroke-width="1.2"/>',
+        f'<line class="q-muted" x1="83" y1="{y1_bot}" x2="93" y2="{y1_bot}" stroke="{muted}" stroke-width="1.2"/>',
+        text(74, (y1_top + y1_bot) / 2 + 5, "h", "end", 13.5, muted, italic=True),
+        f'<line class="q-accent" x1="{cx0 - 8}" y1="{y1_bot - 6}" x2="{cx0 - 8}" y2="{y1_top + 8}" stroke="{quanta_orange}" stroke-width="2.4" marker-end="url(#ar)"/>',
+        f'<line class="q-accent" x1="{cx0 + 8}" y1="{y1_top + 6}" x2="{cx0 + 8}" y2="{y1_bot - 8}" stroke="{quanta_orange}" stroke-width="2.4" marker-end="url(#ar)"/>',
+        badge(cx0 - 10, y1_bot, "1"),
+        badge(cx0, y1_top, "2"),
+        badge(cx0 + 10, y1_bot, "3"),
+        label_sans(276, 94, "Droga impulsu:", "start", 13, muted),
+        label_sans(416, 94, "2h", "start", 13.5, INK, "bold"),
+        label_sans(276, 122, "Czas własny:", "start", 13, muted),
+        label_sans(416, 122, "Δτ = 2h / c", "start", 13.5, INK, "bold"),
+        label_sans(276, 150, "Przykład z lekcji:", "start", 13, muted),
+        label_sans(416, 150, "6,0 μs", "start", 13.5, quanta_blue, "bold", "q-construct-text"),
+        line(20, 196, 590, 196, GRID, 1),
     ]
 
-    # Lewy zegar (spoczynek)
-    cx0 = 102
-    body += clock_housing(cx0, y_top, y_bot, half_w=29, active=True)
+    # Strefa (b): Układ obserwatora (v = 0,8c -> gamma = 5/3, drift = 112)
+    y2_top, y2_bot = 276, 276 + h
+    x1, x2, x3 = 193, 305, 417
     body += [
-        line(cx0 - 44, y_top, cx0 - 44, y_bot, INK, 1.3),
-        line(cx0 - 49, y_top, cx0 - 39, y_top, INK, 1.3),
-        line(cx0 - 49, y_bot, cx0 - 39, y_bot, INK, 1.3),
-        text(cx0 - 54, (y_top + y_bot) / 2 + 5, "h", "end", 13, italic=True),
-        line(cx0 - 8, y_bot - 6, cx0 - 8, y_top + 8, HEAT, 2.5, arrow=True),
-        line(cx0 + 8, y_top + 6, cx0 + 8, y_bot - 8, HEAT, 2.5, arrow=True),
-        badge(cx0 - 11, y_bot, "1"),
-        badge(cx0, y_top, "2"),
-        badge(cx0 + 11, y_bot, "3"),
-        text(cx0, 248, "droga = 2h", size=12),
-        text(cx0, 270, "Δτ = 2h / c", size=12),
-        text(cx0, 293, "przykład: 6,0 μs", size=12, c=ACC, weight="bold"),
-    ]
-
-    # Prawy zegar (ruch v = 0,8c) w trzech chwilach
-    x1, x2, x3 = 256, 256 + drift, 256 + 2 * drift  # 256, 368, 480
-    for idx, (cx, tlabel, active) in enumerate((
-        (x1, "t = 0", False),
-        (x2, "t = Δt/2", True),
-        (x3, "t = Δt", False),
-    )):
-        body += clock_housing(cx, y_top, y_bot, half_w=27, active=active)
-        body.append(text(cx, 88, tlabel, size=11.5, c=INK if active else "#5E5950", weight="bold" if active else ""))
-
-    # Trójkąt prostokątny geometrii + wektor ruchu
-    body += [
-        line(x2, y_top, x2, y_bot, "#6E685E", 1.4, dash="4 3"),
-        f'<polyline points="{x2 - 9:.1f},{y_bot:.1f} {x2 - 9:.1f},{y_bot - 9:.1f} {x2:.1f},{y_bot - 9:.1f}" fill="none" stroke="#6E685E" stroke-width="1.2"/>',
-        text(x2 + 8, (y_top + y_bot) / 2 + 5, "h", "start", 12.5, "#6E685E", italic=True),
-        line(x1, y_bot + 19, x2, y_bot + 19, ACC, 1.5, arrow=True),
-        line(x1, y_bot + 14, x1, y_bot + 24, ACC, 1.3),
-        text((x1 + x2) / 2 - 4, y_bot + 36, "v·Δt/2 = (4/3)h", size=11.2, c=ACC),
-        line(x2 + 16, y_bot + 19, x3 - 8, y_bot + 19, HEAT, 2.0, arrow=True),
-        text((x2 + 16 + x3 - 8) / 2, y_bot + 36, "ruch (v = 0,8c)", size=11.2, c=HEAT),
-    ]
-
-    # Droga impulsu i groty w połowie obu ramion
-    mx1, my1 = (x1 + x2) / 2, (y_bot + y_top) / 2
-    mx2, my2 = (x2 + x3) / 2, (y_top + y_bot) / 2
-    body += [
-        line(x1, y_bot, x2, y_top, HEAT, 2.8),
-        line(x2, y_top, x3, y_bot, HEAT, 2.8),
-        line(x1 + (x2 - x1) * 0.42, y_bot + (y_top - y_bot) * 0.42,
-             x1 + (x2 - x1) * 0.56, y_bot + (y_top - y_bot) * 0.56, HEAT, 2.6, arrow=True),
-        line(x2 + (x3 - x2) * 0.42, y_top + (y_bot - y_top) * 0.42,
-             x2 + (x3 - x2) * 0.56, y_top + (y_bot - y_top) * 0.56, HEAT, 2.6, arrow=True),
-        f'<circle cx="{x2:.1f}" cy="{y_top:.1f}" r="15" fill="url(#photon-glow)"/>',
-        f'<g transform="rotate(-36.9 {mx1 - 12:.1f} {my1 - 11:.1f})">'
-        + text(mx1 - 12, my1 - 11, "c·Δt/2 = (5/3)h", size=11.2, c=HEAT, weight="bold")
+        label_sans(20, 226, "(b) Układ obserwatora (v = 0,8c)", "start", 13.5, quanta_orange, "bold", "q-accent-text"),
+        *open_clock(x1, y2_top, y2_bot, half_w=26, ghost=True),
+        *open_clock(x2, y2_top, y2_bot, half_w=26, ghost=False),
+        *open_clock(x3, y2_top, y2_bot, half_w=26, ghost=True),
+        label_sans(x1, y2_top - 22, "t = 0", "middle", 12, muted),
+        label_sans(x2, y2_top - 22, "t = Δt / 2", "middle", 12.5, INK, "bold"),
+        label_sans(x3, y2_top - 22, "t = Δt", "middle", 12, muted),
+        f'<line class="q-muted" x1="{x2}" y1="{y2_top}" x2="{x2}" y2="{y2_bot}" stroke="{muted}" stroke-width="1.2" stroke-dasharray="4 3"/>',
+        f'<polyline class="q-muted" points="{x2 - 9},{y2_bot} {x2 - 9},{y2_bot - 9} {x2},{y2_bot - 9}" fill="none" stroke="{muted}" stroke-width="1.1"/>',
+        text(x2 + 11, (y2_top + y2_bot) / 2 + 5, "h", "start", 13, muted, italic=True),
+        f'<line class="q-accent" x1="{x1}" y1="{y2_bot}" x2="{x2}" y2="{y2_top}" stroke="{quanta_orange}" stroke-width="2.5"/>',
+        f'<line class="q-accent" x1="{x2}" y1="{y2_top}" x2="{x3}" y2="{y2_bot}" stroke="{quanta_orange}" stroke-width="2.5"/>',
+        f'<line class="q-accent" x1="{x1 + (x2 - x1) * 0.44:.1f}" y1="{y2_bot + (y2_top - y2_bot) * 0.44:.1f}" x2="{x1 + (x2 - x1) * 0.56:.1f}" y2="{y2_bot + (y2_top - y2_bot) * 0.56:.1f}" stroke="{quanta_orange}" stroke-width="2.5" marker-end="url(#ar)"/>',
+        f'<line class="q-accent" x1="{x2 + (x3 - x2) * 0.44:.1f}" y1="{y2_top + (y2_bot - y2_top) * 0.44:.1f}" x2="{x2 + (x3 - x2) * 0.56:.1f}" y2="{y2_top + (y2_bot - y2_top) * 0.56:.1f}" stroke="{quanta_orange}" stroke-width="2.5" marker-end="url(#ar)"/>',
+        f'<g transform="rotate(-36.9 {x1 + 42:.1f} {y2_bot - 58:.1f})">'
+        + label_sans(x1 + 42, y2_bot - 58, "c·Δt / 2", "middle", 12.5, quanta_orange, "bold", "q-accent-text")
         + "</g>",
-        badge(x1, y_bot, "1"),
-        badge(x2, y_top, "2"),
-        badge(x3, y_bot, "3"),
-        text(x2, 248, "droga = (10/3)h ≈ 3,33h", size=12),
-        text(x2, 270, "Δt = γΔτ = (5/3)Δτ", size=12),
-        text(x2, 293, "przykład: 10,0 μs", size=12, c=HEAT, weight="bold"),
-        line(28, 312, 582, 312, GRID, 1),
-        badge(132, 333, "1"),
-        text(147, 338, "emisja impulsu", "start", 11.5),
-        badge(282, 333, "2"),
-        text(297, 338, "odbicie od górnego lustra", "start", 11.5),
-        badge(478, 333, "3"),
-        text(493, 338, "powrót", "start", 11.5),
+        badge(x1, y2_bot, "1"),
+        badge(x2, y2_top, "2"),
+        badge(x3, y2_bot, "3"),
+        f'<line class="q-construct" x1="{x1}" y1="{y2_bot + 26}" x2="{x2}" y2="{y2_bot + 26}" stroke="{quanta_blue}" stroke-width="1.4" marker-end="url(#ar)"/>',
+        f'<line class="q-construct" x1="{x1}" y1="{y2_bot + 21}" x2="{x1}" y2="{y2_bot + 31}" stroke="{quanta_blue}" stroke-width="1.3"/>',
+        label_sans((x1 + x2) / 2, y2_bot + 45, "v·Δt / 2", "middle", 12.5, quanta_blue, "bold", "q-construct-text"),
+        f'<line class="q-accent" x1="{x2 + 24}" y1="{y2_bot + 26}" x2="{x3 - 6}" y2="{y2_bot + 26}" stroke="{quanta_orange}" stroke-width="1.8" marker-end="url(#ar)"/>',
+        label_sans((x2 + 24 + x3 - 6) / 2, y2_bot + 45, "v = 0,8c", "middle", 12.5, quanta_orange, "bold", "q-accent-text"),
+        line(20, 428, 590, 428, GRID, 1),
     ]
 
-    # Panel B: Bilans energii elektronu przy v = 0,8c (gamma = 5/3 -> 3/5 i 2/5)
-    rest = 511.0
-    total = rest * gamma
-    kinetic = total - rest
-    bar_x, bar_w, bar_y, bar_h = 56, 498, 452, 42
-    rest_w = bar_w / gamma  # dokładnie 3/5 = 298.8 px
-    kin_w = bar_w - rest_w  # dokładnie 2/5 = 199.2 px
-
+    # Strefa (c): Wyizolowany trójkąt (lewo) i bilans energii elektronu (prawo)
+    tx0, ty0, tw, th = 56, 550, 112, 84
+    bar_x, bar_w, bar_y, bar_h = 326, 256, 502, 34
+    gamma = 5.0 / 3.0
+    rest_w = bar_w / gamma
+    kin_w = bar_w - rest_w
     body += [
-        rect(12, 368, 586, 214, PAPER, GRID, 1, 4),
-        text(28, 396, "B. Bilans energii elektronu przy v = 0,8c (γ = 5/3)", "start", 17.5, weight="bold"),
-        # Klamra całkowita u góry
-        f'<path d="M{bar_x} {bar_y - 10}V{bar_y - 16}H{bar_x + bar_w}V{bar_y - 10}" fill="none" stroke="{INK}" stroke-width="1.3"/>',
-        text(bar_x + bar_w / 2, bar_y - 23, f"E = γmc² = (5/3)mc² ≈ {total:.0f} keV", size=12.5, weight="bold"),
-        # Pasek w dokładnej proporcji 3:2
-        rect(bar_x, bar_y, rest_w, bar_h, "#E2ECF2", ACC, 1.5),
-        rect(bar_x + rest_w, bar_y, kin_w, bar_h, "#F7DCD4", HEAT, 1.5),
-        text(bar_x + rest_w / 2, bar_y + 26, f"E₀ = mc² = {rest:.0f} keV", size=12.5, c=ACC, weight="bold"),
-        text(bar_x + rest_w + kin_w / 2, bar_y + 26, f"E{sub('k')} ≈ {kinetic:.0f} keV", size=12.5, c=HEAT, weight="bold"),
-        # Podziałka keV
-        line(bar_x, bar_y + bar_h + 6, bar_x, bar_y + bar_h + 12, INK, 1.2),
-        text(bar_x, bar_y + bar_h + 25, "0", size=11),
-        line(bar_x + rest_w, bar_y + bar_h + 6, bar_x + rest_w, bar_y + bar_h + 12, INK, 1.2),
-        text(bar_x + rest_w, bar_y + bar_h + 25, "511 keV", size=11),
-        line(bar_x + bar_w, bar_y + bar_h + 6, bar_x + bar_w, bar_y + bar_h + 12, INK, 1.2),
-        text(bar_x + bar_w, bar_y + bar_h + 25, "852 keV", "end", 11),
-        text(305, 558, f"W spoczynku (v = 0): E = E₀ = mc².   Tworzenie pary e{sup('−')}e{sup('+')}: 2m{sub('e')}c² = 1,022 MeV.", size=11.5),
+        label_sans(20, 456, "(c) Trójkąt prędkości i dróg", "start", 13.5, quanta_blue, "bold", "q-construct-text"),
+        f'<ellipse class="q-shadow" cx="{tx0 + tw / 2:.1f}" cy="{ty0 + 8:.1f}" rx="56" ry="3.5" fill="{quanta_shadow}"/>',
+        f'<polygon class="q-fill" points="{tx0},{ty0} {tx0 + tw},{ty0} {tx0 + tw},{ty0 - th}" fill="{quanta_warm}" stroke="none"/>',
+        f'<line class="q-construct" x1="{tx0}" y1="{ty0}" x2="{tx0 + tw}" y2="{ty0}" stroke="{quanta_blue}" stroke-width="1.6"/>',
+        f'<line class="q-muted" x1="{tx0 + tw}" y1="{ty0}" x2="{tx0 + tw}" y2="{ty0 - th}" stroke="{muted}" stroke-width="1.5" stroke-dasharray="4 3"/>',
+        f'<line class="q-accent" x1="{tx0}" y1="{ty0}" x2="{tx0 + tw}" y2="{ty0 - th}" stroke="{quanta_orange}" stroke-width="2.4"/>',
+        f'<polyline class="q-muted" points="{tx0 + tw - 9},{ty0} {tx0 + tw - 9},{ty0 - 9} {tx0 + tw},{ty0 - 9}" fill="none" stroke="{muted}" stroke-width="1.1"/>',
+        label_sans(tx0 + tw + 10, ty0 - th / 2 + 4, "h", "start", 12.5, muted),
+        label_sans(tx0 + tw / 2, ty0 + 21, "(4/3)h", "middle", 12, quanta_blue, "bold", "q-construct-text"),
+        f'<g transform="rotate(-36.9 {tx0 + 44:.1f} {ty0 - 48:.1f})">'
+        + label_sans(tx0 + 44, ty0 - 48, "(5/3)h", "middle", 12, quanta_orange, "bold", "q-accent-text")
+        + "</g>",
+        label_sans(214, 502, "Δt = γΔτ", "start", 12.5, INK, "bold"),
+        label_sans(214, 523, "Δt = (5/3)Δτ", "start", 12, muted),
+        label_sans(214, 544, "→ 10,0 μs", "start", 13, quanta_orange, "bold", "q-accent-text"),
+
+        line(302, 444, 302, 578, GRID, 1),
+        label_sans(326, 456, "Bilans energii elektronu", "start", 13.5, quanta_blue, "bold", "q-construct-text"),
+        f'<path class="q-muted" d="M{bar_x} {bar_y - 7}V{bar_y - 12}H{bar_x + bar_w}V{bar_y - 7}" fill="none" stroke="{muted}" stroke-width="1.1"/>',
+        label_sans(bar_x + bar_w / 2, bar_y - 18, "E = γmc² ≈ 852 keV", "middle", 12, INK, "bold"),
+        f'<rect class="q-bar-rest" x="{bar_x}" y="{bar_y}" width="{rest_w:.1f}" height="{bar_h}" fill="{quanta_fill}" stroke="{quanta_blue}" stroke-width="1.4"/>',
+        f'<rect class="q-bar-kin" x="{bar_x + rest_w:.1f}" y="{bar_y}" width="{kin_w:.1f}" height="{bar_h}" fill="{quanta_warm}" stroke="{quanta_orange}" stroke-width="1.4"/>',
+        label_sans(bar_x + rest_w / 2, bar_y + 21, "E₀ = 511 keV", "middle", 11.5, quanta_blue, "bold", "q-construct-text"),
+        label_sans(bar_x + rest_w + kin_w / 2, bar_y + 21, f"E{sub('k')} ≈ 341 keV", "middle", 11.5, quanta_orange, "bold", "q-accent-text"),
+        label_sans(bar_x, bar_y + bar_h + 18, "0", "middle", 11, muted),
+        label_sans(bar_x + rest_w, bar_y + bar_h + 18, "511", "middle", 11, muted),
+        label_sans(bar_x + bar_w, bar_y + bar_h + 18, "852 keV", "end", 11, muted),
     ]
-    return course_figure_svg("fj01", 594, "Zegar świetlny dla v = 0,8c i bilans energii elektronu", body)
+    svg_text = course_figure_svg("fj01", 596, "Zegar świetlny dla v = 0,8c i bilans energii elektronu", body)
+    return svg_text.replace("<svg ", '<svg data-dual-style="quanta" ', 1)
 
 
 def f_reversibility():

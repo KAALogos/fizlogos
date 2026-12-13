@@ -290,7 +290,7 @@ Prawa fizyki mają tę samą postać w układach inercjalnych, a prędkość św
 Przy złożeniu prędkości wzdłuż jednej osi u = (u' + v)/(1 + u'v/c²). Dla małych prędkości odtwarza zwykłe dodawanie. Dla u' = c wynik wynosi c. **Przykład.** Dla v = 0,8c mamy γ = 5/3. Pokładowy odstęp 6,0 μs odpowiada 10,0 μs w układzie obserwatora, wobec którego zegar się porusza.
 
 :::rysunek fj01-zegar-swietlny
-Zegar świetlny dla v = 0,8c (γ = 5/3) oraz bilans energii elektronu. W układzie zegara impuls przebywa pionowo drogę 2h w czasie własnym Δτ = 2h/c (przykład: 6,0 μs). W układzie obserwatora zegar przesuwa się, więc między tymi samymi trzema zdarzeniami światło biegnie ukośnie drogą (10/3)h w czasie Δt = γΔτ = (5/3)Δτ (przykład: 10,0 μs). Poniżej pasek bilansu energii elektronu: energia spoczynkowa E₀ = 511 keV, kinetyczna E_k ≈ 341 keV i całkowita E ≈ 852 keV.
+Zegar świetlny dla v = 0,8c (γ = 5/3) oraz bilans energii elektronu. W części (a) w układzie zegara impuls przebywa pionowo drogę 2h w czasie własnym Δτ = 2h/c (przykład: 6,0 μs). W części (b) w układzie obserwatora zegar porusza się w prawo, więc między tymi samymi trzema zdarzeniami światło biegnie ukośnie drogą (10/3)h w czasie Δt = γΔτ = (5/3)Δτ (przykład: 10,0 μs). W części (c) wyizolowany trójkąt prostokątny o bokach h, (4/3)h i (5/3)h oraz pasek bilansu energii elektronu: spoczynkowa E₀ = 511 keV, kinetyczna E_k ≈ 341 keV i całkowita E ≈ 852 keV.
 :::
 
 ### Energia spoczynkowa, tworzenie i anihilacja par
