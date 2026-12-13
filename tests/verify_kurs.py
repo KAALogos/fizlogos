@@ -172,7 +172,7 @@ with sync_playwright() as pw:
       [intros.length, bundles.length, allKeys.length,
        allKeys.filter(key => key.includes('-own-')).length]
     """)
-    assert counts == [39, 39, 282, 117], counts
+    assert counts == [39, 41, 282 + 57, 117], counts  # +2 tematy i 57 podzadań ze zbioru CKE 2015 (Prąd)
 
     for code, expected in OWN.items():
         topic = page.evaluate("code => bundles.findIndex(bundle => bundle.code === code)", code)

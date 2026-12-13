@@ -410,6 +410,8 @@ function updateProgress(){
   if(fill)fill.style.width=`${keys.length?(n/keys.length)*100:0}%`;
 }
 
+const blocksHtml = (list,cls) => (list||[]).map(b=>b.t==="table"?`<div class="intro-table"><table>${b.rows.map((r,i)=>`<tr>${r.map(c=>i?`<td>${rich(c)}</td>`:`<th>${rich(c)}</th>`).join("")}</tr>`).join("")}</table></div>`:`<p class="${cls}">${rich(b.x)}</p>`).join("");
+const figList = list => (list||[]).map(f=>diagram(f.key,f.alt)).join("");
 function diagram(key,alt,extra=""){
   return `<button class="diagram ${extra}" type="button" data-zoom="${key}" aria-label="Powiększ wykres">
     <img alt="${esc(plain(alt))}" src="${ART[key]}"><span class="zoom-icon" aria-hidden="true">+</span></button>`;
@@ -434,7 +436,7 @@ function feedbackMarkup(task,answer,coaching){
   if(task.correct){
     const message=score===null
       ?`${count}/${matches.length} poprawnych wskazań. Punkty zależą też od ${task.drawing?"szkicu":"uzasadnienia"}.`
-      :`${score}/${task.max} pkt · ${count}/${matches.length} poprawnych wskazań`;
+      :task.noPoints?`${count}/${matches.length} poprawnych wskazań`:`${score}/${task.max} pkt · ${count}/${matches.length} poprawnych wskazań`;
     if(coaching?.probes?.length&&count!==matches.length)return '<div class="response learn-feedback"><strong>Spróbuj jeszcze raz</strong><p>Sprawdź swój krok poniżej albo odsłoń wskazówkę.</p></div>';
     return `<div class="response"><strong>${message}</strong><ul>${matches.map((ok,i)=>`<li><strong>${task.single?"Wybór":`Wiersz ${i+1}`}</strong> · ${ok?"Poprawnie":"Sprawdź: "+rich(task.correct[i])}. ${rich(task.explanations[i])}</li>`).join("")}</ul></div>`;
   }
@@ -523,13 +525,13 @@ function renderPanel(side){
   return `<article class="panel ${official?"cke":"own"}" data-side="${side}">
     <div class="panel-inner">
       <header class="panel-header"><span class="badge">${official?"Materiał CKE":"Zadanie autorskie"}</span><span class="source-label">${b.source}</span></header>
-      <h3>${rich(b.name)}</h3><p class="intro">${rich(b.intro)}</p>
-      ${b.img?diagram(b.img,b.alt):""}
-      <div class="meta-links">${official?(b.paper?`<a href="${b.paper}" target="_blank" rel="noopener">Oryginał CKE ↗</a>${state.exam?"":`<a href="${b.key}" target="_blank" rel="noopener">Klucz CKE ↗</a>`}`:`<span>Arkusz ${rich(b.sheet)}</span>`):"<span>Formuła 2023 · PP 2024</span>"}</div>
+      <h3>${rich(b.name)}</h3>${task.zbior?blocksHtml(task.lead,"intro"):`<p class="intro">${rich(b.intro)}</p>`}
+      ${task.zbior?figList(task.leadFigs):b.img?diagram(b.img,b.alt):""}
+      <div class="meta-links">${official?(b.book?`<span>${rich(b.book)}</span>`:b.paper?`<a href="${b.paper}" target="_blank" rel="noopener">Oryginał CKE ↗</a>${state.exam?"":`<a href="${b.key}" target="_blank" rel="noopener">Klucz CKE ↗</a>`}`:`<span>Arkusz ${rich(b.sheet)}</span>`):"<span>Formuła 2023 · PP 2024</span>"}</div>
       <div class="task-nav" aria-label="Podzadania ${official?"CKE":"fizLOGOS"}">${b.tasks.map((t,i)=>`<button type="button" data-task="${i}" aria-current="${i===selected(side)?"step":"false"}">${t.id}
        ${state.answers[idOf(side,i)]?.checked?markOf(taskStatus(idOf(side,i))??"manual","done"):""}</button>`).join("")}</div>
-      <div class="task-head"><h4>${rich(task.title)}</h4><span class="points">0–${task.max} pkt</span></div>
-      <p class="prompt">${rich(task.prompt)}</p>
+      <div class="task-head"><h4>${rich(task.title||`Zadanie ${task.id}`)}</h4>${task.noPoints?"":`<span class="points">0–${task.max} pkt</span>`}</div>
+      ${task.promptBlocks?blocksHtml(task.promptBlocks,"prompt"):`<p class="prompt">${rich(task.prompt)}</p>`}${task.zbior?figList(task.promptFigs):""}
       ${coach?`<aside class="plain-brief"><strong>Co masz zrobić?</strong><p>${rich(coach.plain)}</p></aside>
       <div class="why"><button type="button" class="quiet" data-action="theory" aria-expanded="${!!ans.theory}">Dlaczego to działa? <span aria-hidden="true">${ans.theory?"−":"+"}</span></button>
       ${ans.theory?`<p>${rich(coach.explain)}</p>`:""}</div>`:""}
@@ -547,7 +549,7 @@ function renderPanel(side){
       ${coach?probesMarkup(coach,ans):""}
       ${reasonMarkup(coach,ans,task,side)}
       ${state.exam?'':`<details class="solution"><summary>Rozwiązanie${task.checks?.length?" i kryteria metody":""}</summary>
-       <p>${rich(solution)}</p>${task.checks?.length?`<p><strong>Samoocena toku rozumowania</strong></p>${task.checks.map((line,i)=>`<label><input type="checkbox" data-method="${i}" ${ans.method[i]?"checked":""}>${rich(line)}</label>`).join("")}`:""}
+       <p>${rich(solution)}</p>${task.zbior?figList(task.keyFigs):""}${task.checks?.length?`<p><strong>Samoocena toku rozumowania</strong></p>${task.checks.map((line,i)=>`<label><input type="checkbox" data-method="${i}" ${ans.method[i]?"checked":""}>${rich(line)}</label>`).join("")}`:""}
        <p class="task-standard">${rich(task.note||(!task.correct?"Sprawdzanie automatyczne dotyczy wpisanych wyników. Ocenę metody porównaj z kryteriami.":""))}</p></details>`}
       ${coach?`<div class="skill-note"><strong>Ćwiczysz tę umiejętność</strong><p>${rich(coach.skill)}</p>
         <small>${b.req||"Podstawa programowa 2024"} · ${rich(task.pp)}</small>
