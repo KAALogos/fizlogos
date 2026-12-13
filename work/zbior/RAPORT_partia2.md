@@ -128,7 +128,7 @@ Rysunki z innego podzadania tego samego zadania są teraz dobierane automatyczni
 
 ## Weryfikacja
 
-- 14/14 plików testów Playwright PASS, w tym `verify_trainer.py`.
+- 15/15 plików testów Playwright PASS po scaleniu z main 7cde41c, w tym `verify_trainer.py` i `verify_graph_lab.py`.
 - Zrzuty 1390 px i 390 px w `work/shots_zbior_p2/` (lokalnie):
   - kroki E3, D2, 01, M5;
   - zadania 94.2, 11.1, 26.1, 67.1 z rozwiązaniem.
