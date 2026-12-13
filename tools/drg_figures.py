@@ -148,55 +148,80 @@ def f_wykresy_faza():
 # ---------- Temat 2: siła sprężystości i okres ----------
 
 def f_sprezyna_pionowa():
-    a = Axes(60, 400, 560, 380, (-22, 30), (-6, 32))
-    b = [hline_hatch(*[a.p(x, 30)[0] for x in (-6, 6)], a.p(0, 30)[1])]
-    b += [spring(*a.p(0, 30), *a.p(0, 1.8), 12, 8),
-          seg(a, (-6, 10), (6, 10), MUTED, 1.2, dash="5 4"), lab(a, 6.6, 10, "koniec sprężyny bez obciążenia", "start", 12, MUTED, dy=4)]
+    a = Axes(60, 405, 560, 380, (-22, 30), (-7, 32))
+    x0_sup, y_sup = a.p(0, 30)
+    b = [hline_hatch(x0_sup - 48, x0_sup + 48, y_sup),
+         f'<circle cx="{x0_sup:.1f}" cy="{y_sup:.1f}" r="3.2" fill="{INK}"/>',
+         spring(x0_sup, y_sup, *a.p(0, 3.6), 12, 8, INK, 1.7),
+         f'<line x1="{x0_sup:.1f}" y1="{a.p(0, 3.6)[1]:.1f}" x2="{x0_sup:.1f}" y2="{a.p(0, 2.5)[1]:.1f}" stroke="{INK}" stroke-width="1.6"/>',
+         seg(a, (-6, 10), (7, 10), MUTED, 1.2, dash="5 4"),
+         lab(a, 7.6, 10, "koniec sprężyny bez obciążenia", "start", 12, MUTED, dy=4)]
     cx, cy = a.p(0, 0)
-    r = a.p(1.8, 0)[0] - cx
-    b += [circle(cx, cy, r, "url(#sphere-grad)"), dot(cx, cy, 3),
-          seg(a, (-16, 0), (16, 0), MUTED, 1.2, dash="5 4"), lab(a, 16.4, 0, "równowaga", "start", 12, MUTED, dy=4),
-          vec(a, (0, 0), (0, 7), ACC, 2.6), lab(a, 0.8, 6, "F_s", "start", 14, ACC, True),
-          vec(a, (0, 0), (0, -5.5), RED, 2.6), lab(a, 0.8, -5, "F_g", "start", 14, RED, True)]
+    r = a.p(1.9, 0)[0] - cx
+    # Oprawka lampy + klosz w środku masy (0, 0)
+    b += [f'<rect class="q-construct" x="{cx - 5:.1f}" y="{cy - r - 6:.1f}" width="10" height="7" rx="1.5" fill="{ACC}" stroke="{INK}" stroke-width="1.2"/>',
+          f'<circle class="q-star-fill" cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="url(#sphere-grad)" stroke="{INK}" stroke-width="1.5"/>',
+          dot(cx, cy, 2.8),
+          seg(a, (-16, 0), (16, 0), MUTED, 1.2, dash="5 4"),
+          lab(a, 16.6, 0, "równowaga", "start", 12, MUTED, dy=4),
+          # Równe długości wektorów w równowadze: |F_s| = |F_g| = 6,5 jedn.
+          f'<line class="q-construct" x1="{cx:.1f}" y1="{cy:.1f}" x2="{a.p(0, 6.5)[0]:.1f}" y2="{a.p(0, 6.5)[1]:.1f}" stroke="{ACC}" stroke-width="2.6" marker-end="url(#ar)"/>',
+          f'<text class="q-construct-text" x="{a.p(-2.2, 5.6)[0]:.1f}" y="{a.p(-2.2, 5.6)[1]:.1f}" text-anchor="end" font-size="14" fill="{ACC}" font-style="italic" font-weight="bold">F<tspan baseline-shift="sub" font-size="72%">s</tspan></text>',
+          f'<line class="q-accent" x1="{cx:.1f}" y1="{cy:.1f}" x2="{a.p(0, -6.5)[0]:.1f}" y2="{a.p(0, -6.5)[1]:.1f}" stroke="{RED}" stroke-width="2.6" marker-end="url(#ar)"/>',
+          f'<text class="q-accent-text" x="{a.p(1.0, -5.8)[0]:.1f}" y="{a.p(1.0, -5.8)[1]:.1f}" font-size="14" fill="{RED}" font-style="italic" font-weight="bold">F<tspan baseline-shift="sub" font-size="72%">g</tspan></text>']
     def vdim(x, y0, y1, s):
         (px, p0), (_, p1) = a.p(x, y0), a.p(x, y1)
         return (line(px, p0, px, p1, INK, 1.3, arrow=True) + line(px, p1, px, p0, INK, 1.3, arrow=True)
                 + text(px - 8, (p0 + p1) / 2 + 5, s, "end", 13))
     b += [vdim(-10, 30, 10, "l_0 = 20 cm"), vdim(-10, 10, 0, "Δl_0 = 10 cm"),
-          seg(a, (-11, 30), (-6, 30), INK, 1), seg(a, (-11, 10), (-6, 10), INK, 1), seg(a, (-11, 0), (-16, 0), INK, 0)]
-    b += [vec(a, (24, 0), (24, 8), INK, 1.6), lab(a, 24.6, 7, "y", "start", 14, italic=True), lab(a, 24.6, 0, "0", "start", 12, MUTED, dy=4)]
-    return svg(700, 420, "".join(b))
+          seg(a, (-11.5, 30), (-6, 30), MUTED, 1, dash="3 3"),
+          seg(a, (-11.5, 10), (-6, 10), MUTED, 1, dash="3 3"),
+          seg(a, (-11.5, 0), (-16, 0), MUTED, 1, dash="3 3")]
+    b += [vec(a, (24, 0), (24, 8), INK, 1.6), lab(a, 24.6, 7, "y", "start", 14, italic=True),
+          lab(a, 24.6, 0, "0", "start", 12, MUTED, dy=4)]
+    return svg(700, 430, "".join(b)).replace("<svg ", '<svg data-dual-style="quanta" ', 1)
 
 
 def f_wahadlo():
     s = 3.4
-    ox, oy = 330, 40
+    ox, oy = 330, 42
     th = math.radians(8)
     P = lambda X, Y: (ox + X * s, oy + Y * s)  # noqa: E731
     bx, by = P(100 * math.sin(th), 100 * math.cos(th))
     ex, ey = P(0, 100)
-    b = [line(ox - 70, oy, ox + 70, oy, INK, 2.2)]
-    xx = ox - 66
-    while xx < ox + 70:
+    b = [line(ox - 74, oy, ox + 74, oy, INK, 2.2)]
+    xx = ox - 70
+    while xx < ox + 72:
         b.append(line(xx, oy, xx + 8, oy - 8, "#A89F90", 1))
         xx += 9
-    b += [line(ox, oy, ex, ey, MUTED, 1.2, dash="5 4"), line(ox, oy, bx, by, INK, 1.6), dot(ox, oy, 4),
-          text(ox - 10, oy + 18, "O", "end", 14, weight="bold")]
-    # łuk toru
+    # Uchwyt wahadła w punkcie O
+    b += [f'<polygon class="q-fill" points="{ox-8},{oy} {ox+8},{oy} {ox},{oy+9}" fill="{FILL}" stroke="{INK}" stroke-width="1.2"/>',
+          line(ox, oy + 5, ex, ey, MUTED, 1.2, dash="5 4"),
+          line(ox, oy + 5, bx, by, INK, 1.7),
+          dot(ox, oy + 5, 4),
+          text(ox - 12, oy + 20, "O", "end", 14, weight="bold")]
+    # łuk toru i kąt wychylenia
     pts = [P(100 * math.sin(math.radians(d / 4)), 100 * math.cos(math.radians(d / 4))) for d in range(-40, 41)]
-    b += [poly(pts, MUTED, 1.2, dash="3 4"), arc(ox, oy, 70, -90, -82, INK, 1.3), text(ox + 9, oy + 92, "θ", "middle", 14, italic=True)]
-    b += [circle(ex, ey, 11, "none", MUTED, 1.2, dash="3 3"), circle(bx, by, 11, "url(#sphere-grad)")]
+    b += [poly(pts, MUTED, 1.2, dash="3 4"),
+          arc(ox, oy + 5, 68, -90, -82, INK, 1.3),
+          text(ox + 9, oy + 95, "θ", "middle", 14, italic=True)]
+    b += [f'<circle class="q-ghost" cx="{ex:.1f}" cy="{ey:.1f}" r="11" fill="none" stroke="{MUTED}" stroke-width="1.2" stroke-dasharray="3 3"/>',
+          f'<circle class="q-star-fill" cx="{bx:.1f}" cy="{by:.1f}" r="11.5" fill="url(#sphere-grad)" stroke="{INK}" stroke-width="1.4"/>']
     L = 40 * s
-    b += [arrow(bx, by, bx, by + L, RED, 2.6), text(bx + 8, by + L - 4, "F_g", "start", 14, RED, True)]
+    b += [f'<line class="q-accent" x1="{bx:.1f}" y1="{by:.1f}" x2="{bx:.1f}" y2="{by + L:.1f}" stroke="{RED}" stroke-width="2.6" marker-end="url(#ar)"/>',
+          f'<text class="q-accent-text" x="{bx + 9:.1f}" y="{by + L - 4:.1f}" font-size="14" fill="{RED}" font-style="italic" font-weight="bold">F<tspan baseline-shift="sub" font-size="72%">g</tspan></text>']
     tx, ty = -math.cos(th), math.sin(th)
     ft = L * math.sin(th)
-    b += [arrow(bx, by, bx + tx * ft * 3.2, by + ty * ft * 3.2, ACC, 2.6), text(bx + tx * ft * 1.6, by + ty * ft * 1.6 + 26, "F_t", "middle", 14, ACC, True)]
-    nx, ny = (ox - bx), (oy - by)
+    b += [f'<line class="q-construct" x1="{bx:.1f}" y1="{by:.1f}" x2="{bx + tx * ft * 3.2:.1f}" y2="{by + ty * ft * 3.2:.1f}" stroke="{ACC}" stroke-width="2.6" marker-end="url(#ar)"/>',
+          f'<text class="q-construct-text" x="{bx + tx * ft * 1.6:.1f}" y="{by + ty * ft * 1.6 + 26:.1f}" text-anchor="middle" font-size="14" fill="{ACC}" font-style="italic" font-weight="bold">F<tspan baseline-shift="sub" font-size="72%">t</tspan></text>']
+    nx, ny = (ox - bx), (oy + 5 - by)
     n = math.hypot(nx, ny)
-    b += [arrow(bx, by, bx + nx / n * 90, by + ny / n * 90, GREEN, 2.4), text(bx + nx / n * 90 + 10, by + ny / n * 90 + 4, "F_n", "start", 14, GREEN, True)]
-    b += [text(ox - 18, (oy + ey) / 2 + 40, "l = 100 cm", "end", 13), text(ex - 16, ey + 34, "równowaga", "end", 12, MUTED)]
-    b += [text(20, 560, "Strzałka F_t narysowana w powiększeniu (×3,2) względem F_g.", "start", 11, MUTED)]
-    return svg(660, 574, "".join(b))
+    b += [arrow(bx, by, bx + nx / n * 90, by + ny / n * 90, GREEN, 2.4),
+          text(bx + nx / n * 90 + 10, by + ny / n * 90 + 4, "F_n", "start", 14, GREEN, True)]
+    b += [text(ox - 18, (oy + ey) / 2 + 40, "l = 100 cm", "end", 13),
+          text(ex - 16, ey + 34, "równowaga", "end", 12, MUTED),
+          text(20, 560, "Strzałka F_t narysowana w powiększeniu (×3,2) względem F_g.", "start", 11, MUTED)]
+    return svg(660, 574, "".join(b)).replace("<svg ", '<svg data-dual-style="quanta" ', 1)
 
 
 def f_pomiar_wahadla():

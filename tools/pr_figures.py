@@ -64,17 +64,29 @@ def source_plot():
 
 
 def instruments():
-    return svg(460, 254, "".join([
+    body = [
+        # Górna gałąź równoległa: woltomierz V na zaciskach źródła
         line(65, 53, 400, 53), line(65, 53, 65, 220), line(400, 53, 400, 220),
-        line(65, 220, 219, 220), line(241, 220, 400, 220),
-        line(219, 212, 219, 228), line(241, 204, 241, 236),
-        text(210, 249, "−"), text(249, 249, "+"),
-        text(273, 245, "źródło", "start"),
+        f'<text class="q-construct-text" x="232" y="25" text-anchor="middle" font-size="12" fill="{ACC}" font-weight="bold">połączenie równoległe (zaciski źródła)</text>',
+        f'<circle class="q-star-fill" cx="230" cy="53" r="17" fill="{PAPER}" stroke="{ACC}" stroke-width="1.8"/>',
+        f'<text class="q-construct-text" x="230" y="58.5" text-anchor="middle" font-size="14" fill="{ACC}" font-weight="bold">V</text>',
+        # Środkowa gałąź odbiornika: regulowany opornik R + amperomierz A (szeregowo)
         line(65, 143, 400, 143),
-        meter(230, 53, "V"), resistor(160, 143, "R"), meter(310, 143, "A"),
-        line(143, 164, 177, 123, INK, 1.5, arrow=True),
+        f'<rect class="q-fill" x="134" y="134" width="52" height="18" fill="{FILL}" stroke="{INK}" stroke-width="1.5"/>',
+        text(160, 124, "R"),
+        f'<line class="q-accent" x1="143" y1="164" x2="177" y2="123" stroke="{HEAT}" stroke-width="1.6" marker-end="url(#ar)"/>',
+        f'<circle class="q-star-fill" cx="310" cy="143" r="17" fill="{PAPER}" stroke="{HEAT}" stroke-width="1.8"/>',
+        f'<text class="q-accent-text" x="310" y="148.5" text-anchor="middle" font-size="14" fill="{HEAT}" font-weight="bold">A</text>',
+        text(310, 174, "szeregowo", size=11, c="#6A645B"),
+        # Dolna gałąź: źródło rzeczywiste (ramka SEM)
+        line(65, 220, 219, 220), line(241, 220, 400, 220),
+        f'<rect class="q-ghost" x="195" y="196" width="70" height="46" rx="4" fill="none" stroke="{INK}" stroke-width="1.1" stroke-dasharray="4 3"/>',
+        line(219, 212, 219, 228, INK, 2.6), line(241, 204, 241, 236, INK, 1.8),
+        text(210, 254, "−"), text(250, 254, "+"),
+        text(274, 211, "źródło", "start"),
         dot(65, 143), dot(400, 143),
-    ]))
+    ]
+    return svg(460, 268, "".join(body)).replace("<svg ", '<svg data-dual-style="quanta" ', 1)
 
 
 def diode():

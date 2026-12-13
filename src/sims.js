@@ -1438,17 +1438,23 @@ function mountTorqueSim(root) {
 
 function mountInterferenceSim(root) {
   root.innerHTML = `
-    <article class="sim-card">
+    <article class="sim-card sim-ciechanowski">
       <div class="sim-head">
         <div>
-          <p class="sim-kicker">Symulacja · Fale i optyka</p>
-          <h3 class="sim-title">Prążki za dwiema szczelinami</h3>
+          <p class="sim-kicker">Doświadczenie · Fale i optyka</p>
+          <h3 class="sim-title">Prążki za dwiema szczelinami (schemat i ekran)</h3>
         </div>
-        <button type="button" class="quiet sim-play" data-reset>Ustawienia początkowe</button>
+        <div class="sim-head-actions">
+          <div class="sim-mode-switch" role="group" aria-label="Tryb wizualizacji">
+            <button type="button" data-view="anim" aria-pressed="true">Animacja</button>
+            <button type="button" data-view="static" aria-pressed="false">Statyczna</button>
+          </div>
+          <button type="button" class="quiet sim-play" data-action="play">Pauza</button>
+          <button type="button" class="quiet sim-play" data-reset>Ustawienia początkowe</button>
+        </div>
       </div>
       <div class="sim-pane">
-        <div class="sim-pane-head"><strong>Natężenie i obraz na ekranie</strong></div>
-        <canvas class="sim-canvas" role="img" aria-label="Wykres względnego natężenia i jasne prążki na ekranie"></canvas>
+        <canvas class="sim-canvas" role="img" aria-label="Wykres względnego natężenia, schemat dwóch szczelin oraz jasne prążki na ekranie"></canvas>
       </div>
       <div class="sim-controls">
         <label class="sim-range-wrap">
@@ -1474,29 +1480,340 @@ function mountInterferenceSim(root) {
         <div><span>Natężenie <i>I</i> / <i>I</i><sub>max</sub></span><strong class="mono" data-result="light"></strong></div>
         <div><span>Odstęp prążków ≈ <i>Lλ</i> / <i>d</i></span><strong class="mono" data-result="spacing"></strong></div>
       </div>
-      <p class="sim-hint">Dwie wąskie szczeliny są oświetlone zgodnie w fazie. Wykres pomija obwiednię dyfrakcyjną. Zmień rozstaw szczelin i porównaj odległość między maksimami.</p>
+      <p class="sim-hint">Dwie wąskie szczeliny S<sub>1</sub>, S<sub>2</sub> są oświetlone zgodnie w fazie. Barwa fal i prążków odpowiada długości fali <i>λ</i>. Wykres pomija obwiednię dyfrakcyjną — zmień rozstaw szczelin lub długość fali i porównaj różnicę dróg <i>Δr</i> oraz rozstaw maksimów.</p>
     </article>`;
+
   const canvas = root.querySelector("canvas");
   const parameters = [...root.querySelectorAll("[data-param]")];
   const parameterOutputs = [...root.querySelectorAll("[data-value]")];
   const resultOutputs = [...root.querySelectorAll("[data-result]")];
-  const labels = [[0, "nm"], [0, "µm"], [2, "m"], [1, "mm"]];
+  const viewBtns = [...root.querySelectorAll("[data-view]")];
+  const playBtn = root.querySelector('[data-action="play"]');
+  const labels = [[0, "nm"], [0, "\u00B5m"], [2, "m"], [1, "mm"]];
+
+  let viewMode = "anim";
+  let playing = true;
+  let clock = 0;
+  let rafId = 0;
+  let lastTs = null;
+  let stopped = false;
+
+  function syncPlayUI() {
+    viewBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === viewMode)));
+    if (playBtn) {
+      const isAnim = viewMode === "anim";
+      playBtn.disabled = !isAnim;
+      playBtn.setAttribute("aria-pressed", String(isAnim && !playing));
+      playBtn.textContent = playing ? "Pauza" : "Wznów";
+    }
+  }
+
+  function wavelengthRGB(nm) {
+    let r = 0, g = 0, b = 0;
+    if (nm >= 380 && nm < 440) {
+      r = -(nm - 440) / (440 - 380);
+      g = 0;
+      b = 1;
+    } else if (nm < 490) {
+      r = 0;
+      g = (nm - 440) / (490 - 440);
+      b = 1;
+    } else if (nm < 510) {
+      r = 0;
+      g = 1;
+      b = -(nm - 510) / (510 - 490);
+    } else if (nm < 580) {
+      r = (nm - 510) / (580 - 510);
+      g = 1;
+      b = 0;
+    } else if (nm < 645) {
+      r = 1;
+      g = -(nm - 645) / (645 - 580);
+      b = 0;
+    } else {
+      r = 1;
+      g = 0;
+      b = 0;
+    }
+    const factor = nm < 420 ? 0.55 + 0.45 * (nm - 380) / 40 : nm > 660 ? 0.75 + 0.25 * (700 - nm) / 40 : 1;
+    const toC = (v) => Math.round(255 * Math.pow(Math.max(0, v) * factor, 0.85));
+    return [toC(r), toC(g), toC(b)];
+  }
+
+  function drawGeometryPanel(ctx, x0, y0, pw, ph, state, th) {
+    const [rCol, gCol, bCol] = wavelengthRGB(state.waveNm);
+    const waveCol = `rgb(${rCol}, ${gCol}, ${bCol})`;
+    const waveSoft = `rgba(${rCol}, ${gCol}, ${bCol}, ${th.isDark ? 0.28 : 0.24})`;
+
+    ctx.save();
+    ctx.fillStyle = th.inkMuted;
+    ctx.font = "700 11px Segoe UI, system-ui, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("SCHEMAT DWÓCH SZCZELIN I RÓŻNICA DRÓG \u0394r", x0 + 6, y0 + 16);
+
+    const xWaveStart = x0 + 14;
+    const xSlit = x0 + 54;
+    const xScreen = x0 + 145 + ((state.distance - 0.75) / 0.75) * (pw - 175);
+    const topBox = y0 + 30;
+    const botBox = y0 + ph - 26;
+    const midY = (topBox + botBox) * 0.5;
+    const slitSep = 20 + ((state.gapUm - 150) / 300) * 26;
+    const s1y = midY - slitSep * 0.5;
+    const s2y = midY + slitSep * 0.5;
+    const eySpan = botBox - topBox - 16;
+    const py = midY - (state.positionMm / 10) * (eySpan * 0.5);
+
+    // Obszar propagacji fal (przycięty do wnętrza panelu między przesłoną a ekranem)
+    const lambdaPx = 11 + ((state.waveNm - 400) / 300) * 11;
+    const phaseShift = viewMode === "anim" ? (clock * 1.45) % 1 : 0.35;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(xWaveStart, topBox, xScreen - xWaveStart, botBox - topBox);
+    ctx.clip();
+
+    // Fale płaskie przed szczelinami
+    ctx.strokeStyle = waveSoft;
+    ctx.lineWidth = 1.6;
+    for (let x = xSlit - phaseShift * lambdaPx; x >= xWaveStart - lambdaPx; x -= lambdaPx) {
+      ctx.beginPath();
+      ctx.moveTo(x, topBox + 6);
+      ctx.lineTo(x, botBox - 6);
+      ctx.stroke();
+    }
+
+    // Fale kuliste za szczelinami S1 i S2
+    ctx.beginPath();
+    ctx.rect(xSlit, topBox, xScreen - xSlit, botBox - topBox);
+    ctx.clip();
+    const maxR = Math.hypot(xScreen - xSlit, eySpan);
+    ctx.lineWidth = 1.4;
+    for (let rad = phaseShift * lambdaPx; rad <= maxR; rad += lambdaPx) {
+      if (rad < 2) continue;
+      ctx.beginPath();
+      ctx.arc(xSlit, s1y, rad, -Math.PI * 0.48, Math.PI * 0.48);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(xSlit, s2y, rad, -Math.PI * 0.48, Math.PI * 0.48);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Oś główna (przerywana)
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = th.lineSep;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(xWaveStart, midY);
+    ctx.lineTo(xScreen, midY);
+    ctx.stroke();
+    ctx.restore();
+
+    // Przesłona z dwiema szczelinami S1 i S2
+    ctx.strokeStyle = th.inkMain;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(xSlit, topBox); ctx.lineTo(xSlit, s1y - 4);
+    ctx.moveTo(xSlit, s1y + 4); ctx.lineTo(xSlit, s2y - 4);
+    ctx.moveTo(xSlit, s2y + 4); ctx.lineTo(xSlit, botBox);
+    ctx.stroke();
+
+    ctx.fillStyle = th.inkMain;
+    ctx.font = "700 10.5px Segoe UI, system-ui, sans-serif";
+    ctx.textAlign = "right";
+    ctx.fillText("S\u2081", xSlit - 6, s1y + 3);
+    ctx.fillText("S\u2082", xSlit - 6, s2y + 3);
+
+    // Ekran obserwacji po prawej
+    ctx.strokeStyle = th.inkSubtle;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(xScreen, topBox);
+    ctx.lineTo(xScreen, botBox);
+    ctx.stroke();
+
+    // Promienie do punktu pomiaru P(y)
+    ctx.strokeStyle = th.inkMain;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(xSlit, s1y); ctx.lineTo(xScreen, py);
+    ctx.moveTo(xSlit, s2y); ctx.lineTo(xScreen, py);
+    ctx.stroke();
+
+    // Geometryczny odcinek Δr na dłuższym promieniu
+    if (Math.abs(state.positionMm) >= 0.15) {
+      const sNearY = state.positionMm > 0 ? s1y : s2y;
+      const sFarY = state.positionMm > 0 ? s2y : s1y;
+      const vx = xScreen - xSlit;
+      const vy = py - sFarY;
+      const len = Math.hypot(vx, vy);
+      const ux = vx / len;
+      const uy = vy / len;
+      const proj = (sNearY - sFarY) * uy;
+      const qx = xSlit + ux * Math.max(8, proj);
+      const qy = sFarY + uy * Math.max(8, proj);
+
+      ctx.save();
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = th.inkMuted;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(xSlit, sNearY);
+      ctx.lineTo(qx, qy);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.strokeStyle = th.heatCol;
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(xSlit, sFarY);
+      ctx.lineTo(qx, qy);
+      ctx.stroke();
+
+      ctx.fillStyle = th.heatCol;
+      ctx.font = "700 10.5px Segoe UI, system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("\u0394r", xSlit + 6, sFarY + (state.positionMm > 0 ? 13 : -6));
+    }
+
+    // Punkt pomiaru P na ekranie
+    ctx.beginPath();
+    ctx.arc(xScreen, py, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = waveCol;
+    ctx.fill();
+    ctx.strokeStyle = th.surfaceBg;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = th.inkMain;
+    ctx.font = "700 10.5px Segoe UI, system-ui, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("P", xScreen + 6, py + 3.5);
+
+    // Podpis na dole panelu
+    ctx.fillStyle = th.inkMuted;
+    ctx.font = "600 10.5px Segoe UI, system-ui, sans-serif";
+    ctx.textAlign = "left";
+    const statusTxt = state.relI > 0.9 ? "wzmocnienie" : state.relI < 0.1 ? "wygaszenie" : "stan pośredni";
+    ctx.fillText(
+      `\u0394r = ${fmtPl(state.deltaNm, 0)} nm (${fmtPl(state.deltaOverLambda, 2)}\u03BB) · ${statusTxt}`,
+      x0 + 6,
+      y0 + ph - 6
+    );
+    ctx.restore();
+  }
+
+  function drawGraphPanel(ctx, x0, y0, pw, ph, state, th) {
+    const [rCol, gCol, bCol] = wavelengthRGB(state.waveNm);
+    const waveCol = `rgb(${rCol}, ${gCol}, ${bCol})`;
+
+    ctx.save();
+    ctx.fillStyle = th.inkMuted;
+    ctx.font = "700 11px Segoe UI, system-ui, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("NATĘŻENIE I / Imax ORAZ OBRAZ NA EKRANIE", x0 + 6, y0 + 16);
+
+    const left = x0 + 36;
+    const right = x0 + pw - 16;
+    const top = y0 + 32;
+    const base = y0 + ph - 82;
+    const width = right - left;
+    const screenY = base + 30;
+    const screenHeight = 24;
+    const xAt = (yMm) => left + width * ((yMm + 10) / 20);
+    const yAt = (rel) => base - (base - top) * rel;
+
+    drawGrid(ctx, left, top, width, base - top, 4, 2, th.p);
+
+    ctx.font = "10.5px Consolas, monospace";
+    ctx.fillStyle = th.inkMuted;
+    ctx.textAlign = "right";
+    ctx.fillText("1", left - 6, top + 4);
+    ctx.fillText("0", left - 6, base + 4);
+    ctx.textAlign = "center";
+    for (const tick of [-10, -5, 0, 5, 10]) {
+      ctx.fillText(String(tick), xAt(tick), base + 14);
+    }
+    ctx.fillText("y [mm]", (left + right) * 0.5, y0 + ph - 6);
+
+    // Pasek ekranu z barwnymi prążkami od długości fali λ
+    ctx.fillStyle = "#0B121B";
+    ctx.fillRect(left, screenY, width, screenHeight);
+
+    ctx.beginPath();
+    const samples = Math.ceil(width);
+    for (let column = 0; column <= samples; column++) {
+      const fraction = column / samples;
+      const rel = state.intensity(fraction * 20 - 10);
+      const x = left + fraction * width;
+      const y = yAt(rel);
+      if (column === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+      if (column < samples) {
+        const colW = width / samples + 0.5;
+        ctx.fillStyle = `rgba(${rCol}, ${gCol}, ${bCol}, ${(0.95 * rel).toFixed(3)})`;
+        ctx.fillRect(x, screenY, colW, screenHeight);
+        if (rel > 0.72) {
+          ctx.fillStyle = `rgba(255, 255, 255, ${((rel - 0.72) * 1.1).toFixed(3)})`;
+          ctx.fillRect(x, screenY + 4, colW, screenHeight - 8);
+        }
+      }
+    }
+    ctx.strokeStyle = waveCol;
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+
+    // Delikatne wypełnienie pod krzywą
+    ctx.lineTo(right, base);
+    ctx.lineTo(left, base);
+    ctx.closePath();
+    ctx.fillStyle = `rgba(${rCol}, ${gCol}, ${bCol}, ${th.isDark ? 0.14 : 0.10})`;
+    ctx.fill();
+
+    ctx.strokeStyle = th.lineSep;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(left, screenY, width, screenHeight);
+
+    // Sonda w punkcie pomiaru y
+    const selectedX = xAt(state.positionMm);
+    const selectedY = yAt(state.relI);
+    ctx.save();
+    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = th.heatCol;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(selectedX, selectedY);
+    ctx.lineTo(selectedX, screenY + screenHeight);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.beginPath();
+    ctx.arc(selectedX, selectedY, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = th.surfaceBg;
+    ctx.fill();
+    ctx.strokeStyle = th.heatCol;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+  }
 
   function draw() {
-    const [waveNm, gapUm, distance, positionMm] = parameters.map(input => Number(input.value));
+    if (stopped) return;
+    const [waveNm, gapUm, distance, positionMm] = parameters.map((input) => Number(input.value));
     const wave = waveNm * 1e-9;
     const gap = gapUm * 1e-6;
-    const pathDifference = yMm => {
+    const pathDifference = (yMm) => {
       const y = yMm * 1e-3;
-      return gap * y / Math.hypot(distance, y);
+      return (gap * y) / Math.hypot(distance, y);
     };
-    const intensity = yMm => Math.cos(Math.PI * pathDifference(yMm) / wave) ** 2;
+    const intensity = (yMm) => Math.cos((Math.PI * pathDifference(yMm)) / wave) ** 2;
     const delta = pathDifference(positionMm);
+    const relI = intensity(positionMm);
     const values = [
       `${fmtPl(delta * 1e9, 1)} nm`,
       fmtPl(delta / wave, 2),
-      `${fmtPl(100 * intensity(positionMm), 1)}%`,
-      `${fmtPl(1000 * distance * wave / gap, 2)} mm`,
+      `${fmtPl(100 * relI, 1)}%`,
+      `${fmtPl((1000 * distance * wave) / gap, 2)} mm`
     ];
     parameters.forEach((input, index) => {
       const [decimals, unit] = labels[index];
@@ -1504,78 +1821,111 @@ function mountInterferenceSim(root) {
       parameterOutputs[index].textContent = display;
       input.setAttribute("aria-valuetext", display);
     });
-    resultOutputs.forEach((output, index) => { output.textContent = values[index]; });
+    resultOutputs.forEach((output, index) => {
+      output.textContent = values[index];
+    });
 
-    const fitted = fitCanvas(canvas, 215);
+    const isDark = document.documentElement.dataset.theme === "antracyt";
+    const p = simPalette();
+    const th = {
+      isDark,
+      p,
+      surfaceBg: isDark ? "#0D1117" : p.surface,
+      inkMain: isDark ? "#E6EDF3" : p.ink,
+      inkMuted: isDark ? "#9AA4B2" : p.muted,
+      inkSubtle: isDark ? "#6E7681" : p.subtle,
+      heatCol: isDark ? "#F07152" : p.heat,
+      lineSep: isDark ? "rgba(255,255,255,0.14)" : p.borderStrong
+    };
+
+    const rect = canvas.getBoundingClientRect();
+    const stacked = rect.width < 560;
+    const fitted = fitCanvas(canvas, stacked ? 470 : 305);
     if (!fitted) return;
     const { ctx, w, h } = fitted;
-    const p = simPalette();
-    const left = 38, right = w - 24, top = 29, base = 136;
-    const width = right - left;
-    const screenY = 171, screenHeight = 24;
-    const xAt = yMm => left + width * (yMm + 10) / 20;
-    const yAt = relativeIntensity => base - (base - top) * relativeIntensity;
-    ctx.fillStyle = p.surface;
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = th.surfaceBg;
     ctx.fillRect(0, 0, w, h);
-    drawGrid(ctx, left, top, width, base - top, 4, 2, p);
-    ctx.font = "12px sans-serif";
-    ctx.fillStyle = p.ink;
-    ctx.fillText("I / Imax", left, 17);
-    ctx.textAlign = "right";
-    ctx.fillText("1", left - 7, top + 4);
-    ctx.fillText("0", left - 7, base + 4);
-    ctx.textAlign = "center";
-    for (const tick of [-10, -5, 0, 5, 10]) {
-      ctx.fillText(String(tick), xAt(tick), base + 16);
+    ctx.strokeStyle = th.lineSep;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.5, 0.5, w - 1, h - 1);
+
+    const state = {
+      waveNm,
+      gapUm,
+      distance,
+      positionMm,
+      deltaNm: delta * 1e9,
+      deltaOverLambda: delta / wave,
+      relI,
+      intensity
+    };
+
+    if (stacked) {
+      const hTop = h * 0.48;
+      drawGeometryPanel(ctx, 8, 8, w - 16, hTop - 8, state, th);
+      drawGraphPanel(ctx, 8, hTop + 4, w - 16, h - hTop - 12, state, th);
+    } else {
+      const wLeft = w * 0.47;
+      drawGeometryPanel(ctx, 8, 8, wLeft - 10, h - 16, state, th);
+      drawGraphPanel(ctx, wLeft + 4, 8, w - wLeft - 12, h - 16, state, th);
     }
-    ctx.fillText("y [mm]", (left + right) / 2, h - 5);
-    ctx.textAlign = "left";
-    ctx.fillStyle = "#132232";
-    ctx.fillRect(left, screenY, width, screenHeight);
-    ctx.fillStyle = "#fff9e6";
-    ctx.strokeStyle = p.cke;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    const samples = Math.ceil(width);
-    for (let column = 0; column <= samples; column++) {
-      const fraction = column / samples;
-      const relativeIntensity = intensity(fraction * 20 - 10);
-      const x = left + fraction * width;
-      const y = yAt(relativeIntensity);
-      if (column === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-      if (column < samples) {
-        ctx.globalAlpha = relativeIntensity;
-        ctx.fillRect(x, screenY, width / samples + 0.3, screenHeight);
-      }
+  }
+
+  function tick(ts) {
+    if (stopped) return;
+    if (lastTs == null) lastTs = ts;
+    const dt = Math.min((ts - lastTs) / 1000, 0.05);
+    lastTs = ts;
+    if (viewMode === "anim" && playing) {
+      clock += dt;
+      draw();
     }
-    ctx.globalAlpha = 1;
-    ctx.stroke();
-    const selectedX = xAt(positionMm);
-    const selectedY = yAt(intensity(positionMm));
-    ctx.setLineDash([4, 4]);
-    ctx.strokeStyle = p.heat;
-    ctx.beginPath();
-    ctx.moveTo(selectedX, selectedY);
-    ctx.lineTo(selectedX, screenY - 5);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = p.surface;
-    ctx.beginPath();
-    ctx.arc(selectedX, selectedY, 4, 0, 2 * Math.PI);
-    ctx.fill();
-    ctx.stroke();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  viewBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      viewMode = btn.dataset.view;
+      playing = viewMode === "anim";
+      syncPlayUI();
+      draw();
+    });
+  });
+
+  if (playBtn) {
+    playBtn.addEventListener("click", () => {
+      if (viewMode !== "anim") return;
+      playing = !playing;
+      syncPlayUI();
+      draw();
+    });
   }
 
   for (const input of parameters) input.addEventListener("input", draw);
   root.querySelector("[data-reset]").addEventListener("click", () => {
     for (const input of parameters) input.value = input.defaultValue;
+    viewMode = "anim";
+    playing = true;
+    clock = 0;
+    syncPlayUI();
     draw();
   });
+
   const observer = new ResizeObserver(draw);
   observer.observe(canvas);
+  syncPlayUI();
   draw();
-  return { stop: () => observer.disconnect(), redraw: draw };
+  rafId = requestAnimationFrame(tick);
+  return {
+    stop: () => {
+      stopped = true;
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+    },
+    redraw: draw
+  };
 }
 
 function mountLightClockSim(root) {

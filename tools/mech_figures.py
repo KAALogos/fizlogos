@@ -124,12 +124,21 @@ def f_incline():
     s = 80
     ox, oy = 50, 290
     P = lambda x, y: (ox + x * s, oy - y * s)  # noqa: E731
-    b = [polygon([P(0, 0), P(4, 3), P(4, 0)], "#EFEAE0", INK, 1.6)]
+    b = [f'<polygon class="q-fill" points="{P(0,0)[0]:.1f},{P(0,0)[1]:.1f} {P(4,3)[0]:.1f},{P(4,3)[1]:.1f} {P(4,0)[0]:.1f},{P(4,0)[1]:.1f}" fill="#EFEAE0" stroke="{INK}" stroke-width="1.6"/>']
     b.append(arc(*P(0, 0), 46, 0, 36.87))
     b.append(text(P(0, 0)[0] + 58, P(0, 0)[1] - 10, "α", "start", 16, italic=True))
-    S = P(2, 1.5)
-    up = (0.8, 0.6)
-    nrm = (-0.6, 0.8)
+    B_mid = P(2, 1.5)
+    up = (0.8, 0.6)    # w górę wzdłuż zbocza (canvas: dx = +0.8, dy = -0.6)
+    nrm = (-0.6, 0.8)  # normalna na zewnątrz (canvas: dx = -0.6, dy = -0.8)
+    bw, bh = 28.0, 15.0  # połówki szerokości i wysokości klocka w px
+    c_pts = [
+        (B_mid[0] - up[0] * bw, B_mid[1] + up[1] * bw),
+        (B_mid[0] + up[0] * bw, B_mid[1] - up[1] * bw),
+        (B_mid[0] + up[0] * bw + nrm[0] * (2 * bh), B_mid[1] - up[1] * bw - nrm[1] * (2 * bh)),
+        (B_mid[0] - up[0] * bw + nrm[0] * (2 * bh), B_mid[1] + up[1] * bw - nrm[1] * (2 * bh)),
+    ]
+    b.append(f'<polygon class="q-fill" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in c_pts)}" fill="#E1EDF4" stroke="{INK}" stroke-width="1.6"/>')
+    S = (B_mid[0] + nrm[0] * bh, B_mid[1] - nrm[1] * bh)
     k = 15.0
     def pt(vx, vy):
         return (S[0] + vx * k, S[1] - vy * k)
@@ -137,15 +146,24 @@ def f_incline():
     along = pt(-up[0] * 5.886 / 2, -up[1] * 5.886 / 2)
     into = pt(-nrm[0] * 7.848 / 2, -nrm[1] * 7.848 / 2)
     out = pt(nrm[0] * 7.848 / 2, nrm[1] * 7.848 / 2)
-    b += [arrow(*S, *g, RED), arrow(*S, *along, RED, 1.8, "6 4"), arrow(*S, *into, RED, 1.8, "6 4"),
-          line(*along, *g, INK, 1, dash="3 3"), line(*into, *g, INK, 1, dash="3 3"), arrow(*S, *out, GREEN), dot(*S, 4)]
-    b += [text(g[0] - 8, g[1] + 10, "F_g", "end", 15, RED, True), text(along[0] - 6, along[1] + 4, "F_gx", "end", 14, RED, True),
-          text(into[0] + 8, into[1] + 12, "F_gy", "start", 14, RED, True), text(out[0] - 6, out[1] - 4, "F_r", "end", 15, GREEN, True)]
+    b += [
+        f'<line class="q-accent" x1="{S[0]:.1f}" y1="{S[1]:.1f}" x2="{g[0]:.1f}" y2="{g[1]:.1f}" stroke="{RED}" stroke-width="2.4" marker-end="url(#ar)"/>',
+        f'<line class="q-accent" x1="{S[0]:.1f}" y1="{S[1]:.1f}" x2="{along[0]:.1f}" y2="{along[1]:.1f}" stroke="{RED}" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#ar)"/>',
+        f'<line class="q-accent" x1="{S[0]:.1f}" y1="{S[1]:.1f}" x2="{into[0]:.1f}" y2="{into[1]:.1f}" stroke="{RED}" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#ar)"/>',
+        line(*along, *g, INK, 1, dash="3 3"), line(*into, *g, INK, 1, dash="3 3"),
+        arrow(*S, *out, GREEN), dot(*S, 4),
+    ]
+    b += [
+        f'<text class="q-accent-text" x="{g[0] - 8:.1f}" y="{g[1] + 10:.1f}" text-anchor="end" font-size="15" fill="{RED}" font-style="italic" font-weight="bold">F<tspan baseline-shift="sub" font-size="72%">g</tspan></text>',
+        f'<text class="q-accent-text" x="{along[0] - 8:.1f}" y="{along[1] + 2:.1f}" text-anchor="end" font-size="14" fill="{RED}" font-style="italic" font-weight="bold">F<tspan baseline-shift="sub" font-size="72%">gx</tspan></text>',
+        f'<text class="q-accent-text" x="{into[0] + 8:.1f}" y="{into[1] + 12:.1f}" text-anchor="start" font-size="14" fill="{RED}" font-style="italic" font-weight="bold">F<tspan baseline-shift="sub" font-size="72%">gy</tspan></text>',
+        text(out[0] - 6, out[1] - 4, "F_r", "end", 15, GREEN, True),
+    ]
     b += [arrow(S[0] + 120, S[1] - 110, S[0] + 120 - up[0] * 50, S[1] - 110 + up[1] * 50, INK, 1.4),
           arrow(S[0] + 120, S[1] - 110, S[0] + 120 + nrm[0] * 50, S[1] - 110 - nrm[1] * 50, INK, 1.4),
           text(S[0] + 120 - up[0] * 50 - 4, S[1] - 110 + up[1] * 50 + 16, "x", "middle", 14, italic=True),
           text(S[0] + 120 + nrm[0] * 50 - 8, S[1] - 110 - nrm[1] * 50, "y", "end", 14, italic=True)]
-    return svg(420, 320, "".join(b))
+    return svg(440, 325, "".join(b)).replace("<svg ", '<svg data-dual-style="quanta" ', 1)
 
 
 def f_force_time():
