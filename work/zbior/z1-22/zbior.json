@@ -1,0 +1,1973 @@
+[
+  {
+    "id": "z1.1",
+    "zadanie": 1,
+    "podzadanie": 1,
+    "typ": "zamknięte",
+    "wstęp": "Tor kolejki dziecięcej przedstawiono na rysunku poniżej. Fragment między punktami 1 i 3\njest łukiem okręgu o promieniu 1 m i długości 3,14 m. Prostoliniowe odcinki mają taką\ndługość jak łuk. Lokomotywa rusza z punktu 1 (patrz rysunek), z przyspieszeniem stycznym\nm\ndo toru o wartości 1 s2.",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nPo upływie czasu 1 s lokomotywa znajdzie się w punkcie oznaczonym cyfrą",
+    "warianty": [
+      "A. 1.",
+      "B. 2.",
+      "C. 3.",
+      "D. 4."
+    ],
+    "odpowiedź": "B",
+    "wskazówki": "",
+    "rozwiązanie": "Aby określić punkt, w którym znalazła się lokomotywa, należy obliczyć drogę, jaką pokonała\nona w czasie 1 s ruchu. Ponieważ w zadaniu podano wartość przyspieszenia stycznego\ndla tego ciała, zatem korzystamy ze wzoru na drogę w ruchu jednostajnie przyspieszonym bez\nprędkości początkowej.\na · t2\ns = 2 .\n1·12 m\nPo podstawieniu obliczamy: s = 2 = 0,5 m [znak do sprawdzenia]\ns2 ·s2 = m[znak do sprawdzenia]\nDługość półokręgu wynosi 3,14 m.\n[znak do sprawdzenia]\nZatem droga, jaką pokonała lokomotywa w czasie 1 s, stanowi [znak do sprawdzenia] długości łuku.",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\n1.4) wykorzystuje związki pomiędzy położeniem, prędkością\nWymagania szczegółowe\ni przyspieszeniem w ruchu jednostajnym i jednostajnie zmiennym\ndo obliczania parametrów ruchu.",
+    "strony": {
+      "wstęp": [
+        5
+      ],
+      "polecenie": [
+        5
+      ],
+      "odpowiedź": [
+        5
+      ],
+      "rozwiązanie": [
+        5
+      ],
+      "wymagania_2012": [
+        420
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z1_1.png",
+        "strona": 5,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 5 (rozwiązanie w treści).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 5 (treść).",
+      "Znaki wzoru do sprawdzenia, s. 5 (rozwiązanie w treści)."
+    ]
+  },
+  {
+    "id": "z1.2",
+    "zadanie": 1,
+    "podzadanie": 2,
+    "typ": "P-F",
+    "wstęp": "Tor kolejki dziecięcej przedstawiono na rysunku poniżej. Fragment między punktami 1 i 3\njest łukiem okręgu o promieniu 1 m i długości 3,14 m. Prostoliniowe odcinki mają taką\ndługość jak łuk. Lokomotywa rusza z punktu 1 (patrz rysunek), z przyspieszeniem stycznym\nm\ndo toru o wartości 1 s2.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Ponieważ lokomotywa porusza się ruchem jednostajnie przyspieszonym, m wartość przyspieszenia dośrodkowego w punkcie 4 wynosi 1 s2.",
+      "2. Gdyby lokomotywa pokonywała łuk między punktami 1 i 3 ruchem m jednostajnym z prędkością o wartości 2 s , to czas potrzebny na jego pokonanie wyniósłby 1,57 s.",
+      "3. Podczas ruchu lokomotywy po łuku z przyspieszeniem stycznym do toru m o wartości 1 s2 wartość wypadkowej siły działającej na wagonik była stała."
+    ],
+    "odpowiedź": "1. F\n2. P\n3. F",
+    "wskazówki": "",
+    "rozwiązanie": "1. W opisanej sytuacji przyspieszenie dośrodkowe występuje tylko w przypadku ruchu ciała\npo okręgu. W punkcie 4 lokomotywa znajduje się już na linii prostej, zatem wartość\nm\nprzyspieszenia dośrodkowego w tym punkcie będzie wynosić 0 s2.\n2. Długość półokręgu wynosi 3,14 m. Jednocześnie drogę w ruchu jednostajnym możemy\ns 3,14\nobliczyć ze wzoru: s = v·t, skąd t = v = 2 =1,57 m.\n3. Podczas ruchu po okręgu z niezerowym przyspieszeniem stycznym, wartość prędkości\nciała rośnie, a zatem rośnie też wartość przyspieszenia dośrodkowego. Całkowite\nprzyspieszenie zmienia swą wartość w czasie. Z II zasady dynamiki Newtona wiemy,\nF\nże a = m. Jeżeli masa jest stała, a przyspieszenie rośnie, to siła też musi zmienia swą wartość.",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe\n1.14) oblicza parametry ruchu jednostajnego po okręgu.",
+    "strony": {
+      "wstęp": [
+        5
+      ],
+      "polecenie": [
+        5
+      ],
+      "odpowiedź": [
+        6
+      ],
+      "rozwiązanie": [
+        6
+      ],
+      "wymagania_2012": [
+        420
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z1_1.png",
+        "strona": 5,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 5 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 6 (rozwiązanie w treści)."
+    ]
+  },
+  {
+    "id": "z2.1",
+    "zadanie": 2,
+    "podzadanie": 1,
+    "typ": "zamknięte",
+    "wstęp": "Na wykresie przedstawiono zależność wartości prędkości poruszającego się po linii prostej\nsamochodu w funkcji czasu.\nv, m/s\nt, s",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nNa podstawie wykresu można stwierdzić, że samochód poruszał się ruchem:",
+    "warianty": [
+      "A. jednostajnym.",
+      "B. jednostajnie opóźnionym.",
+      "C. jednostajnie przyspieszonym.",
+      "D. niejednostajnie przyspieszonym."
+    ],
+    "odpowiedź": "D",
+    "wskazówki": "",
+    "rozwiązanie": "Ruchem jednostajnym porusza się ciało, gdy wartość prędkości w czasie jest stała. Ruchem\njednostajnie zmiennym porusza się ciało, gdy wartość prędkości jest liniową funkcją czasu.\nRuchem niejednostajnie zmiennym porusza się ciało, gdy wartość prędkości nie jest liniową\nfunkcją czasu. Jeżeli prędkość ciała rośnie nierównomiernie, tzn. w kolejnych odcinkach\nczasu zmienia się o inną wartość, to taki ruch nazywamy niejednostajnie przyspieszonym.",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe\n1.5) rysuje i interpretuje wykresy zależności parametrów ruchu od czasu.",
+    "strony": {
+      "wstęp": [
+        6
+      ],
+      "polecenie": [
+        6
+      ],
+      "odpowiedź": [
+        352
+      ],
+      "rozwiązanie": [
+        6
+      ],
+      "wymagania_2012": [
+        420
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z2_1.png",
+        "strona": 6,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z2.2",
+    "zadanie": 2,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Na wykresie przedstawiono zależność wartości prędkości poruszającego się po linii prostej\nsamochodu w funkcji czasu.\nv, m/s\nt, s",
+    "polecenie": "Oszacuj z nadmiarem wartość drogi pokonanej przez samochód w czasie drugiej\nsekundy jego ruchu.",
+    "warianty": [],
+    "odpowiedź": "s = 2,5 m",
+    "wskazówki": "",
+    "rozwiązanie": "Mając do dyspozycji wykres przedstawiający zależność wartości prędkości ciała od czasu,\ndrogę w dowolnym ruchu można wyznaczyć, obliczając pole powierzchni ograniczone\nkrzywą i osią czasu. Ponieważ w zadaniu pytanie dotyczy drogi pokonanej w ciągu drugiej\nsekundy ruchu, zatem ograniczamy figurę pomiędzy 1 s a 2 s. Jednocześnie, szacując pole\npowierzchni nieznanej figury z nadmiarem, przybliżamy ją do jednej ze znanych figur\npłaskich – w tym przypadku będzie to pole trapezu (zakreskowane na rysunku).\nv, m/s\nt, s\nObliczając pole trapezu, otrzymujemy:\n(a+b)·h [znak do sprawdzenia]1 m\ns = = = 2,5 m [znak do sprawdzenia] s ·s = m[znak do sprawdzenia]\n2 2",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\n1.5) rysuje i interpretuje wykresy zależności parametrów ruchu od czasu;\nWymagania szczegółowe\n12.7) szacuje wartość spodziewanego wyniku obliczeń, krytycznie analizuje\nrealność otrzymanego wyniku.",
+    "strony": {
+      "wstęp": [
+        6
+      ],
+      "polecenie": [
+        7
+      ],
+      "odpowiedź": [
+        352
+      ],
+      "rozwiązanie": [
+        7
+      ],
+      "wymagania_2012": [
+        420
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z2_1.png",
+        "strona": 6,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z2_2_2.png",
+        "strona": 7,
+        "rola": "rozwiązanie"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 7 (rozwiązanie w treści).",
+      "Znaki wzoru do sprawdzenia, s. 7 (rozwiązanie w treści)."
+    ]
+  },
+  {
+    "id": "z2.3",
+    "zadanie": 2,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "Na wykresie przedstawiono zależność wartości prędkości poruszającego się po linii prostej\nsamochodu w funkcji czasu.\nv, m/s\nt, s",
+    "polecenie": "Na rysunku przedstawiono poruszający się samochód oraz wektor jego prędkości chwilowej.\nZaznacz na tym samym rysunku wektory chwilowego przyspieszenia i wypadkowej siły\ndziałającej na to ciało.",
+    "warianty": [],
+    "odpowiedź": "Zobacz rysunek odpowiedzi.",
+    "wskazówki": "Mając do dyspozycji wykres przedstawiający zależność wartości prędkości ciała od czasu\nmożemy odczytać, że wraz z upływem czasu rośnie niejednostajnie wartość prędkości ciała.\nZatem ruch tego ciała określamy jako niejednostajnie przyspieszony. Kierunek i zwrot\nwektora przyspieszenia jest zatem z kierunkiem i zwrotem wektora prędkości. Jednocześnie,\nkorzystając z II zasady dynamiki Newtona, stwierdzamy, że kierunek i zwrot wektora\nwypadkowej siły działającej na ciało jest zgodny z kierunkiem i zwrotem wektora\nprzyspieszenia.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe\n1.8) wyjaśnia ruch ciał na podstawie drugiej zasady dynamiki Newtona.",
+    "strony": {
+      "wstęp": [
+        6
+      ],
+      "polecenie": [
+        7
+      ],
+      "odpowiedź": [
+        352
+      ],
+      "wskazówki i rozwiązania zadań": [
+        201
+      ],
+      "wymagania_2012": [
+        420
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z2_1.png",
+        "strona": 6,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z2_3_2.png",
+        "strona": 7,
+        "rola": "polecenie"
+      },
+      {
+        "plik": "rysunki/z2_3_3.png",
+        "strona": 352,
+        "rola": "odpowiedź"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z3.1",
+    "zadanie": 3,
+    "podzadanie": 1,
+    "typ": "zamknięte",
+    "wstęp": "Dwaj piechurzy rozpoczęli marsz po poziomym prostym odcinku drogi. Na wykresie\nprzedstawiono zależność położenia od czasu dla każdego z nich.\n0 1 2 3 4 5 6 7 t, min",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nWartości prędkości obu piechurów oraz ich prędkości względnej są równe odpowiednio",
+    "warianty": [
+      "| | Piechur I | Piechur II | Prędkość względna |",
+      "| A | m 125 min | m 100 min | m 25 min |",
+      "| B | m 125 min | m 100 min | m 225 min |",
+      "| C | m 100 min | m 125 min | m 25 min |",
+      "| D | m 100 min | m 125 min | m 225 min |"
+    ],
+    "odpowiedź": "D",
+    "wskazówki": "Zwróć uwagę na to, że wykres dotyczy współrzędnej położenia.\nAnaliza wykresu pozwala na stwierdzenie, że obaj piechurzy poruszają się w przeciwne\nstrony, pierwszy z nich oddala się, a drugi zbliża do początku układu współrzędnych, czyli\npunktu x = 0.\n500 m\nWartość prędkości pierwszego piechura jest równa , czyli 100 mmin , a drugiego\n5 min\n500 m\n, czyli 125 mmin .\n4 min\nWartość prędkości względnej jest równa sumie obu prędkości, czyli 225 mmin , ponieważ\nporuszają się w przeciwne strony.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe 1.3) oblicza prędkości względne dla ruchów wzdłuż prostej;\n1.5) […] interpretuje wykresy zależności parametrów ruchu od czasu.",
+    "strony": {
+      "wstęp": [
+        8
+      ],
+      "polecenie": [
+        8
+      ],
+      "odpowiedź": [
+        352
+      ],
+      "wskazówki i rozwiązania zadań": [
+        201
+      ],
+      "wymagania_2012": [
+        420
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z3_1.png",
+        "strona": 8,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 201 (omówienie)."
+    ]
+  },
+  {
+    "id": "z3.2",
+    "zadanie": 3,
+    "podzadanie": 2,
+    "typ": "P-F",
+    "wstęp": "Dwaj piechurzy rozpoczęli marsz po poziomym prostym odcinku drogi. Na wykresie\nprzedstawiono zależność położenia od czasu dla każdego z nich.\n0 1 2 3 4 5 6 7 t, min",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Obaj piechurzy byli w ruchu jednocześnie przez 3 minuty marszu.",
+      "2. Piechur I minął piechura II po upływie około 90 s od momentu wyruszenia piechura I.",
+      "3. Piechur II w drugiej minucie swojego ruchu przeszedł nieco ponad 200 m."
+    ],
+    "odpowiedź": "1. P\n2. P\n3. F",
+    "wskazówki": "1. Ruch pierwszego piechura zaczął się po upływie pierwszej minuty, a drugiego piechura\nzakończył się w końcu czwartej minuty ruchu. Obaj byli więc w ruchu jednocześnie przez\n3 minuty.\n2. Od momentu wyruszenia I piechura do spotkania (przecięcie linii na wykresie) upłynęło\nokoło 1,5 minuty, czyli ok. 90 s.\n3. Druga minuta ruchu to przedział na osi czasu pomiędzy liczbami 1 i 2, czyli jedna minuta.\nJeśli odczytamy na wykresie przebytą w tym czasie drogę, to okaże się, że jest ona mniejsza\nniż 200 m (wynosi ok. 130 m).",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe\n1.5) rysuje i interpretuje wykresy zależności parametrów ruchu od czasu.",
+    "strony": {
+      "wstęp": [
+        8
+      ],
+      "polecenie": [
+        8
+      ],
+      "odpowiedź": [
+        352
+      ],
+      "wskazówki i rozwiązania zadań": [
+        201
+      ],
+      "wymagania_2012": [
+        421
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z3_1.png",
+        "strona": 8,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z4.1",
+    "zadanie": 4,
+    "podzadanie": 1,
+    "typ": "zamknięte",
+    "wstęp": "Trzy jednakowe kuchenne elektroniczne wagi o masie 250 g każda, służące\ndo odmierzania mas produktów spożywczych, ustawiono jedna na drugiej,\na na górnej szalce wagi postawiono kubek o masie 150 g. Całość znajduje się\nna poziomym blacie stołu (patrz rysunek).",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nWskazania wag oznaczonych cyframi 1, 2 i 3 wynoszą odpowiednio",
+    "warianty": [
+      "| | Waga nr 1 | Waga nr 2 | Waga nr 3 |",
+      "| A | 150 g | 250 g | 250 g |",
+      "| B | 150 g | 400 g | 650 g |",
+      "| C | 400 g | 650 g | 750 g |",
+      "| D | 400 g | 650 g | 900 g |"
+    ],
+    "odpowiedź": "B",
+    "wskazówki": "Analiza rysunku pozwala zauważyć, że waga nr 1 wskazuje tylko masę kubka, czyli 150 g.\nNa szalce drugiej wagi stoi pierwsza waga z kubkiem. Ich łączna masa jest równa:\n150 g + 250 g = 400 g. I takie też jest wskazanie wagi nr 2.\nNa szalce trzeciej wagi postawiono dwie wagi, w tym jedną z kubkiem. Wskazanie wagi nr 3\njest więc równe: 150 g + 250 g + 250 g = 650 g.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\nG 1.10) opisuje wzajemne oddziaływanie ciał, posługując się trzecią zasadą\nWymagania szczegółowe\ndynamiki Newtona;\n1.13) składa i rozkłada siły działające wzdłuż prostych nierównoległych.",
+    "strony": {
+      "polecenie": [
+        8,
+        9
+      ],
+      "odpowiedź": [
+        352
+      ],
+      "wskazówki i rozwiązania zadań": [
+        201
+      ],
+      "wymagania_2012": [
+        421
+      ],
+      "wstęp": [
+        8,
+        9
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z4_1.png",
+        "strona": 8,
+        "rola": "polecenie"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z5.1",
+    "zadanie": 5,
+    "podzadanie": 1,
+    "typ": "zamknięte",
+    "wstęp": "Lokomotywa, jadąc ze stałą prędkością, ciągnie kilka przyczepionych do niej wagonów.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nWartość siły oddziaływania w połączeniu między sąsiednimi wagonami jest",
+    "warianty": [
+      "| Stwierdzenie | | ponieważ | Uzasadnienie | |",
+      "| 1. | tym większa, im dane połączenie znajduje się bliżej lokomotywy, | | A | tym większą wartość ma całkowita siła oporu działająca na wagony znajdujące się przed nim. |",
+      "| 2. | jednakowa we wszystkich połączeniach, | | B | każdy wagon porusza się ze stałą prędkością, co oznacza, że wartości sił oddziaływania z sąsiednimi wagonami muszą być równe. |",
+      "| 3. | tym mniejsza, im dane połączenie znajduje się bliżej lokomotywy, | | C | tym większą wartość ma całkowita siła oporu działająca na wagony znajdujące się za nim. |"
+    ],
+    "odpowiedź": "1. C",
+    "wskazówki": "Rozważmy dla przykładu jadącą ze stałą prędkością lokomotywę ciągnącą 3 wagony. Opisaną\nsytuację przedstawiono na uproszczonym rysunku.\nPrzyjęto takie oznaczenia, że wektory wszystkich sił zwróconych zgodnie ze zwrotem\nprędkości pociągu mają znaki dodatnie, natomiast wektory wszystkich sił zwróconych\nprzeciwnie niż zwrot prędkości pociągu mają znaki ujemne. Siłę ciągu lokomotywy\n→\noznaczono przez F c .\n→ → →\nNa lokomotywę działa siła oporu − F op 0 , na 1. wagon − F op1, na 2. wagon − F op 2 , a na\n→\n3. − F op 3 . Odpowiednio oznaczono także siły oddziaływania między sąsiednimi wagonami,\n→\nnp. siłę oddziaływania między 1., a 2. wagonem − F12 (siła działająca na 1. wagon) oraz\n→\nF12 (siła działająca na 2. wagon). Analogicznie oznaczono siły oddziaływania w\npozostałych połączeniach.\nWartości wyżej wymienionych sił oznaczmy tymi samymi symbolami bez wektorów, a więc:\nF , F , F , F , F , F , F , F .\nop 0 op 1 op 2 op 3 01 12 23 c\nPociąg porusza się ze stałą prędkością, więc wypadkowa siła działająca na każdy wagon musi\nbyć równa 0. Oznacza to, że na przykład dla 2. wagonu zachodzi równość: F = F + F .\n12 op 2 23\nJak widać, wartość siły oddziaływania z wagonem znajdującym się bliżej lokomotywy jest\nwiększa niż wartość siły oddziaływania z wagonem znajdującym się dalej od lokomotywy\n(stwierdzenie 1).\nJak już zostało wspomniane, wypadkowa siła działająca na każdy wagon jest równa 0, a więc\nzachodzą następujące równości:\ndla 3. wagonu F = F ,\n23 op 3\ndla 2. wagonu F = F + F , co po uwzględnieniu, że F = F można zapisać\n12 op 2 23 23 op 3\nF = F + F ,\n12 op 2 op 3\ndla 1. wagonu F = F + F , co po uwzględnieniu, że F = F + F można zapisać\n01 12 op 1 12 op 2 op 3\nF = F + F + F .\n01 op 1 op 2 op 3\nAnalogiczne rozważania można przeprowadzić dla dowolnej liczby wagonów. Jak widać,\nwartość siły oddziaływania między wagonami w danym połączeniu jest równa sumie wartości\nsił oporu działających na wagony znajdujące się za nim (uzasadnienie C).",
+    "rozwiązanie": "",
+    "wymagania_2012": "G III. Wskazywanie w otaczającej rzeczywistości przykładów zjawisk\nWymagania ogólne\nopisywanych za pomocą poznanych praw i zależności fizycznych.\nUczeń:\nG 1.3) podaje przykłady sił i rozpoznaje je w różnych sytuacjach\npraktycznych;\nWymagania szczegółowe G 1.4) opisuje zachowanie się ciał na podstawie pierwszej zasady dynamiki\nNewtona;\nG 1.10) opisuje wzajemne oddziaływanie ciał, posługując się trzecią zasadą\ndynamiki Newtona.",
+    "strony": {
+      "polecenie": [
+        9
+      ],
+      "odpowiedź": [
+        352
+      ],
+      "wskazówki i rozwiązania zadań": [
+        201,
+        202
+      ],
+      "wymagania_2012": [
+        421
+      ],
+      "wstęp": [
+        9
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z5_1.png",
+        "strona": 202,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z6.1",
+    "zadanie": 6,
+    "podzadanie": 1,
+    "typ": "rysunek",
+    "wstęp": "Na zakończenie sezonu narciarskiego odbywały się nietypowe zawody narciarskie. Zawody\npolegały na przejechaniu na nartach przez zbiornik z wodą. Rozpędzony narciarz wjeżdżał\nna powierzchnię wody, a następnie ślizgając się po jej powierzchni docierał do drugiego\nbrzegu (patrz rysunek). Podczas jazdy po wodzie zmniejszała się wartość prędkości narciarza.\nMasa narciarza razem z nartami wynosi 90 kg. Odległość między brzegami zbiornika z wodą",
+    "polecenie": "Na rysunku dorysuj i oznacz wektory sił działających na narciarza jadącego\npo powierzchni wody. Zaznacz siłę wypadkową.",
+    "warianty": [],
+    "odpowiedź": "Zobacz rysunek odpowiedzi.",
+    "wskazówki": "→ →\nW kierunku pionowym na narciarza działają dwie siły: siła ciężkości Q oraz siła R ,\npojawiająca się w wyniku ślizgania się nart po powierzchni wody. Siły te równoważą się.\n→\nW kierunku poziomym działa siła oporu ruchu F . Powoduje ona ruch opóźniony.\nop",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe 1.8) wyjaśnia ruch ciał na podstawie drugiej zasady dynamiki Newtona;\n1.9) stosuje trzecią zasadę dynamiki Newtona do opisu zachowania się ciał.",
+    "strony": {
+      "wstęp": [
+        9
+      ],
+      "polecenie": [
+        9
+      ],
+      "odpowiedź": [
+        352
+      ],
+      "wskazówki i rozwiązania zadań": [
+        202
+      ],
+      "wymagania_2012": [
+        421
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z6_1.png",
+        "strona": 9,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z6_1_2.png",
+        "strona": 352,
+        "rola": "odpowiedź"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z6.2",
+    "zadanie": 6,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Na zakończenie sezonu narciarskiego odbywały się nietypowe zawody narciarskie. Zawody\npolegały na przejechaniu na nartach przez zbiornik z wodą. Rozpędzony narciarz wjeżdżał\nna powierzchnię wody, a następnie ślizgając się po jej powierzchni docierał do drugiego\nbrzegu (patrz rysunek). Podczas jazdy po wodzie zmniejszała się wartość prędkości narciarza.\nMasa narciarza razem z nartami wynosi 90 kg. Odległość między brzegami zbiornika z wodą",
+    "polecenie": "m\nNarciarz tuż przed wjechaniem do wody poruszał się z prędkością o wartości 18 ,\ns\nm\na tuż po wyjechaniu z wody 12 .\ns\nOblicz wartość średniej siły oporu ruchu narciarza podczas jazdy po powierzchni wody.\nNależy założyć, że wartość tej siły była stała.",
+    "warianty": [],
+    "odpowiedź": "Wartość siły oporu ruchu wynosi Fh = 405 N.",
+    "wskazówki": "Należy zauważyć, że wypadkowa siła działająca na narciarza podczas jazdy po powierzchni\nwody powoduje zmianę jego energii kinetycznej: W = ∆E .\nh k\nPodstawiając do tego równania wzory na pracę siły hamującej oraz zmianę energii\n1 2 2\no\nkinetycznej narciarza: W = F ⋅ s ⋅ cos 180 = −F ⋅ s ∆Ek = m (v − v ),\nh h h 2 1\n2\n1 2 2\notrzymamy: − Fh ⋅ s = m (v − v ).\n2 1\n2\nPrzekształcając powyższe wyrażenie, uzyskamy:\n2\nm [znak do sprawdzenia]kg m [znak do sprawdzenia]\n2 2\nFh = s (v − v ) ⋅ = N .\n1 2 [znak do sprawdzenia] 2 [znak do sprawdzenia]\n2⋅ m s\n90 2 2\nObliczenie wartości siły oporu ruchu: Fh = (18 −12 ) N = 405 N .\n2 ⋅ 20",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\n1.8) wyjaśnia ruch ciał na podstawie drugiej zasady dynamiki Newtona;\nWymagania szczegółowe\n3.3) wykorzystuje zasadę zachowania energii mechanicznej do obliczania\nparametrów ruchu.",
+    "strony": {
+      "wstęp": [
+        9
+      ],
+      "polecenie": [
+        9,
+        10
+      ],
+      "odpowiedź": [
+        352
+      ],
+      "wskazówki i rozwiązania zadań": [
+        203
+      ],
+      "wymagania_2012": [
+        421
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z6_1.png",
+        "strona": 9,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 203 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 9 (treść).",
+      "Znaki wzoru do sprawdzenia, s. 203 (omówienie)."
+    ]
+  },
+  {
+    "id": "z7.1",
+    "zadanie": 7,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Pasażer jadącego pociągu zaobserwował przez okno, że słupki rozmieszczone co 200 m\npo jednej ze stron linii kolejowej mija dokładnie co 5 s. Zmierzył także, że jadącemu\nw przeciwnym kierunku pociągowi o długości 220 m złożonemu z lokomotywy oraz\n8 wagonów przejazd obok okna, przez które patrzył, zajęło 4 s.",
+    "polecenie": "Oblicz wartości prędkości obu pociągów, zakładając, że poruszały się ruchem\njednostajnym. Wyniki wyraź w kilometrach na godzinę.",
+    "warianty": [],
+    "odpowiedź": "km\nv 144 (wartość prędkości pociągu, w którym jechał obserwator)\n0 =\nh\nkm\nv 54 (wartość prędkości mijanego pociągu).\n1 =\nh",
+    "wskazówki": "s m km\n0\nWartość prędkości pociągu, w którym jechał pasażer, była równa: v = t = 40 = 144 ,\n0\ns h\n0\ngdzie: s 200 m odległość między słupkami, t 5 s odstęp czasowy między mijaniem\n0 = 0 =\nkolejnych słupków.\nl m km\nWartość prędkości względnej obu pociągów wynosiła: v = t = 55 = 198 ,\nw\ns h\n1\ngdzie: l = 220 m długość mijanego pociągu, t 4 s czas przejazdu drugiego pociągu obok\n1 =\nokna, przez które patrzył obserwator. Wartość prędkości mijanego pociągu była natomiast\nrówna:\nm km\nv = v − v = 15 = 54 .\n1 w 0\ns h",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\n1.3) oblicza prędkości względne dla ruchów wzdłuż prostej;\n1.4) wykorzystuje związki pomiędzy położeniem, prędkością […] w ruchu\nWymagania szczegółowe jednostajnym […] do obliczania parametrów ruchu;\n12.1) przedstawia jednostki wielkości fizycznych wymienionych\nw podstawie programowej, opisuje ich związki z jednostkami\npodstawowymi.",
+    "strony": {
+      "polecenie": [
+        10
+      ],
+      "odpowiedź": [
+        352
+      ],
+      "wskazówki i rozwiązania zadań": [
+        203
+      ],
+      "wymagania_2012": [
+        421
+      ],
+      "wstęp": [
+        10
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 203 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 352 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z8.1",
+    "zadanie": 8,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Pasażer pociągu wiózł akwarium o następujących wymiarach wewnętrznych: długość 40 cm,\nszerokość 25 cm, wysokość 25 cm. Akwarium to zostało wypełnione wodą do wysokości\n20 cm i nie było zakryte od góry. Umieszczono je poziomo, a jego najdłuższa krawędź była\nrównoległa do kierunku jazdy. Opisaną sytuację przedstawiono w przekroju poprzecznym\nna uproszczonym rysunku.\nkierunek ruchu pociągu",
+    "polecenie": "Oblicz maksymalną wartość opóźnienia pociągu podczas hamowania, przy którym woda\nw całości pozostanie w akwarium.",
+    "warianty": [],
+    "odpowiedź": "m m\na = 0,25 ⋅ g ≈ 2,45 ≈ 2,5\n2 2\ns s",
+    "wskazówki": "Podczas hamowania powierzchnia wody jest nachylona pod pewnym kątem α w stosunku\ndo poziomu. Sytuację taką pokazano w przekroju poprzecznym na rysunku 1.\nkierunek ruchu pociągu\nRysunek 1\nMożemy przyjąć następujące oznaczenia sił działających na element masy wody ∆m\n→\nznajdujący się na powierzchni: siła ciężkości F (jej wartość jest równa F = ∆m ⋅ g ),\nc c\n→\nskładowa siły ciężkości leżąca w płaszczyźnie rysunku równoległa do powierzchni wody F\nc II\n→\n(jej wartość jest równa F = F ⋅ sin α = ∆m ⋅ g ⋅ sinα ), siła bezwładności F (jej wartość\nc II c b\njest równa F = ∆m ⋅ a ), składowa siły bezwładności leżąca w płaszczyźnie rysunku\nb\n→\nrównoległa do powierzchni wody F (jej wartość jest równa F = F ⋅ cos α = ∆m ⋅ a ⋅ cosα ),\nb II b II b\ngdzie g jest wartością przyspieszenia ziemskiego, natomiast a – wartością opóźnienia pociągu\npodczas hamowania. Zachodzi równość: F = F ,\nc II b II\nzatem ∆m ⋅ g ⋅ sinα = ∆m ⋅ a ⋅ cosα,\nstąd g ⋅ sinα = a ⋅ cosα,\nsin α a\na więc tg α = = .\ncos α g\nJak można zobaczyć na rysunku 2, maksymalny kąt α nachylenia lustra wody w stosunku\ndo poziomu, przy którym woda w całości pozostanie w akwarium, spełnia relację:\n5 cm 10 cm\na\nTak więc = tg α = 0,25 , a zatem maksymalna wartość opóźnienia pociągu podczas\ng\nhamowania, przy którym woda w całości pozostanie w akwarium, jest równa:\nm m\na = 0,25⋅ g ≈ 2,45 2,5 .\n2 ≈ 2\ns s",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nG 1.9) posługuje się pojęciem siły ciężkości;\n1.11) wyjaśnia różnice między opisem ruchu ciał w układach inercjalnych\nWymagania szczegółowe\ni nieinercjalnych, posługuje się siłami bezwładności do opisu ruchu\nw układzie nieinercjalnym;\n1.13) składa i rozkłada siły działające wzdłuż prostych nierównoległych.",
+    "strony": {
+      "polecenie": [
+        10
+      ],
+      "odpowiedź": [
+        353
+      ],
+      "wskazówki i rozwiązania zadań": [
+        203,
+        204
+      ],
+      "wymagania_2012": [
+        422
+      ],
+      "wstęp": [
+        10
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z8_1.png",
+        "strona": 10,
+        "rola": "polecenie"
+      },
+      {
+        "plik": "rysunki/z8_1_2.png",
+        "strona": 203,
+        "rola": "wskazówki i rozwiązania zadań"
+      },
+      {
+        "plik": "rysunki/z8_1_3.png",
+        "strona": 204,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 204 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 353 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z9.1",
+    "zadanie": 9,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Wyrzutnię służącą do badania rzutu poziomego tworzy sprężyna o stałej sprężystości\n[znak do sprawdzenia]\n[znak do sprawdzenia] [znak do sprawdzenia] 200 [znak do sprawdzenia] miotająca kulkę o masie [znak do sprawdzenia] [znak do sprawdzenia] 10 g. Po zwolnieniu ściśniętej o [znak do sprawdzenia] [znak do sprawdzenia] 4 cm sprężyny\nkulka została wyrzucona poziomo. Upadając na podłoże z pianki, wydrążyła kanał (patrz\nrysunek), który pozwolił zmierzyć kąt, jaki w chwili upadku tworzył z kierunkiem pionowym\nwektor prędkości kulki. Kąt ten był równy [znak do sprawdzenia]60°. W czasie lotu pocisku pomiń opory\nruchu.\nwyrzutnia",
+    "polecenie": "Oblicz wartość prędkości, z jaką wystrzelona została kulka.",
+    "warianty": [],
+    "odpowiedź": "[znak do sprawdzenia]5,66 m\ns",
+    "wskazówki": "Energia zgromadzona w ściśniętej sprężynie zostanie przekazana kulce i zamieniona na jej\nenergię kinetyczną. Skorzystaj z zasady zachowania energii i oblicz wartość prędkości kulki.\n:›2 [znak do sprawdzenia]:;\n/\n[znak do sprawdzenia] · [znak do sprawdzenia]/ [znak do sprawdzenia] [znak do sprawdzenia] · [znak do sprawdzenia]\n2 2\n¡ ¢£·—\n[znak do sprawdzenia] [znak do sprawdzenia] };1·ž> [znak do sprawdzenia] }/[znak do sprawdzenia]·[znak do sprawdzenia],[znak do sprawdzenia]> —·[znak do sprawdzenia]> ˜> .[znak do sprawdzenia] [znak do sprawdzenia]\n[znak do sprawdzenia] √32 [znak do sprawdzenia] 5,66 Ÿ [znak do sprawdzenia] }[znak do sprawdzenia]>\n[znak do sprawdzenia],[znak do sprawdzenia] Dp [znak do sprawdzenia] Dp [znak do sprawdzenia]> [znak do sprawdzenia] [znak do sprawdzenia] ¤",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Wykorzystanie wielkości fizycznych do opisu poznanych zjawisk lub\nrozwiązania prostych zadań obliczeniowych.\nWymagania ogólne\nIII. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\ntabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe 6.2) oblicza energię potencjalną sprężystości;\n3.5) stosuje zasadę zachowania energii […].",
+    "strony": {
+      "wstęp": [
+        10
+      ],
+      "polecenie": [
+        11
+      ],
+      "odpowiedź": [
+        353
+      ],
+      "wskazówki i rozwiązania zadań": [
+        204
+      ],
+      "wymagania_2012": [
+        422
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z9_1.png",
+        "strona": 10,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 204 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 10 (treść).",
+      "Znaki wzoru do sprawdzenia, s. 204 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 353 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z9.2",
+    "zadanie": 9,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Wyrzutnię służącą do badania rzutu poziomego tworzy sprężyna o stałej sprężystości\n[znak do sprawdzenia]\n[znak do sprawdzenia] [znak do sprawdzenia] 200 [znak do sprawdzenia] miotająca kulkę o masie [znak do sprawdzenia] [znak do sprawdzenia] 10 g. Po zwolnieniu ściśniętej o [znak do sprawdzenia] [znak do sprawdzenia] 4 cm sprężyny\nkulka została wyrzucona poziomo. Upadając na podłoże z pianki, wydrążyła kanał (patrz\nrysunek), który pozwolił zmierzyć kąt, jaki w chwili upadku tworzył z kierunkiem pionowym\nwektor prędkości kulki. Kąt ten był równy [znak do sprawdzenia]60°. W czasie lotu pocisku pomiń opory\nruchu.\nwyrzutnia",
+    "polecenie": "[znak do sprawdzenia]\nPrzyjmij, że kulka wystrzelona została z prędkością o wartości [znak do sprawdzenia] [znak do sprawdzenia] 5,66 [znak do sprawdzenia] .\nWykaż, że czas lotu kulki wynosi [znak do sprawdzenia] [znak do sprawdzenia] ! \".",
+    "warianty": [],
+    "odpowiedź": "z¦ ] z · ¦ · tg α [znak do sprawdzenia]\n[znak do sprawdzenia]\ns\n¦ [znak do sprawdzenia] [znak do sprawdzenia] ms · sm/ [znak do sprawdzenia] s¤\nm\nz · tg α Ÿ\ns/\n5,66\n¦ [znak do sprawdzenia]\n10 · 1,732 [znak do sprawdzenia]0,327 s\n¦ ª 1\n3 s",
+    "wskazówki": "Wykorzystaj informację o kącie, jaki z kierunkiem pionowym tworzy w chwili upadku wektor\nprędkości kulki [znak do sprawdzenia]60°. Ponieważ pomijamy opory ruchu, jedyną działającą na nią w trakcie\nlotu siłą jest siła grawitacji.\nRozpatrzmy osobno ruch kulki w kierunku poziomym i pionowym.\nW kierunku poziomym nie działa na nią żadna siła, zgodnie z I zasadą dynamiki kulka\nporusza się ruchem jednostajnym prostoliniowym. W chwili upadku wartość składowej\npoziomej jej prędkości jest równa [znak do sprawdzenia].\nW kierunku pionowym kulka porusza się ruchem jednostajnie przyspieszonym\nz przyspieszeniem ziemskim (spada swobodnie). W chwili upadku składowa pionowa jej\nprędkości osiągnie wartość [znak do sprawdzenia]¥ [znak do sprawdzenia]z · ¦\n[znak do sprawdzenia]¥ [znak do sprawdzenia]z¦\n¨P\nTangens kąta pomiędzy tymi wektorami jest równy: tg α [znak do sprawdzenia] G© ] z · ¦ · tg α [znak do sprawdzenia] [znak do sprawdzenia],\nstąd:\nm\n[znak do sprawdzenia]\ns\n¦ [znak do sprawdzenia] [znak do sprawdzenia] ms · sm/ [znak do sprawdzenia] s¤\nm\nz · tgα Ÿ\ns/\n5,66\n¦ [znak do sprawdzenia]\n10 · 1,732 [znak do sprawdzenia] 0,327 ª 13 s",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Wykorzystanie wielkości fizycznych do opisu poznanych zjawisk lub\nrozwiązania prostych zadań obliczeniowych.\nWymagania ogólne\nIII. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\ntabel, wykresów, schematów i rysunków.\nUczeń:\n1.4) wykorzystuje związki pomiędzy położeniem, prędkością\ni przyspieszeniem w ruchu jednostajnym i jednostajnie zmiennym\nWymagania szczegółowe\ndo obliczania parametrów ruchu;\n1.15) analizuje ruch ciał w dwóch wymiarach na przykładzie rzutu\npoziomego.",
+    "strony": {
+      "wstęp": [
+        10
+      ],
+      "polecenie": [
+        11
+      ],
+      "odpowiedź": [
+        353
+      ],
+      "wskazówki i rozwiązania zadań": [
+        204,
+        205
+      ],
+      "wymagania_2012": [
+        422
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z9_1.png",
+        "strona": 10,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z9_2_2.png",
+        "strona": 353,
+        "rola": "odpowiedź"
+      },
+      {
+        "plik": "rysunki/z9_2_3.png",
+        "strona": 205,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 11 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 205 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 353 (odpowiedź).",
+      "Znaki wzoru do sprawdzenia, s. 10 (treść).",
+      "Znaki wzoru do sprawdzenia, s. 11 (treść).",
+      "Znaki wzoru do sprawdzenia, s. 204 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 205 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 353 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z9.3",
+    "zadanie": 9,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "Wyrzutnię służącą do badania rzutu poziomego tworzy sprężyna o stałej sprężystości\n[znak do sprawdzenia]\n[znak do sprawdzenia] [znak do sprawdzenia] 200 [znak do sprawdzenia] miotająca kulkę o masie [znak do sprawdzenia] [znak do sprawdzenia] 10 g. Po zwolnieniu ściśniętej o [znak do sprawdzenia] [znak do sprawdzenia] 4 cm sprężyny\nkulka została wyrzucona poziomo. Upadając na podłoże z pianki, wydrążyła kanał (patrz\nrysunek), który pozwolił zmierzyć kąt, jaki w chwili upadku tworzył z kierunkiem pionowym\nwektor prędkości kulki. Kąt ten był równy [znak do sprawdzenia]60°. W czasie lotu pocisku pomiń opory\nruchu.\nwyrzutnia",
+    "polecenie": "Oblicz wartość prędkości, z jaką kulka uderzyła w piankę, wykorzystując jedynie\n)\nznajomość kąta $ [znak do sprawdzenia]%&° i prędkości początkowej kulki '& [znak do sprawdzenia](, %%\n\" .\n→",
+    "warianty": [],
+    "odpowiedź": "[znak do sprawdzenia]r [znak do sprawdzenia]6,54 m\ns",
+    "wskazówki": "Sporządź pomocniczy rysunek ilustrujący opisaną w treści zadania sytuację.\n[znak do sprawdzenia]WWWW¥X [znak do sprawdzenia] zX¦\nSkorzystaj z zależności:\n¨P ¨P\nsin α [znak do sprawdzenia]\n¨« ] [znak do sprawdzenia]r [znak do sprawdzenia] [znak do sprawdzenia]89 ¬\n[znak do sprawdzenia]r [znak do sprawdzenia]5,66\n0,866 [znak do sprawdzenia]6,54 m\ns",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Wykorzystanie wielkości fizycznych do opisu poznanych zjawisk lub\nrozwiązania prostych zadań obliczeniowych.\nWymagania ogólne\nIII. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\ntabel, wykresów, schematów i rysunków.\nUczeń:\n1.4) wykorzystuje związki pomiędzy położeniem, prędkością\ni przyspieszeniem w ruchu jednostajnym i jednostajnie zmiennym\nWymagania szczegółowe\ndo obliczania parametrów ruchu;\n1.15) analizuje ruch ciał w dwóch wymiarach na przykładzie rzutu\npoziomego.",
+    "strony": {
+      "wstęp": [
+        10
+      ],
+      "polecenie": [
+        11
+      ],
+      "odpowiedź": [
+        353
+      ],
+      "wskazówki i rozwiązania zadań": [
+        205
+      ],
+      "wymagania_2012": [
+        422
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z9_1.png",
+        "strona": 10,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z9_3_2.png",
+        "strona": 205,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 11 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 205 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 10 (treść).",
+      "Znaki wzoru do sprawdzenia, s. 11 (treść).",
+      "Znaki wzoru do sprawdzenia, s. 205 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 353 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z10.1",
+    "zadanie": 10,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "W wysokiej wieży zamku księcia Arnolda zamknięta\nzostała księżniczka Eliza. Pewnego dnia udało się jej\nzdobyć plany zamku, dzięki którym możliwa była jej\nucieczka. Plany umieściła wewnątrz kapsułki, którą\nzamierzała rzucić w taki sposób, aby wylądowała\nu stóp ukochanego rycerza Rolanda. Roland znajduje\nsię po drugiej stronie fosy, w odległości 15 m\nod wieży. W chwili wyrzutu kapsułka znajduje się\nna wysokości 20 m (patrz rysunek). Zakładamy,\nże podczas lotu na kapsułkę nie działają siły oporu\npowietrza, a kierunek początkowy prędkości kapsułki\nbył poziomy.",
+    "polecenie": "Oblicz wartość prędkości, z jaką księżniczka Eliza powinna wyrzucić kapsułkę,\naby ta upadła u stóp Rolanda.",
+    "warianty": [],
+    "odpowiedź": "m\nWartość prędkości początkowej: v = 7,5 .\ns",
+    "wskazówki": "W kierunku poziomym ruch jest jednostajny, bo na kapsułkę w tym kierunku nie działają siły.\nRównanie drogi w kierunku poziomym: s = v ⋅ t .\nW kierunku pionowym na kapsułkę działa siła ciężkości, pod wpływem której porusza się ona\nruchem jednostajnie przyspieszonym bez prędkości początkowej. Równanie drogi w kierunku\n1 2\npionowym: h = ⋅ g ⋅ t .\n2\nZ ostatniego równania należy wyznaczyć czasu lotu kapsułki:\nZ równania drogi w kierunku poziomym należy wyznaczyć wartość prędkości początkowej:\ns\nv = =\nt\nPo podstawieniu danych do wzoru otrzymujemy:\nm\nv = 15 .\ns",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\nWymagania szczegółowe 1.15) analizuje ruch ciał w dwóch wymiarach na przykładzie rzutu\npoziomego.",
+    "strony": {
+      "wstęp": [
+        11
+      ],
+      "polecenie": [
+        11
+      ],
+      "odpowiedź": [
+        353
+      ],
+      "wskazówki i rozwiązania zadań": [
+        205,
+        206
+      ],
+      "wymagania_2012": [
+        422
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z10_1.png",
+        "strona": 11,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z10_1_2.png",
+        "strona": 205,
+        "rola": "wskazówki i rozwiązania zadań"
+      },
+      {
+        "plik": "rysunki/z10_1_3.png",
+        "strona": 206,
+        "rola": "wskazówki i rozwiązania zadań"
+      },
+      {
+        "plik": "rysunki/z10_1_4.png",
+        "strona": 206,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 205 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 206 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 353 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z10.2",
+    "zadanie": 10,
+    "podzadanie": 2,
+    "typ": "rysunek",
+    "wstęp": "W wysokiej wieży zamku księcia Arnolda zamknięta\nzostała księżniczka Eliza. Pewnego dnia udało się jej\nzdobyć plany zamku, dzięki którym możliwa była jej\nucieczka. Plany umieściła wewnątrz kapsułki, którą\nzamierzała rzucić w taki sposób, aby wylądowała\nu stóp ukochanego rycerza Rolanda. Roland znajduje\nsię po drugiej stronie fosy, w odległości 15 m\nod wieży. W chwili wyrzutu kapsułka znajduje się\nna wysokości 20 m (patrz rysunek). Zakładamy,\nże podczas lotu na kapsułkę nie działają siły oporu\npowietrza, a kierunek początkowy prędkości kapsułki\nbył poziomy.",
+    "polecenie": "Niestety, w wyniku złego dobrania parametrów ruchu kapsułka wpadła\ndo wody. Księżniczka postanowiła przygotować specjalną procę.\n| Dysponowała gumą o nieznanym współczynniku sprężystości, którą planowała użyć do budowy procy. W celu wyznaczenia współczynnika | | | | | | | l0 |\n| sprężystości gumy Eliza zawieszała na niej woreczek z kulkami o masie | | | | | | | |\n| 100 g każda (patrz rysunek). Wyniki pomiarów zapisała w tabeli. | | | | | | | |\n| | | | | | | | x |\n| Masa kulek m (g) 0 100 200 300 | 400 | | 500 | | | | |\n| Wydłużenie gumy x (cm) 0 0,3 0,7 0,9 | 1,1 | | 1,5 | | | | |\nNiepewność pomiarowa wydłużenia gumy wynosiła ± 0,1 cm.\nA. Na podstawie danych z tabeli sporządź wykres zależności wydłużenia gumy od siły\nrozciągającej. Na wykresie zaznacz niepewności pomiarowe.\nB. Na podstawie wykresu oblicz współczynnik sprężystości gumy badanej przez\nksiężniczkę Elizę.",
+    "warianty": [],
+    "odpowiedź": "Wykres zależności rozciągnięcia gumy od ciężaru kulek.\nx, cm\n0 1 2 3 4 F, N\nN\nWspółczynnik sprężystości gumy k = 333 .\nm",
+    "wskazówki": "Na osi poziomej należy zaznaczyć wartość siły rozciągającej, a na osi pionowej –\nrozciągnięcie gumy.\nSiłą rozciągającą jest ciężar kulek. Znając masę kulek, można obliczyć ciężar obciążenia.\nNa wykresie należy nanieść punkty pomiarowe. W treści zadania podano niepewność\npomiarową wydłużenia gumy. Do każdego punktu pomiarowego należy dorysować odcinek\nniepewności pomiarowej.\nNa tak przygotowanym wykresie należy poprowadzić prostą najlepszego dopasowania.\nWybierając punkt leżący na prostej, należy zapisać wartość siły oraz odpowiadające tej\nwartości rozciągnięcie gumy.\nx, cm\n0 1 2 3 4 F, N\nKorzystając ze wzoru: F = −k ⋅ x , można obliczyć współczynnik sprężystości gumy.\nF 3 N N\nk = = = 333 .\n−2\nx 0,9 ⋅10 m m",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne V. Planowanie i wykonywanie prostych doświadczeń i analiza ich wyników.\nUczeń:\nWymagania szczegółowe 12.2) samodzielnie wykonuje poprawne wykresy (właściwe oznaczenie\ni opis osi, wybór skali, oznaczenie niepewności punktów pomiarowych).",
+    "strony": {
+      "wstęp": [
+        11
+      ],
+      "polecenie": [
+        11
+      ],
+      "odpowiedź": [
+        353,
+        354
+      ],
+      "wskazówki i rozwiązania zadań": [
+        206
+      ],
+      "wymagania_2012": [
+        423
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z10_1.png",
+        "strona": 11,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z10_2_2.png",
+        "strona": 354,
+        "rola": "odpowiedź"
+      },
+      {
+        "plik": "rysunki/z10_2_3.png",
+        "strona": 206,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 206 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 354 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z10.3",
+    "zadanie": 10,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "W wysokiej wieży zamku księcia Arnolda zamknięta\nzostała księżniczka Eliza. Pewnego dnia udało się jej\nzdobyć plany zamku, dzięki którym możliwa była jej\nucieczka. Plany umieściła wewnątrz kapsułki, którą\nzamierzała rzucić w taki sposób, aby wylądowała\nu stóp ukochanego rycerza Rolanda. Roland znajduje\nsię po drugiej stronie fosy, w odległości 15 m\nod wieży. W chwili wyrzutu kapsułka znajduje się\nna wysokości 20 m (patrz rysunek). Zakładamy,\nże podczas lotu na kapsułkę nie działają siły oporu\npowietrza, a kierunek początkowy prędkości kapsułki\nbył poziomy.",
+    "polecenie": "Po sporządzeniu procy księżniczka Eliza umieściła ją\nw takim miejscu wieży, że kapsuła z wiadomością\ndla Rolanda powinna być wystrzelona poziomo\nm\nz prędkością o wartości 10 . Schematyczny rysunek procy\ns\noraz uproszczony schemat działania procy do obliczeń\nprzedstawiono na rysunkach. Współczynnik sprężystości\nN\ngumy użytej do budowy procy wynosi 300 . Masa\nm\nkapsułki wynosi 100 g.\nOblicz, na jaką odległość d księżniczka Eliza musi\nnaciągnąć gumę procy, aby kapsułka została\nm\nwystrzelona z prędkością o wartości 10 .\ns",
+    "warianty": [],
+    "odpowiedź": "−2\nRozciągnięcie procy wynosi x = 12,9⋅10 m .",
+    "wskazówki": "Aby rozwiązać to zadanie, należy skorzystać z zasady zachowania energii mechanicznej.\nEnergia potencjalna sprężystości rozciągniętej gumy zamieni się w energię kinetyczną\nkapsułki: E = E .\nps k\nPamiętać przy tym należy, że do budowy procy użyto gumy złożonej na połowę:\n1 2 1 2\n⋅(2k)⋅ x = ⋅ m⋅ v\n2 2\ngdzie: k – współczynnik sprężystości gumy, x – rozciągnięcie procy, m – masa kapsułki,\nv – wartość prędkości kapsułki w chwili wystrzelenia.\nPrzekształcając powyższe równanie, otrzymamy:\n[znak do sprawdzenia]\n[znak do sprawdzenia]\n[znak do sprawdzenia]\nx\n[znak do sprawdzenia]\n[znak do sprawdzenia]\n[znak do sprawdzenia]\n[znak do sprawdzenia]\nPo podstawieniu danych do wzoru otrzymamy:\n−2\n12,9 ⋅10 m .",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\nWymagania szczegółowe 3.3) wykorzystuje zasadę zachowania energii mechanicznej do obliczania\nparametrów ruchu.",
+    "strony": {
+      "wstęp": [
+        11
+      ],
+      "polecenie": [
+        12
+      ],
+      "odpowiedź": [
+        354
+      ],
+      "wskazówki i rozwiązania zadań": [
+        206,
+        207
+      ],
+      "wymagania_2012": [
+        423
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z10_1.png",
+        "strona": 11,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z10_3_2.png",
+        "strona": 12,
+        "rola": "polecenie"
+      },
+      {
+        "plik": "rysunki/z10_3_3.png",
+        "strona": 12,
+        "rola": "polecenie"
+      },
+      {
+        "plik": "rysunki/z10_3_4.png",
+        "strona": 207,
+        "rola": "wskazówki i rozwiązania zadań"
+      },
+      {
+        "plik": "rysunki/z10_3_5.png",
+        "strona": 207,
+        "rola": "wskazówki i rozwiązania zadań"
+      },
+      {
+        "plik": "rysunki/z10_3_6.png",
+        "strona": 207,
+        "rola": "wskazówki i rozwiązania zadań"
+      },
+      {
+        "plik": "rysunki/z10_3_7.png",
+        "strona": 207,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 12 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 206 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 207 (omówienie)."
+    ]
+  },
+  {
+    "id": "z11.1",
+    "zadanie": 11,
+    "podzadanie": 1,
+    "typ": "P-F",
+    "wstęp": "Blobbing jest jedną z ekstremalnych atrakcji parków\nwodnych. Osoba, która ma być „wystrzelona”\nw powietrze, kładzie się na końcu wielkiego\nszczelnego worka z tworzywa wypełnionego\npowietrzem pod niewielkim ciśnieniem. Worek\nze względów bezpieczeństwa umieszczony jest\nna powierzchni dość głębokiego akwenu wodnego.\nNa drugi koniec worka skacze z podwyższonej\nplatformy druga osoba (a nawet 2 lub 3 osoby),\nwystrzeliwując leżącego wysoko do góry. Zdjęcie\nprzedstawia poszczególne fazy takiego „skoku”.\nŹródło: http://mainundmeer.de/index.php/aktiv_event/events/schweinfurt-blobbt.html [dostęp: 25.02.2015].\nAnalizując zdjęcie, można na podstawie wysokości, z jakiej spada osoba skacząca i\nwysokości na jaką jest wyrzucana druga osoba, oszacować straty energii na ok. 35%\n(przy założeniu, że masa osoby skaczącej i wyrzucanej są do siebie zbliżone).",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Umieszczenie worka na twardym betonowym podłożu nie miałoby wpływu na wartość strat energii.",
+      "2. Osoba wyrzucona do góry (fotografia) w chwili oderwania się od powierzchni worka poruszała się jedynie ruchem postępowym.",
+      "3. Wartość opóźnienia w czasie zderzenia z workiem osoby spadającej jest większa od wartości przyspieszenia osoby wyrzucanej do góry."
+    ],
+    "odpowiedź": "1. F\n2. F\n3. P",
+    "wskazówki": "1. W sytuacji, gdy worek znajduje się na powierzchni wody podczas przekazywania energii\nkinetycznej osoby skaczącej osobie wyrzucanej, woda, na której spoczywa worek, ulega\nodkształceniu, pochłaniając część energii osoby skaczącej. Gdyby worek znajdował się\nna twardym betonowym podłożu, powyższa sytuacja nie miałaby miejsca, zatem straty energii\nbyłyby mniejsze.\n2. Na fotografii można zauważyć, że osoba wyrzucona do góry podczas lotu wykonuje pełny\nobrót. Osoba wyrzucona podczas lotu nie może sama sobie nadać ruchu obrotowego (wynika\nto z zasady zachowania momentu pędu i III zasady dynamiki dla ruchu obrotowego), zatem\nw chwili oderwania się od powierzchni worka musiała poruszać się ruchem obrotowym.\n3. Osoba wyrzucona wznosi się na mniejszą maksymalną wysokość w porównaniu\nz wysokością, z jakiej znajdowała się osoba spadająca, czyli maksymalna prędkość, jaką\nuzyskuje osoba wyrzucona, jest mniejsza od maksymalnej prędkości osoby spadającej. Droga\nhamowania osoby spadającej i droga przyspieszania osoby wyrzucanej są praktycznie takie\nsame, czyli osoba wyrzucana poruszała się z mniejszym przyspieszeniem.",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne II. Analiza tekstów popularnonaukowych i ocena ich treści.\nUczeń:\n1.10) wykorzystuje zasadę zachowania pędu do obliczania prędkości ciał\nWymagania szczegółowe\npodczas zderzeń niesprężystych i zjawiska odrzutu;\n2.8) stosuje zasadę zachowania momentu pędu do analizy ruchu.",
+    "strony": {
+      "wstęp": [
+        12
+      ],
+      "polecenie": [
+        12
+      ],
+      "odpowiedź": [
+        354
+      ],
+      "wskazówki i rozwiązania zadań": [
+        207
+      ],
+      "wymagania_2012": [
+        423
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z11_1.png",
+        "strona": 12,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z11.2",
+    "zadanie": 11,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Blobbing jest jedną z ekstremalnych atrakcji parków\nwodnych. Osoba, która ma być „wystrzelona”\nw powietrze, kładzie się na końcu wielkiego\nszczelnego worka z tworzywa wypełnionego\npowietrzem pod niewielkim ciśnieniem. Worek\nze względów bezpieczeństwa umieszczony jest\nna powierzchni dość głębokiego akwenu wodnego.\nNa drugi koniec worka skacze z podwyższonej\nplatformy druga osoba (a nawet 2 lub 3 osoby),\nwystrzeliwując leżącego wysoko do góry. Zdjęcie\nprzedstawia poszczególne fazy takiego „skoku”.\nŹródło: http://mainundmeer.de/index.php/aktiv_event/events/schweinfurt-blobbt.html [dostęp: 25.02.2015].\nAnalizując zdjęcie, można na podstawie wysokości, z jakiej spada osoba skacząca i\nwysokości na jaką jest wyrzucana druga osoba, oszacować straty energii na ok. 35%\n(przy założeniu, że masa osoby skaczącej i wyrzucanej są do siebie zbliżone).",
+    "polecenie": "Wysokość lotu osoby wyrzuconej do góry (fotografia obok) można\noszacować na około 8 m.\nOszacuj całkowity czas lotu wyrzuconej osoby. Pomiń opory\nruchu w powietrzu.",
+    "warianty": [],
+    "odpowiedź": "∆tc ≈ 2,6 s",
+    "wskazówki": "Można przyjąć, że czas wznoszenia na maksymalną wysokość i opadania z maksymalnej\nwysokości są sobie równe. Każdy z tych czasów można obliczyć, korzystając\nz kinematycznych równań ruchu:\n2\ng ⋅ ∆t\nh = v ⋅ ∆t + , oraz v = v + g∆t .\n0 0\n2\nRozpatrując, np. czas wznoszenia, po uwzględnieniu, że ruch jest jednostajnie opóźniony\ni dokonaniu przekształceń, otrzymamy: ∆\nPo dokonaniu obliczeń otrzymamy czas wznoszenia: ∆t s .\nZatem całkowity czas lotu: ∆tc = 2 ⋅1,3s = 2,6s .",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe 1.6) oblicza parametry ruchu podczas swobodnego spadku i rzutu\npionowego.",
+    "strony": {
+      "wstęp": [
+        12
+      ],
+      "polecenie": [
+        13
+      ],
+      "odpowiedź": [
+        354
+      ],
+      "wskazówki i rozwiązania zadań": [
+        207
+      ],
+      "wymagania_2012": [
+        423
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z11_1.png",
+        "strona": 12,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z11_2_2.png",
+        "strona": 207,
+        "rola": "wskazówki i rozwiązania zadań"
+      },
+      {
+        "plik": "rysunki/z11_2_3.png",
+        "strona": 207,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 207 (omówienie)."
+    ]
+  },
+  {
+    "id": "z11.3",
+    "zadanie": 11,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "Blobbing jest jedną z ekstremalnych atrakcji parków\nwodnych. Osoba, która ma być „wystrzelona”\nw powietrze, kładzie się na końcu wielkiego\nszczelnego worka z tworzywa wypełnionego\npowietrzem pod niewielkim ciśnieniem. Worek\nze względów bezpieczeństwa umieszczony jest\nna powierzchni dość głębokiego akwenu wodnego.\nNa drugi koniec worka skacze z podwyższonej\nplatformy druga osoba (a nawet 2 lub 3 osoby),\nwystrzeliwując leżącego wysoko do góry. Zdjęcie\nprzedstawia poszczególne fazy takiego „skoku”.\nŹródło: http://mainundmeer.de/index.php/aktiv_event/events/schweinfurt-blobbt.html [dostęp: 25.02.2015].\nAnalizując zdjęcie, można na podstawie wysokości, z jakiej spada osoba skacząca i\nwysokości na jaką jest wyrzucana druga osoba, oszacować straty energii na ok. 35%\n(przy założeniu, że masa osoby skaczącej i wyrzucanej są do siebie zbliżone).",
+    "polecenie": "Jedną z rekordowych wysokości lotu uzyskano w 2011 r.\nWysokość, na jaką wzniosła się wtedy wystrzelona osoba,\nwyniosła 17 m. Na worek skoczyły wówczas jednocześnie 3 osoby\nz platformy znajdującej się na wysokości ok. 10 m.\nNa podstawie: http://biurorekordow.pl/blobbing-rekord-guinessa-\nna-najwyzszy-skok/ [dostęp: 16.06.2015].\nZbadaj, czy wartość straty energii podczas tego rekordowego\nskoku była taka sama, jak strata energii określona na podstawie przedstawionego\nzdjęcia. Przyjmij, że masy wszystkich 4 osób biorących udział w skoku były jednakowe.",
+    "warianty": [],
+    "odpowiedź": "Straty energii wynosiły ok. 43% i były większe od strat energii określonych na podstawie\nprzedstawionego zdjęcia.",
+    "wskazówki": "Podczas skoku energia potencjalna 3 osób skaczących z platformy, po szeregu przemian\nenergii, zamienia się częściowo w energię potencjalną osoby wystrzelonej. Sprawność\nprocesu przemian energii opisuje równanie:\nm ⋅ g ⋅ H\nmax.\nη= 3 ,\n⋅ m ⋅ g ⋅ h\ngdzie: Hmax. jest wysokością, na jaką wzniosła się osoba wyrzucana, h jest wysokością,\nz jakiej skakały 3 osoby.\nZatem:\nH 17 m\nmax.\nη= = ≈ 0,57 = 57 % .\n3 ⋅ h 3 ⋅10 m\nCzyli straty energii wyniosły ok. 43% i były większe niż przy skoku przedstawionym\nna fotografii.",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\n1.6) oblicza parametry ruchu podczas swobodnego spadku i rzutu\nWymagania szczegółowe pionowego;\n4.5) oblicza zmiany energii potencjalnej grawitacji i wiąże je z pracą lub\nzmianą energii kinetycznej.",
+    "strony": {
+      "wstęp": [
+        12
+      ],
+      "polecenie": [
+        13
+      ],
+      "odpowiedź": [
+        354
+      ],
+      "wskazówki i rozwiązania zadań": [
+        207,
+        208
+      ],
+      "wymagania_2012": [
+        423
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z11_1.png",
+        "strona": 12,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z11_3_2.png",
+        "strona": 13,
+        "rola": "polecenie"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 207 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 208 (omówienie)."
+    ]
+  },
+  {
+    "id": "z12.1",
+    "zadanie": 12,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Tor do curlingu (zimowa dyscyplina sportowa, w której gracze mają za zadanie umieścić\nnajwiększą ilość kamieni w tzw. „domu”), ma długość 45,72 m i szerokość 5 m. Masa\nkamienia nie może być większa niż 19,96 kg. Kamienie popycha się po gładkiej powierzchni\nlodu tak, by dotarły do „domu”.",
+    "polecenie": "m\nZawodnik wypuścił kamień rozpędzony do prędkości 5 s , który poruszał się po linii prostej\nnie wykonując rotacji i zatrzymał się po przebyciu 45 m.\nOblicz współczynnik tarcia kamienia o lód.",
+    "warianty": [],
+    "odpowiedź": "f = 0,028",
+    "wskazówki": "Rozwiązując to zadanie, możemy skorzystać z zasady zachowania energii, porównując\nzmianę energii kinetycznej kamienia z pracą sił tarcia. Zmianę energii kinetycznej kamienia\nmożna opisać zależnością:\n∆Ek = 0 - m2v2 ,\na pracę sił tarcia: W = T · s · cos α, cos α = -1,\nstąd: W = -T·s, gdzie: T= f · m · g .\nmv2\nPo porównaniu ∆Ek = W , podstawieniu i przedzieleniu przez ( - 1): 2 = f· m· g· s ,\nm2\nv2\ns2\nOtrzymujemy: f = 2sg = 0,028 ® s2 = 1¯.\nm·m",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\n3.1) oblicza pracę siły na danej drodze;\nWymagania szczegółowe\n3.2) oblicza wartość energii kinetycznej i potencjalnej ciał w jednorodnym\npolu grawitacyjnym.",
+    "strony": {
+      "wstęp": [
+        13
+      ],
+      "polecenie": [
+        13
+      ],
+      "odpowiedź": [
+        354
+      ],
+      "wskazówki i rozwiązania zadań": [
+        208
+      ],
+      "wymagania_2012": [
+        423
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 208 (omówienie)."
+    ]
+  },
+  {
+    "id": "z12.2",
+    "zadanie": 12,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Tor do curlingu (zimowa dyscyplina sportowa, w której gracze mają za zadanie umieścić\nnajwiększą ilość kamieni w tzw. „domu”), ma długość 45,72 m i szerokość 5 m. Masa\nkamienia nie może być większa niż 19,96 kg. Kamienie popycha się po gładkiej powierzchni\nlodu tak, by dotarły do „domu”.",
+    "polecenie": "Podczas zderzenia niecentralnego dwóch kamieni na lodzie słychać charakterystyczny odgłos\nuderzenia kamienia o kamień.\nUzupełnij zdanie, wstawiając w miejsca kropek odpowiednie słowa tak, aby uzyskać\nzdanie prawdziwe.\nW zderzeniu tym nie jest spełniona zasada zachowania […]\n(pędu / energii mechanicznej), natomiast zasada zachowania […]\n(pędu / energii mechanicznej) układu kamieni jest spełniona, ponieważ w układzie tym\npodczas zderzenia działają tylko siły wewnętrzne.",
+    "warianty": [],
+    "odpowiedź": "energii mechanicznej, pędu",
+    "wskazówki": "Fala akustyczna unosi część energii układu, zatem zasada zachowania energii mechanicznej\nnie jest spełniona. Ponadto należy przeanalizować rodzaje sił działających w układzie –\nw tym przypadku działają tylko siły wewnętrzne, czego konsekwencją jest spełnienie zasady\nzachowania pędu.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe 3.5) stosuje zasadę zachowania energii oraz zasadę zachowania pędu\ndo opisu zderzeń sprężystych i niesprężystych.",
+    "strony": {
+      "wstęp": [
+        13
+      ],
+      "polecenie": [
+        13
+      ],
+      "odpowiedź": [
+        354
+      ],
+      "wskazówki i rozwiązania zadań": [
+        208
+      ],
+      "wymagania_2012": [
+        423
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z12.3",
+    "zadanie": 12,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "Tor do curlingu (zimowa dyscyplina sportowa, w której gracze mają za zadanie umieścić\nnajwiększą ilość kamieni w tzw. „domu”), ma długość 45,72 m i szerokość 5 m. Masa\nkamienia nie może być większa niż 19,96 kg. Kamienie popycha się po gładkiej powierzchni\nlodu tak, by dotarły do „domu”.",
+    "polecenie": "Zawodnik wypuścił kolejny raz kamień, nadając mu całkowitą energię kinetyczną 249,5 J\nw taki sposób, że obracając się, poruszał się po linii prostej. Zatrzymał się tym razem\npo przebyciu drogi 40 m.\nWyjaśnij, odwołując się do odpowiedniego prawa, dlaczego droga pokonana przez\nkamień w tej sytuacji była krótsza od drogi, którą przebyłby, nie obracając się (pomimo\nnadania mu tej samej całkowitej energii kinetycznej).",
+    "warianty": [],
+    "odpowiedź": "Zgodnie z zasadą zachowania energii całkowita energia początkowa kamienia została\nzamieniona w przypadku dłuższej drogi na pracę przeciwko sile tarcia. W drugim przypadku\n(krótszej drogi) ta sama energia początkowa zamieniona została na energię kinetyczną ruchu\nobrotowego oraz pracę przeciwko sile tarcia.",
+    "wskazówki": "Zgodnie z zasadą zachowania energii, całkowita energia początkowa kamienia została\nzamieniona w przypadku dłuższej drogi na pracę przeciwko sile tarcia. W drugim przypadku\n(krótszej drogi) ta sama energia początkowa zamieniona została na energię kinetyczną ruchu\nobrotowego oraz pracę przeciwko sile tarcia.",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\nWymagania szczegółowe\n2.9) uwzględnia energię kinetyczną ruchu obrotowego w bilansie energii.",
+    "strony": {
+      "wstęp": [
+        13
+      ],
+      "polecenie": [
+        13
+      ],
+      "odpowiedź": [
+        354
+      ],
+      "wskazówki i rozwiązania zadań": [
+        208
+      ],
+      "wymagania_2012": [
+        424
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z13.1",
+    "zadanie": 13,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Do latającego lampionu przymocowano ciężarek o masie 20 g w taki\nsposób, że może on być od niego odłączony w każdej chwili podczas lotu.\nLampion wraz z ciężarkiem wznosił się pionowo do góry ze stałą\nm . Po 4 s lotu lampionu z powierzchni ziemi\nprędkością o wartości 2 s\nwyrzucono pionowo do góry gumową piłeczkę, nadając jej prędkość\npoczątkową o wartości v0.",
+    "polecenie": "Oblicz, z jaką prędkością v0 należy wyrzucić z powierzchni ziemi piłeczkę, aby spotkała\nsię z lampionem tylko raz. Opory ruchu pomijamy.",
+    "warianty": [],
+    "odpowiedź": "m\nv0 = 14,8 s",
+    "wskazówki": "Oznaczmy wysokość, na jakiej spotkają się piłeczka i lampion przez h, natomiast czas lotu\npiłeczki do góry, jako t. Piłeczka porusza się w górę ruchem jednostajnie opóźnionym.\nDrogę, jaką przebędzie ona do spotkania z lampionem, można zapisać równaniem:\n2\ng ⋅ t\nh = υ ⋅ t − .\n0\n2\nLampion porusza się do góry ruchem jednostajnym, pamiętaj, że czas ruchu lampionu wynosi\nt1 + t, lampion leciał już do góry przez 4 s, zanim wyrzucono piłeczkę.\nDrogę, jaką przebył lampion do momentu spotkania z piłeczką, zapisz jako:\nh = υ⋅ (t1 + t) .\n1\nPonieważ lampion i piłeczka mają spotkać się na wysokości h, otrzymujemy równanie:\n2\ng ⋅t\nυ ⋅t − =υ⋅ (t + t) .\n0 1 1\n2\nPonieważ wszystkie wielkości fizyczne wyrażone są w podstawowych jednostkach układu SI,\nwstawimy do równania tylko ich wartości:\n2\n2 ⋅ ( 4 + t ) = υ ⋅ t − 5 ⋅ t .\n0\nPiłeczka tylko raz spotka się z lampionem, jeżeli w chwili spotkania ich prędkości będą\njednakowe, czyli v0 – gt = v1.\nCzas wznoszenia piłeczki:\nv − v v − 2\n0 1 0\nt = =\ng 10\nwstawiamy do wzoru:\n2\n2 ⋅ ( 4 + t ) = υ0 ⋅ t − 5 ⋅ t\ni otrzymujemy równanie na v0 , czyli:\n2\n( − 2)\n0\n8 = υ ,\n20\nm\nktóre ma rozwiązanie v0 = 14,6 .\ns",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystywana pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\n1.6) wykorzystuje związki pomiędzy położeniem, prędkością\nWymagania szczegółowe\ni przyspieszeniem w ruchu jednostajnym i jednostajnie zmiennym\ndo obliczania parametrów ruchu.",
+    "strony": {
+      "wstęp": [
+        14
+      ],
+      "polecenie": [
+        14
+      ],
+      "odpowiedź": [
+        355
+      ],
+      "wskazówki i rozwiązania zadań": [
+        208,
+        209
+      ],
+      "wymagania_2012": [
+        424
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z13_1.png",
+        "strona": 14,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 208 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 209 (omówienie)."
+    ]
+  },
+  {
+    "id": "z13.2",
+    "zadanie": 13,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Do latającego lampionu przymocowano ciężarek o masie 20 g w taki\nsposób, że może on być od niego odłączony w każdej chwili podczas lotu.\nLampion wraz z ciężarkiem wznosił się pionowo do góry ze stałą\nm . Po 4 s lotu lampionu z powierzchni ziemi\nprędkością o wartości 2 s\nwyrzucono pionowo do góry gumową piłeczkę, nadając jej prędkość\npoczątkową o wartości v0.",
+    "polecenie": "Po 4 s lotu od lampionu został zdalnie odczepiony ciężarek.\nOblicz wartość prędkości ciężarka tuż przed uderzeniem w ziemię.",
+    "warianty": [],
+    "odpowiedź": "m\nv = 12,8\ns",
+    "wskazówki": "Po odłączeniu ciężarek znajduje się na wysokości h i nie zacznie od razu spadać, gdyż ma\nm\nprędkość początkową skierowaną do góry o wartości 2 s .\nTę samą prędkość uzyska ponownie, znalazłszy się na tej wysokości. Zadanie można\nrozwiązać, korzystając z zasady zachowania energii.\n2\n⋅υ\n0\nNa początku ruchu ciężarek miał energię kinetyczną Ek = m i energię potencjalną\n2\n2\n⋅υ\n. Tuż przed uderzeniem w ziemię ma energię kinetyczną E1 = m .\nE p = m ⋅ g ⋅ h\n2\n2 2\nm⋅υ m⋅υ\n0\nZ zasady zachowania energii uzyskujemy: + m⋅ g ⋅ h = .\n2 2\nWyznaczając z powyższego równania prędkość ciężarka tuż przed uderzeniem w ziemię,\notrzymujemy:\n2\nυ= υ + gh\n0\nm [znak do sprawdzenia]\nPo wstawieniu danych liczbowych otrzymujemy v = 12,8 s [znak do sprawdzenia] .\n[znak do sprawdzenia]\n[znak do sprawdzenia]",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystywana pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\n1.4) wykorzystuje związki pomiędzy położeniem, prędkością\ni przyspieszeniem w ruchu jednostajnym i jednostajnie zmiennym\nWymagania szczegółowe\ndo obliczania parametrów ruchu;\n3.3) wykorzystuje zasadę zachowania energii mechanicznej do obliczania\nparametrów ruchu.",
+    "strony": {
+      "wstęp": [
+        14
+      ],
+      "polecenie": [
+        14
+      ],
+      "odpowiedź": [
+        355
+      ],
+      "wskazówki i rozwiązania zadań": [
+        209
+      ],
+      "wymagania_2012": [
+        424
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z13_1.png",
+        "strona": 14,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z13_2_2.png",
+        "strona": 209,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 209 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 355 (odpowiedź).",
+      "Znaki wzoru do sprawdzenia, s. 209 (omówienie)."
+    ]
+  },
+  {
+    "id": "z13.3",
+    "zadanie": 13,
+    "podzadanie": 3,
+    "typ": "P-F",
+    "wstęp": "Do latającego lampionu przymocowano ciężarek o masie 20 g w taki\nsposób, że może on być od niego odłączony w każdej chwili podczas lotu.\nLampion wraz z ciężarkiem wznosił się pionowo do góry ze stałą\nm . Po 4 s lotu lampionu z powierzchni ziemi\nprędkością o wartości 2 s\nwyrzucono pionowo do góry gumową piłeczkę, nadając jej prędkość\npoczątkową o wartości v0.",
+    "polecenie": "Po 4 s lotu od lampionu został zdalnie odczepiony ciężarek.\nOceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Wartość prędkości lampionu po odczepieniu ciężarka można obliczyć, korzystając z zasady zachowania pędu.",
+      "2. Zaraz po odczepieniu lampion będzie poruszał się w dół ruchem jednostajnie przyspieszonym. Wartość prędkości ciężarka tuż przed zderzeniem z ziemią będzie",
+      "3. m wynosiła 2 s ."
+    ],
+    "odpowiedź": "1. P\n2. F\n3. F",
+    "wskazówki": "1. Bezpośrednio przed odłączeniem ciężarek wraz z lampionem porusza się ruchem\nm\njednostajnym do góry z prędkością o wartości 2 . Tuż po odłączeniu ciężarka zarówno\ns\nlampion, jak i ciężarek będą poruszały się nadal do góry. Wartość prędkości ciężarka będzie\nm\nwynosiła 2 s , natomiast wartość prędkości lampionu możemy policzyć z zasady zachowania\npędu.\n2. Po odczepieniu ciężarka lampion nadal będzie poruszał się do góry, zmieni się jednak\nprędkość wznoszenia. Gdy lampion wznosił się ruchem jednostajnym, to siła wyporu była\nsumą ciężaru i siły oporu. Gdy odpadnie ciężarek, to siła wypadkowa działająca na lampion\nbędzie zwrócona w górę, co spowoduje przyspieszenie lampionu. Ustali się nowa, większa\nprędkość wtedy, gdy po wzroście siły oporu znowu siły zrównoważą się.\nm ,\n3. Wartość prędkości ciężarka tuż przed uderzeniem w ziemię musi być większa od 2 s\ngdyż taką prędkość miał on na wysokości 8 m, wynika to z zasady zachowania energii\nmechanicznej.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystywana pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\n1.4) wykorzystuje związki pomiędzy położeniem, prędkością\ni przyspieszeniem w ruchu jednostajnym i jednostajnie zmiennym\nWymagania szczegółowe do obliczania parametrów ruchu;\n1.10) wykorzystuje zasadę zachowania pędu […];\n3.3) wykorzystuje zasadę zachowania energii mechanicznej do obliczania\nparametrów ruchu.",
+    "strony": {
+      "wstęp": [
+        14
+      ],
+      "polecenie": [
+        14
+      ],
+      "odpowiedź": [
+        355
+      ],
+      "wskazówki i rozwiązania zadań": [
+        209,
+        210
+      ],
+      "wymagania_2012": [
+        424
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z13_1.png",
+        "strona": 14,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 209 (omówienie)."
+    ]
+  },
+  {
+    "id": "z14.1",
+    "zadanie": 14,
+    "podzadanie": 1,
+    "typ": "zamknięte",
+    "wstęp": "→ →\nNa poruszający się w prawo klocek działa siła F = k ⋅ x , gdzie k jest stałym dodatnim\nwspółczynnikiem (patrz rysunek).",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nW opisanej sytuacji klocek będzie poruszał się ruchem",
+    "warianty": [
+      "| Rodzaj ruchu | | a pracę siły F na odcinku ∆x = x − 0 obliczymy ze wzoru | Praca siły | |",
+      "| 1. | jednostajnie zmiennym, | | A | W = k ⋅ ∆x |",
+      "| 2. | przyspieszonym, | | B | 1 W = 2 ⋅ k ⋅ ∆x |",
+      "| 3. | harmonicznym, | | C | 2x W = k ⋅∆ |",
+      "| 4. | jednostajnym, | | D | 1 2 W = ⋅ k ⋅ ∆x 2 |"
+    ],
+    "odpowiedź": "2. D",
+    "wskazówki": "→ →\nNależy sprawdzić, czy pod działaniem siły F = k ⋅ x możliwe są wymienione ruchy.\nRuch nie może być jednostajny (4), ponieważ siły nie równoważą się.\nWartość siły nie jest stała, lecz zależy od współrzędnej położenia, czyli nie może to być ruch\njednostajnie zmienny (1).\nWektor siły ma zwrot zgodny z wektorem położenia, dlatego nie może to być ruch\nharmoniczny (3).\nWartość siły rośnie proporcjonalnie do x , czyli rośnie także przyspieszenie klocka. Wektor\nsiły ma zwrot zgodny z wektorem prędkości klocka. Z podanych ruchów może to być jedynie\nruch przyspieszony (2).\nPonieważ wartość siły rośnie proporcjonalnie do x, to pracę tej siły można obliczyć,\nwstawiając do wzoru na pracę średnią wartość siły na odcinku ∆x:\n1 1\n= ⋅ F = ⋅ k ⋅ ∆x\nFsr\n2 2\n1 1 2\n∆x = ⋅ k ⋅ ∆x\n2\nPracę tej siły można także obliczyć jako pole figury pod wykresem zależności F(x).\nFigura pod wykresem jest trójkątem, czyli:\n1 1 1 2\nW = ⋅ F ⋅ ∆x = ⋅ k ⋅ ∆x ⋅ ∆x = ⋅ k ⋅ ∆x .\n2 2 2",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe 1.8) wyjaśnia ruch ciał na podstawie drugiej zasady dynamiki Newtona;\n3.1) oblicza pracę siły na danej drodze.",
+    "strony": {
+      "polecenie": [
+        14
+      ],
+      "odpowiedź": [
+        355
+      ],
+      "wskazówki i rozwiązania zadań": [
+        210
+      ],
+      "wymagania_2012": [
+        424
+      ],
+      "wstęp": [
+        14
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z14_1.png",
+        "strona": 14,
+        "rola": "polecenie"
+      },
+      {
+        "plik": "rysunki/z14_1_2.png",
+        "strona": 210,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 210 (omówienie)."
+    ]
+  },
+  {
+    "id": "z15.1",
+    "zadanie": 15,
+    "podzadanie": 1,
+    "typ": "zamknięte",
+    "wstęp": "W pokoju o wymiarach 5 m na 5 m na środku sufitu wisi żyrandol o ciężarze 20 N.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nWartość wypadkowego momentu sił działających na żyrandol względem punku A (patrz\nrysunek) tego pokoju jest równa",
+    "warianty": [
+      "| Stwierdzenie | | ponieważ | Uzasadnienie | |",
+      "| 1. | 0 N · m, | | A | kąt pomiędzy wektorem siły ciężkości i ramieniem siły wynosi 90°. |",
+      "| 2. | 20 N · m, | | B | ciężar żyrandola jest równoważony przez siłę sprężystości sufitu. |",
+      "| 3. | 100√2 N · m, | | C | moment siły w tym przypadku możemy obliczyć, korzystając z zależności M = F · r, gdzie F oznacza ciężar żyrandola, a r odległość od miejsca zamocowania żyrandola do punktu A. |"
+    ],
+    "odpowiedź": "1. B",
+    "wskazówki": "Na żyrandol działają dwie siły, ciężar i siła reakcji (sprężystości sufitu). Wypadkowa siła\ndziałająca na ciało wynosi będzie wynosiła 0 N. Wartość wypadkowego momentu sił\nM = F · r · sin α będzie więc wynosiła 0 N · m.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe\n2.3) oblicza momenty sił.",
+    "strony": {
+      "polecenie": [
+        15
+      ],
+      "odpowiedź": [
+        355
+      ],
+      "wskazówki i rozwiązania zadań": [
+        210
+      ],
+      "wymagania_2012": [
+        424
+      ],
+      "wstęp": [
+        15
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z15_1.png",
+        "strona": 15,
+        "rola": "polecenie"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z16.1",
+    "zadanie": 16,
+    "podzadanie": 1,
+    "typ": "zamknięte",
+    "wstęp": "Cylindryczne naczynie w kształcie walca jest częściowo wypełnione zamarzniętą wodą.\nNaczynie to umieszczono na środku wirującej ze stałą prędkością kątową, płaskiej poziomo\nustawionej tarczy (patrz rysunek 1). Po pewnym czasie lód roztopił się, a powierzchnia\nswobodna wody przyjęła kształt przedstawiony na rysunku 2. Przez cały ten czas prędkość\nkątowa nie ulegała zmianie.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nEnergia kinetyczna ruchu obrotowego wody wraz z naczyniem",
+    "warianty": [
+      "| Stwierdzenie | | ponieważ | Uzasadnienie | |",
+      "| 1. | wzrosła, | | A | momenty sił dośrodkowych nie zmieniły się. |",
+      "| 2. | zmalała, | | B | moment pędu układu zmalał. |",
+      "| 3. | nie zmieniła się, | | C | moment bezwładności układu wzrósł. |"
+    ],
+    "odpowiedź": "1. C",
+    "wskazówki": "I·ω2\nEnergię kinetyczną w ruchu obrotowym obliczamy, korzystając ze wzoru Ek =\n2 .\nW opisanej sytuacji prędkość kątowa nie ulega zmianie, natomiast moment bezwładności\nobliczamy jako I = ∑miri2, gdzie znak ∑ oznacza sumę skończonej liczby elementów.\nW sytuacji, gdy lód uległ stopieniu, część wody przy brzegach uniosła się ku górze, zatem\nczęść masy zwiększyła odległość od osi obrotu, czyli moment bezwładności układu naczynie-\n-woda rośnie i w konsekwencji energia kinetyczna ruchu obrotowego układu również wzrasta.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe 2.2) rozróżnia pojęcia: masa i moment bezwładności;\n2.9) uwzględnia energię kinetyczną ruchu obrotowego w bilansie energii.",
+    "strony": {
+      "polecenie": [
+        15
+      ],
+      "odpowiedź": [
+        355
+      ],
+      "wskazówki i rozwiązania zadań": [
+        210,
+        211
+      ],
+      "wymagania_2012": [
+        425
+      ],
+      "wstęp": [
+        15
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z16_1.png",
+        "strona": 15,
+        "rola": "polecenie"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 210 (omówienie)."
+    ]
+  },
+  {
+    "id": "z17.1",
+    "zadanie": 17,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Na krążek o masie 2 kg i promieniu 40 cm nawinięto nierozciągliwą linkę,\ndo której końca przymocowano niewielkie wiadro o masie 0,5 kg. Następnie\nwyznaczano przyspieszenie, z jakim wiadro opada. Do wiadra wielokrotnie\ndolewano po 0,5 kg wody, tak, że podczas ostatniego eksperymentu w wiadrze\nznajdowało się 2,5 kg wody. W tabeli zamieszczono wartości przyspieszenia\nwiadra z wodą w zależności od masy wody w wiadrze.\n| Lp. | mw (kg) | m a ( ) 2s |\n| 1. | 0,0 | 3,3 |\n| 2. | 0,5 | 5,0 |\n| 3. | 1,0 | 6,0 |\n| 4. | 1,5 | 6,7 |\n| 5. | 2,0 | 7,1 |\n| 6. | 2,5 | ……… |",
+    "polecenie": "1 2\nMoment bezwładności krążka wynosi I = m ⋅ R , natomiast masę linki pomijamy.\n1\n2\nUzupełnij ostatni wiersz tabeli, wykonując niezbędne obliczenia.",
+    "warianty": [],
+    "odpowiedź": "m\na = 7,5\n2\ns",
+    "wskazówki": "→\nNa rysunku zaznaczono siły działające na wiadro i linkę, F g oznacza ciężar\n→\nwiadra z wodą, natomiast F N to siła naciągu linki. Wiadro z wodą porusza się\nw dół ruchem jednostajne przyspieszonym.\nWypadkowa siła działająca na wiadro ma wartość Fw = Fg − FN .\nZ II zasady dynamiki Fw = M⋅a, gdzie M to masa wiadra z wodą. Wobec tego\nM⋅a = Fg - FN .\n→\nKrążek obraca się pod wpływem momentu siły F N . Wartość momentu siły\nwynosi MF = FN⋅R. Z II zasady dynamiki dla ruchu obrotowego można zapisać\nwartość momentu siły MF = I⋅ε, gdzie I to moment bezwładności krążka\n1 2\nI = m ⋅ R , natomiast εto wartość przyspieszenia kątowego krążka. Z tego\n1\n2\nwynika, że I⋅ε = FN⋅R.\nW obliczeniach należy uwzględnić związek pomiędzy przyspieszeniem kątowym i liniowym\na = R⋅ε .\nZ powyższych rozważań otrzymujemy układ równań:\nM⋅a = Fg - FN (ruch postępowy wiadra)\nI⋅ε = FN⋅R (ruch obrotowy krążka)\n1 2\nI = 2 m ⋅\n1 R\na = R⋅ε.\nRozwiązując powyższy układ równań, wyznaczamy przyspieszenie liniowe wiadra:\n[znak do sprawdzenia] m [znak do sprawdzenia]\nkg ⋅\n[znak do sprawdzenia] 2 [znak do sprawdzenia]\nM ⋅ g m\ns\na = [znak do sprawdzenia] = [znak do sprawdzenia] .\n2\n1 kg s\nm + M [znak do sprawdzenia] [znak do sprawdzenia]\n1\n2 [znak do sprawdzenia] [znak do sprawdzenia]\nm\nPo podstawieniu danych liczbowych otrzymujemy a = 7,5 .\n2\ns",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystywania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśnienia procesów i zjawisk w przyrodzie.\nUczeń:\n2.3) oblicza momenty sił;\nWymagania szczegółowe\n2.6) opisuje ruch obrotowy bryły sztywnej wokół osi przechodzącej przez\nśrodek masy (prędkość kątowa i przyspieszenie kątowe).",
+    "strony": {
+      "wstęp": [
+        16
+      ],
+      "polecenie": [
+        16
+      ],
+      "odpowiedź": [
+        355
+      ],
+      "wskazówki i rozwiązania zadań": [
+        211
+      ],
+      "wymagania_2012": [
+        425
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z17_1.png",
+        "strona": 16,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z17_1_2.png",
+        "strona": 211,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 16 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 211 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 355 (odpowiedź).",
+      "Znaki wzoru do sprawdzenia, s. 211 (omówienie)."
+    ]
+  },
+  {
+    "id": "z17.2",
+    "zadanie": 17,
+    "podzadanie": 2,
+    "typ": "P-F",
+    "wstęp": "Na krążek o masie 2 kg i promieniu 40 cm nawinięto nierozciągliwą linkę,\ndo której końca przymocowano niewielkie wiadro o masie 0,5 kg. Następnie\nwyznaczano przyspieszenie, z jakim wiadro opada. Do wiadra wielokrotnie\ndolewano po 0,5 kg wody, tak, że podczas ostatniego eksperymentu w wiadrze\nznajdowało się 2,5 kg wody. W tabeli zamieszczono wartości przyspieszenia\nwiadra z wodą w zależności od masy wody w wiadrze.\n| Lp. | mw (kg) | m a ( ) 2s |\n| 1. | 0,0 | 3,3 |\n| 2. | 0,5 | 5,0 |\n| 3. | 1,0 | 6,0 |\n| 4. | 1,5 | 6,7 |\n| 5. | 2,0 | 7,1 |\n| 6. | 2,5 | ……… |",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Wartość przyspieszenia kątowego krążka dla każdej ilości wody była taka sama.",
+      "2. Masa wiadra nie ma wpływu na wartość przyspieszenia opadającego układu.",
+      "3. Wartość przyspieszenia liniowego opadającego wiadra z wodą nie zależy od promienia krążka na który nawinięto sznur."
+    ],
+    "odpowiedź": "1. F\n2. F\n3. P",
+    "wskazówki": "1. Związek pomiędzy wartościami przyspieszenia kątowego ε i liniowego a można zapisać\na\njako ε= .Wartość przyspieszenia liniowego zależy od masy wody w wiadrze. W związku\nR\nz tym, jeżeli masa wiadra i znajdującej się w nim wody zmienia się, zmianie ulega także\nwartość przyspieszenia kątowego.\n2. Wartość przyspieszenia opadającego układu zależy od jego masy. Ponieważ układ ten\nstanowi wiadro z wodą, jego masa jest równa sumie mas wiadra i wody. W związku z tym\nwartość przyspieszenia zależy zarówno od masy wiadra, jak i znajdującej się w nim wody.\n3. Wartość przyspieszenia opadającego wiadra z wodą zależy od mas wody, wiadra i krążka,\nnatomiast nie zależy ona od promienia krążka (patrz rozwiązanie zadania 17.1.).",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\n2.6) opisuje ruch obrotowy bryły sztywnej wokół osi przechodzącej przez\nWymagania szczegółowe\nśrodek masy (prędkość kątowa i przyspieszenie kątowe);\n2.7) analizuje ruch obrotowy […].",
+    "strony": {
+      "wstęp": [
+        16
+      ],
+      "polecenie": [
+        16
+      ],
+      "odpowiedź": [
+        355
+      ],
+      "wskazówki i rozwiązania zadań": [
+        211
+      ],
+      "wymagania_2012": [
+        425
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z17_1.png",
+        "strona": 16,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 211 (omówienie)."
+    ]
+  },
+  {
+    "id": "z18.1",
+    "zadanie": 18,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Samochód straży pożarnej wyruszył spod remizy, poruszając się ruchem jednostajnie\nprzyspieszonym. Syrena samochodu emitowała ciągły sygnał dźwiękowy o częstotliwości\n1200 Hz. Po upływie 10 s od chwili ruszenia samochodu, przechodzień, stojący na poboczu\nna wprost zbliżającego się samochodu, usłyszał dźwięk o częstotliwości 1275 Hz. Przyjmij,\nm .\nże prędkość dźwięku w powietrzu wynosi 340 s",
+    "polecenie": "Oblicz drogę, jaką przebył samochód w czasie pierwszych 10 s ruchu.",
+    "warianty": [],
+    "odpowiedź": "s = 100 m",
+    "wskazówki": "Korzystając z równania opisującego częstotliwość dźwięku w zjawisku Dopplera:\nv\ndź\nf = f ⋅ ,\n0\nv − u\ndź\nmożna wyznaczyć prędkość u samochodu w chwili, gdy obserwator usłyszał dźwięk\n⋅ ( f − f )\ndź 0\no częstotliwości 1275 Hz, u = v .\nf\nPrędkość tę można określić również, korzystając z równań opisujących kinematycznie\n2t\na ⋅ ∆\nprędkość i drogę w ruchu samochodu: u = a ⋅ ∆t oraz s = ,\n2\nu ⋅ ∆t\nz których wynika, że drogę przebytą przez samochód można wyrazić, jako s = .\n2\n⋅ ( f − f )\ndź 0\nPo wstawieniu do powyższego równania za u zależności: u = v , otrzymamy:\nf\nv ⋅ ( f − f )⋅ ∆t\ndź 0\ns = i po dokonaniu obliczeń s = 100 m .\n2 ⋅ f",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\n6.13) opisuje efekt Dopplera w przypadku poruszającego się źródła\ni nieruchomego obserwatora;\nWymagania szczegółowe\n1.4) wykorzystuje związki pomiędzy położeniem, prędkością\ni przyspieszeniem w ruchu […] jednostajnie zmiennym do obliczania\nparametrów ruchu.",
+    "strony": {
+      "polecenie": [
+        16
+      ],
+      "odpowiedź": [
+        355
+      ],
+      "wskazówki i rozwiązania zadań": [
+        212
+      ],
+      "wymagania_2012": [
+        425
+      ],
+      "wstęp": [
+        16
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 212 (omówienie)."
+    ]
+  },
+  {
+    "id": "z19.1",
+    "zadanie": 19,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Marek odprowadził swoją przyjaciółkę Ewę na dworzec kolejowy. Dziewczyna wsiadła\ndo pierwszego wagonu pociągu składającego się z 5 wagonów, a chłopak pozostał na peronie,\nstojąc obok początku pierwszego wagonu. Długości wagonów wchodzących w skład pociągu\nbyły jednakowe. Gdy pociąg zaczął poruszać się ruchem jednostajnie przyspieszonym, Marek\nzauważył, że pierwszy wagon mijał go przez 10 s.",
+    "polecenie": "Oblicz, jak długo będzie go mijał ostatni wagon, zakładając, że wartość przyspieszenia\npociągu nie ulega zmianie.",
+    "warianty": [],
+    "odpowiedź": "Czas przejazdu 5. wagonu wynosi t = 2,4 s .",
+    "wskazówki": "Podczas rozwiązywania zadania należy zwrócić uwagę na to, że w ruchu jednostajnie\nprzyspieszonym bez prędkości początkowej drogi przebywane przez ciało w kolejnych\ns s\n1 = 2 =\nrównych odstępach czasu mają się do siebie jak kolejne liczby nieparzyste: 1 , 3 ,\ns s\n1 1\ns\n3 =\n5 , itd.\ns\n1\nPrzez pierwsze 10 s ruchu pociągu obok Marka przejechał 1 wagon, więc przez kolejne 10 s\nprzejadą obok Marka kolejne 3 wagony.\n1 2\nOznacza to, że przez 20 s przejadą 4 wagony: 4 ⋅ x = ⋅ a ⋅ t\n2\n2\ngdzie: x – długość jednego wagonu, t 20 s .\n2 =\n1 2\nZapisanie drogi przebytej przez 5 wagonów: 5⋅ x = ⋅ a ⋅ t .\nx\n2\n1 2 1 2\nWstawienie do powyższego równania długości wagonu x: 5 ⋅ ⋅ a ⋅ t = ⋅ a ⋅ t .\n2 x\n8 2\nWyznaczenie czasu przejazdu 5 wagonów: = 22,4 s .\nxt\nPodanie czasu przejazdu 5. wagonu: t = 2,4 s .",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\n1.4) wykorzystuje związki pomiędzy położeniem, prędkością\nWymagania szczegółowe\ni przyspieszeniem w ruchu […] jednostajnie zmiennym do obliczania\nparametrów ruchu.",
+    "strony": {
+      "wstęp": [
+        16
+      ],
+      "polecenie": [
+        16
+      ],
+      "odpowiedź": [
+        355
+      ],
+      "wskazówki i rozwiązania zadań": [
+        212
+      ],
+      "wymagania_2012": [
+        425
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 212 (omówienie)."
+    ]
+  },
+  {
+    "id": "z19.2",
+    "zadanie": 19,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Marek odprowadził swoją przyjaciółkę Ewę na dworzec kolejowy. Dziewczyna wsiadła\ndo pierwszego wagonu pociągu składającego się z 5 wagonów, a chłopak pozostał na peronie,\nstojąc obok początku pierwszego wagonu. Długości wagonów wchodzących w skład pociągu\nbyły jednakowe. Gdy pociąg zaczął poruszać się ruchem jednostajnie przyspieszonym, Marek\nzauważył, że pierwszy wagon mijał go przez 10 s.",
+    "polecenie": "Gdy Ewa wchodziła do przedziału, zauważyła stojący na półce\nprzy oknie kubek z napojem. Pociąg poruszał się wówczas ruchem\nprzyspieszonym.\nNa schematycznym rysunku zaznacz powierzchnię cieczy\nw naczyniu podczas ruchu przyspieszonego pociągu. Linią\nprzerywaną zaznaczono poziom cieczy, gdy pociąg jedzie\npociągu\nruchem jednostajnym po linii prostej.",
+    "warianty": [],
+    "odpowiedź": "zwrot przyspieszenia\npociągu",
+    "wskazówki": "Podczas ruchu przyspieszonego pociągu wnętrze wagonu można potraktować jako układ\nnieinercjalny. W układzie tym działają siły bezwładności, których zwrot jest przeciwny\ndo zwrotu przyspieszenia. Siły bezwładności powodują, że poziom cieczy w naczyniu będzie\nwyższy po stronie kubka leżącej przeciwnie do zwrotu przyspieszenia wagonu.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\n1.11) wyjaśnia różnice między opisem ruchu ciał w układach inercjalnych\nWymagania szczegółowe\ni nieinercjalnych, posługuje się siłami bezwładności do opisu ruchu\nw układzie nieinercjalnym.",
+    "strony": {
+      "wstęp": [
+        16
+      ],
+      "polecenie": [
+        17
+      ],
+      "odpowiedź": [
+        355
+      ],
+      "wskazówki i rozwiązania zadań": [
+        212
+      ],
+      "wymagania_2012": [
+        425
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z19_2.png",
+        "strona": 17,
+        "rola": "polecenie"
+      },
+      {
+        "plik": "rysunki/z19_2_2.png",
+        "strona": 355,
+        "rola": "odpowiedź"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z19.3",
+    "zadanie": 19,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "Marek odprowadził swoją przyjaciółkę Ewę na dworzec kolejowy. Dziewczyna wsiadła\ndo pierwszego wagonu pociągu składającego się z 5 wagonów, a chłopak pozostał na peronie,\nstojąc obok początku pierwszego wagonu. Długości wagonów wchodzących w skład pociągu\nbyły jednakowe. Gdy pociąg zaczął poruszać się ruchem jednostajnie przyspieszonym, Marek\nzauważył, że pierwszy wagon mijał go przez 10 s.",
+    "polecenie": "W przedziale Ewa siedziała twarzą do kierunku jazdy pociągu. Jej walizka znajdowała się\nna półce nad jej głową. Płaszczyzna półki była pozioma. Współczynnik tarcia między walizką\na półką wynosił 0,4.\nOblicz największą wartość przyspieszenia podczas hamowania pociągu, przy której\nwalizka nie spadnie z półki.",
+    "warianty": [],
+    "odpowiedź": "m\nWartość maksymalnego przyspieszenia wagonu wynosi a = 4 .\n2s",
+    "wskazówki": "Należy zauważyć, że maksymalna siła bezwładności działająca na walizkę jest równa\nmaksymalnej wartości siły tarcia statycznego: f ⋅ m ⋅ g = m ⋅ a .\nZ powyższego równania można obliczyć wartość maksymalnego przyspieszenia pociągu:\nm\na = f ⋅ g = 4 .\n2s",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\n1.11) wyjaśnia różnice między opisem ruchu ciał w układach inercjalnych\nWymagania szczegółowe\ni nieinercjalnych, posługuje się siłami bezwładności do opisu ruchu\nw układzie nieinercjalnym.",
+    "strony": {
+      "wstęp": [
+        16
+      ],
+      "polecenie": [
+        17
+      ],
+      "odpowiedź": [
+        355
+      ],
+      "wskazówki i rozwiązania zadań": [
+        212,
+        213
+      ],
+      "wymagania_2012": [
+        426
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 213 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 355 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z20.1",
+    "zadanie": 20,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Zorbing to rodzaj sportu ekstremalnego nawiązujący\nswą nazwą do bohatera powieści Nikosa Kazantzakisa\nGrek Zorba. Polega on na staczaniu się ze stromego\nzbocza wewnątrz powłoki zbudowanej z wytrzymałego\ntworzywa sztucznego, odpornego na przebicie i inne\nuszkodzenia. Zorba zbudowana jest z dwóch\nwspółśrodkowych powłok połączonych łącznikami,\na przestrzeń między nimi wypełnia powietrze\nstanowiące amortyzację chroniącą człowieka\numocowanego wewnątrz mniejszej powłoki.\nŹródło: http://pl.wikipedia.org/wiki/Zorbing [dostęp: 14.01.2015].",
+    "polecenie": "W parku rozrywki zbudowano tor zjazdowy i przed dopuszczeniem go do eksploatacji\nprzeprowadzono testy. Podczas testów człowieka zastępował zamocowany w kuli walec\no masie 80 kg i promieniu r = 25 cm. Zewnętrzna sfera ma średnicę dZ = 3,2 m i masę\nmZ = 58 kg, wewnętrzna dW = 2 m i masa mZ = 22 kg.\n| Moment bezwładności względem osi przechodzącej przez środek masy | | | |\n| sfera | kula | walec prostopadle do osi | walec wzdłuż osi |\n| 2 2 ⋅ m ⋅ r I = 3 m – masa, r – promień | 2 2 ⋅ m ⋅ r I = 5 m – masa, r – promień | 2l m ⋅ I = 12 m – masa, – długość | 2 m ⋅ r I = 2 m – masa, r – promień |\nPrzyjmij, że zorbę tworzą dwie współsrodkowe sfery i zamocowany do nich walec. Pomiń\nwpływ łączników na całkowity moment bezwładności.\nWykaż, że moment bezwładności zorby z walcem wewntąrz, względem osi zanaczonej\nna rysunku, jest równy I = 140,32 kg · m2.",
+    "warianty": [],
+    "odpowiedź": "+ [znak do sprawdzenia]140,32 kg · m/",
+    "wskazówki": "Należy zauważyć, że moment bezwładności całej zorby równy jest sumie momentów\nbezwładności jej składników: + [znak do sprawdzenia]+[±ż³´ 2µ³S¥ @ +1¶ł³´ 2µ³S¥ @ +r¶•y¶.\nPotrzebne dane podane zostały w treści zadania.\n/·1¸·S¸> /·1¹·S¹> 1·[¹>\n+ [znak do sprawdzenia] @ @\nH H [znak do sprawdzenia]/ ,\ngdzie Jº to długość walca równa średnicy mniejszej kuli.\n/·»¼·[znak do sprawdzenia],[znak do sprawdzenia]> /·//·[znak do sprawdzenia]> ¼[znak do sprawdzenia]·/>\n+ [znak do sprawdzenia] @ @ [znak do sprawdzenia]/ [znak do sprawdzenia] 99,98 @ 14,67 @ 26,67 [znak do sprawdzenia] 140,32 ½kg · m/¾.\nH H",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\ntabel, wykresów, schematów i rysunków.\nWymagania ogólne\nIV. Budowa prostych modeli fizycznych i matematycznych do opisu\nzjawisk.\nUczeń:\n2.1) rozróżnia pojęcia: punkt materialny, bryła sztywna, zna granice ich\nWymagania szczegółowe\nstosowalności;\n2.2) rozróżnia pojęcia: masa i moment bezwładności.",
+    "strony": {
+      "wstęp": [
+        17
+      ],
+      "polecenie": [
+        17
+      ],
+      "odpowiedź": [
+        356
+      ],
+      "wskazówki i rozwiązania zadań": [
+        213
+      ],
+      "wymagania_2012": [
+        426
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z20_1.png",
+        "strona": 17,
+        "rola": "polecenie"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 213 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 213 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 356 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z20.2",
+    "zadanie": 20,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Zorbing to rodzaj sportu ekstremalnego nawiązujący\nswą nazwą do bohatera powieści Nikosa Kazantzakisa\nGrek Zorba. Polega on na staczaniu się ze stromego\nzbocza wewnątrz powłoki zbudowanej z wytrzymałego\ntworzywa sztucznego, odpornego na przebicie i inne\nuszkodzenia. Zorba zbudowana jest z dwóch\nwspółśrodkowych powłok połączonych łącznikami,\na przestrzeń między nimi wypełnia powietrze\nstanowiące amortyzację chroniącą człowieka\numocowanego wewnątrz mniejszej powłoki.\nŹródło: http://pl.wikipedia.org/wiki/Zorbing [dostęp: 14.01.2015].",
+    "polecenie": "Zorba zaczyna staczać się bez poślizgu po torze, który przedstawiony jest na rysunku poniżej.\nPrzyjmij, że jej moment bezwładności względem osi przechodzącej przez środek masy jest\nrówny + [znak do sprawdzenia]140,32 kg · m/\nOblicz wartość prędkości liniowej środka masy zorby na progu toru.",
+    "warianty": [],
+    "odpowiedź": "[znak do sprawdzenia]19,3 m\ns",
+    "wskazówki": "Należy zastosować zasadę zachowania energii i uwzględnić energię kinetyczną ruchu\nobrotowego, [znak do sprawdzenia] – masa zorby i walca, A¿ – promień zewnętrznej sfery:\n1¨> <=>\n[znak do sprawdzenia]z[znak do sprawdzenia]3 @ A¿[znak do sprawdzenia] [znak do sprawdzenia] / @ mg[znak do sprawdzenia]3[znak do sprawdzenia] @ A¿[znak do sprawdzenia],\n/ @\nnastępnie zastosować związek pomiędzy prędkością liniową i kątową: [znak do sprawdzenia]À · A,\n/\n+ C[znak do sprawdzenia]\nA€E\n[znak do sprawdzenia]z[znak do sprawdzenia]3 @ A¿[znak do sprawdzenia] [znak do sprawdzenia] [znak do sprawdzenia]/ @ @ mg[znak do sprawdzenia]3[znak do sprawdzenia] @ A¿[znak do sprawdzenia]\n2 2\n1¨> <¨>\ni obliczyć wartość prędkości: [znak do sprawdzenia]z3 @ [znak do sprawdzenia]zA¿ [znak do sprawdzenia] > @ [znak do sprawdzenia]z3[znak do sprawdzenia] @ [znak do sprawdzenia]zA¿\n/ @ /S¸\n[znak do sprawdzenia]z[znak do sprawdzenia]3 U 3[znak do sprawdzenia]\n[znak do sprawdzenia]/ Á[znak do sprawdzenia] /Â [znak do sprawdzenia] [znak do sprawdzenia]z3 U [znak do sprawdzenia]z3[znak do sprawdzenia] ] [znak do sprawdzenia] [znak do sprawdzenia] Ã\n2 @ 2A+¿ [znak do sprawdzenia]\n/\n2 @ 2A+¿\nÆ kg · m/ É\nkg · m\nÅ s/ · m È\ns/\n[znak do sprawdzenia] Ã [znak do sprawdzenia] ms// [znak do sprawdzenia] m\nÅÃ È\nkg U kg · m/ kg s\nÅ È\nm/\nÄ Ç\n160 · 10[znak do sprawdzenia]30 U 5[znak do sprawdzenia]\n[znak do sprawdzenia] [znak do sprawdzenia] Ã ] [znak do sprawdzenia] [znak do sprawdzenia] 19,3 m\n1260 @ 140,32 s\n2 · 2,56",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\ntabel, wykresów, schematów i rysunków.\nWymagania ogólne\nIV. Budowa prostych modeli fizycznych i matematycznych do opisu\nzjawisk.\nUczeń:\n3.3) wykorzystuje zasadę zachowania energii mechanicznej do obliczania\nWymagania szczegółowe\nparametrów ruchu;\n2.9) uwzględnia energię kinetyczną ruchu obrotowego w bilansie energii.",
+    "strony": {
+      "wstęp": [
+        17
+      ],
+      "polecenie": [
+        18
+      ],
+      "odpowiedź": [
+        356
+      ],
+      "wskazówki i rozwiązania zadań": [
+        213
+      ],
+      "wymagania_2012": [
+        426
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z20_2.png",
+        "strona": 18,
+        "rola": "polecenie"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 213 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 18 (treść).",
+      "Znaki wzoru do sprawdzenia, s. 213 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 356 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z20.3",
+    "zadanie": 20,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "Zorbing to rodzaj sportu ekstremalnego nawiązujący\nswą nazwą do bohatera powieści Nikosa Kazantzakisa\nGrek Zorba. Polega on na staczaniu się ze stromego\nzbocza wewnątrz powłoki zbudowanej z wytrzymałego\ntworzywa sztucznego, odpornego na przebicie i inne\nuszkodzenia. Zorba zbudowana jest z dwóch\nwspółśrodkowych powłok połączonych łącznikami,\na przestrzeń między nimi wypełnia powietrze\nstanowiące amortyzację chroniącą człowieka\numocowanego wewnątrz mniejszej powłoki.\nŹródło: http://pl.wikipedia.org/wiki/Zorbing [dostęp: 14.01.2015].",
+    "polecenie": "Przyjmij, że wartość prędkości liniowej środka masy zorby na progu toru jest równa\n1\n[znak do sprawdzenia] [znak do sprawdzenia] 9,3 2 .\nOblicz odległość od podstawy progu, w jakiej wyląduje zorba. Wszystkie opory ruchu\npomijamy.",
+    "warianty": [],
+    "odpowiedź": "Ê [znak do sprawdzenia]19,3 m",
+    "wskazówki": "Należy skorzystać ze wzoru na zasięg rzutu poziomego:\n/·ƒ• /·» [znak do sprawdzenia] [znak do sprawdzenia] [znak do sprawdzenia] [znak do sprawdzenia]> [znak do sprawdzenia]\nÊ [znak do sprawdzenia] [znak do sprawdzenia] · } G [znak do sprawdzenia] 19,3 · } [znak do sprawdzenia] [znak do sprawdzenia] 19,3 m Ë [znak do sprawdzenia] · } — [znak do sprawdzenia] · }m · [znak do sprawdzenia] · s [znak do sprawdzenia] mÌ.\n[znak do sprawdzenia]\n˜> [znak do sprawdzenia]",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nWymagania ogólne\nIII. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\ntabel, wykresów, schematów i rysunków.\nUczeń:\n1.6) oblicza parametry ruchu podczas swobodnego spadku i rzutu\npionowego;\n1.4) wykorzystuje związki pomiędzy położeniem, prędkością\nWymagania szczegółowe\ni przyspieszeniem w ruchu jednostajnym i jednostajnie zmiennym\ndo obliczania parametrów ruchu;\n1.15) analizuje ruch ciał w dwóch wymiarach na przykładzie rzutu\npoziomego.",
+    "strony": {
+      "wstęp": [
+        17
+      ],
+      "polecenie": [
+        18
+      ],
+      "odpowiedź": [
+        356
+      ],
+      "wskazówki i rozwiązania zadań": [
+        213
+      ],
+      "wymagania_2012": [
+        426
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 18 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 213 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 18 (treść).",
+      "Znaki wzoru do sprawdzenia, s. 213 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 356 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z20.4",
+    "zadanie": 20,
+    "podzadanie": 4,
+    "typ": "zamknięte",
+    "wstęp": "Zorbing to rodzaj sportu ekstremalnego nawiązujący\nswą nazwą do bohatera powieści Nikosa Kazantzakisa\nGrek Zorba. Polega on na staczaniu się ze stromego\nzbocza wewnątrz powłoki zbudowanej z wytrzymałego\ntworzywa sztucznego, odpornego na przebicie i inne\nuszkodzenia. Zorba zbudowana jest z dwóch\nwspółśrodkowych powłok połączonych łącznikami,\na przestrzeń między nimi wypełnia powietrze\nstanowiące amortyzację chroniącą człowieka\numocowanego wewnątrz mniejszej powłoki.\nŹródło: http://pl.wikipedia.org/wiki/Zorbing [dostęp: 14.01.2015].",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nWartość poziomej składowej prędkości środka masy zorby, jaką miała ona tuż\npo wylądowaniu, była",
+    "warianty": [
+      "| Stwierdzenie | | ponieważ | Uzasadnienie | |",
+      "| 1. | mniejsza niż na progu, | | A | w kierunku poziomym nie działa na nią siła. |",
+      "| 2. | taka sama jak na progu, | | | |",
+      "| | | | B | cały czas działa siła grawitacji. |",
+      "| 3. | większa niż na progu, | | | |"
+    ],
+    "odpowiedź": "2. A",
+    "wskazówki": "W trakcie lotu zorby działa na nią jedynie siła grawitacji. Wynika z tego, że składowa\npozioma prędkości nie ulega zmianie, gdyż w tym kierunku nie działa żadna siła. Tak więc\nwartość poziomej składowej prędkości środka masy zorby jest taka sama na progu, jak\npo wylądowaniu.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe 2.6) opisuje ruch obrotowy bryły sztywnej wokół osi przechodzącej przez\nśrodek masy (prędkość kątowa, przyspieszenie kątowe).",
+    "strony": {
+      "wstęp": [
+        17
+      ],
+      "polecenie": [
+        18
+      ],
+      "odpowiedź": [
+        356
+      ],
+      "wskazówki i rozwiązania zadań": [
+        213
+      ],
+      "wymagania_2012": [
+        426
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z21.1",
+    "zadanie": 21,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Drewniana półka w kształcie trójkąta równobocznego o boku a = 20 cm i wysokości\nh przymocowana jest prostopadle do pionowej ściany. Ciężar półki jest równy 1,4 N.\nNa półce należy zamocować stalową rurkę przyciętą tak, aby rurka nie wystawała poza półkę\n(patrz rysunek). Długość rurki zależy więc od miejsca położenia rurki na półce. W celu\noszacowania wytrzymałości mocowania półki do ściany należy obliczyć moment siły\nciężkości półki oraz maksymalny moment siły ciężkości rurki względem punktu O.\nRurkę mocowaną do półki należy przyciąć do odpowiedniej długości, dlatego ciężar rurki,\na więc i siła nacisku rurki na półkę, zależy od miejsca zamocowania rurki według wzoru:\n[znak do sprawdzenia] − x [znak do sprawdzenia]\nF = F ⋅ [znak do sprawdzenia]1 [znak do sprawdzenia] ,\n0\n[znak do sprawdzenia] h [znak do sprawdzenia]\ngdzie: F0 – ciężar rurki o długości a, x – współrzędna miejsca mocowania rurki, h – wysokość\ntrójkąta równobocznego.",
+    "polecenie": "Oblicz moment siły ciężkości półki (bez zamontowanej rurki) względem punktu O.",
+    "warianty": [],
+    "odpowiedź": "M ≈ 0,08 N ⋅ m",
+    "wskazówki": "Siła ciężkości przyłożona jest w geometrycznym środku trójkąta równobocznego. Środek ten\n1 3\nznajduje się w odległości od ściany. Wysokość trójkąta obliczamy ze wzoru h = a ⋅ .\n2\n1 3\nMoment siły ciężkości półki jest równy: ⋅ h ⋅ Q = ⋅ 0,2 m ⋅ ⋅1,4 N ≈ 0,08 N ⋅ m .\n3 3 2",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\nWymagania szczegółowe 2.3) oblicza momenty sił;\n2.5) wyznacza położenie środka masy.",
+    "strony": {
+      "wstęp": [
+        18,
+        19
+      ],
+      "polecenie": [
+        19
+      ],
+      "odpowiedź": [
+        356
+      ],
+      "wskazówki i rozwiązania zadań": [
+        214
+      ],
+      "wymagania_2012": [
+        427
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z21_1.png",
+        "strona": 19,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z21_1_2.png",
+        "strona": 214,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 19 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 214 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 19 (treść)."
+    ]
+  },
+  {
+    "id": "z21.2",
+    "zadanie": 21,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Drewniana półka w kształcie trójkąta równobocznego o boku a = 20 cm i wysokości\nh przymocowana jest prostopadle do pionowej ściany. Ciężar półki jest równy 1,4 N.\nNa półce należy zamocować stalową rurkę przyciętą tak, aby rurka nie wystawała poza półkę\n(patrz rysunek). Długość rurki zależy więc od miejsca położenia rurki na półce. W celu\noszacowania wytrzymałości mocowania półki do ściany należy obliczyć moment siły\nciężkości półki oraz maksymalny moment siły ciężkości rurki względem punktu O.\nRurkę mocowaną do półki należy przyciąć do odpowiedniej długości, dlatego ciężar rurki,\na więc i siła nacisku rurki na półkę, zależy od miejsca zamocowania rurki według wzoru:\n[znak do sprawdzenia] − x [znak do sprawdzenia]\nF = F ⋅ [znak do sprawdzenia]1 [znak do sprawdzenia] ,\n0\n[znak do sprawdzenia] h [znak do sprawdzenia]\ngdzie: F0 – ciężar rurki o długości a, x – współrzędna miejsca mocowania rurki, h – wysokość\ntrójkąta równobocznego.",
+    "polecenie": "Ustal, analizując zależność momentu siły od odległości M(x), dla jakiej wartości\nwspółrzędnej x punktu zamocowania rurki otrzymamy największy moment siły nacisku\nrurki F względem punktu O.",
+    "warianty": [],
+    "odpowiedź": "h\nx =\n2",
+    "wskazówki": "Zapisanie funkcji przedstawiającej zależność momentu siły od współrzędnej x.\n[znak do sprawdzenia] − x [znak do sprawdzenia]\nM (x) = F ⋅ [znak do sprawdzenia]1 [znak do sprawdzenia] ⋅ x\n0\n[znak do sprawdzenia] h [znak do sprawdzenia]\nWykresem funkcji jest parabola o miejscach zerowych x1 = 0 i x2 = h.\nh\nWartość funkcji M (x) jest największa w wierzchołku paraboli x = .\n2",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\n2.1) rozróżnia pojęcia: punkt materialny, bryła sztywna, zna granice ich\nWymagania szczegółowe\nstosowalności;\n2.3) oblicza momenty sił.",
+    "strony": {
+      "wstęp": [
+        18,
+        19
+      ],
+      "polecenie": [
+        19
+      ],
+      "odpowiedź": [
+        356
+      ],
+      "wskazówki i rozwiązania zadań": [
+        214
+      ],
+      "wymagania_2012": [
+        427
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z21_1.png",
+        "strona": 19,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 19 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 214 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 356 (odpowiedź).",
+      "Znaki wzoru do sprawdzenia, s. 19 (treść).",
+      "Znaki wzoru do sprawdzenia, s. 214 (omówienie)."
+    ]
+  },
+  {
+    "id": "z22.1",
+    "zadanie": 22,
+    "podzadanie": 1,
+    "typ": "zamknięte",
+    "wstęp": "Dolna część szuflady pewnego biurka styka się od dołu z poziomą powierzchnią pod szufladą.\nNad szufladą znajduje się blat. Pozioma powierzchnia pod szufladą i blat są do siebie\nrównoległe (patrz rysunek).\nNa rysunku pokazano także niewielką wolną przestrzeń między górną częścią szuflady,\na blatem biurka. Poza częściami biurka pokazanymi na rysunku nie ma innych mechanizmów\nprzytrzymujących opisaną szufladę.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nJeżeli środek masy szuflady znajduje się na prawo od linii A–B, to zwiększanie wysunięcia\nszuflady powoduje, że siła oddziaływania między górną częścią szuflady a blatem biurka",
+    "warianty": [
+      "| Stwierdzenie | | ponieważ | Uzasadnienie | |",
+      "| 1. | zmniejsza się, | | A | coraz mniejsza część szuflady znajduje się na lewo od linii A–B. |",
+      "| 2. | nie zmienia się, | | B | siła ta jest zawsze równa zeru. |",
+      "| 3. | zwiększa się, | | C | musi być równoważony coraz większy moment siły ciężkości szuflady. |"
+    ],
+    "odpowiedź": "3. C",
+    "wskazówki": "Jeżeli środek masy szuflady znajduje się na prawo od linii A–B, to sytuacja wygląda tak,\njak przedstawiono w przekroju poprzecznym na poniższym rysunku.\nPunkt O oznacza środek masy szuflady. W przekroju poprzecznym szuflada styka się od dołu\nz poziomą powierzchnią tylko w punkcie C, natomiast od góry z blatem biurka tylko\nw punkcie D. Odległość między poziomą powierzchnią pod szufladą, a blatem nad szufladą\njest niewiele większa od wysokości szuflady, więc możemy przyjąć przybliżenie,\nże wysunięta szuflada jest zorientowana poziomo, choć tak naprawdę jest pochylona\n→\npod niewielkim kątem. Siłę ciężkości szuflady oznaczono przez F , siłę, z jaką pozioma\nc\n→\npowierzchnia działa od dołu na szufladę F , a siłę z jaką działa blat biurka na górną część\nn\n→ → →\nszuflady przez Fr . Ramiona sił F oraz Fr względem osi prostopadłej do płaszczyzny\nc\nrysunku przechodzącej przez punkt C oznaczono odpowiednio przez l oraz r. Względem\nwspomnianej osi szuflada nie obraca się, więc momenty sił ciężkości i działania blatu\nna szufladę względem tej osi muszą równoważyć się, a zatem zachodzi równość ich wartości:\n→ →\nF ⋅l = F ⋅ r , gdzie: F – wartość siły F , Fr – wartość siły Fr .\nc r c c\nF ⋅ l\nc\nWartość siły, z jaką działa blat biurka na górną część szuflady, wynosi zatem: F = .\nr\nr\nWraz z wysuwaniem szuflady l rośnie, natomiast r maleje, więc siła oddziaływania między\ngórną częścią szuflady a blatem biurka rośnie.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe 2.4) analizuje równowagę brył sztywnych, w przypadku gdy siły leżą\nw jednej płaszczyźnie (równowaga sił i momentów sił).",
+    "strony": {
+      "polecenie": [
+        19,
+        20
+      ],
+      "odpowiedź": [
+        356
+      ],
+      "wskazówki i rozwiązania zadań": [
+        214,
+        215
+      ],
+      "wymagania_2012": [
+        427
+      ],
+      "wstęp": [
+        19,
+        20
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z22_1.png",
+        "strona": 19,
+        "rola": "polecenie"
+      },
+      {
+        "plik": "rysunki/z22_1_2.png",
+        "strona": 214,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 215 (omówienie)."
+    ]
+  }
+]

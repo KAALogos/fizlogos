@@ -1,0 +1,2202 @@
+[
+  {
+    "id": "z87.1",
+    "zadanie": 87,
+    "podzadanie": 1,
+    "typ": "zamknięte",
+    "wstęp": "Na wykresie przedstawiono zamknięty cykl przemian, którym poddano stałą ilość gazu\ndoskonałego złożonego z jednakowych cząsteczek.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nAnalizując wykres bez obliczania wartości ciepła pobranego przez gaz w jednym cyklu,\nmożna stwierdzić, że ciepło to na pewno nie mogło być",
+    "warianty": [
+      "| Stwierdzenie | | ponieważ byłoby to sprzeczne z | Uzasadnienie | |",
+      "| 1. | 1 równe p0 ⋅V0 , 2 | | A | I zasadą termodynamiki. |",
+      "| 2. | 1 większe niż p0 ⋅V0 , 2 | | B | II zasadą termodynamiki. |"
+    ],
+    "odpowiedź": "1. B",
+    "wskazówki": "Praca efektywna wykonana przez gaz w jednym cyklu jest równa polu powierzchni wewnątrz\nprzedstawionego wykresu, czyli:\n1 1\nW = (2 p − p )(2V −V ) = p V .\n0 0 0 0 0 0\n2 2\nStwierdzenie 1. oznaczałoby, że ciepło pobierane przez gaz w jednym cyklu byłoby w całości\nzamieniane na pracę, a więc byłoby to sprzeczne z II zasadą termodynamiki. Równości\npobranego ciepła i wykonanej pracy nie zabrania natomiast pierwsza zasada termodynamiki.\nW opisanym przypadku ciepło pobierane przez gaz w jednym cyklu musi być większe niż\n1\npraca efektywna wykonana przez gaz w jednym cyklu p ⋅ .\n0 V0\n2",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\n5.5) stosuje pierwszą zasadę termodynamiki, odróżnia przekaz energii\nWymagania szczegółowe w formie pracy od przekazu energii w formie ciepła;\n5.6) oblicza […] pracę wykonaną w przemianie izobarycznej;\n5.9) interpretuje drugą zasadę termodynamiki.",
+    "strony": {
+      "wstęp": [
+        85
+      ],
+      "polecenie": [
+        86
+      ],
+      "odpowiedź": [
+        377
+      ],
+      "wskazówki i rozwiązania zadań": [
+        264
+      ],
+      "wymagania_2012": [
+        455
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z87_1.png",
+        "strona": 85,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 264 (omówienie)."
+    ]
+  },
+  {
+    "id": "z87.2",
+    "zadanie": 87,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Na wykresie przedstawiono zamknięty cykl przemian, którym poddano stałą ilość gazu\ndoskonałego złożonego z jednakowych cząsteczek.",
+    "polecenie": "R\nWykaż, że sprawność przedstawionego cyklu wynosi , gdzie C – ciepło\nV\n2C + 4C\nV p\nmolowe w przemianie izochorycznej, C – ciepło molowe w przemianie izobarycznej,\np\nR – uniwersalna stała gazowa.",
+    "warianty": [],
+    "odpowiedź": "Praca efektywna wykonana przez gaz w jednym cyklu wynosi:\n1 1\nW = (2 p − p )(2V −V ) = p V ,\n0 0 0 0 0 0\n2 2\nciepło pobierane przez gaz w jednym cyklu jest równe:\nQ = C ⋅ n ⋅ (T − T ) + C ⋅ n ⋅ (T − T ) = C ⋅ n ⋅ T + C ⋅ n ⋅ 2T ,\nV B A p C B V 0 p 0\ngdzie n – liczba moli gazu, T , T , T – temperatury w punktach A, B, C cyklu, T = T ,\nA B C 0 A\nsprawność cyklu wynosi:\n1 1 1\np ⋅V n ⋅ R ⋅T R\n0 0 0\nW R\n2 2 2\nη= = = = = .\nQ C ⋅ n ⋅T + C ⋅ n ⋅ 2T C ⋅ n ⋅T + C ⋅ n ⋅ 2T C + 2C 2C + 4C\nV 0 p 0 V 0 p 0 V p V p",
+    "wskazówki": "Praca efektywna wykonana przez gaz w jednym cyklu jest równa polu powierzchni wewnątrz\n1 1\nwykresu: W = (2 p − p )(2V −V ) = p V .\n0 0 0 0 0 0\n2 2\nCiepło pobierane przez gaz w jednym cyklu jest równe:\nQ = C ⋅ n ⋅ (T − T ) + C ⋅ n ⋅ (T − T ) ,\nV B A p C B\ngdzie n – liczba moli gazu, C – ciepło molowe w przemianie izochorycznej, C – ciepło\nV p\nmolowe w przemianie izobarycznej, T , T , T – temperatury w punktach A, B, C cyklu.\nA B C\nZ równania stanu gazu doskonałego (równania Clapeyrona) w punktach A, B, C cyklu:\np ⋅V = n ⋅ R ⋅T\n0 0 A\n2 p ⋅V = n ⋅ R ⋅T\n0 0 B\n2 p ⋅ V = n ⋅ R ⋅T (R – uniwersalna stała gazowa).\n0 2 0 C\nOznaczając T = T można stwierdzić, że T = 2T oraz T = 4T . Po uwzględnieniu tego,\nA 0 B 0 C 0\nwzór na ciepło pobrane przez gaz w jednym cyklu przyjmuje postać:\n∆Q = C ⋅ n ⋅ T + C ⋅ n ⋅ 2T .\nV 0 p 0\nSprawność cyklu wynosi natomiast:\n1 1 1\np ⋅V n ⋅ R ⋅T R\n0 0 0\nW R\n2 2 2\nη= = = = = .\nQ C ⋅ n ⋅T + C ⋅ n ⋅ 2T C ⋅ n ⋅T + C ⋅ n ⋅ 2T C + 2C 2C + 4C\nV 0 p 0 V 0 p 0 V p V p",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\n5.6) oblicza zmianę energii wewnętrznej w przemianach izobarycznej\ni izochorycznej oraz pracę wykonaną w przemianie izobarycznej;\nWymagania szczegółowe\n5.7) posługuje się pojęciem ciepła molowego w przemianach gazowych;\n5.10) analizuje przedstawione cykle termodynamiczne, oblicza sprawność\nsilników cieplnych w oparciu o wymieniane ciepło i wykonaną pracę.",
+    "strony": {
+      "wstęp": [
+        85
+      ],
+      "polecenie": [
+        86
+      ],
+      "odpowiedź": [
+        377,
+        378
+      ],
+      "wskazówki i rozwiązania zadań": [
+        264,
+        265
+      ],
+      "wymagania_2012": [
+        456
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z87_1.png",
+        "strona": 85,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 264 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 265 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 377 (odpowiedź).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 378 (odpowiedź).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 86 (treść)."
+    ]
+  },
+  {
+    "id": "z88.1",
+    "zadanie": 88,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Na wykresie obok przedstawiono cykl\nprzemian termodynamicznych dwóch moli\njednoatomowego gazu, który można uznać\nza doskonały. Temperatura gazu w punkcie\nA wynosi 300 K, a ciśnienie 200 kPa.\nCiśnienie gazu w punkcie B jest 5 razy\nwiększe niż w punkcie A, objętość gazu\nw punkcie C jest 5 razy większa niż objętość\nw punkcie A. Temperatura gazu na całym\nodcinku BC jest taka sama. Ciepło molowe\ngazu przy stałej objętości 3 R .\n2",
+    "polecenie": "Zapisz, w których przemianach gaz pobiera ciepło z otoczenia, a w których oddaje\nciepło do otoczenia.",
+    "warianty": [],
+    "odpowiedź": "Gaz pobiera ciepło podczas przemian A → B oraz B → C.\nGaz oddaje ciepło podczas przemiany C → A.",
+    "wskazówki": "Gaz pobiera ciepło, gdy rośnie jego temperatura lub gdy wykonuje pracę kosztem\ndostarczonego ciepła. Gaz oddaje ciepło do otoczenia, gdy jego temperatura maleje.\nW sytuacji przedstawionej na wykresie gaz:\n– pobiera ciepło podczas przemian A → B oraz B → C,\n– oddaje ciepło podczas przemiany C → A.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe\n5.3) interpretuje wykresy ilustrujące przemiany gazu doskonałego.",
+    "strony": {
+      "wstęp": [
+        86
+      ],
+      "polecenie": [
+        86
+      ],
+      "odpowiedź": [
+        378
+      ],
+      "wskazówki i rozwiązania zadań": [
+        265
+      ],
+      "wymagania_2012": [
+        456
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z88_1.png",
+        "strona": 86,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z88.2",
+    "zadanie": 88,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Na wykresie obok przedstawiono cykl\nprzemian termodynamicznych dwóch moli\njednoatomowego gazu, który można uznać\nza doskonały. Temperatura gazu w punkcie\nA wynosi 300 K, a ciśnienie 200 kPa.\nCiśnienie gazu w punkcie B jest 5 razy\nwiększe niż w punkcie A, objętość gazu\nw punkcie C jest 5 razy większa niż objętość\nw punkcie A. Temperatura gazu na całym\nodcinku BC jest taka sama. Ciepło molowe\ngazu przy stałej objętości 3 R .\n2",
+    "polecenie": "Oblicz ciepło wymienione przez gaz podczas przemiany A → B.",
+    "warianty": [],
+    "odpowiedź": "Ciepło pobrane przez gaz w przemianie A → B wynosi Q = 29,9 kJ .\nA−B",
+    "wskazówki": "Należy zauważyć, że opisana przemiana jest izochoryczna, w której ciepło molowe gazu\n3\nwynosi: Cv = R .\n2\nCiśnienie gazu określone przez punkt B na wykresie jest 5 razy większe od ciśnienia gazu\nokreślonego przez punkt A. Przemiana jest izochoryczna, więc temperatura gazu w stanie B\njest 5 razy większa niż temperatura gazu w stanie A.\nPrzyrost temperatury gazu w tej przemianie wynosi ∆T =1200 K .\nA−B\n3\nObliczenie ciepła pobranego przez gaz: Q = R ⋅ n ⋅ ∆T\nA−B A−B\n2\n3 J\nQ = ⋅ 8,31 ⋅ 2 mole ⋅1200 K = 29,9 kJ .\nA−B\n2 mol ⋅ K",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe\n5.7) posługuje się pojęciem ciepła molowego w przemianach gazowych.",
+    "strony": {
+      "wstęp": [
+        86
+      ],
+      "polecenie": [
+        86
+      ],
+      "odpowiedź": [
+        378
+      ],
+      "wskazówki i rozwiązania zadań": [
+        265
+      ],
+      "wymagania_2012": [
+        456
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z88_1.png",
+        "strona": 86,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 265 (omówienie)."
+    ]
+  },
+  {
+    "id": "z88.3",
+    "zadanie": 88,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "Na wykresie obok przedstawiono cykl\nprzemian termodynamicznych dwóch moli\njednoatomowego gazu, który można uznać\nza doskonały. Temperatura gazu w punkcie\nA wynosi 300 K, a ciśnienie 200 kPa.\nCiśnienie gazu w punkcie B jest 5 razy\nwiększe niż w punkcie A, objętość gazu\nw punkcie C jest 5 razy większa niż objętość\nw punkcie A. Temperatura gazu na całym\nodcinku BC jest taka sama. Ciepło molowe\ngazu przy stałej objętości 3 R .\n2",
+    "polecenie": "Oszacuj sprawność cyklu przemian przedstawionego na rysunku.",
+    "warianty": [],
+    "odpowiedź": "W\nSprawność cyklu: η = = 35,9 % .\nQ\npobr",
+    "wskazówki": "Sprawność cyklu jest równa stosunkowi efektywnej pracy wykonanej przez gaz do ciepła\ndostarczonego do gazu. Efektywna praca wykonana przez gaz jest równa polu wewnątrz\nfigury na wykresie. Do obliczenia pola figury wewnątrz wykresu niezbędna jest znajomość\nobjętości gazu w punkcie A. Skorzystamy z równania Claperyona: p ⋅V = n ⋅ R ⋅T .\nA A A\nObliczenie objętości w punkcie A przemiany:\n[znak do sprawdzenia] J [znak do sprawdzenia]\nmol ⋅ ⋅ K\nn ⋅ R ⋅T [znak do sprawdzenia] N ⋅ m [znak do sprawdzenia]\nmol ⋅ K 3\nV = [znak do sprawdzenia] = = m [znak do sprawdzenia]\nA\np Pa N\nA [znak do sprawdzenia] [znak do sprawdzenia]\n3\n[znak do sprawdzenia] m [znak do sprawdzenia]\n2 ⋅8,31⋅ 300 3 −2 3\nV = m = 2,49 ⋅10 m\nA 3\n200 ⋅10\nAby oszacować pracę wykonaną przez gaz, należy obliczyć kratki wewnątrz figury\nzakreślonej przez przemiany gazu na wykresie.\nPole wewnątrz kratki o bokach o długościach V1 oraz p1 wynosi W1 = 4980 J. Takich „kratek”\njest 5,6, więc praca wykonana przez gaz wynosi W = 27,9 kJ .\nGaz pobiera ciepło podczas przemiany izotermicznej i jest ono równe wykonanej pracy:\nQ = 27,9 kJ + 19,9 kJ = 47,8 kJ .\nB-C\nGaz pobiera również ciepło w przemianie izochorycznej i jest ono równe Q 29,9 kJ .\nA-B =\nCiepło pobrane przez gaz: Q + Q = Q = 77,7 kJ .\nA-B B-C pobr\nW 27,9 kJ\nSprawność cyklu: η = = = 35,9 % .\nQ 77,7 kJ\npobr",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\n5.10) analizuje przedstawione cykle termodynamiczne, oblicza sprawność\nWymagania szczegółowe\nsilników cieplnych w oparciu o wymieniane ciepło i wykonaną pracę;\nG 8.8) […] odczytuje dane z wykresu.",
+    "strony": {
+      "wstęp": [
+        86
+      ],
+      "polecenie": [
+        86
+      ],
+      "odpowiedź": [
+        378
+      ],
+      "wskazówki i rozwiązania zadań": [
+        265,
+        266
+      ],
+      "wymagania_2012": [
+        456
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z88_1.png",
+        "strona": 86,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 265 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 266 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 378 (odpowiedź).",
+      "Znaki wzoru do sprawdzenia, s. 265 (omówienie)."
+    ]
+  },
+  {
+    "id": "z89.1",
+    "zadanie": 89,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Jednoatomowy gaz doskonały został przeprowadzony ze stanu (1), w którym temperatura\nwynosiła 280 K, do stanu (3) na trzy różne sposoby, co zostało zilustrowane w układzie p(V).\np⋅106, Pa",
+    "polecenie": "Wykonując niezbędne obliczenia, wykaż, że temperatury gazu w stanach (2) i (4) są\ntakie same.",
+    "warianty": [],
+    "odpowiedź": "Jeżeli opisując stany gazu (2) i (4) we współrzędnych p(V), poprowadzimy przez nie\nizotermę, oznacza to, że gaz w tych stanach musi mieć tę samą temperaturę. Temperatura\ngazu w stanie (1) wynosi 280 K.\nChcąc obliczyć temperaturę gazu w stanie (2), wystarczy zauważyć, że przemiana 1 → 2 jest\nprzemianą izobaryczną.\nW przemianie tej objętość wzrosła 3 razy, więc z równania stanu gazu doskonałego wynika,\nże temperatura również wzrosła 3 razy.\np ⋅V p ⋅V T ⋅ p ⋅V\n1 1 2 2 1 2 2\n= ⇒ T =\n2\nT T p ⋅V\n1 2 1 1\nZ powyższego wynika, że temperatura w stanie (2) wynosi T2 = 3⋅280 K = 840 K.",
+    "wskazówki": "Jeżeli opisując stany gazu (2) i (4) we współrzędnych p(V), poprowadzimy przez nie\nizotermę, oznacza to, że gaz w tych stanach musi mieć tę samą temperaturę. Temperatura\ngazu w stanie (1) wynosi 280 K.\nChcąc obliczyć temperaturę gazu w stanie (2), wystarczy zauważyć, że przemiana 1 → 2 jest\nprzemianą izobaryczną.\nW przemianie tej objętość wzrosła 3 razy, więc z równania stanu gazu doskonałego wynika,\nże temperatura również wzrosła 3 razy.\np ⋅V p ⋅V T ⋅ p ⋅V\n1 1 2 2 1 2 2\n= ⇒ T =\n2\nT T p ⋅V\n1 2 1 1\nZ powyższego wynika, że temperatura w stanie (2) wynosi T2 = 3⋅280 K = 840 K.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystywanie i przetwarzanie informacji zapisanych w postaci\nWymagania ogólne\ntekstu, tabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe 5.2) opisuje przemianę izotermiczną, izobaryczną i izochoryczną;\n5.3) interpretuje wykresy ilustrujące przemiany gazu doskonałego.",
+    "strony": {
+      "wstęp": [
+        86,
+        87
+      ],
+      "polecenie": [
+        87
+      ],
+      "odpowiedź": [
+        378
+      ],
+      "wskazówki i rozwiązania zadań": [
+        266
+      ],
+      "wymagania_2012": [
+        456
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z89_1.png",
+        "strona": 87,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 266 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 378 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z89.2",
+    "zadanie": 89,
+    "podzadanie": 2,
+    "typ": "zamknięte",
+    "wstęp": "Jednoatomowy gaz doskonały został przeprowadzony ze stanu (1), w którym temperatura\nwynosiła 280 K, do stanu (3) na trzy różne sposoby, co zostało zilustrowane w układzie p(V).\np⋅106, Pa",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nPrzy przejściu gazu doskonałego ze stanu (1) do stanu (3) zmiana energii wewnętrznej była",
+    "warianty": [
+      "| Stwierdzenie | | ponieważ zmiana energii wewnętrznej zależy | Uzasadnienie | |",
+      "| 1. | Największa dla ciągu przemian 1 → 4 → 3, | | A | jedynie od stanu początkowego i końcowego. |",
+      "| 2. | Najmniejsza dla ciągu przemian 1 → 2 → 3, | | B | od sposobu przejścia pomiędzy stanami początkowym i końcowym. |",
+      "| 3. | taka sama dla każdego sposobu przejścia od (1) do (3), | | | |"
+    ],
+    "odpowiedź": "3. A",
+    "wskazówki": "Energia wewnętrzna zależy od parametrów gazu w danym stanie. Mając do dyspozycji układ\np(V) w prosty sposób możemy obliczyć wartość tej energii dla poszczególnych stanów\n3\nkorzystając z zależności: U = pV .\n2\nWartości ciśnienia i objętości odczytamy z wykresu.\nNatomiast zmiana energii wewnętrznej zależy od stanu początkowego (1) i końcowego (3)\ni jest różnicą energii wewnętrznych pomiędzy tymi stanami ∆U = U3 – U2.\nW związku z tym dla każdego ze sposobów przeprowadzenia gazu ze stanu (1) do (3) zmiana\nta jest taka sama.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystywanie i przetwarzanie informacji zapisanych w postaci\nWymagania ogólne\ntekstu, tabel, wykresów, schematów i rysunków.\n5 Uczeń:\n5.2) opisuje przemianę izotermiczną, izobaryczną i izochoryczną;\nWymagania szczegółowe 5.3) interpretuje wykresy ilustrujące przemiany gazu doskonałego;\n5.8) analizuje pierwszą zasadę termodynamiki jako zasadę zachowania\nenergii.",
+    "strony": {
+      "wstęp": [
+        86,
+        87
+      ],
+      "polecenie": [
+        87
+      ],
+      "odpowiedź": [
+        378
+      ],
+      "wskazówki i rozwiązania zadań": [
+        266
+      ],
+      "wymagania_2012": [
+        456
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z89_1.png",
+        "strona": 87,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 266 (omówienie)."
+    ]
+  },
+  {
+    "id": "z89.3",
+    "zadanie": 89,
+    "podzadanie": 3,
+    "typ": "P-F",
+    "wstęp": "Jednoatomowy gaz doskonały został przeprowadzony ze stanu (1), w którym temperatura\nwynosiła 280 K, do stanu (3) na trzy różne sposoby, co zostało zilustrowane w układzie p(V).\np⋅106, Pa",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Przechodząc ze stanu (1) do stanu (3) poprzez stan (2), gaz pobierał ciepło przy przejściu 1 → 2 i wykonywał pracę przy przejściu 2 → 3.",
+      "2. Na wykresie przejście 1 → 3 odpowiada przemianie izotermicznej, natomiast przejście 1 → 4 to rozprężanie izochoryczne.",
+      "3. Zależność pomiędzy pracami wykonanymi przez gaz przy przejściu ze stanu (1) do stanu (3) jest następująca: W1→2→3 < W1→3 < W1→4→3."
+    ],
+    "odpowiedź": "1. F\n2. F\n3. P",
+    "wskazówki": "1. Przejście ze stanu (1) do stanu (2) odpowiada rozprężaniu izobarycznemu. Gaz w tym\nprocesie pobiera ciepło, natomiast przejście ze stanu (2) do stanu (3) to ogrzewanie\nizochoryczne, gaz nie wykonuje pracy, natomiast pobiera ciepło.\n2. Bezpośrednie przejście ze stanu (1) do (3) nie jest izoprzemianą, natomiast przejście\nze stanu (1) do stanu (4) jest przemianą izochoryczną, w przemianie tej objętość pozostaje\nstała, więc nie jest to proces rozprężania izochorycznego.\n3. Praca wykonana przez gaz jest liczbowo równa polu powierzchni zawartemu pomiędzy\nwykresem przemiany a osią objętości.\nV ⋅10-3, m3\nV ⋅10-3, m3 V ⋅10-3, m3\nZ wykresów widać, że W1→2→3 < W1→3 < W1→4→3.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystywanie i przetwarzanie informacji zapisanych w postaci\nWymagania ogólne\ntekstu, tabel, wykresów, schematów i rysunków.\nUczeń:\n5.2) opisuje przemianę izotermiczną, izobaryczną i izochoryczną;\nWymagania szczegółowe 5.3) interpretuje wykresy ilustrujące przemiany gazu doskonałego;\n5.8) analizuje pierwszą zasadę termodynamiki jako zasadę zachowania\nenergii.",
+    "strony": {
+      "wstęp": [
+        86,
+        87
+      ],
+      "polecenie": [
+        87
+      ],
+      "odpowiedź": [
+        378
+      ],
+      "wskazówki i rozwiązania zadań": [
+        266
+      ],
+      "wymagania_2012": [
+        457
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z89_1.png",
+        "strona": 87,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z89_3_2.png",
+        "strona": 266,
+        "rola": "wskazówki i rozwiązania zadań"
+      },
+      {
+        "plik": "rysunki/z89_3_3.png",
+        "strona": 266,
+        "rola": "wskazówki i rozwiązania zadań"
+      },
+      {
+        "plik": "rysunki/z89_3_4.png",
+        "strona": 266,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z90.1",
+    "zadanie": 90,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Przewodzenie energii związane z różnicą temperatur pomiędzy sąsiadującymi ciałami\nnazywamy przewodnictwem cieplnym. Doświadczalnie wykazano, że ilość ciepła\nprzepływająca prostopadle do powierzchni w czasie tzw. szybkość przepływu ciepła, jest\nwprost proporcjonalna do pola powierzchni i przy stałej różnicy temperatur jest\nT\nproporcjonalna do czynnika ∆ , gdzie ∆T to różnica temperatur, natomiast ∆x oznacza\n∆x\n∆Q ∆T\nszerokość przewodzącej warstwy. Prawo to można zapisać w postaci: = k ⋅ S ⋅ .\n∆t ∆x\nWspółczynnik k, który jest współczynnikiem proporcjonalności, nosi nazwę przewodności\ncieplnej. Ciała o bardzo małym k, są izolatorami cieplnymi natomiast im większe jest k tym\nmamy lepszy przewodnik cieplny, oczywiście w granicach stosowania.\nW tabeli podano wartości współczynnika k dla wybranych substancji.\n| Substancja | [znak do sprawdzenia] J [znak do sprawdzenia] k [znak do sprawdzenia] [znak do sprawdzenia] [znak do sprawdzenia] s ⋅ K ⋅ m [znak do sprawdzenia] |\n| drewno | 0,110 |\n| stal | 41,00 |\n| miedź | 46,00 |\n| powietrze | 0,024 |\n| korek | 0,170 |\n| słoma | 0,080 |\n| mata z włókna szklanego | 0,045 |\nŹródło: http://www.pg.gda.pl/~krogu/Wspolczynniki_przewodzenia_ciepla.pdf [dostęp: 23.02.2015].",
+    "polecenie": "Do celów badawczych wykonano model ścianki złożonej z dwóch ściśle przylegających płyt\no polu powierzchni 1 m2, która w jednej części wykonana została z miedzi, a w drugiej\nze stali (patrz rysunek). Grubości warstw wykonanych z miedzi i ze stali wynosiły\nodpowiednio 5 cm oraz 2 cm. Temperatury zewnętrznych powierzchni ustaliły się na 40°C\nod strony miedzi i 5°C od strony stali.\n40 °C\nOblicz szybkość przepływu ciepła przez skonstruowaną płytę.",
+    "warianty": [],
+    "odpowiedź": "∆Q ∆Q J\n1 2\n= ∆t = 22140\n∆t s",
+    "wskazówki": "W rozwiązaniu zadania przyjmiemy następujące oznaczenia: T1= 40°C, T2= 5°C, natomiast\ntemperaturę na styku miedzi i stali oznaczmy jako T3. Grubości warstw miedzi i stali: ∆x1 = 5\ncm i ∆x2 = 2 cm. Pole powierzchni S = 1 m2. Do tak przyjętych oznaczeń można zapisać\nszybkości przepływu ciepła przez warstwy jako:\n∆Q ∆T (T − T )\n1 1 1 3\n= k ⋅ S ⋅ = k ⋅ S ⋅ dla miedzi,\n1 1\n∆t ∆x ∆x\n1 1\n∆Q ∆T (T − T )\n2 2 3 2\n= k ⋅ S ⋅ = k ⋅ S ⋅ dla stali.\n2 2\n∆t ∆x ∆x\n2 2\n∆Q ∆Q\n1 = 2\nDla stanu stacjonarnego, w którym otrzymujemy równanie z niewiadomą T3.\n∆t ∆t\n(T − T ) (T − T )\n3 2 1 3\nk ⋅ S ⋅ = k ⋅ S ⋅\n2 1\n∆x ∆x\n2 1\nPo podstawieniu danych liczbowych i wcześniejszej zamianie jednostek otrzymamy: T3 = 288,8 K.\n∆Q ∆Q J\n1 2\nTeraz można obliczyć szybkość przepływu ciepła przez warstwy: = ∆t = 22140 .\n∆t s",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystywanie i przetwarzanie informacji zapisanych w postaci\nWymagania ogólne\ntekstu, tabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe G 2.8) wyjaśnia przepływ ciepła w zjawisku przewodnictwa cieplnego oraz\nrolę izolacji cieplnej.",
+    "strony": {
+      "wstęp": [
+        87,
+        88
+      ],
+      "polecenie": [
+        88
+      ],
+      "odpowiedź": [
+        378
+      ],
+      "wskazówki i rozwiązania zadań": [
+        267
+      ],
+      "wymagania_2012": [
+        457
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z90_1.png",
+        "strona": 88,
+        "rola": "polecenie"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 267 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 378 (odpowiedź).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 87 (treść).",
+      "Znaki w tabeli do sprawdzenia, s. 88 (treść)."
+    ]
+  },
+  {
+    "id": "z90.2",
+    "zadanie": 90,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Przewodzenie energii związane z różnicą temperatur pomiędzy sąsiadującymi ciałami\nnazywamy przewodnictwem cieplnym. Doświadczalnie wykazano, że ilość ciepła\nprzepływająca prostopadle do powierzchni w czasie tzw. szybkość przepływu ciepła, jest\nwprost proporcjonalna do pola powierzchni i przy stałej różnicy temperatur jest\nT\nproporcjonalna do czynnika ∆ , gdzie ∆T to różnica temperatur, natomiast ∆x oznacza\n∆x\n∆Q ∆T\nszerokość przewodzącej warstwy. Prawo to można zapisać w postaci: = k ⋅ S ⋅ .\n∆t ∆x\nWspółczynnik k, który jest współczynnikiem proporcjonalności, nosi nazwę przewodności\ncieplnej. Ciała o bardzo małym k, są izolatorami cieplnymi natomiast im większe jest k tym\nmamy lepszy przewodnik cieplny, oczywiście w granicach stosowania.\nW tabeli podano wartości współczynnika k dla wybranych substancji.\n| Substancja | [znak do sprawdzenia] J [znak do sprawdzenia] k [znak do sprawdzenia] [znak do sprawdzenia] [znak do sprawdzenia] s ⋅ K ⋅ m [znak do sprawdzenia] |\n| drewno | 0,110 |\n| stal | 41,00 |\n| miedź | 46,00 |\n| powietrze | 0,024 |\n| korek | 0,170 |\n| słoma | 0,080 |\n| mata z włókna szklanego | 0,045 |\nŹródło: http://www.pg.gda.pl/~krogu/Wspolczynniki_przewodzenia_ciepla.pdf [dostęp: 23.02.2015].",
+    "polecenie": "W budownictwie coraz częściej pojawia się tendencja do budowy domów ekologicznych\nw technologii strawbale. To ekologiczne domy budowane z gliny, drewna i prasowanych\nkostek słomy. Najpierw stawia się konstrukcję drewnianą, którą wypełnia się sprasowaną\nsłomą, pokrytą od wewnątrz tynkiem glinianym, a od zewnątrz tynkiem wapiennym. Zimą\nw takim budynku jest ciepło, a latem przyjemnie chłodno.\nNa podstawie: http://sk-architekci.pl/strawbale/technologia/opis [dostęp: 03.03.2015].\nUzasadnij, powołując się na dane zawarte w tabeli, że bale ze słomy są lepszym\nwypełnieniem ściany niż korek.",
+    "warianty": [],
+    "odpowiedź": "Porównując wartości współczynników przewodności cieplnej dla słomy i korka stwierdzamy,\nże słoma ma lepsze właściwości, jeśli chodzi o izolację cieplną.",
+    "wskazówki": "Na podstawie tabeli stwierdzamy, że współczynniki przewodzenia ciepła dla słomy i korka\nJ J\nwynoszą odpowiednio 0,08 i 0,17 . Wobec tego współczynnik dla korka jest\ns ⋅ K ⋅ m s ⋅ K ⋅ m\nponad 2-krotnie większy niż dla słomy. Z tekstu wstępnego wynika, że materiały o małej\nwartości współczynnika przewodzenia ciepła są dobrymi izolatorami cieplnymi, natomiast im\nwiększy jest współczynnik, tym ciało jest lepszym przewodnikiem cieplnym. Porównując\nwartości współczynników dla słomy i korka stwierdzamy, że słoma ma lepsze właściwości,\njeśli chodzi o izolację cieplną.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystywanie i przetwarzanie informacji zapisanych w postaci\nWymagania ogólne\ntekstu, tabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe G 2.8) wyjaśnia przepływ ciepła w zjawisku przewodnictwa cieplnego oraz\nrolę izolacji cieplnej.",
+    "strony": {
+      "wstęp": [
+        87,
+        88
+      ],
+      "polecenie": [
+        88
+      ],
+      "odpowiedź": [
+        378
+      ],
+      "wskazówki i rozwiązania zadań": [
+        267
+      ],
+      "wymagania_2012": [
+        457
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 267 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 87 (treść).",
+      "Znaki w tabeli do sprawdzenia, s. 88 (treść)."
+    ]
+  },
+  {
+    "id": "z91.1",
+    "zadanie": 91,
+    "podzadanie": 1,
+    "typ": "zamknięte",
+    "wstęp": "g\nZwykły piasek, to najczęściej kwarc SiO2. Gęstość suchego piasku to około 1,4 . Gęstość\n3\ncm\nziarenka piasku (kwarcu) jest inna i można ją wyznaczyć, mając do dyspozycji suchy piasek,\ng\nwagę, naczynie o znanej objętości V1 = 150 cm3 i wodę (gęstość wody 1 ).\n3\ncm\nW tabeli zapisano instrukcję przeprowadzenia takich pomiarów oraz ich wyniki.\n| Instrukcja | Wynik |\n| Zważyć puste naczynie (m1). | 84 g |\n| Nasypać piasek do naczynia do pełna. | ---------------------- |\n| Zważyć naczynie z piaskiem (m2). | 327 g |\n| Obliczyć masę piasku ( m ). p | |\n| Wlać wodę do naczynia z piaskiem do pełna. | ---------------------- |\n| Zważyć naczynie z piaskiem i wodą (m3). | 372 g |\n| Obliczyć masę wody (mw). | |\n| Obliczyć objętość wlanej wody (V ). 2 | |\n| Obliczyć gęstość ziarenka piasku (kwarcu). | |",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nGęstość ziarenka piasku (kwarcu) wyznaczymy, korzystając ze wzoru",
+    "warianty": [
+      "| Wzór | | i po wykonaniu obliczeń otrzymamy wynik | Wynik | |",
+      "| 1. | m p ρ= V 1 | | A | g 5,40 3 cm |",
+      "| 2. | m p ρ= V 2 | | B | g 2,31 3 cm |",
+      "| 3. | m p ρ= V −V 1 2 | | C | g 1,62 3 cm |",
+      "| 4. | m p ρ= V +V 1 2 | | D | g 1,25 3 cm |"
+    ],
+    "odpowiedź": "3. B",
+    "wskazówki": "m\nkwarcu\nGęstość ziarenka piasku, czyli gęstość kwarcu należy obliczyć z definicji gęstości: ρ= .\nV\nkwarcu\nMasa kwarcu jest równa masie piasku w naczyniu mp, a objętość kwarcu jest równa objętości\nnaczynia V1, pomniejszonej o objętość wody V2, którą można wlać do pełna do naczynia\nwypełnionego piaskiem. Woda wypełni przestrzeń pomiędzy ziarenkami piasku, wypierając\npowietrze. Wyniki obliczeń znajdują się w tabeli.\n| Instrukcja | Wynik |\n| Zważyć puste naczynie (m1). | 84 g |\n| Nasypać piasek do naczynia do pełna. | ---------------------- |\n| Zważyć naczynie z piaskiem (m2). | 327 g |\n| Obliczyć masę piasku (mp). | mp = 327 g – 84 g = 243 g |\n| Wlać wodę do naczynia z piaskiem do pełna. | ---------------------- |\n| Zważyć naczynie z piaskiem i wodą (m3). | 372 g |\n| Obliczyć masę wody (mw). | mw = 372 g – 327 g = 45 g |\n| Obliczyć objętość wlanej wody (V ). 2 | m 45 g w 3 V = = = 45 cm 2 ρ g w 1 3 cm |\n| Obliczyć gęstość ziarenka piasku (kwarcu). | m 243 g p g ρ= = = 2,31 3 3 V −V (150 − 45) cm cm 1 2 |",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne V. Planowanie i wykonywanie prostych doświadczeń i analiza ich wyników.\nUczeń:\nG 3.3) posługuje się pojęciem gęstości;\nG 3.4) stosuje do obliczeń związek między masą, gęstością i objętością ciał\nstałych i cieczy, na podstawie wyników pomiarów wyznacza gęstość cieczy\nWymagania szczegółowe i ciał stałych;\nG 8.1) opisuje przebieg i wynik przeprowadzanego doświadczenia, wyjaśnia\nrolę użytych przyrządów […];\nG 8.12) planuje doświadczenie lub pomiar, wybiera właściwe narzędzia\npomiaru […].",
+    "strony": {
+      "polecenie": [
+        88,
+        89
+      ],
+      "odpowiedź": [
+        379
+      ],
+      "wskazówki i rozwiązania zadań": [
+        267
+      ],
+      "wymagania_2012": [
+        457
+      ],
+      "wstęp": [
+        88,
+        89
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 267 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 88 (treść)."
+    ]
+  },
+  {
+    "id": "z92.1",
+    "zadanie": 92,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Uczniowie postanowili w pracowni fizycznej wyznaczyć doświadczalnie ciepło właściwe\noleju. W tym celu zbudowali układ pomiarowy, przedstawiony na rysunku poniżej.\n(1) (2)\nDo dwóch jednakowych kalorymetrów oznaczonych (1) i (2), wyposażonych w identyczne\ngrzałki, nalali: do jednego wody, a do drugiego badanego oleju. Początkowe temperatury obu\ncieczy były jednakowe.\nWybór wody, jako cieczy odniesienia był podyktowany tym, że woda ma największe\ni dokładnie wyznaczone ciepło właściwe spośród wszystkich cieczy.\nNastępnie grzałki połączone jak na rysunku podłączyli do źródła prądu stałego, powodując\nich działanie przez pewien czas. Pomiary temperatury wody (tw) i oleju (to) po ogrzaniu\nwykonywali identycznymi termometrami.\nJeżeli znane są masy oraz przyrosty temperatur wody i oleju, można wyznaczyć ciepło\nwłaściwe oleju korzystając ze wzoru\n(m ⋅ c + m ⋅ c )⋅ ∆t − m ⋅ c ⋅ ∆t\nw w k k w k k o\nc = , (*)\no\nm ⋅ ∆t\no 2\ngdzie: mk·ck określa pojemność cieplną kalorymetru, cw oznacza ciepło właściwe wody,\na ∆t to przyrosty temperatur.",
+    "polecenie": "Wyraź jednostkę pojemności cieplnej w podstawowych jednostkach układu SI oraz\nzapisz definicję pojemności cieplnej.",
+    "warianty": [],
+    "odpowiedź": "2\n[znak do sprawdzenia] kg ⋅ m [znak do sprawdzenia]\n[znak do sprawdzenia] [znak do sprawdzenia]\n2\n[znak do sprawdzenia] K ⋅ s [znak do sprawdzenia]\n[znak do sprawdzenia] [znak do sprawdzenia]\nPojemność cieplna to ilość ciepła potrzebna do ogrzania kalorymetru o 1 kelwin (lub stopień\nCelsjusza).",
+    "wskazówki": "Pojemność cieplną kalorymetru zdefiniowano w treści zadania, jako mk·ck, gdzie mk to masa\n[znak do sprawdzenia] J [znak do sprawdzenia]\nkalorymetru wyrażona w [kg], a ck to ciepło właściwe kalorymetru wyrażone w .\n[znak do sprawdzenia] [znak do sprawdzenia]\nkg ⋅ K\n[znak do sprawdzenia] [znak do sprawdzenia]\n[znak do sprawdzenia] J [znak do sprawdzenia] J\n[znak do sprawdzenia] [znak do sprawdzenia]\nJednostką pojemności cieplnej kalorymetru jest zatem: ⋅ kg = .\n[znak do sprawdzenia] [znak do sprawdzenia]\n[znak do sprawdzenia] [znak do sprawdzenia]\nkg ⋅ K K\n[znak do sprawdzenia] [znak do sprawdzenia]\nAby wyrazić ją w jednostkach podstawowych układu SI, należy uwzględnić, że 1 J = 1 N·1 m,\n2\nkg ⋅ m\nczyli 1 J = .\n2\ns\n2 2\nJ [znak do sprawdzenia]kg ⋅ m 1 [znak do sprawdzenia] [znak do sprawdzenia] kg ⋅ m [znak do sprawdzenia]\n[znak do sprawdzenia] [znak do sprawdzenia]\nZatem = [znak do sprawdzenia] ⋅ [znak do sprawdzenia] = [znak do sprawdzenia] [znak do sprawdzenia] .\n[znak do sprawdzenia] [znak do sprawdzenia] 2 2\nK s K K ⋅ s\n[znak do sprawdzenia] [znak do sprawdzenia] [znak do sprawdzenia] [znak do sprawdzenia]\nZdefiniowana w treści zadania, jako mk·ck, pojemność cieplna kalorymetru po przemnożeniu\nprzez różnicę temperatur wyraża ciepło pobrane lub oddane przez kalorymetr.\nZatem powyższe wyrażenie mk·ck określa ilość ciepła potrzebną do ogrzania\nkalorymetru o 1 kelwin (lub stopień Celsjusza).",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\nG 2.10) posługuje się pojęciem ciepła właściwego […];\n5.12) wykorzystuje pojęcie ciepła właściwego […] w analizie bilansu\nWymagania szczegółowe cieplnego;\n12.1) przedstawia jednostki wielkości fizycznych wymienionych\nw podstawie programowej, opisuje ich związki z jednostkami\npodstawowymi.",
+    "strony": {
+      "wstęp": [
+        89,
+        90
+      ],
+      "polecenie": [
+        90
+      ],
+      "odpowiedź": [
+        379
+      ],
+      "wskazówki i rozwiązania zadań": [
+        268
+      ],
+      "wymagania_2012": [
+        457
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z92_1.png",
+        "strona": 89,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 268 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 379 (odpowiedź).",
+      "Znaki wzoru do sprawdzenia, s. 268 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 379 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z92.2",
+    "zadanie": 92,
+    "podzadanie": 2,
+    "typ": "zamknięte",
+    "wstęp": "Uczniowie postanowili w pracowni fizycznej wyznaczyć doświadczalnie ciepło właściwe\noleju. W tym celu zbudowali układ pomiarowy, przedstawiony na rysunku poniżej.\n(1) (2)\nDo dwóch jednakowych kalorymetrów oznaczonych (1) i (2), wyposażonych w identyczne\ngrzałki, nalali: do jednego wody, a do drugiego badanego oleju. Początkowe temperatury obu\ncieczy były jednakowe.\nWybór wody, jako cieczy odniesienia był podyktowany tym, że woda ma największe\ni dokładnie wyznaczone ciepło właściwe spośród wszystkich cieczy.\nNastępnie grzałki połączone jak na rysunku podłączyli do źródła prądu stałego, powodując\nich działanie przez pewien czas. Pomiary temperatury wody (tw) i oleju (to) po ogrzaniu\nwykonywali identycznymi termometrami.\nJeżeli znane są masy oraz przyrosty temperatur wody i oleju, można wyznaczyć ciepło\nwłaściwe oleju korzystając ze wzoru\n(m ⋅ c + m ⋅ c )⋅ ∆t − m ⋅ c ⋅ ∆t\nw w k k w k k o\nc = , (*)\no\nm ⋅ ∆t\no 2\ngdzie: mk·ck określa pojemność cieplną kalorymetru, cw oznacza ciepło właściwe wody,\na ∆t to przyrosty temperatur.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nGrzałki w kalorymetrach mogą być zasilane",
+    "warianty": [
+      "| Stwierdzenie | | ponieważ istotne jest, aby | Uzasadnienie | |",
+      "| | 1. tylko ze źródła prądu stałego, | | A | obie grzałki dostarczyły jednakowe ilości ciepła do obu cieczy w tym samym czasie. |",
+      "| | 2. tylko ze źródła prądu przemiennego, | | | |",
+      "| | | | B | obie grzałki pracowały przez cały czas doświadczenia ze stałą mocą. |",
+      "| | 3. z dowolnego źródła prądu, | | | |"
+    ],
+    "odpowiedź": "3. A",
+    "wskazówki": "Podczas wykonywania doświadczenia i pracy grzałek w kalorymetrach istotne jest, by obie\ngrzałki dostarczyły jednakowe ilości ciepła do obu cieczy w tym samym czasie. Można\nto osiągnąć zasilając obie grzałki napięciem stałym lub przemiennym.\nWarunek pracy grzałek przez cały czas doświadczenia ze stałą mocą, nie gwarantuje\ndostarczenia przez obie grzałki jednakowych ilości ciepła do obu cieczy w tym samym czasie.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\n5.12) wykorzystuje pojęcie ciepła właściwego […] w analizie bilansu\nWymagania szczegółowe cieplnego;\n8.6) oblicza pracę wykonaną podczas przepływu prądu przez różne elementy\nobwodu oraz moc rozproszoną w obwodzie.",
+    "strony": {
+      "wstęp": [
+        89,
+        90
+      ],
+      "polecenie": [
+        90
+      ],
+      "odpowiedź": [
+        379
+      ],
+      "wskazówki i rozwiązania zadań": [
+        268
+      ],
+      "wymagania_2012": [
+        458
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z92_1.png",
+        "strona": 89,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z92.3",
+    "zadanie": 92,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "Uczniowie postanowili w pracowni fizycznej wyznaczyć doświadczalnie ciepło właściwe\noleju. W tym celu zbudowali układ pomiarowy, przedstawiony na rysunku poniżej.\n(1) (2)\nDo dwóch jednakowych kalorymetrów oznaczonych (1) i (2), wyposażonych w identyczne\ngrzałki, nalali: do jednego wody, a do drugiego badanego oleju. Początkowe temperatury obu\ncieczy były jednakowe.\nWybór wody, jako cieczy odniesienia był podyktowany tym, że woda ma największe\ni dokładnie wyznaczone ciepło właściwe spośród wszystkich cieczy.\nNastępnie grzałki połączone jak na rysunku podłączyli do źródła prądu stałego, powodując\nich działanie przez pewien czas. Pomiary temperatury wody (tw) i oleju (to) po ogrzaniu\nwykonywali identycznymi termometrami.\nJeżeli znane są masy oraz przyrosty temperatur wody i oleju, można wyznaczyć ciepło\nwłaściwe oleju korzystając ze wzoru\n(m ⋅ c + m ⋅ c )⋅ ∆t − m ⋅ c ⋅ ∆t\nw w k k w k k o\nc = , (*)\no\nm ⋅ ∆t\no 2\ngdzie: mk·ck określa pojemność cieplną kalorymetru, cw oznacza ciepło właściwe wody,\na ∆t to przyrosty temperatur.",
+    "polecenie": "Wyprowadź wzór (*).",
+    "warianty": [],
+    "odpowiedź": "Szeregowe połączenie identycznych grzałek gwarantuje, że ciepła dostarczone przez obie\ngrzałki do wody i oleju są jednakowe.\nMożna to zapisać, porównując oba ciepła pobrane w doświadczeniu i uwzględniając,\nże ogrzewają się ciecze i kalorymetry, za pomocą wzoru:\n(m ⋅ c + m ⋅ c )⋅ ∆t = (m ⋅ c + m ⋅ c )⋅ ∆t .\nw w k k w o o k k o\nPo przekształceniu ciepło oleju wyraża się wzorem:\n(m ⋅ c + m ⋅ c )⋅ ∆t − m ⋅ c ⋅ ∆t\nw w k k w k k o\nc = .\no\nm ⋅ ∆t\no 2",
+    "wskazówki": "Szeregowe połączenie identycznych grzałek gwarantuje, że ciepła dostarczone przez obie\ngrzałki do wody i oleju są jednakowe.\nMożna to zapisać, porównując oba ciepła pobrane w doświadczeniu i uwzględniając,\nże ogrzewają się ciecze i kalorymetry, za pomocą wzoru:\n(m ⋅ c + m ⋅ c )⋅ ∆t = (m ⋅ c + m ⋅ c )⋅ ∆t .\nw w k k w o o k k o\nPo przekształceniu ciepło oleju wyraża się wzorem:\n(m ⋅ c + m ⋅ c )⋅ ∆t − m ⋅ c ⋅ ∆t\nw w k k w k k o\nc = .\no\nm ⋅ ∆t\no 2",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\nWymagania szczegółowe 5.12) wykorzystuje pojęcie ciepła właściwego […] w analizie bilansu\ncieplnego.",
+    "strony": {
+      "wstęp": [
+        89,
+        90
+      ],
+      "polecenie": [
+        90
+      ],
+      "odpowiedź": [
+        379
+      ],
+      "wskazówki i rozwiązania zadań": [
+        268
+      ],
+      "wymagania_2012": [
+        458
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z92_1.png",
+        "strona": 89,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z92.4",
+    "zadanie": 92,
+    "podzadanie": 4,
+    "typ": "P-F",
+    "wstęp": "Uczniowie postanowili w pracowni fizycznej wyznaczyć doświadczalnie ciepło właściwe\noleju. W tym celu zbudowali układ pomiarowy, przedstawiony na rysunku poniżej.\n(1) (2)\nDo dwóch jednakowych kalorymetrów oznaczonych (1) i (2), wyposażonych w identyczne\ngrzałki, nalali: do jednego wody, a do drugiego badanego oleju. Początkowe temperatury obu\ncieczy były jednakowe.\nWybór wody, jako cieczy odniesienia był podyktowany tym, że woda ma największe\ni dokładnie wyznaczone ciepło właściwe spośród wszystkich cieczy.\nNastępnie grzałki połączone jak na rysunku podłączyli do źródła prądu stałego, powodując\nich działanie przez pewien czas. Pomiary temperatury wody (tw) i oleju (to) po ogrzaniu\nwykonywali identycznymi termometrami.\nJeżeli znane są masy oraz przyrosty temperatur wody i oleju, można wyznaczyć ciepło\nwłaściwe oleju korzystając ze wzoru\n(m ⋅ c + m ⋅ c )⋅ ∆t − m ⋅ c ⋅ ∆t\nw w k k w k k o\nc = , (*)\no\nm ⋅ ∆t\no 2\ngdzie: mk·ck określa pojemność cieplną kalorymetru, cw oznacza ciepło właściwe wody,\na ∆t to przyrosty temperatur.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Podczas pracy grzałek w tym samym czasie obie ciecze w kalorymetrach niezależnie od ich mas pobiorą jednakowe ilości ciepła.",
+      "2. Oba kalorymetry, zawierające jednakowe masy wody i oleju, podczas pracy grzałek w tym samym czasie pobierają jednakowe ilości ciepła.",
+      "3. Gdyby obie grzałki połączono równolegle zamiast szeregowo, to wartość wyznaczonego ciepła właściwego oleju byłaby taka sama jak poprzednio."
+    ],
+    "odpowiedź": "1. F\n2. F\n3. P",
+    "wskazówki": "1. Dostarczone przez obie grzałki ilości ciepła są jednakowe. Ponieważ ciecze ogrzewają się\npodobnie jak i kalorymetry do różnych temperatur (mają różne ciepła właściwe), dostarczone\nciepła podzielą się w różny sposób między ciecz i kalorymetr. Podczas pracy grzałek w tym\nsamym czasie obie ciecze w kalorymetrach, niezależnie od ich mas, nie pobiorą więc\njednakowych ilości ciepła.\n2. Oba kalorymetry, zawierające jednakowe masy wody i oleju, podczas pracy grzałek w tym\nsamym czasie nie pobierają jednakowych ilości ciepła, ponieważ ciepła właściwe obu cieczy\nsą różne, zatem ogrzeją się do różnych temperatur.\n3. Obie grzałki połączone równolegle zamiast szeregowo dostarczają również jednakowe\nilości ciepła w tym samym czasie do obu cieczy, więc oba sposoby wyznaczania ciepła\nwłaściwego oleju (przy połączeniu szeregowym i równoległym grzałek) są takie same.\nWartość wyznaczonego ciepła właściwego oleju w obu przypadkach będzie taka sama.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\n5.12) wykorzystuje pojęcie ciepła właściwego […] w analizie bilansu\nWymagania szczegółowe cieplnego;\n8.6) oblicza pracę wykonaną podczas przepływu prądu przez różne elementy\nobwodu oraz moc rozproszoną w obwodzie.",
+    "strony": {
+      "wstęp": [
+        89,
+        90
+      ],
+      "polecenie": [
+        90
+      ],
+      "odpowiedź": [
+        379
+      ],
+      "wskazówki i rozwiązania zadań": [
+        268,
+        269
+      ],
+      "wymagania_2012": [
+        458
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z92_1.png",
+        "strona": 89,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z92.5",
+    "zadanie": 92,
+    "podzadanie": 5,
+    "typ": "otwarte",
+    "wstęp": "Uczniowie postanowili w pracowni fizycznej wyznaczyć doświadczalnie ciepło właściwe\noleju. W tym celu zbudowali układ pomiarowy, przedstawiony na rysunku poniżej.\n(1) (2)\nDo dwóch jednakowych kalorymetrów oznaczonych (1) i (2), wyposażonych w identyczne\ngrzałki, nalali: do jednego wody, a do drugiego badanego oleju. Początkowe temperatury obu\ncieczy były jednakowe.\nWybór wody, jako cieczy odniesienia był podyktowany tym, że woda ma największe\ni dokładnie wyznaczone ciepło właściwe spośród wszystkich cieczy.\nNastępnie grzałki połączone jak na rysunku podłączyli do źródła prądu stałego, powodując\nich działanie przez pewien czas. Pomiary temperatury wody (tw) i oleju (to) po ogrzaniu\nwykonywali identycznymi termometrami.\nJeżeli znane są masy oraz przyrosty temperatur wody i oleju, można wyznaczyć ciepło\nwłaściwe oleju korzystając ze wzoru\n(m ⋅ c + m ⋅ c )⋅ ∆t − m ⋅ c ⋅ ∆t\nw w k k w k k o\nc = , (*)\no\nm ⋅ ∆t\no 2\ngdzie: mk·ck określa pojemność cieplną kalorymetru, cw oznacza ciepło właściwe wody,\na ∆t to przyrosty temperatur.",
+    "polecenie": "Gdy masy kalorymetrów są małe w porównaniu z masami obu cieczy, to można pominąć\nm ⋅ c ⋅∆t\nw w w\nmasy kalorymetrów i wyznaczyć ciepło właściwe oleju ze wzoru: c = (**).\no\nm ⋅ ∆t\no o\nWykaż, że niepewność wyznaczenia różnicy temperatur cieczy (∆tw lub ∆to) jest równa\npodwojonej niepewności wyznaczenia temperatury dla tej cieczy.",
+    "warianty": [],
+    "odpowiedź": "Niepewność wyznaczenia różnicy temperatur cieczy jest równa podwojonej niepewności\nwyznaczenia temperatury cieczy, ponieważ niepewność taka wystąpi, gdy podczas obliczania\nróżnicy temperatur jedną z wartości temperatury odczytamy z niedomiarem, a drugą\nz nadmiarem.\n(Uzasadnienie może odwoływać się również do metody najmniej korzystnego przypadku\nlub do metody obliczania niepewności dla zmiennej będącej sumą lub różnicą zmiennych).",
+    "wskazówki": "Wyznaczenie różnicy temperatur cieczy (∆tw lub ∆to) wiąże się z odejmowaniem od siebie\ndwóch zmierzonych różnych wartości temperatur.\nPonieważ każda z tych wartości temperatur obarczona jest niepewnością pomiarową,\nto w najmniej korzystnym przypadku (pomiaru jednej wartości z nadmiarem, a drugiej\nz niedomiarem) niepewność różnicy temperatur jest równa podwojonej niepewności\nwyznaczenia temperatury dla tej cieczy.\n(Uzasadnienie może odwoływać się również do metody najmniej korzystnego przypadku\nlub do metody obliczania niepewności dla zmiennej będącej sumą lub różnicą zmiennych).",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\nG 8.2) wyodrębnia zjawisko z kontekstu, wskazuje czynniki istotne\ni nieistotne dla wyniku doświadczenia;\n5.12) wykorzystuje pojęcie ciepła właściwego […] w analizie bilansu\nWymagania szczegółowe cieplnego;\n12.6) opisuje podstawowe zasady niepewności pomiaru (szacowanie\nniepewności pomiaru, obliczanie niepewności względnej, wskazywanie\nwielkości, której pomiar ma decydujący wkład na niepewność otrzymanego\nwyniku wyznaczanej wielkości fizycznej).",
+    "strony": {
+      "wstęp": [
+        89,
+        90
+      ],
+      "polecenie": [
+        90
+      ],
+      "odpowiedź": [
+        379
+      ],
+      "wskazówki i rozwiązania zadań": [
+        269
+      ],
+      "wymagania_2012": [
+        458
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z92_1.png",
+        "strona": 89,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 90 (treść)."
+    ]
+  },
+  {
+    "id": "z92.6",
+    "zadanie": 92,
+    "podzadanie": 6,
+    "typ": "otwarte",
+    "wstęp": "Uczniowie postanowili w pracowni fizycznej wyznaczyć doświadczalnie ciepło właściwe\noleju. W tym celu zbudowali układ pomiarowy, przedstawiony na rysunku poniżej.\n(1) (2)\nDo dwóch jednakowych kalorymetrów oznaczonych (1) i (2), wyposażonych w identyczne\ngrzałki, nalali: do jednego wody, a do drugiego badanego oleju. Początkowe temperatury obu\ncieczy były jednakowe.\nWybór wody, jako cieczy odniesienia był podyktowany tym, że woda ma największe\ni dokładnie wyznaczone ciepło właściwe spośród wszystkich cieczy.\nNastępnie grzałki połączone jak na rysunku podłączyli do źródła prądu stałego, powodując\nich działanie przez pewien czas. Pomiary temperatury wody (tw) i oleju (to) po ogrzaniu\nwykonywali identycznymi termometrami.\nJeżeli znane są masy oraz przyrosty temperatur wody i oleju, można wyznaczyć ciepło\nwłaściwe oleju korzystając ze wzoru\n(m ⋅ c + m ⋅ c )⋅ ∆t − m ⋅ c ⋅ ∆t\nw w k k w k k o\nc = , (*)\no\nm ⋅ ∆t\no 2\ngdzie: mk·ck określa pojemność cieplną kalorymetru, cw oznacza ciepło właściwe wody,\na ∆t to przyrosty temperatur.",
+    "polecenie": "Gdy masy kalorymetrów są małe w porównaniu z masami obu cieczy, to można pominąć\nm ⋅ c ⋅∆t\nw w w\nmasy kalorymetrów i wyznaczyć ciepło właściwe oleju ze wzoru: c = (**).\no\nm ⋅ ∆t\no o\nGdy wlejemy do obu kalorymetrów jednakowe masy wody i oleju, wzór (**) przyjmuje\npostać uproszczoną (masa w liczniku dzieli się przez identyczną masę w mianowniku),\nułatwia to obliczenie ciepła właściwego oleju.\nNapisz, czy oznacza to, że masy cieczy w takiej sytuacji nie mają wpływu na niepewność\nwyznaczenia ciepła właściwego oleju. Odpowiedź uzasadnij.",
+    "warianty": [],
+    "odpowiedź": "Masy cieczy nadal mają wpływ na niepewność wyznaczenia ciepła właściwego, ponieważ\nwystępują we wzorach na ciepła pobrane przez ciecze i podczas wykonywania doświadczenia\nobie ciecze trzeba zważyć z określonymi niepewnościami, aby upewnić się, że ich masy są\njednakowe.",
+    "wskazówki": "Masy obu cieczy nadal mają wpływ na niepewność wyznaczenia ciepła właściwego, mimo\nm ⋅ c ⋅ ∆t\nw w w\nże można je we wzorze c = uprościć, ponieważ występują we wzorze\no\nm ⋅ ∆t\no o\nna ciepło właściwe oleju (oraz we wzorach na ciepła pobrane przez ciecze).\nPodczas wykonywania doświadczenia obie ciecze zawsze trzeba zważyć (mimo\nże w ostatecznym wzorze nie występują) z określonymi niepewnościami, aby upewnić się,\nże ich masy są jednakowe, zatem istnieje ryzyko wyznaczenia ich mas z określoną\nniepewnością.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\n12.6) opisuje podstawowe zasady niepewności pomiaru (szacowanie\nWymagania szczegółowe niepewności pomiaru, obliczanie niepewności względnej, wskazywanie\nwielkości, której pomiar ma decydujący wkład na niepewność otrzymanego\nwyniku wyznaczanej wielkości fizycznej).",
+    "strony": {
+      "wstęp": [
+        89,
+        90
+      ],
+      "polecenie": [
+        90,
+        91
+      ],
+      "odpowiedź": [
+        379
+      ],
+      "wskazówki i rozwiązania zadań": [
+        269
+      ],
+      "wymagania_2012": [
+        458
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z92_1.png",
+        "strona": 89,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 269 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 90 (treść)."
+    ]
+  },
+  {
+    "id": "z93.1",
+    "zadanie": 93,
+    "podzadanie": 1,
+    "typ": "rysunek",
+    "wstęp": "Celem doświadczenia jest wyznaczenie ciepła właściwego wody. Do dyspozycji jest kalorymetr\nz dopasowaną do niego spiralą grzejną, zasilacz, termometr, stoper i ciecz wzorcowa – gliceryna\no znanym cieple właściwym. Do kalorymetru nalano gliceryny, zamknięto obwód spirali grzejnej,\nktórą wyłączono po czasie . Za pomocą mieszadła mieszano glicerynę podczas ogrzewania\ni po ustaleniu się temperatury została ona zmierzona z dokładnością do . Czynności te\npowtórzono, ogrzewając glicerynę w kalorymetrze przez czas 2, 3, 4 i 5 razy dłuższy. Następnie\npowtórzono tę procedurę dla wody. Początkowa temperatura obu cieczy w każdym pomiarze\nwynosiła , za każdym razem ogrzewano taką samą masę cieczy, a przez spiralę płynął prąd\no jednakowym natężeniu. W tabeli poniżej zamieszczono wyniki pomiarów.\nmieszadło\nnaczynie wewnętrzne\nkalorymetru",
+    "polecenie": "W podanym poniżej układzie współrzędnych sporządź wykres dla wody.",
+    "warianty": [],
+    "odpowiedź": "Zobacz rysunek odpowiedzi.",
+    "wskazówki": "Należy starannie nanieść punkty na wykresie, pamiętać o zaznaczeniu niepewności\ni narysować prostą najlepszego dopasowania.",
+    "rozwiązanie": "",
+    "wymagania_2012": "V. Planowanie i wykonywanie prostych doświadczeń i analiza ich\nwyników.\nWymagania ogólne\nIII. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\ntabel, wykresów, schematów i rysunków.\n13.3) Wymagania doświadczalne dotyczące ciepła właściwego\n(np. wyznaczenie ciepła właściwego danej cieczy).\nUczeń:\nWymagania szczegółowe\n12.2) samodzielnie wykonuje poprawne wykresy (właściwe oznaczenie\ni opis osi, wybór skali, oznaczenie niepewności punktów pomiarowych);\n12.5) dopasowuje prostą y = ax + b do wykresu […].",
+    "strony": {
+      "wstęp": [
+        91
+      ],
+      "polecenie": [
+        91
+      ],
+      "odpowiedź": [
+        380
+      ],
+      "wskazówki i rozwiązania zadań": [
+        269
+      ],
+      "wymagania_2012": [
+        458,
+        459
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z93_1.png",
+        "strona": 91,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z93_1_2.png",
+        "strona": 91,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z93_1_3.png",
+        "strona": 91,
+        "rola": "polecenie"
+      },
+      {
+        "plik": "rysunki/z93_1_4.png",
+        "strona": 380,
+        "rola": "odpowiedź"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z93.2",
+    "zadanie": 93,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Celem doświadczenia jest wyznaczenie ciepła właściwego wody. Do dyspozycji jest kalorymetr\nz dopasowaną do niego spiralą grzejną, zasilacz, termometr, stoper i ciecz wzorcowa – gliceryna\no znanym cieple właściwym. Do kalorymetru nalano gliceryny, zamknięto obwód spirali grzejnej,\nktórą wyłączono po czasie . Za pomocą mieszadła mieszano glicerynę podczas ogrzewania\ni po ustaleniu się temperatury została ona zmierzona z dokładnością do . Czynności te\npowtórzono, ogrzewając glicerynę w kalorymetrze przez czas 2, 3, 4 i 5 razy dłuższy. Następnie\npowtórzono tę procedurę dla wody. Początkowa temperatura obu cieczy w każdym pomiarze\nwynosiła , za każdym razem ogrzewano taką samą masę cieczy, a przez spiralę płynął prąd\no jednakowym natężeniu. W tabeli poniżej zamieszczono wyniki pomiarów.\nmieszadło\nnaczynie wewnętrzne\nkalorymetru",
+    "polecenie": "o\nCiepło właściwe gliceryny jest równe jG [znak do sprawdzenia]2400\nDp·q .\nOblicz ciepło właściwe wody.",
+    "warianty": [],
+    "odpowiedź": "J\njr [znak do sprawdzenia]4500\nkg · q",
+    "wskazówki": "Należy zauważyć, że dla tego samego czasu ¦ gliceryna i woda pobrały taką samą ilość ciepła\noraz że masa wody i gliceryny była taka sama.\nmG [znak do sprawdzenia]mr ] [znak do sprawdzenia]G · jG · Ò¦G U ¦[znak do sprawdzenia]Ó [znak do sprawdzenia]r · jr · [znak do sprawdzenia]¦r U ¦[znak do sprawdzenia], [znak do sprawdzenia]G [znak do sprawdzenia]r\nJedyną nieznaną wielkością jest ciepło właściwe wody, pozostałe wielkości należy odczytać\nz wykresu i odszukać w treści zadania.\n[znak do sprawdzenia]\ny[znak do sprawdzenia]·Ò©[znak do sprawdzenia]©PÓ ¢£·q·q o\njr [znak do sprawdzenia] [znak do sprawdzenia]\n[znak do sprawdzenia]©«[znak do sprawdzenia]©P[znak do sprawdzenia] Ë q Dp·qÌ\njr [znak do sprawdzenia] 2400 · [znak do sprawdzenia]21,5 U 20[znak do sprawdzenia] J\n[znak do sprawdzenia]4500\n[znak do sprawdzenia]20,8 U 20[znak do sprawdzenia] kg · q",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\n5.12) wykorzystuje pojęcie ciepła właściwego;\nWymagania szczegółowe\n12.3) przeprowadza złożone obliczenia liczbowe, posługując się\nkalkulatorem.",
+    "strony": {
+      "wstęp": [
+        91
+      ],
+      "polecenie": [
+        92
+      ],
+      "odpowiedź": [
+        380
+      ],
+      "wskazówki i rozwiązania zadań": [
+        269
+      ],
+      "wymagania_2012": [
+        459
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z93_1.png",
+        "strona": 91,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z93_1_2.png",
+        "strona": 91,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 269 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 380 (odpowiedź).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 92 (treść).",
+      "Znaki wzoru do sprawdzenia, s. 269 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 380 (odpowiedź).",
+      "Znaki wzoru do sprawdzenia, s. 92 (treść)."
+    ]
+  },
+  {
+    "id": "z93.3",
+    "zadanie": 93,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "Celem doświadczenia jest wyznaczenie ciepła właściwego wody. Do dyspozycji jest kalorymetr\nz dopasowaną do niego spiralą grzejną, zasilacz, termometr, stoper i ciecz wzorcowa – gliceryna\no znanym cieple właściwym. Do kalorymetru nalano gliceryny, zamknięto obwód spirali grzejnej,\nktórą wyłączono po czasie . Za pomocą mieszadła mieszano glicerynę podczas ogrzewania\ni po ustaleniu się temperatury została ona zmierzona z dokładnością do . Czynności te\npowtórzono, ogrzewając glicerynę w kalorymetrze przez czas 2, 3, 4 i 5 razy dłuższy. Następnie\npowtórzono tę procedurę dla wody. Początkowa temperatura obu cieczy w każdym pomiarze\nwynosiła , za każdym razem ogrzewano taką samą masę cieczy, a przez spiralę płynął prąd\no jednakowym natężeniu. W tabeli poniżej zamieszczono wyniki pomiarów.\nmieszadło\nnaczynie wewnętrzne\nkalorymetru",
+    "polecenie": "o\nTablicowa wartość ciepła właściwego wody wynosi jr [znak do sprawdzenia] 4200 Dp·q , a wyznaczona\no\nw doświadczeniu jr[sś [znak do sprawdzenia]4500\nDp·q.\nOblicz, o ile procent wyznaczona w doświadczeniu wartość tego ciepła różni się\nod wartości tablicowej.",
+    "warianty": [],
+    "odpowiedź": "jr[znak do sprawdzenia]sö•[znak do sprawdzenia]y€sú³[znak do sprawdzenia] U jr[znak do sprawdzenia]©¶ö•[znak do sprawdzenia]ysr³[znak do sprawdzenia]\n· 100% [znak do sprawdzenia]7,14%\njr[znak do sprawdzenia]©¶ö•[znak do sprawdzenia]ysr³[znak do sprawdzenia]",
+    "wskazówki": "jr[znak do sprawdzenia]sö•[znak do sprawdzenia]y€sú³[znak do sprawdzenia] U jr[znak do sprawdzenia]©¶ö•[znak do sprawdzenia]ysr³[znak do sprawdzenia] · 100% [znak do sprawdzenia] 4500 U 4200\n· 100% [znak do sprawdzenia] 4320000 · 100% [znak do sprawdzenia] 7,14%\njr[znak do sprawdzenia]©¶ö•[znak do sprawdzenia]ysr³[znak do sprawdzenia] 4200",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\n5.12) wykorzystuje pojęcie ciepła właściwego;\nWymagania szczegółowe\n12.3) przeprowadza złożone obliczenia liczbowe, posługując się\nkalkulatorem.",
+    "strony": {
+      "wstęp": [
+        91
+      ],
+      "polecenie": [
+        92
+      ],
+      "odpowiedź": [
+        380
+      ],
+      "wskazówki i rozwiązania zadań": [
+        269
+      ],
+      "wymagania_2012": [
+        459
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z93_1.png",
+        "strona": 91,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z93_1_2.png",
+        "strona": 91,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 269 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 92 (treść).",
+      "Znaki wzoru do sprawdzenia, s. 269 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 380 (odpowiedź).",
+      "Znaki wzoru do sprawdzenia, s. 92 (treść)."
+    ]
+  },
+  {
+    "id": "z93.4",
+    "zadanie": 93,
+    "podzadanie": 4,
+    "typ": "otwarte",
+    "wstęp": "Celem doświadczenia jest wyznaczenie ciepła właściwego wody. Do dyspozycji jest kalorymetr\nz dopasowaną do niego spiralą grzejną, zasilacz, termometr, stoper i ciecz wzorcowa – gliceryna\no znanym cieple właściwym. Do kalorymetru nalano gliceryny, zamknięto obwód spirali grzejnej,\nktórą wyłączono po czasie . Za pomocą mieszadła mieszano glicerynę podczas ogrzewania\ni po ustaleniu się temperatury została ona zmierzona z dokładnością do . Czynności te\npowtórzono, ogrzewając glicerynę w kalorymetrze przez czas 2, 3, 4 i 5 razy dłuższy. Następnie\npowtórzono tę procedurę dla wody. Początkowa temperatura obu cieczy w każdym pomiarze\nwynosiła , za każdym razem ogrzewano taką samą masę cieczy, a przez spiralę płynął prąd\no jednakowym natężeniu. W tabeli poniżej zamieszczono wyniki pomiarów.\nmieszadło\nnaczynie wewnętrzne\nkalorymetru",
+    "polecenie": "Wyznaczone ciepło właściwe wody różni się od wartości tablicowej.\nZapisz dwie przyczyny, które są tego powodem. Zaproponuj modyfikację przyrządu\nużytego w doświadczeniu, która spowoduje zmniejszenie tej różnicy.",
+    "warianty": [],
+    "odpowiedź": "Przyczyny strat energii:\n– nie uwzględniamy strat ciepła do otoczenia,\n– nie uwzględniamy ciepła pobranego przez kalorymetr.\nPoprawienie izolacji pomiędzy ściankami naczynia wewnętrznego i zewnętrznego\nkalorymetru.",
+    "wskazówki": "Należy zwrócić uwagę, na ciała biorące udział w wymianie ciepła podczas doświadczenia,\nw którym:\n1. nie uwzględniamy strat ciepła do otoczenia,\n2. nie uwzględniamy ciepła pobranego przez kalorymetr.\nAby zmniejszyć różnicę między wartością obliczoną i tablicową, należy zmniejszyć straty\nciepła do otoczenia, czyli należy poprawić izolację pomiędzy ściankami naczynia\nwewnętrznego i zewnętrznego kalorymetru.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\n12.6) opisuje podstawowe zasady niepewności pomiaru ([…] wskazywanie\nWymagania szczegółowe wielkości, której pomiar ma decydujący wkład na niepewność otrzymanego\nwyniku wyznaczanej wielkości fizycznej);\n12.7) […] krytycznie analizuje realność otrzymanego wyniku.",
+    "strony": {
+      "wstęp": [
+        91
+      ],
+      "polecenie": [
+        92
+      ],
+      "odpowiedź": [
+        380
+      ],
+      "wskazówki i rozwiązania zadań": [
+        269,
+        270
+      ],
+      "wymagania_2012": [
+        459
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z93_1.png",
+        "strona": 91,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z93_1_2.png",
+        "strona": 91,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z93.5",
+    "zadanie": 93,
+    "podzadanie": 5,
+    "typ": "otwarte",
+    "wstęp": "Celem doświadczenia jest wyznaczenie ciepła właściwego wody. Do dyspozycji jest kalorymetr\nz dopasowaną do niego spiralą grzejną, zasilacz, termometr, stoper i ciecz wzorcowa – gliceryna\no znanym cieple właściwym. Do kalorymetru nalano gliceryny, zamknięto obwód spirali grzejnej,\nktórą wyłączono po czasie . Za pomocą mieszadła mieszano glicerynę podczas ogrzewania\ni po ustaleniu się temperatury została ona zmierzona z dokładnością do . Czynności te\npowtórzono, ogrzewając glicerynę w kalorymetrze przez czas 2, 3, 4 i 5 razy dłuższy. Następnie\npowtórzono tę procedurę dla wody. Początkowa temperatura obu cieczy w każdym pomiarze\nwynosiła , za każdym razem ogrzewano taką samą masę cieczy, a przez spiralę płynął prąd\no jednakowym natężeniu. W tabeli poniżej zamieszczono wyniki pomiarów.\nmieszadło\nnaczynie wewnętrzne\nkalorymetru",
+    "polecenie": "Zapisz, czy analizując jedynie dane z tabeli lub wykresu, nie wykonując obliczeń,\nmożesz ustalić czy ciepło właściwe wody jest większe niż ciepło właściwe gliceryny.\nUzasadnij odpowiedź.",
+    "warianty": [],
+    "odpowiedź": "Tak. Dostarczenie tej samej ilości energii do wody powoduje mniejszy przyrost jej\ntemperatury niż gliceryny, co świadczy o tym, że ciepło właściwe wody jest większe niż\ngliceryny.",
+    "wskazówki": "Należy skorzystać ze wzoru na pobrane przez ciecz ciepło m [znak do sprawdzenia]· jr · ∆{ i przekształcić\nf\ngo do postaci jr [znak do sprawdzenia]\n1·∆ø .\nPonieważ obie ciecze mają tę samą masę oraz pobrały taką samą ilość ciepła, a przyrost\ntemperatury wody jest mniejszy niż gliceryny, to ma ona większe ciepło właściwe.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe\n5.12) wykorzystuje pojęcie ciepła właściwego.",
+    "strony": {
+      "wstęp": [
+        91
+      ],
+      "polecenie": [
+        92
+      ],
+      "odpowiedź": [
+        380
+      ],
+      "wskazówki i rozwiązania zadań": [
+        270
+      ],
+      "wymagania_2012": [
+        459
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z93_1.png",
+        "strona": 91,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z93_1_2.png",
+        "strona": 91,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 270 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 270 (omówienie)."
+    ]
+  },
+  {
+    "id": "z94.1",
+    "zadanie": 94,
+    "podzadanie": 1,
+    "typ": "zamknięte",
+    "wstęp": "W laboratorium wyznaczano ciepło właściwe gliceryny metodą ostygania. W metodzie tej\n∆T\nwykorzystuje się prawo Newtona, według którego szybkość stygnięcia cieczy jest\n∆t\nproporcjonalna do różnicy temperatur pomiędzy temperaturą cieczy i otoczenia. Szybkość\nostygania zależy zarówno od własności ciała stygnącego, jak i ośrodka. Ciało stygnie tym\nwolniej, im jego temperatura jest bliższa temperaturze otoczenia. Z przeprowadzonych\ndoświadczeń wynika, że ciała o mniejszym cieple właściwym stygną szybciej niż te, których\nciepło właściwe jest większe (przy tej samej objętości ciał). Do obliczenia ciepła właściwego\ncieczy A musimy w doświadczeniu używać wzorcowej cieczy B, której ciepło właściwe jest\nm ⋅ c ⋅ t\nB B A\nznane. Następnie zastosować zależność c = , gdzie mA, mB to masy tej samej\nA\nm ⋅ t\nA B\nobjętości cieczy A i B, tA, tB – czasy stygnięcia cieczy A i B od temperatury początkowej T1\ndo końcowej T2, a cA i cB ciepła właściwe cieczy.",
+    "polecenie": "Poniżej zapisano w przypadkowej kolejności czynności, jakie należy wykonać podczas\npomiarów. Czynności oznaczono literami A–E.",
+    "warianty": [
+      "A. Notować co 0,5 minuty temperaturę, przez ok. 15 minut.",
+      "B. Wlać do kalorymetru z mieszadełkiem 15 cm3 podgrzanej do 80°C wody. Nałożyć\nprzykrywkę. Włożyć do kalorymetru termometr.",
+      "C. Zważyć naczynko kalorymetryczne z mieszadełkiem.",
+      "D. Pomiary wykonać dla gliceryny.",
+      "E. Zważyć naczynko z wodą i mieszadełkiem, wyznaczyć masę wody.\nUzupełnij poniższą tabelę wpisując w wiersze litery odpowiadające czynnościom\nw poprawnej kolejności tak, aby pomiar był właściwie wykonany. Jeden wiersz tabeli\nzostał uzupełniony.\n| Czynność 1. | |\n| Czynność 2. | |\n| Czynność 3. | |\n| Czynność 4. | E |\n| Czynność 5. | |"
+    ],
+    "odpowiedź": "| Czynność 1. | C |\n| Czynność 2. | B |\n| Czynność 3. | A |\n| Czynność 4. | E |\n| Czynność 5. | D |",
+    "wskazówki": "Czynność 1. Doświadczenie należy rozpocząć od przygotowania naczynia kalorymetrycznego\nz mieszadełkiem, po czym trzeba zważyć to naczynie wraz z mieszadełkiem.\nCzynność 2. Po zważeniu kalorymetru z mieszadełkiem należy wlać do niego 15 cm3 wody\npodgrzanej do temperatury 80°C, po czym należy nałożyć przykrywkę i włożyć\ndo kalorymetru termometr.\nCzynność 3. Po wykonaniu powyższych czynności należy przystąpić do dokonywania\npomiarów. Notować, co 0,5 minuty temperaturę, przez ok. 15 minut.\nCzynność 5. Po wykonaniu pomiarów dla wody, należy wykonać te same czynności,\nzastępując wodę gliceryną.",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne V. Planowanie i wykonywanie prostych doświadczeń i analiza ich wyników.\n13.3) Wymagania doświadczalne dotyczące ciepła właściwego\nWymagania szczegółowe\n(np. wyznaczenie ciepła właściwego danej cieczy).",
+    "strony": {
+      "wstęp": [
+        92
+      ],
+      "polecenie": [
+        92,
+        93
+      ],
+      "odpowiedź": [
+        380
+      ],
+      "wskazówki i rozwiązania zadań": [
+        270
+      ],
+      "wymagania_2012": [
+        459
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 92 (treść)."
+    ]
+  },
+  {
+    "id": "z94.2",
+    "zadanie": 94,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "W laboratorium wyznaczano ciepło właściwe gliceryny metodą ostygania. W metodzie tej\n∆T\nwykorzystuje się prawo Newtona, według którego szybkość stygnięcia cieczy jest\n∆t\nproporcjonalna do różnicy temperatur pomiędzy temperaturą cieczy i otoczenia. Szybkość\nostygania zależy zarówno od własności ciała stygnącego, jak i ośrodka. Ciało stygnie tym\nwolniej, im jego temperatura jest bliższa temperaturze otoczenia. Z przeprowadzonych\ndoświadczeń wynika, że ciała o mniejszym cieple właściwym stygną szybciej niż te, których\nciepło właściwe jest większe (przy tej samej objętości ciał). Do obliczenia ciepła właściwego\ncieczy A musimy w doświadczeniu używać wzorcowej cieczy B, której ciepło właściwe jest\nm ⋅ c ⋅ t\nB B A\nznane. Następnie zastosować zależność c = , gdzie mA, mB to masy tej samej\nA\nm ⋅ t\nA B\nobjętości cieczy A i B, tA, tB – czasy stygnięcia cieczy A i B od temperatury początkowej T1\ndo końcowej T2, a cA i cB ciepła właściwe cieczy.",
+    "polecenie": "W celu wyznaczenia ciepła właściwego gliceryny odmierzono 15 cm3 gliceryny i tyle samo\ng g\nwody. Gęstość wody wynosi 1 natomiast gliceryny 1,3 . Ciepło właściwe wody\n3 3\ncm cm\nJ\nwynosi 4190 . Ciecze podgrzano do temperatury 80°C. Pomiary rozpoczęto\nkg ⋅ K\nod temperatury początkowej 75°C i ciecze stygły do temperatury 30°C (patrz wykres)\ntemperatura, °C\nczas, min\nOblicz ciepło właściwe gliceryny.",
+    "warianty": [],
+    "odpowiedź": "m ⋅ c ⋅ t J\nw w w\nc = = 2275\ng\nm ⋅ t kg ⋅ K\ng g",
+    "wskazówki": "Z tekstu wstępnego wynika, że gęstość gliceryny można obliczyć z zależności:\nm ⋅ c ⋅ t\nw w w\nc = ,\ng\nm ⋅ t\ng g\nGdzie: mg, mw to masy tej samej objętości gliceryny i wody, tg, tw – czasy stygnięcia gliceryny\ni wody od temperatury początkowej T1 do końcowej T2, a cg i cw ciepła właściwe odpowiednio\ngliceryny i wody.\nm\nKorzystając z definicji gęstości: ρ= ,\nV\nnależy obliczyć masę wody (mw = 15 g) i gliceryny (mg = 19,5 g).\nZ wykresu można odczytać czasy stygnięcia wody i gliceryny od temperatury 75°C\ndo temperatury 30°C, tw = 12 min − 4 min = 8 min i tg = 9,5 min −3,5 min = 6 min.\nUzyskane wyniki należy podstawić do wzoru opisującego zależność:\nm ⋅ c ⋅ t J\nw w w\nc = = 2275 .\ng\nm ⋅ t kg ⋅ K\ng g",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystywania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśnienia procesów i zjawisk w przyrodzie.\n13.3) Wymagania doświadczalne dotyczące ciepła właściwego\nWymagania szczegółowe\n(np. wyznaczenie ciepła właściwego danej cieczy).",
+    "strony": {
+      "wstęp": [
+        92
+      ],
+      "polecenie": [
+        93
+      ],
+      "odpowiedź": [
+        380
+      ],
+      "wskazówki i rozwiązania zadań": [
+        270
+      ],
+      "wymagania_2012": [
+        459
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z94_2.png",
+        "strona": 93,
+        "rola": "polecenie"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 270 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 380 (odpowiedź).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 92 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 93 (treść)."
+    ]
+  },
+  {
+    "id": "z94.3",
+    "zadanie": 94,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "W laboratorium wyznaczano ciepło właściwe gliceryny metodą ostygania. W metodzie tej\n∆T\nwykorzystuje się prawo Newtona, według którego szybkość stygnięcia cieczy jest\n∆t\nproporcjonalna do różnicy temperatur pomiędzy temperaturą cieczy i otoczenia. Szybkość\nostygania zależy zarówno od własności ciała stygnącego, jak i ośrodka. Ciało stygnie tym\nwolniej, im jego temperatura jest bliższa temperaturze otoczenia. Z przeprowadzonych\ndoświadczeń wynika, że ciała o mniejszym cieple właściwym stygną szybciej niż te, których\nciepło właściwe jest większe (przy tej samej objętości ciał). Do obliczenia ciepła właściwego\ncieczy A musimy w doświadczeniu używać wzorcowej cieczy B, której ciepło właściwe jest\nm ⋅ c ⋅ t\nB B A\nznane. Następnie zastosować zależność c = , gdzie mA, mB to masy tej samej\nA\nm ⋅ t\nA B\nobjętości cieczy A i B, tA, tB – czasy stygnięcia cieczy A i B od temperatury początkowej T1\ndo końcowej T2, a cA i cB ciepła właściwe cieczy.",
+    "polecenie": "Wykonując pomiary, uczniowie otrzymali średnią wartość ciepła właściwego dla gliceryny\nJ\n= 2275 . W tablicach fizycznych odczytali wartość ciepła właściwego dla gliceryny\ngc\nkg ⋅ K\nJ\nrówną c = 2386 .\nkg ⋅ K\nOblicz niepewność względną, z jaką udało się im wyznaczyć ciepło właściwe gliceryny\nw tym doświadczeniu.",
+    "warianty": [],
+    "odpowiedź": "∆cg\n= 0,047 = 4,7%\nc",
+    "wskazówki": "Niepewność względną należy obliczyć z zależności:\n∆c c −c\ng t d\n= ,\nc c\nt t\ngdzie ct oznacza wartość teoretyczną ciepła właściwego gliceryny odczytaną z tablic,\nnatomiast cd to wartość ciepła właściwego otrzymana w doświadczeniu.\n∆cg\nNależy podstawić dane liczbowe i wynik podać w procentach = 0,047 = 4,7% .\nc",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystywania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśnienia procesów i zjawisk w przyrodzie.\n13.3) Wymagania doświadczalne dotyczące ciepła właściwego\n(np. wyznaczenie ciepła właściwego danej cieczy).\nWymagania szczegółowe Uczeń:\n12.6) opisuje podstawowe zasady niepewności pomiaru (szacowanie\nniepewności pomiaru, obliczanie niepewności względnej […]).",
+    "strony": {
+      "wstęp": [
+        92
+      ],
+      "polecenie": [
+        93
+      ],
+      "odpowiedź": [
+        381
+      ],
+      "wskazówki i rozwiązania zadań": [
+        270
+      ],
+      "wymagania_2012": [
+        460
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 270 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 381 (odpowiedź).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 92 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 93 (treść)."
+    ]
+  },
+  {
+    "id": "z94.4",
+    "zadanie": 94,
+    "podzadanie": 4,
+    "typ": "P-F",
+    "wstęp": "W laboratorium wyznaczano ciepło właściwe gliceryny metodą ostygania. W metodzie tej\n∆T\nwykorzystuje się prawo Newtona, według którego szybkość stygnięcia cieczy jest\n∆t\nproporcjonalna do różnicy temperatur pomiędzy temperaturą cieczy i otoczenia. Szybkość\nostygania zależy zarówno od własności ciała stygnącego, jak i ośrodka. Ciało stygnie tym\nwolniej, im jego temperatura jest bliższa temperaturze otoczenia. Z przeprowadzonych\ndoświadczeń wynika, że ciała o mniejszym cieple właściwym stygną szybciej niż te, których\nciepło właściwe jest większe (przy tej samej objętości ciał). Do obliczenia ciepła właściwego\ncieczy A musimy w doświadczeniu używać wzorcowej cieczy B, której ciepło właściwe jest\nm ⋅ c ⋅ t\nB B A\nznane. Następnie zastosować zależność c = , gdzie mA, mB to masy tej samej\nA\nm ⋅ t\nA B\nobjętości cieczy A i B, tA, tB – czasy stygnięcia cieczy A i B od temperatury początkowej T1\ndo końcowej T2, a cA i cB ciepła właściwe cieczy.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Szybkość stygnięcia cieczy zależy od jej masy i ciepła właściwego.",
+      "2. Jako cieczy wzorcowej możemy używać tylko wody, gdyż jej ciepło właściwe J wynosi 4190 . kg ⋅ K",
+      "3. W przypadku tej samej objętości dwóch cieczy, szybciej stygnie ciecz o większym cieple właściwym."
+    ],
+    "odpowiedź": "1. P\n2. F\n3. F",
+    "wskazówki": "1. Szybkość, z jaką stygnie ciecz, zależy od jej masy i od rodzaju cieczy. Dwie ciecze o tej\nsamej objętości stygną w tym samym zakresie temperatur w różnych przedziałach czasu.\nCiecz o cieple właściwym większym stygnie wolniej niż ciecz o mniejszym cieple właściwym.\n2. Jako cieczy wzorcowej w doświadczeniu możemy używać dowolnej cieczy, której ciepło\nwłaściwe jest nam znane. Między innymi możemy używać jako cieczy wzorcowej wody.\nJednak nie jest to jedyna ciecz możliwa do analizy w doświadczeniu.\n3. Z przeprowadzonych doświadczeń wynika, że ciała o mniejszym cieple właściwym stygną\nszybciej niż te, których ciepło właściwe jest większe (przy tej samej objętości ciał).",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystywania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśnienia procesów i zjawisk w przyrodzie.\n13.3) Wymagania doświadczalne dotyczące ciepła właściwego\nWymagania szczegółowe\n(np. wyznaczenie ciepła właściwego danej cieczy).",
+    "strony": {
+      "wstęp": [
+        92
+      ],
+      "polecenie": [
+        94
+      ],
+      "odpowiedź": [
+        381
+      ],
+      "wskazówki i rozwiązania zadań": [
+        271
+      ],
+      "wymagania_2012": [
+        460
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 92 (treść)."
+    ]
+  },
+  {
+    "id": "z95.1",
+    "zadanie": 95,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Uczniowie postanowili wyznaczyć doświadczalnie ciepło właściwe powietrza, poddawanego\nprocesowi ogrzewania przy stałej objętości.\nWykorzystali w tym celu butelkę wykonaną z twardego, sztywnego tworzywa o objętości 1 l,\nw której umieścili spiralę wykonaną z cienkiego drutu oporowego i elektroniczny czujnik\ntemperatury dołączony do miernika uniwersalnego. Przewody doprowadzające napięcie\ndo grzałki i czujnika przeprowadzili przez korek butelki, uszczelniając je klejem.\nSpiralę grzejną znajdującą się w butelce zasilali z kondensatora o pojemności elektrycznej\n10 000 µF. Przełącznik (K) umożliwiał ładowanie kondensatora z zasilacza o napięciu 40 V,\na następnie zasilanie grzałki podczas jego rozładowania. Układ pomiarowy przedstawia\nponiższy rysunek.\ndo miernika\nPoczątkowa temperatura powietrza w butelce wynosiła 20°C, a jego ciśnienie było równe\nciśnieniu atmosferycznemu 1000 hPa. Po wykonaniu szeregu pomiarów uczniowie\nstwierdzili, że maksymalna temperatura powietrza w butelce po jednorazowym rozładowaniu\nkondensatora wynosiła średnio 25°C. Z tablic odczytali, że gęstość powietrza w tych\nkg\nwarunkach jest równa ok. 1,2 . Powietrze w butelce potraktowali w obliczeniach jak gaz\n3\nm\ndoskonały oraz przyjęli, że objętość butelki nie uległa zmianie. Założyli również brak strat\nenergii w trakcie ogrzewania powietrza w butelce.",
+    "polecenie": "Oblicz końcowe ciśnienie powietrza w butelce.",
+    "warianty": [],
+    "odpowiedź": "≈ 1017 hPa\nkp",
+    "wskazówki": "W warunkach przedstawionych w treści zadania gaz ulegnie przemianie izochorycznej.\np = p\n0 k\nDla przemiany tej spełniony jest warunek: .\nT T\n0 k\nCiśnienie końcowe powietrza można zatem przedstawić równaniem:\np ⋅T [znak do sprawdzenia] hPa ⋅ K [znak do sprawdzenia]\n0 k\np = = hPa\nk [znak do sprawdzenia] [znak do sprawdzenia]\nT K\n0\n1000 ⋅ 298\n= ≈ 1017hPa .\nkp\n293",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe 5.1) wyjaśnia założenia gazu doskonałego i stosuje równanie gazu\ndoskonałego (równania Clapeyrona) do wyznaczenia parametrów gazu.",
+    "strony": {
+      "wstęp": [
+        94
+      ],
+      "polecenie": [
+        94
+      ],
+      "odpowiedź": [
+        381
+      ],
+      "wskazówki i rozwiązania zadań": [
+        271
+      ],
+      "wymagania_2012": [
+        460
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z95_1.png",
+        "strona": 94,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 271 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 94 (treść).",
+      "Znaki wzoru do sprawdzenia, s. 271 (omówienie)."
+    ]
+  },
+  {
+    "id": "z95.2",
+    "zadanie": 95,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Uczniowie postanowili wyznaczyć doświadczalnie ciepło właściwe powietrza, poddawanego\nprocesowi ogrzewania przy stałej objętości.\nWykorzystali w tym celu butelkę wykonaną z twardego, sztywnego tworzywa o objętości 1 l,\nw której umieścili spiralę wykonaną z cienkiego drutu oporowego i elektroniczny czujnik\ntemperatury dołączony do miernika uniwersalnego. Przewody doprowadzające napięcie\ndo grzałki i czujnika przeprowadzili przez korek butelki, uszczelniając je klejem.\nSpiralę grzejną znajdującą się w butelce zasilali z kondensatora o pojemności elektrycznej\n10 000 µF. Przełącznik (K) umożliwiał ładowanie kondensatora z zasilacza o napięciu 40 V,\na następnie zasilanie grzałki podczas jego rozładowania. Układ pomiarowy przedstawia\nponiższy rysunek.\ndo miernika\nPoczątkowa temperatura powietrza w butelce wynosiła 20°C, a jego ciśnienie było równe\nciśnieniu atmosferycznemu 1000 hPa. Po wykonaniu szeregu pomiarów uczniowie\nstwierdzili, że maksymalna temperatura powietrza w butelce po jednorazowym rozładowaniu\nkondensatora wynosiła średnio 25°C. Z tablic odczytali, że gęstość powietrza w tych\nkg\nwarunkach jest równa ok. 1,2 . Powietrze w butelce potraktowali w obliczeniach jak gaz\n3\nm\ndoskonały oraz przyjęli, że objętość butelki nie uległa zmianie. Założyli również brak strat\nenergii w trakcie ogrzewania powietrza w butelce.",
+    "polecenie": "Na podstawie danych przedstawionych w treści zadania oszacuj wartość ciepła\nwłaściwego powietrza zawartego w butelce.",
+    "warianty": [],
+    "odpowiedź": "J\ncv ≈ 1333,3\nkg ⋅ K",
+    "wskazówki": "2\nC ⋅U\nEnergia naładowanego kondensatora jest równa Ec = . Po dołączeniu kondensatora\n2\ndo grzałki kondensator ulegnie rozładowaniu, przy czym w obwodzie będzie płynął prąd\nelektryczny. Prąd płynąc przez grzałkę, spowoduje wykonanie pracy i wydzielenie ciepła.\nCiepło wydzielone w grzałce spowoduje ogrzanie gazu, powodując wzrost jego temperatury.\nCiepło pobrane przez powietrze: Q = m ⋅ c ⋅ T .\nV ∆\nZatem energia naładowanego kondensatora będzie równa ciepłu pobranemu przez powietrze.\n2\nC ⋅U\n= m ⋅ c ⋅ T ,\nV ∆\n2\n[znak do sprawdzenia] C 2 [znak do sprawdzenia]\n2 2 ⋅ V\nC ⋅U [znak do sprawdzenia] F ⋅ V C ⋅ V J [znak do sprawdzenia]\nV\nskąd po przekształceniu równania: cV = 2 = = =\n[znak do sprawdzenia] [znak do sprawdzenia]\n⋅ m ⋅ ∆T kg ⋅ K kg ⋅ K kg ⋅ K kg ⋅ K\n[znak do sprawdzenia] [znak do sprawdzenia]\n[znak do sprawdzenia] [znak do sprawdzenia]\n−3\nMasa powietrza w butelce m = 1,2 ⋅10 kg ,\n−3 2\n10 ⋅10 ⋅ 40 J\nczyli: = = 1333,3 .\ncV −3\n2 ⋅1,2 ⋅10 ⋅5 kg ⋅ K",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne V. Planowanie i wykonywanie prostych doświadczeń i analiza ich wyników.\nUczeń:\nWymagania szczegółowe 5.12) wykorzystuje pojęcie ciepła właściwego oraz ciepła przemiany\nfazowej w analizie bilansu cieplnego.",
+    "strony": {
+      "wstęp": [
+        94
+      ],
+      "polecenie": [
+        94
+      ],
+      "odpowiedź": [
+        381
+      ],
+      "wskazówki i rozwiązania zadań": [
+        271
+      ],
+      "wymagania_2012": [
+        460
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z95_1.png",
+        "strona": 94,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 271 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 381 (odpowiedź).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 94 (treść).",
+      "Znaki wzoru do sprawdzenia, s. 271 (omówienie)."
+    ]
+  },
+  {
+    "id": "z95.3",
+    "zadanie": 95,
+    "podzadanie": 3,
+    "typ": "zamknięte",
+    "wstęp": "Uczniowie postanowili wyznaczyć doświadczalnie ciepło właściwe powietrza, poddawanego\nprocesowi ogrzewania przy stałej objętości.\nWykorzystali w tym celu butelkę wykonaną z twardego, sztywnego tworzywa o objętości 1 l,\nw której umieścili spiralę wykonaną z cienkiego drutu oporowego i elektroniczny czujnik\ntemperatury dołączony do miernika uniwersalnego. Przewody doprowadzające napięcie\ndo grzałki i czujnika przeprowadzili przez korek butelki, uszczelniając je klejem.\nSpiralę grzejną znajdującą się w butelce zasilali z kondensatora o pojemności elektrycznej\n10 000 µF. Przełącznik (K) umożliwiał ładowanie kondensatora z zasilacza o napięciu 40 V,\na następnie zasilanie grzałki podczas jego rozładowania. Układ pomiarowy przedstawia\nponiższy rysunek.\ndo miernika\nPoczątkowa temperatura powietrza w butelce wynosiła 20°C, a jego ciśnienie było równe\nciśnieniu atmosferycznemu 1000 hPa. Po wykonaniu szeregu pomiarów uczniowie\nstwierdzili, że maksymalna temperatura powietrza w butelce po jednorazowym rozładowaniu\nkondensatora wynosiła średnio 25°C. Z tablic odczytali, że gęstość powietrza w tych\nkg\nwarunkach jest równa ok. 1,2 . Powietrze w butelce potraktowali w obliczeniach jak gaz\n3\nm\ndoskonały oraz przyjęli, że objętość butelki nie uległa zmianie. Założyli również brak strat\nenergii w trakcie ogrzewania powietrza w butelce.",
+    "polecenie": "Zaznacz poprawną odpowiedź.\nZależność napięcia pomiędzy okładkami kondensatora w czasie jego rozładowania przez opór\ngrzałki prawidłowo przedstawia szkic wykresu",
+    "warianty": [
+      "A.",
+      "B.",
+      "C.",
+      "D."
+    ],
+    "odpowiedź": "B",
+    "wskazówki": "W momencie zamknięcia obwodu kondensatora z grzałką napięcie pomiędzy okładkami\nkondensatora ma największą wartość, w związku z czym w obwodzie popłynie przez moment\n∆Q\nprąd elektryczny o maksymalnej wartości. Ponieważ natężenie prądu, I = , zatem\n∆t\nw chwili początkowej zmiana ładunku na okładkach kondensatora ∆Q będzie największa.\nRozładowywanie kondensatora spowoduje zmniejszanie się napięcia między okładkami\nkondensatora.\nZmniejszanie tego napięcia spowoduje, że w tych samych odstępach czasu ładunek\nprzepływający w obwodzie będzie coraz mniejszy, granicznie dążąc do zera. Zatem napięcie\nrównież w miarę upływu czasu będzie granicznie dążyć do zera.",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne V. Planowanie i wykonywanie prostych doświadczeń i analiza ich wyników.\nUczeń:\nWymagania szczegółowe 8.4) stosuje prawa Kirchhoffa do analizy obwodów elektrycznych;\n7.8) posługuje się pojęciem pojemności elektrycznej kondensatora.",
+    "strony": {
+      "wstęp": [
+        94
+      ],
+      "polecenie": [
+        95
+      ],
+      "odpowiedź": [
+        381
+      ],
+      "wskazówki i rozwiązania zadań": [
+        271,
+        272
+      ],
+      "wymagania_2012": [
+        460
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z95_1.png",
+        "strona": 94,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z95_3_2.png",
+        "strona": 95,
+        "rola": "polecenie"
+      },
+      {
+        "plik": "rysunki/z95_3_3.png",
+        "strona": 95,
+        "rola": "polecenie"
+      },
+      {
+        "plik": "rysunki/z95_3_4.png",
+        "strona": 95,
+        "rola": "polecenie"
+      },
+      {
+        "plik": "rysunki/z95_3_5.png",
+        "strona": 95,
+        "rola": "polecenie"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 271 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 94 (treść)."
+    ]
+  },
+  {
+    "id": "z95.4",
+    "zadanie": 95,
+    "podzadanie": 4,
+    "typ": "otwarte",
+    "wstęp": "Uczniowie postanowili wyznaczyć doświadczalnie ciepło właściwe powietrza, poddawanego\nprocesowi ogrzewania przy stałej objętości.\nWykorzystali w tym celu butelkę wykonaną z twardego, sztywnego tworzywa o objętości 1 l,\nw której umieścili spiralę wykonaną z cienkiego drutu oporowego i elektroniczny czujnik\ntemperatury dołączony do miernika uniwersalnego. Przewody doprowadzające napięcie\ndo grzałki i czujnika przeprowadzili przez korek butelki, uszczelniając je klejem.\nSpiralę grzejną znajdującą się w butelce zasilali z kondensatora o pojemności elektrycznej\n10 000 µF. Przełącznik (K) umożliwiał ładowanie kondensatora z zasilacza o napięciu 40 V,\na następnie zasilanie grzałki podczas jego rozładowania. Układ pomiarowy przedstawia\nponiższy rysunek.\ndo miernika\nPoczątkowa temperatura powietrza w butelce wynosiła 20°C, a jego ciśnienie było równe\nciśnieniu atmosferycznemu 1000 hPa. Po wykonaniu szeregu pomiarów uczniowie\nstwierdzili, że maksymalna temperatura powietrza w butelce po jednorazowym rozładowaniu\nkondensatora wynosiła średnio 25°C. Z tablic odczytali, że gęstość powietrza w tych\nkg\nwarunkach jest równa ok. 1,2 . Powietrze w butelce potraktowali w obliczeniach jak gaz\n3\nm\ndoskonały oraz przyjęli, że objętość butelki nie uległa zmianie. Założyli również brak strat\nenergii w trakcie ogrzewania powietrza w butelce.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie.\n1. Zastosowanie grzałki o 2-krotnie większym oporze 2-krotnie zwiększy ilość\nciepła dostarczonego do powietrza.\n2. W celu uzyskania kondensatora o pojemności elektrycznej 10 000 µF można\nużyć kondensatorów o mniejszych pojemnościach połączonych szeregowo.\n3. Całkowity ładunek zgromadzony na obu okładkach kondensatora po jego\nnaładowaniu jest równy zeru.",
+    "warianty": [],
+    "odpowiedź": "1. F\n2. F\n3. P",
+    "wskazówki": "1. Ilość ciepła dostarczonego do powietrza zależy jedynie od energii zgromadzonej\nw kondensatorze. Zatem opór grzałki nie ma wpływu na ilość dostarczonego ciepła.\n2. Przy połączeniu szeregowym kondensatorów pojemność zastępcza jest zawsze mniejsza,\nod pojemności kondensatora, o najmniejszej pojemności elektrycznej. Zatem połączenie\nszeregowe dowolnej ilości kondensatorów o pojemnościach mniejszych od 10 000 µF, nie\npozwoli uzyskać baterii kondensatorów o pojemności 10 000 µF.\n3. Proces ładowania (rozładowanego) kondensatora polega na przeniesieniu elektronów\nz jednej okładki kondensatora na drugą. Jedna z nich jest naładowana dodatnio, a druga\nujemnie ładunkami o takiej samej wartości. Zatem całkowity ładunek na obu okładkach\nnaładowanego kondensatora jest równy zeru.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\n8.6) oblicza pracę wykonaną podczas przepływu prądu przez różne elementy\nWymagania szczegółowe\nobwodu oraz moc rozproszoną na oporze;\n7.8) posługuje się pojęciem pojemności elektrycznej kondensatora.",
+    "strony": {
+      "wstęp": [
+        94
+      ],
+      "polecenie": [
+        95
+      ],
+      "odpowiedź": [
+        381
+      ],
+      "wskazówki i rozwiązania zadań": [
+        272
+      ],
+      "wymagania_2012": [
+        460
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z95_1.png",
+        "strona": 94,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z95_4_2.png",
+        "strona": 95,
+        "rola": "polecenie"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 94 (treść)."
+    ]
+  },
+  {
+    "id": "z95.5",
+    "zadanie": 95,
+    "podzadanie": 5,
+    "typ": "otwarte",
+    "wstęp": "Uczniowie postanowili wyznaczyć doświadczalnie ciepło właściwe powietrza, poddawanego\nprocesowi ogrzewania przy stałej objętości.\nWykorzystali w tym celu butelkę wykonaną z twardego, sztywnego tworzywa o objętości 1 l,\nw której umieścili spiralę wykonaną z cienkiego drutu oporowego i elektroniczny czujnik\ntemperatury dołączony do miernika uniwersalnego. Przewody doprowadzające napięcie\ndo grzałki i czujnika przeprowadzili przez korek butelki, uszczelniając je klejem.\nSpiralę grzejną znajdującą się w butelce zasilali z kondensatora o pojemności elektrycznej\n10 000 µF. Przełącznik (K) umożliwiał ładowanie kondensatora z zasilacza o napięciu 40 V,\na następnie zasilanie grzałki podczas jego rozładowania. Układ pomiarowy przedstawia\nponiższy rysunek.\ndo miernika\nPoczątkowa temperatura powietrza w butelce wynosiła 20°C, a jego ciśnienie było równe\nciśnieniu atmosferycznemu 1000 hPa. Po wykonaniu szeregu pomiarów uczniowie\nstwierdzili, że maksymalna temperatura powietrza w butelce po jednorazowym rozładowaniu\nkondensatora wynosiła średnio 25°C. Z tablic odczytali, że gęstość powietrza w tych\nkg\nwarunkach jest równa ok. 1,2 . Powietrze w butelce potraktowali w obliczeniach jak gaz\n3\nm\ndoskonały oraz przyjęli, że objętość butelki nie uległa zmianie. Założyli również brak strat\nenergii w trakcie ogrzewania powietrza w butelce.",
+    "polecenie": "Zapisz trzy przyczyny strat energii cieplnej dostarczonej w wyniku przepływu prądu\nprzez grzałkę do układu pomiarowego.",
+    "warianty": [],
+    "odpowiedź": "Określenie trzech spośród wymienionych, dowolnych (związanych z funkcjonowaniem\nprzedstawionego układu pomiarowego) przyczyn strat energii:\n− rozpraszanie ciepła do otoczenia,\n− pobranie ciepła przez materiał, z którego wykonano butelkę,\n− wydzielanie ciepła w przewodach zasilających grzałkę,\n− pobranie ciepła przez spiralę grzałki,\n− pobranie ciepła przez przewody doprowadzające,\n− pobranie ciepła przez czujnik temperatury.",
+    "wskazówki": "W przedstawionym układzie pomiarowym straty energii są spowodowane przez:\n− rozpraszanie ciepła do otoczenia,\n− pobranie ciepła przez materiał, z którego wykonano butelkę,\n− wydzielanie ciepła w przewodach zasilających grzałkę,\n− pobranie ciepła przez spiralę grzałki,\n− pobranie ciepła przez przewody doprowadzające,\n− pobranie ciepła przez czujnik temperatury.",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne V. Planowanie i wykonywanie prostych doświadczeń i analiza ich wyników.\nUczeń:\nWymagania szczegółowe 12.7) szacuje wartość spodziewanego wyniku obliczeń, krytycznie analizuje\nrealność otrzymanego wyniku.",
+    "strony": {
+      "wstęp": [
+        94
+      ],
+      "polecenie": [
+        95
+      ],
+      "odpowiedź": [
+        381
+      ],
+      "wskazówki i rozwiązania zadań": [
+        272
+      ],
+      "wymagania_2012": [
+        460
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z95_1.png",
+        "strona": 94,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 94 (treść)."
+    ]
+  },
+  {
+    "id": "z96.1",
+    "zadanie": 96,
+    "podzadanie": 1,
+    "typ": "zamknięte",
+    "wstęp": "Niektóre owady wykorzystują istnienie napięcia\npowierzchniowego wody do poruszania się na jej powierzchni.\nMożna sobie wyobrazić, że na granicy wody i powietrza jest\nbłona napięcia powierzchniowego pozwalająca na poruszanie się\nowadów bez zanurzania się do wody.\nWspółczynnik napięcia powierzchniowego można definiować\njako stosunek siły dążącej do rozerwania „błony”\nna powierzchni cieczy do długości brzegu tej powierzchni:\nF\nσ=\nl\ngdzie: F – wartość siły rozrywającej błonę, l – długość krawędzi.\nGrupa uczniów postanowiła wyznaczyć doświadczalnie\nwspółczynnik napięcia powierzchniowego wody. W tym celu\nużyła kroplomierza oraz wagi elektronicznej. Uczniowie\nwypuszczali z kroplomierza pojedyncze krople, starając się\nwykonać ich fotografie w momencie odrywania się od rurki\nkroplomierza (patrz fotografia). Masa 20 kropel wody wynosiła\n1,4 g. Średnica zewnętrzna rurki kroplomierza wynosiła 3,6 mm.\nPomiaru średnicy dokonali za pomocą suwmiarki o dokładności\n0,1 mm.",
+    "polecenie": "Zaznacz poprawne zakończenie zdania.\nWspółczynnik napięcia powierzchniowego wody zależy od",
+    "warianty": [
+      "A. temperatury.",
+      "B. wielkości powierzchni wody.",
+      "C. rodzaju naczynia, w którym woda się znajduje.",
+      "D. siły zewnętrznej działającej na błonę napięcia powierzchniowego.\nrurka"
+    ],
+    "odpowiedź": "A",
+    "wskazówki": "A. Z doświadczeń życia codziennego wiadomo, że im temperatura wody jest wyższa,\ntym łatwiej jest usunąć brud z naczyń czy też ubrań. A usuwanie jest tym skuteczniejsze,\nim mniejsze jest napięcie powierzchniowe wody.\nB. Nie zauważamy, żeby wielkość powierzchni wody w jeziorze miała istotny wpływ\nna poruszanie się owadów wykorzystujących napięcie powierzchniowe wody.\nC. Doświadczenia prowadzone podczas badania napięcia powierzchniowego nie wskazują,\nże rodzaj naczynia wpływa na jego wielkość.\nD. Siła zewnętrzna ma wpływ na wartość siły rozrywającej, ale nie na współczynnik napięcia\npowierzchniowego.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe G 3.5) opisuje zjawisko napięcia powierzchniowego na wybranym\nprzykładzie.",
+    "strony": {
+      "wstęp": [
+        95
+      ],
+      "polecenie": [
+        96
+      ],
+      "odpowiedź": [
+        381
+      ],
+      "wskazówki i rozwiązania zadań": [
+        272
+      ],
+      "wymagania_2012": [
+        461
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z96_1.png",
+        "strona": 95,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 95 (treść)."
+    ]
+  },
+  {
+    "id": "z96.2",
+    "zadanie": 96,
+    "podzadanie": 2,
+    "typ": "rysunek",
+    "wstęp": "Niektóre owady wykorzystują istnienie napięcia\npowierzchniowego wody do poruszania się na jej powierzchni.\nMożna sobie wyobrazić, że na granicy wody i powietrza jest\nbłona napięcia powierzchniowego pozwalająca na poruszanie się\nowadów bez zanurzania się do wody.\nWspółczynnik napięcia powierzchniowego można definiować\njako stosunek siły dążącej do rozerwania „błony”\nna powierzchni cieczy do długości brzegu tej powierzchni:\nF\nσ=\nl\ngdzie: F – wartość siły rozrywającej błonę, l – długość krawędzi.\nGrupa uczniów postanowiła wyznaczyć doświadczalnie\nwspółczynnik napięcia powierzchniowego wody. W tym celu\nużyła kroplomierza oraz wagi elektronicznej. Uczniowie\nwypuszczali z kroplomierza pojedyncze krople, starając się\nwykonać ich fotografie w momencie odrywania się od rurki\nkroplomierza (patrz fotografia). Masa 20 kropel wody wynosiła\n1,4 g. Średnica zewnętrzna rurki kroplomierza wynosiła 3,6 mm.\nPomiaru średnicy dokonali za pomocą suwmiarki o dokładności\n0,1 mm.",
+    "polecenie": "Na schematycznym rysunku przedstawiono kroplę wypływającą\nz kroplomierza.\nNarysuj wektory sił działających na nieruchomą kroplę.\nZachowaj proporcje między tymi siłami.",
+    "warianty": [],
+    "odpowiedź": "Zobacz rysunek odpowiedzi.",
+    "wskazówki": "Kropla wody wisi w polu grawitacyjnym oraz ma kontakt z kroplomierzem. Na kroplę\n→ →\ndziałają więc tylko dwie siły: ciężar Q oraz siła napięcia powierzchniowego F . Kropla jest\nnieruchoma, więc długości wektorów tych sił muszą być równe.",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne V. Planowanie i wykonywanie prostych doświadczeń i analiza ich wyników.\nUczeń:\nWymagania szczegółowe\n1.9) stosuje trzecią zasadę dynamiki Newtona do opisu zachowania się ciał.",
+    "strony": {
+      "wstęp": [
+        95
+      ],
+      "polecenie": [
+        96
+      ],
+      "odpowiedź": [
+        382
+      ],
+      "wskazówki i rozwiązania zadań": [
+        272
+      ],
+      "wymagania_2012": [
+        461
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z96_1.png",
+        "strona": 95,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z96_2_2.png",
+        "strona": 96,
+        "rola": "polecenie"
+      },
+      {
+        "plik": "rysunki/z96_2_3.png",
+        "strona": 382,
+        "rola": "odpowiedź"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 95 (treść)."
+    ]
+  },
+  {
+    "id": "z96.3",
+    "zadanie": 96,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "Niektóre owady wykorzystują istnienie napięcia\npowierzchniowego wody do poruszania się na jej powierzchni.\nMożna sobie wyobrazić, że na granicy wody i powietrza jest\nbłona napięcia powierzchniowego pozwalająca na poruszanie się\nowadów bez zanurzania się do wody.\nWspółczynnik napięcia powierzchniowego można definiować\njako stosunek siły dążącej do rozerwania „błony”\nna powierzchni cieczy do długości brzegu tej powierzchni:\nF\nσ=\nl\ngdzie: F – wartość siły rozrywającej błonę, l – długość krawędzi.\nGrupa uczniów postanowiła wyznaczyć doświadczalnie\nwspółczynnik napięcia powierzchniowego wody. W tym celu\nużyła kroplomierza oraz wagi elektronicznej. Uczniowie\nwypuszczali z kroplomierza pojedyncze krople, starając się\nwykonać ich fotografie w momencie odrywania się od rurki\nkroplomierza (patrz fotografia). Masa 20 kropel wody wynosiła\n1,4 g. Średnica zewnętrzna rurki kroplomierza wynosiła 3,6 mm.\nPomiaru średnicy dokonali za pomocą suwmiarki o dokładności\n0,1 mm.",
+    "polecenie": "Na podstawie fotografii z doświadczenia można ustalić obwód przewężenia kropli.\nOblicz współczynnik napięcia powierzchniowego wody.",
+    "warianty": [],
+    "odpowiedź": "−4\nF 7 ⋅10 N −2 N\nWspółczynnik napięcia powierzchniowego: σ = = = 7 ⋅10 .\n−3\nl 10 ⋅10 m m",
+    "wskazówki": "Aby obliczyć współczynnik napięcia powierzchniowego wody, należy znać wartość siły\nrozrywającej kroplę F oraz długość krawędzi błony napięcia powierzchniowego l i skorzystać\nF\nze wzoru: σ = .\nl\nMożna zauważyć, że siła rozrywająca błonę napięcia powierzchniowego jest równa ciężarowi\nkropli.\n−3\n1,4 ⋅10 kg m −4\nCiężar kropli wynosi: Q = m ⋅ g = ⋅10 = 7 ⋅10 N .\n2\n20 s\nŚrednica rurki na fotografii jest 1,13 razy większa od średnicy przewężenia, więc średnica\nprzewężenia wynosi 3,2 mm.\nObwód przewężenia jest równy długości krawędzi we wzorze na siłę napięcia\npowierzchniowego.\nDługość tej krawędzi jest równa: l = 2 ⋅ π ⋅ r = 3,14 ⋅ 3,2 mm = 10 mm .\nZnając wartość siły napięcia powierzchniowego oraz długość błony, można wyznaczyć\nwspółczynnik napięcia powierzchniowego:\n−4\nF 7 ⋅10 N −2 N\nσ = = = 7 ⋅10 .\n−3\nl 10 ⋅10 m m",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\n1.9) stosuje trzecią zasadę dynamiki Newtona do opisu zachowania się ciał;\nWymagania szczegółowe\nG 3.5) opisuje zjawisko napięcia powierzchniowego na wybranym\nprzykładzie.",
+    "strony": {
+      "wstęp": [
+        95
+      ],
+      "polecenie": [
+        96
+      ],
+      "odpowiedź": [
+        382
+      ],
+      "wskazówki i rozwiązania zadań": [
+        272,
+        273
+      ],
+      "wymagania_2012": [
+        461
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z96_1.png",
+        "strona": 95,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 272 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 273 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 382 (odpowiedź).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 95 (treść)."
+    ]
+  },
+  {
+    "id": "z96.4",
+    "zadanie": 96,
+    "podzadanie": 4,
+    "typ": "otwarte",
+    "wstęp": "Niektóre owady wykorzystują istnienie napięcia\npowierzchniowego wody do poruszania się na jej powierzchni.\nMożna sobie wyobrazić, że na granicy wody i powietrza jest\nbłona napięcia powierzchniowego pozwalająca na poruszanie się\nowadów bez zanurzania się do wody.\nWspółczynnik napięcia powierzchniowego można definiować\njako stosunek siły dążącej do rozerwania „błony”\nna powierzchni cieczy do długości brzegu tej powierzchni:\nF\nσ=\nl\ngdzie: F – wartość siły rozrywającej błonę, l – długość krawędzi.\nGrupa uczniów postanowiła wyznaczyć doświadczalnie\nwspółczynnik napięcia powierzchniowego wody. W tym celu\nużyła kroplomierza oraz wagi elektronicznej. Uczniowie\nwypuszczali z kroplomierza pojedyncze krople, starając się\nwykonać ich fotografie w momencie odrywania się od rurki\nkroplomierza (patrz fotografia). Masa 20 kropel wody wynosiła\n1,4 g. Średnica zewnętrzna rurki kroplomierza wynosiła 3,6 mm.\nPomiaru średnicy dokonali za pomocą suwmiarki o dokładności\n0,1 mm.",
+    "polecenie": "Bezwzględną niepewność pomiarową współczynnika napięcia powierzchniowego,\nwyznaczoną za pomocą metody różniczki zupełnej, oblicza się ze wzoru:\n[znak do sprawdzenia] ∆l ∆m [znak do sprawdzenia]\n∆σ = σ + .\n[znak do sprawdzenia] [znak do sprawdzenia]\nl m [znak do sprawdzenia]\n[znak do sprawdzenia]\n∆l =\nWzględna niepewność pomiarowa długości krawędzi wynosi 6 % .\nl\nOblicz względną niepewność pomiarową pomiaru masy kropli, jeśli względna\nniepewność pomiarowa wyznaczenia współczynnika napięcia powierzchniowego\nwynosiła 10%.",
+    "warianty": [],
+    "odpowiedź": "∆m =\nWzględna niepewność pomiarowa wyznaczenia masy kropli wynosi 4 % .\nm",
+    "wskazówki": "Aby wyznaczyć względną niepewność pomiarową współczynnika napięcia\npowierzchniowego, należy wzór na niepewność bezwzględną obustronnie podzielić przez\nwspółczynnik σ:\n∆σ ∆l ∆m\n= + .\nσ l m\nAby otrzymać niepewność względną wyznaczenia masy kropli, należy powyższy wzór\nprzekształcić do postaci:\n∆m ∆σ ∆l\n= − .\nm σ l\nWstawiając dane do wzoru:\n∆m\n= 10 % − 6 % = 4 % .\nm",
+    "rozwiązanie": "",
+    "wymagania_2012": "V. Planowanie i wykonywanie prostych doświadczeń i analiza ich\nWymagania ogólne\nwyników.\nUczeń:\nG 8.11) zapisuje wynik pomiaru lub obliczenia fizycznego jako przybliżony\nWymagania szczegółowe (z dokładnością do 2–3 cyfr znaczących);\n12.6) opisuje podstawowe zasady niepewności pomiaru (szacowanie\nniepewności pomiaru, obliczanie niepewności względnej […]).",
+    "strony": {
+      "wstęp": [
+        95
+      ],
+      "polecenie": [
+        96
+      ],
+      "odpowiedź": [
+        382
+      ],
+      "wskazówki i rozwiązania zadań": [
+        273
+      ],
+      "wymagania_2012": [
+        461
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z96_1.png",
+        "strona": 95,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 273 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 382 (odpowiedź).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 95 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 96 (treść).",
+      "Znaki wzoru do sprawdzenia, s. 96 (treść)."
+    ]
+  },
+  {
+    "id": "z97.1",
+    "zadanie": 97,
+    "podzadanie": 1,
+    "typ": "zamknięte",
+    "wstęp": "W zamkniętym pomieszczeniu zamontowano i uruchomiono urządzenie klimatyzacyjne\n(pompę ciepła). Pompa ciepła jest maszyną cieplną wymuszającą przepływ ciepła z obszaru\no niższej temperaturze do obszaru o temperaturze wyższej. Proces ten przebiega wbrew\nnaturalnemu kierunkowi przepływu ciepła i zachodzi dzięki dostarczonej z zewnątrz energii\nmechanicznej. Urządzenie działa w taki sposób, że elektryczna pompa przepompowuje\nczynnik roboczy, który ulega naprzemiennemu skraplaniu i parowaniu w wężownicach.\nJeśli wymusimy przepływ powietrza przy pomocy wentylatorów wokół wężownic,\nto powietrze opływające je ulega ochłodzeniu lub ogrzaniu (patrz rysunek).\nZe względu na przyjętą „klimatyzacyjną tradycję\" (tak jak motoryzacyjną tradycją jest\npodawanie wartości mocy silnika samochodu w koniach mechanicznych) często podaje się\nwartość chłodzenia w niespotykanych gdzie indziej jednostkach BTU/h; gdzie h to godzina.\nJednostka energii BTU (British Thermal Unit), stosowana w krajach anglosaskich jest ilością\nciepła potrzebną do ogrzania 1 funta wody (1 funt = 0,4536 kg) o 1 stopień Fahrenheita\n(TFahrenheita = 32 + 1,8·TCelsjusza).\nczęść I część II",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nW części chłodzącej urządzenia klimatyzacyjnego zachodzi zjawisko",
+    "warianty": [
+      "A. skraplania i ciepło jest pobierane z otoczenia.",
+      "B. parowania i ciepło jest pobierane z otoczenia.",
+      "C. parowania i ciepło jest oddawane do otoczenia.",
+      "D. skraplania i ciepło jest oddawane do otoczenia."
+    ],
+    "odpowiedź": "B",
+    "wskazówki": "Zjawisko parowania polega na przejściu substancji z fazy ciekłej do fazy lotnej, czyli pary.\nParowanie zachodzi, gdy cząsteczka ma dostatecznie dużą energię kinetyczną, by wykonać\npracę przeciwko siłom przyciągania między cząsteczkami cieczy.\nWzrastają wtedy odległości międzycząsteczkowe, wiąże się to jednak z koniecznością\ndostarczania energii/ciepła do cząsteczek.\nPodczas skraplania zachodzi proces odwrotny, cząsteczki pary oddają energię do otoczenia,\nmaleją odległości międzycząsteczkowe, wzrastają natomiast oddziaływania międzycząsteczkowe.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nG 2.6) analizuje jakościowo zmiany energii wewnętrznej spowodowane\nWymagania szczegółowe\nwykonaniem pracy i przepływem ciepła;\nG 2.9) opisuje zjawisko parowania i skraplania.",
+    "strony": {
+      "wstęp": [
+        96,
+        97
+      ],
+      "polecenie": [
+        97
+      ],
+      "odpowiedź": [
+        382
+      ],
+      "wskazówki i rozwiązania zadań": [
+        273
+      ],
+      "wymagania_2012": [
+        461
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z97_1.png",
+        "strona": 97,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z97.2",
+    "zadanie": 97,
+    "podzadanie": 2,
+    "typ": "P-F",
+    "wstęp": "W zamkniętym pomieszczeniu zamontowano i uruchomiono urządzenie klimatyzacyjne\n(pompę ciepła). Pompa ciepła jest maszyną cieplną wymuszającą przepływ ciepła z obszaru\no niższej temperaturze do obszaru o temperaturze wyższej. Proces ten przebiega wbrew\nnaturalnemu kierunkowi przepływu ciepła i zachodzi dzięki dostarczonej z zewnątrz energii\nmechanicznej. Urządzenie działa w taki sposób, że elektryczna pompa przepompowuje\nczynnik roboczy, który ulega naprzemiennemu skraplaniu i parowaniu w wężownicach.\nJeśli wymusimy przepływ powietrza przy pomocy wentylatorów wokół wężownic,\nto powietrze opływające je ulega ochłodzeniu lub ogrzaniu (patrz rysunek).\nZe względu na przyjętą „klimatyzacyjną tradycję\" (tak jak motoryzacyjną tradycją jest\npodawanie wartości mocy silnika samochodu w koniach mechanicznych) często podaje się\nwartość chłodzenia w niespotykanych gdzie indziej jednostkach BTU/h; gdzie h to godzina.\nJednostka energii BTU (British Thermal Unit), stosowana w krajach anglosaskich jest ilością\nciepła potrzebną do ogrzania 1 funta wody (1 funt = 0,4536 kg) o 1 stopień Fahrenheita\n(TFahrenheita = 32 + 1,8·TCelsjusza).\nczęść I część II",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Po odpowiednim ustawieniu i wyregulowaniu urządzenie klimatyzacyjne można wykorzystać również do ogrzewania pomieszczeń.",
+      "2. Długotrwała praca urządzenia klimatyzacyjnego pozwoliłaby uzyskać w końcu w zamkniętym i izolowanym pomieszczeniu temperaturę zera bezwzględnego.",
+      "3. Doskonały czynnik roboczy (np. gaz doskonały) zastosowany w urządzeniu klimatyzacyjnym spowodowałby, że jego sprawność byłaby największa i nie trzeba by dostarczać energii z zewnątrz."
+    ],
+    "odpowiedź": "1. P\n2. F\n3. F",
+    "wskazówki": "1. Po odpowiednim ustawieniu i wyregulowaniu urządzenie klimatyzacyjne można\nwykorzystać również do ogrzewania pomieszczeń, ponieważ urządzenie to działa w taki\nsposób, że „przepompowując ciepło”, chłodzi jedno pomieszczenie, a ogrzewa drugie.\nJeżeli w pomieszczeniu mieszkalnym zostanie zainstalowany element skraplający urządzenia\nklimatyzacyjnego, a na zewnątrz umieszczony będzie element, w którym będzie parował\nczynnik roboczy, to podczas skraplania ciepło będzie oddawane do otoczenia i będzie\nogrzewało pomieszczenie.\n2. Długotrwała praca urządzenia klimatyzacyjnego nie pozwoli uzyskać w końcu\nw zamkniętym i izolowanym pomieszczeniu temperatury zera bezwzględnego, ponieważ\nkażde urządzenie klimatyzacyjne pracujące w szczelnie zamkniętym i izolowanym\nod otoczenia pomieszczeniu wymaga dostarczania energii elektrycznej z zewnątrz. Ogólny\nbilans energii wykazuje więc nadwyżkę.\nDlatego jeżeli obie części urządzenia klimatyzacyjnego uruchomimy na dłuższy czas\nw szczelnie zamkniętym i izolowanym od otoczenia pomieszczeniu, to temperatura powietrza\nw pomieszczeniu będzie zawsze rosła, a nie malała.\n3. Doskonały czynnik roboczy (np. gaz doskonały) zastosowany w urządzeniu\nklimatyzacyjnym nie spowoduje, że sprawność urządzenia byłaby największa i nie trzeba by\ndostarczać energii z zewnątrz.\nŻadne urządzenie nie może pracować w sposób ciągły bez dostarczania energii z zewnątrz.\nRzeczywista sprawność wszystkich urządzeń cieplnych jest zawsze mniejsza od jedności.\nOznacza to, że część ciepła musi zostać przekazana do otoczenia.\nNie jest też możliwy samorzutny i niewymagający dostarczania energii z zewnątrz przepływ\nciepła z ciała o temperaturze niższej do ciała o temperaturze wyższej. Byłoby to sprzeczne\nz zasadami termodynamiki.",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne II. Analiza tekstów popularnonaukowych i ocena ich treści.\nUczeń:\n5.9) interpretuje drugą zasadę termodynamiki;\nWymagania szczegółowe\n12.8) przedstawia własnymi słowami główne tezy poznanego artykułu\npopularno-naukowego z dziedziny fizyki […].",
+    "strony": {
+      "wstęp": [
+        96,
+        97
+      ],
+      "polecenie": [
+        97
+      ],
+      "odpowiedź": [
+        382
+      ],
+      "wskazówki i rozwiązania zadań": [
+        273,
+        274
+      ],
+      "wymagania_2012": [
+        461
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z97_1.png",
+        "strona": 97,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z97.3",
+    "zadanie": 97,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "W zamkniętym pomieszczeniu zamontowano i uruchomiono urządzenie klimatyzacyjne\n(pompę ciepła). Pompa ciepła jest maszyną cieplną wymuszającą przepływ ciepła z obszaru\no niższej temperaturze do obszaru o temperaturze wyższej. Proces ten przebiega wbrew\nnaturalnemu kierunkowi przepływu ciepła i zachodzi dzięki dostarczonej z zewnątrz energii\nmechanicznej. Urządzenie działa w taki sposób, że elektryczna pompa przepompowuje\nczynnik roboczy, który ulega naprzemiennemu skraplaniu i parowaniu w wężownicach.\nJeśli wymusimy przepływ powietrza przy pomocy wentylatorów wokół wężownic,\nto powietrze opływające je ulega ochłodzeniu lub ogrzaniu (patrz rysunek).\nZe względu na przyjętą „klimatyzacyjną tradycję\" (tak jak motoryzacyjną tradycją jest\npodawanie wartości mocy silnika samochodu w koniach mechanicznych) często podaje się\nwartość chłodzenia w niespotykanych gdzie indziej jednostkach BTU/h; gdzie h to godzina.\nJednostka energii BTU (British Thermal Unit), stosowana w krajach anglosaskich jest ilością\nciepła potrzebną do ogrzania 1 funta wody (1 funt = 0,4536 kg) o 1 stopień Fahrenheita\n(TFahrenheita = 32 + 1,8·TCelsjusza).\nczęść I część II",
+    "polecenie": "J\nCiepło właściwe wody jest równe 4187 .\nkg ⋅ K\nuvw\nWyraź jednostkę wartości chłodzenia C x E w watach.",
+    "warianty": [],
+    "odpowiedź": "BTU\n1 = 0,293 W ≈ 0,29 W\nh",
+    "wskazówki": "W treści zadania zapisano, że jednostka energii BTU (British Thermal Unit) jest ilością ciepła\npotrzebną do ogrzania 1 funta wody (1 funt = 0,4536 kg) o 1 stopień Fahrenheita.\nPonieważ TFahrenheita = 32 + 1,8·TCelsjusza przyrost temperatury w stopniach Farenheita można\n5\nwyrazić następująco: ∆T°F = ∆T°C.\n9\nPrzyrost temperatury o 1°F jest równy przyrostowi temperatury o 5/9 °C, czyli także o 5/9 K.\nNależy zauważyć, że w przeliczniku ∆TF nie występuje wartość 32.\nPonieważ Q = m·c·∆T można zapisać, że: Q = 1 BTU = 1funt·cw·1°F\nJ 5 [znak do sprawdzenia] kg J ⋅ [znak do sprawdzenia]\n1 BTU =1 funt·0,4536 fkugnt ·4187 · ·1 K ≈ 1055 J) funt ⋅ ⋅ ⋅ K = J\n[znak do sprawdzenia] [znak do sprawdzenia]\nkg ⋅ K 9 funt kg ⋅ K\nBTU\nJednostkę wartości chłodzenia w watach można zatem wyrazić następująco:\nh\nBTU J\n1 = 1055 = 0,293 W ≈ 0,29 W\nh 3600s",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\n12.1) przedstawia jednostki wielkości fizycznych wymienionych\nw podstawie programowej, opisuje ich związki z jednostkami\nWymagania szczegółowe\npodstawowymi;\n12.3) przeprowadza złożone obliczenia liczbowe posługując się\nkalkulatorem.",
+    "strony": {
+      "wstęp": [
+        96,
+        97
+      ],
+      "polecenie": [
+        97
+      ],
+      "odpowiedź": [
+        382
+      ],
+      "wskazówki i rozwiązania zadań": [
+        274
+      ],
+      "wymagania_2012": [
+        462
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z97_1.png",
+        "strona": 97,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 274 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 382 (odpowiedź).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 97 (treść).",
+      "Znaki wzoru do sprawdzenia, s. 274 (omówienie)."
+    ]
+  },
+  {
+    "id": "z97.4",
+    "zadanie": 97,
+    "podzadanie": 4,
+    "typ": "zamknięte",
+    "wstęp": "W zamkniętym pomieszczeniu zamontowano i uruchomiono urządzenie klimatyzacyjne\n(pompę ciepła). Pompa ciepła jest maszyną cieplną wymuszającą przepływ ciepła z obszaru\no niższej temperaturze do obszaru o temperaturze wyższej. Proces ten przebiega wbrew\nnaturalnemu kierunkowi przepływu ciepła i zachodzi dzięki dostarczonej z zewnątrz energii\nmechanicznej. Urządzenie działa w taki sposób, że elektryczna pompa przepompowuje\nczynnik roboczy, który ulega naprzemiennemu skraplaniu i parowaniu w wężownicach.\nJeśli wymusimy przepływ powietrza przy pomocy wentylatorów wokół wężownic,\nto powietrze opływające je ulega ochłodzeniu lub ogrzaniu (patrz rysunek).\nZe względu na przyjętą „klimatyzacyjną tradycję\" (tak jak motoryzacyjną tradycją jest\npodawanie wartości mocy silnika samochodu w koniach mechanicznych) często podaje się\nwartość chłodzenia w niespotykanych gdzie indziej jednostkach BTU/h; gdzie h to godzina.\nJednostka energii BTU (British Thermal Unit), stosowana w krajach anglosaskich jest ilością\nciepła potrzebną do ogrzania 1 funta wody (1 funt = 0,4536 kg) o 1 stopień Fahrenheita\n(TFahrenheita = 32 + 1,8·TCelsjusza).\nczęść I część II",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nJeżeli obie części urządzenia klimatyzacyjnego uruchomimy na dłuższy czas w szczelnie\nzamkniętym i izolowanym od otoczenia pomieszczeniu, to temperatura powietrza w pomieszczeniu",
+    "warianty": [
+      "| Stwierdzenie | | ponieważ | Uzasadnienie | |",
+      "| 1. | wzrośnie, | | | A pompy ciepła mogą pracować ze sprawnością powyżej 100%. |",
+      "| 2. | obniży się, | | | B sprawność wszystkich urządzeń cieplnych jest zawsze mniejsza od 100%. |",
+      "| 3. | nie ulegnie zmianie, | | | C ogólny bilans energii wykazuje nadwyżkę, w związku z dostarczaniem energii elektrycznej zapewniającej pracę pompy. |"
+    ],
+    "odpowiedź": "1. C",
+    "wskazówki": "Każde urządzenie klimatyzacyjne pracujące w szczelnie zamkniętym i izolowanym\nod otoczenia pomieszczeniu wymaga dostarczania energii elektrycznej z zewnątrz.\nCzynnikiem powodującym wzrost temperatury w takim pomieszczeniu jest również fakt,\nże podczas pracy każdego rzeczywistego urządzenia występują straty energii związane\nz tarciem, oporami ruchu itp., które powodują zamianę energii elektrycznej na ciepło.\nRzeczywista sprawność wszystkich urządzeń cieplnych jest zawsze mniejsza od jedności.\nOznacza to, że część ciepła musi zostać przekazana do otoczenia/chłodnicy.\nDlatego jeżeli obie części urządzenia klimatyzacyjnego uruchomimy na dłuższy czas\nw szczelnie zamkniętym i izolowanym od otoczenia pomieszczeniu, to temperatura powietrza\nw pomieszczeniu wzrośnie, ponieważ ogólny bilans energii wykazuje nadwyżkę, w związku\nz dostarczaniem energii elektrycznej zapewniającej pracę pompy.",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\n5.9) interpretuje drugą zasadę termodynamiki;\nWymagania szczegółowe\n12.8) przedstawia własnymi słowami główne tezy poznanego artykułu\npopularno-naukowego z dziedziny fizyki […].",
+    "strony": {
+      "wstęp": [
+        96,
+        97
+      ],
+      "polecenie": [
+        97
+      ],
+      "odpowiedź": [
+        382
+      ],
+      "wskazówki i rozwiązania zadań": [
+        274
+      ],
+      "wymagania_2012": [
+        462
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z97_1.png",
+        "strona": 97,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z98.1",
+    "zadanie": 98,
+    "podzadanie": 1,
+    "typ": "P-F",
+    "wstęp": "Termometr Galileusza to zamknięty szklany cylinder zawierający\nprzezroczystą ciecz i kilka pływaków, których masa i objętość jest tak dobrana,\naby każdy pływak mógł pływać całkowicie zanurzony przy innej temperaturze\ncieczy. Nazwa termometru pochodzi od Galileusza, który odkrył zasadę,\nna której opiera się jego działanie. Termometr wykorzystuje zjawisko\nrozszerzalności termicznej cieczy, które polega na zmianie objętości, a więc\ni gęstości cieczy wraz z temperaturą. Większość cieczy w zakresie temperatur\npokojowych (kilka – kilkadziesiąt stopni Celsjusza) wykazuje spadek gęstości\nprzy wzroście temperatury.\nAktualną temperaturę odczytujemy na pływaku, który swobodnie pływa\nw cieczy (nie tonie i nie wynurza się).\nNa podstawie: http://www.edukator.pl/Termometr-Galileusza,8082.html;\nhttp://www.howstuffworks.com/question663.htm [dostęp: 13.10.2014];\nK. Mikulski, Termometr Galileusza w 450. rocznicę urodzin Astronoma, „Fizyka w szkole”,\n2014 nr 4, s. 32.\nNa wykresach poniżej przedstawiono zależność względnej objętości V od temperatury\nV\n0\ndla 1 g wody i metanolu. Objętość V0 przyjęto dla temperatury 4 °C.\nV/Vo\n1.05\n1.04\n1.03\nwoda\nmetanol\n1.02\n1.01\n1.00\n0 10 20 30 40 50\nt, °C\nNa podstawie: http://www.engineeringtoolbox.com/water-density-specific-weight-d_595.html;\nhttp://www.chemorganiczna.com/tablice-chemiczne/64-gestosc-metanolu-temp.html [dostęp: 13.10.2014].",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Jeżeli pływaki mają taką samą objętość, to mają różne masy.",
+      "2. Pływak nr 1 ma największą gęstość.",
+      "3. Termometr Galileusza bardzo szybko reaguje na zmiany temperatury zewnętrznej."
+    ],
+    "odpowiedź": "1. P\n2. P\n3. F",
+    "wskazówki": "1. Zmiana temperatury cieczy powoduje zmianę gęstości tej cieczy. Jeżeli każdy pływak\npływa całkowicie zanurzony przy innej temperaturze cieczy, to pływaki muszą mieć różne\ngęstości. W takim razie pływaki, które mają taką samą objętość, muszą mieć różne masy.\n2. Pływak nr 1 znajduje się najniżej. Gdy temperatura cieczy zmaleje, to jej gęstość wzrośnie\ni kolejne znajdujące się coraz niżej pływaki zaczynają się unosić. Pływak nr 1 jako ostatni\nzacznie się unosić przy najniższej temperaturze i największej gęstości cieczy, co oznacza,\nże jego gęstość jest największa.\n3. Termometr Galileusza pokaże zmianę temperatury dopiero wtedy, gdy zmieni się\ntemperatura cieczy znajdującej się w cylindrze termometru. Ponieważ ciecze stosowane\nw termometrze nie są dobrymi przewodnikami ciepła, to wyrównywanie temperatur otoczenia\ni termometru następuje powoli.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nG 3.3) posługuje się pojęciem gęstości;\nWymagania szczegółowe\nG 3.9) wyjaśnia pływanie ciał na podstawie prawa Archimedesa;\nG 2.8) wyjaśnia przepływ ciepła w zjawisku przewodnictwa cieplnego […].",
+    "strony": {
+      "wstęp": [
+        98
+      ],
+      "polecenie": [
+        98
+      ],
+      "odpowiedź": [
+        382
+      ],
+      "wskazówki i rozwiązania zadań": [
+        274,
+        275
+      ],
+      "wymagania_2012": [
+        462
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z98_1.png",
+        "strona": 98,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z98_1_2.png",
+        "strona": 98,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z98_1_3.png",
+        "strona": 98,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z98.2",
+    "zadanie": 98,
+    "podzadanie": 2,
+    "typ": "zamknięte",
+    "wstęp": "Termometr Galileusza to zamknięty szklany cylinder zawierający\nprzezroczystą ciecz i kilka pływaków, których masa i objętość jest tak dobrana,\naby każdy pływak mógł pływać całkowicie zanurzony przy innej temperaturze\ncieczy. Nazwa termometru pochodzi od Galileusza, który odkrył zasadę,\nna której opiera się jego działanie. Termometr wykorzystuje zjawisko\nrozszerzalności termicznej cieczy, które polega na zmianie objętości, a więc\ni gęstości cieczy wraz z temperaturą. Większość cieczy w zakresie temperatur\npokojowych (kilka – kilkadziesiąt stopni Celsjusza) wykazuje spadek gęstości\nprzy wzroście temperatury.\nAktualną temperaturę odczytujemy na pływaku, który swobodnie pływa\nw cieczy (nie tonie i nie wynurza się).\nNa podstawie: http://www.edukator.pl/Termometr-Galileusza,8082.html;\nhttp://www.howstuffworks.com/question663.htm [dostęp: 13.10.2014];\nK. Mikulski, Termometr Galileusza w 450. rocznicę urodzin Astronoma, „Fizyka w szkole”,\n2014 nr 4, s. 32.\nNa wykresach poniżej przedstawiono zależność względnej objętości V od temperatury\nV\n0\ndla 1 g wody i metanolu. Objętość V0 przyjęto dla temperatury 4 °C.\nV/Vo\n1.05\n1.04\n1.03\nwoda\nmetanol\n1.02\n1.01\n1.00\n0 10 20 30 40 50\nt, °C\nNa podstawie: http://www.engineeringtoolbox.com/water-density-specific-weight-d_595.html;\nhttp://www.chemorganiczna.com/tablice-chemiczne/64-gestosc-metanolu-temp.html [dostęp: 13.10.2014].",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nZ wykresu wynika, że do wykorzystania w termometrze Galileusza lepiej nadaje się",
+    "warianty": [
+      "| Stwierdzenie | | ponieważ przy ogrzaniu o 1°C zmiany objętości tej cieczy są | Uzasadnienie | |",
+      "| 1. | woda, | | A | większe. |",
+      "| 2. | metanol, | | B | mniejsze. |"
+    ],
+    "odpowiedź": "2. A",
+    "wskazówki": "Wykres przedstawia względne zmiany objętości cieczy wraz z temperaturą. Z wykresu można\nodczytać, że przy takiej samej zmianie temperatury objętość metanolu zmienia się bardziej niż\nobjętość wody. Oznacza to, że zmiany gęstości metanolu także są większe i dzięki temu\nmożna zastosować więcej pływaków pozwalających dokładniej określić temperaturę.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe\nG 8.8) […] odczytuje dane z wykresu.",
+    "strony": {
+      "wstęp": [
+        98
+      ],
+      "polecenie": [
+        99
+      ],
+      "odpowiedź": [
+        382
+      ],
+      "wskazówki i rozwiązania zadań": [
+        275
+      ],
+      "wymagania_2012": [
+        462
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z98_1.png",
+        "strona": 98,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z98_1_2.png",
+        "strona": 98,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z98_1_3.png",
+        "strona": 98,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z98.3",
+    "zadanie": 98,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "Termometr Galileusza to zamknięty szklany cylinder zawierający\nprzezroczystą ciecz i kilka pływaków, których masa i objętość jest tak dobrana,\naby każdy pływak mógł pływać całkowicie zanurzony przy innej temperaturze\ncieczy. Nazwa termometru pochodzi od Galileusza, który odkrył zasadę,\nna której opiera się jego działanie. Termometr wykorzystuje zjawisko\nrozszerzalności termicznej cieczy, które polega na zmianie objętości, a więc\ni gęstości cieczy wraz z temperaturą. Większość cieczy w zakresie temperatur\npokojowych (kilka – kilkadziesiąt stopni Celsjusza) wykazuje spadek gęstości\nprzy wzroście temperatury.\nAktualną temperaturę odczytujemy na pływaku, który swobodnie pływa\nw cieczy (nie tonie i nie wynurza się).\nNa podstawie: http://www.edukator.pl/Termometr-Galileusza,8082.html;\nhttp://www.howstuffworks.com/question663.htm [dostęp: 13.10.2014];\nK. Mikulski, Termometr Galileusza w 450. rocznicę urodzin Astronoma, „Fizyka w szkole”,\n2014 nr 4, s. 32.\nNa wykresach poniżej przedstawiono zależność względnej objętości V od temperatury\nV\n0\ndla 1 g wody i metanolu. Objętość V0 przyjęto dla temperatury 4 °C.\nV/Vo\n1.05\n1.04\n1.03\nwoda\nmetanol\n1.02\n1.01\n1.00\n0 10 20 30 40 50\nt, °C\nNa podstawie: http://www.engineeringtoolbox.com/water-density-specific-weight-d_595.html;\nhttp://www.chemorganiczna.com/tablice-chemiczne/64-gestosc-metanolu-temp.html [dostęp: 13.10.2014].",
+    "polecenie": "Na pływaku nr 3 (patrz rysunek) zapisana jest temperatura 25°C, a wartości temperatur\nzapisane na sąsiednich pływakach różnią się o 5°C.\nNapisz, jaka wartość temperatury powinna być zapisana na pływaku nr 2. Uzasadnij\nodpowiedź.",
+    "warianty": [],
+    "odpowiedź": "20°C, ponieważ pływak nr 2 ma większą gęstość, to będzie swobodnie pływał w temperaturze\nniższej niż pływak nr 3.",
+    "wskazówki": "Pływak nr 3 swobodnie pływa w temperaturze 25°C, a pływak nr 2 w tej temperaturze tonie,\nco oznacza, że pływak nr 2 ma większą gęstość niż pływak nr 3. Pływak nr 2 będzie\nswobodnie pływał, gdy gęstość cieczy wzrośnie, co jest możliwe wtedy, gdy temperatura\ncieczy zmaleje. Na pływaku nr 2 powinna być zapisana temperatura o 5°C niższa, czyli 20°C.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nG 3.8) analizuje i porównuje wartości sił wyporu dla ciał zanurzonych\nWymagania szczegółowe\nw cieczy lub gazie;\nG 3.9) wyjaśnia pływanie ciał na podstawie prawa Archimedesa.",
+    "strony": {
+      "wstęp": [
+        98
+      ],
+      "polecenie": [
+        99
+      ],
+      "odpowiedź": [
+        383
+      ],
+      "wskazówki i rozwiązania zadań": [
+        275
+      ],
+      "wymagania_2012": [
+        462
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z98_1.png",
+        "strona": 98,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z98_1_2.png",
+        "strona": 98,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z98_1_3.png",
+        "strona": 98,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z98.4",
+    "zadanie": 98,
+    "podzadanie": 4,
+    "typ": "otwarte",
+    "wstęp": "Termometr Galileusza to zamknięty szklany cylinder zawierający\nprzezroczystą ciecz i kilka pływaków, których masa i objętość jest tak dobrana,\naby każdy pływak mógł pływać całkowicie zanurzony przy innej temperaturze\ncieczy. Nazwa termometru pochodzi od Galileusza, który odkrył zasadę,\nna której opiera się jego działanie. Termometr wykorzystuje zjawisko\nrozszerzalności termicznej cieczy, które polega na zmianie objętości, a więc\ni gęstości cieczy wraz z temperaturą. Większość cieczy w zakresie temperatur\npokojowych (kilka – kilkadziesiąt stopni Celsjusza) wykazuje spadek gęstości\nprzy wzroście temperatury.\nAktualną temperaturę odczytujemy na pływaku, który swobodnie pływa\nw cieczy (nie tonie i nie wynurza się).\nNa podstawie: http://www.edukator.pl/Termometr-Galileusza,8082.html;\nhttp://www.howstuffworks.com/question663.htm [dostęp: 13.10.2014];\nK. Mikulski, Termometr Galileusza w 450. rocznicę urodzin Astronoma, „Fizyka w szkole”,\n2014 nr 4, s. 32.\nNa wykresach poniżej przedstawiono zależność względnej objętości V od temperatury\nV\n0\ndla 1 g wody i metanolu. Objętość V0 przyjęto dla temperatury 4 °C.\nV/Vo\n1.05\n1.04\n1.03\nwoda\nmetanol\n1.02\n1.01\n1.00\n0 10 20 30 40 50\nt, °C\nNa podstawie: http://www.engineeringtoolbox.com/water-density-specific-weight-d_595.html;\nhttp://www.chemorganiczna.com/tablice-chemiczne/64-gestosc-metanolu-temp.html [dostęp: 13.10.2014].",
+    "polecenie": "Gęstość wody w temperaturze 4°C (dokładnie w temperaturze 3,9834°C) wynosi 1000 kg .\n3\nm\nOszacuj gęstość wody w temperaturze 45°C, korzystając z zamieszczonego w treści\nzadania wykresu.",
+    "warianty": [],
+    "odpowiedź": "kg\nd ≈ 990\n3\nm",
+    "wskazówki": "Należy odczytać z wykresu, że objętość 1 g wody w temperaturze 45°C jest 1,01 razy większa\nod objętości 1 g wody w temperaturze 4°C. Ponieważ objętość 1 g wody jest 1,01 razy\nwiększa, to jej gęstość w tej temperaturze jest 1,01 razy mniejsza. Gęstość wody\n1 kg kg\nw temperaturze 45°C jest równa: d = ⋅1000 ≈ 990 .\n3 3\n1,01 m m",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\nG 3.4) stosuje do obliczeń związek między masą, gęstością i objętością ciał\nWymagania szczegółowe stałych i cieczy, na podstawie wyników pomiarów wyznacza gęstość cieczy\ni ciał stałych;\nG 8.8) […] odczytuje dane z wykresu.",
+    "strony": {
+      "wstęp": [
+        98
+      ],
+      "polecenie": [
+        99
+      ],
+      "odpowiedź": [
+        383
+      ],
+      "wskazówki i rozwiązania zadań": [
+        275
+      ],
+      "wymagania_2012": [
+        462
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z98_1.png",
+        "strona": 98,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z98_1_2.png",
+        "strona": 98,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z98_1_3.png",
+        "strona": 98,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 275 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 383 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z99.1",
+    "zadanie": 99,
+    "podzadanie": 1,
+    "typ": "P-F",
+    "wstęp": "Do wyznaczania parametrów gazu doskonałego stosuje się równanie gazu doskonałego\n(równanie Clapeyrona). Gaz doskonały jest teoretycznym, abstrakcyjnym modelem gazu,\nw którym zakłada się między innymi, że objętość cząsteczek gazu jest pomijalna\nw porównaniu z objętością zajmowaną przez gaz, oraz że brak jest oddziaływań\nmiędzycząsteczkowych z wyjątkiem odpychania w momencie doskonale sprężystych zderzeń\nmiędzy nimi. Obliczenia wykonywane zgodnie z tym modelem w pewnych warunkach mogą\ndobrze opisywać rzeczywistość, ale w niektórych warunkach zawodzą. W 1873 r.\nvan der Waals wprowadził równanie będące rozszerzeniem równania Clapeyrona. Równanie\nvan der Waalsa różni się od równania Clapeyrona poprawkami uwzględniającymi objętość\ncząsteczek gazu oraz ich wzajemne oddziaływania i ma ono następującą postać:\n[znak do sprawdzenia] 2 a [znak do sprawdzenia]\n[znak do sprawdzenia] p + n ⋅ [znak do sprawdzenia] ⋅ (V − n ⋅ b) = n ⋅ R ⋅T\n2\n[znak do sprawdzenia] V [znak do sprawdzenia]\ngdzie: p – ciśnienie, V – objętość, T – temperatura w skali bezwzględnej, n – liczba moli gazu,\nR – uniwersalna stała gazowa, a, b – stałe charakterystyczne dla danego gazu.\nW niektórych warunkach, gdy równanie Clapeyrona zawodzi, równanie van der Waalsa\ndobrze opisuje stan gazu, ale są też warunki, w których równanie van der Waalsa niezbyt\ndobrze opisuje rzeczywistą sytuację.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Im mniejszą objętość zajmuje określona liczba moli gazu, tym większe znaczenie mają oddziaływania międzycząsteczkowe.",
+      "2. Objętość zajmowana przez cząsteczki gazu jest tym istotniejsza, im więcej moli gazu znajduje się w jednostce objętości.",
+      "3. Im mniejszą objętość zajmuje określona liczba moli gazu, tym istotniejsza jest objętość zajmowana przez cząsteczki gazu."
+    ],
+    "odpowiedź": "1. P\n2. P\n3. P",
+    "wskazówki": "1. Im mniejszą objętość zajmuje określona liczba moli gazu, tym średnie odległości między\ncząsteczkami gazu są mniejsze, więc oddziaływania międzycząsteczkowe są większe i mają\nwiększe znaczenie. W równaniu van der Waalsa widać to w dodawanym do ciśnienia gazu\n2 a\nwyrazie n ⋅ , który przy tej samej liczbie moli gazu n jest tym większy im mniejszą\n2\nV\nobjętość V zajmuje gaz.\n2. Każda cząsteczka zajmuje pewną objętość, więc im więcej jest moli (a zatem i cząsteczek)\ngazu w jednostce objętości, tym większa objętość jest zajmowana przez cząsteczki. Stosunek\nobjętości zajmowanej przez cząsteczki gazu do całej objętości, w której się znajdują jest\nzatem większy i dlatego objętość zajmowana przez cząsteczki gazu jest istotniejsza.\nW równaniu van der Waalsa widać to w odejmowanym od objętości zajmowanej przez gaz\nwyrazie n·b. Im większa liczba moli gazu, tym większy jest ten wyraz.\n3. Im mniejszą objętość zajmuje określona liczba moli gazu, tym stosunek objętości\nzajmowanej przez cząsteczki do całej objętości, w której się znajdują, jest większy, więc\nistotniejsza jest objętość zajmowana przez cząsteczki gazu.",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\nWymagania szczegółowe 12.8) przedstawia własnymi słowami główne tezy poznanego artykułu\npopularno-naukowego z dziedziny fizyki lub astronomii.",
+    "strony": {
+      "wstęp": [
+        99
+      ],
+      "polecenie": [
+        99
+      ],
+      "odpowiedź": [
+        383
+      ],
+      "wskazówki i rozwiązania zadań": [
+        275
+      ],
+      "wymagania_2012": [
+        463
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 275 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 99 (treść).",
+      "Znaki wzoru do sprawdzenia, s. 99 (treść)."
+    ]
+  },
+  {
+    "id": "z99.2",
+    "zadanie": 99,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Do wyznaczania parametrów gazu doskonałego stosuje się równanie gazu doskonałego\n(równanie Clapeyrona). Gaz doskonały jest teoretycznym, abstrakcyjnym modelem gazu,\nw którym zakłada się między innymi, że objętość cząsteczek gazu jest pomijalna\nw porównaniu z objętością zajmowaną przez gaz, oraz że brak jest oddziaływań\nmiędzycząsteczkowych z wyjątkiem odpychania w momencie doskonale sprężystych zderzeń\nmiędzy nimi. Obliczenia wykonywane zgodnie z tym modelem w pewnych warunkach mogą\ndobrze opisywać rzeczywistość, ale w niektórych warunkach zawodzą. W 1873 r.\nvan der Waals wprowadził równanie będące rozszerzeniem równania Clapeyrona. Równanie\nvan der Waalsa różni się od równania Clapeyrona poprawkami uwzględniającymi objętość\ncząsteczek gazu oraz ich wzajemne oddziaływania i ma ono następującą postać:\n[znak do sprawdzenia] 2 a [znak do sprawdzenia]\n[znak do sprawdzenia] p + n ⋅ [znak do sprawdzenia] ⋅ (V − n ⋅ b) = n ⋅ R ⋅T\n2\n[znak do sprawdzenia] V [znak do sprawdzenia]\ngdzie: p – ciśnienie, V – objętość, T – temperatura w skali bezwzględnej, n – liczba moli gazu,\nR – uniwersalna stała gazowa, a, b – stałe charakterystyczne dla danego gazu.\nW niektórych warunkach, gdy równanie Clapeyrona zawodzi, równanie van der Waalsa\ndobrze opisuje stan gazu, ale są też warunki, w których równanie van der Waalsa niezbyt\ndobrze opisuje rzeczywistą sytuację.",
+    "polecenie": "Wyraź stałą a z równania van der Waalsa w jednostkach podstawowych układu SI.",
+    "warianty": [],
+    "odpowiedź": "[znak do sprawdzenia] N m 4 [znak do sprawdzenia]\n6\n6 ⋅ m 4 kg ⋅ ⋅ m 5\n[znak do sprawdzenia] 2 2 [znak do sprawdzenia]\nPa ⋅ m N ⋅ m kg ⋅ m\nm s\n= = = =\n[znak do sprawdzenia] 2 2 2 2 2 2 [znak do sprawdzenia]\nmol mol mol mol s ⋅ mol\n[znak do sprawdzenia] [znak do sprawdzenia]\n[znak do sprawdzenia] [znak do sprawdzenia]\nDopuszcza się także potraktowanie liczby moli jako wielkość bezwymiarową i uzyskanie\n5\nkg ⋅ m\nwyniku .\n2\ns",
+    "wskazówki": "Możemy skorzystać z faktu, że w równaniu van der Waalsa oba składniki sumy w nawiasie,\nw którym znajduje się stała a, muszą mieć ten sam wymiar, czyli wymiar ciśnienia i wykonać\nnastępujący rachunek:\n[znak do sprawdzenia] N 6 m 4 [znak do sprawdzenia]\n3 2 ⋅ m 4 kg ⋅ ⋅ m 5\n[znak do sprawdzenia] 2 2 [znak do sprawdzenia]\nPa ⋅ (m ) N ⋅ m kg ⋅ m\nm s\n[znak do sprawdzenia] = = = = [znak do sprawdzenia] .\n2 2 2 2 2 2\nmol mol mol mol s ⋅ mol\n[znak do sprawdzenia] [znak do sprawdzenia]\n[znak do sprawdzenia] [znak do sprawdzenia]\nMożna także wyrazić stałą a przez wszystkie pozostałe wielkości w równaniu van der Waalsa\ni na tej podstawie wykonać rachunek na jednostkach:\n2 2\nV ⋅ R ⋅T p ⋅V\na = −\n2\nn ⋅ (V − n ⋅b) n\n[znak do sprawdzenia] J J N [znak do sprawdzenia]\n3 2 6 3 2\n(m ) ⋅ ⋅ K 3 2 m ⋅ ⋅ (m ) 3 5\n[znak do sprawdzenia] 2 [znak do sprawdzenia]\nPa ⋅ (m ) m ⋅ J kg ⋅ m\nmol ⋅ K mol m\n[znak do sprawdzenia] − = − = = [znak do sprawdzenia] .\n3 2 3 2 2 2 2\n3 m mol mol ⋅ m mol mol s ⋅ mol\n[znak do sprawdzenia] [znak do sprawdzenia]\nmol ⋅ (m − mol ⋅ )\n[znak do sprawdzenia] [znak do sprawdzenia]\n[znak do sprawdzenia] mol [znak do sprawdzenia]\nPonieważ w kolejnym zadaniu podane są wartości liczbowe stałych a i b wraz z jednostkami,\nwięc również na tej podstawie można wyrazić stałą a w jednostkach podstawowych układu SI:\n[znak do sprawdzenia] N 6 m 4 [znak do sprawdzenia]\n6 ⋅ m 4 kg ⋅ ⋅ m 5\n[znak do sprawdzenia] 2 2 [znak do sprawdzenia]\nPa ⋅ m N ⋅ m kg ⋅ m\nm s\n[znak do sprawdzenia] = = = = [znak do sprawdzenia] .\n2 2 2 2 2 2\nmol mol mol mol s ⋅ mol\n[znak do sprawdzenia] [znak do sprawdzenia]\n[znak do sprawdzenia] [znak do sprawdzenia]",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\n12.1) przedstawia jednostki wielkości fizycznych wymienionych\nWymagania szczegółowe\nw podstawie programowej, opisuje ich związki z jednostkami\npodstawowymi.",
+    "strony": {
+      "wstęp": [
+        99
+      ],
+      "polecenie": [
+        100
+      ],
+      "odpowiedź": [
+        383
+      ],
+      "wskazówki i rozwiązania zadań": [
+        275,
+        276
+      ],
+      "wymagania_2012": [
+        463
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 276 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 383 (odpowiedź).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 99 (treść).",
+      "Znaki wzoru do sprawdzenia, s. 276 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 383 (odpowiedź).",
+      "Znaki wzoru do sprawdzenia, s. 99 (treść)."
+    ]
+  },
+  {
+    "id": "z99.3",
+    "zadanie": 99,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "Do wyznaczania parametrów gazu doskonałego stosuje się równanie gazu doskonałego\n(równanie Clapeyrona). Gaz doskonały jest teoretycznym, abstrakcyjnym modelem gazu,\nw którym zakłada się między innymi, że objętość cząsteczek gazu jest pomijalna\nw porównaniu z objętością zajmowaną przez gaz, oraz że brak jest oddziaływań\nmiędzycząsteczkowych z wyjątkiem odpychania w momencie doskonale sprężystych zderzeń\nmiędzy nimi. Obliczenia wykonywane zgodnie z tym modelem w pewnych warunkach mogą\ndobrze opisywać rzeczywistość, ale w niektórych warunkach zawodzą. W 1873 r.\nvan der Waals wprowadził równanie będące rozszerzeniem równania Clapeyrona. Równanie\nvan der Waalsa różni się od równania Clapeyrona poprawkami uwzględniającymi objętość\ncząsteczek gazu oraz ich wzajemne oddziaływania i ma ono następującą postać:\n[znak do sprawdzenia] 2 a [znak do sprawdzenia]\n[znak do sprawdzenia] p + n ⋅ [znak do sprawdzenia] ⋅ (V − n ⋅ b) = n ⋅ R ⋅T\n2\n[znak do sprawdzenia] V [znak do sprawdzenia]\ngdzie: p – ciśnienie, V – objętość, T – temperatura w skali bezwzględnej, n – liczba moli gazu,\nR – uniwersalna stała gazowa, a, b – stałe charakterystyczne dla danego gazu.\nW niektórych warunkach, gdy równanie Clapeyrona zawodzi, równanie van der Waalsa\ndobrze opisuje stan gazu, ale są też warunki, w których równanie van der Waalsa niezbyt\ndobrze opisuje rzeczywistą sytuację.",
+    "polecenie": "W zbiorniku o objętości 22,4 dm3 znajduje się 1 mol dwutlenku węgla, a jego ciśnienie\nwynosi 1013,25 hPa. Przyjmujemy, że stałe występujące w równaniu van der Waalsa\n6 3\nPa ⋅ m m\ndla dwutlenku węgla wynoszą odpowiednio: a = 0,365 oraz b = 0,0000428 .\n2\nmol mol\nOblicz (w kelwinach z dokładnością do jednego miejsca po przecinku) temperaturę\ndwutlenku węgla, korzystając z równania van der Waalsa i równania stanu gazu\ndoskonałego. Oszacuj błąd względny temperatury obliczonej z równania stanu gazu\ndoskonałego w stosunku do temperatury obliczonej z równania van der Waalsa.",
+    "warianty": [],
+    "odpowiedź": "Z równania van der Waalsa: T 274,6 K ,\nW ≈\nz równania stanu gazu doskonałego: T 273,1 K ,\nC ≈\nT − T\nC W\nbłąd względny: ≈ 0,55 % .\nT\nW",
+    "wskazówki": "W celu obliczenia temperatury dwutlenku węgla T z równania van der Waalsa należy\nW\nprzekształcić to równanie tak, aby po jego lewej stronie znajdowała się temperatura\ni podstawić dane liczbowe:\n2 a [znak do sprawdzenia] N 3 [znak do sprawdzenia]\n( p + n ⋅ ) ⋅ (V − n ⋅ b) 3 ⋅ m\n2 [znak do sprawdzenia] 2 [znak do sprawdzenia]\nPa ⋅ m N ⋅ m J\nV m\nT = [znak do sprawdzenia] = = = = K[znak do sprawdzenia]\nW\nn ⋅ R J J J J\n[znak do sprawdzenia] mol⋅ mol⋅ [znak do sprawdzenia]\n[znak do sprawdzenia] mol⋅ K mol⋅ K K K [znak do sprawdzenia]\n[znak do sprawdzenia] 2 0,365 [znak do sprawdzenia]\n[znak do sprawdzenia]101325 + 1 ⋅ [znak do sprawdzenia] ⋅(0,0224 − 1⋅ 0,0000428)\n2\n[znak do sprawdzenia] 0,0224 [znak do sprawdzenia]\nT = ≈ 274,6 K .\nW\n1⋅8,31\nAnalogicznie można obliczyć temperaturę dwutlenku węgla T z równania Clapeyrona:\nC\n[znak do sprawdzenia] N 3 [znak do sprawdzenia]\n3 ⋅ m\n[znak do sprawdzenia] 2 [znak do sprawdzenia]\np ⋅V Pa ⋅ m N ⋅ m J\nm\nT = [znak do sprawdzenia] = = = = K[znak do sprawdzenia]\nC\nn ⋅ R J J J J\n[znak do sprawdzenia] mol ⋅ mol ⋅ [znak do sprawdzenia]\n[znak do sprawdzenia] mol ⋅ K mol ⋅ K K K [znak do sprawdzenia]\n101325 ⋅ 0,0224\nT = ≈ 273,1 K .\nC\n1⋅8,31\nNa tej podstawie możemy oszacować błąd względny temperatury obliczonej z równania stanu\ngazu doskonałego w stosunku do temperatury obliczonej z równania van der Waalsa:\nT − T 273,1 − 274,6\nC W\n= ≈ 0,55 % .\nT 274,6\nW",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne II. Analiza tekstów popularnonaukowych i ocena ich treści.\nUczeń:\nWymagania szczegółowe 12.3) przeprowadza złożone obliczenia liczbowe, posługując się\nkalkulatorem.",
+    "strony": {
+      "wstęp": [
+        99
+      ],
+      "polecenie": [
+        100
+      ],
+      "odpowiedź": [
+        383
+      ],
+      "wskazówki i rozwiązania zadań": [
+        276
+      ],
+      "wymagania_2012": [
+        463
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 100 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 276 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 383 (odpowiedź).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 99 (treść).",
+      "Znaki wzoru do sprawdzenia, s. 276 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 99 (treść)."
+    ]
+  },
+  {
+    "id": "z100.1",
+    "zadanie": 100,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Woda jest jedną z najbardziej niesamowitych substancji. W przypadku większości\ncieczy mamy do czynienia ze wzrostem ich gęstości w miarę schładzania, natomiast\nwoda osiąga maksymalną gęstość w temperaturze 4°C. Później jej gęstość maleje. Jedną\nz niewytłumaczalnych do tej pory własności wody jest efekt Mpemby. Mpemba zauważył,\nże ciepła mieszanina wody i mleka zamarzła szybciej niż zimna. Doświadczalnie wykazano,\nże woda o temperaturze 25°C zaczyna zamarzać po najdłuższym czasie. Ta sama masa wody\no temperaturze 60°C zamarza znacznie szybciej, natomiast czas zamarzania wody\no temperaturze 90°C jest dwukrotnie mniejszy w porównaniu z wodą o temperaturze 60°C.\nPojawiło się wiele teorii próbujących wyjaśnić ten efekt. Po pierwsze, ciecz mająca wyższą\ntemperaturę po wstawieniu do zamrażalnika paruje intensywniej, w wyniku czego jest jej\nmniej i szybciej ulega zamarzaniu niż ciecz zimna. Po drugie, uwzględniono konwekcję,\nsilniejsze prądy konwekcyjne występują w wodzie gorącej. Trzecia teoria uwzględnia\nizolacyjne własności warstwy szronu powstającego na dnie naczyń z gorącą wodą\npo wstawieniu ich do zamrażarki. Jednak żadna z tych teorii nie wyjaśnia zjawiska. Jedna\nz ostatnich teorii, która nadal jest w fazie badań, związana jest z wiązaniami powstającymi\npomiędzy atomami i molekułami wody.\nNa podstawie: http://wyborcza.pl/1,75400,14932448,Dlaczego_goraca_woda_zamarza_szybciej_.html\n#ixzz3IJj1EUEq [dostęp: 08.11.2014].",
+    "polecenie": "Zapisz dwie wymienione w tekście anomalne własności wody.",
+    "warianty": [],
+    "odpowiedź": "1. W miarę schładzania wody od temperatury 4○C do temperatury 0○C jej gęstość maleje.\n2. Woda o wyższej temperaturze zamarza szybciej.",
+    "wskazówki": "Zarówno gęstość wody, jak i innych substancji, zależy od temperatury. Jednak woda jest\nwyjątkowa. W przypadku większości cieczy gęstość ich maleje wraz ze wzrostem\ntemperatury. Woda stanowi odstępstwo od tej reguły. Największą gęstość osiąga\nw temperaturze 4○C. Dalsze ogrzewanie lub oziębianie wody powoduje zmniejszanie jej\ngęstości. Odstępstwo to nazywamy anomalną własnością wody. Drugą nie do końca\nwyjaśnioną anomalną własnością wody jest jej zamarzanie. Woda o wyższej temperaturze\nzamarza szybciej.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystywanie i przetwarzanie informacji zapisanych w postaci\nWymagania ogólne\ntekstu, tabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe G 3.3) posługuje się pojęciem gęstości;\nG 2.9) opisuje zjawisko topnienia, krzepnięcia […].",
+    "strony": {
+      "wstęp": [
+        100
+      ],
+      "polecenie": [
+        100
+      ],
+      "odpowiedź": [
+        383
+      ],
+      "wskazówki i rozwiązania zadań": [
+        276,
+        277
+      ],
+      "wymagania_2012": [
+        463
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z100.2",
+    "zadanie": 100,
+    "podzadanie": 2,
+    "typ": "P-F",
+    "wstęp": "Woda jest jedną z najbardziej niesamowitych substancji. W przypadku większości\ncieczy mamy do czynienia ze wzrostem ich gęstości w miarę schładzania, natomiast\nwoda osiąga maksymalną gęstość w temperaturze 4°C. Później jej gęstość maleje. Jedną\nz niewytłumaczalnych do tej pory własności wody jest efekt Mpemby. Mpemba zauważył,\nże ciepła mieszanina wody i mleka zamarzła szybciej niż zimna. Doświadczalnie wykazano,\nże woda o temperaturze 25°C zaczyna zamarzać po najdłuższym czasie. Ta sama masa wody\no temperaturze 60°C zamarza znacznie szybciej, natomiast czas zamarzania wody\no temperaturze 90°C jest dwukrotnie mniejszy w porównaniu z wodą o temperaturze 60°C.\nPojawiło się wiele teorii próbujących wyjaśnić ten efekt. Po pierwsze, ciecz mająca wyższą\ntemperaturę po wstawieniu do zamrażalnika paruje intensywniej, w wyniku czego jest jej\nmniej i szybciej ulega zamarzaniu niż ciecz zimna. Po drugie, uwzględniono konwekcję,\nsilniejsze prądy konwekcyjne występują w wodzie gorącej. Trzecia teoria uwzględnia\nizolacyjne własności warstwy szronu powstającego na dnie naczyń z gorącą wodą\npo wstawieniu ich do zamrażarki. Jednak żadna z tych teorii nie wyjaśnia zjawiska. Jedna\nz ostatnich teorii, która nadal jest w fazie badań, związana jest z wiązaniami powstającymi\npomiędzy atomami i molekułami wody.\nNa podstawie: http://wyborcza.pl/1,75400,14932448,Dlaczego_goraca_woda_zamarza_szybciej_.html\n#ixzz3IJj1EUEq [dostęp: 08.11.2014].",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Góra lodowa ma gęstość większą od gęstości wody, dlatego może utrzymywać się na jej powierzchni.",
+      "2. Akweny i zbiorniki wodne zamarzają od ich powierzchni do dna, dlatego ryby mogą przeżyć mroźne zimy.",
+      "3. Po wstawieniu do zamrażarki 0,2 l wody o temperaturze 72°C okazuje się, że zamarza ona szybciej niż 0,2 l wody o temperaturze 95°C."
+    ],
+    "odpowiedź": "1. F\n2. P\n3. F",
+    "wskazówki": "1. Gęstość lodu jest mniejsza od gęstości wody, dlatego góry lodowe mogą pływać\npo powierzchni wody częściowo zanurzone.\n2. Akweny wodne nie zamarzają całkowicie, woda przy dnie ma największą gęstość, czyli\ntemperatura wynosi 4°C, dlatego ryby mogą przeżyć zimę, pływając przy dnach akwenów.\n3. Po wstawieniu do zamrażalnika woda o temperaturze wyższej zamarza szybciej niż woda\no temperaturze niższej, jeżeli objętości wody w obu przypadkach są takie same.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystywanie i przetwarzanie informacji zapisanych w postaci\nWymagania ogólne\ntekstu, tabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe 3.9) wyjaśnia pływanie ciał na podstawie prawa Archimedesa;\n2.9) opisuje zjawisko topnienia, krzepnięcia […].",
+    "strony": {
+      "wstęp": [
+        100
+      ],
+      "polecenie": [
+        100
+      ],
+      "odpowiedź": [
+        383
+      ],
+      "wskazówki i rozwiązania zadań": [
+        277
+      ],
+      "wymagania_2012": [
+        463
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z100.3",
+    "zadanie": 100,
+    "podzadanie": 3,
+    "typ": "zamknięte",
+    "wstęp": "Woda jest jedną z najbardziej niesamowitych substancji. W przypadku większości\ncieczy mamy do czynienia ze wzrostem ich gęstości w miarę schładzania, natomiast\nwoda osiąga maksymalną gęstość w temperaturze 4°C. Później jej gęstość maleje. Jedną\nz niewytłumaczalnych do tej pory własności wody jest efekt Mpemby. Mpemba zauważył,\nże ciepła mieszanina wody i mleka zamarzła szybciej niż zimna. Doświadczalnie wykazano,\nże woda o temperaturze 25°C zaczyna zamarzać po najdłuższym czasie. Ta sama masa wody\no temperaturze 60°C zamarza znacznie szybciej, natomiast czas zamarzania wody\no temperaturze 90°C jest dwukrotnie mniejszy w porównaniu z wodą o temperaturze 60°C.\nPojawiło się wiele teorii próbujących wyjaśnić ten efekt. Po pierwsze, ciecz mająca wyższą\ntemperaturę po wstawieniu do zamrażalnika paruje intensywniej, w wyniku czego jest jej\nmniej i szybciej ulega zamarzaniu niż ciecz zimna. Po drugie, uwzględniono konwekcję,\nsilniejsze prądy konwekcyjne występują w wodzie gorącej. Trzecia teoria uwzględnia\nizolacyjne własności warstwy szronu powstającego na dnie naczyń z gorącą wodą\npo wstawieniu ich do zamrażarki. Jednak żadna z tych teorii nie wyjaśnia zjawiska. Jedna\nz ostatnich teorii, która nadal jest w fazie badań, związana jest z wiązaniami powstającymi\npomiędzy atomami i molekułami wody.\nNa podstawie: http://wyborcza.pl/1,75400,14932448,Dlaczego_goraca_woda_zamarza_szybciej_.html\n#ixzz3IJj1EUEq [dostęp: 08.11.2014].",
+    "polecenie": "Jedna z teorii próbujących wyjaśnić efekt Mpemby mówi, że woda mająca wyższą temperaturę\npo wstawieniu do zamrażalnika paruje intensywniej niż woda o temperaturze niższej.\nZaznacz poprawne dokończenie zdania.\nIntensywne parowanie wody możemy wyeliminować poprzez",
+    "warianty": [
+      "A. założenie szczelnej przykrywki na naczynie.",
+      "B. ustawienie naczynia na warstwie styropianu.",
+      "C. okrycie bocznych ścian naczynia styropianem.",
+      "D. ustawienie naczynia na warstwie folii aluminiowej."
+    ],
+    "odpowiedź": "A",
+    "wskazówki": "1. Proces parowania wody znajdującej się w pojemniku zachodzi z jej powierzchni. Można\ntemu zapobiec poprzez szczelne przykrycie pojemnika.\n2. Styropianowa podstawka, na której można ustawić naczynie stanowić będzie izolację\ncieplną od podłoża, natomiast nie wyeliminuje procesu parowania cieczy z otwartego\nnaczynia.\n3. Okrycie bocznych ścian styropianem spowoduje izolację cieplną tych ścian, natomiast nie\nzapobiegnie parowaniu wody z powierzchni.\n4. Warstwa folia aluminiowej, na której ustawiono naczynie stanowić będzie swego rodzaju\nwarstwę izolacyjną natomiast nie wyeliminuje procesu parowania.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystywanie i przetwarzanie informacji zapisanych w postaci\nWymagania ogólne\ntekstu, tabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe\n5.11) odróżnia wrzenie od parowania powierzchniowego (…).",
+    "strony": {
+      "wstęp": [
+        100
+      ],
+      "polecenie": [
+        101
+      ],
+      "odpowiedź": [
+        383
+      ],
+      "wskazówki i rozwiązania zadań": [
+        277
+      ],
+      "wymagania_2012": [
+        463
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z100.4",
+    "zadanie": 100,
+    "podzadanie": 4,
+    "typ": "otwarte",
+    "wstęp": "Woda jest jedną z najbardziej niesamowitych substancji. W przypadku większości\ncieczy mamy do czynienia ze wzrostem ich gęstości w miarę schładzania, natomiast\nwoda osiąga maksymalną gęstość w temperaturze 4°C. Później jej gęstość maleje. Jedną\nz niewytłumaczalnych do tej pory własności wody jest efekt Mpemby. Mpemba zauważył,\nże ciepła mieszanina wody i mleka zamarzła szybciej niż zimna. Doświadczalnie wykazano,\nże woda o temperaturze 25°C zaczyna zamarzać po najdłuższym czasie. Ta sama masa wody\no temperaturze 60°C zamarza znacznie szybciej, natomiast czas zamarzania wody\no temperaturze 90°C jest dwukrotnie mniejszy w porównaniu z wodą o temperaturze 60°C.\nPojawiło się wiele teorii próbujących wyjaśnić ten efekt. Po pierwsze, ciecz mająca wyższą\ntemperaturę po wstawieniu do zamrażalnika paruje intensywniej, w wyniku czego jest jej\nmniej i szybciej ulega zamarzaniu niż ciecz zimna. Po drugie, uwzględniono konwekcję,\nsilniejsze prądy konwekcyjne występują w wodzie gorącej. Trzecia teoria uwzględnia\nizolacyjne własności warstwy szronu powstającego na dnie naczyń z gorącą wodą\npo wstawieniu ich do zamrażarki. Jednak żadna z tych teorii nie wyjaśnia zjawiska. Jedna\nz ostatnich teorii, która nadal jest w fazie badań, związana jest z wiązaniami powstającymi\npomiędzy atomami i molekułami wody.\nNa podstawie: http://wyborcza.pl/1,75400,14932448,Dlaczego_goraca_woda_zamarza_szybciej_.html\n#ixzz3IJj1EUEq [dostęp: 08.11.2014].",
+    "polecenie": "Podczas ćwiczeń w pracowni uczniowie chcieli zmierzyć czas zamarzania wody\no temperaturze początkowej odpowiadającej największej jej gęstości. Do pojemnika nalali\n200 g wody schłodzonej do temperatury 10°C.\nOblicz, ile wody o temperaturze 1°C muszą dolać do pojemnika, aby doprowadzić wodę\ndo żądanej temperatury i rozpocząć doświadczenie z zamrażaniem (w obliczeniach\npomiń wpływ pojemnika).",
+    "warianty": [],
+    "odpowiedź": "m2 = 400 g",
+    "wskazówki": "Masę wody, którą należy dolać do naczynia, obliczymy z bilansu cieplnego.\nTemperatura końcowa mieszaniny ma odpowiadać temperaturze, w której woda ma\nnajwiększą gęstość. Zgodnie z tekstem wstępnym temperatura ta wynosi tk = 4°C.\nIlość ciepła pobranego przez wodę o temperaturze t2 = 1°C jest równa ilości ciepła, którą odda\nwoda o temperaturze t1 = 10°C.\nBilans cieplny ma postać m ⋅ c ⋅ (t − t ) = m ⋅ c ⋅ (t − t ) , co po przekształceniu daje:\n1 w 1 k 2 w k 2\n[znak do sprawdzenia]\nm (t − t ) [znak do sprawdzenia]g⋅ C [znak do sprawdzenia]\n1 1 k\nm = = g\n2 [znak do sprawdzenia] [znak do sprawdzenia] [znak do sprawdzenia]\nt − t C\nk 2\nPo podstawieniu danych liczbowych szukana masa wody m2 = 400 g.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystywania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśnienia procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe 5.12) wykorzystuje pojęcie ciepła właściwego oraz ciepła przemiany\nfazowej w analizie bilansu cieplnego.",
+    "strony": {
+      "wstęp": [
+        100
+      ],
+      "polecenie": [
+        101
+      ],
+      "odpowiedź": [
+        383
+      ],
+      "wskazówki i rozwiązania zadań": [
+        277
+      ],
+      "wymagania_2012": [
+        463
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 277 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 277 (omówienie)."
+    ]
+  }
+]

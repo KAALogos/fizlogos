@@ -1,0 +1,1973 @@
+[
+  {
+    "id": "z23.1",
+    "zadanie": 23,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Wahadło fizyczne to bryła sztywna mogąca wykonywać obroty wokół przechodzącej ponad\njej środkiem ciężkości poziomej osi (patrz rysunek). Dla małych wychyleń okres drgań\nwahadła fizycznego wyraża wzór:\nT\ngdzie: I – moment bezwładności bryły względem osi obrotu, m – masa bryły, g – wartość\nprzyspieszenia ziemskiego, d – odległość środka ciężkości bryły od osi obrotu.\noś obrotu\nśrodek ciężkości",
+    "polecenie": "Na podstawie przytoczonego wyrażenia, wyprowadź wzór pozwalający obliczyć okres\ndrgań wahadła matematycznego dla małych wychyleń, traktując wahadło matematyczne\njako szczególny przypadek wahadła fizycznego.",
+    "warianty": [],
+    "odpowiedź": "l\nT = π\ng",
+    "wskazówki": "Należy wyrazić moment bezwładności wahadła matematycznego względem osi obrotu\nprzez masę i długość wahadła. Trzeba również podstawić odpowiednią wielkość za odległość\nśrodka ciężkości wahadła matematycznego od osi obrotu. Wspomniane wyżej wielkości\nnależy wstawić do przytoczonego wzoru pozwalającego obliczyć okres drgań wahadła\nfizycznego dla małych wychyleń.\nMoment bezwładności wahadła matematycznego (punktu materialnego o masie m\nzawieszonego na nierozciągliwej i nieważkiej nici o długości l) względem osi obrotu wynosi\n2l\nI = m ⋅ . Odległość środka ciężkości wahadła matematycznego od osi obrotu d = l.\nl\nPodstawiając to do wzoru z tekstu zadania: T = π .\ng",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\n2.1) rozróżnia pojęcia: punkt materialny, bryła sztywna, zna granice ich\nWymagania szczegółowe stosowalności;\n2.2) rozróżnia pojęcia: masa i moment bezwładności;\n2.5) wyznacza położenie środka masy.",
+    "strony": {
+      "wstęp": [
+        20
+      ],
+      "polecenie": [
+        20
+      ],
+      "odpowiedź": [
+        356
+      ],
+      "wskazówki i rozwiązania zadań": [
+        215
+      ],
+      "wymagania_2012": [
+        427
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z23_1.png",
+        "strona": 20,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z23_1_2.png",
+        "strona": 20,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z23_1_3.png",
+        "strona": 356,
+        "rola": "odpowiedź"
+      },
+      {
+        "plik": "rysunki/z23_1_4.png",
+        "strona": 356,
+        "rola": "odpowiedź"
+      },
+      {
+        "plik": "rysunki/z23_1_5.png",
+        "strona": 215,
+        "rola": "wskazówki i rozwiązania zadań"
+      },
+      {
+        "plik": "rysunki/z23_1_6.png",
+        "strona": 215,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 215 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 356 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z23.2",
+    "zadanie": 23,
+    "podzadanie": 2,
+    "typ": "zamknięte",
+    "wstęp": "Wahadło fizyczne to bryła sztywna mogąca wykonywać obroty wokół przechodzącej ponad\njej środkiem ciężkości poziomej osi (patrz rysunek). Dla małych wychyleń okres drgań\nwahadła fizycznego wyraża wzór:\nT\ngdzie: I – moment bezwładności bryły względem osi obrotu, m – masa bryły, g – wartość\nprzyspieszenia ziemskiego, d – odległość środka ciężkości bryły od osi obrotu.\noś obrotu\nśrodek ciężkości",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nDrgające wahadło o okresie drgań równym 1 s przechodzi przez położenie równowagi\nw odstępach",
+    "warianty": [
+      "A. 0,25 s.",
+      "B. 0,5 s.",
+      "C. 1 s.",
+      "D. 2 s."
+    ],
+    "odpowiedź": "B",
+    "wskazówki": "Fragment zależności wychylenia wahadła od czasu przedstawiono na poniższym wykresie,\nna którym zaznaczono okres drgań.\nJak widać, przejście przez położenie równowagi ma miejsce co połowę okresu, a więc\nw przypadku drgającego wahadła o okresie drgań równym 1 s następuje to co 0,5 s.",
+    "rozwiązanie": "",
+    "wymagania_2012": "G I. Wykorzystanie wielkości fizycznych do opisu poznanych zjawisk lub\nWymagania ogólne\nrozwiązania prostych zadań obliczeniowych.\nUczeń:\nWymagania szczegółowe G 6.2) posługuje się pojęciami amplitudy drgań, okresu, częstotliwości\ndo opisu drgań, wskazuje położenie równowagi […].",
+    "strony": {
+      "wstęp": [
+        20
+      ],
+      "polecenie": [
+        20
+      ],
+      "odpowiedź": [
+        356
+      ],
+      "wskazówki i rozwiązania zadań": [
+        215
+      ],
+      "wymagania_2012": [
+        427
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z23_1.png",
+        "strona": 20,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z23_1_2.png",
+        "strona": 20,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z23_2_3.png",
+        "strona": 215,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z23.3",
+    "zadanie": 23,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "Wahadło fizyczne to bryła sztywna mogąca wykonywać obroty wokół przechodzącej ponad\njej środkiem ciężkości poziomej osi (patrz rysunek). Dla małych wychyleń okres drgań\nwahadła fizycznego wyraża wzór:\nT\ngdzie: I – moment bezwładności bryły względem osi obrotu, m – masa bryły, g – wartość\nprzyspieszenia ziemskiego, d – odległość środka ciężkości bryły od osi obrotu.\noś obrotu\nśrodek ciężkości",
+    "polecenie": "Uczniowie zaczepili koniec jednorodnego pręta na poziomej osi i dla małych wychyleń\nuzyskali w ten sposób wahadło fizyczne o okresie drgań równym 1 s. Opisana sytuacja została\nprzedstawiona na rysunku. Moment bezwładności jednorodnego pręta o masie m i długości l\n1 l 2\nwzględem prostopadłej do niego osi przechodzącej przez jego koniec jest równy: I = m ⋅ .\n3\noś obrotu\nOblicz długość pręta, którego użyli uczniowie.",
+    "warianty": [],
+    "odpowiedź": "2\n3T ⋅ g\nl = ≈ 0,373 m\n2\n8π",
+    "wskazówki": "Do przytoczonego wyrażenia na okres drgań wahadła fizycznego należy wstawić odpowiedni\nwzór na moment bezwładności oraz wielkość będącą odległością środka ciężkości od osi\nobrotu dla wahadła zastosowanego przez uczniów. Następnie otrzymane wyrażenie należy\nodpowiednio przekształcić tak, aby otrzymać wzór na długość wahadła zastosowanego przez\nuczniów i podstawić do niego dane liczbowe.\nMoment bezwładności jednorodnego pręta o masie m i długości l względem prostopadłej\n1 l 2\ndo niego osi przechodzącej przez jego koniec jest równy I = m ⋅ . Ponieważ pręt jest\n3\njednorodny, więc środek ciężkości pręta znajduje się w połowie jego długości, a więc\nl\nodległość środka ciężkości od osi obrotu wynosi d = . Podstawiając to do wzoru na okres\n2\ndrgań wahadła fizycznego, otrzymujemy:\n2l\nT = π .\n3g\n2\n3T ⋅ g 2 m\nPrzekształcając ten wzór, otrzymuje się: l = [s ⋅ = m],\n2 2\n8π s\n2\n3 ⋅1 ⋅ 9,81\na po podstawieniu wartości liczbowych: l = ≈ 0,373 m .\n2\n8 ⋅ 3,1416",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne II. Analiza tekstów popularnonaukowych i ocena ich treści.\nUczeń:\n2.2) rozróżnia pojęcia: masa i moment bezwładności;\n2.5) wyznacza położenie środka masy;\nWymagania szczegółowe 12.3) przeprowadza złożone obliczenia liczbowe, posługując się\nkalkulatorem;\n12.8) przedstawia własnymi słowami główne tezy poznanego artykułu\npopularno-naukowego z dziedziny fizyki lub astronomii.",
+    "strony": {
+      "wstęp": [
+        20
+      ],
+      "polecenie": [
+        20,
+        21
+      ],
+      "odpowiedź": [
+        356
+      ],
+      "wskazówki i rozwiązania zadań": [
+        216
+      ],
+      "wymagania_2012": [
+        427
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z23_1.png",
+        "strona": 20,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z23_1_2.png",
+        "strona": 20,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z23_3_3.png",
+        "strona": 21,
+        "rola": "polecenie"
+      },
+      {
+        "plik": "rysunki/z23_3_4.png",
+        "strona": 216,
+        "rola": "wskazówki i rozwiązania zadań"
+      },
+      {
+        "plik": "rysunki/z23_3_5.png",
+        "strona": 216,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 21 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 216 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 356 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z23.4",
+    "zadanie": 23,
+    "podzadanie": 4,
+    "typ": "zamknięte",
+    "wstęp": "Wahadło fizyczne to bryła sztywna mogąca wykonywać obroty wokół przechodzącej ponad\njej środkiem ciężkości poziomej osi (patrz rysunek). Dla małych wychyleń okres drgań\nwahadła fizycznego wyraża wzór:\nT\ngdzie: I – moment bezwładności bryły względem osi obrotu, m – masa bryły, g – wartość\nprzyspieszenia ziemskiego, d – odległość środka ciężkości bryły od osi obrotu.\noś obrotu\nśrodek ciężkości",
+    "polecenie": "Środek ciężkości wahadła pewnego punktualnie chodzącego zegara znajdował się bliżej osi\nobrotu niż jego końcówka (nie można tego wahadła traktować jako matematyczne). Należy\nprzyjąć założenie małych wychyleń wahadła z położenia równowagi.\nZaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nDoczepienie małego magnesu sztabkowego (który można traktować jako masę punktową)\ndo wahadła na osi obrotu",
+    "warianty": [
+      "| Stwierdzenie | | I ponieważ wyrażenie m ⋅ d | Uzasadnienie | |",
+      "| 1. | spowodowałoby, że zegar spóźniałby się, | | A | zmniejszyłoby się. |",
+      "| 2. | nie zmieniłoby okresu drgań wahadła zegara, | | B | pozostałoby niezmienione. |",
+      "| 3. | spowodowałoby, że zegar spieszyłby się, | | C | zwiększyłoby się. |"
+    ],
+    "odpowiedź": "2. B",
+    "wskazówki": "W tekście do zadania podano wzór pozwalający obliczyć okres drgań wahadła fizycznego\ndla małych wychyleń: T , gdzie: I – moment bezwładności względem osi\nobrotu, m – masa, g – wartość przyspieszenia ziemskiego, d – odległość środka ciężkości\nI\nod osi obrotu. Widać stąd, że im większe jest wyrażenie , tym większy jest okres drgań\nm ⋅ d\nI\nwahadła. Dla punktualnie chodzącego zegara zwiększenie wyrażenia spowoduje,\nm ⋅ d\nże zegar będzie spóźniał się, zmniejszenie tego wyrażenia spowoduje, że będzie spieszył się,\na jeżeli wyrażenie to pozostanie niezmienione, to zegar nadal będzie chodził punktualnie.\nDo dalszych rozważań możemy przyjąć następujące oznaczenia: m – masa wahadła\nprzed doczepieniem magnesu, d – odległość środka ciężkości wahadła od osi obrotu\nprzed doczepieniem magnesu, ∆m – masa doczepionego magnesu, d ' – odległość środka\nciężkości wahadła od osi obrotu po doczepieniu magnesu. Wahadło zegara z zaznaczonymi\nśrodkami masy przed i po doczepieniu magnesu oraz odległościami od osi obrotu do obu\nśrodków masy zostało przedstawione na rysunku.\nmały magnes\nsztabkowy na osi\nobrotu\nśrodek masy\nwahadła\nz doczepionym\nmagnesem\nśrodek masy\nwahadła przed\ndoczepieniem\nmagnesu\nOznaczając moment bezwładności wahadła przed doczepieniem magnesu przez I , można\nzapisać wyrażenie na moment bezwładności wahadła z doczepionym magnesem:\n2\nI ' = I + ∆m ⋅ 0 = I\n(masa punktowa doczepiona na osi obrotu nie zwiększa momentu bezwładności bryły\nwzględem tej osi). Masa wahadła z doczepionym magnesem jest równa: m' = m + ∆m .\nOdległość środka masy wahadła z doczepionym magnesem od osi obrotu jest natomiast\nrówna:\nm ⋅ d + ∆m ⋅ 0 m ⋅ d\nd' = = .\nm + ∆m m + ∆m\nZatem po doczepieniu magnesu wartość wyrażenia :\nI ' I I\n= =\nm'⋅d ' m ⋅ d m ⋅ d\n(m + ∆m) ⋅\nm + ∆m\njest taka sama jak przed doczepieniem magnesu, więc doczepienie magnesu na osi obrotu\nwahadła nie zmieniłoby okresu drgań wahadła zegara.",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\n2.2) rozróżnia pojęcia: masa i moment bezwładności;\nWymagania szczegółowe 2.5) wyznacza położenie środka masy;\n12.8) przedstawia własnymi słowami główne tezy poznanego artykułu\npopularno-naukowego z dziedziny fizyki lub astronomii.",
+    "strony": {
+      "wstęp": [
+        20
+      ],
+      "polecenie": [
+        21
+      ],
+      "odpowiedź": [
+        356
+      ],
+      "wskazówki i rozwiązania zadań": [
+        216,
+        217
+      ],
+      "wymagania_2012": [
+        428
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z23_1.png",
+        "strona": 20,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z23_1_2.png",
+        "strona": 20,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z23_4_3.png",
+        "strona": 216,
+        "rola": "wskazówki i rozwiązania zadań"
+      },
+      {
+        "plik": "rysunki/z23_4_4.png",
+        "strona": 217,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 216 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 217 (omówienie)."
+    ]
+  },
+  {
+    "id": "z24.1",
+    "zadanie": 24,
+    "podzadanie": 1,
+    "typ": "rysunek",
+    "wstęp": "Grupa uczniów postanowiła wyznaczyć doświadczalnie współczynnik tarcia kinetycznego\nmiędzy drewnianym klockiem a gumowym podłożem. W tym celu zbudowali następujący\nukład doświadczalny. Na gumowym podłożu umieścili drewniany klocek o ciężarze 1 N.\nDo klocka doczepili siłomierz. Ciągnąc za siłomierz, wprawiali klocek w ruch jednostajny,\nmierząc jednocześnie wartość siły powodującej przesuwanie się klocka. Dokładność pomiaru\nsiły wynosiła 0,1 N. Następnie na pierwszym\nklocku umieszczali kolejne klocki również\no ciężarze 1 N każdy, zmieniając w ten sposób\nwartość siły nacisku pierwszego klocka\nna podłoże (patrz rysunek). Klocki nie przesuwały\nsię względem siebie.",
+    "polecenie": "Wprawiony w ruch klocek poruszał się ruchem jednostajnym.\nA. Narysuj i oznacz siły działające na klocek w kierunku poziomym podczas jego ruchu\njednostajnego oraz zapisz ich nazwy.\nB. Zapisz warunek dotyczący wartości tych sił.",
+    "warianty": [],
+    "odpowiedź": "A.\nB. Siły działające na klocek mają te same wartości.",
+    "wskazówki": "→\nA. Na klocek w kierunku poziomym działają dwie siły: siła F , za pomocą której klocek jest\n→\nwprawiany w ruch oraz siła tarcia T .\nB. Zgodnie z I zasadą dynamiki klocek porusza się ruchem jednostajnym, gdy siły działające\nna klocek równoważą się. Ich wartości są takie same.",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\nWymagania szczegółowe 1.7) opisuje swobodny ruch ciał, wykorzystując pierwszą zasadę dynamiki\nNewtona.",
+    "strony": {
+      "wstęp": [
+        21
+      ],
+      "polecenie": [
+        21,
+        22
+      ],
+      "odpowiedź": [
+        356
+      ],
+      "wskazówki i rozwiązania zadań": [
+        217
+      ],
+      "wymagania_2012": [
+        428
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z24_1.png",
+        "strona": 21,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z24_1_2.png",
+        "strona": 22,
+        "rola": "polecenie"
+      },
+      {
+        "plik": "rysunki/z24_1_3.png",
+        "strona": 356,
+        "rola": "odpowiedź"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z24.2",
+    "zadanie": 24,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Grupa uczniów postanowiła wyznaczyć doświadczalnie współczynnik tarcia kinetycznego\nmiędzy drewnianym klockiem a gumowym podłożem. W tym celu zbudowali następujący\nukład doświadczalny. Na gumowym podłożu umieścili drewniany klocek o ciężarze 1 N.\nDo klocka doczepili siłomierz. Ciągnąc za siłomierz, wprawiali klocek w ruch jednostajny,\nmierząc jednocześnie wartość siły powodującej przesuwanie się klocka. Dokładność pomiaru\nsiły wynosiła 0,1 N. Następnie na pierwszym\nklocku umieszczali kolejne klocki również\no ciężarze 1 N każdy, zmieniając w ten sposób\nwartość siły nacisku pierwszego klocka\nna podłoże (patrz rysunek). Klocki nie przesuwały\nsię względem siebie.",
+    "polecenie": "W trakcie doświadczenia jeden z uczniów stwierdził, że klocek został przesunięty\npod wpływem siły o wartości 4,5 N na drodze 20 cm. Ruch klocka uznał za jednostajny.\nOblicz pracę wykonaną przez siłę powodującą przesunięcie klocka. Wyjaśnij, dlaczego\npomimo wykonanej nad klockiem pracy, jego energia kinetyczna nie wzrosła.",
+    "warianty": [],
+    "odpowiedź": "W = 0,9 J Wykonana praca jest zużywana na pokonanie tarcia, a nie na przyrost energii\nkinetycznej klocka.",
+    "wskazówki": "Obliczenie pracy wykonanej podczas przesuwania klocka: W = F ⋅ s = 4,5 N ⋅ 0,2 m = 0,9 J .\nNależy zauważyć, że wartość prędkości klocka nie zmienia się, więc nie zmienia się jego\nenergia kinetyczna. Wykonana praca jest zużywana na pokonanie tarcia.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe\n3.1) oblicza pracę siły na danej drodze.",
+    "strony": {
+      "wstęp": [
+        21
+      ],
+      "polecenie": [
+        22
+      ],
+      "odpowiedź": [
+        356
+      ],
+      "wskazówki i rozwiązania zadań": [
+        217
+      ],
+      "wymagania_2012": [
+        428
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z24_1.png",
+        "strona": 21,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z24.3",
+    "zadanie": 24,
+    "podzadanie": 3,
+    "typ": "zamknięte",
+    "wstęp": "Grupa uczniów postanowiła wyznaczyć doświadczalnie współczynnik tarcia kinetycznego\nmiędzy drewnianym klockiem a gumowym podłożem. W tym celu zbudowali następujący\nukład doświadczalny. Na gumowym podłożu umieścili drewniany klocek o ciężarze 1 N.\nDo klocka doczepili siłomierz. Ciągnąc za siłomierz, wprawiali klocek w ruch jednostajny,\nmierząc jednocześnie wartość siły powodującej przesuwanie się klocka. Dokładność pomiaru\nsiły wynosiła 0,1 N. Następnie na pierwszym\nklocku umieszczali kolejne klocki również\no ciężarze 1 N każdy, zmieniając w ten sposób\nwartość siły nacisku pierwszego klocka\nna podłoże (patrz rysunek). Klocki nie przesuwały\nsię względem siebie.",
+    "polecenie": "Grupa uczniów przeprowadziła doświadczenie i wyniki swoich pomiarów przedstawiła\nna wykresie zależności wartości siły napędzającej od wartości siły nacisku. W doświadczeniu\nuczniowie użyli siłomierza o dokładności ± 0,1 N. Wartość siły nacisku uczniowie określili,\nznając ciężary klocków. Klocki były identyczne, każdy o ciężarze 1 N. Można pominąć\nniepewności pomiarowe ich ciężaru.",
+    "warianty": [
+      "A. Zaznacz na wykresie niepewności pomiarowe oraz narysuj prostą najlepszego\ndopasowania.",
+      "B. Na podstawie wykresu wyznacz współczynnik tarcia kinetycznego drewnianego\nklocka o podłoże."
+    ],
+    "odpowiedź": "A.\nB. Współczynnik tarcia: f = 0,85 .",
+    "wskazówki": "Z tekstu zadania wynika, że wartość siły nacisku ustalano na podstawie wiedzy o ciężarze\nklocków. Wartości sił nacisku nie mają niepewności pomiarowych.\nNiepewności pomiarowe siły napędzającej należy zaznaczyć do każdego punktu\npomiarowego.\nPo naniesieniu niepewności pomiarowych należy wykreślić prostą najlepszego dopasowania.\nOdczytanie danych pomiarowych z wykresu polega na wybraniu współrzędnych leżących\nna prostej najlepszego dopasowania.\nW podanym przykładzie rozwiązania wybrano: wartość siły nacisku 4 N, wartość siły tarcia 3,4 N.\nDane wstawiono do wzoru na współczynnik tarcia i obliczono jego wartość:\nF 3,4 N\nf = = = 0,85 .\nF 4 N\nN",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\n12.6) opisuje podstawowe zasady niepewności pomiaru (szacowanie\nWymagania szczegółowe niepewności pomiaru, obliczanie niepewności względnej […]);\n12.2) samodzielnie wykonuje poprawne wykresy ([…], oznaczenie\nniepewności punktów pomiarowych).",
+    "strony": {
+      "wstęp": [
+        21
+      ],
+      "polecenie": [
+        22
+      ],
+      "odpowiedź": [
+        357
+      ],
+      "wskazówki i rozwiązania zadań": [
+        217,
+        218
+      ],
+      "wymagania_2012": [
+        428
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z24_1.png",
+        "strona": 21,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z24_3_2.png",
+        "strona": 22,
+        "rola": "polecenie"
+      },
+      {
+        "plik": "rysunki/z24_3_3.png",
+        "strona": 357,
+        "rola": "odpowiedź"
+      },
+      {
+        "plik": "rysunki/z24_3_4.png",
+        "strona": 218,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 218 (omówienie)."
+    ]
+  },
+  {
+    "id": "z25.1",
+    "zadanie": 25,
+    "podzadanie": 1,
+    "typ": "rysunek",
+    "wstęp": "",
+    "polecenie": "W celu ustalenia, czy drewniany walec jest pełny, czy wydrążony, uczniowie mierzyli czas\nstaczania się tego walca po równi pochyłej o stałej długości (patrz rysunek). Podczas\ndoświadczenia zmieniali kąt nachylenia równi do poziomu i dla każdego kąta obliczali\nprzyspieszenie liniowe walca, którego ruch odbywał się bez poślizgu. Wyniki pomiarów\nzapisali w tabeli.\n| α (°) | sin α | [znak do sprawdzenia] m [znak do sprawdzenia] α[znak do sprawdzenia] [znak do sprawdzenia] 2s [znak do sprawdzenia] [znak do sprawdzenia] |\n| 10 | 0,174 | 0,9 |\n| 20 | 0,342 | 2,0 |\n| 30 | 0,500 | 2,8 |\n| 40 | 0,643 | 3,7 |\nPrzyspieszenie liniowe toczącej się bryły możemy zapisać ogólnym wzorem\n1\na = ⋅ g ⋅ sinα, w którym współczynnik k jest współczynnikiem liczbowym we wzorze\nk +1\n2r\nna moment bezwładności bryły I = k ⋅ m⋅ (zależnym od rodzaju bryły – tabela poniżej).\nm\nPrzyjmij wartość g = 9,81 .\n2s\n| Rodzaj bryły | kula | sfera | walec | pierścień |\n| Współczynnik k | 2 5 | 2 3 | 1 2 | 1 |\nA. Narysuj wykres zależności przyspieszenia bryły od sinusa kąta nachylenia równi.\nB. Wyznacz współczynnik kierunkowy prostej najlepszego dopasowania i rozstrzygnij,\nczy walec był pełny, czy wydrążony w środku.",
+    "warianty": [],
+    "odpowiedź": "A.\nm\n,a\n2s\nsinα\nm\n9,81\n2\ng\ns\nB. k = A −1 = −1 ≈ 0,72\nm\n7,5\n2\ns\nWalec był wydrążony.",
+    "wskazówki": "A. Należy wyskalować osie wykresu odpowiednio do wartości zapisanych w tabeli. Osie\nnależy opisać, podając symbol wielkości fizycznej i jej jednostkę. Po zaznaczeniu punktów\nnależy narysować linię prostą, która przechodzi przez punkty lub jak najbliżej punktów\n(prosta najlepszego dopasowania).\nm\n,a\n2s\nsinα\nB. Ponieważ prosta przechodzi przez początek układu współrzędnych, to w celu obliczenia\nwspółczynnika kierunkowego, należy odczytać z wykresu współrzędne dowolnego punktu\ny − 0 2 m\nleżącego na prostej i skorzystać ze wzoru: A = x ≈ ≈ 5,7 .\n2s\n− 0 0,35\ng\nPo przekształceniu wzoru A = k otrzymujemy współczynnik:\n+1\nm\n9,81\n2\ng\ns\nk = A −1 = −1 ≈ 0,72\nm\n7,5\n2\ns\nDopuszczalne są inne (zbliżone) wartości współczynnika A, ale wartość współczynnika\nk musi być obliczona poprawnie dla danej wartości A wyznaczonej z wykresu.\nWartość współczynnika większa od 0,5 oznacza, że walec był wydrążony.",
+    "rozwiązanie": "",
+    "wymagania_2012": "V. Planowanie i wykonywanie prostych doświadczeń i analiza ich\nWymagania ogólne\nwyników.\nUczeń:\n2.2) rozróżnia pojęcia: masa i moment bezwładności;\n2.6) opisuje ruch obrotowy bryły sztywnej wokół osi przechodzącej przez\nśrodek masy (prędkość kątowa, przyspieszenie kątowe);\n2.7) analizuje ruch obrotowy bryły sztywnej pod wpływem momentu sił;\nWymagania szczegółowe 12.2) samodzielnie wykonuje poprawne wykresy (właściwe oznaczenie\ni opis osi, wybór skali, oznaczenie niepewności punktów pomiarowych);\n12.5) dopasowuje prostą y = ax + b do wykresu […], oblicza wartości\nwspółczynników a i b […];\n12.7) szacuje wartość spodziewanego wyniku obliczeń, krytycznie\nanalizuje realność otrzymanego wyniku.",
+    "strony": {
+      "polecenie": [
+        23
+      ],
+      "odpowiedź": [
+        357,
+        358
+      ],
+      "wskazówki i rozwiązania zadań": [
+        218,
+        219
+      ],
+      "wymagania_2012": [
+        428
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z25_1.png",
+        "strona": 23,
+        "rola": "polecenie"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 219 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 23 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 357 (odpowiedź).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 358 (odpowiedź).",
+      "Znaki w tabeli do sprawdzenia, s. 23 (treść)."
+    ]
+  },
+  {
+    "id": "z26.1",
+    "zadanie": 26,
+    "podzadanie": 1,
+    "typ": "rysunek",
+    "wstęp": "Uczniowie postanowili wyznaczyć wartości przyspieszenia ziemskiego z wykorzystaniem\nrówni pochyłej, którą był tor powietrzny redukujący praktycznie całkowicie siłę tarcia\ndynamicznego, jakie występowałoby pomiędzy wózkiem a torem. Po rurze toru mógł się\nswobodnie poruszać wózek wykonany z blachy, mający kształt odwróconej litery U.\nPod jedną z nóżek toru odległych od siebie o 1 m, umieścili podpórkę o wysokości 1 cm.\nNa dole toru umieścili ultradźwiękowy czujnik położenia, mierzący odległość wózka\nod czujnika. Układ pomiarowy czujnika ultradźwiękowego mierzył również czas trwania\nruchu. Ponieważ wózek miał małe wymiary poprzeczne i czujnik ultradźwiękowy nie był\nw stanie określić jego położenia, do wózka zamocowali małą metalową tarczę odbijającą\nultradźwięki. Układ pomiarowy przedstawia rysunek.\nmiernik odległości i zegar\nprzesuwny zderzak 0,00 m 0,00 s\ntarcza odbijająca ograniczający długość toru\nultradźwięki\nczujnik ultradźwiękowy\npodpórka\nl",
+    "polecenie": "Na poniższym schematycznym rysunku, narysuj i nazwij wszystkie siły działające\nna wózek poruszający się po torze, zachowując właściwe relacje między nimi.\nα",
+    "warianty": [],
+    "odpowiedź": "F – siła ciężkości\nF – siła sprężystości",
+    "wskazówki": "Na wózek poruszający się po nachylonym torze działa skierowana pionowo w dół siła\n→\nciężkości F . Aby narysować wszystkie siły działające na wózek, najpierw należy siłę\nC\n→\nciężkości F , rozłożyć na dwie składowe: składową działającą prostopadle i składową\nC\ndziałającą równolegle do powierzchni toru powietrznego (patrz rysunek 1).\n→\nSkładowa prostopadła F1 dociska wózek do toru, więc zgodnie z III zasadą dynamiki,\n→ →\ntor działa na wózek siłą sprężystości F , która jest równa, co do wartości, sile nacisku F1 , ale\nS\nma przeciwny zwrot.\n→ →\nOstatecznie na wózek działają dwie siły: siła ciężkości F i siła sprężystości F .\nC S\nWypadkowa tych dwóch sił powoduje ruch wózka po torze (patrz rysunek 2).\nF – siła ciężkości\nF – siła sprężystości\nRysunek 2",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne V. Planowanie i wykonywanie prostych doświadczeń i analiza ich wyników.\nUczeń:\nWymagania szczegółowe 1.1) rozróżnia wielkości wektorowe od skalarnych; wykonuje działania\nna wektorach (dodawanie, odejmowanie, rozkładanie na składowe).",
+    "strony": {
+      "wstęp": [
+        23,
+        24
+      ],
+      "polecenie": [
+        24
+      ],
+      "odpowiedź": [
+        358
+      ],
+      "wskazówki i rozwiązania zadań": [
+        219,
+        220
+      ],
+      "wymagania_2012": [
+        428
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z26_1.png",
+        "strona": 358,
+        "rola": "odpowiedź"
+      },
+      {
+        "plik": "rysunki/z26_1_2.png",
+        "strona": 219,
+        "rola": "wskazówki i rozwiązania zadań"
+      },
+      {
+        "plik": "rysunki/z26_1_3.png",
+        "strona": 220,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z26.2",
+    "zadanie": 26,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Uczniowie postanowili wyznaczyć wartości przyspieszenia ziemskiego z wykorzystaniem\nrówni pochyłej, którą był tor powietrzny redukujący praktycznie całkowicie siłę tarcia\ndynamicznego, jakie występowałoby pomiędzy wózkiem a torem. Po rurze toru mógł się\nswobodnie poruszać wózek wykonany z blachy, mający kształt odwróconej litery U.\nPod jedną z nóżek toru odległych od siebie o 1 m, umieścili podpórkę o wysokości 1 cm.\nNa dole toru umieścili ultradźwiękowy czujnik położenia, mierzący odległość wózka\nod czujnika. Układ pomiarowy czujnika ultradźwiękowego mierzył również czas trwania\nruchu. Ponieważ wózek miał małe wymiary poprzeczne i czujnik ultradźwiękowy nie był\nw stanie określić jego położenia, do wózka zamocowali małą metalową tarczę odbijającą\nultradźwięki. Układ pomiarowy przedstawia rysunek.\nmiernik odległości i zegar\nprzesuwny zderzak 0,00 m 0,00 s\ntarcza odbijająca ograniczający długość toru\nultradźwięki\nczujnik ultradźwiękowy\npodpórka\nl",
+    "polecenie": "Wykaż, że przy założeniu małych kątów α (sin α ≈ tg α), równanie opisujące wartość\nprzyspieszenia ziemskiego można zapisać w postaci:\nl\ng = a ,\nh\ngdzie: h jest wysokością podpórki, l odległością pomiędzy podporami (rysunek), natomiast\na przyspieszeniem ruchu wózka.",
+    "warianty": [],
+    "odpowiedź": "→\nSiłą powodującą ruch przyspieszony wózka jest siła F (rysunek), której wartość opisuje\n2\nrównanie F = F .sinα= m ⋅ g ⋅ sinα.\n2 C\n→\nPonieważ siła F jest siłą wprowadzającą wózek w ruch i nadającą mu przyspieszenie a,\n2\njej wartość można przedstawić również w postaci F = m⋅ a , czyli m⋅a = m⋅ g ⋅sinα,\nh\nZgodnie z założeniem w treści zadania sin α ≈ tg α, zatem sinα≈ . Po wstawieniu tej\nl\nh l\nzależności do równania a = g ⋅ sinα, otrzymamy a = g ⋅ , skąd po przekształceniu: g = a ⋅ .\nl h",
+    "wskazówki": "",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\nWymagania szczegółowe\n1.8) wyjaśnia ruch ciał na podstawie drugiej zasady dynamiki Newtona.",
+    "strony": {
+      "wstęp": [
+        23,
+        24
+      ],
+      "polecenie": [
+        24
+      ],
+      "odpowiedź": [
+        358
+      ],
+      "wymagania_2012": [
+        429
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z26_2.png",
+        "strona": 358,
+        "rola": "odpowiedź"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 24 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 358 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z26.3",
+    "zadanie": 26,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "Uczniowie postanowili wyznaczyć wartości przyspieszenia ziemskiego z wykorzystaniem\nrówni pochyłej, którą był tor powietrzny redukujący praktycznie całkowicie siłę tarcia\ndynamicznego, jakie występowałoby pomiędzy wózkiem a torem. Po rurze toru mógł się\nswobodnie poruszać wózek wykonany z blachy, mający kształt odwróconej litery U.\nPod jedną z nóżek toru odległych od siebie o 1 m, umieścili podpórkę o wysokości 1 cm.\nNa dole toru umieścili ultradźwiękowy czujnik położenia, mierzący odległość wózka\nod czujnika. Układ pomiarowy czujnika ultradźwiękowego mierzył również czas trwania\nruchu. Ponieważ wózek miał małe wymiary poprzeczne i czujnik ultradźwiękowy nie był\nw stanie określić jego położenia, do wózka zamocowali małą metalową tarczę odbijającą\nultradźwięki. Układ pomiarowy przedstawia rysunek.\nmiernik odległości i zegar\nprzesuwny zderzak 0,00 m 0,00 s\ntarcza odbijająca ograniczający długość toru\nultradźwięki\nczujnik ultradźwiękowy\npodpórka\nl",
+    "polecenie": "Uczniowie dokonali pomiarów czasu ruchu wózka dla różnych długości torów (s), na których\nporuszał się wózek. Wyniki pomiarów zapisali w tabeli.\n| Nr pomiaru | 1 | 2 | 3 | 4 | 5 |\n| Długość odcinka toru (m) | 0,25 | 0,50 | 0,75 | 1,00 | 1,25 |\n| Czas przebycia odcinka drogi (s) | 2,26 | 3,21 | 3,95 | 4,58 | 5,16 |\n| [znak do sprawdzenia] m [znak do sprawdzenia] Obliczona wartość przyspieszenia wózka [znak do sprawdzenia] [znak do sprawdzenia] 2s [znak do sprawdzenia] [znak do sprawdzenia] | | | | | |\nNa podstawie pomiarów przeprowadzonych przez uczniów oblicz wartości przyspieszeń\ndla ruchu wózka na poszczególnych odcinkach torów oraz średnią wartość\nprzyspieszenia ziemskiego.",
+    "warianty": [],
+    "odpowiedź": "m\ng = 9,6\nśr s2",
+    "wskazówki": "Zgodnie z założeniami w zadaniu wózek porusza się po torze ruchem jednostajnie\nprzyspieszonym bez prędkości początkowej. Zatem drogę przebytą przez wózek przedstawia\n2t\na ⋅ ∆\nrównanie s = , skąd po przekształceniu otrzymamy równanie umożliwiające obliczenie\n2\n2⋅ s\nprzyspieszenia a = . Korzystając z danych przedstawionych w tabeli i kalkulatora,\n2\n∆t\nobliczamy wartość przyspieszenia na poszczególnych odcinkach toru.\n| Nr pomiaru | 1 | 2 | 3 | 4 | 5 |\n| Długość odcinka drogi (m) | 0,25 | 0,50 | 0,75 | 1,00 | 1,25 |\n| Czas przebycia odcinka drogi (s) | 2,26 | 3,21 | 3,95 | 4,58 | 5,16 |\n| [znak do sprawdzenia] m [znak do sprawdzenia] Obliczona wartość przyspieszenia wózka [znak do sprawdzenia] [znak do sprawdzenia] 2s [znak do sprawdzenia] [znak do sprawdzenia] | 0,098 | 0,097 | 0,096 | 0,095 | 0,094 |\nWartość średnia przyspieszenia jest sumą wartości przyspieszeń dla 6 pomiarów podzieloną\nprzez liczbę pomiarów.\na + a + a + a + a 0,098 + 0,097 + 0,096 + 0,095 + 0,094 0,481 m\n1 2 3 4 5\naśr = = = ≈ 0,096\n2\n5 5 5 s\nl\nZgodnie z założeniem w zadaniu 26.2.: g = a ,\nh\nl m 1m m\nzatem: g = a ⋅ = 0,096 ⋅ = 9,6 .\nśr śr 2 2\nh s 0,01m s",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe 12.3) przeprowadza złożone obliczenia liczbowe, posługując się\nkalkulatorem.",
+    "strony": {
+      "wstęp": [
+        23,
+        24
+      ],
+      "polecenie": [
+        24
+      ],
+      "odpowiedź": [
+        358
+      ],
+      "wskazówki i rozwiązania zadań": [
+        220
+      ],
+      "wymagania_2012": [
+        429
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 220 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 358 (odpowiedź).",
+      "Znaki w tabeli do sprawdzenia, s. 220 (omówienie).",
+      "Znaki w tabeli do sprawdzenia, s. 24 (treść)."
+    ]
+  },
+  {
+    "id": "z26.4",
+    "zadanie": 26,
+    "podzadanie": 4,
+    "typ": "otwarte",
+    "wstęp": "Uczniowie postanowili wyznaczyć wartości przyspieszenia ziemskiego z wykorzystaniem\nrówni pochyłej, którą był tor powietrzny redukujący praktycznie całkowicie siłę tarcia\ndynamicznego, jakie występowałoby pomiędzy wózkiem a torem. Po rurze toru mógł się\nswobodnie poruszać wózek wykonany z blachy, mający kształt odwróconej litery U.\nPod jedną z nóżek toru odległych od siebie o 1 m, umieścili podpórkę o wysokości 1 cm.\nNa dole toru umieścili ultradźwiękowy czujnik położenia, mierzący odległość wózka\nod czujnika. Układ pomiarowy czujnika ultradźwiękowego mierzył również czas trwania\nruchu. Ponieważ wózek miał małe wymiary poprzeczne i czujnik ultradźwiękowy nie był\nw stanie określić jego położenia, do wózka zamocowali małą metalową tarczę odbijającą\nultradźwięki. Układ pomiarowy przedstawia rysunek.\nmiernik odległości i zegar\nprzesuwny zderzak 0,00 m 0,00 s\ntarcza odbijająca ograniczający długość toru\nultradźwięki\nczujnik ultradźwiękowy\npodpórka\nl",
+    "polecenie": "Z wyników pomiarów i obliczeń wykonanych przez uczniów wynika, że obliczona wartość\nprzyspieszenia wózka maleje wraz ze wzrostem odcinka drogi, po jakim poruszał się wózek.\nWyjaśnij, dlaczego wartość przyspieszenia wózka maleje.",
+    "warianty": [],
+    "odpowiedź": "Na wózek działa siła oporu proporcjonalna do jego prędkości. Wraz ze wzrostem długości\ntoru siła oporu ma coraz większą wartość, powodując zmniejszenie średniej wartości\nprzyspieszenia ruchu wózka.",
+    "wskazówki": "Wózek porusza się wraz z tarczą odbijającą ultradźwięki. Na wózek wraz z tarczą podczas\nruchu działa siła oporu wynikająca głównie z obecności tarczy, której powierzchnia jest\nprostopadła do kierunku ruchu.\nWraz ze wzrostem odcinka drogi, po której porucza się wózek rośnie również średnia\nprędkość, z jaką porusza się wózek.\nPonieważ siła oporu powietrza jest proporcjonalna do prędkości, zatem przy dłuższych\nodcinkach toru siła oporu wzrasta, powodując tym samym zmniejszenie przyspieszenia ruchu\nwózka.",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne V. Planowanie i wykonywanie prostych doświadczeń i analiza ich wyników.\nUczeń:\n12.6) opisuje podstawowe zasady niepewności pomiaru […] (wskazywanie\nWymagania szczegółowe\nwielkości, której pomiar ma decydujący wkład na niepewność otrzymanego\nwyniku wyznaczanej wielkości fizycznej).",
+    "strony": {
+      "wstęp": [
+        23,
+        24
+      ],
+      "polecenie": [
+        25
+      ],
+      "odpowiedź": [
+        358
+      ],
+      "wskazówki i rozwiązania zadań": [
+        220,
+        221
+      ],
+      "wymagania_2012": [
+        429
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z26.5",
+    "zadanie": 26,
+    "podzadanie": 5,
+    "typ": "zamknięte",
+    "wstęp": "Uczniowie postanowili wyznaczyć wartości przyspieszenia ziemskiego z wykorzystaniem\nrówni pochyłej, którą był tor powietrzny redukujący praktycznie całkowicie siłę tarcia\ndynamicznego, jakie występowałoby pomiędzy wózkiem a torem. Po rurze toru mógł się\nswobodnie poruszać wózek wykonany z blachy, mający kształt odwróconej litery U.\nPod jedną z nóżek toru odległych od siebie o 1 m, umieścili podpórkę o wysokości 1 cm.\nNa dole toru umieścili ultradźwiękowy czujnik położenia, mierzący odległość wózka\nod czujnika. Układ pomiarowy czujnika ultradźwiękowego mierzył również czas trwania\nruchu. Ponieważ wózek miał małe wymiary poprzeczne i czujnik ultradźwiękowy nie był\nw stanie określić jego położenia, do wózka zamocowali małą metalową tarczę odbijającą\nultradźwięki. Układ pomiarowy przedstawia rysunek.\nmiernik odległości i zegar\nprzesuwny zderzak 0,00 m 0,00 s\ntarcza odbijająca ograniczający długość toru\nultradźwięki\nczujnik ultradźwiękowy\npodpórka\nl",
+    "polecenie": "Elektroniczny czujnik ultradźwiękowy wykorzystany przez uczniów, jest sterowany układem\nelektronicznym miernika odległości. W instrukcji obsługi czujnika uczniowie przeczytali,\nże układ czujnika co pewien czas wysyła impuls fali ultradźwiękowej o częstotliwości 60 kHz\ntrwający 1 ms. Czujnik działa wówczas jak głośnik. Natychmiast po wysłaniu wiązki zostaje\non wysterowany przez układ elektroniczny w ten sposób, że działa jak mikrofon i odbiera\nimpuls odbity od przeszkody.\nZaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nCzęstotliwość fali w pojedynczym impulsie fali ultradźwiękowej odebranej przez czujnik po\nodbiciu od tarczy w czasie jazdy wózka, w porównaniu z częstotliwością wysyłaną przez\nukład czujnika (60 kHz), jest",
+    "warianty": [
+      "| Stwierdzenie | | ponieważ | Uzasadnienie | |",
+      "| 1. | coraz mniejsza, | | A | prędkość wózka rośnie. |",
+      "| 2. | coraz większa, | | B | maleje odległość wózka od czujnika. |"
+    ],
+    "odpowiedź": "2. A",
+    "wskazówki": "Tarczę odbijającą ultradźwięki można potraktować jako źródło impulsu fali ultradźwiękowej\no pewnej częstotliwości (wynikającej z odbicia fali emitowanej przez głośnik). Wózek\nw trakcie ruchu zbliża się do czujnika ultradźwiękowego z coraz większą prędkością. Zatem\nkorzystając z równania opisującego zjawisko Dopplera dla przedstawionej sytuacji, można\nzapisać jego następującą postać:\nv\ndź\nf ′ = f ⋅ .\nźr\nv − u\ndź źr\nPrzy wzroście prędkości źródła fali uźr mianownik przedstawionego równania ma coraz\nmniejszą wartość, zatem ułamek ma wartość coraz większą, a zatem częstotliwość fali jest\ncoraz większa.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe 3.13) opisuje efekt Dopplera w przypadku poruszającego się źródła\ni nieruchomego obserwatora.",
+    "strony": {
+      "wstęp": [
+        23,
+        24
+      ],
+      "polecenie": [
+        25
+      ],
+      "odpowiedź": [
+        358
+      ],
+      "wskazówki i rozwiązania zadań": [
+        221
+      ],
+      "wymagania_2012": [
+        429
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 221 (omówienie)."
+    ]
+  },
+  {
+    "id": "z27.1",
+    "zadanie": 27,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Uczniowie chcieli wyznaczyć gęstość materiału, z którego wykonana jest mosiężna figurka\n(słonik). Ponieważ nie posiadali wagi, zbudowali z wieszaka układ pomiarowy przedstawiony\nna rysunku. Układ ten składał się z plastikowego wieszaka do ubrań zamocowanego\nna sznurku do statywu. Do sznurka, na którym wisiał wieszak, przyczepili również nić\nobciążoną na drugim końcu małą kulką. Nić wyznaczała kierunek pionu. Do poziomej części\nwieszaka przykleili papierową taśmę mierniczą. Dysponowali jednym ciężarkiem o masie\n50 g, który za pomocą sznurka zamocowali z jednej strony wieszaka. Figurkę zamocowali\nrównież za pomocą sznurka z drugiej strony wieszaka. Zmieniając położenie ciężarka i figurki\ndoprowadzili do sytuacji, w której dolna część wieszaka przyjęła pozycję poziomą (rysunek).\nOdczytali odległości, w jakiej znajdują się punkty zamocowania ciężarka i figurki od nici\nwyznaczającej pion. Odległości te były równe 13 cm i 18 cm. Dokonując obliczeń stwierdzili,\nże słonik ma masę ok. 36 g.",
+    "polecenie": "Na postawie danych przedstawionych w tekście i na rysunku wykaż, że figurka ma masę\nok. 36 g.",
+    "warianty": [],
+    "odpowiedź": "Wieszak pozostanie w równowadze (przyjmując pozycję poziomą), jeśli momenty sił\ndziałających na wieszak zrównoważą się. Zatem moment siły, z jakim na wieszak działa\nciężarek, jest równy momentowi siły, z jakim na wieszak działa słonik.\nWartości momentów sił dla ciężarka i słonika jest równy iloczynowi ich siły ciężkości\ni długości ramion działania tych sił, czyli: m ⋅ g ⋅ r = m ⋅ g ⋅ r , skąd po przekształceniu:\nc c s s\nm ⋅ r [znak do sprawdzenia]g ⋅ cm [znak do sprawdzenia] 50⋅13\nc c\nm = = g m = ≈ 36g .\ns [znak do sprawdzenia] [znak do sprawdzenia] s\nr cm 18\ns",
+    "wskazówki": "Wieszak pozostanie w równowadze (przyjmując pozycję poziomą), jeśli momenty sił\ndziałających na wieszak zrównoważą się. Zatem moment siły, z jakim na wieszak działa\nciężarek, jest równy momentowi siły, z jakim na wieszak działa słonik.\nWartości momentów sił dla ciężarka i słonika jest równy iloczynowi ich siły ciężkości\ni długości ramion działania tych sił, czyli:\nm ⋅ g ⋅ r = m ⋅ g ⋅ r , skąd po przekształceniu:\nc c s s\nm ⋅ r [znak do sprawdzenia]g ⋅ cm [znak do sprawdzenia]\nc c\nm = = g\ns [znak do sprawdzenia] [znak do sprawdzenia]\nr cm\ns\n50⋅13\nm = ≈ 36g .\ns\n18",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\n4) analizuje równowagę brył sztywnych, w przypadku gdy siły leżą\nWymagania szczegółowe w jednej płaszczyźnie (równowaga sił i momentów sił);\nG 9.4) wyznacza masę ciała za pomocą dźwigni dwustronnej, innego ciała\no znanej masie i linijki.",
+    "strony": {
+      "wstęp": [
+        25
+      ],
+      "polecenie": [
+        25
+      ],
+      "odpowiedź": [
+        359
+      ],
+      "wskazówki i rozwiązania zadań": [
+        221
+      ],
+      "wymagania_2012": [
+        429
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z27_1.png",
+        "strona": 25,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z27_1_2.png",
+        "strona": 25,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 221 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 359 (odpowiedź).",
+      "Znaki wzoru do sprawdzenia, s. 221 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 359 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z27.2",
+    "zadanie": 27,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Uczniowie chcieli wyznaczyć gęstość materiału, z którego wykonana jest mosiężna figurka\n(słonik). Ponieważ nie posiadali wagi, zbudowali z wieszaka układ pomiarowy przedstawiony\nna rysunku. Układ ten składał się z plastikowego wieszaka do ubrań zamocowanego\nna sznurku do statywu. Do sznurka, na którym wisiał wieszak, przyczepili również nić\nobciążoną na drugim końcu małą kulką. Nić wyznaczała kierunek pionu. Do poziomej części\nwieszaka przykleili papierową taśmę mierniczą. Dysponowali jednym ciężarkiem o masie\n50 g, który za pomocą sznurka zamocowali z jednej strony wieszaka. Figurkę zamocowali\nrównież za pomocą sznurka z drugiej strony wieszaka. Zmieniając położenie ciężarka i figurki\ndoprowadzili do sytuacji, w której dolna część wieszaka przyjęła pozycję poziomą (rysunek).\nOdczytali odległości, w jakiej znajdują się punkty zamocowania ciężarka i figurki od nici\nwyznaczającej pion. Odległości te były równe 13 cm i 18 cm. Dokonując obliczeń stwierdzili,\nże słonik ma masę ok. 36 g.",
+    "polecenie": "Ponieważ uczniowie nie mieli przyrządów pozwalających wyznaczyć objętość słonika,\nw drugiej części doświadczenia zanurzyli całą figurkę w naczyniu napełnionym wodą\nkg\no gęstości 1000 . W tej sytuacji doprowadzenie dolnej części wieszaka do pozycji\n3\nm\npoziomej wymagało, przesunięcia punktu mocowania ciężarka o 1,5 cm bliżej środka\nwieszaka.\nNa podstawie przedstawionych danych wykaż, że słonik o masie 36 g ma objętość ok. 4,1 cm3.",
+    "warianty": [],
+    "odpowiedź": "Po zanurzeniu słonika w wodzie (oprócz siły ciężkości) będzie działać również na niego,\nskierowana pionowo do góry siła wyporu wody.\nWarunek równowagi momentów sił ma w tej sytuacji postać:\nm ⋅ g(r − ∆r) = r (m ⋅ g − ρ ⋅ g ⋅V ), gdzie ∆r =1,5 cm.\nc c s s w\nZ równania tego można wyznaczyć objętość słonika:\n[znak do sprawdzenia] [znak do sprawdzenia]\nr ⋅ m − m (r − ∆r) [znak do sprawdzenia] cm ⋅ g [znak do sprawdzenia]\ns s c c 3\nV = = cm\n[znak do sprawdzenia] [znak do sprawdzenia]\nρ ⋅ r g\nw s [znak do sprawdzenia] [znak do sprawdzenia]\ncm ⋅\n3\n[znak do sprawdzenia] cm [znak do sprawdzenia]\n18⋅36−15⋅ (13−1,5)\n3\nV = ≈ 4,1 cm .\n18⋅1",
+    "wskazówki": "Po zanurzeniu słonika w wodzie (oprócz siły ciężkości) będzie działać również na niego,\nskierowana pionowo do góry siła wyporu wody.\nWarunek równowagi momentów sił ma w tej sytuacji postać:\nm ⋅ g(r − ∆r) = r (m ⋅ g − ρ ⋅ g ⋅V ), gdzie ∆r =1,5 cm.\nc c s s w\nZ równania tego można wyznaczyć objętość słonika:\n[znak do sprawdzenia] [znak do sprawdzenia]\nr ⋅ m − m (r − ∆r) [znak do sprawdzenia] cm ⋅ g [znak do sprawdzenia]\ns s c c 3\nV = = cm\n[znak do sprawdzenia] [znak do sprawdzenia]\nρ ⋅ r g\nw s [znak do sprawdzenia] [znak do sprawdzenia]\ncm ⋅\n3\n[znak do sprawdzenia] cm [znak do sprawdzenia]\n18⋅36−15⋅ (13−1,5)\n3\nV = ≈ 4,1 cm .\n18⋅1",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe 2.4) analizuje równowagę brył sztywnych, w przypadku gdy siły leżą\nw jednej płaszczyźnie (równowaga sił i momentów sił).",
+    "strony": {
+      "wstęp": [
+        25
+      ],
+      "polecenie": [
+        26
+      ],
+      "odpowiedź": [
+        359
+      ],
+      "wskazówki i rozwiązania zadań": [
+        221
+      ],
+      "wymagania_2012": [
+        429
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z27_1.png",
+        "strona": 25,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z27_1_2.png",
+        "strona": 25,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 221 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 26 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 359 (odpowiedź).",
+      "Znaki wzoru do sprawdzenia, s. 221 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 359 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z27.3",
+    "zadanie": 27,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "Uczniowie chcieli wyznaczyć gęstość materiału, z którego wykonana jest mosiężna figurka\n(słonik). Ponieważ nie posiadali wagi, zbudowali z wieszaka układ pomiarowy przedstawiony\nna rysunku. Układ ten składał się z plastikowego wieszaka do ubrań zamocowanego\nna sznurku do statywu. Do sznurka, na którym wisiał wieszak, przyczepili również nić\nobciążoną na drugim końcu małą kulką. Nić wyznaczała kierunek pionu. Do poziomej części\nwieszaka przykleili papierową taśmę mierniczą. Dysponowali jednym ciężarkiem o masie\n50 g, który za pomocą sznurka zamocowali z jednej strony wieszaka. Figurkę zamocowali\nrównież za pomocą sznurka z drugiej strony wieszaka. Zmieniając położenie ciężarka i figurki\ndoprowadzili do sytuacji, w której dolna część wieszaka przyjęła pozycję poziomą (rysunek).\nOdczytali odległości, w jakiej znajdują się punkty zamocowania ciężarka i figurki od nici\nwyznaczającej pion. Odległości te były równe 13 cm i 18 cm. Dokonując obliczeń stwierdzili,\nże słonik ma masę ok. 36 g.",
+    "polecenie": "kg\nMosiądz, z którego wykonano figurkę słonika, jest stopem miedzi o gęstości ok. 8900\n3\nm\nkg .\ni cynku o gęstości ok. 7200\n3\nm\nUstal, jaką część objętości całego słonika zajmuje miedź.",
+    "warianty": [],
+    "odpowiedź": "V\n1\nx = ≈ 0,93\nV",
+    "wskazówki": "Objętość mosiądzu (V) będącego stopem pewnej objętości miedzi V1 i cynku V2 możemy\nprzedstawić jako:\n(1) V = V +V .\n1 2\nNatomiast masę (m) mosiądzu jako:\n(2) m = V ⋅ ρ+V ⋅ ρ,\n1 1 2 2\ngdzie ρ1 i ρ2 są odpowiednio gęstościami miedzi i cynku.\nRozwiązując układ równań (1) i (2), w których niewiadomymi są (V1) i (V2), wyznaczamy\nobjętość miedzi (V1).\nm − V ⋅ ρ\n2\nV =\n1\n(ρ − ρ )\n1 2\nSzukaną wielkością (x) jest stosunek objętości miedzi do objętości mosiądzu, zatem:\n[znak do sprawdzenia] g [znak do sprawdzenia]\n3\n[znak do sprawdzenia] g − cm ⋅ [znak do sprawdzenia]\n3\nV m − V ⋅ ρ cm\n1 2\nx = = [znak do sprawdzenia] = 1[znak do sprawdzenia]\nV V ⋅ (ρ − ρ ) [znak do sprawdzenia] 3 [znak do sprawdzenia] g g [znak do sprawdzenia] [znak do sprawdzenia]\n1 2\ncm ⋅ [znak do sprawdzenia] − [znak do sprawdzenia]\n3 3\n[znak do sprawdzenia] [znak do sprawdzenia]\n[znak do sprawdzenia] cm cm\n[znak do sprawdzenia]\n36 − 4,1⋅ 7,2\nx = ≈ 0,93 .\n4,1⋅ (8,9 − 7,2)",
+    "rozwiązanie": "",
+    "wymagania_2012": "G I. Wykorzystanie wielkości fizycznych do opisu poznanych zjawisk lub\nWymagania ogólne\nrozwiązania prostych zadań obliczeniowych.\nUczeń:\nWymagania szczegółowe\nG 3.3) posługuje się pojęciem gęstości.",
+    "strony": {
+      "wstęp": [
+        25
+      ],
+      "polecenie": [
+        26
+      ],
+      "odpowiedź": [
+        359
+      ],
+      "wskazówki i rozwiązania zadań": [
+        221,
+        222
+      ],
+      "wymagania_2012": [
+        429
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z27_1.png",
+        "strona": 25,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z27_1_2.png",
+        "strona": 25,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 222 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 26 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 359 (odpowiedź).",
+      "Znaki wzoru do sprawdzenia, s. 222 (omówienie)."
+    ]
+  },
+  {
+    "id": "z27.4",
+    "zadanie": 27,
+    "podzadanie": 4,
+    "typ": "zamknięte",
+    "wstęp": "Uczniowie chcieli wyznaczyć gęstość materiału, z którego wykonana jest mosiężna figurka\n(słonik). Ponieważ nie posiadali wagi, zbudowali z wieszaka układ pomiarowy przedstawiony\nna rysunku. Układ ten składał się z plastikowego wieszaka do ubrań zamocowanego\nna sznurku do statywu. Do sznurka, na którym wisiał wieszak, przyczepili również nić\nobciążoną na drugim końcu małą kulką. Nić wyznaczała kierunek pionu. Do poziomej części\nwieszaka przykleili papierową taśmę mierniczą. Dysponowali jednym ciężarkiem o masie\n50 g, który za pomocą sznurka zamocowali z jednej strony wieszaka. Figurkę zamocowali\nrównież za pomocą sznurka z drugiej strony wieszaka. Zmieniając położenie ciężarka i figurki\ndoprowadzili do sytuacji, w której dolna część wieszaka przyjęła pozycję poziomą (rysunek).\nOdczytali odległości, w jakiej znajdują się punkty zamocowania ciężarka i figurki od nici\nwyznaczającej pion. Odległości te były równe 13 cm i 18 cm. Dokonując obliczeń stwierdzili,\nże słonik ma masę ok. 36 g.",
+    "polecenie": "Po dokonaniu powyższych pomiarów uczniowie ustawili słonika i ciężarek w innych\npołożeniach na poziomej części wieszaka, przy czym dolna część wieszaka ponownie była\npozioma. Uzyskali ten stan dla mniejszych (w porównaniu z pierwszym pomiarem) odległości\npunktów zaczepienia sznurków od nici wyznaczającej pion. Ponownie przeprowadzili opisane\npowyżej pomiary. Po wykonaniu obliczeń otrzymali nieco inną (w porównaniu z pierwszym\npomiarem) wartość objętości słonika.\nZaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nDokładność otrzymanego wyniku jest większa w pomiarze",
+    "warianty": [
+      "| Stwierdzenie | | ponieważ | Uzasadnienie | |",
+      "| 1. | pierwszym, | | A | nić z zawieszoną kulką nie będzie już wyznaczała pionu. |",
+      "| | | | B | zmieni się wartość siły wyporu działającej na figurkę. |",
+      "| 2. | drugim, | | | |",
+      "| | | | C | zmienią się wartości momentów sił działających na wieszak. |"
+    ],
+    "odpowiedź": "1. C",
+    "wskazówki": "Do odchylenia wieszaka o pewien kąt od położenia równowagi (pozycji poziomej) na wieszak\nmusi działać określony niezrównoważony moment siły.\nZmniejszenie odległości zamocowania sznurków, na których zawieszony jest ciężarek\ni słonik, spowoduje zmniejszenie wartości momentów sił, z jakimi ciężarek i słonik działają\nna wieszak (dźwignia dwustronna).\nKąt odchylenia wieszaka (a tym samym dokładność pomiaru) od pozycji poziomej będzie\nw tej sytuacji mniejszy.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\n2.3) oblicza momenty sił;\nWymagania szczegółowe\n2.4) analizuje równowagę brył sztywnych, w przypadku gdy siły leżą\nw jednej płaszczyźnie (równowaga sił i momentów sił).",
+    "strony": {
+      "wstęp": [
+        25
+      ],
+      "polecenie": [
+        26
+      ],
+      "odpowiedź": [
+        359
+      ],
+      "wskazówki i rozwiązania zadań": [
+        222
+      ],
+      "wymagania_2012": [
+        430
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z27_1.png",
+        "strona": 25,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z27_1_2.png",
+        "strona": 25,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z27.5",
+    "zadanie": 27,
+    "podzadanie": 5,
+    "typ": "P-F",
+    "wstęp": "Uczniowie chcieli wyznaczyć gęstość materiału, z którego wykonana jest mosiężna figurka\n(słonik). Ponieważ nie posiadali wagi, zbudowali z wieszaka układ pomiarowy przedstawiony\nna rysunku. Układ ten składał się z plastikowego wieszaka do ubrań zamocowanego\nna sznurku do statywu. Do sznurka, na którym wisiał wieszak, przyczepili również nić\nobciążoną na drugim końcu małą kulką. Nić wyznaczała kierunek pionu. Do poziomej części\nwieszaka przykleili papierową taśmę mierniczą. Dysponowali jednym ciężarkiem o masie\n50 g, który za pomocą sznurka zamocowali z jednej strony wieszaka. Figurkę zamocowali\nrównież za pomocą sznurka z drugiej strony wieszaka. Zmieniając położenie ciężarka i figurki\ndoprowadzili do sytuacji, w której dolna część wieszaka przyjęła pozycję poziomą (rysunek).\nOdczytali odległości, w jakiej znajdują się punkty zamocowania ciężarka i figurki od nici\nwyznaczającej pion. Odległości te były równe 13 cm i 18 cm. Dokonując obliczeń stwierdzili,\nże słonik ma masę ok. 36 g.",
+    "polecenie": "Jeden z uczniów zasugerował, aby przed\nrozpoczęciem pomiarów przenieść punkt\nmocowania nici, na której wisi wieszak\nz pierwotnego położenia A do położenia B\n(rysunek).\nOceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Zmiana ta spowoduje zmianę położenia środka masy wieszaka względem punktu zaczepienia wieszaka",
+      "2. Zmiana ta spowoduje zmianę siły naciągu nici, na których zawieszono ciężarek i słonika.",
+      "3. Zmiana ta spowoduje, że środek masy wieszaka znajdzie się powyżej punktu B."
+    ],
+    "odpowiedź": "1. P\n2. F\n3. F",
+    "wskazówki": "1. Zmiana punktu mocowania nici z położenia A na położenie B spowoduje również zmianę\npołożenia środka masy wieszaka względem punktu zaczepienia wieszaka.\n2. Siły naciągu nici, na których zawieszono ciężarek i słonika, są po ustaleniu położenia\nrównowagi (zgodnie z I zasadą dynamiki) odpowiednio równe ciężarowi ciężarka i słonika,\nzatem nie ulegną zmianie.\n3. Powyżej punktu B znajdzie się masa haczyka wieszaka, natomiast poniżej punktu\nB znajdować się będzie pozostała część wieszaka o zdecydowanie większej masie\nw porównaniu z masą haczyka. Zatem środek masy wieszaka leży na pewno poniżej punktu B.",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne V. Planowanie i wykonywanie prostych doświadczeń i analiza ich wyników.\nUczeń:\nWymagania szczegółowe\n2.5) wyznacza położenie środka masy.",
+    "strony": {
+      "wstęp": [
+        25
+      ],
+      "polecenie": [
+        26,
+        27
+      ],
+      "odpowiedź": [
+        359
+      ],
+      "wskazówki i rozwiązania zadań": [
+        222
+      ],
+      "wymagania_2012": [
+        430
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z27_1.png",
+        "strona": 25,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z27_1_2.png",
+        "strona": 25,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z27_5_3.png",
+        "strona": 26,
+        "rola": "polecenie"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z28.1",
+    "zadanie": 28,
+    "podzadanie": 1,
+    "typ": "rysunek",
+    "wstęp": "Uczniowie wykonali doświadczenie polegające na wyznaczeniu wartości przyspieszenia\nziemskiego, wykorzystując do tego celu szpitalny zestaw do podawania kroplówek. Zestaw\nzawierał: plastikowy worek z wodnym roztworem soli, kroplomierz (czyli zawór pozwalający\nprecyzyjnie odmierzać ilość wypływającej cieczy), statyw (patrz rysunek).\nworek z solą fizjologiczną\nWorek z cieczą o objętości 0,5 l mocowali na różnych wysokościach i mierzyli z dokładnością\ndo 5 mm odległość h, jaką przebywały spadające krople. Zawór ustawili w taki sposób,\nże krople spadały ze stałą częstotliwością dopasowaną tak, że gdy jedna kropla upadała na\npodłogę, druga opuszczała wylot rurki. Czas spadania kropel t mierzyli za pomocą stopera.\nDane pomiarowe zamieścili w tabeli. Niepewność pomiaru kwadratu czasu przyjęli 0,02 s2.",
+    "polecenie": "Sporządź wykres zależności wysokości z jakiej spadały krople od kwadratu średniego\nczasu ich spadania. Zaznacz niepewności pomiarowe.",
+    "warianty": [],
+    "odpowiedź": "1. Obliczenie średnich czasów.\n2. Obliczenie kwadratów średnich czasów.\n3. Opis i wyskalowanie osi.\n4. Naniesienie punktów pomiarowych.\n5. Naniesienie niepewności pomiarowych\n6. Wykreślenie prostej najlepszego dopasowania.\nh, m\nt2, s2",
+    "wskazówki": "Należy wyskalować osie wykresu odpowiednio do wartości zapisanych w tabeli. Osie należy\nopisać podając symbol wielkości fizycznej i jej jednostkę. Następnie obliczyć średnie czasy,\nobliczyć kwadraty średnich czasów. Po zaznaczeniu punktów trzeba nanieść niepewności\npomiarowe, narysować linię, która przechodzi przez punkty lub jak najbliżej punktów (prosta\nnajlepszego dopasowania).\nNie należy rysować linii łamanej złożonej z odcinków, gdyż większość zjawisk\nobserwowanych w przyrodzie jest opisywana funkcjami gładkimi.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\n1.5) rysuje i interpretuje wykresy zależności parametrów ruchu od czasu;\n12.2) samodzielnie wykonuje poprawne wykresy (właściwe oznaczenie\nWymagania szczegółowe\ni opis osi, wybór skali, oznaczenie niepewności punktów pomiarowych);\n12.5) dopasowuje prostą y = ax + b do wykresu i ocenia trafność tego\npostępowania […].",
+    "strony": {
+      "wstęp": [
+        27
+      ],
+      "polecenie": [
+        27
+      ],
+      "odpowiedź": [
+        359,
+        360
+      ],
+      "wskazówki i rozwiązania zadań": [
+        222
+      ],
+      "wymagania_2012": [
+        430
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z28_1.png",
+        "strona": 27,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z28_1_2.png",
+        "strona": 27,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z28_1_3.png",
+        "strona": 360,
+        "rola": "odpowiedź"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z28.2",
+    "zadanie": 28,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Uczniowie wykonali doświadczenie polegające na wyznaczeniu wartości przyspieszenia\nziemskiego, wykorzystując do tego celu szpitalny zestaw do podawania kroplówek. Zestaw\nzawierał: plastikowy worek z wodnym roztworem soli, kroplomierz (czyli zawór pozwalający\nprecyzyjnie odmierzać ilość wypływającej cieczy), statyw (patrz rysunek).\nworek z solą fizjologiczną\nWorek z cieczą o objętości 0,5 l mocowali na różnych wysokościach i mierzyli z dokładnością\ndo 5 mm odległość h, jaką przebywały spadające krople. Zawór ustawili w taki sposób,\nże krople spadały ze stałą częstotliwością dopasowaną tak, że gdy jedna kropla upadała na\npodłogę, druga opuszczała wylot rurki. Czas spadania kropel t mierzyli za pomocą stopera.\nDane pomiarowe zamieścili w tabeli. Niepewność pomiaru kwadratu czasu przyjęli 0,02 s2.",
+    "polecenie": "Zaproponuj metodę pozwalającą na obliczenie, na podstawie otrzymanego wykresu,\nwartość przyspieszenia ziemskiego oraz oblicz tę wartość.",
+    "warianty": [],
+    "odpowiedź": "1. Odczytanie i zapisanie odpowiedniej pary danych z wykresu.\n2. Obliczenie wartości przyspieszenia ziemskiego, jako podwojonego tangensa kąta\nnachylenia prostej do osi t2.\nm\ng ≈ 10 s2.",
+    "wskazówki": "W tym zadaniu wyznaczenie wartości przyspieszenia ziemskiego związane jest z obliczeniem\nwspółczynnika kierunkowego opisanej prostej (tangensa kąta nachylenia prostej do osi\nkwadratów czasów). Zakładamy, że ruch kropel traktujemy jako spadek swobody, a zatem\nporuszają się one ruchem jednostajnie przyspieszonym.\nG·©>\nPamiętając o zależności opisującej drogę w ruchu jednostajnie przyspieszonym 3 [znak do sprawdzenia] / ,\nwartością funkcji jest wysokość h, a argumentem t2, zatem współczynnikiem kierunkowym a\nG\n(odpowiadającym tangensowi nachylenia prostej do osi OX) będzie a = /. Na koniec należy\npamiętać o podwojeniu wartości tangensa kąta nachylenia prostej do osi OX.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne tabel, wykresów, schematów i rysunków.\nV. Planowanie i wykonywanie prostych doświadczeń i analiza ich wyników.\nUczeń:\n1.4) wykorzystuje związki pomiędzy położeniem, prędkością\nWymagania szczegółowe i przyspieszeniem w ruchu jednostajnym i jednostajnie zmiennym\ndo obliczania parametrów ruchu;\n1.5) rysuje i interpretuje wykresy zależności parametrów ruchu od czasu.",
+    "strony": {
+      "wstęp": [
+        27
+      ],
+      "polecenie": [
+        27
+      ],
+      "odpowiedź": [
+        360
+      ],
+      "wskazówki i rozwiązania zadań": [
+        222,
+        223
+      ],
+      "wymagania_2012": [
+        430
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z28_1.png",
+        "strona": 27,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z28_1_2.png",
+        "strona": 27,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 223 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 360 (odpowiedź).",
+      "Znaki wzoru do sprawdzenia, s. 223 (omówienie)."
+    ]
+  },
+  {
+    "id": "z28.3",
+    "zadanie": 28,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "Uczniowie wykonali doświadczenie polegające na wyznaczeniu wartości przyspieszenia\nziemskiego, wykorzystując do tego celu szpitalny zestaw do podawania kroplówek. Zestaw\nzawierał: plastikowy worek z wodnym roztworem soli, kroplomierz (czyli zawór pozwalający\nprecyzyjnie odmierzać ilość wypływającej cieczy), statyw (patrz rysunek).\nworek z solą fizjologiczną\nWorek z cieczą o objętości 0,5 l mocowali na różnych wysokościach i mierzyli z dokładnością\ndo 5 mm odległość h, jaką przebywały spadające krople. Zawór ustawili w taki sposób,\nże krople spadały ze stałą częstotliwością dopasowaną tak, że gdy jedna kropla upadała na\npodłogę, druga opuszczała wylot rurki. Czas spadania kropel t mierzyli za pomocą stopera.\nDane pomiarowe zamieścili w tabeli. Niepewność pomiaru kwadratu czasu przyjęli 0,02 s2.",
+    "polecenie": "Zapisz dwie przyczyny wystąpienia niedokładności wyznaczenia wartości przyspieszenia\nziemskiego, które nie zależą od dokładności użytych przyrządów.",
+    "warianty": [],
+    "odpowiedź": "Podanie dwóch przyczyn spośród wymienionych poniżej.\n1. Nieuwzględnienie oporów powietrza.\n2. Niedokładność narysowania prostej na wykresie.\n3. Zbyt mała liczba pomiarów czasów spadania kropel.",
+    "wskazówki": "Przyczynami występowania niepewności pomiarowych w tym doświadczeniu są: opory\npowietrza występujące w czasie wykonywania doświadczenia, niedokładności przy kreśleniu\nprostej najlepszego dopasowania i zbyt mała liczba pomiarów czasu spadania kropel.",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne V. Planowanie i wykonywanie prostych doświadczeń i analiza ich wyników.\nUczeń:\n12.6) opisuje podstawowe zasady niepewności pomiaru ([…], wskazywanie\nWymagania szczegółowe\nwielkości, której pomiar ma decydujący wkład na niepewność otrzymanego\nwyniku wyznaczanej wielkości fizycznej).",
+    "strony": {
+      "wstęp": [
+        27
+      ],
+      "polecenie": [
+        27
+      ],
+      "odpowiedź": [
+        360
+      ],
+      "wskazówki i rozwiązania zadań": [
+        223
+      ],
+      "wymagania_2012": [
+        430
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z28_1.png",
+        "strona": 27,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z28_1_2.png",
+        "strona": 27,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z28.4",
+    "zadanie": 28,
+    "podzadanie": 4,
+    "typ": "otwarte",
+    "wstęp": "Uczniowie wykonali doświadczenie polegające na wyznaczeniu wartości przyspieszenia\nziemskiego, wykorzystując do tego celu szpitalny zestaw do podawania kroplówek. Zestaw\nzawierał: plastikowy worek z wodnym roztworem soli, kroplomierz (czyli zawór pozwalający\nprecyzyjnie odmierzać ilość wypływającej cieczy), statyw (patrz rysunek).\nworek z solą fizjologiczną\nWorek z cieczą o objętości 0,5 l mocowali na różnych wysokościach i mierzyli z dokładnością\ndo 5 mm odległość h, jaką przebywały spadające krople. Zawór ustawili w taki sposób,\nże krople spadały ze stałą częstotliwością dopasowaną tak, że gdy jedna kropla upadała na\npodłogę, druga opuszczała wylot rurki. Czas spadania kropel t mierzyli za pomocą stopera.\nDane pomiarowe zamieścili w tabeli. Niepewność pomiaru kwadratu czasu przyjęli 0,02 s2.",
+    "polecenie": "Podaj inny, niż opisany powyżej, przykład doświadczenia pozwalającego wyznaczyć\nwartość przyspieszenia ziemskiego. Zaproponuj tabelę pomiarową oraz zapisz kolejność\nczynności, jakie należy wykonać, by wyznaczyć mierzoną wielkość.",
+    "warianty": [],
+    "odpowiedź": "Podanie nazwy doświadczenia np. z użyciem wahadła matematycznego oraz zaproponowanie\ntabeli:\n| Lp. | 5T | T |\n| 1. | | |\n| 2. | | |\nPodanie kolejności wykonywanych czynności.\n1. Wykonanie (przygotowanie) wahadła matematycznego.\n2. Pomiar jego długości.\n3. Wprowadzenie w drgania wahadła.\n4. Pomiar wielokrotnego okresu drgań wahadła.",
+    "wskazówki": "Można wykorzystać doświadczenie wraz z wynikami, np. z użyciem wahadła\nmatematycznego, które pozwala precyzyjnie wyznaczyć wartość przyspieszenia ziemskiego,\n•\nprzy uwzględnieniu okresu drgań tegoż wahadła opisanego zależnością: { [znak do sprawdzenia] 2|}G.\nW przypadku tego doświadczenia pomiar wielu okresów drgań ma istotny wpływ na wynik\n(zmniejszamy niepewność pomiaru wynikającą z czasu reakcji przy używaniu np. stopera).\nTabela pomiarowa powinna zawierać mierzone wielkości i ich wielokrotności:\n| Lp. | 5T | T |\n| 1. | | |\n| 2. | | |\nPonadto, trzeba pamiętać o kolejności wykonywanych czynności.\n1. Wykonanie (przygotowanie) wahadła matematycznego.\n2. Pomiar jego długości.\n3. Wprowadzenie w drgania wahadła.\n4. Pomiar wielokrotnego okresu drgań wahadła.",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne V. Planowanie i wykonywanie prostych doświadczeń i analiza ich wyników.\n13.1) Wymagania doświadczalne dotyczące ruchu prostoliniowego\njednostajnego i jednostajnie zmiennego (np. wyznaczenie przyspieszenia\nWymagania szczegółowe w ruchu jednostajnie zmiennym).\n13.2) Wymagania doświadczalne dotyczące ruchu wahadła\n(np. wyznaczenie przyspieszenia ziemskiego).",
+    "strony": {
+      "wstęp": [
+        27
+      ],
+      "polecenie": [
+        28
+      ],
+      "odpowiedź": [
+        360
+      ],
+      "wskazówki i rozwiązania zadań": [
+        223
+      ],
+      "wymagania_2012": [
+        430
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z28_1.png",
+        "strona": 27,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z28_1_2.png",
+        "strona": 27,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 223 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 223 (omówienie)."
+    ]
+  },
+  {
+    "id": "z29.1",
+    "zadanie": 29,
+    "podzadanie": 1,
+    "typ": "P-F",
+    "wstęp": "Grupa uczniów zbudowała z klocków model pojazdu\ngąsienicowego napędzanego silnikiem elektrycznym.\nDo tego pojazdu zamocowali urządzenie, które\nwypuszcza co 2 s kropelkę tuszu (patrz rysunek).\nPojazd ten ustawili na podłożu, do którego przymocowali papier milimetrowy. Gdy pojazd się\nporuszał, to zostawiał po sobie ślad w postaci kropelki tuszu na papierze. Uczniowie tak\nsterowali pojazdem, aby raz poruszał się ruchem jednostajnie zmiennym, a innym razem\njednostajnym. Na rysunku poniżej przedstawiono ślady pozostawione przez pojazd w obu\nprzypadkach.",
+    "polecenie": "Uczniowie przeanalizowali ślady na papierze pozostawione przez pojazd, a następnie zapisali\ntrzy wnioski z tej analizy.\nOceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. W jednym przypadku ruch był prostoliniowy, w drugim krzywoliniowy.",
+      "2. Podczas ruchu jednostajnego pojazd pokonał większą drogę niż podczas ruchu jednostajnie zmiennego.",
+      "3. Ruch jednostajnie zmienny mógł być przyspieszony lub opóźniony."
+    ],
+    "odpowiedź": "1. F\n2. P\n3. P",
+    "wskazówki": "1. Kropki układają się wzdłuż linii prostej.\n2. Odległość między skrajnymi kropkami jest drogą przebytą przez pojazd.\n3. W tekście nie ma informacji na temat zwrotu prędkości pojazdu. Zaznaczone kropki mogły\npowstać zarówno podczas ruchu jednostajnie przyspieszonego, jak i jednostajnie opóźnionego.",
+    "rozwiązanie": "",
+    "wymagania_2012": "V. Planowanie i wykonywanie prostych doświadczeń i analiza ich\nWymagania ogólne\nwyników.\n13.1) Wymagania doświadczalne dotyczące ruchu prostoliniowego\nWymagania szczegółowe\njednostajnego i jednostajnie zmiennego […].",
+    "strony": {
+      "wstęp": [
+        28
+      ],
+      "polecenie": [
+        28
+      ],
+      "odpowiedź": [
+        360
+      ],
+      "wskazówki i rozwiązania zadań": [
+        223
+      ],
+      "wymagania_2012": [
+        431
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z29_1.png",
+        "strona": 28,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z29_1_2.png",
+        "strona": 28,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z29.2",
+    "zadanie": 29,
+    "podzadanie": 2,
+    "typ": "rysunek",
+    "wstęp": "Grupa uczniów zbudowała z klocków model pojazdu\ngąsienicowego napędzanego silnikiem elektrycznym.\nDo tego pojazdu zamocowali urządzenie, które\nwypuszcza co 2 s kropelkę tuszu (patrz rysunek).\nPojazd ten ustawili na podłożu, do którego przymocowali papier milimetrowy. Gdy pojazd się\nporuszał, to zostawiał po sobie ślad w postaci kropelki tuszu na papierze. Uczniowie tak\nsterowali pojazdem, aby raz poruszał się ruchem jednostajnie zmiennym, a innym razem\njednostajnym. Na rysunku poniżej przedstawiono ślady pozostawione przez pojazd w obu\nprzypadkach.",
+    "polecenie": "Sporządź wykres przebytej przez pojazd drogi od czasu w ruchu jednostajnym.\nNa wykresie zaznacz niepewności pomiarowe wyznaczenia położenia pojazdu. Wykreśl\nprostą najlepszego dopasowania. Na podstawie wykresu wyznacz wartość prędkości\npojazdu.",
+    "warianty": [],
+    "odpowiedź": "cm\nWartość prędkości: v = 0,5 .\ns",
+    "wskazówki": "Należy wyskalować osie tak, aby można było zaznaczyć wszystkie punkty pomiarowe oraz\nich niepewności. Po wyskalowaniu osi należy nanieść na wykres punkty pomiarowe.\nNiepewności pomiarowe można było zaznaczyć tylko dla czasu.\nNastępnie należy narysować prostą najlepszego dopasowania, czyli prostą przechodząca przez\njak największą liczbę punktów pomiarowych.\nOdczytanie danych pomiarowych z wykresu polega na wybraniu współrzędnych leżących\nna prostej najlepszego dopasowania. Powinno się wybierać punkty leżące w górnej połowie\nprostej. Taki sam błąd w odczycie wielkości t oraz s w dolnej oraz górnej części wykresu\nspowodują większy błąd w wyniku dla danych z dolnej części wykresu.\nW podanym przykładzie rozwiązania wybrano: t = 8 s oraz s = 4 cm .\nPo podstawieniu do wzoru na prędkość, obliczono jej wartość:\ns 4 cm cm\nv = t = = 0,5 .\n8 s s",
+    "rozwiązanie": "",
+    "wymagania_2012": "V. Planowanie i wykonywanie prostych doświadczeń i analiza ich\nWymagania ogólne\nwyników.\n13.1) Wymagania doświadczalne dotyczące ruchu prostoliniowego\nWymagania szczegółowe\njednostajnego i jednostajnie zmiennego […].",
+    "strony": {
+      "wstęp": [
+        28
+      ],
+      "polecenie": [
+        28
+      ],
+      "odpowiedź": [
+        361
+      ],
+      "wskazówki i rozwiązania zadań": [
+        223,
+        224
+      ],
+      "wymagania_2012": [
+        431
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z29_1.png",
+        "strona": 28,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z29_1_2.png",
+        "strona": 28,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z29_2_3.png",
+        "strona": 361,
+        "rola": "odpowiedź"
+      },
+      {
+        "plik": "rysunki/z29_2_4.png",
+        "strona": 224,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 224 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 361 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z29.3",
+    "zadanie": 29,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "Grupa uczniów zbudowała z klocków model pojazdu\ngąsienicowego napędzanego silnikiem elektrycznym.\nDo tego pojazdu zamocowali urządzenie, które\nwypuszcza co 2 s kropelkę tuszu (patrz rysunek).\nPojazd ten ustawili na podłożu, do którego przymocowali papier milimetrowy. Gdy pojazd się\nporuszał, to zostawiał po sobie ślad w postaci kropelki tuszu na papierze. Uczniowie tak\nsterowali pojazdem, aby raz poruszał się ruchem jednostajnie zmiennym, a innym razem\njednostajnym. Na rysunku poniżej przedstawiono ślady pozostawione przez pojazd w obu\nprzypadkach.",
+    "polecenie": "Badając ruch przyspieszony pojazdu, uczniowie sporządzili wykres zależności podwojonej\ndługości drogi od kwadratu czasu.\nm\nNa podstawie wykresu oblicz wartość przyspieszenia pojazdu. Wynik zapisz w\n2s\nz dokładnością do 3 miejsc znaczących.",
+    "warianty": [],
+    "odpowiedź": "−4 m\nWartość przyspieszenia: a = 5,00⋅10 .\n2\ns",
+    "wskazówki": "Z narysowanej prostej najlepszego dopasowania należy odczytać odpowiednie współrzędne.\n2 2\nNa przykład: t = 80s oraz 2s = 40 mm\n1\n2\nWzór na drogę w ruchu jednostajnie przyspieszonym: s = a ⋅ t , należy przekształcić\n2\n2s\ndo postaci: a = .\n2\nt\nPo wstawieniu danych odczytanych z wykresu otrzymano:\n-3\n40 ⋅10 m −4 m\na = = 5,00 ⋅10 .\n2 2\n80 s s",
+    "rozwiązanie": "",
+    "wymagania_2012": "V. Planowanie i wykonywanie prostych doświadczeń i analiza ich\nWymagania ogólne\nwyników.\nUczeń :\nG 8.11) zapisuje wynik pomiaru lub obliczenia fizycznego jako przybliżony\nWymagania szczegółowe (z dokładnością do 2–3 cyfr znaczących).\n13.1) Wymagania doświadczalne dotyczące ruchu prostoliniowego\njednostajnego i jednostajnie zmiennego […].",
+    "strony": {
+      "wstęp": [
+        28
+      ],
+      "polecenie": [
+        29
+      ],
+      "odpowiedź": [
+        361
+      ],
+      "wskazówki i rozwiązania zadań": [
+        224
+      ],
+      "wymagania_2012": [
+        431
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z29_1.png",
+        "strona": 28,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z29_1_2.png",
+        "strona": 28,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z29_3_3.png",
+        "strona": 29,
+        "rola": "polecenie"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 224 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 29 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 361 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z29.4",
+    "zadanie": 29,
+    "podzadanie": 4,
+    "typ": "otwarte",
+    "wstęp": "Grupa uczniów zbudowała z klocków model pojazdu\ngąsienicowego napędzanego silnikiem elektrycznym.\nDo tego pojazdu zamocowali urządzenie, które\nwypuszcza co 2 s kropelkę tuszu (patrz rysunek).\nPojazd ten ustawili na podłożu, do którego przymocowali papier milimetrowy. Gdy pojazd się\nporuszał, to zostawiał po sobie ślad w postaci kropelki tuszu na papierze. Uczniowie tak\nsterowali pojazdem, aby raz poruszał się ruchem jednostajnie zmiennym, a innym razem\njednostajnym. Na rysunku poniżej przedstawiono ślady pozostawione przez pojazd w obu\nprzypadkach.",
+    "polecenie": "Uczniowie badali szereg ruchów pojazdu\ngąsienicowego. Podczas jednego z nich\nwartość prędkości zmieniała się w sposób\nprzedstawiony na wykresie.\nOblicz wartość prędkości średniej tego\npojazdu w czasie 10 s ruchu.",
+    "warianty": [],
+    "odpowiedź": "cm\nWartość prędkości średniej pojazdu wynosi: v = 1,4 .\ns",
+    "wskazówki": "Zgodnie z definicją prędkość średnia jest to stosunek całej drogi przebytej przez ciało\ndo całkowitego czasu trwania ruchu.\nZ wykresu zależności prędkości od czasu można wyznaczyć drogę pokonaną przez pojazd\nw czasie 10 s ruchu. Jest ona równa liczbowo polu pod wykresem prędkości: s = 14 cm .\ns 14 cm cm\nWartość prędkości średniej pojazdu wynosi: v = = = 1,4 .\nt 10s s",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\nWymagania szczegółowe\n1.5) […] interpretuje wykresy zależności parametrów ruchu od czasu.",
+    "strony": {
+      "wstęp": [
+        28
+      ],
+      "polecenie": [
+        29
+      ],
+      "odpowiedź": [
+        361
+      ],
+      "wskazówki i rozwiązania zadań": [
+        224,
+        225
+      ],
+      "wymagania_2012": [
+        431
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z29_1.png",
+        "strona": 28,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z29_1_2.png",
+        "strona": 28,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z29_4_3.png",
+        "strona": 29,
+        "rola": "polecenie"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 225 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 361 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z30.1",
+    "zadanie": 30,
+    "podzadanie": 1,
+    "typ": "P-F",
+    "wstęp": "W dobie miniaturyzacji większość znanych nam od lat przedmiotów staje się coraz mniejsza.\nNiektóre z nich „schodzą” z półek, by znaleźć nowe miejsce w naszej kieszeni. Teraz każdy\nmoże kupić za niezbyt wygórowaną kwotę mały układ scalony, który pełni rolę stosowanych\ndo niedawna dużych, drogich i precyzyjnych akcelerometrów*, opartych na tensometrach**.\nAle cud miniaturyzacji to nie tylko możliwość korzystania z tensometrów. Z pomocą przyszła\nnowa technologia, która pozwoliła na zbudowanie między innymi miniaturowych\nakcelerometrów, np. w postaci układów scalonych o wymiarach 6 × 6 × 1,45 mm. Oczywiście\ntaka miniaturyzacja ma swoją cenę. Dokładność wskazań akcelerometru wykonanego\nw technologii MEMS jest znacząco niższa od pierwowzoru, jednak zupełnie wystarczająca\ndo zastosowania jako czujnik dający podstawowe informacje o przyśpieszeniu.\nAkcelerometry zastosowano również w telefonach komórkowych do wykrywania ich\nustawienia oraz do pomiarów przyspieszenia.\nZakładając, że ruch masy bezwładnej jest możliwy w osi zgodnej z osią pionową (prostopadłą\ndo powierzchni ziemi), na tę masę będzie działała siła grawitacji ziemskiej. Siła ta jest\nodpowiedzialna za występowanie przyspieszenia ziemskiego, zatem tak umieszczony czujnik\nwykrywa przyspieszenie ziemskie wywołane siłą grawitacji.\nPrzyspieszenie wykrywane przez akcelerometr może być mierzone w jednostkach „g”,\noznaczających krotność grawitacji ziemskiej. Zatem 1 g oznacza przyspieszenie ziemskie,\nczyli w przybliżeniu 9,81 m/s2. Jednostka taka jest bardzo wygodna ze względu na intuicyjne\nrozumienie jej wartości.\nNa podstawie: http://ep.com.pl/files/1521.pdf [dostęp: 16.06.2015].\n* akcelerometr – przyrząd do pomiaru przyspieszeń liniowych lub kątowych, wykorzystujący\nzmianę parametrów fizycznych wywołaną przyspieszaniem układu pomiarowego.\n** tensometr – czujnik mechaniczny, służący do pomiaru naprężenia (łac. tensus = napięty +\ngr. metréô = mierzę); w praktyce pomiar tensometryczny polega na pomiarze\nodkształcenia i obliczeniu naprężenia, czyli wartości siły.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Podstawy fizyczne działania tensometru i akcelerometru są takie same.",
+      "2. Akcelerometr można wyskalować w jednostkach przyspieszenia kątowego, 1 czyli w . 2 s",
+      "3. Akcelerometr zainstalowany na orbitalnej stacji kosmicznej może mierzyć przyspieszenie dośrodkowe."
+    ],
+    "odpowiedź": "1. P\n2. P\n3. F",
+    "wskazówki": "1. Podstawy fizyczne działania tensometru i akcelerometru są takie same, ponieważ oba\nprzyrządy mierzą wartość siły działającej na układ pomiarowy.\n2. Akcelerometr można wyskalować w jednostkach przyspieszenia kątowego, czyli w 1 ,\n2s\nponieważ podczas zmiany prędkości kątowej pojawia się siła odśrodkowa bezwładności\ndziałająca na układ pomiarowy akcelerometru zależna od tego, jak zmienia się prędkość\nkątowa.\n3. Akcelerometr zainstalowany na orbitalnej stacji kosmicznej nie może mierzyć\nprzyspieszenia dośrodkowego, ponieważ na stacji kosmicznej występuje zjawisko\nnieważkości. W stanie nieważkości na masę pomiarową nie działają żadne siły i akcelerometr\nwskaże 0.",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne II. Analiza tekstów popularnonaukowych i ocena ich treści.\nUczeń:\nG 1.8) stosuje do obliczeń związek między masą ciała, przyspieszeniem\ni siłą;\nWymagania szczegółowe\n1.11) wyjaśnia różnice między opisem ruchu ciał w układach inercjalnych\ni nieinercjalnych, posługuje się siłami bezwładności do opisu ruchu\nw układzie nieinercjalnym.",
+    "strony": {
+      "wstęp": [
+        30
+      ],
+      "polecenie": [
+        30
+      ],
+      "odpowiedź": [
+        361
+      ],
+      "wskazówki i rozwiązania zadań": [
+        225
+      ],
+      "wymagania_2012": [
+        431
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z30.2",
+    "zadanie": 30,
+    "podzadanie": 2,
+    "typ": "zamknięte",
+    "wstęp": "W dobie miniaturyzacji większość znanych nam od lat przedmiotów staje się coraz mniejsza.\nNiektóre z nich „schodzą” z półek, by znaleźć nowe miejsce w naszej kieszeni. Teraz każdy\nmoże kupić za niezbyt wygórowaną kwotę mały układ scalony, który pełni rolę stosowanych\ndo niedawna dużych, drogich i precyzyjnych akcelerometrów*, opartych na tensometrach**.\nAle cud miniaturyzacji to nie tylko możliwość korzystania z tensometrów. Z pomocą przyszła\nnowa technologia, która pozwoliła na zbudowanie między innymi miniaturowych\nakcelerometrów, np. w postaci układów scalonych o wymiarach 6 × 6 × 1,45 mm. Oczywiście\ntaka miniaturyzacja ma swoją cenę. Dokładność wskazań akcelerometru wykonanego\nw technologii MEMS jest znacząco niższa od pierwowzoru, jednak zupełnie wystarczająca\ndo zastosowania jako czujnik dający podstawowe informacje o przyśpieszeniu.\nAkcelerometry zastosowano również w telefonach komórkowych do wykrywania ich\nustawienia oraz do pomiarów przyspieszenia.\nZakładając, że ruch masy bezwładnej jest możliwy w osi zgodnej z osią pionową (prostopadłą\ndo powierzchni ziemi), na tę masę będzie działała siła grawitacji ziemskiej. Siła ta jest\nodpowiedzialna za występowanie przyspieszenia ziemskiego, zatem tak umieszczony czujnik\nwykrywa przyspieszenie ziemskie wywołane siłą grawitacji.\nPrzyspieszenie wykrywane przez akcelerometr może być mierzone w jednostkach „g”,\noznaczających krotność grawitacji ziemskiej. Zatem 1 g oznacza przyspieszenie ziemskie,\nczyli w przybliżeniu 9,81 m/s2. Jednostka taka jest bardzo wygodna ze względu na intuicyjne\nrozumienie jej wartości.\nNa podstawie: http://ep.com.pl/files/1521.pdf [dostęp: 16.06.2015].\n* akcelerometr – przyrząd do pomiaru przyspieszeń liniowych lub kątowych, wykorzystujący\nzmianę parametrów fizycznych wywołaną przyspieszaniem układu pomiarowego.\n** tensometr – czujnik mechaniczny, służący do pomiaru naprężenia (łac. tensus = napięty +\ngr. metréô = mierzę); w praktyce pomiar tensometryczny polega na pomiarze\nodkształcenia i obliczeniu naprężenia, czyli wartości siły.",
+    "polecenie": "Przyspieszenie grawitacyjne na Księżycu jest ok. 6-krotnie mniejsze niż na Ziemi.\nZaznacz poprawne dokończenie zdania.\nGdyby astronauta na Księżycu chciał skorzystać z akcelerometru wyskalowanego na Ziemi, to",
+    "warianty": [
+      "A. można by go było używać bez żadnych przeróbek.",
+      "B. należałoby 6-krotnie zwiększyć jego czułość.",
+      "C. należałoby 6-krotnie zmniejszyć jego czułość.",
+      "D. nie można by go użyć nawet po zmianach i przeskalowaniu."
+    ],
+    "odpowiedź": "A",
+    "wskazówki": "Akcelerometr wskazuje wartość przyspieszenia obiektu. Rejestruje on więc przyspieszenia\nzwiązane z występowaniem sił bezwładności.\nAkcelerometr będzie więc działał poprawnie zarówno w przypadku zmniejszonego jak\ni zwiększonego natężenia pola grawitacyjnego / przyspieszenia grawitacyjnego, a także nawet\nw stanie nieważkości.\nGdyby zatem astronauta na Księżycu chciał skorzystać z akcelerometru wyskalowanego\nna Ziemi, to mógłby go używać na Księżycu bez żadnych przeróbek i zmian czułości.",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\nG 1.8) stosuje do obliczeń związek między masą ciała, przyspieszeniem\ni siłą;\nWymagania szczegółowe\nG 1.9) posługuje się pojęciem siły ciężkości;\n1.11) […] posługuje się siłami bezwładności do opisu ruchu w układzie\nnieinercjalnym.",
+    "strony": {
+      "wstęp": [
+        30
+      ],
+      "polecenie": [
+        30
+      ],
+      "odpowiedź": [
+        361
+      ],
+      "wskazówki i rozwiązania zadań": [
+        225
+      ],
+      "wymagania_2012": [
+        431
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z30.3",
+    "zadanie": 30,
+    "podzadanie": 3,
+    "typ": "zamknięte",
+    "wstęp": "W dobie miniaturyzacji większość znanych nam od lat przedmiotów staje się coraz mniejsza.\nNiektóre z nich „schodzą” z półek, by znaleźć nowe miejsce w naszej kieszeni. Teraz każdy\nmoże kupić za niezbyt wygórowaną kwotę mały układ scalony, który pełni rolę stosowanych\ndo niedawna dużych, drogich i precyzyjnych akcelerometrów*, opartych na tensometrach**.\nAle cud miniaturyzacji to nie tylko możliwość korzystania z tensometrów. Z pomocą przyszła\nnowa technologia, która pozwoliła na zbudowanie między innymi miniaturowych\nakcelerometrów, np. w postaci układów scalonych o wymiarach 6 × 6 × 1,45 mm. Oczywiście\ntaka miniaturyzacja ma swoją cenę. Dokładność wskazań akcelerometru wykonanego\nw technologii MEMS jest znacząco niższa od pierwowzoru, jednak zupełnie wystarczająca\ndo zastosowania jako czujnik dający podstawowe informacje o przyśpieszeniu.\nAkcelerometry zastosowano również w telefonach komórkowych do wykrywania ich\nustawienia oraz do pomiarów przyspieszenia.\nZakładając, że ruch masy bezwładnej jest możliwy w osi zgodnej z osią pionową (prostopadłą\ndo powierzchni ziemi), na tę masę będzie działała siła grawitacji ziemskiej. Siła ta jest\nodpowiedzialna za występowanie przyspieszenia ziemskiego, zatem tak umieszczony czujnik\nwykrywa przyspieszenie ziemskie wywołane siłą grawitacji.\nPrzyspieszenie wykrywane przez akcelerometr może być mierzone w jednostkach „g”,\noznaczających krotność grawitacji ziemskiej. Zatem 1 g oznacza przyspieszenie ziemskie,\nczyli w przybliżeniu 9,81 m/s2. Jednostka taka jest bardzo wygodna ze względu na intuicyjne\nrozumienie jej wartości.\nNa podstawie: http://ep.com.pl/files/1521.pdf [dostęp: 16.06.2015].\n* akcelerometr – przyrząd do pomiaru przyspieszeń liniowych lub kątowych, wykorzystujący\nzmianę parametrów fizycznych wywołaną przyspieszaniem układu pomiarowego.\n** tensometr – czujnik mechaniczny, służący do pomiaru naprężenia (łac. tensus = napięty +\ngr. metréô = mierzę); w praktyce pomiar tensometryczny polega na pomiarze\nodkształcenia i obliczeniu naprężenia, czyli wartości siły.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nJeżeli rakieta w pewnej chwili startuje z Ziemi pionowo w górę z przyspieszeniem 2 g,\nto wskazania akcelerometru umieszczonego w osi rakiety będą równe",
+    "warianty": [
+      "| Stwierdzenie | | ponieważ | Uzasadnienie | |",
+      "| 1. | 0 g, | | A | akcelerometr oraz masa czujnika wewnątrz akcelerometru wraz z rakietą tworzą układ odizolowany od sił zewnętrznych. |",
+      "| 2. | 1 g, | | B | przyspieszenie ziemskie jest zwrócone przeciwnie do ruchu rakiety, zatem wartości przyspieszeń odejmują się. |",
+      "| 3. | 2 g, | | C | na masę czujnika akcelerometru działa siła bezwładności równa podwojonemu ciężarowi tej masy na Ziemi. |",
+      "| 4. | 3 g, | | D | przyspieszenie ziemskie jest zwrócone przeciwnie do ruchu rakiety, zatem wartości przyspieszeń dodają się. |"
+    ],
+    "odpowiedź": "3. C",
+    "wskazówki": "W spoczywającej rakiecie mimo działania siły grawitacji akcelerometr będzie wskazywał\nzero, ponieważ masa pomiarowa akcelerometru spoczywa i nie działa na nią siła\nbezwładności.\nGdy rakieta przyspiesza, to na masę pomiarową akcelerometru zaczyna działać siła\nbezwładności proporcjonalna do przyspieszenia rakiety.\nJeżeli rakieta w pewnej chwili startuje z Ziemi pionowo w górę z przyspieszeniem 2 g,\nto na masę czujnika akcelerometru działa siła bezwładności równa podwojonemu ciężarowi\ntej masy na Ziemi i dlatego wskazania akcelerometru będą równe 2 g.\nAkcelerometr wskazuje zatem wartość przyspieszenia obiektu.\nAkcelerometr będzie więc działał poprawnie również w stanie nieważkości, rejestrując\nzwiązane z tym występowanie sił bezwładności i mierząc zmiany prędkości rakiety opisane\njej przyspieszeniami.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nG 1.8) stosuje do obliczeń związek między masą ciała, przyspieszeniem\nWymagania szczegółowe i siłą;\n1.11) […] posługuje się siłami bezwładności do opisu ruchu w układzie\nnieinercjalnym.",
+    "strony": {
+      "wstęp": [
+        30
+      ],
+      "polecenie": [
+        31
+      ],
+      "odpowiedź": [
+        361
+      ],
+      "wskazówki i rozwiązania zadań": [
+        225
+      ],
+      "wymagania_2012": [
+        432
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z30.4",
+    "zadanie": 30,
+    "podzadanie": 4,
+    "typ": "otwarte",
+    "wstęp": "W dobie miniaturyzacji większość znanych nam od lat przedmiotów staje się coraz mniejsza.\nNiektóre z nich „schodzą” z półek, by znaleźć nowe miejsce w naszej kieszeni. Teraz każdy\nmoże kupić za niezbyt wygórowaną kwotę mały układ scalony, który pełni rolę stosowanych\ndo niedawna dużych, drogich i precyzyjnych akcelerometrów*, opartych na tensometrach**.\nAle cud miniaturyzacji to nie tylko możliwość korzystania z tensometrów. Z pomocą przyszła\nnowa technologia, która pozwoliła na zbudowanie między innymi miniaturowych\nakcelerometrów, np. w postaci układów scalonych o wymiarach 6 × 6 × 1,45 mm. Oczywiście\ntaka miniaturyzacja ma swoją cenę. Dokładność wskazań akcelerometru wykonanego\nw technologii MEMS jest znacząco niższa od pierwowzoru, jednak zupełnie wystarczająca\ndo zastosowania jako czujnik dający podstawowe informacje o przyśpieszeniu.\nAkcelerometry zastosowano również w telefonach komórkowych do wykrywania ich\nustawienia oraz do pomiarów przyspieszenia.\nZakładając, że ruch masy bezwładnej jest możliwy w osi zgodnej z osią pionową (prostopadłą\ndo powierzchni ziemi), na tę masę będzie działała siła grawitacji ziemskiej. Siła ta jest\nodpowiedzialna za występowanie przyspieszenia ziemskiego, zatem tak umieszczony czujnik\nwykrywa przyspieszenie ziemskie wywołane siłą grawitacji.\nPrzyspieszenie wykrywane przez akcelerometr może być mierzone w jednostkach „g”,\noznaczających krotność grawitacji ziemskiej. Zatem 1 g oznacza przyspieszenie ziemskie,\nczyli w przybliżeniu 9,81 m/s2. Jednostka taka jest bardzo wygodna ze względu na intuicyjne\nrozumienie jej wartości.\nNa podstawie: http://ep.com.pl/files/1521.pdf [dostęp: 16.06.2015].\n* akcelerometr – przyrząd do pomiaru przyspieszeń liniowych lub kątowych, wykorzystujący\nzmianę parametrów fizycznych wywołaną przyspieszaniem układu pomiarowego.\n** tensometr – czujnik mechaniczny, służący do pomiaru naprężenia (łac. tensus = napięty +\ngr. metréô = mierzę); w praktyce pomiar tensometryczny polega na pomiarze\nodkształcenia i obliczeniu naprężenia, czyli wartości siły.",
+    "polecenie": "Akcelerometr działający w płaszczyźnie poziomej wykorzystano do badania ruchu\nsamochodu na prostym poziomym torze badawczym. Wyniki wskazań akcelerometru\nzamieszczono na wykresie.\nUzupełnij poniższą tabelę wpisując w odpowiednie komórki właściwe nazwy rodzajów\nruchu (przyspieszony/opóźniony/jednostajny) oraz poprawne określenia charakteru ruchu\n(jednostajnie zmienny / niejednostajnie zmienny).\n| Etap ruchu | Rodzaj ruchu | Charakter ruchu |\n| I | | |\n| II | | |\n| III | | |\n| IV | | |\n| V | | |",
+    "warianty": [],
+    "odpowiedź": "| Etap ruchu | Rodzaj ruchu | Charakter ruchu |\n| I | przyspieszony | niejednostajnie zmienny |\n| II | przyspieszony | jednostajnie zmienny |\n| III | przyspieszony | niejednostajnie zmienny |\n| IV | opóźniony | niejednostajnie zmienny |\n| V | opóźniony | niejednostajnie zmienny |",
+    "wskazówki": "Analiza wyników wskazań akcelerometru (wykresu zależności przyspieszenia samochodu\nod czasu) pozwala ustalić i zapisać informacje o przyspieszeniach w kolejnych etapach ruchu\n(patrz tabela poniżej).\nPodczas analizy wykresu należy zwrócić uwagę zarówno na wartość przyspieszenia\n(dodatnia/ujemna), która pozwala określić, czy ruch był przyspieszony, czy opóźniony,\njak i na to, czy wartość przyspieszenia jest stała, czy zmienia się w czasie. Pozwala to ustalić,\nczy ruch był jednostajnie zmienny, czy niejednostajnie zmienny.\n| Etap | Przyspieszenie jest | Rodzaj i charakter ruchu |\n| I | dodatnie i stale rośnie | przyspieszony, niejednostajnie zmienny |\n| II | dodatnie i ma stałą wartość | przyspieszony, jednostajnie zmienny |\n| III | dodatnie, ale stale maleje | przyspieszony, niejednostajnie zmienny |\n| IV | ujemne, a jego wartość bezwzględna rośnie | opóźniony, niejednostajnie zmienny |\n| V | ujemne, a jego wartość bezwzględna maleje | opóźniony, niejednostajnie zmienny |",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\nG 1.6) posługuje się pojęciem przyspieszenia do opisu ruchu\nWymagania szczegółowe\nprostoliniowego jednostajnie przyspieszonego;\n1.5) rysuje i interpretuje wykresy zależności parametrów ruchu od czasu.",
+    "strony": {
+      "wstęp": [
+        30
+      ],
+      "polecenie": [
+        31
+      ],
+      "odpowiedź": [
+        362
+      ],
+      "wskazówki i rozwiązania zadań": [
+        225,
+        226
+      ],
+      "wymagania_2012": [
+        432
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z30_4.png",
+        "strona": 31,
+        "rola": "polecenie"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z31.1",
+    "zadanie": 31,
+    "podzadanie": 1,
+    "typ": "P-F",
+    "wstęp": "W części współczesnych skuterów w układzie napędowym stosowane jest\nsprzęgło odśrodkowe (fotografia). Sprzęgło to umożliwia płynne (stopniowe)\nprzeniesienie momentu obrotowego (momentu siły) z silnika na koło\nnapędzające skuter.\nŹródło: http://www.learneasy.info/MDME/MEMmods/MEM30009A/shaft_drives/clutch_statements.html\n[dostęp: 03.10.2014].\nUproszczoną, schematyczną budowę takiego\nsprzęgła przedstawia rysunek. Składa się ono\nz części wewnętrznej, którą jest walec napędzany\nprzez silnik skutera. W walcu znajdują się\n2 ciężarki utrzymywane przez sprężyny.\nZewnętrzna część sprzęgła jest metalowym\nbębnem połączonym bezpośrednio z kołem\nskutera. Obrót bębna powoduje obrót koła\nskutera i umożliwia jazdę. Ciężarki nie dotykają\ndo bębna, gdy walec napędzany przez silnik jest nieruchomy lub obraca się z niewielką\nprędkością obrotową. Podczas wzrostu prędkości obrotowej walca napędzanego przez silnik\nrośnie siła odśrodkowa działająca na wirujące ciężarki. Gdy siła ta spowoduje rozciągnięcie\nsprężyn, następuje przemieszczenie ciężarków. Ciężarki zaczynają przesuwać się\npo wewnętrznej powierzchni bębna, w wyniku czego pojawia się siła tarcia powodująca obrót\nbębna oraz koła skutera.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Wielkość powierzchni styku ciężarka z zewnętrznym bębnem ma znaczący wpływ na wartość siły tarcia działającej pomiędzy ciężarkiem i bębnem.",
+      "2. Zwiększenie wymiarów, a zarazem masy ciężarków przedstawionych na rysunku spowoduje, że ciężarki zaczną dotykać do zewnętrznego bębna przy mniejszej prędkości obrotowej.",
+      "3. Gwałtowne zahamowanie i w konsekwencji zatrzymanie skutera spowoduje również, że silnik napędzający skuter się zatrzyma."
+    ],
+    "odpowiedź": "1. F\n2. P\n3. F",
+    "wskazówki": "1. Siła tarcia nie zależy od wielkości powierzchni zetknięcia ciała z podłożem. Jest ona\nproporcjonalna do siły nacisku N ciała na podłoże, zgodnie z równaniem T = µ⋅ N .\n2. Siłą powodującą przezwyciężenie siły sprężystości sprężyn i dosunięcie ciężarków\n2\nm ⋅ v\ndo bębna jest siła odśrodkowa. Siłę tę opisuje równanie: F = . W opisanej sytuacji jej\nr\nwartość zależy od masy i prędkości ciężarka (r jest stałe). Zatem jeśli masa ciężarka będzie\nwiększa, to jego prędkość może być mniejsza.\n3. Hamowanie i zmniejszanie prędkości skutera spowoduje, że bęben oraz walec napędzany\nprzez silnik będą obracać się z coraz mniejszą prędkością obrotową. Przy odpowiednio małej\nprędkości obrotowej sprężyny odciągną ciężarki od powierzchni bębna. W konsekwencji\nbęben się zatrzyma, lecz walec z ciężarkami będzie mógł się obracać swobodnie.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\ntabel, wykresów, schematów i rysunków.\nWymagania ogólne\nI. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\n1.12) posługuje się pojęciem siły tarcia do wyjaśniania ruchu ciał;\nWymagania szczegółowe P 1.2) opisuje zależności między siłą dośrodkową a masą, prędkością\nliniową i promieniem oraz wskazuje przykłady sił pełniących rolę siły\ndośrodkowej.",
+    "strony": {
+      "wstęp": [
+        32
+      ],
+      "polecenie": [
+        32
+      ],
+      "odpowiedź": [
+        362
+      ],
+      "wskazówki i rozwiązania zadań": [
+        226
+      ],
+      "wymagania_2012": [
+        432
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z31_1.png",
+        "strona": 32,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z31_1_2.png",
+        "strona": 32,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 226 (omówienie)."
+    ]
+  },
+  {
+    "id": "z31.2",
+    "zadanie": 31,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "W części współczesnych skuterów w układzie napędowym stosowane jest\nsprzęgło odśrodkowe (fotografia). Sprzęgło to umożliwia płynne (stopniowe)\nprzeniesienie momentu obrotowego (momentu siły) z silnika na koło\nnapędzające skuter.\nŹródło: http://www.learneasy.info/MDME/MEMmods/MEM30009A/shaft_drives/clutch_statements.html\n[dostęp: 03.10.2014].\nUproszczoną, schematyczną budowę takiego\nsprzęgła przedstawia rysunek. Składa się ono\nz części wewnętrznej, którą jest walec napędzany\nprzez silnik skutera. W walcu znajdują się\n2 ciężarki utrzymywane przez sprężyny.\nZewnętrzna część sprzęgła jest metalowym\nbębnem połączonym bezpośrednio z kołem\nskutera. Obrót bębna powoduje obrót koła\nskutera i umożliwia jazdę. Ciężarki nie dotykają\ndo bębna, gdy walec napędzany przez silnik jest nieruchomy lub obraca się z niewielką\nprędkością obrotową. Podczas wzrostu prędkości obrotowej walca napędzanego przez silnik\nrośnie siła odśrodkowa działająca na wirujące ciężarki. Gdy siła ta spowoduje rozciągnięcie\nsprężyn, następuje przemieszczenie ciężarków. Ciężarki zaczynają przesuwać się\npo wewnętrznej powierzchni bębna, w wyniku czego pojawia się siła tarcia powodująca obrót\nbębna oraz koła skutera.",
+    "polecenie": "Przyjmij, że środek masy ciężarka porusza się po okręgu o promieniu r, pomiń oddziaływanie\nsprężyn.\nWykaż, że wartość siły tarcia działającej na wewnętrzną powierzchnię bębna ze strony\npojedynczego ciężarka można przedstawić w postaci:\n2 2\nF = 4 ⋅π ⋅ f ⋅ r ⋅ m ⋅ µ\nT\ngdzie: f – częstotliwość obrotu walca, m – masa klocka, µ – współczynnik tarcia pomiędzy\nciężarkiem i bębnem.",
+    "warianty": [],
+    "odpowiedź": "Siłę tarcia przedstawia równanie:\n(1) FT = N ⋅ µ.\nSiłą nacisku jest siła odśrodkowa działająca na ciężarek poruszający się po okręgu:\n2\nm ⋅ v\n(2) N = .\nr\nWartość prędkości liniowej w ruchu po okręgu:\n(3) v = 2⋅π⋅ r ⋅ f\nWstawiając równanie (3) do (2) i dalej (2) do (1) oraz dokonując odpowiednich uproszczeń,\notrzymamy:\n2 2\nF = 4 ⋅π ⋅ f ⋅ r ⋅ m ⋅ µ.\nT",
+    "wskazówki": "Siłę tarcia przedstawia równanie:\n(1) FT = N ⋅ µ.\nSiłą nacisku jest siła odśrodkowa działająca na ciężarek poruszający się po okręgu:\n2\nm ⋅ v\n(2) N = .\nr\nWartość prędkości liniowej w ruchu po okręgu:\n(3) v = 2⋅π⋅ r ⋅ f\nWstawiając równanie (3) do (2) i dalej (2) do (1) oraz dokonując odpowiednich uproszczeń,\notrzymamy:\n2 2\nF = 4 ⋅π ⋅ f ⋅ r ⋅ m ⋅ µ.\nT",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\ntabel, wykresów, schematów i rysunków.\nWymagania ogólne\nIV. Budowa prostych modeli fizycznych i matematycznych do opisu\nzjawisk.\nUczeń:\n1.12) posługuje się pojęciem siły tarcia do wyjaśniania ruchu ciał;\nP 1.2) opisuje zależności między siłą dośrodkową a masą, prędkością\nliniową i promieniem oraz wskazuje przykłady sił pełniących rolę siły\nWymagania szczegółowe\ndośrodkowej;\n1.11) wyjaśnia różnice między opisem ruchu ciał w układach inercjalnych\ninieinercjalnych, posługuje się siłami bezwładności do opisu ruchu\nw układzie nieinercjalnym.",
+    "strony": {
+      "wstęp": [
+        32
+      ],
+      "polecenie": [
+        32
+      ],
+      "odpowiedź": [
+        362
+      ],
+      "wskazówki i rozwiązania zadań": [
+        226
+      ],
+      "wymagania_2012": [
+        432
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z31_1.png",
+        "strona": 32,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z31_1_2.png",
+        "strona": 32,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 226 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 362 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z31.3",
+    "zadanie": 31,
+    "podzadanie": 3,
+    "typ": "zamknięte",
+    "wstęp": "W części współczesnych skuterów w układzie napędowym stosowane jest\nsprzęgło odśrodkowe (fotografia). Sprzęgło to umożliwia płynne (stopniowe)\nprzeniesienie momentu obrotowego (momentu siły) z silnika na koło\nnapędzające skuter.\nŹródło: http://www.learneasy.info/MDME/MEMmods/MEM30009A/shaft_drives/clutch_statements.html\n[dostęp: 03.10.2014].\nUproszczoną, schematyczną budowę takiego\nsprzęgła przedstawia rysunek. Składa się ono\nz części wewnętrznej, którą jest walec napędzany\nprzez silnik skutera. W walcu znajdują się\n2 ciężarki utrzymywane przez sprężyny.\nZewnętrzna część sprzęgła jest metalowym\nbębnem połączonym bezpośrednio z kołem\nskutera. Obrót bębna powoduje obrót koła\nskutera i umożliwia jazdę. Ciężarki nie dotykają\ndo bębna, gdy walec napędzany przez silnik jest nieruchomy lub obraca się z niewielką\nprędkością obrotową. Podczas wzrostu prędkości obrotowej walca napędzanego przez silnik\nrośnie siła odśrodkowa działająca na wirujące ciężarki. Gdy siła ta spowoduje rozciągnięcie\nsprężyn, następuje przemieszczenie ciężarków. Ciężarki zaczynają przesuwać się\npo wewnętrznej powierzchni bębna, w wyniku czego pojawia się siła tarcia powodująca obrót\nbębna oraz koła skutera.",
+    "polecenie": "Walec w sprzęgle napędzany jest przez silnik poprzez przekładnię łańcuchową składającą się\nz 2 kół zębatych o różnych promieniach połączonych łańcuchem, podobnym do łańcucha\nrowerowego.\nkoło zębate napędzane przez silnik\nkoło zębate napędzające walec sprzęgła\nWskaż zdanie, które jest nieprawdziwe.",
+    "warianty": [
+      "A. Wartość prędkości liniowej punktów na obwodzie obu kół zębatych jest jednakowa.",
+      "B. Wartości momentów sił działających na oba koła zębate są różne.",
+      "C. Częstotliwość obrotu kół zębatych jest zależna od ich średnicy.",
+      "D. Prędkości kątowe obu kół zębatych są takie same."
+    ],
+    "odpowiedź": "D",
+    "wskazówki": "A. Wartości prędkości liniowej każdego ogniwa łańcucha są jednakowe, ponieważ nie ulega\non rozciąganiu, ani skracaniu podczas obracania się kół. Zatem punkty na obwodach kół\nzębatych poruszają się z taką samą wartością prędkości liniowej.\nB. Wartości sił, z jakimi łańcuch działa na oba koła zębate, są jednakowe. Jednak momenty sił\ndziałających na oba koła zębate są różne, ponieważ ramiona działania sił (promienie obu kół)\nsą różne, a wartości sił są jednakowe r ⋅ F < R ⋅ F .\nC. Częstotliwość obrotu kół zębatych jest zależna od ich średnicy, ponieważ prędkości\nv v\nliniowe punktów leżących na obwodzie kół są jednakowe, zatem f = ≠ = f .\n1 2\n2π⋅ r 2π⋅ R\nD. Prędkości kątowe obu kół nie są takie same, ponieważ prędkości liniowe punktów\nleżących na obwodzie kół są jednakowe, a promienie obu kół są różne, zatem\nv v\nω = ≠ = ω .\n1 2\nr R",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe 1.14) oblicza parametry ruchu jednostajnego po okręgu; opisuje wektory\nprędkości i przyspieszenia dośrodkowego.",
+    "strony": {
+      "wstęp": [
+        32
+      ],
+      "polecenie": [
+        32,
+        33
+      ],
+      "odpowiedź": [
+        362
+      ],
+      "wskazówki i rozwiązania zadań": [
+        226
+      ],
+      "wymagania_2012": [
+        432
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z31_1.png",
+        "strona": 32,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z31_1_2.png",
+        "strona": 32,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z31_3_3.png",
+        "strona": 33,
+        "rola": "polecenie"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 226 (omówienie)."
+    ]
+  },
+  {
+    "id": "z31.4",
+    "zadanie": 31,
+    "podzadanie": 4,
+    "typ": "otwarte",
+    "wstęp": "W części współczesnych skuterów w układzie napędowym stosowane jest\nsprzęgło odśrodkowe (fotografia). Sprzęgło to umożliwia płynne (stopniowe)\nprzeniesienie momentu obrotowego (momentu siły) z silnika na koło\nnapędzające skuter.\nŹródło: http://www.learneasy.info/MDME/MEMmods/MEM30009A/shaft_drives/clutch_statements.html\n[dostęp: 03.10.2014].\nUproszczoną, schematyczną budowę takiego\nsprzęgła przedstawia rysunek. Składa się ono\nz części wewnętrznej, którą jest walec napędzany\nprzez silnik skutera. W walcu znajdują się\n2 ciężarki utrzymywane przez sprężyny.\nZewnętrzna część sprzęgła jest metalowym\nbębnem połączonym bezpośrednio z kołem\nskutera. Obrót bębna powoduje obrót koła\nskutera i umożliwia jazdę. Ciężarki nie dotykają\ndo bębna, gdy walec napędzany przez silnik jest nieruchomy lub obraca się z niewielką\nprędkością obrotową. Podczas wzrostu prędkości obrotowej walca napędzanego przez silnik\nrośnie siła odśrodkowa działająca na wirujące ciężarki. Gdy siła ta spowoduje rozciągnięcie\nsprężyn, następuje przemieszczenie ciężarków. Ciężarki zaczynają przesuwać się\npo wewnętrznej powierzchni bębna, w wyniku czego pojawia się siła tarcia powodująca obrót\nbębna oraz koła skutera.",
+    "polecenie": "Sprzęgło odśrodkowe wykorzystywane jest również\nw urządzeniu umożliwiającym samoczynne powolne\nopuszczanie (ruchem jednostajnym) ciężarów zawieszonych\nna linie. Konstrukcję takiego urządzenia przedstawia\nrysunek. Bęben należy unieruchomić, a do obrotowego\nwalca z ciężarkami należy zamocować walec o mniejszej\nśrednicy, na którym nawinięta jest lina (rysunek).\nPrędkość poruszania się opuszczanego ciężaru jest zależna\nod promieni bębna oraz walca z nawiniętą liną, masy\nopuszczanego ciężaru, długości liny, liczby ciężarków\nw walcu oraz siły naciągu liny.\nWskaż w powyższym tekście dwa błędne stwierdzenia.",
+    "warianty": [],
+    "odpowiedź": "Błędne stwierdzenia to:\n– prędkość poruszania się opuszczanego ciężaru jest zależna od długości liny,\n– prędkość poruszania się opuszczanego ciężaru jest zależna od siły naciągu liny.",
+    "wskazówki": "Zmiana promienia bębna lub walca z nawiniętą liną spowoduje zmianę wartości prędkości\nliniowej, z jaką poruszają się ciężarki, co wpłynie na wartość siły tarcia pomiędzy ciężarkami\ni bębnem oraz spowoduje zmianę prędkości poruszania się opuszczanego ciężaru.\nZmiana masy opuszczanego ciężaru spowoduje zmianę momentu siły działającej na walec,\npociągnie to za sobą zmianę częstotliwości obrotów walca i w konsekwencji zmianę wartości\nsiły tarcia pomiędzy ciężarkami i bębnem. Zmieni się zatem prędkość opuszczanego ciężaru.\nPrzyjmując, że lina ma znikomo małą masę, jej długość nie będzie miała żadnego wpływu\nna wartości momentów sił działających w opisanym układzie.\nZmiana liczby ciężarków spowoduje, że zmieni się „liczba” sił tarcia działających\nna powierzchnię bębna, co spowoduje zmianę wartości momentów sił działających na walec\noraz w konsekwencji zmianę wartości prędkości opuszczanego ciężaru.\nSiła naciągu liny (po ustaleniu się warunku równowagi momentów sił działających na walec\ni prędkości poruszania się opuszczanego ciężaru) ma stałą wartość.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nWymagania ogólne\nIII. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\ntabel, wykresów, schematów i rysunków.\nUczeń:\n2.7) analizuje ruch obrotowy bryły sztywnej pod wpływem momentu sił;\nWymagania szczegółowe\n1.7) opisuje swobodny ruch ciał, wykorzystując pierwszą zasadę dynamiki\nNewtona.",
+    "strony": {
+      "wstęp": [
+        32
+      ],
+      "polecenie": [
+        33
+      ],
+      "odpowiedź": [
+        362
+      ],
+      "wskazówki i rozwiązania zadań": [
+        227
+      ],
+      "wymagania_2012": [
+        433
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z31_1.png",
+        "strona": 32,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z31_1_2.png",
+        "strona": 32,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z31_4_3.png",
+        "strona": 33,
+        "rola": "polecenie"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z32.1",
+    "zadanie": 32,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Dawn (ang. dawn = świt) jest bezzałogową sondą kosmiczną wystrzeloną w 2007 r.\nprzez NASA, której celem było dotarcie na orbitę planetoidy Westa, a następnie na orbitę\nplanety karłowatej Ceres.\nSonda wyposażona jest w 2 skrzydła baterii słonecznych. Każde ze skrzydeł ma powierzchnię\n18 m². Baterie słoneczne będą dostarczać w okolicy orbity Ziemi moc 10,3 kW, natomiast\nna orbicie Ceres moc ta zmaleje do 1,4 kW. Baterie słoneczne zasilają energią elektryczną\nzarówno osprzęt sondy, jak również jej 3 silniki jonowe, których wartość ciągu można\nzmieniać od 19 do 91 mN. Każdorazowo używany będzie pojedynczy silnik, a łączny czas\npracy silników jonowych w czasie misji jest zaplanowany na ok. 2000 dni. Materiał pędny\ndla silników jonowych stanowi 425 kg ksenonu. Przy maksymalnym ciągu silnik zużywa\njedynie ok. 3,25 mg ksenonu na sekundę. Sonda zaopatrzona też jest w zestaw 12 silników\nkontroli położenia o ciągu 0,9 N każdy. Materiałem pędnym jest dla nich 45,6 kg hydrazyny.\nPrędkość przesyłania danych na powierzchnię Ziemi wynosi od 10 bitów do 124 kilobitów\nna sekundę. Całkowita masa sondy przy starcie wynosiła 1217,7 kg.\nPierwszym celem była asteroida Westa, do której sonda dotarła 15 lipca 2011 r. Sonda weszła\nna orbitę wokół Westy i przez ponad rok przesyłała zdjęcia oraz inne dane dotyczące budowy\ntej planetoidy. Sonda opuściła już orbitę Westy i obecnie zmierza do planety karłowatej\nCeres (średnica 950 km, ok. 14 razy mniejsza niż średnica Ziemi), gdzie dotrze w 2015 r.\ni „zacumuje” na orbicie wokół Ceres, prowadząc wszechstronne badania tego ciała\nniebieskiego. Ceres krąży wokół Słońca po orbicie o średnim promieniu 2,27 j.a. oraz obraca\nsię wokół własnej osi w czasie 9 godzin i 4 minut.\nNa podstawie: http://pl.wikipedia.org/wiki/Dawn_%28sonda_kosmiczna%29;\nhttp://www.mt.com.pl/kosmiczna-stacja-badawcza-dawn [dostęp: 12.10.2014].",
+    "polecenie": "Na podstawie danych w tekście oszacuj okres obiegu planety karłowatej Ceres wokół\nSłońca.",
+    "warianty": [],
+    "odpowiedź": "T ≈ 3,4 lat",
+    "wskazówki": "Zarówno planetoida Ceres, jak i Ziemia poruszają się po orbitach wokół Słońca, zatem\n2 2\nT T\nZ C\nkorzystając z III prawa Keplera, można zapisać: = ,\n3 3\nr r\nZ C\ngdzie TZ i r oraz TC i r są odpowiednio okresami obiegu po orbicie oraz promieniami orbit\nZ C\n3\nr\nC\nZiemi i planetoidy Ceres. Zatem: T = T ⋅\nC Z 3\nr\nZ\nT = 1 lat.\nC",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe\nP 1.6) […] (stosuje III prawo Keplera).",
+    "strony": {
+      "wstęp": [
+        33,
+        34
+      ],
+      "polecenie": [
+        34
+      ],
+      "odpowiedź": [
+        362
+      ],
+      "wskazówki i rozwiązania zadań": [
+        227
+      ],
+      "wymagania_2012": [
+        433
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z32_1.png",
+        "strona": 227,
+        "rola": "wskazówki i rozwiązania zadań"
+      },
+      {
+        "plik": "rysunki/z32_1_2.png",
+        "strona": 227,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 227 (omówienie)."
+    ]
+  },
+  {
+    "id": "z32.2",
+    "zadanie": 32,
+    "podzadanie": 2,
+    "typ": "P-F",
+    "wstęp": "Dawn (ang. dawn = świt) jest bezzałogową sondą kosmiczną wystrzeloną w 2007 r.\nprzez NASA, której celem było dotarcie na orbitę planetoidy Westa, a następnie na orbitę\nplanety karłowatej Ceres.\nSonda wyposażona jest w 2 skrzydła baterii słonecznych. Każde ze skrzydeł ma powierzchnię\n18 m². Baterie słoneczne będą dostarczać w okolicy orbity Ziemi moc 10,3 kW, natomiast\nna orbicie Ceres moc ta zmaleje do 1,4 kW. Baterie słoneczne zasilają energią elektryczną\nzarówno osprzęt sondy, jak również jej 3 silniki jonowe, których wartość ciągu można\nzmieniać od 19 do 91 mN. Każdorazowo używany będzie pojedynczy silnik, a łączny czas\npracy silników jonowych w czasie misji jest zaplanowany na ok. 2000 dni. Materiał pędny\ndla silników jonowych stanowi 425 kg ksenonu. Przy maksymalnym ciągu silnik zużywa\njedynie ok. 3,25 mg ksenonu na sekundę. Sonda zaopatrzona też jest w zestaw 12 silników\nkontroli położenia o ciągu 0,9 N każdy. Materiałem pędnym jest dla nich 45,6 kg hydrazyny.\nPrędkość przesyłania danych na powierzchnię Ziemi wynosi od 10 bitów do 124 kilobitów\nna sekundę. Całkowita masa sondy przy starcie wynosiła 1217,7 kg.\nPierwszym celem była asteroida Westa, do której sonda dotarła 15 lipca 2011 r. Sonda weszła\nna orbitę wokół Westy i przez ponad rok przesyłała zdjęcia oraz inne dane dotyczące budowy\ntej planetoidy. Sonda opuściła już orbitę Westy i obecnie zmierza do planety karłowatej\nCeres (średnica 950 km, ok. 14 razy mniejsza niż średnica Ziemi), gdzie dotrze w 2015 r.\ni „zacumuje” na orbicie wokół Ceres, prowadząc wszechstronne badania tego ciała\nniebieskiego. Ceres krąży wokół Słońca po orbicie o średnim promieniu 2,27 j.a. oraz obraca\nsię wokół własnej osi w czasie 9 godzin i 4 minut.\nNa podstawie: http://pl.wikipedia.org/wiki/Dawn_%28sonda_kosmiczna%29;\nhttp://www.mt.com.pl/kosmiczna-stacja-badawcza-dawn [dostęp: 12.10.2014].",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Siła ciągu wszystkich silników sondy Dawn umożliwiła jej start z powierzchni Ziemi.",
+      "2. Zmniejszenie mocy ogniw słonecznych wynika ze zwiększenia odległości od Słońca.",
+      "3. W trakcie lotu od Westy do Ceres sonda poruszać się będzie po linii prostej „łączącej” oba ciała niebieskie, w chwili opuszczenia orbity Westy."
+    ],
+    "odpowiedź": "1. F\n2. P\n3. F",
+    "wskazówki": "1. Maksymalna siła ciągu silników sondy jest równa sile ciągu 3 silników jonowych\ni 12 silników korekcyjnych, zatem: F = 3⋅91mN +12⋅ 0,9 N ≈ 11,1N.\nc\nAby możliwe było uniesienie sondy z powierzchni Ziemi, siła ciągu silników musi być równa\nco najmniej ciężarowi sondy na powierzchni Ziemi. Ciężar ten wynosi:\nm\nQ ≈1218kg ⋅10 12kN.\nC 2 ≈\ns\nZatem siła ciągu wszystkich silników jest zbyt mała, aby umożliwić start sondy z powierzchni\nZiemi.\n2. Ponieważ sonda po starcie z powierzchni Ziemi kieruje się docelowo ku planecie Ceres, jej\nodległość od Słońca zmieniać się będzie z 1 j.a. do 2,27 j.a. Przy wzroście odległości\nod Słońca energia światła słonecznego padającego na powierzchnię baterii słonecznych\nbędzie malała, zatem malała będzie również ich moc.\n3. Ponieważ Westa i Ceres poruszają się po orbitach o różnych promieniach, ich względne\npołożenie ulega zmianie. Po opuszczeniu orbity Westy sonda nie może kierować się w tym\nmomencie wzdłuż prostej łączącej obie planety.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\ntabel, wykresów, schematów i rysunków.\nWymagania ogólne\nI. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe 1.10) wykorzystuje zasadę zachowania pędu […] do zjawiska odrzutu;\n1.2) opisuje ruch w różnych układach odniesienia.",
+    "strony": {
+      "wstęp": [
+        33,
+        34
+      ],
+      "polecenie": [
+        34
+      ],
+      "odpowiedź": [
+        362
+      ],
+      "wskazówki i rozwiązania zadań": [
+        227
+      ],
+      "wymagania_2012": [
+        433
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 227 (omówienie)."
+    ]
+  },
+  {
+    "id": "z32.3",
+    "zadanie": 32,
+    "podzadanie": 3,
+    "typ": "zamknięte",
+    "wstęp": "Dawn (ang. dawn = świt) jest bezzałogową sondą kosmiczną wystrzeloną w 2007 r.\nprzez NASA, której celem było dotarcie na orbitę planetoidy Westa, a następnie na orbitę\nplanety karłowatej Ceres.\nSonda wyposażona jest w 2 skrzydła baterii słonecznych. Każde ze skrzydeł ma powierzchnię\n18 m². Baterie słoneczne będą dostarczać w okolicy orbity Ziemi moc 10,3 kW, natomiast\nna orbicie Ceres moc ta zmaleje do 1,4 kW. Baterie słoneczne zasilają energią elektryczną\nzarówno osprzęt sondy, jak również jej 3 silniki jonowe, których wartość ciągu można\nzmieniać od 19 do 91 mN. Każdorazowo używany będzie pojedynczy silnik, a łączny czas\npracy silników jonowych w czasie misji jest zaplanowany na ok. 2000 dni. Materiał pędny\ndla silników jonowych stanowi 425 kg ksenonu. Przy maksymalnym ciągu silnik zużywa\njedynie ok. 3,25 mg ksenonu na sekundę. Sonda zaopatrzona też jest w zestaw 12 silników\nkontroli położenia o ciągu 0,9 N każdy. Materiałem pędnym jest dla nich 45,6 kg hydrazyny.\nPrędkość przesyłania danych na powierzchnię Ziemi wynosi od 10 bitów do 124 kilobitów\nna sekundę. Całkowita masa sondy przy starcie wynosiła 1217,7 kg.\nPierwszym celem była asteroida Westa, do której sonda dotarła 15 lipca 2011 r. Sonda weszła\nna orbitę wokół Westy i przez ponad rok przesyłała zdjęcia oraz inne dane dotyczące budowy\ntej planetoidy. Sonda opuściła już orbitę Westy i obecnie zmierza do planety karłowatej\nCeres (średnica 950 km, ok. 14 razy mniejsza niż średnica Ziemi), gdzie dotrze w 2015 r.\ni „zacumuje” na orbicie wokół Ceres, prowadząc wszechstronne badania tego ciała\nniebieskiego. Ceres krąży wokół Słońca po orbicie o średnim promieniu 2,27 j.a. oraz obraca\nsię wokół własnej osi w czasie 9 godzin i 4 minut.\nNa podstawie: http://pl.wikipedia.org/wiki/Dawn_%28sonda_kosmiczna%29;\nhttp://www.mt.com.pl/kosmiczna-stacja-badawcza-dawn [dostęp: 12.10.2014].",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nPrzyspieszenie sondy wynikające z działania silników jonowych pracujących z maksymalnym\nciągiem będzie",
+    "warianty": [
+      "| Stwierdzenie | | ponieważ | Uzasadnienie | |",
+      "| 1. | stałe, | | A | na sondę nie działają praktycznie siły zewnętrzne. |",
+      "| 2. | coraz większe, | | B | maleje odległość od Słońca. |",
+      "| 3. | coraz mniejsze, | | C | masa sondy zmienia się. |"
+    ],
+    "odpowiedź": "2. C",
+    "wskazówki": "F\nPrzyspieszenie sondy możemy obliczyć ze wzoru: a = .\nm\nPonieważ licznik ułamka jest stały (siła ciągu silników nie ulega zmianie), a mianownik\nmaleje (podczas pracy silników jest zużywane paliwo – ksenon), zatem wartość\nprzyspieszenia będzie rosła.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki do\nWymagania ogólne\nwyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe 1.8) wyjaśnia ruch ciał na podstawie drugiej zasady dynamiki Newtona;\n1.9) stosuje trzecią zasadę dynamiki Newtona do opisu zachowania się ciał.",
+    "strony": {
+      "wstęp": [
+        33,
+        34
+      ],
+      "polecenie": [
+        34
+      ],
+      "odpowiedź": [
+        362
+      ],
+      "wskazówki i rozwiązania zadań": [
+        227,
+        228
+      ],
+      "wymagania_2012": [
+        433
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 227 (omówienie)."
+    ]
+  },
+  {
+    "id": "z32.4",
+    "zadanie": 32,
+    "podzadanie": 4,
+    "typ": "otwarte",
+    "wstęp": "Dawn (ang. dawn = świt) jest bezzałogową sondą kosmiczną wystrzeloną w 2007 r.\nprzez NASA, której celem było dotarcie na orbitę planetoidy Westa, a następnie na orbitę\nplanety karłowatej Ceres.\nSonda wyposażona jest w 2 skrzydła baterii słonecznych. Każde ze skrzydeł ma powierzchnię\n18 m². Baterie słoneczne będą dostarczać w okolicy orbity Ziemi moc 10,3 kW, natomiast\nna orbicie Ceres moc ta zmaleje do 1,4 kW. Baterie słoneczne zasilają energią elektryczną\nzarówno osprzęt sondy, jak również jej 3 silniki jonowe, których wartość ciągu można\nzmieniać od 19 do 91 mN. Każdorazowo używany będzie pojedynczy silnik, a łączny czas\npracy silników jonowych w czasie misji jest zaplanowany na ok. 2000 dni. Materiał pędny\ndla silników jonowych stanowi 425 kg ksenonu. Przy maksymalnym ciągu silnik zużywa\njedynie ok. 3,25 mg ksenonu na sekundę. Sonda zaopatrzona też jest w zestaw 12 silników\nkontroli położenia o ciągu 0,9 N każdy. Materiałem pędnym jest dla nich 45,6 kg hydrazyny.\nPrędkość przesyłania danych na powierzchnię Ziemi wynosi od 10 bitów do 124 kilobitów\nna sekundę. Całkowita masa sondy przy starcie wynosiła 1217,7 kg.\nPierwszym celem była asteroida Westa, do której sonda dotarła 15 lipca 2011 r. Sonda weszła\nna orbitę wokół Westy i przez ponad rok przesyłała zdjęcia oraz inne dane dotyczące budowy\ntej planetoidy. Sonda opuściła już orbitę Westy i obecnie zmierza do planety karłowatej\nCeres (średnica 950 km, ok. 14 razy mniejsza niż średnica Ziemi), gdzie dotrze w 2015 r.\ni „zacumuje” na orbicie wokół Ceres, prowadząc wszechstronne badania tego ciała\nniebieskiego. Ceres krąży wokół Słońca po orbicie o średnim promieniu 2,27 j.a. oraz obraca\nsię wokół własnej osi w czasie 9 godzin i 4 minut.\nNa podstawie: http://pl.wikipedia.org/wiki/Dawn_%28sonda_kosmiczna%29;\nhttp://www.mt.com.pl/kosmiczna-stacja-badawcza-dawn [dostęp: 12.10.2014].",
+    "polecenie": "Oblicz wartość pierwszej prędkości kosmicznej dla Ceres wiedząc, że jej średnia gęstość\n4 3\njest równa 2700 kg/m3. Objętość kuli V = ⋅ π ⋅ R .\n3\nNa podstawie: http://encyklopedia.pwn.pl/haslo/Ceres;3884315.html [dostęp: 12.10.2014].",
+    "warianty": [],
+    "odpowiedź": "m\n= 413\nIv\ns",
+    "wskazówki": "Pierwszą prędkość kosmiczną należy obliczyć ze wzoru vI , gdzie M i R\nto odpowiednio masa i promień planety.\nPonieważ nie jest bezpośrednio podana masa planety Ceres, można ją wyrazić, przyjmując jej\n3 ρ\n4 ⋅π⋅ R ⋅\nkształt za kulisty i korzystając z definicji gęstości, wzorem: M = ρ⋅V = .\n3\nPromień planety można ustalić, korzystając z informacji o średnicy planety (950 km) zawartej\nw tekście wstępnym R = 475 km.\n[znak do sprawdzenia]\nv [znak do sprawdzenia]\nI\n[znak do sprawdzenia]\nm\nIv\ns",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\nWymagania szczegółowe\nP 1.6) posługuje się pojęciem pierwszej prędkości kosmicznej […].",
+    "strony": {
+      "wstęp": [
+        33,
+        34
+      ],
+      "polecenie": [
+        34
+      ],
+      "odpowiedź": [
+        362
+      ],
+      "wskazówki i rozwiązania zadań": [
+        228
+      ],
+      "wymagania_2012": [
+        433
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z32_4.png",
+        "strona": 228,
+        "rola": "wskazówki i rozwiązania zadań"
+      },
+      {
+        "plik": "rysunki/z32_4_2.png",
+        "strona": 228,
+        "rola": "wskazówki i rozwiązania zadań"
+      },
+      {
+        "plik": "rysunki/z32_4_3.png",
+        "strona": 228,
+        "rola": "wskazówki i rozwiązania zadań"
+      },
+      {
+        "plik": "rysunki/z32_4_4.png",
+        "strona": 228,
+        "rola": "wskazówki i rozwiązania zadań"
+      },
+      {
+        "plik": "rysunki/z32_4_5.png",
+        "strona": 228,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 228 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 34 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 362 (odpowiedź).",
+      "Znaki wzoru do sprawdzenia, s. 228 (omówienie)."
+    ]
+  },
+  {
+    "id": "z33.1",
+    "zadanie": 33,
+    "podzadanie": 1,
+    "typ": "rysunek",
+    "wstęp": "„Aby samochód mógł się poruszać, między nawierzchnią jezdni a oponami musi występować\nsiła tarcia zwana w mechanice ruchu pojazdu siłą przyczepności. Siła ta jest siłą napędową\ndla samochodu. Zależna jest ona od współczynnika tarcia µ (współczynnika przyczepności)\nmiędzy oponą a nawierzchnią oraz od siły nacisku N. Maksymalna wartość siły tarcia Tmax,\njak potwierdza doświadczenie, zależna jest od rodzaju stykających się powierzchni i siły\nnacisku. Zależność tę można wyrazić wzorem 0 ≤ T ≤ T = µ⋅ N. […] Z doświadczenia\nmax\nwiemy też, że najtrudniej jest ruszyć ciało z miejsca, a potem siła tarcia jest nieco mniejsza.\nGdy ruszamy z miejsca, współczynnik tarcia jest większy niż wtedy, gdy powierzchnie się już\nprzesuwają względem siebie. W pierwszym przypadku współczynnik tarcia nazywamy\nwspółczynnikiem tarcia statycznego µs, a w drugim współczynnikiem tarcia kinetycznego µk.\nWartości wybranych współczynników przedstawione są w tabeli”.\n| Rodzaj stykających się powierzchni | µs | µk |\n| guma po asfalcie | 0,90 | 0,85 |\n| guma po betonie | 0,65 | 0,50 |\n| guma po lodzie | 0,20 | 0,14 |\nNa podstawie: A. Kuczkowski, Fizyczne podstawy procesów związanych z ruchem samochodu,\n„Fizyka w szkole”, 2013 nr 1, s. 8.",
+    "polecenie": "Na rysunku zaznaczono położenie środka ciężkości samochodu oraz jego odległości\nod przedniej i tylnej osi samochodu.\n140 cm 154 cm\n→ →\nNarysuj wektory: siły ciężkości Q , siły napędowej F , sił reakcji podłoża na nacisk kół\n→ →\nosi przedniej i tylnej R . Przyjmij, że samochód ma przedni napęd i rusza\n1, R2\nbez poślizgu. Zachowaj relacje pomiędzy długościami sił reakcji i siły ciężkości.",
+    "warianty": [],
+    "odpowiedź": "Zobacz rysunek odpowiedzi.",
+    "wskazówki": "Należy narysować tylko te siły, które podano w treści zadania. Siła ciężkości jest przyłożona\nw środku ciężkości zaznaczonym na rysunku, a siły reakcji podłoża działają na opony\nw miejscu ich styku z podłożem. Siła napędowa przyłożona jest do kół przedniej osi. Koła nie\nślizgają się po podłożu, siłą napędową jest siła tarcia statycznego, z jaką podłoże działa\nna przednie koła (patrz tekst). Siły działające w kierunku pionowym powinny się\nrównoważyć, czyli R + R = Q. Wartości sił reakcji R > R , ponieważ przednia oś jest\n1 2 1 2\nbliżej środka ciężkości samochodu (patrz rysunek).",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nG 1.3) podaje przykłady sił i rozpoznaje je w różnych sytuacjach\npraktycznych;\nG 1.4) opisuje zachowanie się ciał na podstawie pierwszej zasady dynamiki\nWymagania szczegółowe Newtona;\n1.9) stosuje trzecią zasadę dynamiki Newtona do opisu zachowania się ciał;\n2.3) oblicza momenty sił;\n2.4) analizuje równowagę brył sztywnych, w przypadku gdy siły leżą\nw jednej płaszczyźnie (równowaga sił i momentów sił).",
+    "strony": {
+      "wstęp": [
+        34,
+        35
+      ],
+      "polecenie": [
+        35
+      ],
+      "odpowiedź": [
+        363
+      ],
+      "wskazówki i rozwiązania zadań": [
+        228
+      ],
+      "wymagania_2012": [
+        433
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z33_1.png",
+        "strona": 35,
+        "rola": "polecenie"
+      },
+      {
+        "plik": "rysunki/z33_1_2.png",
+        "strona": 363,
+        "rola": "odpowiedź"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z33.2",
+    "zadanie": 33,
+    "podzadanie": 2,
+    "typ": "zamknięte",
+    "wstęp": "„Aby samochód mógł się poruszać, między nawierzchnią jezdni a oponami musi występować\nsiła tarcia zwana w mechanice ruchu pojazdu siłą przyczepności. Siła ta jest siłą napędową\ndla samochodu. Zależna jest ona od współczynnika tarcia µ (współczynnika przyczepności)\nmiędzy oponą a nawierzchnią oraz od siły nacisku N. Maksymalna wartość siły tarcia Tmax,\njak potwierdza doświadczenie, zależna jest od rodzaju stykających się powierzchni i siły\nnacisku. Zależność tę można wyrazić wzorem 0 ≤ T ≤ T = µ⋅ N. […] Z doświadczenia\nmax\nwiemy też, że najtrudniej jest ruszyć ciało z miejsca, a potem siła tarcia jest nieco mniejsza.\nGdy ruszamy z miejsca, współczynnik tarcia jest większy niż wtedy, gdy powierzchnie się już\nprzesuwają względem siebie. W pierwszym przypadku współczynnik tarcia nazywamy\nwspółczynnikiem tarcia statycznego µs, a w drugim współczynnikiem tarcia kinetycznego µk.\nWartości wybranych współczynników przedstawione są w tabeli”.\n| Rodzaj stykających się powierzchni | µs | µk |\n| guma po asfalcie | 0,90 | 0,85 |\n| guma po betonie | 0,65 | 0,50 |\n| guma po lodzie | 0,20 | 0,14 |\nNa podstawie: A. Kuczkowski, Fizyczne podstawy procesów związanych z ruchem samochodu,\n„Fizyka w szkole”, 2013 nr 1, s. 8.",
+    "polecenie": "Zaznacz właściwą odpowiedź oraz jej poprawne uzasadnienie.\nPrzyspieszenie, jakie może osiągnąć samochód podczas ruszania na asfalcie, jest\nw porównaniu z ruszaniem na betonie",
+    "warianty": [
+      "| Odpowiedź | | ponieważ | Uzasadnienie | |",
+      "| 1. | mniejsze, | | A | moc silnika jest taka sama. |",
+      "| | | | B | siła tarcia ma mniejszą wartość. |",
+      "| 2. | takie samo, | | | |",
+      "| | | | C | współczynnik tarcia dla asfaltu jest większy. |",
+      "| 3. | większe, | | | |",
+      "| | | | D | jest najmniejsza różnica między tarciem statycznym i kinetycznym. |"
+    ],
+    "odpowiedź": "3. C",
+    "wskazówki": "F\nw\nZgodnie z II zasadą dynamiki a = , gdzie F jest siłą wypadkową. Siłą napędową jest\nw\nm\nsiła tarcia T ≤ T = µ⋅ N (patrz tekst), która może przyjąć większą wartość, gdy samochód\nmax\nrusza na asfalcie, ponieważ dla tej powierzchni współczynnik tarcia jest większy.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\nG 1.7) opisuje zachowanie się ciał na podstawie drugiej zasady dynamiki\nNewtona;\nG 1.8) stosuje do obliczeń związek między masą ciała, przyspieszeniem\nWymagania szczegółowe\ni siłą;\n1.8) wyjaśnia ruch ciał na podstawie drugiej zasady dynamiki Newtona;\n1.12) posługuje się pojęciem siły tarcia do wyjaśniania ruchu ciał;\n8.6) odczytuje dane z tabeli i zapisuje dane w formie tabeli.",
+    "strony": {
+      "wstęp": [
+        34,
+        35
+      ],
+      "polecenie": [
+        35
+      ],
+      "odpowiedź": [
+        363
+      ],
+      "wskazówki i rozwiązania zadań": [
+        228
+      ],
+      "wymagania_2012": [
+        434
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 228 (omówienie)."
+    ]
+  },
+  {
+    "id": "z33.3",
+    "zadanie": 33,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "„Aby samochód mógł się poruszać, między nawierzchnią jezdni a oponami musi występować\nsiła tarcia zwana w mechanice ruchu pojazdu siłą przyczepności. Siła ta jest siłą napędową\ndla samochodu. Zależna jest ona od współczynnika tarcia µ (współczynnika przyczepności)\nmiędzy oponą a nawierzchnią oraz od siły nacisku N. Maksymalna wartość siły tarcia Tmax,\njak potwierdza doświadczenie, zależna jest od rodzaju stykających się powierzchni i siły\nnacisku. Zależność tę można wyrazić wzorem 0 ≤ T ≤ T = µ⋅ N. […] Z doświadczenia\nmax\nwiemy też, że najtrudniej jest ruszyć ciało z miejsca, a potem siła tarcia jest nieco mniejsza.\nGdy ruszamy z miejsca, współczynnik tarcia jest większy niż wtedy, gdy powierzchnie się już\nprzesuwają względem siebie. W pierwszym przypadku współczynnik tarcia nazywamy\nwspółczynnikiem tarcia statycznego µs, a w drugim współczynnikiem tarcia kinetycznego µk.\nWartości wybranych współczynników przedstawione są w tabeli”.\n| Rodzaj stykających się powierzchni | µs | µk |\n| guma po asfalcie | 0,90 | 0,85 |\n| guma po betonie | 0,65 | 0,50 |\n| guma po lodzie | 0,20 | 0,14 |\nNa podstawie: A. Kuczkowski, Fizyczne podstawy procesów związanych z ruchem samochodu,\n„Fizyka w szkole”, 2013 nr 1, s. 8.",
+    "polecenie": "Oblicz wartość siły reakcji podłoża na nacisk przedniej osi spoczywającego samochodu,\nktórego ciężar jest równy 12000 N.",
+    "warianty": [],
+    "odpowiedź": "R 6286 N\n1 ≈",
+    "wskazówki": "Należy zastosować I zasadę dynamiki Newtona, ponieważ samochód pozostaje w spoczynku.\n→ → →\nSiły R , R , Q działające na samochód oraz momenty tych sił muszą się równoważyć.\n1 2\nMomenty sił można określić względem dowolnego punktu, jednak prosty układ równań\notrzymamy wtedy, gdy będzie to punkt przyłożenia jednej z sił, np. siły ciężkości.\nR ⋅ l = R ⋅ l\n1 1 2 2\nR + R = Q\n1 2\nRozwiązując układ równań, otrzymujemy R 6286 N i R 5714 N.\n1 ≈ 2 ≈",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\n2.3) oblicza momenty sił;\nWymagania szczegółowe\n12.3) przeprowadza złożone obliczenia liczbowe, posługując się\nkalkulatorem.",
+    "strony": {
+      "wstęp": [
+        34,
+        35
+      ],
+      "polecenie": [
+        35
+      ],
+      "odpowiedź": [
+        363
+      ],
+      "wskazówki i rozwiązania zadań": [
+        228
+      ],
+      "wymagania_2012": [
+        434
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z33.4",
+    "zadanie": 33,
+    "podzadanie": 4,
+    "typ": "P-F",
+    "wstęp": "„Aby samochód mógł się poruszać, między nawierzchnią jezdni a oponami musi występować\nsiła tarcia zwana w mechanice ruchu pojazdu siłą przyczepności. Siła ta jest siłą napędową\ndla samochodu. Zależna jest ona od współczynnika tarcia µ (współczynnika przyczepności)\nmiędzy oponą a nawierzchnią oraz od siły nacisku N. Maksymalna wartość siły tarcia Tmax,\njak potwierdza doświadczenie, zależna jest od rodzaju stykających się powierzchni i siły\nnacisku. Zależność tę można wyrazić wzorem 0 ≤ T ≤ T = µ⋅ N. […] Z doświadczenia\nmax\nwiemy też, że najtrudniej jest ruszyć ciało z miejsca, a potem siła tarcia jest nieco mniejsza.\nGdy ruszamy z miejsca, współczynnik tarcia jest większy niż wtedy, gdy powierzchnie się już\nprzesuwają względem siebie. W pierwszym przypadku współczynnik tarcia nazywamy\nwspółczynnikiem tarcia statycznego µs, a w drugim współczynnikiem tarcia kinetycznego µk.\nWartości wybranych współczynników przedstawione są w tabeli”.\n| Rodzaj stykających się powierzchni | µs | µk |\n| guma po asfalcie | 0,90 | 0,85 |\n| guma po betonie | 0,65 | 0,50 |\n| guma po lodzie | 0,20 | 0,14 |\nNa podstawie: A. Kuczkowski, Fizyczne podstawy procesów związanych z ruchem samochodu,\n„Fizyka w szkole”, 2013 nr 1, s. 8.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Przesiadka pasażera z przedniego na tylne siedzenie ma wpływ na maksymalne przyspieszenie samochodu.",
+      "2. Włączenie napędu na 4 koła pozwoli uzyskać większe przyspieszenie samochodu.",
+      "3. Hamowanie samochodu z zablokowanymi kołami jest skuteczniejsze niż wtedy, gdy koła się obracają."
+    ],
+    "odpowiedź": "1. P\n2. P\n3. F",
+    "wskazówki": "1. Przyspieszenie zależy od siły napędowej, którą jest siła tarcia. Siła tarcia działająca na koła\nprzedniej osi zależy od siły nacisku kół na podłoże. Pasażer siedzący z przodu zwiększa ten\nnacisk, a po przesiadce na tylne siedzenie zmaleje siła tarcia, czyli siła napędowa,\nco zmniejszy maksymalne przyspieszenie samochodu.\n2. Po włączeniu napędu na 4 koła siła napędowa wzrośnie. Zgodnie z II zasadą dynamiki\nwzrośnie też maksymalne przyspieszenie samochodu.\n3. Gdy koła zostaną zablokowane i nie będą się obracać, lecz ślizgać po powierzchni, to tarcie\nstatyczne zmieni się w tarcie kinetyczne, dla którego współczynnik tarcia jest mniejszy.\nMniejsza siła hamująca zmniejszy skuteczność hamowania.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\n1.8) wyjaśnia ruch ciał na podstawie drugiej zasady dynamiki Newtona;\nWymagania szczegółowe\n1.12) posługuje się pojęciem siły tarcia do wyjaśniania ruchu ciał;\nG 1.12) opisuje wpływ oporów ruchu na poruszające się ciała.",
+    "strony": {
+      "wstęp": [
+        34,
+        35
+      ],
+      "polecenie": [
+        36
+      ],
+      "odpowiedź": [
+        363
+      ],
+      "wskazówki i rozwiązania zadań": [
+        229
+      ],
+      "wymagania_2012": [
+        434
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  }
+]

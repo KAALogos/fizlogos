@@ -1,4 +1,4 @@
-# Tematy portalu fizLOGOS (stan 13.12.2026)
+# Tematy portalu fizLOGOS (stan 13.12.2026, po Partii 1)
 
 Kolumny: dział (slug) | kod tematu | tytuł | opis
 
@@ -40,6 +40,8 @@ Kolumny: dział (slug) | kod tematu | tytuł | opis
 - P1 | Prawa Kirchhoffa i opór zastępczy | Węzły, oczka i łączenie oporników
 - P2 | Siła elektromotoryczna i opór wewnętrzny | Charakterystyka źródła, moc i pomiar
 - P3 | Półprzewodniki i dioda | Opór półprzewodnika i prostowanie prądu
+- P4 | Opór przewodnika | Opór właściwy, wymiary i temperatura
+- P5 | Pomiary elektryczne | Mierniki, charakterystyki i niepewność
 
 ## metody
 - W01 | Wielkości, jednostki i wykresy | Analiza ruchu z odczytów
@@ -65,6 +67,7 @@ Kolumny: dział (slug) | kod tematu | tytuł | opis
 - FJ02 | Nuklidy, rozpady i energia wiązania | Od zapisu nuklidu do energii
 - FJ03 | Promieniotwórczość i datowanie | Tło pomiarowe i wiek próbki
 - FJ04 | Rozszczepienie, synteza i energia gwiazd | Bilans mocy i porównanie źródeł
+- FJ05 | Promieniowanie jonizujące | Przenikliwość, dawki i zastosowania
 
 ## prad
 - P4 | Opór przewodnika | Opór właściwy, wymiary i temperatura
