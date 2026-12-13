@@ -14,6 +14,12 @@ Na wykresie y(x) nachylenie siecznej wynosi Δy/Δx, ze znakiem i jednostką. Dl
 
 **Przykład.** Położenie wzrosło z 2 m do 14 m między 1 s a 5 s. Zmiana położenia to 12 m, więc średnia prędkość wzdłuż osi wynosi 3 m/s. Przesunięcie początku skali położenia zmieni wartości obu odczytów, ale ich różnica pozostanie taka sama.
 
+:::rysunek w01-ruch-z-danych
+Ten sam ruch przedstawiony na wykresie, w tabeli i na osi położenia. Od 1 s do 5 s ciało jedzie od 2 m do 14 m, z prędkością +3 m/s. Od 5 s do 9 s cofa się do położenia 6 m, z prędkością −2 m/s. Cała droga wynosi 12 m + 8 m = 20 m, a przemieszczenie wynosi +4 m.
+:::
+
+W całym przedziale 1–9 s średnia szybkość wynosi 20 m/8 s = 2,5 m/s, a średnia prędkość wzdłuż osi to (6 m − 2 m)/8 s = +0,5 m/s. Po zmianie zwrotu droga nadal rośnie, a dodatnie przemieszczenie liczone od punktu startu zaczyna maleć.
+
 :::pytanie
 Wykres F(x) ma nachylenie 40 N/m i przechodzi przez początek układu. Ile wynosi siła dla x = 25 cm?
 Odpowiedź: 40 N/m·0,25 m = 10 N. Prostą opisuje proporcjonalność, ponieważ jej wyraz wolny jest zerowy.
@@ -32,6 +38,12 @@ Na wykresie opisz obie osie nazwą lub symbolem wielkości i jednostką. Dobierz
 ### Niepewność oraz porównanie wyniku z modelem
 
 Podaj sposób ustalenia niepewności, na przykład z działki przyrządu lub zgodnie z opisem producenta. Jeżeli w zadaniu przyjęto metodę skrajnych odczytów, przybliżony środek przedziału wynosi (x_max + x_min)/2, a połowa rozstępu wynosi (x_max − x_min)/2. Średnią arytmetyczną liczysz, dzieląc sumę odczytów przez ich liczbę. Na przykład (10,2 s + 10,4 s + 10,3 s)/3 = 10,3 s. Niepewność średniej oszacuj zgodnie z metodą podaną w zadaniu. Niepewność względna to u(x)/|x|, a procentowa to ten iloraz pomnożony przez 100%.
+
+:::rysunek w02-pomiar-sprezyny
+Pomiar wydłużenia sprężyny z odczytu położenia przed obciążeniem i po obciążeniu. Na wykresie cztery przykładowe punkty mają pionowe kreski niepewności ±0,10 cm. Prosta modelu przechodzi przez zero i ma nachylenie 2,00 cm/N. Przy każdym obciążeniu wartość modelowa mieści się w przedziale wyznaczonym przez kreskę.
+:::
+
+Dla 1,00 N odczytano na tej planszy 1,93 cm. Przedział od 1,83 cm do 2,03 cm obejmuje 2,00 cm przewidywane przez model. W tym przykładzie niepewność oznaczono tylko dla wydłużenia, a niepewność siły pominięto.
 
 **Przykład.** Wynik L = (1,24 ± 0,03) m daje przedział od 1,21 m do 1,27 m. Wartość modelowa 1,26 m mieści się w tym przedziale. W tym porównaniu wynik jest zgodny z modelem w granicach przyjętej niepewności. Takie porównanie nie rozstrzyga, czy inne modele też pasują.
 
@@ -133,6 +145,10 @@ Powierzchnia falowa łączy punkty w tej samej fazie. Na wodzie widoczne linie g
 
 W dźwięku prędkości mierz względem ośrodka. Dla radialnego zbliżania i nieruchomego obserwatora f' = f·v/(v − v_s). Przemieszczający się obserwator przy nieruchomym źródle spotyka grzbiety częściej, więc f' = f(v + v_o)/v przy zbliżaniu. Przy oddalaniu zmień odpowiedni znak. Te wzory klasyczne przyjmują stałą prędkość fali względem ośrodka oraz ruch wzdłuż linii źródło–odbiorca.
 
+:::rysunek fo01-doppler
+Czoła fal emitowanych co okres T przez źródło w spoczynku i przez źródło biegnące w prawo. Każdy okrąg ma środek tam, gdzie źródło znajdowało się w chwili emisji. W przykładzie źródło pokonuje w jednym okresie jedną trzecią drogi przebytej przez falę. Odstęp przed źródłem wynosi 2/3 długości fali dla źródła w spoczynku, a za źródłem 4/3. Nieruchomy odbiornik przed źródłem rejestruje w tym modelu dwukrotnie wyższą częstotliwość niż odbiornik z tyłu.
+:::
+
 Dla światła w próżni stosuj względną prędkość źródła i obserwatora. Przy oddalaniu z prędkością radialną u znacznie mniejszą od c przybliżony względny wzrost długości fali wynosi Δλ/λ ≈ u/c. Np. przesunięcie linii o 0,40 nm ku czerwieni przy λ = 400 nm odpowiada u ≈ 0,001c. Dopplerowski pomiar prędkości gwiazd odróżnia się od interpretacji przesunięcia kosmologicznego dalekich galaktyk.
 
 **Przykład.** Źródło 600 Hz jedzie w stronę nieruchomego mikrofonu z 20 m/s. Dla dźwięku o prędkości 340 m/s mikrofon odbierze 600·340/320 Hz ≈ 638 Hz. Przy tej samej prędkości oddalania byłoby 600·340/360 Hz ≈ 567 Hz.
@@ -154,6 +170,10 @@ Całkowite wewnętrzne odbicie występuje dla przejścia od większego n do mnie
 
 W pryzmacie współczynnik załamania zależy od długości fali. W zakresie normalnej dyspersji typowego szkła fiolet odchyla się bardziej niż czerwień. Fala świetlna jest poprzeczna. Kierunek polaryzacji liniowej określa kierunek drgań E. Idealny polaryzator przepuszcza połowę natężenia światła niespolaryzowanego. Po tym pierwszym polaryzatorze analizator pod kątem θ przepuszcza I = I₁ cos²θ. Odbite światło może być częściowo spolaryzowane.
 
+:::rysunek fo02-zalamanie
+Załamanie na granicy szkła i powietrza, prowadzenie światła w rdzeniu i działanie polaryzatorów. Promień ze szkła o n = 1,50 przy padaniu pod kątem 30° wychodzi do powietrza pod kątem 48,6° od normalnej. Przy kącie granicznym 41,8° promień załamany biegnie wzdłuż granicy. W pokazanym światłowodzie kąt padania na granicę rdzenia i płaszcza wynosi 78°, co przekracza tamtejszy kąt graniczny około 76,6°. Dla dwóch idealnych polaryzatorów osie równoległe przepuszczają całe I₁ spod pierwszego polaryzatora, a osie prostopadłe dają I = 0.
+:::
+
 Tęcza główna powstaje, gdy światło słoneczne załamuje się przy wejściu do kropli, odbija wewnątrz i ponownie załamuje przy wyjściu. Dyspersja rozdziela barwy. Błękit nieba wynika z silniejszego rozpraszania krótszych fal w atmosferze, a przy długiej drodze przez powietrze bezpośrednio obserwowane Słońce czerwienieje. Rozpraszanie można uwidocznić, kierując białą wiązkę przez wodę z niewielką ilością mleka i porównując barwę wiązki z boku oraz za naczyniem. To model poglądowy, ponieważ cząstki zawiesiny różnią się od cząsteczek powietrza.
 
 **Próby optyczne.** W bryle z półkolistym przekrojem poprowadź wiązkę przez środek krzywizny, aby na krzywiźnie kąt padania był zerowy. Na płaskiej powierzchni wyznacz wtedy kąt graniczny, obserwując zanik promienia załamanego. Rozszczepienie obserwuj, kierując światło białe przez pryzmat na ekran. Polaryzację możesz wykazać przez obrót dwóch polaryzatorów względem siebie i zapis zmian jasności. Wiązkę lasera kieruj na ekran z dala od oczu.
@@ -174,6 +194,10 @@ W cienkiej warstwie porównujesz także zmiany fazy przy odbiciu. Przy padaniu p
 ### Dwie szczeliny, siatka i pomiar długości fali
 
 Dla padania prostopadłego główne maksima siatki spełniają d sin θ = mλ. d to okres siatki. Jeżeli podano 500 rys/mm, d = (1/500) mm = 2 μm. Dopuszczalne rzędy spełniają |mλ/d| ≤ 1. Na płaskim ekranie oddalonym o L punkt w odległości y od osi odpowiada tan θ = y/L. Dla małych kątów sin θ ≈ tan θ. Przy dużych kątach użyj sin θ = y/√(L² + y²).
+
+:::rysunek fo03-interferencja
+Interferencja za dwiema szczelinami i rzędy siatki dyfrakcyjnej. Drogi r₁ i r₂ zbiegają się na ekranie w punkcie P, gdzie w przykładzie Δr = λ. Jasny prążek w P odpowiada maksimum wykresu natężenia. Profil dwóch wąskich szczelin pokazuje przybliżenie dla małych kątów z pominięciem obwiedni. Przy λ/d = 0,40 siatka daje maksima rzędów 0, ±1 i ±2. Rząd trzeci dawałby wartość |sin θ| = 1,20.
+:::
 
 **Porównanie doświadczeń.** Jedna szczelina daje widoczne ugięcie, a bieg prążków dla dwóch szczelin wynika z różnicy dróg oraz obwiedni pojedynczej szczeliny. Przy siatce ustaw wiązkę prostopadle i mierz równorzędne maksima po obu stronach osi, aby ograniczyć błąd ustalenia środka. Laser daje wiązkę o dużej spójności i małym rozrzucie długości fal. Przy świetle białym boczne rzędy rozdzielają się na barwy.
 
@@ -223,6 +247,10 @@ W atomie wodoru E_n = −13,6 eV/n² przy zerze energii odpowiadającym progowi 
 
 Serie widmowe wodoru grupuje poziom końcowy emisji: Lymana n = 1, Balmera n = 2, Paschena n = 3. **Przykład.** Przejście 3 → 2 daje ΔE = 13,6(1/4 − 1/9) eV ≈ 1,89 eV, a λ ≈ 656 nm. Przy użyciu spektroskopu można odróżnić jasne linie rozrzedzonego gazu od widma ciągłego rozgrzanego ciała. Gdy światło ciągłe przejdzie przez chłodniejszy gaz, ciemne linie pojawiają się przy długościach fal pochłanianych przez gaz.
 
+:::rysunek fa01-widmo-wodoru
+Poziomy wodoru od −4 eV do progu jonizacji i trzy linie serii Balmera. Strzałki łączą poziomy 3, 4 i 5 z poziomem 2. Odpowiadają im linie około 656 nm, 486 nm i 434 nm, zaznaczone na wspólnej skali długości fal. Największemu spadkowi energii w tym zestawie odpowiada najkrótsza fala, dla przejścia 5 → 2.
+:::
+
 :::pytanie
 Ile energii potrzeba co najmniej, aby zjonizować atom wodoru znajdujący się na poziomie n = 2, pomijając odrzut?
 Odpowiedź: 0 − (−13,6/4) eV = 3,4 eV.
@@ -241,6 +269,12 @@ Przy napięciu hamowania o wartości U_h fotoprąd zanika, gdy eU_h = E_k,max. N
 Dyfrakcja i interferencja ujawniają falowe własności promieniowania, a fotoefekt ujawnia kwantowanie przekazywanej energii. Również cząstce materialnej o pędzie p przypisuje się długość λ = h/p. Dla wolnego elektronu przyspieszonego od spoczynku napięciem o wartości U mamy eU = p²/(2m_e), więc λ = h/√(2m_e eU). Przy prędkościach relatywistycznych nadal obowiązuje λ = h/p, z pędem relatywistycznym.
 
 **Przykład.** Pomijając efekty relatywistyczne, podwyższenie napięcia przyspieszającego elektrony z 100 V do 400 V podwaja ich pęd i zmniejsza ich długość fali dwukrotnie. Dyfrakcja wiązki elektronów na krysztale pozwala tę zmianę obserwować.
+
+:::rysunek fa02-fotoefekt
+Fotoemisja z katody, wykres energii kinetycznej od częstotliwości i model trafień elektronów w doświadczeniu interferencyjnym. Na wykresie dla pracy wyjścia 2,20 eV częstotliwość progowa wynosi około 5,32·10^{14} Hz. Powyżej progu wykres jest prostą o nachyleniu h. Na ekranie w modelu interferencji każde trafienie jest punktem, a punkty gromadzą się w pasach odpowiadających maksimom.
+:::
+
+**Odczyt wykresu.** Dla f = 8,0·10^{14} Hz energia fotonu wynosi około 3,31 eV. Po odjęciu pracy wyjścia 2,20 eV otrzymujemy E_k,max ≈ 1,11 eV. Wartość napięcia hamowania wynosi zatem około 1,11 V.
 
 :::pytanie
 Metal ma pracę wyjścia 2,2 eV. Oświetlasz go światłem złożonym z fotonów 3,1 eV. Jakie jest napięcie hamowania?
