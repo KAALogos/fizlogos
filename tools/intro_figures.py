@@ -1,4 +1,5 @@
 """Rysuje schematy SVG do wstępów i lekcji o pracy (src/figures/*.svg)."""
+import base64
 import math
 import re
 import random
@@ -864,6 +865,317 @@ def f_photoelectric():
     return course_figure_svg("fa02", 721, "Fotoefekt zewnętrzny i interferencja elektronów", body)
 
 
+def f_light_clock():
+    def sub(v):
+        return f'<tspan baseline-shift="sub" font-size="72%">{v}</tspan>'
+
+    def sup(v):
+        return f'<tspan baseline-shift="super" font-size="72%">{v}</tspan>'
+
+    def clock_housing(cx, y_top, y_bot, half_w=27, active=True):
+        glass = "#F3EFE6" if active else "#F8F6F0"
+        wall_col = METAL if active else GRID
+        mirror_col = INK if active else "#6E685E"
+        return [
+            rect(cx - half_w + 4, y_top, 2 * half_w - 8, y_bot - y_top, glass, wall_col, 1.0, 0),
+            rect(cx - half_w, y_top - 7, 2 * half_w, 7, "url(#clock-mirror)", mirror_col, 1.2, 1),
+            rect(cx - half_w, y_bot, 2 * half_w, 7, "url(#clock-mirror)", mirror_col, 1.2, 1),
+        ]
+
+    def badge(cx, cy, label, fill=ACC):
+        return (
+            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="8.5" fill="{fill}" stroke="{PAPER}" stroke-width="1.4"/>'
+            + text(cx, cy + 4.2, label, "middle", 9.8, PAPER, weight="bold")
+        )
+
+    y_top, y_bot = 104, 188
+    h = y_bot - y_top  # 84 px
+    beta = 0.8
+    gamma = 1.0 / math.sqrt(1.0 - beta ** 2)  # 5/3
+    drift = h * beta * gamma  # 112.0 px
+
+    body = [
+        '<defs>'
+        '<linearGradient id="clock-mirror" x1="0%" y1="0%" x2="0%" y2="100%">'
+        '<stop offset="0%" stop-color="#D7DFE4"/><stop offset="50%" stop-color="#FCFBF8"/><stop offset="100%" stop-color="#9FB1BE"/>'
+        '</linearGradient>'
+        '<radialGradient id="photon-glow" cx="50%" cy="50%" r="50%">'
+        '<stop offset="0%" stop-color="#B83B24" stop-opacity="0.45"/><stop offset="100%" stop-color="#B83B24" stop-opacity="0"/>'
+        '</radialGradient>'
+        '</defs>',
+        rect(12, 12, 586, 344, PAPER, GRID, 1, 4),
+        text(28, 40, "A. Zegar świetlny · te same trzy zdarzenia", "start", 17.5, weight="bold"),
+        text(99, 67, "Układ zegara (v = 0)", size=12.5, c=ACC, weight="bold"),
+        text(388, 67, "Układ obserwatora (v = 0,8c)", size=12.5, c=HEAT, weight="bold"),
+        line(186, 54, 186, 310, GRID, 1.1),
+    ]
+
+    # Lewy zegar (spoczynek)
+    cx0 = 102
+    body += clock_housing(cx0, y_top, y_bot, half_w=29, active=True)
+    body += [
+        line(cx0 - 44, y_top, cx0 - 44, y_bot, INK, 1.3),
+        line(cx0 - 49, y_top, cx0 - 39, y_top, INK, 1.3),
+        line(cx0 - 49, y_bot, cx0 - 39, y_bot, INK, 1.3),
+        text(cx0 - 54, (y_top + y_bot) / 2 + 5, "h", "end", 13, italic=True),
+        line(cx0 - 8, y_bot - 6, cx0 - 8, y_top + 8, HEAT, 2.5, arrow=True),
+        line(cx0 + 8, y_top + 6, cx0 + 8, y_bot - 8, HEAT, 2.5, arrow=True),
+        badge(cx0 - 11, y_bot, "1"),
+        badge(cx0, y_top, "2"),
+        badge(cx0 + 11, y_bot, "3"),
+        text(cx0, 248, "droga = 2h", size=12),
+        text(cx0, 270, "Δτ = 2h / c", size=12),
+        text(cx0, 293, "przykład: 6,0 μs", size=12, c=ACC, weight="bold"),
+    ]
+
+    # Prawy zegar (ruch v = 0,8c) w trzech chwilach
+    x1, x2, x3 = 256, 256 + drift, 256 + 2 * drift  # 256, 368, 480
+    for idx, (cx, tlabel, active) in enumerate((
+        (x1, "t = 0", False),
+        (x2, "t = Δt/2", True),
+        (x3, "t = Δt", False),
+    )):
+        body += clock_housing(cx, y_top, y_bot, half_w=27, active=active)
+        body.append(text(cx, 88, tlabel, size=11.5, c=INK if active else "#5E5950", weight="bold" if active else ""))
+
+    # Trójkąt prostokątny geometrii + wektor ruchu
+    body += [
+        line(x2, y_top, x2, y_bot, "#6E685E", 1.4, dash="4 3"),
+        f'<polyline points="{x2 - 9:.1f},{y_bot:.1f} {x2 - 9:.1f},{y_bot - 9:.1f} {x2:.1f},{y_bot - 9:.1f}" fill="none" stroke="#6E685E" stroke-width="1.2"/>',
+        text(x2 + 8, (y_top + y_bot) / 2 + 5, "h", "start", 12.5, "#6E685E", italic=True),
+        line(x1, y_bot + 19, x2, y_bot + 19, ACC, 1.5, arrow=True),
+        line(x1, y_bot + 14, x1, y_bot + 24, ACC, 1.3),
+        text((x1 + x2) / 2 - 4, y_bot + 36, "v·Δt/2 = (4/3)h", size=11.2, c=ACC),
+        line(x2 + 16, y_bot + 19, x3 - 8, y_bot + 19, HEAT, 2.0, arrow=True),
+        text((x2 + 16 + x3 - 8) / 2, y_bot + 36, "ruch (v = 0,8c)", size=11.2, c=HEAT),
+    ]
+
+    # Droga impulsu i groty w połowie obu ramion
+    mx1, my1 = (x1 + x2) / 2, (y_bot + y_top) / 2
+    mx2, my2 = (x2 + x3) / 2, (y_top + y_bot) / 2
+    body += [
+        line(x1, y_bot, x2, y_top, HEAT, 2.8),
+        line(x2, y_top, x3, y_bot, HEAT, 2.8),
+        line(x1 + (x2 - x1) * 0.42, y_bot + (y_top - y_bot) * 0.42,
+             x1 + (x2 - x1) * 0.56, y_bot + (y_top - y_bot) * 0.56, HEAT, 2.6, arrow=True),
+        line(x2 + (x3 - x2) * 0.42, y_top + (y_bot - y_top) * 0.42,
+             x2 + (x3 - x2) * 0.56, y_top + (y_bot - y_top) * 0.56, HEAT, 2.6, arrow=True),
+        f'<circle cx="{x2:.1f}" cy="{y_top:.1f}" r="15" fill="url(#photon-glow)"/>',
+        f'<g transform="rotate(-36.9 {mx1 - 12:.1f} {my1 - 11:.1f})">'
+        + text(mx1 - 12, my1 - 11, "c·Δt/2 = (5/3)h", size=11.2, c=HEAT, weight="bold")
+        + "</g>",
+        badge(x1, y_bot, "1"),
+        badge(x2, y_top, "2"),
+        badge(x3, y_bot, "3"),
+        text(x2, 248, "droga = (10/3)h ≈ 3,33h", size=12),
+        text(x2, 270, "Δt = γΔτ = (5/3)Δτ", size=12),
+        text(x2, 293, "przykład: 10,0 μs", size=12, c=HEAT, weight="bold"),
+        line(28, 312, 582, 312, GRID, 1),
+        badge(132, 333, "1"),
+        text(147, 338, "emisja impulsu", "start", 11.5),
+        badge(282, 333, "2"),
+        text(297, 338, "odbicie od górnego lustra", "start", 11.5),
+        badge(478, 333, "3"),
+        text(493, 338, "powrót", "start", 11.5),
+    ]
+
+    # Panel B: Bilans energii elektronu przy v = 0,8c (gamma = 5/3 -> 3/5 i 2/5)
+    rest = 511.0
+    total = rest * gamma
+    kinetic = total - rest
+    bar_x, bar_w, bar_y, bar_h = 56, 498, 452, 42
+    rest_w = bar_w / gamma  # dokładnie 3/5 = 298.8 px
+    kin_w = bar_w - rest_w  # dokładnie 2/5 = 199.2 px
+
+    body += [
+        rect(12, 368, 586, 214, PAPER, GRID, 1, 4),
+        text(28, 396, "B. Bilans energii elektronu przy v = 0,8c (γ = 5/3)", "start", 17.5, weight="bold"),
+        # Klamra całkowita u góry
+        f'<path d="M{bar_x} {bar_y - 10}V{bar_y - 16}H{bar_x + bar_w}V{bar_y - 10}" fill="none" stroke="{INK}" stroke-width="1.3"/>',
+        text(bar_x + bar_w / 2, bar_y - 23, f"E = γmc² = (5/3)mc² ≈ {total:.0f} keV", size=12.5, weight="bold"),
+        # Pasek w dokładnej proporcji 3:2
+        rect(bar_x, bar_y, rest_w, bar_h, "#E2ECF2", ACC, 1.5),
+        rect(bar_x + rest_w, bar_y, kin_w, bar_h, "#F7DCD4", HEAT, 1.5),
+        text(bar_x + rest_w / 2, bar_y + 26, f"E₀ = mc² = {rest:.0f} keV", size=12.5, c=ACC, weight="bold"),
+        text(bar_x + rest_w + kin_w / 2, bar_y + 26, f"E{sub('k')} ≈ {kinetic:.0f} keV", size=12.5, c=HEAT, weight="bold"),
+        # Podziałka keV
+        line(bar_x, bar_y + bar_h + 6, bar_x, bar_y + bar_h + 12, INK, 1.2),
+        text(bar_x, bar_y + bar_h + 25, "0", size=11),
+        line(bar_x + rest_w, bar_y + bar_h + 6, bar_x + rest_w, bar_y + bar_h + 12, INK, 1.2),
+        text(bar_x + rest_w, bar_y + bar_h + 25, "511 keV", size=11),
+        line(bar_x + bar_w, bar_y + bar_h + 6, bar_x + bar_w, bar_y + bar_h + 12, INK, 1.2),
+        text(bar_x + bar_w, bar_y + bar_h + 25, "852 keV", "end", 11),
+        text(305, 558, f"W spoczynku (v = 0): E = E₀ = mc².   Tworzenie pary e{sup('−')}e{sup('+')}: 2m{sub('e')}c² = 1,022 MeV.", size=11.5),
+    ]
+    return course_figure_svg("fj01", 594, "Zegar świetlny dla v = 0,8c i bilans energii elektronu", body)
+
+
+def f_nuclear_energy():
+    def sub(v):
+        return f'<tspan baseline-shift="sub" font-size="72%">{v}</tspan>'
+
+    def sup(v):
+        return f'<tspan baseline-shift="super" font-size="72%">{v}</tspan>'
+
+    def nucleon(cx, cy, r, kind):
+        grad = "proton" if kind == "p" else "neutron"
+        stroke = "#6D1E10" if kind == "p" else "#103147"
+        return f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="url(#{grad})" stroke="{stroke}" stroke-width="0.7"/>'
+
+    def cluster(cx, cy, count, r_ball, seed, proton_ratio=0.4):
+        rng = random.Random(seed)
+        pts = [(0.0, 0.0)]
+        ring = 1
+        while len(pts) < count:
+            rad = ring * r_ball * 1.38
+            n_ring = max(6, int(round(2 * math.pi * rad / (r_ball * 1.45))))
+            phase = rng.uniform(0, 2 * math.pi)
+            for k in range(n_ring):
+                if len(pts) >= count:
+                    break
+                ang = phase + 2 * math.pi * k / n_ring + rng.uniform(-0.12, 0.12)
+                pts.append((rad * math.cos(ang), rad * math.sin(ang)))
+            ring += 1
+        kinds = ["p" if i < round(count * proton_ratio) else "n" for i in range(len(pts))]
+        rng.shuffle(kinds)
+        order = sorted(zip(pts, kinds), key=lambda item: math.hypot(item[0][0], item[0][1]), reverse=True)
+        out = []
+        for (dx, dy), kind in order:
+            out.append(nucleon(cx + dx, cy + dy, r_ball, kind))
+        return out
+
+    def starburst(cx, cy, r_out=22, r_in=10, spikes=10):
+        pts = []
+        for i in range(spikes * 2):
+            r = r_out if i % 2 == 0 else r_in
+            ang = i * math.pi / spikes - math.pi / 2
+            pts.append(f"{cx + r * math.cos(ang):.1f},{cy + r * math.sin(ang):.1f}")
+        return f'<polygon points="{" ".join(pts)}" fill="url(#energy-glow)" stroke="{HEAT}" stroke-width="1.2"/>'
+
+    def medallion(cx, cy, r, img_b64, ring_color, cid):
+        return [
+            f'<clipPath id="{cid}"><circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}"/></clipPath>',
+            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r + 2.5:.1f}" fill="#0E1525" stroke="{ring_color}" stroke-width="2.2"/>',
+            f'<image href="data:image/webp;base64,{img_b64}" x="{cx - r:.1f}" y="{cy - r:.1f}" '
+            f'width="{2 * r:.1f}" height="{2 * r:.1f}" clip-path="url(#{cid})" preserveAspectRatio="xMidYMid slice"/>',
+        ]
+
+    assets_dir = Path(__file__).resolve().parent / "assets" / "fj04"
+    imgs = {
+        name: base64.b64encode((assets_dir / f"{name}.webp").read_bytes()).decode("ascii")
+        for name in ("sun", "red_giant", "white_dwarf", "massive_star", "supernova", "neutron_star", "black_hole")
+    }
+
+    body = [
+        '<defs>'
+        '<radialGradient id="proton" cx="32%" cy="28%" r="70%">'
+        '<stop offset="0%" stop-color="#F29B82"/><stop offset="48%" stop-color="#B83B24"/><stop offset="100%" stop-color="#6B1B0D"/>'
+        '</radialGradient>'
+        '<radialGradient id="neutron" cx="32%" cy="28%" r="70%">'
+        '<stop offset="0%" stop-color="#87B5D1"/><stop offset="48%" stop-color="#1B4D6E"/><stop offset="100%" stop-color="#0C2638"/>'
+        '</radialGradient>'
+        '<radialGradient id="energy-glow" cx="50%" cy="50%" r="55%">'
+        '<stop offset="0%" stop-color="#FFF9DC"/><stop offset="60%" stop-color="#F2B84B"/><stop offset="100%" stop-color="#D96B27"/>'
+        '</radialGradient>'
+        '<radialGradient id="plasma-halo" cx="50%" cy="50%" r="50%">'
+        '<stop offset="0%" stop-color="#F7DCD4" stop-opacity="0.85"/><stop offset="100%" stop-color="#FCFBF8" stop-opacity="0"/>'
+        '</radialGradient>'
+        '</defs>',
+        # Panel A: Rozszczepienie U-235
+        rect(12, 12, 586, 266, PAPER, GRID, 1, 4),
+        text(28, 40, "A. Rozszczepienie ciężkiego jądra", "start", 17.5, weight="bold"),
+        text(58, 127, "n", size=13, c=ACC, weight="bold"),
+        nucleon(58, 148, 6.2, "n"),
+        line(71, 148, 114, 148, ACC, 2.2, arrow=True),
+        *cluster(164, 148, 25, 6.2, seed=235, proton_ratio=0.40),
+        text(164, 206, f"{sup('235')}{sub('92')}U", size=14, weight="bold"),
+        line(214, 148, 268, 148, INK, 2.2, arrow=True),
+        *cluster(328, 108, 15, 5.8, seed=141, proton_ratio=0.40),
+        line(362, 102, 392, 92, ACC, 1.8, arrow=True),
+        text(416, 112, f"{sup('141')}{sub('56')}Ba", size=13.5, weight="bold"),
+        *cluster(328, 190, 11, 5.8, seed=92, proton_ratio=0.42),
+        line(356, 195, 388, 204, ACC, 1.8, arrow=True),
+        text(414, 194, f"{sup('92')}{sub('36')}Kr", size=13.5, weight="bold"),
+        nucleon(456, 128, 5.5, "n"),
+        line(465, 126, 488, 118, ACC, 1.7, arrow=True),
+        nucleon(456, 150, 5.5, "n"),
+        line(465, 150, 490, 150, ACC, 1.7, arrow=True),
+        nucleon(456, 172, 5.5, "n"),
+        line(465, 174, 488, 182, ACC, 1.7, arrow=True),
+        text(476, 206, "3 n", size=12.5, c=ACC, weight="bold"),
+        starburst(542, 134, 21, 10, 10),
+        text(542, 173, "+ energia", size=12.5, c=HEAT, weight="bold"),
+        text(542, 191, "ok. 200 MeV", size=11.5, c=HEAT),
+        line(28, 232, 582, 232, GRID, 1),
+        nucleon(42, 255, 5.5, "p"),
+        text(54, 260, "proton", "start", 11.5),
+        nucleon(120, 255, 5.5, "n"),
+        text(132, 260, "neutron", "start", 11.5),
+        text(576, 260, f"n + {sup('235')}U → {sup('141')}Ba + {sup('92')}Kr + 3n  (ΣA = 236, ΣZ = 92)", "end", 11.5, c=INK),
+
+        # Panel B: Synteza lekkich jąder
+        rect(12, 290, 586, 216, PAPER, GRID, 1, 4),
+        text(28, 318, "B. Synteza lekkich jąder (wypadkowo w Słońcu)", "start", 17.5, weight="bold"),
+        f'<circle cx="116" cy="382" r="52" fill="url(#plasma-halo)"/>',
+        nucleon(64, 358, 7.0, "p"),
+        nucleon(64, 406, 7.0, "p"),
+        nucleon(104, 344, 7.0, "p"),
+        nucleon(104, 420, 7.0, "p"),
+        line(74, 362, 118, 378, HEAT, 1.8, arrow=True),
+        line(74, 402, 118, 386, HEAT, 1.8, arrow=True),
+        line(113, 350, 132, 372, HEAT, 1.8, arrow=True),
+        line(113, 414, 132, 392, HEAT, 1.8, arrow=True),
+        text(28, 452, "4 p  (gorąca plazma · tunelowanie)", "start", 11.2, c=HEAT),
+        line(198, 382, 254, 382, INK, 2.2, arrow=True),
+        # Jądro 4He
+        nucleon(308, 375, 7.5, "p"),
+        nucleon(322, 376, 7.5, "n"),
+        nucleon(309, 389, 7.5, "n"),
+        nucleon(321, 389, 7.5, "p"),
+        text(315, 422, f"{sup('4')}{sub('2')}He", size=14, weight="bold"),
+        line(342, 372, 382, 354, ACC, 1.7, arrow=True),
+        text(414, 356, f"2 e{sup('+')}", size=13, c=ACC, weight="bold"),
+        line(342, 392, 382, 410, GREEN, 1.7, arrow=True),
+        text(414, 415, f"2 ν{sub('e')}", size=13, c=GREEN, weight="bold"),
+        starburst(522, 368, 22, 10, 10),
+        text(522, 408, "+ energia", size=12.5, c=HEAT, weight="bold"),
+        text(522, 426, "Q > 0", size=11.5, c=HEAT),
+        text(305, 488, "Jądro helu jest silniej związane niż swobodne protony — różnica mas uwalnia się jako energia.", size=11.2),
+
+        # Panel C: Ewolucja gwiazd
+        rect(12, 518, 586, 398, PAPER, GRID, 1, 4),
+        text(28, 546, "C. Dwie ścieżki ewolucji gwiazd", "start", 17.5, weight="bold"),
+        text(28, 574, "1. Masa podobna do Słońca", "start", 12.5, c=ACC, weight="bold"),
+        *medallion(92, 624, 34, imgs["sun"], ACC, "clip-sun"),
+        text(92, 678, "Gwiazda jak Słońce", size=11.5),
+        line(134, 624, 214, 624, ACC, 2.2, arrow=True),
+        *medallion(264, 624, 38, imgs["red_giant"], ACC, "clip-giant"),
+        text(264, 678, "Czerwony olbrzym", size=11.5),
+        line(310, 624, 412, 624, ACC, 2.2, arrow=True),
+        text(361, 608, "odrzucenie warstw", size=10.8, c=ACC),
+        *medallion(464, 624, 36, imgs["white_dwarf"], ACC, "clip-dwarf"),
+        text(464, 678, "Mgławica planetarna", size=11.5),
+        text(464, 695, "i biały karzeł", size=11.5, c=ACC, weight="bold"),
+
+        line(28, 712, 582, 712, GRID, 1),
+        text(28, 738, "2. Masywna gwiazda", "start", 12.5, c=HEAT, weight="bold"),
+        *medallion(92, 810, 35, imgs["massive_star"], HEAT, "clip-massive"),
+        text(92, 864, "Masywna gwiazda", size=11.5),
+        line(134, 810, 212, 810, HEAT, 2.2, arrow=True),
+        *medallion(262, 810, 38, imgs["supernova"], HEAT, "clip-sn"),
+        text(262, 866, "Zapadnięcie jądra", size=11.5, weight="bold"),
+        text(262, 883, "(możliwy wybuch supernowej)", size=10.5, c=HEAT),
+        f'<path d="M308 803 Q348 764 388 764" fill="none" stroke="{HEAT}" stroke-width="2.2" marker-end="url(#ar)"/>',
+        f'<path d="M308 817 Q348 856 388 856" fill="none" stroke="{HEAT}" stroke-width="2.2" marker-end="url(#ar)"/>',
+        *medallion(426, 764, 31, imgs["neutron_star"], HEAT, "clip-ns"),
+        text(468, 760, "Gwiazda", "start", 11.5, weight="bold"),
+        text(468, 777, "neutronowa", "start", 11.5, weight="bold"),
+        *medallion(426, 856, 31, imgs["black_hole"], HEAT, "clip-bh"),
+        text(468, 861, "Czarna dziura", "start", 11.5, weight="bold"),
+    ]
+    return course_figure_svg("fj04", 928, "Rozszczepienie, synteza i dwie ścieżki ewolucji gwiazd", body)
+
+
 def f_reversibility():
     b = [cylinder(60, 40, 110, 170, 100, seed=8, label="bez tarcia, powoli"),
          line(115, 92, 115, 70, ACC, 2, arrow=True), line(115, 120, 115, 142, ACC, 2, arrow=True),
@@ -885,6 +1197,8 @@ FIGURES = {
     "fo04-soczewka": (f_lens_images, "Konstrukcja obrazu rzeczywistego i pozornego w soczewce skupiającej."),
     "fa01-widmo-wodoru": (f_hydrogen_spectrum, "Poziomy wodoru i trzy widzialne linie Balmera."),
     "fa02-fotoefekt": (f_photoelectric, "Fotokomórka, próg fotoemisji i rozkład trafień elektronów."),
+    "fj01-zegar-swietlny": (f_light_clock, "Zegar świetlny dla v = 0,8c w dwóch układach odniesienia oraz bilans energii elektronu."),
+    "fj04-energia-gwiazd": (f_nuclear_energy, "Rozszczepienie U-235, synteza w łańcuchu protonowym i dwa główne tory ewolucji gwiazd."),
     "t3-cylindry": (f_cylinders, "Dwa cylindry z gazem. W cylindrze A tłok przesuwa się w dół, energia przez pracę dopływa do gazu. W cylindrze B tłok przesuwa się w górę, energia odpływa od gazu."),
     "t3-tlok": (lambda: f_piston_area(), "Cylinder z tłokiem o powierzchni S przesuniętym o h. Dodatkowa objętość ΔV = S·h, siła gazu F = p·S skierowana w górę."),
     "t3-pole": (f_pv_curve, "Wykres p(V): krzywa od X (2 dm³; 150 kPa) do Y (4 dm³; 75 kPa), kierunek od Y do X. Obszar pod krzywą przybliżony wąskimi prostokątami."),

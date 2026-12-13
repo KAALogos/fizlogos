@@ -289,6 +289,10 @@ Prawa fizyki mają tę samą postać w układach inercjalnych, a prędkość św
 
 Przy złożeniu prędkości wzdłuż jednej osi u = (u' + v)/(1 + u'v/c²). Dla małych prędkości odtwarza zwykłe dodawanie. Dla u' = c wynik wynosi c. **Przykład.** Dla v = 0,8c mamy γ = 5/3. Pokładowy odstęp 6,0 μs odpowiada 10,0 μs w układzie obserwatora, wobec którego zegar się porusza.
 
+:::rysunek fj01-zegar-swietlny
+Zegar świetlny dla v = 0,8c (γ = 5/3) oraz bilans energii elektronu. W układzie zegara impuls przebywa pionowo drogę 2h w czasie własnym Δτ = 2h/c (przykład: 6,0 μs). W układzie obserwatora zegar przesuwa się, więc między tymi samymi trzema zdarzeniami światło biegnie ukośnie drogą (10/3)h w czasie Δt = γΔτ = (5/3)Δτ (przykład: 10,0 μs). Poniżej pasek bilansu energii elektronu: energia spoczynkowa E₀ = 511 keV, kinetyczna E_k ≈ 341 keV i całkowita E ≈ 852 keV.
+:::
+
 ### Energia spoczynkowa, tworzenie i anihilacja par
 
 Cząstka o masie spoczynkowej m ma energię E₀ = mc². Gdy porusza się z prędkością v, energia całkowita to E = γmc², pęd p = γmv i E² = (pc)² + (mc²)². Energia kinetyczna wynosi E − mc². Prędkość c wyznacza granicę przekazywania energii i informacji. Dla cząstki z masą, przy v zbliżającym się do c, γ i potrzebna energia rosną bez ograniczenia.
@@ -357,6 +361,10 @@ Gdy lekkie jądra tworzą jądro o większej energii wiązania na nukleon, róż
 W zrównoważonej gwieździe wytwarzana energia podtrzymuje warunki, w których gradient ciśnienia równoważy grawitację. Gdy zmienia się paliwo oraz struktura wnętrza, zmienia się źródło energii i przebieg ewolucji. W masywnych gwiazdach kolejne etapy syntezy wytwarzają coraz cięższe jądra. Począwszy od okolic grupy żelaza, zwykła synteza coraz cięższych jąder nie jest skutecznym źródłem energii.
 
 Gwiazda podobna do Słońca po fazie czerwonego olbrzyma pozostawia białego karła. W dostatecznie masywnej gwieździe jądro może się zapaść, a zewnętrzne warstwy mogą zostać wyrzucone jako supernowa. Pozostałością, zależnie od masy i przebiegu zjawiska, może być gwiazda neutronowa lub czarna dziura. Horyzont zdarzeń czarnej dziury jest granicą, zza której sygnał świetlny nie dociera do odległego obserwatora.
+
+:::rysunek fj04-energia-gwiazd
+Rozszczepienie jądra uranu-235 na bar-141, krypton-92 i trzy neutrony z wydzieleniem ok. 200 MeV energii, wypadkowa synteza czterech protonów w jądro helu-4 (z emisją pozytonów, neutrin i energii Q > 0) oraz dwie główne ścieżki ewolucji gwiazd: od gwiazdy podobnej do Słońca przez czerwonego olbrzyma do mgławicy planetarnej i białego karła oraz od masywnej gwiazdy przez zapadnięcie jądra (z możliwym wybuchem supernowej) do gwiazdy neutronowej lub czarnej dziury.
+:::
 
 :::pytanie
 Reaktor dostarcza 900 MW mocy cieplnej przy stałej sprawności 1/3. Ile energii elektrycznej wyprodukuje w 2 h?

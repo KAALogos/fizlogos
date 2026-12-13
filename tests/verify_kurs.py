@@ -183,6 +183,8 @@ with sync_playwright() as pw:
         "FO04": "Dwa układy z soczewką",
         "FA01": "Poziomy wodoru od",
         "FA02": "Fotoemisja z katody",
+        "FJ01": "Zegar świetlny dla v = 0,8c",
+        "FJ04": "Rozszczepienie jądra uranu-235",
     }
     for code, expected in OWN.items():
         topic = page.evaluate("code => bundles.findIndex(bundle => bundle.code === code)", code)
