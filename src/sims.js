@@ -153,7 +153,7 @@ function mountMeltingSim(root) {
       <div class="sim-grid">
         <div class="sim-pane">
           <div class="sim-pane-head"><strong>Wykres <i>T</i>(<i>t</i>)</strong><span class="mono" data-el="stage">Odcinek BC · 60–260 s</span></div>
-          <canvas class="sim-canvas" data-el="plot" aria-label="Interaktywny wykres temperatury od czasu"></canvas>
+          <canvas class="sim-canvas" data-el="plot" aria-label="Interaktywny wykres zależności temperatury od czasu"></canvas>
         </div>
         <div class="sim-pane">
           <div class="sim-pane-head"><strong>Stan mikroskopowy</strong><span class="mono" data-el="pct">50% stopione</span></div>
@@ -375,7 +375,7 @@ function mountPistonSim(root) {
         </div>
         <div class="sim-pane">
           <div class="sim-pane-head"><strong>Pole pod krzywą <i>p</i>(<i>V</i>)</strong><span class="mono" data-el="area-tag">W_g = +150 J</span></div>
-          <canvas class="sim-canvas" data-el="pv" aria-label="Wykres p(V) z polem pracy"></canvas>
+          <canvas class="sim-canvas" data-el="pv" aria-label="Wykres p(V) z zaznaczonym polem odpowiadającym pracy"></canvas>
         </div>
       </div>
       <div class="sim-controls">
@@ -415,7 +415,7 @@ function mountPistonSim(root) {
       return { p, V0: 1.0, wg, w: -wg, tag: "Izoterma · <i>pV</i> = const", bal: "Δ<i>U</i> = 0, <i>Q</i> = <i>W</i><sub>g</sub>" };
     }
     const p = 120, wg = p * (V - 4.0);
-    return { p, V0: 4.0, wg, w: -wg, tag: "Tłok w dół · siła zewn. ściska gaz", bal: "Δ<i>U</i> &lt; 0, <i>Q</i> &lt; 0" };
+    return { p, V0: 4.0, wg, w: -wg, tag: "Tłok w dół · siła zewnętrzna spręża gaz", bal: "Δ<i>U</i> &lt; 0, <i>Q</i> &lt; 0" };
   }
 
   function draw() {
@@ -601,7 +601,7 @@ function mountProjectileSim(root) {
         </div>
         <div class="sim-pane">
           <div class="sim-pane-head"><strong>Wykres <i>v</i><sub>y</sub>(<i>t</i>)</strong><span class="mono" data-el="vy-tag">a_y = −g = const</span></div>
-          <canvas class="sim-canvas" data-el="vyplot" aria-label="Wykres składowej pionowej prędkości od czasu"></canvas>
+          <canvas class="sim-canvas" data-el="vyplot" aria-label="Wykres zależności składowej pionowej prędkości od czasu"></canvas>
         </div>
       </div>
       <div class="sim-controls">
@@ -946,11 +946,11 @@ function mountKeplerSim(root) {
       <div class="sim-grid">
         <div class="sim-pane">
           <div class="sim-pane-head"><strong>Orbita wokół gwiazdy <i>M</i></strong><span class="mono" data-el="ktag">Mimośród e = 0,55</span></div>
-          <canvas class="sim-canvas" data-el="orbit" aria-label="Symulacja orbity eliptycznej i wycinków o równym polu"></canvas>
+          <canvas class="sim-canvas" data-el="orbit" aria-label="Symulacja orbity eliptycznej i wycinków o jednakowych polach"></canvas>
         </div>
         <div class="sim-pane">
           <div class="sim-pane-head"><strong>Energia mechaniczna</strong><span class="mono">E = E<sub>k</sub> + E<sub>p</sub> = const</span></div>
-          <canvas class="sim-canvas" data-el="energy" aria-label="Słupki energii kinetycznej, potencjalnej i całkowitej"></canvas>
+          <canvas class="sim-canvas" data-el="energy" aria-label="Wykres słupkowy energii kinetycznej, potencjalnej i całkowitej"></canvas>
         </div>
       </div>
       <div class="sim-controls">
@@ -1179,7 +1179,7 @@ function mountEngineSim(root) {
       q("vrat").textContent = fmtPl(1 - eta, 2);
     } else {
       q("ftag").innerHTML = "<i>Q</i><sub>odd</sub> = <i>Q</i><sub>pob</sub> + <i>W</i>";
-      q("bhead").textContent = "Efektywność pompy (na 100 J pracy)";
+      q("bhead").textContent = "Efektywność pompy (w przeliczeniu na 100 J pracy)";
       q("btag").textContent = `EPC max = ${fmtPl(epc, 2)}`;
       q("mlab").textContent = "Granica EPC max";
       q("mval").textContent = fmtPl(epc, 2);
@@ -1353,7 +1353,7 @@ function mountCircleSim(root) {
     q("vad").textContent = `${fmtPl(ad, 2)} m/s²`;
     q("vas").textContent = `${as < 0 ? "−" : as > 0 ? "+" : ""}${fmtPl(Math.abs(as), 2)} m/s²`;
     q("va").textContent = `${fmtPl(aTot, 2)} m/s²`;
-    q("ctag").textContent = mode === "uni" ? "a = ad ⊥ v" : mode === "acc" ? "a wyprzedza normalną" : "a odchylone wstecz";
+    q("ctag").textContent = mode === "uni" ? "a = ad ⊥ v" : mode === "acc" ? "a wyprzedza normalną" : "a odchylone przeciwnie do zwrotu ruchu";
 
     const fc = fitCanvas(circC, 225);
     if (!fc) return;
@@ -1483,7 +1483,7 @@ function mountTorqueSim(root) {
     q("vd").textContent = `${fmtPl(d, 2)} m`;
     q("vf").textContent = `${fmtPl(fPerp, 1)} N`;
     q("vm").textContent = `${fmtPl(M, 1)} N·m`;
-    q("ttag").textContent = M < 0.05 ? "Kierunek przez O · M = 0" : `M = ${fmtPl(M, 1)} N·m`;
+    q("ttag").textContent = M < 0.05 ? "Linia działania siły przechodzi przez O · M = 0" : `M = ${fmtPl(M, 1)} N·m`;
 
     const fl = fitCanvas(levC, 225);
     if (!fl) return;
@@ -2553,7 +2553,7 @@ function mountDecaySim(root) {
         </div>
       </div>
       <div class="sim-pane">
-        <canvas class="sim-canvas" role="img" aria-label="Symulacja losowego rozpadu promieniotwórczego obok krzywej wartości oczekiwanej"></canvas>
+        <canvas class="sim-canvas" role="img" aria-label="Symulacja losowego rozpadu promieniotwórczego zestawiona z krzywą wartości oczekiwanej"></canvas>
       </div>
       <div class="sim-controls">
         <label class="sim-range-wrap">

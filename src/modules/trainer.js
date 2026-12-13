@@ -488,7 +488,7 @@ var refreshTrainerBadge = (() => {
     }).join("");
 
     return `
-      ${ex.timedOut ? `<div class="tr-notice">Czas arkusza minął — odpowiedzi zostały automatycznie ocenione.</div>` : ""}
+      ${ex.timedOut ? `<div class="tr-notice">Czas na rozwiązanie arkusza upłynął — odpowiedzi zostały automatycznie ocenione.</div>` : ""}
       ${badCount > 0 ? `<div class="tr-notice is-good">
         <span>Błędne zadania (${badCount}) są dostępne w kolejce „Do poprawy”${ex.addedWrongCount ? ` (dodano ${ex.addedWrongCount} nowych)` : ""}.</span>
         <button type="button" class="tr-btn-quiet" data-tr-tab="review">Otwórz kolejkę „Do poprawy” →</button>
@@ -553,7 +553,7 @@ var refreshTrainerBadge = (() => {
 
     let diagHtml = "";
     if (checkedErr === "__INVALID__") {
-      diagHtml = `<div class="response error">Uzupełnij poprawnie wszystkie pola odpowiedzi przed sprawdzeniem.</div>`;
+      diagHtml = `<div class="response error">Uzupełnij wszystkie pola odpowiedzi, zanim rozpoczniesz sprawdzanie.</div>`;
     } else if (checkedErr === "__BAD__") {
       if (task.correct) {
         const ev = evaluate(task, { ...ans, values: ans.values ?? [] });

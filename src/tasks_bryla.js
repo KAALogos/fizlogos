@@ -163,7 +163,7 @@ Object.assign(bundles.find(b=>b.code==="B1"),{
         "Ciężar pręta działa w jego środku, 2 m od A. Oba ciężary dają momenty zgodne z ruchem wskazówek zegara. M = −200·2 − 300·1 = −700 N·m; wartość 700 N·m.",
         [],"Środek jednorodnego pręta leży w połowie długości. Ustal ramiona i zwroty momentów.","III.1, III.3"),
       openTask("1.2","Napięcie liny i reakcja przegubu","Oblicz napięcie pionowej liny T i pionową współrzędną reakcji przegubu H_y.",[
-        num("T",175,"N",{"350":"Ramię napięcia względem A wynosi 4 m, a nie 2 m.","100":"W równaniu momentów pominięto dodatkowy ciężar.","500":"500 N to suma ciężarów, a nie napięcie liny."},0.5),
+        num("T",175,"N",{"350":"Ramię siły napięcia liny względem A wynosi 4 m, a nie 2 m.","100":"W równaniu momentów pominięto dodatkowy ciężar.","500":"500 N to suma ciężarów, a nie napięcie liny."},0.5),
         num("H_y",325,"N",{"500":"Lina także podtrzymuje wysięgnik.","175":"Reakcja przegubu nie musi być równa napięciu liny."},0.5)],2,
         "Momenty względem A: 4T − 700 = 0, więc T = 175 N. Równowaga pionowa: H_y + T − 200 − 300 = 0, więc H_y = 325 N. Równowaga pozioma daje H_x = 0.",
         [],"Najpierw wybierz A jako punkt odniesienia, potem wykorzystaj równowagę sił pionowych.","II.13, III.3"),
@@ -179,13 +179,13 @@ Object.assign(bundles.find(b=>b.code==="B2"),{
   transfer:"Podobnie jak w zadaniach CKE z bloczkiem i kołowrotem, ruch liniowy ładunku jest związany z obrotem bębna. W wiązce fizLOGOS moment napędzający pochodzi od silnika i jest zadany niezależnie od napięcia liny.",
   own:{
     name:"Bęben podnośnika",source:"fizLOGOS · wiązka B02",img:"b02",
-    alt:"Bęben o środku O i promieniu R zawieszony na osi. Z prawej strony bębna, w punkcie A, lina schodzi pionowo w dół do ładunku o masie 4 kg. Na ładunek działają napięcie liny T w górę i ciężar mg w dół; na bęben w A działa siła T w dół. Łuk momentu silnika M_s przeciwnie do ruchu wskazówek zegara; oś q skierowana w górę.",
-    intro:"Silnik podnośnika działa na bęben o promieniu R = 0,2 m i momencie bezwładności I = 0,16 kg·m². Na bębnie nawinięta jest nieważka nierozciągliwa lina bez poślizgu, podnosząca ładunek o masie 4 kg. Oś bębna jest nieruchoma, opory ruchu pomijamy. Przyjmij g = 9,81 m/s². Dodatni zwrot obrotu odpowiada nawijaniu liny i podnoszeniu ładunku.",
+    alt:"Bęben o środku O i promieniu R zawieszony na osi. Z prawej strony bębna, w punkcie A, lina schodzi pionowo w dół do ładunku o masie 4 kg. Na ładunek działają napięcie liny T w górę i ciężar mg w dół; na bęben w A działa siła T w dół. Łuk wskazujący zwrot momentu silnika M_s jest skierowany przeciwnie do ruchu wskazówek zegara; oś q skierowana w górę.",
+    intro:"Silnik podnośnika działa na bęben o promieniu R = 0,2 m i momencie bezwładności I = 0,16 kg·m². Na bębnie nawinięta jest nieważka, nierozciągliwa lina podnosząca ładunek o masie 4 kg. Lina nie ślizga się po bębnie. Oś bębna jest nieruchoma, opory ruchu pomijamy. Przyjmij g = 9,81 m/s². Dodatni zwrot obrotu odpowiada nawijaniu liny i podnoszeniu ładunku.",
     tasks:[
       openTask("2.1","Moment utrzymujący ładunek","Oblicz moment silnika potrzebny do utrzymania nieruchomego ładunku.",[
         num("M_s",7.848,"N·m",{"39.24":"To wartość ciężaru w niutonach. Pomnóż ją przez ramię.","15.696":"Użyto średnicy zamiast promienia.","0":"Ładunek wywiera moment na bęben również w spoczynku."},0.01)],1,
         "Ładunek nie przyspiesza, więc T = 4·9,81 = 39,24 N. Równowaga momentów: M_s = TR = 39,24·0,2 = 7,848 N·m.",
-        [],"Oddziel równowagę ładunku od równowagi momentów bębna.","II.13, III.3"),
+        [],"Rozpatrz osobno równowagę sił działających na ładunek i równowagę momentów sił działających na bęben.","II.13, III.3"),
       openTask("2.2","Przyspieszenie ładunku","Silnik zwiększa moment do 11,048 N·m. Oblicz przyspieszenie ładunku i wartość przyspieszenia kątowego bębna.",[
         num("a",2,"m/s²",{"4":"Pominięto bezwładność postępową ładunku: ε = 3,2/0,16 daje a = 4 m/s².","10":"To przyspieszenie kątowe, a nie liniowe.","0":"Moment silnika przekracza moment utrzymujący ładunek."},0.01),
         num("ε",10,"rad/s²",{"2":"To przyspieszenie liniowe ładunku.","20":"Pominięto bezwładność postępową ładunku; do I dodaj mR²."},0.01)],2,
@@ -202,24 +202,24 @@ Object.assign(bundles.find(b=>b.code==="B3"),{
   transfer:"Wiązki CKE obejmują kinematykę punktów, energię i dynamikę toczenia walców oraz bryły złożonej. W wiązce fizLOGOS te zależności łączą się dla pełnej kuli: tarcie, przyspieszenie, prędkość punktu, energia i moment pędu.",
   own:{
     name:"Toczenie kuli po pochylni",source:"fizLOGOS · wiązka B03",img:"b03",
-    alt:"Dwa panele. A: kula o środku S toczy się w dół pochylni nachylonej pod kątem β ≈ 16,6°; punkt styku P, punkt U na promieniu prostopadłym do pochylni, 0,1 m od S. W S ciężar mg i jego składowe mg·sin β wzdłuż pochylni oraz mg·cos β prostopadle do niej; w P reakcja N i tarcie T skierowane w górę pochylni; obrót zgodny z ruchem wskazówek zegara. B: położenie startowe kuli i położenie po przebyciu 4 m wzdłuż pochylni.",
-    intro:"Na stanowisku transportowym pełna jednorodna kula modelowa o masie 5 kg i promieniu 0,2 m toczy się bez poślizgu w dół prostej pochylni. Moment bezwładności względem osi przez środek wynosi I_S = 2mR²/5. Kula startuje ze spoczynku, a sin β = 2,8/9,81, gdzie β oznacza kąt nachylenia pochylni. Przyjmij g = 9,81 m/s². Podłoże jest nieruchome, opory poza tarciem statycznym pomijamy. Tarcie jest wystarczające do zachowania warunku braku poślizgu.",
+    alt:"Dwie części rysunku. A: kula o środku S toczy się w dół pochylni nachylonej pod kątem β ≈ 16,6°; punkt styku P, punkt U na promieniu prostopadłym do pochylni, 0,1 m od S. W S ciężar mg i jego składowe mg·sin β wzdłuż pochylni oraz mg·cos β prostopadle do niej; w P zaznaczono reakcję N oraz siłę tarcia T skierowaną w górę pochylni; obrót zgodny z ruchem wskazówek zegara. B: położenie początkowe kuli i położenie po przebyciu 4 m wzdłuż pochylni.",
+    intro:"Na stanowisku transportowym pełna jednorodna kula modelowa o masie 5 kg i promieniu 0,2 m toczy się bez poślizgu w dół prostej pochylni. Moment bezwładności względem osi przechodzącej przez środek wynosi I_S = 2mR²/5. Kula rozpoczyna ruch ze stanu spoczynku, a sin β = 2,8/9,81, gdzie β oznacza kąt nachylenia pochylni. Przyjmij g = 9,81 m/s². Podłoże jest nieruchome, opory poza tarciem statycznym pomijamy. Tarcie jest wystarczające, aby kula toczyła się bez poślizgu.",
     tasks:[
       openTask("3.1","Przyspieszenie i tarcie","Oblicz wartość przyspieszenia środka masy i wartość tarcia statycznego. Podaj zwrot tarcia w uzasadnieniu.",[
         num("a",2,"m/s²",{"2.8":"To przyspieszenie bez uwzględnienia tarcia i obrotu.","0.8":"To wartość T/m, nie przyspieszenia środka masy.","3.92":"Sprawdź, czy przez 1 + 2/5 należy mnożyć, czy dzielić."},0.01),
         num("T",4,"N",{"14":"To składowa ciężaru wzdłuż pochylni.","10":"To wartość wypadkowej siły ma, a nie tarcia."},0.01)],3,
         "Dodatni zwrot postępowy w dół pochylni, obrotowy zgodnie z ruchem wskazówek zegara. ma = mg·sin β − T; I_{S}ε = TR; ε = a/R. Zatem T = 2ma/5, a = g·sin β/(1 + 2/5) = 2,8/1,4 = 2 m/s². T = 2·5·2/5 = 4 N, w górę pochylni.",
         [],"Zapisz osobno równanie sił wzdłuż pochylni i równanie momentów względem środka.","II.13, II.17, II.23, III.2, III.3, III.4"),
-      openTask("3.2","Prędkość kątowa i prędkość punktu","Po upływie 1 s od startu wyznacz wartość prędkości kątowej kuli oraz szybkość punktu U znajdującego się chwilowo 0,1 m od środka, na promieniu skierowanym prostopadle od pochylni. Szybkość punktu podaj względem pochylni.",[
+      openTask("3.2","Prędkość kątowa i prędkość punktu","Po upływie 1 s od rozpoczęcia ruchu wyznacz wartość prędkości kątowej kuli oraz szybkość punktu U znajdującego się chwilowo 0,1 m od środka, na promieniu skierowanym prostopadle od pochylni. Szybkość punktu podaj względem pochylni.",[
         num("|ω|",10,"rad/s",{"2":"To szybkość środka masy w m/s, nie prędkość kątowa.","0.4":"Szybkość środka należy podzielić przez promień, nie mnożyć."},0.01),
         num("v_U",3,"m/s",{"4":"Punkt leży wewnątrz kuli, nie na powierzchni.","1":"To szybkość punktu względem środka kuli.","2":"Pominięto obrót."},0.01)],2,
         "v_S = at = 2·1 = 2 m/s; |ω| = 2/0,2 = 10 rad/s. Względem S szybkość punktu wynosi 10·0,1 = 1 m/s, w dół pochylni, zgodnie z v_S. Względem pochylni v_U = 2 + 1 = 3 m/s.",
-        [],"Wyznacz najpierw szybkość środka, następnie szybkość względną punktu na jego własnym promieniu.","I.5, II.4, II.7, II.9, III.2"),
+        [],"Wyznacz najpierw szybkość środka, następnie szybkość punktu względem środka kuli z uwzględnieniem odległości od tego środka.","I.5, II.4, II.7, II.9, III.2"),
       openTask("3.3","Energia i moment pędu","Po przebyciu przez środek masy 4 m w dół pochylni oblicz całkowitą energię kinetyczną kuli i wartość jej momentu pędu względem osi przechodzącej przez środek, prostopadłej do płaszczyzny ruchu.",[
-        num("E_k",56,"J",{"40":"To tylko energia postępowa.","16":"To tylko energia obrotowa.","72":"Energia obrotowa wymaga czynnika 1/2."},0.05),
+        num("E_k",56,"J",{"40":"To tylko energia kinetyczna ruchu postępowego.","16":"To tylko energia kinetyczna ruchu obrotowego.","72":"Energia obrotowa wymaga czynnika 1/2."},0.05),
         num("|L_S|",1.6,"kg·m²/s",{"0":"W chwili startu moment pędu był zerowy, ale tarcie wywiera moment względem S.","0.8":"Sprawdź, czy nie dodano czynnika 1/2 ze wzoru na energię.","8":"Użyj I_S·|ω|, a nie I_S·|ω|/R."},0.01)],3,
         "Zmiana wysokości środka wynosi 4·sin β. Z zasady zachowania energii E_k = mg·4·sin β = 5·4·2,8 = 56 J. Z v_S² = 2as = 16 otrzymujemy v_S = 4 m/s i |ω| = 4/0,2 = 20 rad/s. I_S = 2·5·0,2²/5 = 0,08 kg·m². |L_S| = 0,08·20 = 1,6 kg·m²/s. Moment pędu względem S nie jest zachowany, bo działa moment tarcia.",
-        [],"Połącz zmianę wysokości z całkowitą energią; prędkość kątową wyznacz z kinematyki, a moment pędu z I_S.","II.4, II.20, III.2, III.5, III.6, III.7")
+        [],"Powiąż zmianę wysokości z całkowitą energią kinetyczną; prędkość kątową wyznacz z kinematyki, a moment pędu z I_S.","II.4, II.20, III.2, III.5, III.6, III.7")
     ]
   }
 });

@@ -263,12 +263,12 @@ Object.assign(bundles.find(b=>b.code==="G1"),{
       openTask("1.2","Okres obiegu próbnika","Oblicz okres obiegu próbnika po orbicie A. Wynik podaj w sekundach, zaokrąglony do całych sekund.",[
         num("T_A",6283,"s",{"1000":"Podzielono promień przez prędkość; droga w pełnym obiegu to 2πr.","3142":"Użyto promienia planety zamiast promienia orbity.","12566":"Użyto średnicy zamiast promienia we wzorze 2πr."},0.5)],1,
         "T_A = 2πr_A/v_A = 2π·4·10^{6}/4000 s = 2000π s ≈ 6283 s.",
-        [],"Przy pełnym obiegu próbnik przebywa obwód okręgu.","II.8, II.9, IV.4, I.15"),
+        [],"Podczas pełnego obiegu próbnik pokonuje drogę równą obwodowi okręgu.","II.8, II.9, IV.4, I.15"),
       openTask("1.3","Energia zmiany orbity i prędkość ucieczki","Próbnik przeniesiono z orbity A na B. Oblicz pracę netto siły ciągu w MJ. Następnie oblicz prędkość ucieczki z odległości r_B w km/s (prędkość całkowitą, nie jej przyrost).",[
         num("W",200,"MJ",{"400":"Obliczono wyłącznie wzrost energii potencjalnej, bez zmiany energii kinetycznej.","-200":"Odwrócono kolejność energii końcowej i początkowej."},0.5),
         num("v_esc",4,"km/s",{"2.828":"To prędkość kołowa na orbicie B, nie prędkość ucieczki.","5.657":"Prędkość ucieczki obliczono dla promienia orbity A, a nie B."},0.02)],2,
         "GM = v_A²·r_A = 6,4·10^{13} m³/s². E_A = −GMm/(2r_A) = −400 MJ, E_B = −GMm/(2r_B) = −200 MJ. W = E_B−E_A = 200 MJ. Dla ucieczki z B energia graniczna wynosi zero, więc v_esc = √(2GM/r_B) = 4000 m/s = 4 km/s.",
-        [],"Oblicz energię mechaniczną obu orbit kołowych, a warunek ucieczki zapisz dla zerowej energii całkowitej.","II.20, IV.4, IV.7")
+        [],"Oblicz energię mechaniczną próbnika na obu orbitach kołowych, a warunek ucieczki zapisz dla zerowej energii całkowitej.","II.20, IV.4, IV.7")
     ]
   }
 });
@@ -277,7 +277,7 @@ Object.assign(bundles.find(b=>b.code==="G2"),{
   own:{
     name:"Orbita eliptyczna próbnika",source:"fizLOGOS · wiązka G02",img:"g02",
     alt:"Elipsa o półosi wielkiej 10 000 km i mimośrodzie 0,6; planeta w lewym ognisku. Kołowa orbita odniesienia ma promień 2500 km. W perycentrum próbnik porusza się z prędkością 4 km/s.",
-    intro:"Dwa automatyczne próbniki obiegają tę samą modelową planetę o promieniu 1500 km. Pierwszy porusza się po orbicie kołowej o promieniu 2500 km, drugi po elipsie o półosi wielkiej a = 10 000 km i mimośrodzie e = 0,60. W najbliższym planecie punkcie P prędkość drugiego próbnika wynosi v_P = 4,0 km/s. Punkt A jest najdalszym punktem elipsy. Planeta znajduje się w jednym z ognisk, a jedyną siłą działającą na każdy próbnik jest grawitacja planety.",
+    intro:"Dwa automatyczne próbniki obiegają tę samą modelową planetę o promieniu 1500 km. Pierwszy porusza się po orbicie kołowej o promieniu 2500 km, drugi po elipsie o półosi wielkiej a = 10 000 km i mimośrodzie e = 0,60. W punkcie P położonym najbliżej planety prędkość drugiego próbnika wynosi v_P = 4,0 km/s. Punkt A jest najdalszym punktem elipsy. Planeta znajduje się w jednym z ognisk, a jedyną siłą działającą na każdy próbnik jest grawitacja planety.",
     tasks:[
       openTask("2.1","Odległości skrajne","Oblicz odległości r_P i r_A od środka planety w punktach P i A. Wyniki podaj w kilometrach.",[
         num("r_P",4000,"km",{"6000":"To odległość ogniska od środka elipsy, c = ae, a nie odległość perycentrum od planety.","10000":"Półoś wielka jest mierzona od środka elipsy, a nie od ogniska."},1),
@@ -290,7 +290,7 @@ Object.assign(bundles.find(b=>b.code==="G2"),{
         [],"Porównaj moment pędu tego samego próbnika w dwóch skrajnych punktach.","III.6, III.7, IV.6"),
       openTask("2.3","Stosunek okresów obiegu","Oblicz, ile razy okres obiegu próbnika na elipsie jest większy od okresu obiegu próbnika na okręgu.",[
         num("T_el/T_kol",8,"",{"4":"Podano sam stosunek półosi, bez potęgi wynikającej z III prawa Keplera.","16":"Stosunek półosi podniesiono do kwadratu zamiast do potęgi 3/2.","0.125":"Odwrócono iloraz okresów."},0.02)],1,
-        "Półoś wielka elipsy to 10000 km, półosią okręgu jest 2500 km. Dla tej samej masy centralnej T_el/T_kol = (10000/2500)^{3/2} = 4^{3/2} = 8.",
+        "Półoś wielka elipsy to 10000 km, promień okręgu wynosi 2500 km. Dla tej samej masy centralnej T_el/T_kol = (10000/2500)^{3/2} = 4^{3/2} = 8.",
         [],"Ustal odpowiednik półosi wielkiej dla orbity kołowej i zastosuj III prawo Keplera.","IV.4, IV.5")
     ]
   }
@@ -300,23 +300,23 @@ Object.assign(bundles.find(b=>b.code==="G3"),{
   own:{
     name:"Ekspansja i widmo galaktyk",source:"fizLOGOS · wiązka G03",img:"g03",
     alt:"Diagram trzech galaktyk K, L, M w modelowej przestrzeni; K=(0,0), L=(30,40), M=(90,40) w Mpc. Wektor recesji L względem K skierowany wzdłuż KL. Osobny diagram modelowej linii widmowej przy 500 i 505 nm.",
-    intro:"Trzy modelowe galaktyki K, L i M mają obecnie współrzędne K=(0,0), L=(30,40) i M=(90,40) w Mpc. Pomiar prędkości oddalania L względem K dał 3000 km/s. Przyjmujemy jednorodną ekspansję i pomijamy ruchy lokalne. Niezależne źródło światła N oddala się radialnie od detektora w modelu Dopplera; jego linia widmowa w spoczynku ma długość λ_emit = 500 nm, a obserwowana λ_obs = 505 nm. Przyjmij c = 300 000 km/s.",
+    intro:"Trzy modelowe galaktyki K, L i M mają obecnie współrzędne K=(0,0), L=(30,40) i M=(90,40) w Mpc. Pomiar prędkości oddalania L względem K dał 3000 km/s. Przyjmujemy jednorodną ekspansję i pomijamy ruchy lokalne. Niezależne źródło światła N oddala się radialnie od detektora w modelu Dopplera; długość fali odpowiadającej linii widmowej źródła w spoczynku wynosi λ_emit = 500 nm, a obserwowana długość fali λ_obs = 505 nm. Przyjmij c = 300 000 km/s.",
     tasks:[
       openTask("3.1","Parametr Hubble’a i prędkość względna","Wyznacz H w km/(s·Mpc) z pomiaru dla K i L, a następnie oblicz prędkość oddalania M względem L w km/s.",[
         num("H",60,"km/(s·Mpc)",{"100":"Wzięto jedynie poziomą współrzędną L zamiast długości KL.","75":"Wzięto jedynie pionową współrzędną L zamiast długości KL."},0.1),
-        num("v_LM",3600,"km/s",{"3000":"Skopiowano zmierzoną prędkość innej pary galaktyk.","5400":"Użyto współrzędnej x galaktyki M, zamiast odległości między L a M."},1)],2,
+        num("v_LM",3600,"km/s",{"3000":"Skopiowano zmierzoną prędkość innej pary galaktyk.","5400":"Użyto współrzędnej x galaktyki M zamiast odległości między L a M."},1)],2,
         "d_KL = √(30²+40²) = 50 Mpc. H = 3000/50 = 60 km/(s·Mpc). d_LM = 90−30 = 60 Mpc; v_LM = 60·60 = 3600 km/s.",
         [],"Odległość to długość odcinka między galaktykami, a nie dowolna współrzędna.","I.7, IV.10"),
       openTask("3.2","Zmiana skali odległości","W późniejszej epoce czynnik skali przestrzeni jest 1,2 raza większy niż obecnie. Oblicz wtedy odległości KL i LM w Mpc.",[
         num("d_KL",60,"Mpc",{"50":"Nie uwzględniono ekspansji.","41.667":"Podzielono przez czynnik skali zamiast przez niego pomnożyć."},0.1),
         num("d_LM",72,"Mpc",{"60":"To obecna odległość.","50":"Podzielono obecną odległość przez czynnik skali."},0.1)],2,
         "Każda względna odległość wzrasta w tym samym stosunku. d_KL = 1,2·50 = 60 Mpc, d_LM = 1,2·60 = 72 Mpc.",
-        [],"W późniejszej epoce skala wszystkich odległości jest większa o ten sam czynnik.","I.19, IV.10"),
+        [],"W późniejszej epoce wszystkie odległości zwiększają się w tym samym stosunku.","I.19, IV.10"),
       openTask("3.3","Przesunięcie widma i prędkość źródła","Dla źródła N oblicz z oraz dokładną radialną prędkość oddalania w km/s. Użyj zależności λ_obs/λ_emit = √((1+β)/(1−β)), gdzie β = v/c. Prędkość zaokrąglij do całych km/s.",[
-        num("z",0.01,"",{"1.01":"Podano stosunek długości fal, czyli 1+z, zamiast z.","0.009901":"Różnicę długości fal podzielono przez długość obserwowaną, zamiast emitowanej."},0.00002),
+        num("z",0.01,"",{"1.01":"Podano stosunek długości fal, czyli 1+z, zamiast z.","0.009901":"Różnicę długości fal podzielono przez długość obserwowaną zamiast emitowanej."},0.00002),
         num("v",2985,"km/s",{"3000":"Zastosowano przybliżenie v ≈ cz; zadanie wymaga dokładnego wzoru.","1492.5":"W dokładnym wzorze błędnie wprowadzono dodatkowy czynnik 1/2.","-2985":"Odwrócono znak: źródło oddala się od detektora."},0.5)],2,
         "z = (505−500)/500 = 0,01. Po podniesieniu równania Dopplera do kwadratu i wyznaczeniu β: v = c·(λ_obs²−λ_emit²)/(λ_obs²+λ_emit²) = 300000·(505²−500²)/(505²+500²) km/s ≈ 2985 km/s. Przybliżenie daje 3000 km/s, czyli około 0,5% więcej.",
-        [],"Po obliczeniu z przekształć dokładny wzór Dopplera; pamiętaj, że β jest bezwymiarowe.","I.15, X.12")
+        [],"Po obliczeniu z przekształć dokładny wzór Dopplera; pamiętaj, że wielkość β jest bezwymiarowa.","I.15, X.12")
     ]
   }
 });

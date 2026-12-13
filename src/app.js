@@ -479,7 +479,7 @@ function feedbackMarkup(task,answer,coaching){
     const scale=field.acceptPercent&&String(raw).trimEnd().endsWith("%")
       ?undefined:field.scales?.find(item=>matchesExpected(field,n/item.factor));
     const message=ok?"Wynik jest poprawny.":carried[i]?"Twój wynik zgadza się z bilansem, jeśli użyjesz pracy wpisanej w zadaniu 2.2.":!coaching?.probes?.length||scale?diagnose(field,n,scale):
-      "Sprawdź jeden krok poniżej. Zacznij od tego, którego nie jesteś pewien.";
+      "Sprawdź jeden krok poniżej. Zacznij od tego, który budzi Twoje wątpliwości.";
     return `<li><strong>${rich(field.label)}</strong> · ${rich(message)}</li>`;
   }).join("");
   const previous=carried.filter(Boolean);
@@ -499,7 +499,7 @@ function carriedWork(task,answer){
     if(!Number.isFinite(work)||near(workFields[i],work,workFields[i].expected)||
       !near(field,heat,1200+work)||near(field,heat,field.expected))return null;
     const path=i===0?"AB":"ACB";
-    return `Na drodze ${path} Twój wynik ${fmt.format(heat)} J jest równy 1200 J + ${fmt.format(work)} J. To prawidłowy bilans dla pracy wpisanej przez Ciebie w 2.2. Sprawdź pole pod tą drogą.`;
+    return `Na drodze ${path} Twój wynik ${fmt.format(heat)} J jest równy 1200 J + ${fmt.format(work)} J. To prawidłowy bilans dla pracy wpisanej przez Ciebie w zadaniu 2.2. Sprawdź pole pod wykresem odpowiadającym tej drodze przemiany.`;
   });
 }
 
@@ -570,16 +570,16 @@ function renderPanel(side){
       ${!task.correct||task.method?`<label class="notes">Tok rozumowania<textarea data-note placeholder="Zapisz użyte zależności i wnioski.">${esc(ans.note)}</textarea></label>`:""}
       <div class="actions">
         <button type="button" class="check" data-action="check">${state.exam?"Zapisz odpowiedź":"Sprawdź odpowiedź"}</button>
-        ${state.exam?"":coach?`<button type="button" class="quiet" data-action="hint" ${(ans.hintLevel??0)>=coach.hints.length?'disabled':""}>${(ans.hintLevel??0)>=coach.hints.length?"Wszystkie wskazówki odsłonięte":`Wskazówka ${(ans.hintLevel??0)+1} z ${coach.hints.length}`}</button>
+        ${state.exam?"":coach?`<button type="button" class="quiet" data-action="hint" ${(ans.hintLevel??0)>=coach.hints.length?'disabled':""}>${(ans.hintLevel??0)>=coach.hints.length?"Odsłonięto wszystkie wskazówki":`Wskazówka ${(ans.hintLevel??0)+1} z ${coach.hints.length}`}</button>
         ${ans.probeOpen||ans.checked||!coach.probes?.length?"":'<button type="button" class="quiet" data-action="probe">Sprawdź swój tok</button>'}`:'<button type="button" class="quiet" data-action="hint">Wskazówka</button>'}
         ${selected(side)<b.tasks.length-1?'<button type="button" class="quiet" data-action="next">Następne podzadanie →</button>':""}
       </div>
       <div data-message role="status">${feedbackMarkup(task,ans,coach)}${hintMarkup(task,ans,coach)}</div>
       ${coach?probesMarkup(coach,ans):""}
       ${reasonMarkup(coach,ans,task,side)}
-      ${state.exam?'':`<details class="solution"><summary>Rozwiązanie${task.checks?.length?" i kryteria metody":""}</summary>
+       ${state.exam?'':`<details class="solution"><summary>Rozwiązanie${task.checks?.length?" i kryteria metody":""}</summary>
        <p>${rich(solution)}</p>${task.zbior?figList(task.keyFigs):""}${task.uwaga?`<p class="uwaga-fiz"><strong>Uwaga fizLOGOS.</strong> ${rich(task.uwaga)}</p>`:""}${task.checks?.length?`<p><strong>Samoocena toku rozumowania</strong></p>${task.checks.map((line,i)=>`<label><input type="checkbox" data-method="${i}" ${ans.method[i]?"checked":""}>${rich(line)}</label>`).join("")}`:""}
-       <p class="task-standard">${rich(task.note||(!task.correct?"Sprawdzanie automatyczne dotyczy wpisanych wyników. Ocenę metody porównaj z kryteriami.":""))}</p></details>`}
+       <p class="task-standard">${rich(task.note||(!task.correct?"Sprawdzanie automatyczne dotyczy wpisanych wyników. Oceń swoją metodę rozwiązania na podstawie kryteriów.":""))}</p></details>`}
       ${coach?`<div class="skill-note"><strong>Ćwiczysz tę umiejętność</strong><p>${rich(coach.skill)}</p>
         <small>${b.req||"Podstawa programowa 2024"} · ${rich(task.pp)}</small>
         ${coach.link?`<button type="button" class="related" data-related="${coach.link.index}">${rich(coach.link.label)} <span aria-hidden="true">→</span></button>`:""}

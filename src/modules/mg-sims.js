@@ -182,7 +182,7 @@ function mountLorentz(root){
   for(const [x0,k] of [[205,scale],[505,sc]]){let meters=10**Math.floor(Math.log10(55/k));let len=meters*k;d+=line(x0,274,x0+len,274,c.ink,2)+text(x0+len/2,268,fmt(meters,meters<1?2:0)+' m',c.ink,'middle',11);}
   a.find('[data-el="visual"]').innerHTML=svg(d,'Dwa rzuty toru: poprzeczny z wektorami siły i prędkości oraz boczny wzdłuż pola. Opis liczbowy poniżej.');
   a.find('[data-el="read"]').innerHTML=read([['Siła |F|',fmt(z.F*1000,3)+' mN'],['Promień r',z.r===null?'— (brak okręgu)':fmt(z.r,3)+' m'],['v⊥ / v∥',fmt(z.vp,2)+' / '+fmt(z.vs,2)+' m/s'],['Energia kinetyczna',fmt(z.E*1000,3)+' mJ'],['Moc F · v',fmt(z.power,6)+' W'],['Położenie (x; y; s)',[z.x,z.y,z.s].map(x=>fmt(x,2)).join('; ')+' m']]);
-  a.find('[data-el="summary"]').textContent=z.F<1e-12?'Siła wynosi zero. Ruch prostoliniowy; rzut poprzeczny może być punktem. Energia nie zmienia się.':`Ładunek ${q>0?'dodatni':'ujemny'}: początkowa siła ${q>0?'w górę':'w dół'}. ${Math.abs(z.vs)<1e-10?'Tor kołowy.':'Tor śrubowy.'} Aktualnie Fₓ = ${fmt(z.fx*1000,3)} mN, Fᵧ = ${fmt(z.fy*1000,3)} mN. Energia stała.`;
+  a.find('[data-el="summary"]').textContent=z.F<1e-12?'Siła wynosi zero. Ruch prostoliniowy; rzut poprzeczny może być punktem. Energia nie zmienia się.':`Ładunek ${q>0?'dodatni':'ujemny'}: początkowa siła ${q>0?'w górę':'w dół'}. ${Math.abs(z.vs)<1e-10?'Tor kołowy.':'Tor śrubowy.'} Obecnie Fₓ = ${fmt(z.fx*1000,3)} mN, Fᵧ = ${fmt(z.fy*1000,3)} mN. Energia stała.`;
  }
  return common(root, html, {
    draw,

@@ -41,18 +41,18 @@ const bundles = [
     },
     own:{
       name:"Ogrzewanie próbki ze stratami energii",source:"fizLOGOS · wiązka T02",img:"own-2",
-      alt:"Wykres temperatury próbki w stopniach Celsjusza od czasu w sekundach. Odcinki łączą A: 0 s, 20 °C; B: 60 s, 30 °C; C: 260 s, 30 °C; D: 340 s, 40 °C.",
+      alt:"Wykres zależności temperatury próbki w stopniach Celsjusza od czasu w sekundach. Odcinki łączą A: 0 s, 20 °C; B: 60 s, 30 °C; C: 260 s, 30 °C; D: 340 s, 40 °C.",
       intro:"Próbkę czystej substancji o masie 80,0 g ogrzewano grzałką o mocy 48,0 W. W każdej sekundzie 8,0 J energii trafiało do otoczenia, a resztę otrzymywała próbka.",
       tasks:[
-        openTask("1.1","Czas topnienia","Wskaż odcinek topnienia i wyznacz jego czas trwania.",[num("Czas topnienia",200,"s",{"260":"Odczytałeś chwilę końca topnienia. Zacznij liczyć od początku odcinka BC."})],1,
-          "Próbka topi się na odcinku BC. Δt = 260 − 60 = 200 s.",["Wskazałem odcinek BC i odjąłem czasy jego końców."],
+        openTask("1.1","Czas topnienia","Wskaż odcinek topnienia i wyznacz jego czas trwania.",[num("Czas topnienia",200,"s",{"260":"Odczytałeś chwilę zakończenia topnienia. Zacznij liczyć od początku odcinka BC."})],1,
+          "Próbka topi się na odcinku BC. Δt = 260 − 60 = 200 s.",["Wskazałem odcinek BC i od chwili zakończenia topnienia odjąłem chwilę jego rozpoczęcia."],
           "W czasie topnienia temperatura pozostaje stała.","I.7, VI.5–VI.6"),
-        openTask("1.2","Ciepło topnienia z uwzględnieniem strat","Oblicz ciepło topnienia substancji i zapisz bilans energii.",[num("Ciepło topnienia",100,"kJ/kg",{"120":"Użyłeś mocy całej grzałki. Odejmij moc traconej energii, zanim obliczysz Q."},0.005,[{factor:1000,unit:"J/kg"}])],3,
+        openTask("1.2","Ciepło topnienia z uwzględnieniem strat","Oblicz ciepło topnienia substancji i zapisz bilans energii.",[num("Ciepło topnienia",100,"kJ/kg",{"120":"Użyłeś mocy całej grzałki. Odejmij moc odpowiadającą stratom energii, zanim obliczysz Q."},0.005,[{factor:1000,unit:"J/kg"}])],3,
           "P = 48 − 8 = 40 W. Podczas topnienia próbka pobiera 40 × 200 = 8000 J. L = 8000/0,0800 = 100 kJ/kg.",
-          ["Ująłem w bilansie straty do otoczenia.","Czas dotyczy samego topnienia.","Podzieliłem energię pobraną przez masę próbki."],
+          ["Ująłem w bilansie straty do otoczenia.","Czas dotyczy samego topnienia.","Podzieliłem pobraną energię przez masę próbki."],
           "Ile energii na sekundę rzeczywiście otrzymuje próbka?","VI.3, VI.5–VI.6"),
-        openTask("1.3","Stosunek ciepeł właściwych faz","Oblicz stosunek ciepła właściwego cieczy do ciepła właściwego substancji w fazie stałej.",[num("c cieczy / c ciała stałego",4/3,"",{"0.75":"Odwróciłeś iloraz. Faza ciekła ogrzewa się o 10°C dłużej, więc ma większe ciepło właściwe."},0.035)],2,
-          "Ogrzanie o 10°C trwa 60 s w fazie stałej i 80 s w fazie ciekłej. Przy tej samej masie i mocy stosunek wynosi 80/60 = 4/3.",
+        openTask("1.3","Stosunek wartości ciepła właściwego w obu fazach","Oblicz stosunek ciepła właściwego cieczy do ciepła właściwego substancji w fazie stałej.",[num("c cieczy / c ciała stałego",4/3,"",{"0.75":"Odwróciłeś iloraz. Ogrzewanie substancji w fazie ciekłej o 10 °C trwa dłużej, więc ma większe ciepło właściwe."},0.035)],2,
+          "Ogrzanie o 10 °C trwa 60 s w fazie stałej i 80 s w fazie ciekłej. Przy tej samej masie i mocy stosunek wynosi 80/60 = 4/3.",
           ["Porównałem odcinki AB i CD przy tym samym ΔT.","Powiązałem dłuższy czas z większym ciepłem właściwym."],
           "Zapisz Q = mcΔT oraz Q = PΔt dla AB i CD.","I.7, VI.3, VI.5")
       ]
@@ -109,20 +109,20 @@ const bundles = [
     },
     own:{
       name:"Praca i ciepło w przemianach gazu",source:"fizLOGOS · wiązka T03",img:"own-3",
-      alt:"Wykres ciśnienia w kPa od objętości w dm³. Punkty A: 2 dm³, 100 kPa; C: 2 dm³, 200 kPa; B: 5 dm³, 200 kPa. Drogi od A do B biegną po odcinku AB i po łamanej ACB.",
-      intro:"Gaz doskonały o C_v = 3R/2 może przejść z A do B po prostej AB lub po łamanej ACB. W_g oznacza pracę wykonaną przez gaz.",
+      alt:"Wykres zależności ciśnienia w kPa od objętości w dm³. Punkty A: 2 dm³, 100 kPa; C: 2 dm³, 200 kPa; B: 5 dm³, 200 kPa. Drogi od A do B biegną po odcinku AB i po łamanej ACB.",
+      intro:"Gaz doskonały o C_v = 3R/2 może przejść z A do B po odcinku AB lub po łamanej ACB. W_g oznacza pracę wykonaną przez gaz.",
       tasks:[
         openTask("2.1","Stosunek temperatur","Oblicz T_B/T_A. Uzasadnij, czy ten stosunek zależy od drogi.",[num("T_B / T_A",5,"",{"6.25":"Zależność T ∝ V² obowiązuje tylko wtedy, gdy przedłużenie prostej przechodzi przez początek układu. Prosta AB przecina oś ciśnienia powyżej zera. Porównaj iloczyny pV.","2":"To stosunek ciśnień. Temperatura zależy od iloczynu pV.","2.5":"To stosunek objętości. Temperatura zależy od iloczynu pV."})],2,
           "T_B/T_A = (200×5)/(100×2) = 5. Wynik zależy wyłącznie od parametrów A i B.",
           ["Użyłem iloczynu pV w obu stanach.","Odniosłem wynik do tych samych stanów końcowych."],
           "Porównaj pV dla A i B. Stany końcowe są wspólne dla obu dróg.","VI.11–VI.12"),
-        openTask("2.2","Praca gazu na drogach AB i ACB","Oblicz pracę wykonaną przez gaz na drodze AB oraz ACB.",[num("Praca na AB",450,"J",{},0.005,[{factor:0.001,unit:"kJ"}]),num("Praca na ACB",600,"J",{},0.005,[{factor:0.001,unit:"kJ"}])],2,
-          "Pod AB jest trapez: (100 + 200)/2 × (5 − 2) = 450 J. Na AC objętość jest stała, a pod CB leży prostokąt: 200 × 3 = 600 J. Jednostka kPa·dm³ jest równa J.",
-          ["Policzyłem pole trapezu pod AB.","Pominąłem pracę na pionowym odcinku AC i policzyłem prostokąt pod CB."],
-          "Sprawdź pola pod dwiema drogami. Sam przyrost ciśnienia przy stałej objętości nie daje pola.","VI.8, VI.11"),
+        openTask("2.2","Praca gazu na drogach AB i ACB","Oblicz pracę wykonaną przez gaz na drogach AB i ACB.",[num("Praca na AB",450,"J",{},0.005,[{factor:0.001,unit:"kJ"}]),num("Praca na ACB",600,"J",{},0.005,[{factor:0.001,unit:"kJ"}])],2,
+          "Pole pod odcinkiem AB ma kształt trapezu: (100 + 200)/2 × (5 − 2) = 450 J. Na AC objętość jest stała, a pole pod odcinkiem CB ma kształt prostokąta: 200 × 3 = 600 J. Jednostka kPa·dm³ jest równa J.",
+          ["Policzyłem pole trapezu pod AB.","Pominąłem pracę na pionowym odcinku AC i obliczyłem pole prostokąta pod odcinkiem CB."],
+          "Sprawdź pola pod dwiema drogami. Odcinek odpowiadający zmianie ciśnienia przy stałej objętości nie wyznacza pola pod wykresem.","VI.8, VI.11"),
         openTask("2.3","Ciepło na drogach AB i ACB","Oblicz ciepło pobrane na obu drogach. Wyjaśnij różnicę między wynikami.",[num("Ciepło na AB",1650,"J",{"450":"To praca. W bilansie uwzględnij także przyrost energii wewnętrznej.","1200":"To przyrost energii wewnętrznej. Na drodze AB gaz wykonuje też pracę."},0.005,[{factor:0.001,unit:"kJ"}]),num("Ciepło na ACB",1800,"J",{"600":"To praca. W bilansie uwzględnij także przyrost energii wewnętrznej.","1200":"To przyrost energii wewnętrznej. Na drodze ACB gaz wykonuje też pracę."},0.005,[{factor:0.001,unit:"kJ"}])],3,
           "ΔU = 3(200×5 − 100×2)/2 = 1200 J na obu drogach. Q_AB = 1650 J, Q_ACB = 1800 J. Nadwyżka 150 J odpowiada dodatkowej pracy gazu na drodze ACB.",
-          ["Wyznaczyłem wspólny przyrost ΔU.","Połączyłem ΔU i pracę na każdej drodze.","Wyjaśniłem różnicę ciepła różnicą pracy."],
+          ["Wyznaczyłem wspólny przyrost ΔU.","Połączyłem ΔU i pracę na każdej drodze.","Wyjaśniłem różnicę między ilościami pobranego ciepła różnicą między wykonanymi pracami."],
           "Najpierw ustal, który składnik bilansu jest wspólny. Potem dodaj do niego pracę na każdej drodze.","VI.3, VI.8, VI.10–VI.13")
       ]
     }
@@ -182,10 +182,10 @@ const bundles = [
     },
     own:{
       name:"Przemiany gazu w cylindrze",source:"fizLOGOS · wiązka T01",img:"own-1",
-      alt:"Wykres ciśnienia w kPa od temperatury w kelwinach. Odcinki łączą A: 300 K, 100 kPa; B: 450 K, 150 kPa; C: 450 K, 225 kPa; D: 300 K, 225 kPa.",
+      alt:"Wykres zależności ciśnienia w kPa od temperatury w kelwinach. Odcinki łączą A: 300 K, 100 kPa; B: 450 K, 150 kPa; C: 450 K, 225 kPa; D: 300 K, 225 kPa.",
       intro:"Ustalona ilość gazu doskonałego przechodzi kolejno przez stany A → B → C → D. Kolejne stany na wykresie łączą odcinki proste.",
       tasks:[
-        quiz("3.1","Właściwości przemian gazowych","Wybierz prawdę lub fałsz w każdym wierszu.",[
+        quiz("3.1","Właściwości przemian gazowych","Oceń prawdziwość każdego zdania.",[
           "Podczas A → B gaz pobiera ciepło.","Podczas B → C gaz pobiera ciepło.","W C → D energia wewnętrzna gazu pozostaje stała."
         ],["P","F","F"],2,[
           "T/p jest stałe, więc gaz się ogrzewa bez zmiany objętości i pobiera ciepło.",
@@ -303,19 +303,19 @@ const bundles = [
         {...openTask("4.1","Sprawność silnika cieplnego","Ustalona ilość jednoatomowego gazu doskonałego przechodzi cykl A → B → C → D → A przedstawiony na wykresie p(V). C_v = 3R/2, C_p = C_v + R. Przemiany zachodzą powoli. Współrzędne (V; p) wynoszą: A (5 dm³; 100 kPa), B (5 dm³; 300 kPa), C (11 dm³; 300 kPa), D (11 dm³; 100 kPa). Oblicz pracę użyteczną gazu, całkowite ciepło pobrane oraz sprawność silnika w jednym cyklu. Sprawność podaj jako ułamek dziesiętny.",[
           num("Praca użyteczna W_{g,cykl}",1200,"J",{"1800":"To praca rozprężania B–C. Od niej odejmij wartość pracy sprężania D–A."},5,[{factor:0.001,unit:"kJ"}]),
           num("Ciepło pobrane Q_pob",6000,"J",{"4200":"Taki wynik otrzymuje się po użyciu C_v na obu odcinkach ogrzewania. B–C jest izobarą; zastosuj C_p."},20,[{factor:0.001,unit:"kJ"}]),
-          num("Sprawność η",0.2,"",{"0.25":"Podzielono pracę przez ciepło oddane (4800 J). Mianownikiem sprawności jest ciepło pobrane."},0.003,[{factor:100,unit:"%"}])
+          num("Sprawność η",0.2,"",{"0.25":"Podzieliłeś pracę przez ciepło oddane (4800 J). Mianownikiem sprawności jest ciepło pobrane."},0.003,[{factor:100,unit:"%"}])
         ],4,
           "1 kPa·1 dm³ = 1 J. W_{g,cykl} = (300 − 100)·(11 − 5) J = 1200 J; W_cykl = −1200 J. Ciepło jest pobierane w A–B i B–C, bo iloczyn pV rośnie w obu przemianach. A–B: izochora, nR·ΔT = 5·(300 − 100) J = 1000 J, Q_AB = (C_v/R)·1000 J = 1500 J. B–C: izobara, nR·ΔT = 300·(11 − 5) J = 1800 J, Q_BC = (C_p/R)·1800 J = 4500 J. Q_pob = 6000 J. η = W_{g,cykl}/Q_pob = 1200/6000 = 0,20.",
-          ["Obliczyłem pracę użyteczną jako pole wnętrza cyklu.","Wskazałem przemiany, w których gaz pobiera ciepło.","Użyłem C_v dla izochory i C_p dla izobary.","Podzieliłem pracę użyteczną przez ciepło pobrane."],
+          ["Obliczyłem pracę użyteczną jako pole obszaru ograniczonego wykresem cyklu.","Wskazałem przemiany, w których gaz pobiera ciepło.","Użyłem C_v dla izochory i C_p dla izobary.","Podzieliłem pracę użyteczną przez ciepło pobrane."],
           "Rozpoznaj odcinki izochoryczne i izobaryczne. Na każdym sprawdź, jak zmienia się iloczyn pV.","I.7, VI.8, VI.11–VI.15"),extra:"own-4",extraAlt:"Wykres p(V): prostokątny cykl A (5 dm³; 100 kPa), B (5 dm³; 300 kPa), C (11 dm³; 300 kPa), D (11 dm³; 100 kPa), przebiegający zgodnie z ruchem wskazówek zegara."},
-        openTask("4.2","Bilans cyklu odwróconego","Czynnik roboczy urządzenia wykonuje pełny cykl odwrócony. Podczas sprężania siły zewnętrzne wykonują nad nim pracę o wartości 900 J, podczas rozprężania czynnik wykonuje pracę o wartości 300 J. W pełnym cyklu oddaje do cieplejszego zbiornika 2400 J ciepła. Nie występują inne transfery energii. Oblicz pracę całkowitą W_cal dostarczoną czynnikowi oraz ciepło Q_pob pobrane z chłodniejszego zbiornika w jednym cyklu.",[
+        openTask("4.2","Bilans cyklu odwróconego","Czynnik roboczy urządzenia wykonuje pełny cykl odwrócony. Podczas sprężania siły zewnętrzne wykonują nad nim pracę o wartości 900 J, podczas rozprężania czynnik wykonuje pracę o wartości 300 J. W pełnym cyklu oddaje do cieplejszego zbiornika 2400 J ciepła. Energia nie jest przekazywana w żaden inny sposób. Oblicz pracę całkowitą W_cal dostarczoną czynnikowi oraz ciepło Q_pob pobrane z chłodniejszego zbiornika w jednym cyklu.",[
           num("Praca dostarczona W_cal",600,"J",{"1200":"Dodano wartości obu prac. W bilansie pracy sprężanie i rozprężanie mają przeciwne znaki.","-600":"To praca netto wykonana przez czynnik W_{g,cykl}. Szukasz dodatniej pracy wykonanej nad czynnikiem."},2),
           num("Ciepło pobrane Q_pob",1800,"J",{"3000":"Do ciepła oddanego dodano pracę. Ciepło oddane jest sumą ciepła pobranego i dostarczonej pracy, więc przekształć bilans."},5)
         ],2,
           "Praca nad czynnikiem podczas sprężania wynosi +900 J, a podczas rozprężania −300 J. W_cal = 900 J − 300 J = 600 J. ΔU w cyklu = 0, więc 0 = Q_pob − Q_odd + W_cal. Q_pob = 2400 J − 600 J = 1800 J.",
           ["Odjąłem pracę rozprężania od pracy sprężania.","Zapisałem bilans cyklu z ΔU = 0."],
           "Rozpoznaj, która z prac oznacza dopływ energii do czynnika, a która odpływ.","VI.8, VI.14"),
-        openTask("4.3","Efektywność i jej granica teoretyczna","Pompa ciepła pracuje między dwoma zbiornikami ciepła o stałych temperaturach −3 °C i 27 °C. W czasie obejmującym pełną liczbę cykli dostarczono do czynnika pracę całkowitą 400 kJ, a pompa oddała cieplejszemu zbiornikowi 1600 kJ ciepła. Przyjmij T [K] = t [°C] + 273. Oblicz rzeczywistą efektywność EPC pompy oraz maksymalną teoretyczną efektywność EPC_max przy podanych temperaturach.",[
+        openTask("4.3","Efektywność i jej granica teoretyczna","Pompa ciepła pracuje między dwoma zbiornikami ciepła o stałych temperaturach −3 °C i 27 °C. W czasie obejmującym całkowitą liczbę cykli wykonano nad czynnikiem całkowitą pracę o wartości 400 kJ, a pompa oddała cieplejszemu zbiornikowi 1600 kJ ciepła. Przyjmij T [K] = t [°C] + 273. Oblicz rzeczywistą efektywność EPC pompy oraz maksymalną teoretyczną efektywność EPC_max przy podanych temperaturach.",[
           num("EPC",4,"",{"3":"To iloraz ciepła pobranego z chłodniejszego zbiornika i pracy, czyli współczynnik chłodniczy. EPC pompy grzewczej dotyczy ciepła oddanego.","0.25":"Odwrócono iloraz. W liczniku powinno znaleźć się ciepło oddane do ogrzewanego obszaru."},0.02),
           num("EPC_max",10,"",{"0.9":"W liczniku użyto 27 °C. Wstaw temperaturę bezwzględną wyrażoną w kelwinach."},0.05)
         ],2,

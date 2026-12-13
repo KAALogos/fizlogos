@@ -115,7 +115,7 @@ var mountGraphLab = (() => {
         const vVal = studentVals.val;
         if (Number.isFinite(vVal)) {
           if (Math.abs(vVal - (2 * Math.PI) / Math.abs(lineA)) < 0.25) {
-            notes.push("Pułapka maturalna: we wzorze T² = (4π²/g)·l pojawia się 4π², a nie 2π (zapomniałeś podnieść 2π do kwadratu).");
+            notes.push("Pułapka maturalna: we wzorze T² = (4π²/g)·l pojawia się 4π², a nie 2π (pamiętaj o podniesieniu 2π do kwadratu).");
           } else if (Math.abs(vVal - 4 * Math.PI * Math.PI * Math.abs(lineA)) < 2.5) {
             notes.push("Sprawdź przekształcenie: a = 4π²/g, więc g = 4π²/a, a nie 4π²·a.");
           }
@@ -161,7 +161,7 @@ var mountGraphLab = (() => {
         const notes = [];
         const vVal = studentVals.val;
         if (Number.isFinite(vVal) && Math.abs(vVal - lineA) < 0.15) {
-          notes.push("Pułapka jednostek CKE: oś X ma jednostkę [cm], więc nachylenie a jest w N/cm. Aby otrzymać k w N/m, pomnóż a przez 100!");
+          notes.push("Pułapka związana z jednostkami w zadaniach CKE: oś X ma jednostkę [cm], więc nachylenie a jest w N/cm. Aby otrzymać k w N/m, pomnóż a przez 100!");
         }
         return notes;
       },
@@ -241,7 +241,7 @@ var mountGraphLab = (() => {
       traps(studentVals, _ref, lineA) {
         const notes = [];
         if (Number.isFinite(studentVals.val) && Math.abs(studentVals.val - lineA) < 0.12) {
-          notes.push("Pułapka eV → J: nachylenie prostej ma jednostkę eV/(10¹⁴ Hz). Aby dostać h w 10⁻³⁴ J·s, przelicz 1 eV = 1,602·10⁻¹⁹ J (czyli h ≈ a · 1,602 · 10⁻³³ = 16,02·a · 10⁻³⁴? Uwaga: 1 eV / 10¹⁴ Hz = 1,602·10⁻³³ J·s → tutaj jednostka pola to 10⁻³⁴ J·s? Sprawdźmy: 0,414 × 1,602 = 0,663 — uwaga na rząd wielkości 10⁻³³ vs 10⁻³⁴!).");
+          notes.push("Pułapka eV → J: nachylenie prostej ma jednostkę eV/(10¹⁴ Hz). Aby otrzymać h w 10⁻³⁴ J·s, przelicz 1 eV = 1,602·10⁻¹⁹ J (czyli h ≈ a · 1,602 · 10⁻³³ = 16,02·a · 10⁻³⁴? Uwaga: 1 eV / 10¹⁴ Hz = 1,602·10⁻³³ J·s → jednostka stosowana w tym polu odpowiedzi to 10⁻³⁴ J·s? Sprawdź: 0,414 × 1,602 = 0,663 — uwaga na rząd wielkości 10⁻³³ a 10⁻³⁴!).");
         }
         return notes;
       },
@@ -256,7 +256,7 @@ var mountGraphLab = (() => {
     {
       id: "snell",
       title: "Prawo załamania (Snella)",
-      subtitle: "Wyznaczanie współczynnika załamania szkła n z zależności sin α od sin β",
+      subtitle: "Wyznaczanie współczynnika załamania szkła n na podstawie zależności sin α od sin β",
       formulaHint: "sin α = n · sin β   (n > 1 przy przejściu powietrze → szkło)",
       xSym: "sin β", xLabel: "sin β", ySym: "sin α", yLabel: "sin α",
       xs: [0.10, 0.20, 0.30, 0.40, 0.50, 0.58],
@@ -616,7 +616,7 @@ var mountGraphLab = (() => {
       const wideEnough = dX >= 0.5 * (xmax - xmin);
       triInfo.innerHTML = `
         <span>A = (${fmtNum(xA, 2)}; ${fmtNum(yA, 2)}), B = (${fmtNum(xB, 2)}; ${fmtNum(yB, 2)}) · <strong>Δx = ${fmtNum(dX, 2)}</strong>, <strong>Δy = ${fmtNum(dY, 2)}</strong></span>
-        ${st.triShow && !wideEnough ? `<p class="gl-warn">Trójkąt nachylenia jest za wąski (&lt; 50% osi). Na maturze rozstaw punkty A i B szeroko na prostej!</p>` : ""}
+        ${st.triShow && !wideEnough ? `<p class="gl-warn">Trójkąt nachylenia jest za wąski (&lt; 50% osi). Na maturze wybierz na prostej punkty A i B możliwie odległe od siebie!</p>` : ""}
       `;
     }
 
@@ -720,8 +720,8 @@ var mountGraphLab = (() => {
       const items = [
         [g.p1, `Dobór osi (linearyzacja): ${g.p1 ? "poprawne osie " + rich(sc.correctAxis) : "wybierz osie dające wykres liniowy (" + rich(sc.correctAxis) + ")"}.`],
         [g.p2, `Dopasowanie prostej: przecięto ${g.hits}/${st.data.pts.length} prostokątów niepewności${g.slopeInEnv ? " w dopuszczalnej obwiedni CKE" : " — nachylenie wykracza poza obwiednię prostych skrajnych"}.`],
-        [g.p3, `Odczyt nachylenia a: ${g.p3 ? "zgodny z narysowaną prostą." : `twoja prosta ma a = ${fmtNum(g.lineA, 3)} ${rich(sc.fields[0].unit)} — przelicz Δy/Δx na podstawie prostej.`}`],
-        [g.p4, `Wielkości pochodne: ${g.p4 ? "poprawne przeliczenie wzoru i niepewności/wyrazu wolnego." : !g.p2 ? "najpierw dopasuj poprawnie prostą do prostokątów niepewności." : `sprawdź ${!g.valOk ? rich(sc.fields[1].label) : ""}${!g.valOk && !g.uncOk ? " oraz " : ""}${!g.uncOk ? rich(sc.fields[2].label) : ""}.`}`],
+        [g.p3, `Odczyt współczynnika kierunkowego a: ${g.p3 ? "zgodny z narysowaną prostą." : `twoja prosta ma a = ${fmtNum(g.lineA, 3)} ${rich(sc.fields[0].unit)} — przelicz Δy/Δx na podstawie prostej.`}`],
+        [g.p4, `Wielkości pochodne: ${g.p4 ? "poprawne przekształcenie wzoru i niepewności/wyrazu wolnego." : !g.p2 ? "najpierw dopasuj poprawnie prostą do prostokątów niepewności." : `sprawdź ${!g.valOk ? rich(sc.fields[1].label) : ""}${!g.valOk && !g.uncOk ? " oraz " : ""}${!g.uncOk ? rich(sc.fields[2].label) : ""}.`}`],
       ];
       resultHtml = `
         <div class="response gl-feedback">

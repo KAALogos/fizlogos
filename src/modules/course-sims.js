@@ -127,7 +127,7 @@
           </div>
         </div>
         <div class="sim-pane">
-          <canvas class="sim-canvas" role="img" aria-label="Interaktywna konstrukcja biegu promieni i obrazu w cienkiej soczewce"></canvas>
+          <canvas class="sim-canvas" role="img" aria-label="Interaktywna konstrukcja biegu promieni i obrazu tworzonego przez cienką soczewkę"></canvas>
         </div>
         <div class="sim-presets" role="group" aria-label="Rodzaj soczewki">
           <button type="button" class="sim-preset" data-lens="conv" aria-pressed="true">Skupiająca (<i>f</i> &gt; 0)</button>
@@ -582,7 +582,7 @@
         ctx.textAlign = "center";
         ctx.lineJoin = "round";
         const lblY = drawH > 0 ? yTip + 14 : yTip - 9;
-        const imgLbl = phys.y < 0 ? "Obraz pozorny" : rawScaleClamped ? "Obraz (skróc.)" : "Obraz";
+        const imgLbl = phys.y < 0 ? "Obraz pozorny" : rawScaleClamped ? "Obraz (pomniejszony)" : "Obraz";
         ctx.strokeStyle = th.surfaceBg;
         ctx.lineWidth = 4;
         ctx.strokeText(imgLbl, yImgPx, lblY);
@@ -722,7 +722,7 @@
           </div>
         </div>
         <div class="sim-pane">
-          <canvas class="sim-canvas" role="img" aria-label="Symulacja fotokomórki i wykres maksymalnej energii kinetycznej fotoelektronów od częstotliwości"></canvas>
+          <canvas class="sim-canvas" role="img" aria-label="Symulacja fotokomórki i wykres zależności maksymalnej energii kinetycznej fotoelektronów od częstotliwości"></canvas>
         </div>
         <div class="sim-controls">
           <label class="sim-range-wrap">
@@ -788,7 +788,7 @@
     function spectralBandLabel(f14) {
       if (f14 < 4.0) return "podczerwień (IR)";
       if (f14 <= 7.5) return `${fmtPl(C_14 / f14, 0)} nm (widzialne)`;
-      return `${fmtPl(C_14 / f14, 0)} nm (nadfiolet UV)`;
+      return `${fmtPl(C_14 / f14, 0)} nm (nadfiolet (UV))`;
     }
 
     function computePhysics() {
@@ -1745,7 +1745,7 @@
           </div>
         </div>
         <div class="sim-pane">
-          <canvas class="sim-canvas" role="img" aria-label="Symulacja ruchu harmonicznego wahadła i sprężyny z wykresem wychylenia oraz odczytem okresu drgań"></canvas>
+          <canvas class="sim-canvas" role="img" aria-label="Symulacja ruchu harmonicznego wahadła i ciężarka na sprężynie z wykresem wychylenia oraz odczytem okresu drgań"></canvas>
         </div>
         <div class="sim-presets" role="group" aria-label="Wybór oscylatora">
           <button type="button" class="sim-preset" data-model="pendulum" aria-pressed="true">Wahadło matematyczne</button>
@@ -1852,9 +1852,9 @@
       outOmega.textContent = `${fmtPl(phys.omega, 2)} rad/s`;
       if (phys.isPend) {
         extraLbl.textContent = "Zależność od masy";
-        outExtra.textContent = "niezależny od m";
+        outExtra.textContent = "brak zależności od m";
       } else {
-        extraLbl.textContent = "Wydłużenie stat. \u0394l\u2080";
+        extraLbl.textContent = "Wydłużenie statyczne \u0394l\u2080";
         outExtra.textContent = `${fmtPl(phys.dl0Cm, 1)} cm`;
       }
 
@@ -2879,7 +2879,7 @@
           </div>
         </div>
         <div class="sim-pane">
-          <canvas class="sim-canvas" role="img" aria-label="Schemat obwodu ze źródłem o oporze wewnętrznym oraz wykres U od I i bilans mocy"></canvas>
+          <canvas class="sim-canvas" role="img" aria-label="Schemat obwodu ze źródłem o oporze wewnętrznym oraz wykres zależności U od I i bilans mocy"></canvas>
         </div>
         <div class="sim-presets" role="group" aria-label="Stan wyłącznika">
           <button type="button" class="sim-preset" data-circuit="closed" aria-pressed="true">Obwód zamknięty</button>

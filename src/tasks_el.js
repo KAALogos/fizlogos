@@ -114,18 +114,18 @@ Object.assign(bundles.find(b=>b.code==="E1"),{
     intro:"W próżni unieruchomiono dwa ładunki punktowe A = +30 nC i B = −40 nC. A leży 0,30 m na lewo od O, a B 0,30 m powyżej O. Oś x jest skierowana w prawo, oś y w górę. Przyjmij k = 8,99·10^{9} N·m²/C². W zadaniu 1.1 w O umieszcza się niezaburzający źródeł ładunek próbny −20 nC. W kolejnych zadaniach ładunku próbnego nie ma.",
     tasks:[
       sketchTask(openTask("1.1","Siła działająca na ładunek próbny","Zaznacz na szkicu punkt O. Narysuj wektory obu sił oraz ich wypadkową. Oblicz współrzędne siły wypadkowej i jej wartość w μN.",[
-        num("F_x",-59.933,"μN",{"59.933":"Siła na ładunek ujemny ma zwrot przeciwny do natężenia pola."},0.1),
+        num("F_x",-59.933,"μN",{"59.933":"Siła działająca na ładunek ujemny ma zwrot przeciwny do natężenia pola."},0.1),
         num("F_y",-79.911,"μN",{"79.911":"Ujemny ładunek próbny jest odpychany przez ujemne źródło B."},0.1),
         num("F_w",99.889,"μN",{"139.844":"Dodano wartości prostopadłych sił zamiast złożyć wektory."},0.2)],3,
-        "A przyciąga próbkę w lewo, B odpycha ją w dół. F_x = −k·30·10^{−9}·20·10^{−9}/0,30² N ≈ −59,93 μN; F_y ≈ −79,91 μN; F_w = √(F_x² + F_y²) ≈ 99,89 μN. Wypadkowa ma zwrot w lewo i w dół.",
-        ["Narysowałem od O siłę od A w lewo i siłę od B w dół. Wektor siły od B jest dłuższy.","Narysowałem od O wypadkową skierowaną w lewo i w dół."],
+        "A przyciąga ładunek próbny w lewo, a B odpycha go w dół. F_x = −k·30·10^{−9}·20·10^{−9}/0,30² N ≈ −59,93 μN; F_y ≈ −79,91 μN; F_w = √(F_x² + F_y²) ≈ 99,89 μN. Wypadkowa ma zwrot w lewo i w dół.",
+        ["Narysowałem wektory sił o początku w O: siły pochodzącej od A skierowanej w lewo oraz siły pochodzącej od B skierowanej w dół. Wektor siły od B jest dłuższy.","Narysowałem od O wypadkową skierowaną w lewo i w dół."],
         "Najpierw ustal zwrot każdego oddziaływania, następnie wyznacz współrzędne i długość wektora.","I.5, II.12, VII.2")),
       openTask("1.2","Natężenie pola dwóch źródeł","Po usunięciu ładunku próbnego wyznacz współrzędne i wartość natężenia pola w O. Podaj wyniki w kN/C i określ zwrot wektora.",[
         num("E_x",2.996667,"kN/C",{"-2.996667":"Pole dodatniego źródła A jest skierowane od A, nie ku niemu."},0.01),
         num("E_y",3.995556,"kN/C",{"-3.995556":"Pole ujemnego źródła B jest skierowane ku B."},0.01),
         num("E",4.994444,"kN/C",{"6.992222":"Dodano wartości natężeń zamiast prostopadłych wektorów."},0.015)],3,
         "E_x = k·30·10^{−9}/0,30² N/C ≈ 2,997 kN/C; E_y = k·40·10^{−9}/0,30² N/C ≈ 3,996 kN/C. E = √(E_x² + E_y²) ≈ 4,994 kN/C; w prawo i w górę.",
-        ["Określiłem zwrot wektora wypadkowego: w prawo i w górę."],"Zwroty pola zależą od znaków źródeł, nie od usuniętej próbki.","I.5, VII.3, VII.4"),
+        ["Określiłem zwrot wektora wypadkowego: w prawo i w górę."],"Zwroty pola zależą od znaków źródeł, nie od usuniętego ładunku próbnego.","I.5, VII.3, VII.4"),
       sketchTask(openTask("1.3","Superpozycja trzech pól","Do układu dodano ładunek C = +120 nC położony 0,60 m na prawo od O. Oblicz wartość natężenia w O w kN/C. Zaznacz na szkicu O i narysuj wektor wypadkowy.",[
         num("E",3.995556,"kN/C",{"7.203":"Pole C skierowano w prawo zamiast w lewo.","9.838":"Dla C użyto odległości 0,30 m zamiast 0,60 m."},0.015)],2,
         "Pole C w O ma zwrot w lewo i wartość k·120·10^{−9}/0,60² N/C ≈ 2,997 kN/C. Znika składowa pozioma, pozostaje pole od B: E ≈ 3,996 kN/C, pionowo w górę.",
@@ -140,24 +140,24 @@ Object.assign(bundles.find(b=>b.code==="E2"),{
   own:{
     name:"Metalowa czasza w polu elektrycznym",source:"fizLOGOS · wiązka E02",img:"e02",
     alt:"Metalowa zaokrąglona czasza na izolującej podstawie nad ujemnie naładowaną małą kulką, a w drugim kadrze uproszczony model z dwoma ładunkami punktowymi na osi.",
-    intro:"Metalową czaszę ustawiono na izolującym uchwycie nad małą ujemnie naładowaną kulką; nie ma kontaktu ani przepływu ładunku z otoczenia. Kulka znajduje się na osi symetrii czaszy. W zadaniu 2.1 czasza jest początkowo obojętna. W zadaniu 2.2 używamy odrębnego, uproszczonego modelu dwóch skupień ładunku punktowego, a nie dokładnego rozkładu powierzchniowego metalu.",
+    intro:"Metalową czaszę ustawiono na izolującym uchwycie nad małą ujemnie naładowaną kulką; nie ma kontaktu ani przepływu ładunku z otoczenia. Kulka znajduje się na osi symetrii czaszy. W zadaniu 2.1 czasza jest początkowo obojętna. W zadaniu 2.2 używamy odrębnego, uproszczonego modelu dwóch punktowych skupień ładunku, a nie dokładnego rozkładu ładunku na powierzchni metalu.",
     tasks:[
       {...rows(quiz("2.1","Indukcja i zwrot oddziaływania","Czasza jest początkowo obojętna. Wybierz znak ładunku na powierzchni czaszy bliższej kulce oraz rodzaj oddziaływania kulki z czaszą. Uzasadnij oba wybory, wskazując ruch elektronów.",[
-        "Ładunek na bliższej kulce powierzchni czaszy jest:",
+        "Ładunek na powierzchni czaszy położonej bliżej kulki jest:",
         "Kulka i czasza:"
       ],["dodatni","przyciągają się"],2,[
         "Ujemna kulka odpycha elektrony ku dalszej części metalu. Bliżej kulki pozostaje niedobór elektronów, czyli dodatni ładunek powierzchniowy; suma ładunków czaszy nadal wynosi zero.",
         "Bliższy obszar dodatni przyciąga kulkę silniej, niż dalszy obszar ujemny ją odpycha, więc przeważa przyciąganie."
-      ],"Porównaj zwrot siły na elektrony i odległości obszarów o przeciwnych znakach.","VII.1, VII.6, VI.4 (SP)"),[["ujemny","równy 0","dodatni"],["odpychają się","nie oddziałują wypadkowo","przyciągają się"]]),
+      ],"Porównaj zwrot siły na elektrony i odległości obszarów o przeciwnych znakach.","VII.1, VII.6, VI.4 (SP)"),[["ujemny","równy 0","dodatni"],["odpychają się","nie wywierają na siebie wypadkowej siły elektrycznej","przyciągają się"]]),
         method:true,
         checks:["Wyjaśniłem, że elektrony oddalają się od kulki i pozostawiają ładunek dodatni na bliższej powierzchni czaszy.","Porównałem odległości i wyjaśniłem, dlaczego przyciąganie przeważa nad odpychaniem."]},
-      openTask("2.2","Równowaga sił w modelu punktowym","W osobnym modelu na pionowej osi nieruchomy ładunek próbny −q leży 0,20 m poniżej skupienia +8 nC i 0,40 m poniżej skupienia −Q, gdzie Q > 0. Oblicz Q oraz całkowity ładunek obu skupień w nC, jeżeli siła elektryczna na próbkę znika. Wyjaśnij znak sumy.",[
+      openTask("2.2","Równowaga sił w modelu punktowym","W osobnym modelu na pionowej osi nieruchomy ładunek próbny −q leży 0,20 m poniżej skupienia +8 nC i 0,40 m poniżej skupienia −Q, gdzie Q > 0. Oblicz Q oraz całkowity ładunek obu skupień w nC, jeżeli wypadkowa siła elektryczna działająca na ładunek próbny jest równa zeru. Wyjaśnij znak sumy.",[
         num("Q",32,"nC",{"8":"Przyjęto równe ładunki, pomijając różne odległości.","16":"Użyto zależności odwrotnej od odległości zamiast od jej kwadratu."},0.1),
         num("Q_sum",-24,"nC",{"40":"Dodano wartości bezwzględne zamiast ładunków ze znakami.","24":"Odjęto ładunek dodatni od wartości ujemnego, ale pominięto znak sumy."},0.1)],2,
-        "Siła od +8 nC przyciąga próbkę w górę, od −Q odpycha w dół. Z równowagi kq·8/0,20² = kq·Q/0,40² (ładunki w tej samej jednostce); Q = 8·(0,40/0,20)² nC = 32 nC. Q_sum = 8 − 32 nC = −24 nC.",
+        "Ładunek +8 nC przyciąga ładunek próbny w górę, a ładunek −Q odpycha go w dół. Z równowagi kq·8/0,20² = kq·Q/0,40² (ładunki w tej samej jednostce); Q = 8·(0,40/0,20)² nC = 32 nC. Q_sum = 8 − 32 nC = −24 nC.",
         ["Wyjaśniłem, że bardziej oddalone ujemne skupienie musi mieć większą wartość ładunku. Dlatego suma jest ujemna."],
         "Zrównaj wartości przeciwnie skierowanych sił Coulomba, zachowując znaki przy obliczaniu sumy ładunków.","VII.1, VII.2, VII.6"),
-      {...rows(quiz("2.3","Znak ładunku przewodnika","Wróć do doświadczenia z metalową czaszą i ujemną kulką. W drugim doświadczeniu, przy tej samej geometrii, kulka nie doświadcza wypadkowej siły elektrycznej od czaszy. Ustal znak całkowitego ładunku czaszy i uzasadnij odpowiedź bez traktowania czaszy jak dokładnie dwóch ładunków punktowych.",[
+      {...rows(quiz("2.3","Znak ładunku przewodnika","Wróć do doświadczenia z metalową czaszą i ujemną kulką. W drugim doświadczeniu, przy tej samej geometrii, wypadkowa siła elektryczna wywierana przez czaszę na kulkę jest równa zeru. Ustal znak całkowitego ładunku czaszy i uzasadnij odpowiedź bez utożsamiania czaszy z układem dwóch ładunków punktowych.",[
         "Całkowity ładunek czaszy jest:"
       ],["ujemny"],2,[
         "Obojętna czasza przyciąga ujemną kulkę wskutek indukcji. Zanik siły wypadkowej wymaga dodatkowego odpychania, które zapewnia nadmiar ładunku ujemnego na czaszy. Dodatni nadmiar wzmocniłby przyciąganie. Model z zadania 2.2 ilustruje mechanizm, ale nie wyznacza rzeczywistego ładunku czaszy."
@@ -173,14 +173,14 @@ Object.assign(bundles.find(b=>b.code==="E3"),{
   own:{
     name:"Ruch naładowanych cząstek i kulek",source:"fizLOGOS · wiązka E03",img:"e03",
     alt:"Ujemna cząstka w jednorodnym polu skierowanym pionowo w dół oraz oddzielny wykres wartości siły odpychania dwóch kulek od ich odległości.",
-    intro:"W próżni, w warunkach pomijalnej grawitacji, ujemnie naładowana mikrocząstka ma masę 2,0 mg i ładunek −4,0 nC. Wpada w obszar jednorodnego pola skierowanego pionowo w dół. Jej początkowy pęd jest poziomy, w prawo, o wartości 12 nN·s. Po 1,0 ms opuszcza pole; wartość zmiany pędu wynosi 5,0 nN·s. Pomijamy inne siły. Odrębny układ w zadaniu 3.3 to dwie małe kulki o ładunkach jednoimiennych, jedna nieruchoma, druga o masie 2,0 g, początkowo w spoczynku. Ich oddziaływanie w przybliżeniu punktowym opisuje wykres F(r) = K/r², K = 6,0·10^{−6} N·m². Tarcie pomijamy.",
+    intro:"W próżni, w warunkach, w których można pominąć grawitację, ujemnie naładowana mikrocząstka ma masę 2,0 mg i ładunek −4,0 nC. Wpada w obszar jednorodnego pola skierowanego pionowo w dół. Jej początkowy pęd jest poziomy, w prawo, o wartości 12 nN·s. Po 1,0 ms opuszcza pole; wartość zmiany pędu wynosi 5,0 nN·s. Pomijamy inne siły. Odrębny układ w zadaniu 3.3 to dwie małe kulki o ładunkach jednoimiennych, jedna nieruchoma, druga o masie 2,0 g, początkowo w spoczynku. Ich oddziaływanie w przybliżeniu punktowym opisuje wykres F(r) = K/r², K = 6,0·10^{−6} N·m². Tarcie pomijamy.",
     tasks:[
       sketchTask(openTask("3.1","Pęd końcowy mikrocząstki","Zaznacz punkt B na polu szkicu. Narysuj od B wektor zmiany pędu oraz pęd końcowy. Przyjmij skalę 1 kratka = 1 nN·s. Podaj współrzędną pionową pędu końcowego (oś y w górę) oraz jego wartość.",[
-        num("p_y",5,"nN·s",{"-5":"Na ujemną cząstkę działa siła przeciwnie do wektora pola."},0.05),
+        num("p_y",5,"nN·s",{"-5":"Na ujemną cząstkę działa siła skierowana przeciwnie do wektora natężenia pola."},0.05),
         num("p_B",13,"nN·s",{"17":"Dodano długości prostopadłych wektorów.","7":"Odjęto długości wektorów zamiast złożyć je geometrycznie."},0.05)],2,
-        "Zmiana pędu ma zwrot w górę. p_x = 12 nN·s, p_y = +5 nN·s. Wektor p_B ma początek w B, współrzędne (12,5) nN·s, a jego długość wynosi √(12² + 5²) = 13 nN·s.",
+        "Zmiana pędu ma zwrot w górę. p_x = 12 nN·s, p_y = +5 nN·s. Wektor p_B ma początek w B, współrzędne (12,5) nN·s (pierwsza i druga współrzędna), a jego długość wynosi √(12² + 5²) = 13 nN·s.",
         ["Narysowałem zmianę pędu od B pionowo w górę na 5 kratek.","Narysowałem pęd końcowy od B: 12 kratek w prawo i 5 w górę."],
-        "Ustal zwrot siły na ujemny ładunek i złóż pędy wektorowo.","I.5, I.6, II.14, VII.7")),
+        "Ustal zwrot siły działającej na ujemny ładunek i złóż pędy wektorowo.","I.5, I.6, II.14, VII.7")),
       openTask("3.2","Natężenie pola i przyspieszenie","Oblicz natężenie pola w kN/C oraz wartość przyspieszenia cząstki w m/s².",[
         num("E",1.25,"kN/C",{"3":"Użyto pędu początkowego zamiast wartości zmiany pędu.","0.25":"Zamiast wartości zmiany pędu 5 nN·s przyjęto jedną jednostkę skali, 1 nN·s."},0.01),
         num("a",2.5,"m/s²",{"6":"Do obliczenia siły użyto pędu początkowego zamiast jego zmiany."},0.03)],2,
@@ -190,7 +190,7 @@ Object.assign(bundles.find(b=>b.code==="E3"),{
         num("a_A/a_B",9,"",{"3":"Przyjęto zależność odwrotną od odległości zamiast od jej kwadratu.","0.111111":"Odwrócono kolejność przyspieszeń w ilorazie."},0.03),
         num("v_B",20,"cm/s",{"34.641":"Przyjęto stałą siłę początkową na całej drodze.","25.820":"Przyjęto średnią arytmetyczną sił końcowych jako średnią na całej drodze."},0.1)],3,
         "a_A/a_B = F_A/F_B = (r_B/r_A)² = 9. Siła i przyspieszenie maleją przy wzroście odległości. Dla ładunków jednoimiennych E_p = K/r. W = K·(1/r_A − 1/r_B) = 40 μJ. E_{kB} = W, v_B = √(2W/m) = 0,20 m/s = 20 cm/s.",
-        [],"Zależność siły od odległości daje stosunek przyspieszeń; do szybkości użyj zmiany energii potencjalnej lub pola pod krzywą.","II.13, II.20, II.22, VII.2, VII.7, VII.8, VII.9")
+        [],"Zależność siły od odległości daje stosunek przyspieszeń; do obliczenia szybkości wykorzystaj zmianę energii potencjalnej lub pole pod krzywą.","II.13, II.20, II.22, VII.2, VII.7, VII.8, VII.9")
     ]
   }
 });

@@ -329,10 +329,10 @@ Object.assign(bundles.find(b=>b.code==="M1"),{
   transfer:"Zadania CKE wychodzą od wykresów i równań położenia oraz porównują rzuty. Wiązka fizLOGOS ćwiczy te same związki na wykresie prędkości i w dwóch osobnych próbach wyrzutni.",
   own:{
     name:"Wózek pomiarowy i wyrzutnia",source:"fizLOGOS · wiązka M01",img:"m01",
-    alt:"Trzy panele. A: wykres v_x od t dla 0–4 s, łamana od −2 m/s w chwili 0 s przez 0 m/s w chwili 1 s do 2 m/s w chwili 2 s, dalej stała 2 m/s do 4 s. B: kulka na wysokości 4,905 m nad podłogą z prędkością 6 m/s skierowaną poziomo. C: kulka na wysokości 4,905 m z prędkością 4,905 m/s skierowaną pionowo w górę.",
-    intro:"W pracowni badano ruch wózka po prostej oraz ruch małej kulki w komorze próżniowej. Wózek porusza się zgodnie z wykresem v_x(t). Osobne próby kulki rozpoczynają się z wysokości 4,905 m nad poziomą podłogą: w pierwszej kulkę wyrzucono poziomo z szybkością 6 m/s, w drugiej pionowo w górę z szybkością 4,905 m/s. g = 9,81 m/s². Ciała traktujemy jako punkty materialne, pomijamy opory. Wszystkie dane w modelu są dokładne.",
+    alt:"Trzy panele. A: wykres v_x od t dla 0–4 s, łamana od −2 m/s w chwili 0 s przez 0 m/s w chwili 1 s do 2 m/s w chwili 2 s, następnie wartość stała, równa 2 m/s, aż do chwili 4 s. B: kulka na wysokości 4,905 m nad podłogą z prędkością 6 m/s skierowaną poziomo. C: kulka na wysokości 4,905 m z prędkością 4,905 m/s skierowaną pionowo w górę.",
+    intro:"W pracowni badano ruch wózka po prostej oraz ruch małej kulki w komorze próżniowej. Wózek porusza się zgodnie z wykresem v_x(t). W obu próbach kulkę wyrzucano z wysokości 4,905 m nad poziomą podłogą: w pierwszej kulkę wyrzucono poziomo z szybkością 6 m/s, w drugiej pionowo w górę z szybkością 4,905 m/s. g = 9,81 m/s². Ciała traktujemy jako punkty materialne, pomijamy opory. Wszystkie dane w modelu są dokładne.",
     tasks:[
-        openTask("1.1","Droga i przemieszczenie wózka","Z wykresu wyznacz składową przyspieszenia w pierwszych dwóch sekundach, drogę w ciągu czterech sekund i składową przemieszczenia w tym czasie. Uzasadnij rozbieżność drogi i przemieszczenia.",[
+        openTask("1.1","Droga i przemieszczenie wózka","Z wykresu wyznacz składową przyspieszenia w pierwszych dwóch sekundach, drogę w ciągu czterech sekund i składową przemieszczenia w tym czasie. Wyjaśnij, dlaczego droga i przemieszczenie mają różne wartości.",[
           num("a_x",2,"m/s²",{"1":"Uwzględnij także ujemną prędkość początkową."},0.01),
           num("s",6,"m",{"4":"To przemieszczenie. Ujemny fragment prędkości też daje dodatnią drogę."},0.01),
           num("Δx",4,"m",{"6":"To suma pól bez uwzględnienia znaków, czyli droga."},0.01)],3,
@@ -340,7 +340,7 @@ Object.assign(bundles.find(b=>b.code==="M1"),{
           [],
           "Nachylenie wykresu określa przyspieszenie. Przy liczeniu drogi użyj pól geometrycznych, a przy przemieszczeniu – algebraicznych.","I.7, II.2, II.3, II.5, II.6"),
         openTask("1.2","Czas i zasięg rzutu poziomego","Oblicz czas lotu i poziomą odległość od wyrzutni do miejsca uderzenia w podłogę.",[
-          num("t",1,"s",{"0.5":"To h/g bez pierwiastka i właściwego współczynnika. Użyj równania spadku od spoczynku w pionie.","0.707":"W równaniu drogi spadku występuje czynnik 1/2."},0.005),
+          num("t",1,"s",{"0.5":"To h/g bez pierwiastka i właściwego współczynnika. Użyj równania opisującego spadek z zerową prędkością początkową w pionie.","0.707":"W równaniu drogi spadku występuje czynnik 1/2."},0.005),
           num("zasięg",6,"m",{"3":"Zasięg oblicza się dla całego czasu lotu; sprawdź czas."},0.01)],2,
           "4,905 = 9,81·t²/2, więc t = 1 s. v_x jest stałe: x − x_0 = 6·1 = 6 m.",
           [],
@@ -350,7 +350,7 @@ Object.assign(bundles.find(b=>b.code==="M1"),{
           num("h_max",6.131,"m",{"1.226":"To przyrost wysokości, nie wysokość nad podłogą.","4.905":"To wysokość początkowa; uwzględnij wzniesienie."},0)],2,
           "0 = 4,905 − 9,81·t_w, więc t_w = 0,5 s. Δy = 4,905·0,5 − 9,81·0,5²/2 = 1,22625 m. h_max = 4,905 + 1,22625 = 6,13125 m ≈ 6,131 m.",
           [],
-          "W najwyższym punkcie składowa pionowa prędkości znika, a wysokość jest sumą wysokości startu i wzniesienia.","II.3, II.4, II.6")
+          "W najwyższym punkcie składowa pionowa prędkości znika, a wysokość maksymalna jest sumą wysokości początkowej i przyrostu wysokości podczas wznieszenia.","II.3, II.4, II.6")
     ]
   }
 });
@@ -358,8 +358,8 @@ Object.assign(bundles.find(b=>b.code==="M2"),{
   transfer:"Obie wiązki łączą wykres pędu z siłą wypadkową i rozkład siły grawitacji na równi. W wiązce fizLOGOS trzeba jeszcze sprawdzić, czy tarcie statyczne wystarczy do utrzymania wózka.",
   own:{
     name:"Ruch wózka po torze i równi",source:"fizLOGOS · wiązka M02",img:"m02",
-    alt:"Dwa panele. A: wykres p_x od t, łamana od 4 kg·m/s w chwili 0 s do 16 kg·m/s w chwili 3 s i do 8 kg·m/s w chwili 5 s. B: równia o podstawie 4 m i wysokości 3 m z wózkiem o zablokowanych kołach w połowie długości; kąt α przy podstawie, oś x′ w dół równi, oś y′ prostopadle od równi.",
-    intro:"Wózek o masie 2 kg porusza się po prostym poziomym torze. W pierwszej próbie rejestrowano pęd według wykresu. W czasie od 3 s do 5 s działają wzdłuż osi x dwie siły: F_1 = 6 N w dodatnim zwrocie osi oraz F_2 w przeciwnym zwrocie. Inne siły równoważą się. W drugiej próbie wózek unieruchomiono hamulcem blokującym koła na nieruchomej równi. Dla tej równi sin α = 0,6 i cos α = 0,8. Współczynniki tarcia suchego zablokowanych kół: μ_s = 0,8, μ_k = 0,25. Nie działają dodatkowe siły poza grawitacją, reakcją i tarciem. g = 9,81 m/s².",
+    alt:"Dwa panele. A: wykres p_x od t, łamana od 4 kg·m/s w chwili 0 s do 16 kg·m/s w chwili 3 s i do 8 kg·m/s w chwili 5 s. B: równia o podstawie 4 m i wysokości 3 m z wózkiem o zablokowanych kołach w połowie długości; kąt α przy podstawie, oś x′ w dół równi, oś y′ prostopadła do powierzchni równi i skierowana na zewnątrz.",
+    intro:"Wózek o masie 2 kg porusza się po prostym poziomym torze. W pierwszej próbie rejestrowano pęd według wykresu. W czasie od 3 s do 5 s działają wzdłuż osi x dwie siły: F_1 = 6 N o zwrocie zgodnym z dodatnim zwrotem osi oraz F_2 o zwrocie przeciwnym. Inne siły równoważą się. W drugiej próbie wózek unieruchomiono hamulcem blokującym koła na nieruchomej równi. Dla tej równi sin α = 0,6 i cos α = 0,8. Współczynniki tarcia suchego zablokowanych kół: μ_s = 0,8, μ_k = 0,25. Nie działają dodatkowe siły poza grawitacją, reakcją i tarciem. g = 9,81 m/s².",
     tasks:[
         openTask("2.1","Zmiana pędu i wypadkowa sił","Wyznacz wartość przyspieszenia w pierwszych trzech sekundach i wartość F_2 w ostatnich dwóch sekundach. Podaj składową wypadkowej w drugim przedziale.",[
           num("a",2,"m/s²",{"4":"To wartość nachylenia wykresu pędu, czyli siła wypadkowa w niutonach."},0.01),
@@ -367,7 +367,7 @@ Object.assign(bundles.find(b=>b.code==="M2"),{
           num("F_2",10,"N",{"2":"Wypadkowa jest skierowana przeciwnie do F_1; uwzględnij znak przy dodawaniu sił."},0.01)],3,
           "F_W1,x = (16 − 4)/3 = 4 N, a = 4/2 = 2 m/s². F_W2,x = (8 − 16)/2 = −4 N. F_1 − F_2 = −4 N, więc F_2 = 10 N.",
           [],
-          "Nachylenie wykresu pędu daje składową siły wypadkowej; rozpisz równanie sił wzdłuż osi.","I.7, II.6, II.13, II.14"),
+          "Nachylenie wykresu pędu daje składową siły wypadkowej; zapisz równanie sił wzdłuż osi.","I.7, II.6, II.13, II.14"),
         openTask("2.2","Droga z wykresu pędu","Wyznacz drogę wózka od 0 s do 5 s.",[
           num("s",27,"m",{"12":"Uwzględnij także pierwszy przedział czasu.","15":"Uwzględnij także odcinek od 3 do 5 s.","54":"To pole pod wykresem pędu; podziel je przez masę."},0.01)],1,
           "Składowa pędu pozostaje dodatnia. Pole pod p_x(t) = (4 + 16)·3/2 + (16 + 8)·2/2 = 54 kg·m. s = 54 kg·m / 2 kg = 27 m.",
@@ -377,9 +377,9 @@ Object.assign(bundles.find(b=>b.code==="M2"),{
           num("F_r",15.7,"N",{"19.62":"To wartość siły grawitacji; reakcja odpowiada jej składowej normalnej."},0),
           num("F_ts",11.77,"N",{"12.56":"To graniczne tarcie, a nie wartość konieczna do równowagi."},0),
           num("F_ts,max",12.56,"N",{"3.92":"Użyto współczynnika tarcia kinetycznego zamiast statycznego."},0)],3,
-          "F_g = 2·9,81 = 19,62 N. F_r = 19,62·0,8 = 15,696 N. Do spoczynku potrzeba F_ts = 19,62·0,6 = 11,772 N w górę równi. F_ts,max = 0,8·15,696 = 12,5568 N. Ponieważ potrzebne tarcie nie przekracza granicy, spoczynek jest możliwy. Na diagramie F_g pionowo w dół, F_r prostopadle od równi, F_ts w górę równi.",
+          "F_g = 2·9,81 = 19,62 N. F_r = 19,62·0,8 = 15,696 N. Do utrzymania wózka w spoczynku potrzebna jest siła tarcia o wartości F_ts = 19,62·0,6 = 11,772 N w górę równi. F_ts,max = 0,8·15,696 = 12,5568 N. Ponieważ potrzebne tarcie nie przekracza granicy, spoczynek jest możliwy. Na diagramie F_g pionowo w dół, F_r prostopadle do powierzchni równi, na zewnątrz, F_ts w górę równi.",
           [],
-          "Rozłóż grawitację na dwie składowe. Następnie osobno sprawdź granicę tarcia statycznego.","I.6, II.12, II.13, II.17, II.23"))
+          "Rozłóż siłę grawitacji na dwie składowe. Następnie osobno sprawdź granicę tarcia statycznego.","I.6, II.12, II.13, II.17, II.23"))
     ]
   }
 });
@@ -388,22 +388,22 @@ Object.assign(bundles.find(b=>b.code==="M3"),{
   own:{
     name:"Tarcza obrotowa i ruch kulki na nici",source:"fizLOGOS · wiązka M03",img:"m03",
     alt:"Trzy panele. A: tarcza o promieniu 0,5 m widziana z góry, punkt P na brzegu, obrót przeciwnie do ruchu wskazówek zegara. B: pionowy okrąg o promieniu 1 m z najniższym punktem D i najwyższym G. C: wahadło stożkowe: nić PK długości 0,981 m odchylona od pionu o kąt θ, kulka K porusza się po poziomym okręgu o środku O i promieniu r.",
-    intro:"W trzech doświadczeniach badano ruch po okręgu. Tarcza o promieniu 0,5 m startuje ze spoczynku; przez 4 s jej przyspieszenie kątowe wynosi π/2 rad/s², potem przez 3 s obraca się jednostajnie. W drugim doświadczeniu kulka o masie 0,5 kg porusza się po pionowym okręgu na lekkiej nici długości 1 m, a w najwyższym punkcie v_góra² = 3gl. W trzecim doświadczeniu kulka o masie 0,625 kg wisi na lekkiej lince długości 0,981 m o dopuszczalnym napięciu 9,81 N. Badamy ruch wahadła stożkowego oraz podnoszenie tej kulki. Przyjmij g = 9,81 m/s², pomiń opory. Nici są nierozciągliwe.",
+    intro:"W trzech doświadczeniach badano ruch po okręgu. Tarcza o promieniu 0,5 m rozpoczyna ruch ze stanu spoczynku; przez 4 s jej przyspieszenie kątowe wynosi π/2 rad/s², potem przez 3 s obraca się jednostajnie. W drugim doświadczeniu kulka o masie 0,5 kg porusza się po pionowym okręgu na lekkiej nici długości 1 m, a w najwyższym punkcie v_góra² = 3gl. W trzecim doświadczeniu kulka o masie 0,625 kg wisi na lekkiej lince długości 0,981 m o dopuszczalnym napięciu 9,81 N. Badamy ruch wahadła stożkowego oraz podnoszenie tej kulki. Przyjmij g = 9,81 m/s², pomiń opory. Nici są nierozciągliwe.",
     tasks:[
-        sketchTask(openTask("3.1","Kinematyka tarczy","Oblicz liczbę obrotów tarczy w ciągu 7 s oraz wartość przyspieszenia dośrodkowego i stycznego punktu na brzegu w chwili 2 s. Przyspieszenia podaj do 0,01 m/s². Narysuj oba wektory przyspieszenia w punkcie P, a następnie ich sumę.",[
-          num("liczba obrotów",5,"",{"7":"Cały czas potraktowano jak ruch z końcową prędkością kątową."},0.005),
+        sketchTask(openTask("3.1","Kinematyka tarczy","Oblicz liczbę obrotów tarczy w ciągu 7 s oraz wartość przyspieszenia dośrodkowego i stycznego punktu na brzegu w chwili 2 s. Przyspieszenia podaj z dokładnością do 0,01 m/s². Narysuj oba wektory przyspieszenia w punkcie P, a następnie ich sumę.",[
+          num("liczba obrotów",5,"",{"7":"Założono, że przez cały czas tarcza obracała się z końcową prędkością kątową."},0.005),
           num("a_r",4.93,"m/s²",{"1.57":"To szybkość punktu na brzegu, a nie przyspieszenie dośrodkowe."},0),
           num("a_s",0.79,"m/s²",{"1.57":"To wartość przyspieszenia kątowego; pomnóż ją przez promień."},0)],3,
-          "Po 4 s ω = (π/2)·4 = 2π rad/s, a Δφ_1 = (π/2)·4²/2 = 4π rad (2 obroty). Przez 3 s ruchu jednostajnego Δφ_2 = 6π rad (3 obroty). Razem 5. W chwili 2 s ω = π rad/s; a_r = π²·0,5 ≈ 4,9348 m/s², a_s = (π/2)·0,5 ≈ 0,7854 m/s². W P a_r w lewo ku O, a_s w górę zgodnie z ruchem; a jest przekątną równoległoboku.",
+          "Po 4 s ω = (π/2)·4 = 2π rad/s, a Δφ_1 = (π/2)·4²/2 = 4π rad (2 obroty). Przez 3 s ruchu jednostajnego Δφ_2 = 6π rad (3 obroty). Razem 5. W chwili t = 2 s ω = π rad/s; a_r = π²·0,5 ≈ 4,9348 m/s², a_s = (π/2)·0,5 ≈ 0,7854 m/s². W P a_r w lewo ku O, a_s w górę zgodnie z ruchem; a jest przekątną równoległoboku.",
           [],
-          "Wyznacz kąt obrotu osobno dla obu etapów. W chwili 2 s użyj chwilowej ω, a nie końcowej wartości po 4 s.","I.5, I.6, II.8, II.9, II.11, III.2, III.4")),
-        openTask("3.2","Napięcie nici w pionowym okręgu","Oblicz iloraz kwadratów szybkości w najniższym i najwyższym punkcie oraz iloraz wartości napięcia nici w tych punktach. Pierwszy wynik podaj do 0,001.",[
+          "Wyznacz kąt obrotu osobno dla obu etapów. W chwili t = 2 s użyj chwilowej ω, a nie końcowej wartości po 4 s.","I.5, I.6, II.8, II.9, II.11, III.2, III.4")),
+        openTask("3.2","Napięcie nici w pionowym okręgu","Oblicz iloraz kwadratów szybkości w najniższym i najwyższym punkcie oraz iloraz wartości napięcia nici w tych punktach. Pierwszy wynik podaj z dokładnością do 0,001.",[
           num("v_dół²/v_góra²",2.333,"",{"1.333":"To przyrost kwadratu szybkości podzielony przez jego wartość na górze. Uwzględnij wartość początkową."},0),
-          num("F_n,dół/F_n,góra",4,"",{"2":"Sprawdź znak grawitacji w równaniu na górze.","2.333":"Stosunek napięć nie jest równy stosunkowi kwadratów szybkości; działa także grawitacja."},0.01)],2,
+          num("F_n,dół/F_n,góra",4,"",{"2":"Sprawdź znak siły grawitacji w równaniu dla najwyższego punktu.","2.333":"Stosunek napięć nie jest równy stosunkowi kwadratów szybkości; działa także grawitacja."},0.01)],2,
           "Różnica wysokości = 2l, więc v_dół² = v_góra² + 4gl = 7gl. Stosunek kwadratów szybkości wynosi 7/3 ≈ 2,333. Na dole F_n,dół − mg = 7mg, czyli F_n,dół = 8mg. Na górze F_n,góra + mg = 3mg, czyli F_n,góra = 2mg. Napięcie pozostaje dodatnie; iloraz wynosi 4.",
           [],
-          "Zastosuj zachowanie energii między skrajnymi położeniami, następnie zapisz oddzielne równania radialne.","II.9, II.11, II.13, II.20"),
-        openTask("3.3","Graniczne napięcie linki","Oblicz największe przyspieszenie kulki podczas pionowego podnoszenia w górę, a w doświadczeniu z wahadłem stożkowym – największą prędkość kątową i odpowiadającą jej częstotliwość. Przyspieszenie i częstotliwość podaj do 0,001 jednostki.",[
+          "Zastosuj zasadę zachowania energii dla skrajnych położeń, następnie zapisz oddzielne równania radialne.","II.9, II.11, II.13, II.20"),
+        openTask("3.3","Graniczne napięcie linki","Oblicz największe przyspieszenie kulki podczas pionowego podnoszenia, a w doświadczeniu z wahadłem stożkowym – największą prędkość kątową i odpowiadającą jej częstotliwość. Przyspieszenie i częstotliwość podaj z dokładnością do 0,001 odpowiedniej jednostki.",[
           num("a_max",5.886,"m/s²",{"15.696":"To iloraz dopuszczalnego napięcia i masy. Odejmij przyspieszenie g wynikające z grawitacji."},0),
           num("ω_max",4,"rad/s",{"16":"Otrzymano kwadrat prędkości kątowej; wyciągnij pierwiastek."},0.005),
           num("f_max",0.637,"Hz",{"4":"To prędkość kątowa w rad/s, a nie częstotliwość w Hz."},0)],3,
@@ -427,13 +427,13 @@ Object.assign(bundles.find(b=>b.code==="M4"),{
           "Δv = [3; 4] m/s. Δp = 2·[3; 4] = [6; 8] kg·m/s. F_W = Δp/0,5 = [12; 16] N. Wartość F_W = √(12² + 16²) = 20 N.",
           [],
           "Odejmij wektory składowa po składowej; dopiero na końcu oblicz wartość siły.","I.5, II.3, II.12, II.13, II.14"),
-        openTask("4.2","Bilans pędu i energii w zderzeniu płaskim","Wyznacz masę wózka B z bilansu pędu i sprawdź ją w obu kierunkach. Podaj iloraz energii kinetycznej układu po zderzeniu i przed nim oraz określ rodzaj zderzenia.",[
+        openTask("4.2","Bilans pędu i energii w zderzeniu płaskim","Wyznacz masę wózka B z bilansu pędu i sprawdź otrzymaną wartość, korzystając z bilansu pędu wzdłuż obu osi. Podaj iloraz energii kinetycznej układu po zderzeniu i przed nim oraz określ rodzaj zderzenia.",[
           num("m_B",4,"kg",{"2":"Masy obu wózków nie muszą być jednakowe. Wykorzystaj obie składowe pędu."},0.01),
           num("E_k,po/E_k,przed",0.6,"",{"1":"Zachowanie pędu nie oznacza zachowania energii kinetycznej.","0.4":"To część energii utraconej, a nie część zachowanej."},0.005)],2,
           "Wzdłuż x: 2·5 = 2·1 + 2m_B, więc m_B = 4 kg. Wzdłuż y: 0 = 2·(−2) + 4·1, bilans spełniony. E_k,przed = 2·5²/2 = 25 J. E_k,po = 2·(1² + (−2)²)/2 + 4·(2² + 1²)/2 = 5 + 10 = 15 J. Iloraz 15/25 = 0,6. Zderzenie niesprężyste, ale nie doskonale niesprężyste, ponieważ wózki nie poruszają się razem.",
           [],
-          "Zachowaj pęd niezależnie wzdłuż każdej osi. Energie oblicz z kwadratów wartości prędkości.","I.7, II.15, II.16, II.20"),
-        openTask("4.3","Lot i reakcja podłoża podczas odbicia","Oblicz czas lotu do podłoża, szybkość przed uderzeniem, szybkość tuż po odbiciu i wartość średniej siły reakcji podłoża. Siłę podaj do 0,01 N.",[
+          "Zastosuj zasadę zachowania pędu osobno dla każdej osi. Energie oblicz z kwadratów wartości prędkości.","I.7, II.15, II.16, II.20"),
+        openTask("4.3","Lot i reakcja podłoża podczas odbicia","Oblicz czas lotu do podłoża, szybkość przed uderzeniem, szybkość tuż po odbiciu i wartość średniej siły reakcji podłoża. Siłę podaj z dokładnością do 0,01 N.",[
           num("t_lotu",1,"s",{},0.002),
           num("v_1",10,"m/s",{},0.005),
           num("v_2",8,"m/s",{"6.4":"Energia kinetyczna jest proporcjonalna do kwadratu szybkości, nie do szybkości."},0.005),
@@ -448,10 +448,10 @@ Object.assign(bundles.find(b=>b.code==="M5"),{
   transfer:"Obie wiązki dotyczą pływania i barometru. W wiązce fizLOGOS mała poprawka na ciśnienie pary zmienia zaokrąglony wynik, więc trzeba ocenić, kiedy wolno ją pominąć.",
   own:{
     name:"Pomiary hydrostatyczne i barometr",source:"fizLOGOS · wiązka M05",img:"m05",
-    alt:"Trzy panele. A: ten sam pływak (podstawa 0,01 m², wysokość 0,2 m) pływający w wodzie i w cieczy X, w cieczy X zanurzone 1,5 dm³. B: prasa hydrauliczna z tłokami o polach 5 cm² i 30 cm², na mały tłok działa dodatkowa siła 15 N. C: barometr: rurka zamknięta u góry, słup cieczy o wysokości h nad powierzchnią w zbiorniku, nad słupem para pod ciśnieniem 50 Pa, nad zbiornikiem ciśnienie atmosferyczne 98 150 Pa.",
+    alt:"Trzy panele. A: ten sam pływak (podstawa 0,01 m², wysokość 0,2 m) pływający w wodzie i w cieczy X, w cieczy X objętość zanurzonej części pływaka wynosi 1,5 dm³. B: prasa hydrauliczna z tłokami o polach 5 cm² i 30 cm², na mały tłok działa dodatkowa siła 15 N. C: barometr: rurka zamknięta u góry, słup cieczy o wysokości h nad powierzchnią w zbiorniku, nad słupem para pod ciśnieniem 50 Pa, nad zbiornikiem ciśnienie atmosferyczne 98 150 Pa.",
     intro:"Badano trzy układy cieczy w spoczynku. Pływak o masie 1,2 kg i objętości 2 dm³ pływa swobodnie w wodzie o gęstości 1000 kg/m³, a następnie w cieczy X wypiera 1,5 dm³ tej cieczy. W drugim układzie dwa tłoki prasy hydraulicznej znajdują się na tym samym poziomie; pola tłoków wynoszą 5 cm² i 30 cm². Przyłożono do małego tłoka dodatkową siłę 15 N. W trzecim układzie barometr zawiera modelową ciecz o gęstości 10 000 kg/m³. Ciśnienie atmosferyczne wynosi 98 150 Pa, a ciśnienie pary nasyconej w rurce 50 Pa. Przyjmij g = 9,81 m/s². Pomiń wypór powietrza, masę tłoków, tarcie, kapilarność i ściśliwość cieczy; temperatura jest stała.",
     tasks:[
-        openTask("5.1","Zanurzenie i gęstość cieczy","Wyznacz objętość części pływaka zanurzonej w wodzie, gęstość cieczy X oraz wartość siły wyporu działającej na pływak podczas swobodnego pływania. Siłę podaj do 0,001 N.",[
+        openTask("5.1","Zanurzenie i gęstość cieczy","Wyznacz objętość części pływaka zanurzonej w wodzie, gęstość cieczy X oraz wartość siły wyporu działającej na pływak podczas swobodnego pływania. Siłę podaj z dokładnością do 0,001 N.",[
           num("V_zan,w",1.2,"dm³",{"2":"To objętość całkowita pływaka, nie objętość zanurzona."},0.005),
           num("ρ_X",800,"kg/m³",{"1250":"Odwrócono stosunek wypieranych objętości. Pływak wypiera więcej cieczy X niż wody."},0.5),
           num("F_w",11.772,"N",{"19.62":"To wypór przy pełnym zanurzeniu w wodzie. Pływak pływa swobodnie."},0)],3,
@@ -464,7 +464,7 @@ Object.assign(bundles.find(b=>b.code==="M5"),{
           "S_1 = 5·10⁻⁴ m², S_2 = 30·10⁻⁴ m². Δp = 15/(5·10⁻⁴) = 30 000 Pa. ΔF_2 = Δp·S_2 = 90 N.",
           [],
           "Prawo Pascala wiąże przyrosty ciśnienia, nie siły. Skorzystaj z pól powierzchni obu tłoków.","II.13, II.24"),
-        openTask("5.3","Wysokość słupa cieczy i dokładność wyniku","Oblicz wysokość słupa cieczy, najpierw z uwzględnieniem ciśnienia pary, a potem bez niego. Obie wysokości podaj w milimetrach do czterech cyfr znaczących. Oceń, czy pominięcie ciśnienia pary zmienia wynik przy tej dokładności.",[
+        openTask("5.3","Wysokość słupa cieczy i dokładność wyniku","Oblicz wysokość słupa cieczy, najpierw z uwzględnieniem ciśnienia pary, a potem bez niego. Obie wysokości podaj w milimetrach, z dokładnością do czterech cyfr znaczących. Oceń, czy pominięcie ciśnienia pary zmienia wynik przy tej dokładności.",[
           num("h z poprawką",1000,"mm",{"1":"Podano wynik w metrach, a pole wymaga milimetrów.","1001":"To wynik po pominięciu ciśnienia pary."},0),
           num("h bez poprawki",1001,"mm",{"1000":"W tym polu nie odejmuj ciśnienia pary."},0)],2,
           "Z poprawką: h = (98 150 − 50)/(10 000·9,81) = 1 m = 1,000·10³ mm. Bez poprawki: h_0 = 98 150/98 100 m ≈ 1,000509684 m = 1000,509684 mm ≈ 1001 mm. Po zaokrągleniu do czterech cyfr znaczących wyniki są różne. W tym przypadku ciśnienia pary nie można pominąć przy wymaganej dokładności.",

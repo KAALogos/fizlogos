@@ -139,15 +139,15 @@ Object.assign(bundles.find(b=>b.code==="D1"),{
         "T = π/2 s ≈ 1,571 s. ω = 2π/T = 4 rad/s.",
         [],"Odczytaj odstęp między maksimami o tym samym znaku i zastosuj ω = 2π/T.","I.7, V.3, V.4"),
       openTask("1.2","Maksymalna prędkość i przyspieszenie","Oblicz maksymalne wartości prędkości i przyspieszenia platformy.",[
-        num("v_max",0.5,"m/s",{"50":"Amplitudę w centymetrach podstawiono jak w metrach.","2":"Obliczono a_max zamiast v_max."},0.005),
+        num("v_max",0.5,"m/s",{"50":"Amplitudę wyrażoną w centymetrach podstawiono bez przeliczenia na metry.","2":"Obliczono a_max zamiast v_max."},0.005),
         num("a_max",2,"m/s²",{"0.5":"Użyto ωA zamiast ω²A.","200":"Amplitudę podstawiono w centymetrach zamiast w metrach."},0.02)],2,
         "A = 12,5 cm = 0,125 m. v_max = ωA = 4·0,125 m/s = 0,50 m/s. a_max = ω²A = 16·0,125 m/s² = 2,0 m/s².",
         [],"Z wykresu odczytaj amplitudę, a z okresu wyznacz ω.","I.7, V.3, V.4"),
-      openTask("1.3","Współrzędne przyspieszenia i siły","W chwili t = π/12 s oblicz współrzędną przyspieszenia i współrzędną siły wypadkowej. Na podstawie znaków określ zwrot siły i uzasadnij, czy platforma wtedy przyspiesza, czy zwalnia w sensie zmiany wartości prędkości.",[
+      openTask("1.3","Współrzędne przyspieszenia i siły","W chwili t = π/12 s oblicz współrzędną przyspieszenia i współrzędną siły wypadkowej. Na podstawie znaków określ zwrot siły i uzasadnij, czy wartość prędkości platformy w tej chwili rośnie, czy maleje.",[
         num("a_x",-1,"m/s²",{"1":"Pominięto znak minus w a_x = −ω²x.","-2":"Użyto amplitudy zamiast chwilowego wychylenia."},0.02),
         num("F_{w x}",-0.3,"N",{"0.3":"Pominięto ujemny znak współrzędnej przyspieszenia.","-0.6":"Użyto maksymalnej wartości przyspieszenia zamiast chwilowej."},0.005)],2,
         "x = 0,125 cos(4·π/12) m = 0,0625 m. a_x = −16·0,0625 m/s² = −1 m/s². F_{w x} = 0,30·(−1) N = −0,30 N. Wykres x(t) opada, więc v_x jest ujemna; siła i prędkość mają ten sam zwrot (w lewo), dlatego wartość prędkości rośnie.",
-        ["Z dodatniego wychylenia wywnioskowałem, że siła jest skierowana w lewo.","Z nachylenia wykresu odczytałem ujemną prędkość i uzasadniłem wzrost jej wartości zgodnością zwrotów siły i prędkości."],
+        ["Z dodatniego wychylenia wywnioskowałem, że siła jest skierowana w lewo.","Z nachylenia wykresu odczytałem ujemny znak współrzędnej prędkości i uzasadniłem wzrost jej wartości zgodnością zwrotów siły i prędkości."],
         "Odczytaj znak nachylenia wykresu i oblicz chwilowe wychylenie z funkcji cosinus.","I.7, II.13, V.2, V.3, V.4")
     ]
   }
@@ -156,14 +156,14 @@ Object.assign(bundles.find(b=>b.code==="D2"),{
   transfer:"W CKE łączy się wykresy sił i okres sprężyny z pomiarem statycznym, a w wiązce fizLOGOS porównuje się sprężynowy czujnik siły z wahadłem użytym do pomiaru g.",
   own:{
     name:"Czujnik sprężynowy i wahadło",source:"fizLOGOS · wiązka D02",img:"d02",
-    alt:"Pionowa sprężyna czujnika z osią z zwróconą w dół od długości swobodnej oraz wahadło o długości 1,00 m wychylone o 5 stopni.",
+    alt:"Pionowa sprężyna czujnika z osią z skierowaną w dół, której początek odpowiada długości swobodnej sprężyny oraz wahadło o długości 1,00 m wychylone o 5 stopni.",
     intro:"W pracowni badane są dwa przyrządy. Ruchoma część pionowego czujnika sprężynowego ma masę 0,50 kg, a sprężyna współczynnik k = 50 N/m. Oś z jest zwrócona w dół, z = 0 odpowiada długości swobodnej sprężyny. W badanym zakresie sprężyna pozostaje rozciągnięta lub ma długość swobodną. Do obliczeń dla czujnika przyjmij g = 9,81 m/s². Drugim przyrządem jest wahadło matematyczne o długości 1,00 m, wychylane o około 5°. Zmierzono czasy 20 pełnych drgań: 39,8 s, 40,0 s i 40,2 s. W obu układach pomijamy opory i masę elementów sprężystych lub nici.",
     tasks:[
-      sketchTask(openTask("2.1","Współrzędne sił i równowaga","Oblicz położenie równowagi z_0 w centymetrach oraz współrzędne siły wypadkowej dla z = 4 cm i z = 12 cm. Naszkicuj wykresy współrzędnych siły sprężystości, ciężkości i siły wypadkowej od z = 0 do z = 12 cm.",[
+      sketchTask(openTask("2.1","Współrzędne sił i równowaga","Oblicz położenie równowagi z_0 w centymetrach oraz współrzędne siły wypadkowej dla z = 4 cm i z = 12 cm. Naszkicuj wykresy współrzędnych siły sprężystości, siły ciężkości i siły wypadkowej od z = 0 do z = 12 cm.",[
         num("z_0",9.81,"cm",{"0.0981":"Podano metry zamiast centymetrów.","19.62":"W warunku równowagi przyjęto masę 1 kg zamiast 0,50 kg."},0.03),
         num("F_{w z}(4 cm)",2.905,"N",{"6.905":"Dodano wartości sił zamiast współrzędnych.","-2.905":"Odwrócono znak wypadkowej względem osi skierowanej w dół."},0.02),
         num("F_{w z}(12 cm)",-1.095,"N",{"10.905":"Dodano wartości sił zamiast współrzędnych.","1.095":"Podano wartość siły zamiast jej ujemnej współrzędnej."},0.02)],3,
-        "F_{g z} = +mg = +4,905 N. F_{s z} = −kz. F_{w z} = mg − kz. z_0 = mg/k = 0,0981 m = 9,81 cm. Dla z = 0,04 m: F_{w z} = 4,905 − 2 = 2,905 N; dla z = 0,12 m: F_{w z} = 4,905 − 6 = −1,095 N. Wykres F_g jest poziomy na +4,905 N; F_s biegnie od (0;0) do (12;−6), F_w od (0;4,905) do (12;−1,095), jeśli z podano w cm.",
+        "F_{g z} = +mg = +4,905 N. F_{s z} = −kz. F_{w z} = mg − kz. z_0 = mg/k = 0,0981 m = 9,81 cm. Dla z = 0,04 m: F_{w z} = 4,905 − 2 = 2,905 N; dla z = 0,12 m: F_{w z} = 4,905 − 6 = −1,095 N. Wykres F_g jest poziomy na wysokości +4,905 N; F_s biegnie od (0;0) do (12;−6), F_w od (0;4,905) do (12;−1,095), jeśli z podano w cm.",
         ["Siła sprężystości: odcinek od 0 N przy z = 0 do −6 N przy z = 12 cm.","Siła ciężkości: poziomy odcinek na wysokości +4,905 N.","Siła wypadkowa: odcinek od +4,905 N do −1,095 N, przez 0 N przy z = 9,81 cm."],
         "Najpierw zapisz znaki sił dla osi skierowanej w dół. W równowadze ich suma wynosi zero.","I.6, I.7, II.13, V.1, V.2")),
       openTask("2.2","Okres drgań czujnika","Oblicz okres swobodnych drgań czujnika. Następnie oblicz okres po czterokrotnym zwiększeniu sztywności przy niezmienionej masie.",[
@@ -171,8 +171,8 @@ Object.assign(bundles.find(b=>b.code==="D2"),{
         num("T_nowy",0.314,"s",{"0.157":"Przyjęto odwrotną proporcjonalność okresu do k zamiast do √k.","1.257":"Zwiększenie sztywności pomylono ze zwiększeniem masy."},0.004)],2,
         "T = 2π√(0,50/50) s = 0,2π s ≈ 0,628 s. Przy k_nowy = 4k okres skraca się √4 = 2 razy, więc T_nowy ≈ 0,314 s.",
         [],"Okres zależy od pierwiastka z ilorazu m/k.","V.5"),
-      openTask("2.3","Pomiar przyspieszenia ziemskiego wahadłem","Wyznacz średni okres drgań wahadła, a następnie oszacuj g z długości i okresu. Podaj g do dwóch miejsc po przecinku.",[
-        num("T",2,"s",{"40":"Podano średni czas 20 drgań zamiast okresu.","1":"Policzono każde przejście przez równowagę jako pełny cykl (40 zamiast 20 cykli)."},0.005),
+      openTask("2.3","Pomiar przyspieszenia ziemskiego wahadłem","Wyznacz średni okres drgań wahadła, a następnie oszacuj g z długości i okresu. Podaj g z dokładnością do dwóch miejsc po przecinku.",[
+        num("T",2,"s",{"40":"Podano średni czas 20 drgań zamiast okresu.","1":"Policzono każde przejście przez położenie równowagi jako pełny cykl (40 zamiast 20 cykli)."},0.005),
         num("g",9.87,"m/s²",{"0.25":"Pominięto czynnik 4π² we wzorze g = 4π²l/T².","19.74":"Nie podniesiono okresu do kwadratu w mianowniku.","0.0247":"Użyto średniego czasu 20 cykli zamiast okresu jednego cyklu."},0.005)],2,
         "Średni czas 20 drgań: (39,8 + 40,0 + 40,2)/3 s = 40,0 s. T = 40,0/20 s = 2,00 s. W przybliżeniu małych wychyleń g = 4π²l/T² = 4π²·1,00/4 m/s² = π² m/s² ≈ 9,87 m/s².",
         [],"Uśrednij czasy, podziel przez liczbę cykli, a potem przekształć wzór na okres wahadła.","I.7, I.13, I.15, V.5, V.8e")
@@ -196,9 +196,9 @@ Object.assign(bundles.find(b=>b.code==="D3"),{
         num("Δl",20,"cm",{"0.2":"Podano metry zamiast centymetrów.","14.142":"Pominięto czynnik 2 przy przekształcaniu E_s = k(Δl)²/2."},0.1)],2,
         "E_s = 40·3²/2 + 60·2²/2 J = 180 J + 120 J = 300 J. |Δl| = √(2E_s/k) = √(600/15000) m = 0,20 m = 20 cm.",
         [],"Przy rozdzieleniu sprężyna ma długość swobodną. Uwzględnij energie kinetyczne obu platform.","II.20, V.6"),
-      openTask("3.3","Siły podczas rozprężania","Gdy ściśnięcie sprężyny zmaleje do połowy początkowego, oblicz współrzędną siły działającej na A i współrzędną przyspieszenia B. Uzasadnij, dlaczego wartości sił na obie platformy są równe mimo różnych przyspieszeń.",[
-        num("F_{s A}",-1500,"N",{"1500":"Podano wartość siły zamiast współrzędnej skierowanej w lewo.","-3000":"Użyto początkowego ściśnięcia zamiast połowy."},2),
-        num("a_B",25,"m/s²",{"37.5":"Podzielono siłę przez masę A zamiast masy B.","-25":"Siła na B jest skierowana w prawo, zgodnie z osią x."},0.1)],2,
+      openTask("3.3","Siły podczas rozprężania","Gdy ściśnięcie sprężyny zmaleje do połowy początkowego, oblicz współrzędną siły działającej na A i współrzędną przyspieszenia B. Uzasadnij, dlaczego wartości sił działających na obie platformy są równe mimo różnych przyspieszeń.",[
+        num("F_{s A}",-1500,"N",{"1500":"Podano wartość siły zamiast ujemnej współrzędnej siły skierowanej w lewo.","-3000":"Użyto początkowego ściśnięcia zamiast połowy."},2),
+        num("a_B",25,"m/s²",{"37.5":"Podzielono siłę przez masę A zamiast masy B.","-25":"Siła działająca na B jest skierowana w prawo, zgodnie z osią x."},0.1)],2,
         "Wartość siły sprężystości wynosi 15000·0,10 N = 1500 N. F_{s A} = −1500 N, F_{s B} = +1500 N. a_B = 1500/60 m/s² = 25 m/s². Siły na końcach lekkiej sprężyny mają równe wartości i przeciwne zwroty, lecz przyspieszenia zależą również od mas platform.",
         ["Wyjaśniłem równość wartości i przeciwne zwroty sił w modelu lekkiej sprężyny.","Powiązałem różne przyspieszenia z różnymi masami za pomocą II zasady dynamiki."],
         "Zastosuj prawo Hooke'a do aktualnego odkształcenia, a II zasadę dynamiki do właściwej platformy.","II.13, V.1")
