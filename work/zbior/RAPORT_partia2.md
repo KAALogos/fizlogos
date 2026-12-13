@@ -46,7 +46,7 @@ Pominięto 14 podzadań. Decyzje GPT sprawdziłem.
 
 ## Waga
 
-`index.html` waży **7 929 583 B (7,56 MiB)**; na main było 6 200 742 B.
+`index.html` waży **7 979 428 B (7,61 MiB)** po scaleniu z main 7cde41c (trener „Wykresy CKE”); na main przed Partią 2 było 6 200 742 B.
 
 Pierwsza wersja ważyła 8,27 MB. Zmniejszyły ją dwie zmiany:
 - wstęp wspólny dla podzadań jednego zadania jest zapisany raz (`ZL[n]` w pliku działu);
