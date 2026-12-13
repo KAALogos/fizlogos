@@ -1006,7 +1006,454 @@ def f_light_clock():
         label_sans(bar_x + rest_w, bar_y + bar_h + 18, "511", "middle", 11, muted),
         label_sans(bar_x + bar_w, bar_y + bar_h + 18, "852 keV", "end", 11, muted),
     ]
-    return course_figure_svg("fj01", 596, "Zegar świetlny dla v = 0,8c i bilans energii elektronu", body)
+    svg_text = course_figure_svg("fj01", 596, "Zegar świetlny dla v = 0,8c i bilans energii elektronu", body)
+    return svg_text.replace("<svg ", '<svg data-dual-style="quanta" ', 1)
+
+
+def f_nuclides():
+    def sub(v):
+        return f'<tspan baseline-shift="sub" font-size="72%">{v}</tspan>'
+
+    def sup(v):
+        return f'<tspan baseline-shift="super" font-size="72%">{v}</tspan>'
+
+    quanta_blue = "#244F7A"
+    quanta_orange = "#C45123"
+    quanta_fill = "#EDF3F8"
+    quanta_warm = "#FAE7DF"
+    quanta_shadow = "#E9E4DA"
+    muted = "#6A645B"
+    sans = "Segoe UI,system-ui,sans-serif"
+
+    def label_sans(x, y, s, anchor="middle", size=12, c=INK, weight="", cls=""):
+        cls_attr = f' class="{cls}"' if cls else ""
+        w_attr = f' font-weight="{weight}"' if weight else ""
+        return (
+            f'<text{cls_attr} x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-size="{size}" '
+            f'font-family="{sans}" fill="{c}"{w_attr}>{s}</text>'
+        )
+
+    def nucleus_circle(cx, cy, r, lbl="", excited=False):
+        out = [
+            f'<ellipse class="q-shadow" cx="{cx:.1f}" cy="{cy + r + 5:.1f}" rx="{r * 0.85:.1f}" ry="2.8" fill="{quanta_shadow}"/>',
+            f'<circle class="q-fill" cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{quanta_fill}" stroke="none"/>',
+            f'<circle class="q-construct" cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="none" stroke="{quanta_blue}" stroke-width="1.6"/>',
+        ]
+        if excited:
+            out.append(
+                f'<circle class="q-ghost" cx="{cx:.1f}" cy="{cy:.1f}" r="{r + 5:.1f}" fill="none" stroke="{quanta_blue}" stroke-width="1.2" stroke-dasharray="4 3"/>'
+            )
+        if lbl:
+            out.append(label_sans(cx, cy + 4, lbl, "middle", 11, INK, "bold"))
+        return out
+
+    body = [
+        label_sans(20, 32, "(a) Zapis nuklidu i trzy przemiany jądrowe", "start", 13.5, quanta_blue, "bold", "q-construct-text"),
+        # Anatomia zapisu 238/92 U
+        f'<ellipse class="q-shadow" cx="122" cy="120" rx="44" ry="3.5" fill="{quanta_shadow}"/>',
+        label_sans(104, 80, "238", "end", 15.5, quanta_orange, "bold", "q-accent-text"),
+        label_sans(104, 110, "92", "end", 15.5, quanta_blue, "bold", "q-construct-text"),
+        label_sans(110, 102, "U", "start", 33, INK, "bold"),
+        f'<line class="q-accent" x1="112" y1="74" x2="216" y2="66" stroke="{quanta_orange}" stroke-width="1.1"/>',
+        label_sans(224, 70, "A = 238 · liczba masowa (protony + neutrony)", "start", 12, INK),
+        f'<line class="q-construct" x1="112" y1="104" x2="216" y2="92" stroke="{quanta_blue}" stroke-width="1.1"/>',
+        label_sans(224, 96, "Z = 92 · liczba atomowa (protony)", "start", 12, INK),
+        f'<line class="q-muted" x1="142" y1="116" x2="216" y2="118" stroke="{muted}" stroke-width="1.1"/>',
+        label_sans(224, 122, "A − Z = 146 · liczba neutronów", "start", 12, muted),
+        line(20, 138, 590, 138, GRID, 1),
+    ]
+
+    # Wiersz 1: rozpad alfa
+    y1 = 169
+    body += [
+        label_sans(30, y1 + 4, "α", "middle", 15, quanta_orange, "bold", "q-accent-text"),
+        *nucleus_circle(84, y1, 15, "A, Z"),
+        f'<line class="q-construct" x1="106" y1="{y1}" x2="144" y2="{y1}" stroke="{quanta_blue}" stroke-width="1.5" marker-end="url(#ar)"/>',
+        *nucleus_circle(174, y1, 12.5, ""),
+        label_sans(174, y1 + 24, "A−4, Z−2", "middle", 10.2, muted),
+        label_sans(202, y1 + 4, "+", "middle", 13, muted),
+        f'<circle class="q-accent q-fill" cx="223" cy="{y1 - 3}" r="3.4" fill="{quanta_warm}" stroke="{quanta_orange}" stroke-width="1.2"/>',
+        f'<circle class="q-construct q-fill" cx="230" cy="{y1 - 3}" r="3.4" fill="{quanta_fill}" stroke="{quanta_blue}" stroke-width="1.2"/>',
+        f'<circle class="q-construct q-fill" cx="223" cy="{y1 + 4}" r="3.4" fill="{quanta_fill}" stroke="{quanta_blue}" stroke-width="1.2"/>',
+        f'<circle class="q-accent q-fill" cx="230" cy="{y1 + 4}" r="3.4" fill="{quanta_warm}" stroke="{quanta_orange}" stroke-width="1.2"/>',
+        label_sans(244, y1 + 4, f"{sup('4')}{sub('2')}He", "start", 12, quanta_orange, "bold", "q-accent-text"),
+        label_sans(348, y1 + 4, "A − 4,   Z − 2", "start", 12.5, INK, "bold"),
+        label_sans(458, y1 + 4, f"{sup('238')}U → {sup('234')}Th + {sup('4')}He", "start", 11.5, muted),
+        line(20, 199, 590, 199, "#ECE7DC", 0.9),
+    ]
+
+    # Wiersz 2: rozpad beta-
+    y2 = 228
+    body += [
+        label_sans(30, y2 + 4, f"β{sup('−')}", "middle", 15, quanta_orange, "bold", "q-accent-text"),
+        *nucleus_circle(84, y2, 14, "A, Z"),
+        f'<line class="q-construct" x1="106" y1="{y2}" x2="144" y2="{y2}" stroke="{quanta_blue}" stroke-width="1.5" marker-end="url(#ar)"/>',
+        *nucleus_circle(174, y2, 14, ""),
+        label_sans(174, y2 + 25, "A, Z+1", "middle", 10.2, muted),
+        label_sans(202, y2 + 4, "+", "middle", 13, muted),
+        f'<circle class="q-accent q-solid" cx="222" cy="{y2 - 5}" r="3.2" fill="{quanta_orange}"/>',
+        label_sans(232, y2 - 1, f"e{sup('−')}", "start", 12, quanta_orange, "bold", "q-accent-text"),
+        f'<path class="q-muted" d="M220 {y2 + 9} q 4 -5 8 0 t 8 0 t 8 0" fill="none" stroke="{muted}" stroke-width="1.2"/>',
+        label_sans(250, y2 + 12, f"ν̄{sub('e')}", "start", 11.5, muted),
+        label_sans(348, y2 + 4, "A bez zmiany,   Z + 1", "start", 12.5, INK, "bold"),
+        label_sans(500, y2 + 4, f"(w β{sup('+')}: Z − 1)", "start", 11.5, muted),
+        line(20, 256, 590, 256, "#ECE7DC", 0.9),
+    ]
+
+    # Wiersz 3: emisja gamma
+    y3 = 285
+    body += [
+        label_sans(30, y3 + 4, "γ", "middle", 15, quanta_orange, "bold", "q-accent-text"),
+        *nucleus_circle(84, y3, 13.5, "A, Z*", excited=True),
+        f'<line class="q-construct" x1="108" y1="{y3}" x2="144" y2="{y3}" stroke="{quanta_blue}" stroke-width="1.5" marker-end="url(#ar)"/>',
+        *nucleus_circle(174, y3, 13.5, "A, Z"),
+        label_sans(202, y3 + 4, "+", "middle", 13, muted),
+        f'<path class="q-accent" d="M218 {y3} q 5 -7 10 0 t 10 0 t 10 0 t 10 0" fill="none" stroke="{quanta_orange}" stroke-width="1.8" marker-end="url(#ar)"/>',
+        label_sans(266, y3 + 4, "γ", "start", 12.5, quanta_orange, "bold", "q-accent-text"),
+        label_sans(348, y3 + 4, "A i Z bez zmiany", "start", 12.5, INK, "bold"),
+        line(20, 316, 590, 316, GRID, 1),
+    ]
+
+    # Strefa (b): Krzywa energii wiązania (AME2020)
+    axis = Axes(68, 578, 494, 192, (0, 250), (0, 10))
+    ame_pts = (
+        (1, 0.000), (2, 1.112), (3, 2.827), (4, 7.074), (6, 5.332), (7, 5.606),
+        (12, 7.680), (16, 7.976), (28, 8.448), (40, 8.551), (56, 8.790), (62, 8.795),
+        (90, 8.710), (120, 8.505), (160, 8.180), (208, 7.867), (238, 7.570),
+    )
+    body += [
+        label_sans(20, 344, "(b) Energia wiązania na nukleon (AME2020)", "start", 13.5, quanta_blue, "bold", "q-construct-text"),
+        axis.draw([0, 50, 100, 150, 200], [0, 2, 4, 6, 8, 10], "", ""),
+        label_sans(78, 376, f"E{sub('w')} / A [MeV]", "start", 12, INK, "bold"),
+        label_sans(572, 598, "A", "end", 12, INK, "bold"),
+    ]
+    poly_pts = [axis.p(a, e) for a, e in ame_pts]
+    area_pts = [axis.p(1, 0), *poly_pts, axis.p(238, 0)]
+    body += [
+        f'<polygon class="q-fill" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in area_pts)}" fill="{quanta_fill}" opacity="0.6" stroke="none"/>',
+        f'<polyline class="q-construct" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in poly_pts)}" fill="none" stroke="{quanta_blue}" stroke-width="2.3"/>',
+    ]
+
+    # Punkty i czyste etykiety z odsyłaczami (zero nakładania)
+    x_h2, y_h2 = axis.p(2, 1.112)
+    x_he4, y_he4 = axis.p(4, 7.074)
+    x_o16, y_o16 = axis.p(16, 7.976)
+    x_ni62, y_ni62 = axis.p(62, 8.795)
+    x_pb, y_pb = axis.p(208, 7.867)
+    x_u, y_u = axis.p(238, 7.570)
+    body += [
+        f'<circle class="q-construct q-solid" cx="{x_h2:.1f}" cy="{y_h2:.1f}" r="3" fill="{quanta_blue}"/>',
+        f'<line class="q-muted" x1="{x_h2 + 4:.1f}" y1="{y_h2:.1f}" x2="{x_h2 + 22:.1f}" y2="{y_h2 - 2:.1f}" stroke="{muted}" stroke-width="1"/>',
+        label_sans(x_h2 + 26, y_h2 + 2, f"{sup('2')}H", "start", 11.5, INK),
+
+        f'<circle class="q-accent q-solid" cx="{x_he4:.1f}" cy="{y_he4:.1f}" r="3.4" fill="{quanta_orange}"/>',
+        f'<line class="q-muted" x1="{x_he4 + 4:.1f}" y1="{y_he4 - 2:.1f}" x2="{x_he4 + 24:.1f}" y2="{y_he4 - 12:.1f}" stroke="{muted}" stroke-width="1"/>',
+        label_sans(x_he4 + 28, y_he4 - 9, f"{sup('4')}He", "start", 11.5, quanta_orange, "bold", "q-accent-text"),
+
+        f'<circle class="q-construct q-solid" cx="{x_o16:.1f}" cy="{y_o16:.1f}" r="3" fill="{quanta_blue}"/>',
+        f'<line class="q-muted" x1="{x_o16 + 3:.1f}" y1="{y_o16 - 3:.1f}" x2="{x_o16 + 18:.1f}" y2="{y_o16 - 20:.1f}" stroke="{muted}" stroke-width="1"/>',
+        label_sans(x_o16 + 22, y_o16 - 18, f"{sup('16')}O", "start", 11.5, INK),
+
+        f'<circle class="q-accent q-solid" cx="{x_ni62:.1f}" cy="{y_ni62:.1f}" r="4.2" fill="{quanta_orange}" stroke="{PAPER}" stroke-width="1.2"/>',
+        f'<line class="q-accent" x1="{x_ni62:.1f}" y1="{y_ni62 - 6:.1f}" x2="{x_ni62 + 12:.1f}" y2="{y_ni62 - 26:.1f}" stroke="{quanta_orange}" stroke-width="1.1"/>',
+        label_sans(x_ni62 + 16, y_ni62 - 24, f"maksimum: {sup('56')}Fe, {sup('62')}Ni (~8,8 MeV)", "start", 11.5, quanta_orange, "bold", "q-accent-text"),
+
+        f'<circle class="q-construct q-solid" cx="{x_pb:.1f}" cy="{y_pb:.1f}" r="3" fill="{quanta_blue}"/>',
+        label_sans(x_pb, y_pb - 11, f"{sup('208')}Pb", "middle", 11.5, INK),
+
+        f'<circle class="q-construct q-solid" cx="{x_u:.1f}" cy="{y_u:.1f}" r="3.2" fill="{quanta_blue}"/>',
+        label_sans(x_u, y_u - 11, f"{sup('238')}U", "middle", 11.5, INK),
+
+        # Kierunki uwalniania energii w stronę maksimum
+        f'<line class="q-accent" x1="128" y1="518" x2="184" y2="518" stroke="{quanta_orange}" stroke-width="1.7" marker-end="url(#ar)"/>',
+        label_sans(156, 536, "synteza lekkich jąder", "middle", 11.2, quanta_orange, "bold", "q-accent-text"),
+        f'<line class="q-construct" x1="472" y1="518" x2="366" y2="518" stroke="{quanta_blue}" stroke-width="1.7" marker-end="url(#ar)"/>',
+        label_sans(419, 536, "rozszczepienie ciężkich jąder", "middle", 11.2, quanta_blue, "bold", "q-construct-text"),
+        label_sans(305, 636, "Punkty wyznaczono na podstawie tablic mas atomowych AME2020.", "middle", 11.2, muted),
+    ]
+    svg_text = course_figure_svg("fj02", 652, "Zapis nuklidu, przemiany jądrowe i energia wiązania (AME2020)", body)
+    return svg_text.replace("<svg ", '<svg data-dual-style="quanta" ', 1)
+
+
+def f_radioactive_decay():
+    def sub(v):
+        return f'<tspan baseline-shift="sub" font-size="72%">{v}</tspan>'
+
+    def sup(v):
+        return f'<tspan baseline-shift="super" font-size="72%">{v}</tspan>'
+
+    quanta_blue = "#244F7A"
+    quanta_orange = "#C45123"
+    quanta_fill = "#EDF3F8"
+    quanta_warm = "#FAE7DF"
+    muted = "#6A645B"
+    sans = "Segoe UI,system-ui,sans-serif"
+
+    def label_sans(x, y, s, anchor="middle", size=12, c=INK, weight="", cls=""):
+        cls_attr = f' class="{cls}"' if cls else ""
+        w_attr = f' font-weight="{weight}"' if weight else ""
+        return (
+            f'<text{cls_attr} x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-size="{size}" '
+            f'font-family="{sans}" fill="{c}"{w_attr}>{s}</text>'
+        )
+
+    axis = Axes(78, 294, 434, 212, (0, 4), (0, 1))
+    body = [
+        label_sans(20, 32, "(a) Zanik wykładniczy i graficzny odczyt czasu", "start", 13.5, quanta_blue, "bold", "q-construct-text"),
+        f'<line x1="78" y1="294" x2="544" y2="294" stroke="{INK}" stroke-width="1.5" marker-end="url(#ar)"/>',
+        f'<line x1="78" y1="294" x2="78" y2="66" stroke="{INK}" stroke-width="1.5" marker-end="url(#ar)"/>',
+        label_sans(88, 72, f"N / N{sub('0')}", "start", 12.5, INK, "bold"),
+        label_sans(584, 315, f"t / T{sub('1/2')}", "end", 12, INK, "bold"),
+    ]
+    for tick in range(5):
+        x, _ = axis.p(tick, 0)
+        body += [
+            line(x, 294, x, 82, "#ECE7DC", 0.9),
+            line(x, 294, x, 299, INK, 1.1),
+            label_sans(x, 315, str(tick), "middle", 12, INK, "bold" if tick == 2 else ""),
+        ]
+    for frac, txt in ((0.125, "1/8"), (0.25, "1/4"), (0.5, "1/2"), (1.0, "1")):
+        _, y = axis.p(0, frac)
+        body += [
+            line(78, y, 512, y, "#ECE7DC", 0.9),
+            line(73, y, 78, y, INK, 1.1),
+            label_sans(68, y + 4, txt, "end", 11.5, quanta_orange if frac == 0.25 else INK, "bold" if frac == 0.25 else ""),
+        ]
+
+    curve_pts = [axis.p(i / 30, 2 ** (-i / 30)) for i in range(121)]
+    area_pts = [axis.p(0, 0), *curve_pts, axis.p(4, 0)]
+    body += [
+        f'<polygon class="q-fill" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in area_pts)}" fill="{quanta_fill}" opacity="0.55" stroke="none"/>',
+        f'<polyline class="q-construct" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in curve_pts)}" fill="none" stroke="{quanta_blue}" stroke-width="2.5"/>',
+        label_sans(364, 120, f"N / N{sub('0')} = 2{sup('−t / T')}", "start", 13.5, quanta_blue, "bold", "q-construct-text"),
+        label_sans(364, 140, f"(gdzie T = T{sub('1/2')})", "start", 11.2, muted),
+    ]
+
+    for period, frac in ((1, "1/2"), (2, "1/4"), (3, "1/8")):
+        x, y = axis.p(period, 2 ** (-period))
+        if period == 2:
+            body += [
+                f'<line class="q-accent" x1="78" y1="{y:.1f}" x2="{x - 7:.1f}" y2="{y:.1f}" stroke="{quanta_orange}" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#ar)"/>',
+                f'<line class="q-accent" x1="{x:.1f}" y1="{y + 6:.1f}" x2="{x:.1f}" y2="288" stroke="{quanta_orange}" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#ar)"/>',
+                f'<circle class="q-accent q-solid" cx="{x:.1f}" cy="{y:.1f}" r="4.8" fill="{quanta_orange}" stroke="{PAPER}" stroke-width="1.3"/>',
+                label_sans(x + 16, y - 13, f"N/N{sub('0')} = 1/4  →  t = 2 T{sub('1/2')}", "start", 12, quanta_orange, "bold", "q-accent-text"),
+            ]
+        else:
+            body += [
+                f'<line class="q-muted" x1="78" y1="{y:.1f}" x2="{x:.1f}" y2="{y:.1f}" stroke="{muted}" stroke-width="1" stroke-dasharray="3 3"/>',
+                f'<line class="q-muted" x1="{x:.1f}" y1="{y:.1f}" x2="{x:.1f}" y2="294" stroke="{muted}" stroke-width="1" stroke-dasharray="3 3"/>',
+                f'<circle class="q-construct q-solid" cx="{x:.1f}" cy="{y:.1f}" r="3.4" fill="{quanta_blue}"/>',
+                label_sans(x + 10, y - 9, frac, "start", 11.5, quanta_blue, "bold", "q-construct-text"),
+            ]
+
+    # Strefa (b): Small multiples + przykład datowania C-14
+    body += [
+        line(20, 344, 590, 344, GRID, 1),
+        label_sans(20, 370, f"(b) Połowienie próbki i przykład datowania {sup('14')}C", "start", 13.5, quanta_blue, "bold", "q-construct-text"),
+    ]
+    bar_w, bar_h = 98, 22
+    for idx, (t_lbl, frac_val, pct_lbl, highlight) in enumerate((
+        ("t = 0", 1.0, "100%", False),
+        (f"t = T{sub('1/2')}", 0.5, "50%", False),
+        (f"t = 2 T{sub('1/2')}", 0.25, "25%", True),
+        (f"t = 3 T{sub('1/2')}", 0.125, "12,5%", False),
+    )):
+        bx = 44 + idx * 138
+        by = 398
+        stroke_c = quanta_orange if highlight else quanta_blue
+        fill_c = quanta_warm if highlight else quanta_fill
+        cls_f = "q-accent" if highlight else "q-construct"
+        body += [
+            f'<rect class="q-ghost" x="{bx}" y="{by}" width="{bar_w}" height="{bar_h}" rx="2" fill="none" stroke="{GRID}" stroke-width="1.2"/>',
+            f'<rect class="{cls_f} q-fill" x="{bx}" y="{by}" width="{bar_w * frac_val:.1f}" height="{bar_h}" rx="1.5" fill="{fill_c}" stroke="{stroke_c}" stroke-width="1.4"/>',
+            label_sans(bx + bar_w / 2, by - 8, t_lbl, "middle", 11.5, quanta_orange if highlight else INK, "bold" if highlight else ""),
+            label_sans(bx + bar_w / 2, by + bar_h + 17, pct_lbl, "middle", 11.2, quanta_orange if highlight else muted, "bold" if highlight else ""),
+        ]
+
+    body.append(
+        label_sans(305, 470, f"Dla {sup('14')}C (T{sub('1/2')} ≈ 5730 lat) przy N/N{sub('0')} = 1/4 wiek próbki wynosi ok. 11 460 lat.", "middle", 12, INK)
+    )
+    svg_text = course_figure_svg("fj03", 488, "Krzywa rozpadu wykładniczego i wiek próbki węgla-14", body)
+    return svg_text.replace("<svg ", '<svg data-dual-style="quanta" ', 1)
+
+
+def f_nuclear_energy():
+    def sub(v):
+        return f'<tspan baseline-shift="sub" font-size="72%">{v}</tspan>'
+
+    def sup(v):
+        return f'<tspan baseline-shift="super" font-size="72%">{v}</tspan>'
+
+    quanta_blue = "#244F7A"
+    quanta_orange = "#C45123"
+    quanta_gold = "#C98A1C"
+    quanta_fill = "#EDF3F8"
+    quanta_warm = "#FAE7DF"
+    quanta_shadow = "#E9E4DA"
+    muted = "#6A645B"
+    sans = "Segoe UI,system-ui,sans-serif"
+
+    def label_sans(x, y, s, anchor="middle", size=12, c=INK, weight="", cls=""):
+        cls_attr = f' class="{cls}"' if cls else ""
+        w_attr = f' font-weight="{weight}"' if weight else ""
+        return (
+            f'<text{cls_attr} x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-size="{size}" '
+            f'font-family="{sans}" fill="{c}"{w_attr}>{s}</text>'
+        )
+
+    def energy_glyph(cx, cy, r_in=5, r_out=15):
+        out = [f'<circle class="q-accent q-fill" cx="{cx:.1f}" cy="{cy:.1f}" r="{r_in}" fill="{quanta_warm}" stroke="{quanta_orange}" stroke-width="1.4"/>']
+        for i in range(8):
+            a = i * math.pi / 4
+            x1 = cx + (r_in + 3) * math.cos(a)
+            y1 = cy + (r_in + 3) * math.sin(a)
+            x2 = cx + r_out * math.cos(a)
+            y2 = cy + r_out * math.sin(a)
+            out.append(f'<line class="q-accent" x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{quanta_orange}" stroke-width="1.6" stroke-linecap="round"/>')
+        return out
+
+    def flat_nucleus(cx, cy, r, seed, n_dots=7):
+        rng = random.Random(seed)
+        out = [
+            f'<ellipse class="q-shadow" cx="{cx:.1f}" cy="{cy + r + 7:.1f}" rx="{r * 0.9:.1f}" ry="3" fill="{quanta_shadow}"/>',
+            f'<circle class="q-fill" cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{quanta_fill}" stroke="none"/>',
+            f'<circle class="q-construct" cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="none" stroke="{quanta_blue}" stroke-width="1.7"/>',
+        ]
+        pts = [(0.0, 0.0)]
+        for k in range(n_dots - 1):
+            a = k * 2 * math.pi / (n_dots - 1) + rng.uniform(-0.2, 0.2)
+            rr = r * 0.52
+            pts.append((rr * math.cos(a), rr * math.sin(a)))
+        for idx, (dx, dy) in enumerate(pts):
+            is_p = idx % 2 == 0
+            c = quanta_orange if is_p else quanta_blue
+            f = quanta_warm if is_p else quanta_fill
+            cls = "q-accent q-fill" if is_p else "q-construct q-fill"
+            out.append(f'<circle class="{cls}" cx="{cx + dx:.1f}" cy="{cy + dy:.1f}" r="3.6" fill="{f}" stroke="{c}" stroke-width="1.0"/>')
+        return out
+
+    # Strefa (a): Rozszczepienie U-235
+    body = [
+        label_sans(20, 30, "(a) Rozszczepienie ciężkiego jądra", "start", 13.5, quanta_blue, "bold", "q-construct-text"),
+        f'<circle class="q-construct q-solid" cx="56" cy="108" r="4.5" fill="{quanta_blue}"/>',
+        label_sans(56, 94, "n", "middle", 12, quanta_blue, "bold", "q-construct-text"),
+        f'<line class="q-construct" x1="68" y1="108" x2="116" y2="108" stroke="{quanta_blue}" stroke-width="1.8" marker-end="url(#ar)"/>',
+        *flat_nucleus(158, 108, 24, seed=235, n_dots=9),
+        label_sans(158, 152, f"{sup('235')}{sub('92')}U", "middle", 12.5, INK, "bold"),
+        f'<line class="q-construct" x1="196" y1="108" x2="246" y2="108" stroke="{quanta_blue}" stroke-width="1.8" marker-end="url(#ar)"/>',
+        *flat_nucleus(294, 78, 17, seed=141, n_dots=7),
+        f'<line class="q-construct" x1="316" y1="74" x2="342" y2="68" stroke="{quanta_blue}" stroke-width="1.4" marker-end="url(#ar)"/>',
+        label_sans(350, 82, f"{sup('141')}{sub('56')}Ba", "start", 12, INK, "bold"),
+        *flat_nucleus(294, 138, 14, seed=92, n_dots=6),
+        f'<line class="q-construct" x1="312" y1="142" x2="342" y2="148" stroke="{quanta_blue}" stroke-width="1.4" marker-end="url(#ar)"/>',
+        label_sans(350, 143, f"{sup('92')}{sub('36')}Kr", "start", 12, INK, "bold"),
+        f'<circle class="q-construct q-solid" cx="424" cy="90" r="3.8" fill="{quanta_blue}"/>',
+        f'<line class="q-construct" x1="432" y1="88" x2="454" y2="82" stroke="{quanta_blue}" stroke-width="1.4" marker-end="url(#ar)"/>',
+        f'<circle class="q-construct q-solid" cx="424" cy="108" r="3.8" fill="{quanta_blue}"/>',
+        f'<line class="q-construct" x1="432" y1="108" x2="456" y2="108" stroke="{quanta_blue}" stroke-width="1.4" marker-end="url(#ar)"/>',
+        f'<circle class="q-construct q-solid" cx="424" cy="126" r="3.8" fill="{quanta_blue}"/>',
+        f'<line class="q-construct" x1="432" y1="128" x2="454" y2="134" stroke="{quanta_blue}" stroke-width="1.4" marker-end="url(#ar)"/>',
+        label_sans(438, 154, "3 n", "middle", 12, quanta_blue, "bold", "q-construct-text"),
+        *energy_glyph(534, 98),
+        label_sans(534, 130, "+ energia", "middle", 12, quanta_orange, "bold", "q-accent-text"),
+        label_sans(534, 147, "ok. 200 MeV", "middle", 11.2, quanta_orange, "", "q-accent-text"),
+        label_sans(305, 190, f"n + {sup('235')}U → {sup('141')}Ba + {sup('92')}Kr + 3n   (ΣA = 236, ΣZ = 92)", "middle", 11.5, muted),
+        line(20, 210, 590, 210, GRID, 1),
+    ]
+
+    # Strefa (b): Synteza lekkich jąder
+    body += [
+        label_sans(20, 236, "(b) Synteza lekkich jąder (wypadkowo w Słońcu)", "start", 13.5, quanta_blue, "bold", "q-construct-text"),
+        f'<circle class="q-accent q-fill" cx="62" cy="282" r="6" fill="{quanta_warm}" stroke="{quanta_orange}" stroke-width="1.4"/>',
+        f'<circle class="q-accent q-fill" cx="62" cy="328" r="6" fill="{quanta_warm}" stroke="{quanta_orange}" stroke-width="1.4"/>',
+        f'<circle class="q-accent q-fill" cx="98" cy="268" r="6" fill="{quanta_warm}" stroke="{quanta_orange}" stroke-width="1.4"/>',
+        f'<circle class="q-accent q-fill" cx="98" cy="342" r="6" fill="{quanta_warm}" stroke="{quanta_orange}" stroke-width="1.4"/>',
+        f'<line class="q-accent" x1="72" y1="286" x2="118" y2="302" stroke="{quanta_orange}" stroke-width="1.4" marker-end="url(#ar)"/>',
+        f'<line class="q-accent" x1="72" y1="324" x2="118" y2="308" stroke="{quanta_orange}" stroke-width="1.4" marker-end="url(#ar)"/>',
+        f'<line class="q-accent" x1="106" y1="274" x2="128" y2="296" stroke="{quanta_orange}" stroke-width="1.4" marker-end="url(#ar)"/>',
+        f'<line class="q-accent" x1="106" y1="336" x2="128" y2="314" stroke="{quanta_orange}" stroke-width="1.4" marker-end="url(#ar)"/>',
+        label_sans(104, 368, "4 p  (gorąca plazma · tunelowanie)", "middle", 11.2, muted),
+        f'<line class="q-construct" x1="178" y1="305" x2="230" y2="305" stroke="{quanta_blue}" stroke-width="1.8" marker-end="url(#ar)"/>',
+        f'<ellipse class="q-shadow" cx="276" cy="332" rx="22" ry="2.8" fill="{quanta_shadow}"/>',
+        f'<circle class="q-accent q-fill" cx="270" cy="299" r="6.5" fill="{quanta_warm}" stroke="{quanta_orange}" stroke-width="1.3"/>',
+        f'<circle class="q-construct q-fill" cx="282" cy="299" r="6.5" fill="{quanta_fill}" stroke="{quanta_blue}" stroke-width="1.3"/>',
+        f'<circle class="q-construct q-fill" cx="270" cy="311" r="6.5" fill="{quanta_fill}" stroke="{quanta_blue}" stroke-width="1.3"/>',
+        f'<circle class="q-accent q-fill" cx="282" cy="311" r="6.5" fill="{quanta_warm}" stroke="{quanta_orange}" stroke-width="1.3"/>',
+        label_sans(276, 354, f"{sup('4')}{sub('2')}He", "middle", 12.5, INK, "bold"),
+        f'<line class="q-construct" x1="302" y1="296" x2="346" y2="278" stroke="{quanta_blue}" stroke-width="1.5" marker-end="url(#ar)"/>',
+        label_sans(356, 281, f"2 e{sup('+')}", "start", 12.5, quanta_blue, "bold", "q-construct-text"),
+        f'<line class="q-muted" x1="302" y1="314" x2="346" y2="332" stroke="{muted}" stroke-width="1.5" marker-end="url(#ar)"/>',
+        label_sans(356, 337, f"2 ν{sub('e')}", "start", 12.5, muted, "bold"),
+        *energy_glyph(534, 294),
+        label_sans(534, 326, "+ energia", "middle", 12, quanta_orange, "bold", "q-accent-text"),
+        label_sans(534, 343, "Q > 0", "middle", 11.2, quanta_orange, "", "q-accent-text"),
+        line(20, 388, 590, 388, GRID, 1),
+    ]
+
+    # Strefa (c): Dwie ścieżki ewolucji gwiazd (czysta płaska grafika Quanta)
+    sun_rays = "".join(
+        f'<line class="q-star-ring" x1="{104 + 21 * math.cos(a):.1f}" y1="{482 + 21 * math.sin(a):.1f}" '
+        f'x2="{104 + 26 * math.cos(a):.1f}" y2="{482 + 26 * math.sin(a):.1f}" stroke="{quanta_gold}" stroke-width="1.4" stroke-linecap="round"/>'
+        for a in [k * 2 * math.pi / 12 for k in range(12)]
+    )
+    burst = "".join(
+        f'<line class="q-accent" x1="{262 + 10 * math.cos(a):.1f}" y1="{626 + 10 * math.sin(a):.1f}" '
+        f'x2="{262 + (26 if k % 2 == 0 else 18) * math.cos(a):.1f}" y2="{626 + (26 if k % 2 == 0 else 18) * math.sin(a):.1f}" '
+        f'stroke="{quanta_orange}" stroke-width="1.7" stroke-linecap="round"/>'
+        for k, a in enumerate(i * 2 * math.pi / 14 for i in range(14))
+    )
+    body += [
+        label_sans(20, 414, "(c) Dwie ścieżki ewolucji gwiazd", "start", 13.5, quanta_blue, "bold", "q-construct-text"),
+        label_sans(20, 438, "1. MASA PODOBNA DO SŁOŃCA", "start", 11, quanta_blue, "bold", "q-construct-text"),
+        sun_rays,
+        f'<circle class="q-star-fill" cx="104" cy="482" r="15" fill="{quanta_gold}" stroke="{INK}" stroke-width="1"/>',
+        f'<line class="q-construct" x1="146" y1="482" x2="216" y2="482" stroke="{quanta_blue}" stroke-width="1.7" marker-end="url(#ar)"/>',
+        f'<circle class="q-fill" cx="272" cy="482" r="33" fill="{quanta_warm}" stroke="none"/>',
+        f'<circle class="q-star-fill" cx="272" cy="482" r="26" fill="{quanta_orange}" opacity="0.88" stroke="{INK}" stroke-width="1"/>',
+        f'<line class="q-construct" x1="322" y1="482" x2="404" y2="482" stroke="{quanta_blue}" stroke-width="1.7" marker-end="url(#ar)"/>',
+        label_sans(363, 466, "odrzucenie warstw", "middle", 11, muted),
+        f'<circle class="q-star-ring" cx="456" cy="482" r="28" fill="none" stroke="{quanta_blue}" stroke-width="1.2" stroke-dasharray="5 3" opacity="0.75"/>',
+        f'<circle class="q-fill" cx="456" cy="482" r="19" fill="{quanta_fill}" stroke="none"/>',
+        f'<circle class="q-star-ring" cx="456" cy="482" r="19" fill="none" stroke="{quanta_blue}" stroke-width="1.2"/>',
+        f'<circle cx="456" cy="482" r="4.8" fill="{PAPER}" stroke="{INK}" stroke-width="1.4"/>',
+        label_sans(104, 534, "Gwiazda jak Słońce", "middle", 11.8, INK),
+        label_sans(272, 534, "Czerwony olbrzym", "middle", 11.8, INK),
+        label_sans(456, 534, "Mgławica planetarna", "middle", 11.8, INK),
+        label_sans(456, 550, "i biały karzeł", "middle", 11.8, quanta_blue, "bold", "q-construct-text"),
+
+        line(20, 566, 590, 566, "#E6E1D6", 1),
+        label_sans(20, 588, "2. MASYWNA GWIAZDA", "start", 11, quanta_orange, "bold", "q-accent-text"),
+        f'<circle class="q-fill" cx="104" cy="626" r="25" fill="{quanta_fill}" stroke="none"/>',
+        f'<circle class="q-star-fill" cx="104" cy="626" r="18" fill="{quanta_blue}" stroke="{INK}" stroke-width="1"/>',
+        f'<line class="q-accent" x1="146" y1="626" x2="216" y2="626" stroke="{quanta_orange}" stroke-width="1.7" marker-end="url(#ar)"/>',
+        f'<circle class="q-star-ring" cx="262" cy="626" r="27" fill="none" stroke="{quanta_orange}" stroke-width="1.1" stroke-dasharray="4 3" opacity="0.65"/>',
+        burst,
+        f'<circle cx="262" cy="626" r="6.5" fill="{PAPER}" stroke="{quanta_orange}" stroke-width="1.8" class="q-accent"/>',
+        f'<path class="q-accent" d="M306 618 Q344 590 384 590" fill="none" stroke="{quanta_orange}" stroke-width="1.7" marker-end="url(#ar)"/>',
+        f'<path class="q-accent" d="M306 634 Q344 662 384 662" fill="none" stroke="{quanta_orange}" stroke-width="1.7" marker-end="url(#ar)"/>',
+
+        # Gwiazda neutronowa (dipol + oś)
+        f'<g transform="rotate(24 418 590)">'
+        f'<ellipse class="q-star-ring" cx="408" cy="590" rx="10" ry="16" fill="none" stroke="{quanta_blue}" stroke-width="1.1" opacity="0.7"/>'
+        f'<ellipse class="q-star-ring" cx="428" cy="590" rx="10" ry="16" fill="none" stroke="{quanta_blue}" stroke-width="1.1" opacity="0.7"/>'
+        f'<line class="q-star-ring" x1="418" y1="564" x2="418" y2="616" stroke="{quanta_blue}" stroke-width="1.6"/>'
+        f'<circle class="q-solid" cx="418" cy="590" r="4.5" fill="{quanta_blue}" stroke="{INK}" stroke-width="1"/>'
+        f'</g>',
+
+        # Czarna dziura (horyzont + soczewkowany dysk akrecyjny)
+        f'<circle class="q-star-ring" cx="418" cy="662" r="17" fill="none" stroke="{quanta_gold}" stroke-width="2.4" opacity="0.85"/>',
+        f'<ellipse class="q-star-ring" cx="418" cy="662" rx="30" ry="7.5" transform="rotate(-14 418 662)" fill="none" stroke="{quanta_gold}" stroke-width="2.8" opacity="0.9"/>',
+        f'<circle cx="418" cy="662" r="12.5" fill="{INK}"/>',
+        f'<path class="q-star-ring" d="M389 669 A30 7.5 -14 0 0 447 655" fill="none" stroke="{quanta_gold}" stroke-width="3.2"/>',
+
+        label_sans(104, 678, "Masywna gwiazda", "middle", 11.8, INK),
+        label_sans(262, 676, "Zapadnięcie jądra", "middle", 11.8, INK, "bold"),
+        label_sans(262, 692, "(możliwa supernowa)", "middle", 11, quanta_orange, "", "q-accent-text"),
+        label_sans(462, 594, "Gwiazda neutronowa", "start", 12, INK, "bold"),
+        label_sans(462, 666, "Czarna dziura", "start", 12, INK, "bold"),
+    ]
+    svg_text = course_figure_svg("fj04", 706, "Rozszczepienie, synteza i dwie ścieżki ewolucji gwiazd", body)
+    return svg_text.replace("<svg ", '<svg data-dual-style="quanta" ', 1)
 
 
 def f_reversibility():
@@ -1031,6 +1478,9 @@ FIGURES = {
     "fa01-widmo-wodoru": (f_hydrogen_spectrum, "Poziomy wodoru i trzy widzialne linie Balmera."),
     "fa02-fotoefekt": (f_photoelectric, "Fotokomórka, próg fotoemisji i rozkład trafień elektronów."),
     "fj01-zegar-swietlny": (f_light_clock, "Zegar świetlny dla v = 0,8c w dwóch układach odniesienia oraz bilans energii elektronu."),
+    "fj02-nuklidy": (f_nuclides, "Zapis nuklidu, bilans przemian α, β⁻, γ oraz krzywa energii wiązania na nukleon (AME2020)."),
+    "fj03-krzywa-rozpadu": (f_radioactive_decay, "Krzywa rozpadu wykładniczego N/N₀ z graficznym odczytem t = 2T₁/₂ dla węgla-14."),
+    "fj04-energia-gwiazd": (f_nuclear_energy, "Rozszczepienie U-235, synteza w łańcuchu protonowym i dwie ścieżki ewolucji gwiazd."),
     "t3-cylindry": (f_cylinders, "Dwa cylindry z gazem. W cylindrze A tłok przesuwa się w dół, energia przez pracę dopływa do gazu. W cylindrze B tłok przesuwa się w górę, energia odpływa od gazu."),
     "t3-tlok": (lambda: f_piston_area(), "Cylinder z tłokiem o powierzchni S przesuniętym o h. Dodatkowa objętość ΔV = S·h, siła gazu F = p·S skierowana w górę."),
     "t3-pole": (f_pv_curve, "Wykres p(V): krzywa od X (2 dm³; 150 kPa) do Y (4 dm³; 75 kPa), kierunek od Y do X. Obszar pod krzywą przybliżony wąskimi prostokątami."),

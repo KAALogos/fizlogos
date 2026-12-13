@@ -184,6 +184,9 @@ with sync_playwright() as pw:
         "FA01": "Poziomy wodoru od",
         "FA02": "Fotoemisja z katody",
         "FJ01": "Zegar świetlny dla v = 0,8c",
+        "FJ02": "Zapis nuklidu z liczbą masową A",
+        "FJ03": "Krzywa rozpadu wykładniczego",
+        "FJ04": "Rozszczepienie jądra uranu-235",
     }
     for code, expected in OWN.items():
         topic = page.evaluate("code => bundles.findIndex(bundle => bundle.code === code)", code)
@@ -218,6 +221,13 @@ with sync_playwright() as pw:
             page.locator("#mode").click()
             assert lab.is_visible()
         if code == "FJ01":
+            fig_wrap = intro.locator("figure.intro-figure").first
+            assert fig_wrap.get_attribute("data-fig-style") == "quanta"
+            fig_wrap.get_by_role("button", name="Feynman").click()
+            assert fig_wrap.get_attribute("data-fig-style") == "feynman"
+            fig_wrap.get_by_role("button", name="Quanta").click()
+            assert fig_wrap.get_attribute("data-fig-style") == "quanta"
+
             lab = page.locator("#sim-lab")
             assert lab.get_by_role("img", name="Symulacja zegara świetlnego", exact=False).is_visible()
             assert lab.locator('[data-result="ratio"]').inner_text() == "1,67"
@@ -234,6 +244,37 @@ with sync_playwright() as pw:
             assert lab.get_by_role("button", name="Animacja").get_attribute("aria-pressed") == "true"
             lab.get_by_role("button", name="Od początku").click()
             assert lab.locator('[data-result="observed"]').inner_text() == "10,0 μs"
+            page.locator("#mode").click()
+            assert lab.is_hidden()
+            page.locator("#mode").click()
+            assert lab.is_visible()
+        if code == "FJ03":
+            lab = page.locator("#sim-lab")
+            assert lab.get_by_role("img", name="Symulacja losowego rozpadu", exact=False).is_visible()
+            assert lab.locator('[data-result="half"]').inner_text() == "100"
+            assert lab.locator('[data-result="quarter"]').inner_text() == "50"
+            lab.get_by_role("button", name="Pauza").click()
+            t_slider = lab.locator('[data-param="time"]')
+            t_slider.fill("0")
+            t_slider.dispatch_event("input")
+            n_start = int(lab.locator('[data-result="remaining"]').inner_text())
+            assert n_start == 200
+            t_slider.fill("100")
+            t_slider.dispatch_event("input")
+            n_t1 = int(lab.locator('[data-result="remaining"]').inner_text())
+            t_slider.fill("200")
+            t_slider.dispatch_event("input")
+            n_t2 = int(lab.locator('[data-result="remaining"]').inner_text())
+            assert 0 <= n_t2 <= n_t1 <= n_start
+            lab.locator('[data-param="count"]').press("End")
+            assert lab.locator('[data-result="half"]').inner_text() == "200"
+            assert lab.locator('[data-result="quarter"]').inner_text() == "100"
+            lab.get_by_role("button", name="Statyczna").click()
+            assert lab.get_by_role("button", name="Statyczna").get_attribute("aria-pressed") == "true"
+            lab.get_by_role("button", name="Nowa próba").click()
+            lab.get_by_role("button", name="Animacja").click()
+            lab.get_by_role("button", name="Od początku").click()
+            assert lab.locator('[data-result="half"]').inner_text() == "100"
             page.locator("#mode").click()
             assert lab.is_hidden()
             page.locator("#mode").click()

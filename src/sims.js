@@ -2074,6 +2074,447 @@ function mountLightClockSim(root) {
   };
 }
 
+function mountDecaySim(root) {
+  root.innerHTML = `
+    <article class="sim-card sim-ciechanowski">
+      <div class="sim-head">
+        <div>
+          <p class="sim-kicker">Doświadczenie · Fizyka jądrowa</p>
+          <h3 class="sim-title">Rozpad promieniotwórczy</h3>
+        </div>
+        <div class="sim-head-actions">
+          <div class="sim-mode-switch" role="group" aria-label="Tryb wizualizacji">
+            <button type="button" data-view="anim" aria-pressed="true">Animacja</button>
+            <button type="button" data-view="static" aria-pressed="false">Statyczna</button>
+          </div>
+          <button type="button" class="quiet sim-play" data-action="play">Pauza</button>
+          <button type="button" class="quiet sim-play" data-resample>Nowa próba</button>
+          <button type="button" class="quiet sim-play" data-reset>Od początku</button>
+        </div>
+      </div>
+      <div class="sim-pane">
+        <canvas class="sim-canvas" role="img" aria-label="Symulacja losowego rozpadu promieniotwórczego obok krzywej wartości oczekiwanej"></canvas>
+      </div>
+      <div class="sim-controls">
+        <label class="sim-range-wrap">
+          <span>Liczba początkowa <i>N</i><sub>0</sub> <b class="mono" data-value="count" aria-hidden="true"></b></span>
+          <input type="range" min="50" max="400" step="50" value="200" data-param="count">
+        </label>
+        <label class="sim-range-wrap">
+          <span>Okres połowiczny <i>T</i><sub>1/2</sub> <b class="mono" data-value="half" aria-hidden="true"></b></span>
+          <input type="range" min="1" max="8" step="0.5" value="2" data-param="half">
+        </label>
+        <label class="sim-range-wrap" data-progress-wrap>
+          <span>Chwila pomiaru <i>t</i> <b class="mono" data-value="time" aria-hidden="true"></b></span>
+          <input type="range" min="0" max="400" step="5" value="200" data-param="time">
+        </label>
+      </div>
+      <div class="sim-telemetry">
+        <div><span>Pozostało <i>N</i>(<i>t</i>)</span><strong class="mono" data-result="remaining"></strong></div>
+        <div><span>Oczekiwane w <i>T</i><sub>1/2</sub></span><strong class="mono" data-result="half"></strong></div>
+        <div><span>Oczekiwane w 2<i>T</i><sub>1/2</sub></span><strong class="mono" data-result="quarter"></strong></div>
+        <div><span>Ułamek <i>N</i> / <i>N</i><sub>0</sub></span><strong class="mono" data-result="fraction"></strong></div>
+      </div>
+      <p class="sim-hint">Każde jądro rozpada się losowo. <span class="sim-ink-heat">Pojedyncza próba losowa</span> schodzi skokowo wokół <span class="sim-ink-blue">krzywej oczekiwanej N<sub>0</sub>·2<sup>−t/T</sup></span>. Zmień liczbę jąder i porównaj rozrzut wyników.</p>
+    </article>`;
+
+  const canvas = root.querySelector("canvas");
+  const countInput = root.querySelector('[data-param="count"]');
+  const halfInput = root.querySelector('[data-param="half"]');
+  const timeInput = root.querySelector('[data-param="time"]');
+  const countOut = root.querySelector('[data-value="count"]');
+  const halfOut = root.querySelector('[data-value="half"]');
+  const timeOut = root.querySelector('[data-value="time"]');
+  const progressWrap = root.querySelector("[data-progress-wrap]");
+  const playBtn = root.querySelector('[data-action="play"]');
+  const viewBtns = [...root.querySelectorAll("[data-view]")];
+  const outRemaining = root.querySelector('[data-result="remaining"]');
+  const outHalf = root.querySelector('[data-result="half"]');
+  const outQuarter = root.querySelector('[data-result="quarter"]');
+  const outFraction = root.querySelector('[data-result="fraction"]');
+
+  let viewMode = "anim";
+  let playing = true;
+  let tauRatio = 2.0; // t / T_1/2 in [0, 4]
+  let holdTimer = 0;
+  let rafId = 0;
+  let lastTs = null;
+  let stopped = false;
+
+  function makeSample(n) {
+    const times = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      times[i] = -Math.log(1 - Math.random() * 0.999999) / Math.LN2;
+    }
+    const sorted = Array.from(times).sort((a, b) => a - b);
+    return { grid: times, sorted };
+  }
+
+  let currentSample = makeSample(Number(countInput.value));
+  let history = [];
+
+  function countAlive(sorted, ratio) {
+    let lo = 0, hi = sorted.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (sorted[mid] <= ratio) lo = mid + 1;
+      else hi = mid;
+    }
+    return sorted.length - lo;
+  }
+
+  function updateTelemetry() {
+    const n0 = Number(countInput.value);
+    const halfLife = Number(halfInput.value);
+    const ratio = viewMode === "static" ? 4.0 : tauRatio;
+    const probeRatio = viewMode === "static" ? 2.0 : tauRatio;
+    const alive = countAlive(currentSample.sorted, probeRatio);
+
+    countOut.textContent = String(n0);
+    countInput.setAttribute("aria-valuetext", `${n0} jąder`);
+    halfOut.textContent = `${fmtPl(halfLife, 1)} s`;
+    halfInput.setAttribute("aria-valuetext", `${fmtPl(halfLife, 1)} sekundy`);
+    timeOut.textContent = `${fmtPl(probeRatio * halfLife, 1)} s`;
+    timeInput.setAttribute("aria-valuetext", `${fmtPl(probeRatio, 2)} okresu połowicznego`);
+    timeInput.value = String(Math.round(probeRatio * 100));
+
+    outRemaining.textContent = String(alive);
+    outHalf.textContent = fmtPl(n0 / 2, 0);
+    outQuarter.textContent = fmtPl(n0 / 4, 0);
+    outFraction.textContent = `${fmtPl(100 * alive / n0, 1)}%`;
+
+    return { n0, halfLife, ratio, probeRatio, alive };
+  }
+
+  function draw() {
+    if (stopped) return;
+    const { n0, halfLife, ratio, probeRatio } = updateTelemetry();
+    const p = simPalette();
+    const isDark = document.documentElement.dataset.theme === "antracyt";
+    const mobile = canvas.getBoundingClientRect().width < 520;
+    const fitted = fitCanvas(canvas, mobile ? 410 : 300);
+    if (!fitted) return;
+    const { ctx, w, h } = fitted;
+
+    const surfaceBg = isDark ? "#0D1117" : p.surface;
+    const inkMain = isDark ? "#E6EDF3" : p.ink;
+    const inkMuted = isDark ? "#8B949E" : p.muted;
+    const blueCol = isDark ? "#58A6FF" : p.cke;
+    const heatCol = isDark ? "#F07152" : p.heat;
+    const ghostCol = isDark ? "rgba(255,255,255,0.12)" : "rgba(23,22,20,0.12)";
+    const sepCol = isDark ? "rgba(255,255,255,0.12)" : p.border;
+
+    ctx.fillStyle = surfaceBg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Separator
+    ctx.strokeStyle = sepCol;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    if (mobile) {
+      ctx.moveTo(14, 174);
+      ctx.lineTo(w - 14, 174);
+    } else {
+      ctx.moveTo(w * 0.36, 16);
+      ctx.lineTo(w * 0.36, h - 16);
+    }
+    ctx.stroke();
+
+    // Zone 1: Nuclei grid
+    const gx0 = 14, gy0 = 36;
+    const gw = mobile ? w - 28 : w * 0.34 - 20;
+    const gh = mobile ? 128 : h - 56;
+    ctx.font = "700 12px Segoe UI, system-ui, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillStyle = blueCol;
+    ctx.fillText(`PRÓBKA (${n0} JĄDER)`, gx0, 22);
+
+    const aspect = gw / Math.max(40, gh);
+    const cols = Math.max(5, Math.round(Math.sqrt(n0 * aspect)));
+    const rows = Math.ceil(n0 / cols);
+    const cellW = gw / cols;
+    const cellH = gh / rows;
+    const radius = Math.max(2.1, Math.min(7.5, Math.min(cellW, cellH) * 0.34));
+
+    for (let i = 0; i < n0; i++) {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const cx = gx0 + (col + 0.5) * cellW;
+      const cy = gy0 + (row + 0.5) * cellH;
+      const decayT = currentSample.grid[i];
+      const alive = decayT > probeRatio;
+      const fresh = !alive && (probeRatio - decayT) < 0.09;
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      if (alive) {
+        ctx.fillStyle = blueCol;
+        ctx.fill();
+      } else if (fresh) {
+        ctx.fillStyle = heatCol;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius + 2.5, 0, Math.PI * 2);
+        ctx.strokeStyle = heatCol;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      } else {
+        ctx.strokeStyle = ghostCol;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+
+    // Zone 2: N(t) curve
+    const px0 = mobile ? 46 : w * 0.39 + 34;
+    const px1 = w - 22;
+    const py0 = mobile ? 210 : 38;
+    const py1 = h - 38;
+    const pw = px1 - px0;
+    const ph = py1 - py0;
+
+    ctx.font = "700 12px Segoe UI, system-ui, sans-serif";
+    ctx.fillStyle = heatCol;
+    ctx.textAlign = "left";
+    ctx.fillText("KRZYWA ZANIKU N(t)", px0, mobile ? 194 : 22);
+
+    const xAt = r => px0 + (r / 4) * pw;
+    const yAt = n => py1 - (n / n0) * ph;
+
+    // Subtle gridlines and labels
+    ctx.font = "11px Segoe UI, system-ui, sans-serif";
+    for (const frac of [0, 0.25, 0.5, 1]) {
+      const yy = yAt(n0 * frac);
+      ctx.strokeStyle = isDark ? "rgba(255,255,255,0.06)" : "rgba(23,22,20,0.06)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(px0, yy);
+      ctx.lineTo(px1, yy);
+      ctx.stroke();
+      ctx.fillStyle = inkMuted;
+      ctx.textAlign = "right";
+      ctx.fillText(String(Math.round(n0 * frac)), px0 - 6, yy + 3.5);
+    }
+    for (let k = 0; k <= 4; k++) {
+      const xx = xAt(k);
+      ctx.strokeStyle = isDark ? "rgba(255,255,255,0.06)" : "rgba(23,22,20,0.06)";
+      ctx.beginPath();
+      ctx.moveTo(xx, py0);
+      ctx.lineTo(xx, py1);
+      ctx.stroke();
+      ctx.fillStyle = inkMuted;
+      ctx.textAlign = "center";
+      ctx.fillText(k === 0 ? "0" : `${fmtPl(k * halfLife, 0)} s`, xx, py1 + 16);
+    }
+    ctx.fillStyle = inkMuted;
+    ctx.textAlign = "right";
+    ctx.fillText("t [s]", px1, py1 + 30);
+
+    // Axes
+    ctx.strokeStyle = inkMain;
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.moveTo(px0, py0 - 6);
+    ctx.lineTo(px0, py1);
+    ctx.lineTo(px1 + 6, py1);
+    ctx.stroke();
+
+    // History traces (previous runs)
+    history.forEach(prev => {
+      if (prev.length !== n0) return;
+      ctx.save();
+      ctx.strokeStyle = isDark ? "rgba(240,113,82,0.22)" : "rgba(184,59,36,0.2)";
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      let prevY = yAt(n0);
+      ctx.moveTo(px0, prevY);
+      for (let i = 0; i < prev.length; i++) {
+        if (prev[i] > 4) break;
+        const xx = xAt(prev[i]);
+        ctx.lineTo(xx, prevY);
+        prevY = yAt(n0 - i - 1);
+        ctx.lineTo(xx, prevY);
+      }
+      ctx.lineTo(px1, prevY);
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    // Expected smooth curve
+    ctx.save();
+    ctx.strokeStyle = blueCol;
+    ctx.lineWidth = 1.9;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    for (let s = 0; s <= 80; s++) {
+      const rr = (s / 80) * 4;
+      const xx = xAt(rr);
+      const yy = yAt(n0 * Math.pow(2, -rr));
+      if (s === 0) ctx.moveTo(xx, yy);
+      else ctx.lineTo(xx, yy);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // Expected marks at T_1/2 and 2T_1/2
+    for (const k of [1, 2]) {
+      const mx = xAt(k);
+      const my = yAt(n0 * Math.pow(2, -k));
+      ctx.beginPath();
+      ctx.arc(mx, my, 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = blueCol;
+      ctx.fill();
+    }
+
+    // Current random Monte Carlo stepped path up to `ratio`
+    ctx.save();
+    ctx.strokeStyle = heatCol;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    let curY = yAt(n0);
+    ctx.moveTo(px0, curY);
+    const sorted = currentSample.sorted;
+    for (let i = 0; i < sorted.length; i++) {
+      if (sorted[i] > ratio) break;
+      const xx = xAt(sorted[i]);
+      ctx.lineTo(xx, curY);
+      curY = yAt(n0 - i - 1);
+      ctx.lineTo(xx, curY);
+    }
+    ctx.lineTo(xAt(ratio), curY);
+    ctx.stroke();
+    ctx.restore();
+
+    // Current probe vertical line + dot
+    const pxProbe = xAt(probeRatio);
+    const pyProbe = yAt(countAlive(sorted, probeRatio));
+    ctx.save();
+    ctx.strokeStyle = isDark ? "rgba(255,255,255,0.28)" : "rgba(23,22,20,0.28)";
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.moveTo(pxProbe, py0);
+    ctx.lineTo(pxProbe, py1);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.beginPath();
+    ctx.arc(pxProbe, pyProbe, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = surfaceBg;
+    ctx.fill();
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = heatCol;
+    ctx.stroke();
+  }
+
+  function step(ts) {
+    if (stopped || viewMode !== "anim" || !playing) return;
+    if (lastTs === null) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    if (holdTimer > 0) {
+      holdTimer -= dt;
+      if (holdTimer <= 0) tauRatio = 0;
+    } else {
+      tauRatio += dt * 0.72;
+      if (tauRatio >= 4.0) {
+        tauRatio = 4.0;
+        holdTimer = 0.9;
+      }
+    }
+    draw();
+    rafId = requestAnimationFrame(step);
+  }
+
+  function syncPlayState() {
+    cancelAnimationFrame(rafId);
+    lastTs = null;
+    playBtn.hidden = viewMode === "static";
+    progressWrap.style.opacity = viewMode === "static" ? "0.45" : "1";
+    timeInput.disabled = viewMode === "static";
+    playBtn.textContent = playing ? "Pauza" : "Odtwórz";
+    if (viewMode === "anim" && playing && !stopped) {
+      rafId = requestAnimationFrame(step);
+    }
+  }
+
+  viewBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      viewMode = btn.dataset.view;
+      viewBtns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      syncPlayState();
+      draw();
+    });
+  });
+
+  playBtn.addEventListener("click", () => {
+    playing = !playing;
+    if (playing && tauRatio >= 4.0) {
+      tauRatio = 0;
+      holdTimer = 0;
+    }
+    syncPlayState();
+    draw();
+  });
+
+  countInput.addEventListener("input", () => {
+    history = [];
+    currentSample = makeSample(Number(countInput.value));
+    draw();
+  });
+
+  halfInput.addEventListener("input", () => {
+    draw();
+  });
+
+  timeInput.addEventListener("input", () => {
+    playing = false;
+    holdTimer = 0;
+    tauRatio = Number(timeInput.value) / 100;
+    syncPlayState();
+    draw();
+  });
+
+  root.querySelector("[data-resample]").addEventListener("click", () => {
+    history = [...history.slice(-2), currentSample.sorted];
+    currentSample = makeSample(Number(countInput.value));
+    if (viewMode === "anim") {
+      tauRatio = 0;
+      holdTimer = 0;
+      playing = true;
+      syncPlayState();
+    }
+    draw();
+  });
+
+  root.querySelector("[data-reset]").addEventListener("click", () => {
+    countInput.value = countInput.defaultValue;
+    halfInput.value = halfInput.defaultValue;
+    history = [];
+    currentSample = makeSample(Number(countInput.value));
+    tauRatio = 2.0;
+    holdTimer = 0;
+    viewMode = "anim";
+    playing = true;
+    viewBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === "anim")));
+    syncPlayState();
+    draw();
+  });
+
+  const observer = new ResizeObserver(draw);
+  observer.observe(canvas);
+  syncPlayState();
+  draw();
+  return {
+    stop: () => {
+      stopped = true;
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+    },
+    redraw: draw
+  };
+}
+
 const SIMS = {
   0: mountMeltingSim,
   1: mountPistonSim,
@@ -2086,7 +2527,8 @@ const SIMS = {
   [bundles.findIndex(({ code }) => code === "MG02")]: FizMG.mountLorentz,
   [bundles.findIndex(({ code }) => code === "MG03")]: FizMG.mountInduction,
   [bundles.findIndex(({ code }) => code === "FO03")]: mountInterferenceSim,
-  [bundles.findIndex(({ code }) => code === "FJ01")]: mountLightClockSim
+  [bundles.findIndex(({ code }) => code === "FJ01")]: mountLightClockSim,
+  [bundles.findIndex(({ code }) => code === "FJ03")]: mountDecaySim
 };
 
 let currentSimTopic = null;

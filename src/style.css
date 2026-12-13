@@ -2311,15 +2311,27 @@ details[open] > summary.f-row .f-name::before { content: "▾ "; }
 }
 .f-note { margin: 16px 0 4px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
 
-/* Styl symulacji Ciechanowskiego + przełącznik Animacja / Statyczna */
-.sim-mode-switch {
+/* Przełącznik stylu planszy (Quanta | Feynman) + styl symulacji Ciechanowskiego */
+.fig-style-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 540px;
+  margin-bottom: 6px;
+}
+.fig-style-label {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.fig-style-switch, .sim-mode-switch {
   display: inline-flex;
   border: 1px solid var(--border-strong);
   border-radius: 999px;
   padding: 2px;
   background: var(--bg);
 }
-.sim-mode-switch button {
+.fig-style-switch button, .sim-mode-switch button {
   border: 0;
   background: transparent;
   color: var(--muted);
@@ -2329,10 +2341,29 @@ details[open] > summary.f-row .f-name::before { content: "▾ "; }
   border-radius: 999px;
   line-height: 1.25;
 }
+.fig-style-switch button[aria-pressed="true"],
 .sim-mode-switch button[aria-pressed="true"] {
   background: var(--ink);
   color: var(--bg);
 }
+
+.intro-figure[data-fig-style="feynman"] svg text { font-family: Georgia, "Times New Roman", serif !important; }
+.intro-figure[data-fig-style="feynman"] .q-fill { fill: none !important; }
+.intro-figure[data-fig-style="feynman"] .q-shadow { opacity: 0 !important; }
+.intro-figure[data-fig-style="feynman"] .q-accent,
+.intro-figure[data-fig-style="feynman"] .q-construct { stroke: #171614 !important; }
+.intro-figure[data-fig-style="feynman"] rect.q-construct,
+.intro-figure[data-fig-style="feynman"] circle.q-solid { fill: #171614 !important; stroke: #171614 !important; }
+.intro-figure[data-fig-style="feynman"] rect.q-ghost,
+.intro-figure[data-fig-style="feynman"] .q-ghost { fill: none !important; stroke: #171614 !important; }
+.intro-figure[data-fig-style="feynman"] .q-accent-text,
+.intro-figure[data-fig-style="feynman"] .q-construct-text { fill: #171614 !important; }
+.intro-figure[data-fig-style="feynman"] .q-badge { fill: #FCFBF8 !important; stroke: #171614 !important; }
+.intro-figure[data-fig-style="feynman"] .q-badge-text { fill: #171614 !important; }
+.intro-figure[data-fig-style="feynman"] .q-bar-rest { fill: none !important; stroke: #171614 !important; }
+.intro-figure[data-fig-style="feynman"] .q-bar-kin { fill: url(#fj01-hatch) !important; stroke: #171614 !important; }
+.intro-figure[data-fig-style="feynman"] .q-star-fill { fill: #FCFBF8 !important; stroke: #171614 !important; stroke-width: 1.5 !important; }
+.intro-figure[data-fig-style="feynman"] .q-star-ring { stroke: #171614 !important; }
 
 .sim-ciechanowski .sim-pane {
   border: 0;

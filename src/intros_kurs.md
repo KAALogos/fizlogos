@@ -320,6 +320,10 @@ Masa związanego jądra jest mniejsza od sumy mas jego swobodnych nukleonów. De
 
 Energia reakcji Q wynika z różnicy sum mas spoczynkowych substratów i produktów. Q > 0 oznacza możliwość wydzielenia tej energii w postaci energii kinetycznej i promieniowania. Dla Q < 0 potrzebny jest dopływ energii; próg może przewyższać |Q| ze względu na zachowanie pędu. Energia wiązania na nukleon pozwala porównać, jak mocno są związane różne jądra.
 
+:::rysunek fj02-nuklidy
+Zapis nuklidu z liczbą masową A i atomową Z, bilans przemian α (A−4, Z−2), β⁻ (A bez zmiany, Z+1) oraz emisji γ (A i Z bez zmiany), a poniżej krzywa energii wiązania na nukleon według danych AME2020 z lokalnym szczytem helu-4 i maksimum w okolicach żelaza-56 i niklu-62 (~8,8 MeV).
+:::
+
 :::pytanie
 Deficyt masy jądra o A = 4 wynosi 0,030 u. Ile wynosi energia wiązania w przeliczeniu na nukleon?
 Odpowiedź: 0,030·931,5 MeV / 4 ≈ 6,99 MeV na nukleon.
@@ -338,6 +342,10 @@ Po czasie t pozostaje N = N₀·2^{-t/T} nierozpadłych jąder, gdzie T jest okr
 Po ustaniu wymiany węgla z otoczeniem udział ^{14}C w próbce organicznej maleje. Przy idealizacji ze znaną początkową aktywnością właściwą stosunek A/A₀ wyznacza liczbę okresów połowicznego rozpadu. Dla ^{14}C przyjmij około 5730 lat. Rzeczywiste datowanie uwzględnia między innymi zmienność początkowej zawartości ^{14}C i możliwość zanieczyszczenia próbki.
 
 Promieniowanie α ma mały zasięg w materiale i silnie jonizuje wzdłuż krótkiego toru. Promieniowanie β ma pośrednią przenikliwość, a γ może być bardziej przenikliwe i ulega stopniowemu osłabieniu w materiale. Bekerel opisuje aktywność. Grej opisuje pochłoniętą energię przypadającą na kilogram, a siwert uwzględnia w odpowiedniej wielkości skutki biologiczne promieniowania. Jonizacja może uszkadzać cząsteczki w komórce, w tym DNA. Skutki zależą między innymi od dawki, rodzaju promieniowania i napromienionej tkanki. Przykładowe zastosowania to obrazowanie ze znacznikami, radioterapia i datowanie.
+
+:::rysunek fj03-krzywa-rozpadu
+Krzywa rozpadu wykładniczego N/N₀ = 2^{-t/T} z zaznaczonymi kolejnymi okresami połowicznego rozpadu (1, 1/2, 1/4, 1/8) i graficznym odczytem t = 2T_{1/2} dla N/N₀ = 1/4. W uproszczonym przykładzie węgla-14 (T_{1/2} ≈ 5730 lat) odpowiada to wiekowi próbki około 11 460 lat.
+:::
 
 :::pytanie
 Tło licznika wynosi 15 zliczeń/min, a próbka z tłem daje początkowo 95 zliczeń/min. Co pokaże licznik po trzech okresach rozpadu, przy stałej geometrii?
@@ -361,6 +369,10 @@ Gdy lekkie jądra tworzą jądro o większej energii wiązania na nukleon, róż
 W zrównoważonej gwieździe wytwarzana energia podtrzymuje warunki, w których gradient ciśnienia równoważy grawitację. Gdy zmienia się paliwo oraz struktura wnętrza, zmienia się źródło energii i przebieg ewolucji. W masywnych gwiazdach kolejne etapy syntezy wytwarzają coraz cięższe jądra. Począwszy od okolic grupy żelaza, zwykła synteza coraz cięższych jąder nie jest skutecznym źródłem energii.
 
 Gwiazda podobna do Słońca po fazie czerwonego olbrzyma pozostawia białego karła. W dostatecznie masywnej gwieździe jądro może się zapaść, a zewnętrzne warstwy mogą zostać wyrzucone jako supernowa. Pozostałością, zależnie od masy i przebiegu zjawiska, może być gwiazda neutronowa lub czarna dziura. Horyzont zdarzeń czarnej dziury jest granicą, zza której sygnał świetlny nie dociera do odległego obserwatora.
+
+:::rysunek fj04-energia-gwiazd
+Rozszczepienie jądra uranu-235 na bar-141, krypton-92 i trzy neutrony z wydzieleniem ok. 200 MeV energii, wypadkowa synteza czterech protonów w jądro helu-4 (z emisją pozytonów, neutrin i energii Q > 0) oraz dwie ścieżki ewolucji gwiazd: od gwiazdy podobnej do Słońca przez czerwonego olbrzyma do mgławicy planetarnej i białego karła oraz od masywnej gwiazdy przez zapadnięcie jądra (z możliwym wybuchem supernowej) do gwiazdy neutronowej lub czarnej dziury.
+:::
 
 :::pytanie
 Reaktor dostarcza 900 MW mocy cieplnej przy stałej sprawności 1/3. Ile energii elektrycznej wyprodukuje w 2 h?

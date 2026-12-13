@@ -1,0 +1,94 @@
+<svg data-dual-style="quanta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 652" role="img" font-size="15" font-family="Georgia,serif" fill="#171614"><defs><marker id="fj02-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L9.5 5L0 9.2L2.2 5z" fill="context-stroke"/></marker><pattern id="fj02-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#A89F90" stroke-width="1"/></pattern><radialGradient id="fj02-sphere-grad" cx="35%" cy="32%" r="68%"><stop offset="0%" stop-color="#FCFBF8"/><stop offset="55%" stop-color="#EAE3D5"/><stop offset="100%" stop-color="#CFC6B4"/></radialGradient></defs><title>Zapis nuklidu, przemiany jądrowe i energia wiązania (AME2020)</title>
+<rect width="610" height="652" fill="#FCFBF8"/>
+<text class="q-construct-text" x="20.0" y="32.0" text-anchor="start" font-size="13.5" font-family="Segoe UI,system-ui,sans-serif" fill="#244F7A" font-weight="bold">(a) Zapis nuklidu i trzy przemiany jądrowe</text>
+<ellipse class="q-shadow" cx="122" cy="120" rx="44" ry="3.5" fill="#E9E4DA"/>
+<text class="q-accent-text" x="104.0" y="80.0" text-anchor="end" font-size="15.5" font-family="Segoe UI,system-ui,sans-serif" fill="#C45123" font-weight="bold">238</text>
+<text class="q-construct-text" x="104.0" y="110.0" text-anchor="end" font-size="15.5" font-family="Segoe UI,system-ui,sans-serif" fill="#244F7A" font-weight="bold">92</text>
+<text x="110.0" y="102.0" text-anchor="start" font-size="33" font-family="Segoe UI,system-ui,sans-serif" fill="#171614" font-weight="bold">U</text>
+<line class="q-accent" x1="112" y1="74" x2="216" y2="66" stroke="#C45123" stroke-width="1.1"/>
+<text x="224.0" y="70.0" text-anchor="start" font-size="12" font-family="Segoe UI,system-ui,sans-serif" fill="#171614">A = 238 · liczba masowa (protony + neutrony)</text>
+<line class="q-construct" x1="112" y1="104" x2="216" y2="92" stroke="#244F7A" stroke-width="1.1"/>
+<text x="224.0" y="96.0" text-anchor="start" font-size="12" font-family="Segoe UI,system-ui,sans-serif" fill="#171614">Z = 92 · liczba atomowa (protony)</text>
+<line class="q-muted" x1="142" y1="116" x2="216" y2="118" stroke="#6A645B" stroke-width="1.1"/>
+<text x="224.0" y="122.0" text-anchor="start" font-size="12" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">A − Z = 146 · liczba neutronów</text>
+<line x1="20.0" y1="138.0" x2="590.0" y2="138.0" stroke="#DDD6C9" stroke-width="1"/>
+<text class="q-accent-text" x="30.0" y="173.0" text-anchor="middle" font-size="15" font-family="Segoe UI,system-ui,sans-serif" fill="#C45123" font-weight="bold">α</text>
+<ellipse class="q-shadow" cx="84.0" cy="189.0" rx="12.8" ry="2.8" fill="#E9E4DA"/>
+<circle class="q-fill" cx="84.0" cy="169.0" r="15.0" fill="#EDF3F8" stroke="none"/>
+<circle class="q-construct" cx="84.0" cy="169.0" r="15.0" fill="none" stroke="#244F7A" stroke-width="1.6"/>
+<text x="84.0" y="173.0" text-anchor="middle" font-size="11" font-family="Segoe UI,system-ui,sans-serif" fill="#171614" font-weight="bold">A, Z</text>
+<line class="q-construct" x1="106" y1="169" x2="144" y2="169" stroke="#244F7A" stroke-width="1.5" marker-end="url(#fj02-arrow)"/>
+<ellipse class="q-shadow" cx="174.0" cy="186.5" rx="10.6" ry="2.8" fill="#E9E4DA"/>
+<circle class="q-fill" cx="174.0" cy="169.0" r="12.5" fill="#EDF3F8" stroke="none"/>
+<circle class="q-construct" cx="174.0" cy="169.0" r="12.5" fill="none" stroke="#244F7A" stroke-width="1.6"/>
+<text x="174.0" y="193.0" text-anchor="middle" font-size="10.2" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">A−4, Z−2</text>
+<text x="202.0" y="173.0" text-anchor="middle" font-size="13" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">+</text>
+<circle class="q-accent q-fill" cx="223" cy="166" r="3.4" fill="#FAE7DF" stroke="#C45123" stroke-width="1.2"/>
+<circle class="q-construct q-fill" cx="230" cy="166" r="3.4" fill="#EDF3F8" stroke="#244F7A" stroke-width="1.2"/>
+<circle class="q-construct q-fill" cx="223" cy="173" r="3.4" fill="#EDF3F8" stroke="#244F7A" stroke-width="1.2"/>
+<circle class="q-accent q-fill" cx="230" cy="173" r="3.4" fill="#FAE7DF" stroke="#C45123" stroke-width="1.2"/>
+<text class="q-accent-text" x="244.0" y="173.0" text-anchor="start" font-size="12" font-family="Segoe UI,system-ui,sans-serif" fill="#C45123" font-weight="bold"><tspan baseline-shift="super" font-size="72%">4</tspan><tspan baseline-shift="sub" font-size="72%">2</tspan>He</text>
+<text x="348.0" y="173.0" text-anchor="start" font-size="12.5" font-family="Segoe UI,system-ui,sans-serif" fill="#171614" font-weight="bold">A − 4,   Z − 2</text>
+<text x="458.0" y="173.0" text-anchor="start" font-size="11.5" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B"><tspan baseline-shift="super" font-size="72%">238</tspan>U → <tspan baseline-shift="super" font-size="72%">234</tspan>Th + <tspan baseline-shift="super" font-size="72%">4</tspan>He</text>
+<line x1="20.0" y1="199.0" x2="590.0" y2="199.0" stroke="#ECE7DC" stroke-width="0.9"/>
+<text class="q-accent-text" x="30.0" y="232.0" text-anchor="middle" font-size="15" font-family="Segoe UI,system-ui,sans-serif" fill="#C45123" font-weight="bold">β<tspan baseline-shift="super" font-size="72%">−</tspan></text>
+<ellipse class="q-shadow" cx="84.0" cy="247.0" rx="11.9" ry="2.8" fill="#E9E4DA"/>
+<circle class="q-fill" cx="84.0" cy="228.0" r="14.0" fill="#EDF3F8" stroke="none"/>
+<circle class="q-construct" cx="84.0" cy="228.0" r="14.0" fill="none" stroke="#244F7A" stroke-width="1.6"/>
+<text x="84.0" y="232.0" text-anchor="middle" font-size="11" font-family="Segoe UI,system-ui,sans-serif" fill="#171614" font-weight="bold">A, Z</text>
+<line class="q-construct" x1="106" y1="228" x2="144" y2="228" stroke="#244F7A" stroke-width="1.5" marker-end="url(#fj02-arrow)"/>
+<ellipse class="q-shadow" cx="174.0" cy="247.0" rx="11.9" ry="2.8" fill="#E9E4DA"/>
+<circle class="q-fill" cx="174.0" cy="228.0" r="14.0" fill="#EDF3F8" stroke="none"/>
+<circle class="q-construct" cx="174.0" cy="228.0" r="14.0" fill="none" stroke="#244F7A" stroke-width="1.6"/>
+<text x="174.0" y="253.0" text-anchor="middle" font-size="10.2" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">A, Z+1</text>
+<text x="202.0" y="232.0" text-anchor="middle" font-size="13" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">+</text>
+<circle class="q-accent q-solid" cx="222" cy="223" r="3.2" fill="#C45123"/>
+<text class="q-accent-text" x="232.0" y="227.0" text-anchor="start" font-size="12" font-family="Segoe UI,system-ui,sans-serif" fill="#C45123" font-weight="bold">e<tspan baseline-shift="super" font-size="72%">−</tspan></text>
+<path class="q-muted" d="M220 237 q 4 -5 8 0 t 8 0 t 8 0" fill="none" stroke="#6A645B" stroke-width="1.2"/>
+<text x="250.0" y="240.0" text-anchor="start" font-size="11.5" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">ν̄<tspan baseline-shift="sub" font-size="72%">e</tspan></text>
+<text x="348.0" y="232.0" text-anchor="start" font-size="12.5" font-family="Segoe UI,system-ui,sans-serif" fill="#171614" font-weight="bold">A bez zmiany,   Z + 1</text>
+<text x="500.0" y="232.0" text-anchor="start" font-size="11.5" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">(w β<tspan baseline-shift="super" font-size="72%">+</tspan>: Z − 1)</text>
+<line x1="20.0" y1="256.0" x2="590.0" y2="256.0" stroke="#ECE7DC" stroke-width="0.9"/>
+<text class="q-accent-text" x="30.0" y="289.0" text-anchor="middle" font-size="15" font-family="Segoe UI,system-ui,sans-serif" fill="#C45123" font-weight="bold">γ</text>
+<ellipse class="q-shadow" cx="84.0" cy="303.5" rx="11.5" ry="2.8" fill="#E9E4DA"/>
+<circle class="q-fill" cx="84.0" cy="285.0" r="13.5" fill="#EDF3F8" stroke="none"/>
+<circle class="q-construct" cx="84.0" cy="285.0" r="13.5" fill="none" stroke="#244F7A" stroke-width="1.6"/>
+<circle class="q-ghost" cx="84.0" cy="285.0" r="18.5" fill="none" stroke="#244F7A" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="84.0" y="289.0" text-anchor="middle" font-size="11" font-family="Segoe UI,system-ui,sans-serif" fill="#171614" font-weight="bold">A, Z*</text>
+<line class="q-construct" x1="108" y1="285" x2="144" y2="285" stroke="#244F7A" stroke-width="1.5" marker-end="url(#fj02-arrow)"/>
+<ellipse class="q-shadow" cx="174.0" cy="303.5" rx="11.5" ry="2.8" fill="#E9E4DA"/>
+<circle class="q-fill" cx="174.0" cy="285.0" r="13.5" fill="#EDF3F8" stroke="none"/>
+<circle class="q-construct" cx="174.0" cy="285.0" r="13.5" fill="none" stroke="#244F7A" stroke-width="1.6"/>
+<text x="174.0" y="289.0" text-anchor="middle" font-size="11" font-family="Segoe UI,system-ui,sans-serif" fill="#171614" font-weight="bold">A, Z</text>
+<text x="202.0" y="289.0" text-anchor="middle" font-size="13" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">+</text>
+<path class="q-accent" d="M218 285 q 5 -7 10 0 t 10 0 t 10 0 t 10 0" fill="none" stroke="#C45123" stroke-width="1.8" marker-end="url(#fj02-arrow)"/>
+<text class="q-accent-text" x="266.0" y="289.0" text-anchor="start" font-size="12.5" font-family="Segoe UI,system-ui,sans-serif" fill="#C45123" font-weight="bold">γ</text>
+<text x="348.0" y="289.0" text-anchor="start" font-size="12.5" font-family="Segoe UI,system-ui,sans-serif" fill="#171614" font-weight="bold">A i Z bez zmiany</text>
+<line x1="20.0" y1="316.0" x2="590.0" y2="316.0" stroke="#DDD6C9" stroke-width="1"/>
+<text class="q-construct-text" x="20.0" y="344.0" text-anchor="start" font-size="13.5" font-family="Segoe UI,system-ui,sans-serif" fill="#244F7A" font-weight="bold">(b) Energia wiązania na nukleon (AME2020)</text>
+<line x1="68.0" y1="578.0" x2="68.0" y2="386.0" stroke="#DDD6C9" stroke-width="1"/><text x="68.0" y="597.0" text-anchor="middle" font-size="15.6" fill="#171614">0</text><line x1="166.8" y1="578.0" x2="166.8" y2="386.0" stroke="#DDD6C9" stroke-width="1"/><text x="166.8" y="597.0" text-anchor="middle" font-size="15.6" fill="#171614">50</text><line x1="265.6" y1="578.0" x2="265.6" y2="386.0" stroke="#DDD6C9" stroke-width="1"/><text x="265.6" y="597.0" text-anchor="middle" font-size="15.6" fill="#171614">100</text><line x1="364.4" y1="578.0" x2="364.4" y2="386.0" stroke="#DDD6C9" stroke-width="1"/><text x="364.4" y="597.0" text-anchor="middle" font-size="15.6" fill="#171614">150</text><line x1="463.2" y1="578.0" x2="463.2" y2="386.0" stroke="#DDD6C9" stroke-width="1"/><text x="463.2" y="597.0" text-anchor="middle" font-size="15.6" fill="#171614">200</text><line x1="68.0" y1="578.0" x2="562.0" y2="578.0" stroke="#DDD6C9" stroke-width="1"/><text x="60.0" y="582.0" text-anchor="end" font-size="15.6" fill="#171614">0</text><line x1="68.0" y1="539.6" x2="562.0" y2="539.6" stroke="#DDD6C9" stroke-width="1"/><text x="60.0" y="543.6" text-anchor="end" font-size="15.6" fill="#171614">2</text><line x1="68.0" y1="501.2" x2="562.0" y2="501.2" stroke="#DDD6C9" stroke-width="1"/><text x="60.0" y="505.2" text-anchor="end" font-size="15.6" fill="#171614">4</text><line x1="68.0" y1="462.8" x2="562.0" y2="462.8" stroke="#DDD6C9" stroke-width="1"/><text x="60.0" y="466.8" text-anchor="end" font-size="15.6" fill="#171614">6</text><line x1="68.0" y1="424.4" x2="562.0" y2="424.4" stroke="#DDD6C9" stroke-width="1"/><text x="60.0" y="428.4" text-anchor="end" font-size="15.6" fill="#171614">8</text><line x1="68.0" y1="386.0" x2="562.0" y2="386.0" stroke="#DDD6C9" stroke-width="1"/><text x="60.0" y="390.0" text-anchor="end" font-size="15.6" fill="#171614">10</text><line x1="68.0" y1="578.0" x2="576.0" y2="578.0" stroke="#171614" stroke-width="1.6" marker-end="url(#fj02-arrow)"/><line x1="68.0" y1="578.0" x2="68.0" y2="372.0" stroke="#171614" stroke-width="1.6" marker-end="url(#fj02-arrow)"/><text x="576.0" y="569.0" text-anchor="end" font-size="16.8" fill="#171614"></text><text x="74.0" y="370.0" text-anchor="start" font-size="16.8" fill="#171614"></text>
+<text x="78.0" y="376.0" text-anchor="start" font-size="12" font-family="Segoe UI,system-ui,sans-serif" fill="#171614" font-weight="bold">E<tspan baseline-shift="sub" font-size="72%">w</tspan> / A [MeV]</text>
+<text x="572.0" y="598.0" text-anchor="end" font-size="12" font-family="Segoe UI,system-ui,sans-serif" fill="#171614" font-weight="bold">A</text>
+<polygon class="q-fill" points="70.0,578.0 70.0,578.0 72.0,556.6 73.9,523.7 75.9,442.2 79.9,475.6 81.8,470.4 91.7,430.5 99.6,424.9 123.3,415.8 147.0,413.8 178.7,409.2 190.5,409.1 245.8,410.8 305.1,414.7 384.2,420.9 479.0,427.0 538.3,432.7 538.3,578.0" fill="#EDF3F8" opacity="0.6" stroke="none"/>
+<polyline class="q-construct" points="70.0,578.0 72.0,556.6 73.9,523.7 75.9,442.2 79.9,475.6 81.8,470.4 91.7,430.5 99.6,424.9 123.3,415.8 147.0,413.8 178.7,409.2 190.5,409.1 245.8,410.8 305.1,414.7 384.2,420.9 479.0,427.0 538.3,432.7" fill="none" stroke="#244F7A" stroke-width="2.3"/>
+<circle class="q-construct q-solid" cx="72.0" cy="556.6" r="3" fill="#244F7A"/>
+<line class="q-muted" x1="76.0" y1="556.6" x2="94.0" y2="554.6" stroke="#6A645B" stroke-width="1"/>
+<text x="98.0" y="558.6" text-anchor="start" font-size="11.5" font-family="Segoe UI,system-ui,sans-serif" fill="#171614"><tspan baseline-shift="super" font-size="72%">2</tspan>H</text>
+<circle class="q-accent q-solid" cx="75.9" cy="442.2" r="3.4" fill="#C45123"/>
+<line class="q-muted" x1="79.9" y1="440.2" x2="99.9" y2="430.2" stroke="#6A645B" stroke-width="1"/>
+<text class="q-accent-text" x="103.9" y="433.2" text-anchor="start" font-size="11.5" font-family="Segoe UI,system-ui,sans-serif" fill="#C45123" font-weight="bold"><tspan baseline-shift="super" font-size="72%">4</tspan>He</text>
+<circle class="q-construct q-solid" cx="99.6" cy="424.9" r="3" fill="#244F7A"/>
+<line class="q-muted" x1="102.6" y1="421.9" x2="117.6" y2="404.9" stroke="#6A645B" stroke-width="1"/>
+<text x="121.6" y="406.9" text-anchor="start" font-size="11.5" font-family="Segoe UI,system-ui,sans-serif" fill="#171614"><tspan baseline-shift="super" font-size="72%">16</tspan>O</text>
+<circle class="q-accent q-solid" cx="190.5" cy="409.1" r="4.2" fill="#C45123" stroke="#FCFBF8" stroke-width="1.2"/>
+<line class="q-accent" x1="190.5" y1="403.1" x2="202.5" y2="383.1" stroke="#C45123" stroke-width="1.1"/>
+<text class="q-accent-text" x="206.5" y="385.1" text-anchor="start" font-size="11.5" font-family="Segoe UI,system-ui,sans-serif" fill="#C45123" font-weight="bold">maksimum: <tspan baseline-shift="super" font-size="72%">56</tspan>Fe, <tspan baseline-shift="super" font-size="72%">62</tspan>Ni (~8,8 MeV)</text>
+<circle class="q-construct q-solid" cx="479.0" cy="427.0" r="3" fill="#244F7A"/>
+<text x="479.0" y="416.0" text-anchor="middle" font-size="11.5" font-family="Segoe UI,system-ui,sans-serif" fill="#171614"><tspan baseline-shift="super" font-size="72%">208</tspan>Pb</text>
+<circle class="q-construct q-solid" cx="538.3" cy="432.7" r="3.2" fill="#244F7A"/>
+<text x="538.3" y="421.7" text-anchor="middle" font-size="11.5" font-family="Segoe UI,system-ui,sans-serif" fill="#171614"><tspan baseline-shift="super" font-size="72%">238</tspan>U</text>
+<line class="q-accent" x1="128" y1="518" x2="184" y2="518" stroke="#C45123" stroke-width="1.7" marker-end="url(#fj02-arrow)"/>
+<text class="q-accent-text" x="156.0" y="536.0" text-anchor="middle" font-size="11.2" font-family="Segoe UI,system-ui,sans-serif" fill="#C45123" font-weight="bold">synteza lekkich jąder</text>
+<line class="q-construct" x1="472" y1="518" x2="366" y2="518" stroke="#244F7A" stroke-width="1.7" marker-end="url(#fj02-arrow)"/>
+<text class="q-construct-text" x="419.0" y="536.0" text-anchor="middle" font-size="11.2" font-family="Segoe UI,system-ui,sans-serif" fill="#244F7A" font-weight="bold">rozszczepienie ciężkich jąder</text>
+<text x="305.0" y="636.0" text-anchor="middle" font-size="11.2" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">Punkty wyznaczono na podstawie tablic mas atomowych AME2020.</text></svg>
