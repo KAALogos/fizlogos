@@ -582,6 +582,10 @@ dialog.trainer-dialog::backdrop {
   .tr-head {
     padding: 12px 14px;
   }
+  .tr-tabs button {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
   .tr-body {
     padding: 14px 14px 22px;
   }
