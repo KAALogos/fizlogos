@@ -34,9 +34,10 @@ with sync_playwright() as pw:
     assert page.title() == "fizLOGOS · Drgania", page.title()
     assert page.locator("#section-title").inner_text() == "Drgania"
     assert page.locator("#toc .toc-sections button").count() == 12
-    total = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Drgania').reduce((n,t)=>n+sidesOf(bundles[t]).reduce((m,s)=>m+bundles[t][s].tasks.length,0),0)")
+    total = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Drgania').reduce((n,t)=>n+sidesOf(bundles[t]).filter(s=>!bundles[t][s].book).reduce((m,s)=>m+bundles[t][s].tasks.length,0),0)")  # bez kroku „Zbiór 2015” (sprawdza go verify_zbior_cke.py)
+    zb = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Drgania').reduce((n,t)=>n+sidesOf(bundles[t]).filter(s=>bundles[t][s].book).reduce((m,s)=>m+bundles[t][s].tasks.length,0),0)")
     assert total == 21, total
-    assert page.locator("#progress").inner_text() == f"0 / {total} oddanych", page.locator("#progress").inner_text()
+    assert page.locator("#progress").inner_text() == f"0 / {total + zb} oddanych", page.locator("#progress").inner_text()
     toc = page.locator("#toc .toc-topics > li")
     assert toc.count() == 3
     if shots: page.screenshot(path=f"{shots}/drg-start.png", full_page=True)
@@ -45,7 +46,7 @@ with sync_playwright() as pw:
     checked = 0
     for t in topics:
         code = page.evaluate(f"bundles[{t}].code")
-        sides = page.evaluate(f"sidesOf(bundles[{t}])")
+        sides = page.evaluate(f"sidesOf(bundles[{t}]).filter(s=>!bundles[{t}][s].book)")
         for side in sides:
             page.evaluate(f"goTo({t},'{side}',{{scroll:false}})")
             n = page.evaluate(f"bundles[{t}]['{side}'].tasks.length")
@@ -90,7 +91,7 @@ with sync_playwright() as pw:
                 page.evaluate(f"state.tabs['{t}-{side}']=0;update()")
                 page.screenshot(path=f"{shots}/drg-{t}-{side}.png", full_page=True)
     assert checked == total, checked
-    assert page.locator("#progress").inner_text() == f"{total} / {total} oddanych"
+    assert page.locator("#progress").inner_text() == f"{total} / {total + zb} oddanych"
     for t, j, field, values in ((15, 0, 0, ("1,570", "1,572")), (16, 2, 1, ("9,86", "9,88"))):
         page.evaluate(f"goTo({t},'own',{{scroll:false}});state.tabs['{t}-own']={j};update()")
         panel = page.locator('.panel[data-side="own"]')
@@ -127,7 +128,7 @@ with sync_playwright() as pw:
     panel.locator("[data-method]").first.check()
     imgs = 0
     for t in topics:
-        for side in page.evaluate(f"sidesOf(bundles[{t}])"):
+        for side in page.evaluate(f"sidesOf(bundles[{t}]).filter(s=>!bundles[{t}][s].book)"):
             page.evaluate(f"goTo({t},'{side}',{{scroll:false}})")
             for j in range(page.evaluate(f"bundles[{t}]['{side}'].tasks.length")):
                 page.evaluate(f"state.tabs['{t}-{side}']={j};update()")
@@ -149,7 +150,7 @@ with sync_playwright() as pw:
     page.evaluate("goTo(17,'own',{scroll:false})")
     assert "Termodynamika · Temat 1" in page.locator("#next-step").inner_text(), page.locator("#next-step").inner_text()
     page.reload(); page.locator("#part-tabs button").first.wait_for()
-    assert page.locator("#progress").inner_text() == f"{total} / {total} oddanych"
+    assert page.locator("#progress").inner_text() == f"{total} / {total + zb} oddanych"
     page.evaluate("goTo(16,'own',{scroll:false});state.tabs['16-own']=0;update()")
     assert page.evaluate("answerFor('own').strokes.length") == 1
     panel.locator(".solution summary").click()

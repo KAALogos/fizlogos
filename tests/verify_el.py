@@ -29,9 +29,10 @@ with sync_playwright() as pw:
     assert page.title() == "fizLOGOS · Elektrostatyka", page.title()
     assert page.locator("#section-title").inner_text() == "Elektrostatyka"
     assert page.locator("#toc .toc-sections button").count() == 12
-    total = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Elektrostatyka').reduce((n,t)=>n+sidesOf(bundles[t]).reduce((m,s)=>m+bundles[t][s].tasks.length,0),0)")
+    total = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Elektrostatyka').reduce((n,t)=>n+sidesOf(bundles[t]).filter(s=>!bundles[t][s].book).reduce((m,s)=>m+bundles[t][s].tasks.length,0),0)")  # bez kroku „Zbiór 2015” (sprawdza go verify_zbior_cke.py)
+    zb = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Elektrostatyka').reduce((n,t)=>n+sidesOf(bundles[t]).filter(s=>bundles[t][s].book).reduce((m,s)=>m+bundles[t][s].tasks.length,0),0)")
     assert total == 18, total
-    assert page.locator("#progress").inner_text() == f"0 / {total} oddanych", page.locator("#progress").inner_text()
+    assert page.locator("#progress").inner_text() == f"0 / {total + zb} oddanych", page.locator("#progress").inner_text()
     toc = page.locator("#toc .toc-topics > li")
     assert toc.count() == 3
     if shots: page.screenshot(path=f"{shots}/el-start.png", full_page=True)
@@ -40,7 +41,7 @@ with sync_playwright() as pw:
     checked = 0
     for t in topics:
         code = page.evaluate(f"bundles[{t}].code")
-        sides = page.evaluate(f"sidesOf(bundles[{t}])")
+        sides = page.evaluate(f"sidesOf(bundles[{t}]).filter(s=>!bundles[{t}][s].book)")
         for side in sides:
             page.evaluate(f"goTo({t},'{side}',{{scroll:false}})")
             n = page.evaluate(f"bundles[{t}]['{side}'].tasks.length")
@@ -86,7 +87,7 @@ with sync_playwright() as pw:
                 page.screenshot(path=f"{shots}/el-{t}-{side}.png", full_page=True)
     assert checked == total, checked
     assert not regressions, "\n".join(regressions)
-    assert page.locator("#progress").inner_text() == f"{total} / {total} oddanych"
+    assert page.locator("#progress").inner_text() == f"{total} / {total + zb} oddanych"
     # typowe błędy i rysunki
     for t, side, j, i, val, frag in ((18,'cke',1,0,"1,914","odjąć"),(18,'cke2',0,0,"0,5","a√2/2"),(20,'cke',1,0,"104","0,6"),(20,'cke2',1,0,"0,126","pole pod wykresem"),
                                      (18,'own',0,2,"139,844","prostopadłych sił"),(19,'own',1,0,"16","od jej kwadratu"),(20,'own',2,1,"34,641","stałą siłę")):
@@ -101,7 +102,7 @@ with sync_playwright() as pw:
     assert "Podstawa" in page.locator('.panel[data-side="cke"]').inner_text()
     imgs = 0
     for t in topics:
-        for side in page.evaluate(f"sidesOf(bundles[{t}])"):
+        for side in page.evaluate(f"sidesOf(bundles[{t}]).filter(s=>!bundles[{t}][s].book)"):
             page.evaluate(f"goTo({t},'{side}',{{scroll:false}})")
             for j in range(page.evaluate(f"bundles[{t}]['{side}'].tasks.length")):
                 page.evaluate(f"state.tabs['{t}-{side}']={j};update()")
@@ -124,7 +125,7 @@ with sync_playwright() as pw:
     assert "Elektrostatyka · Temat 1" in page.locator("#next-step").inner_text(), page.locator("#next-step").inner_text()
     page.evaluate("goTo(18,'cke',{scroll:false})")
     page.reload(); page.locator("#part-tabs button").first.wait_for()
-    assert page.locator("#progress").inner_text() == f"{total} / {total} oddanych"
+    assert page.locator("#progress").inner_text() == f"{total} / {total + zb} oddanych"
     mobile = browser.new_page(viewport={"width": 390, "height": 839}, offline=True)
     mobile.goto(target + "#elektrostatyka"); mobile.locator("#part-tabs button").first.wait_for()
     if shots: mobile.screenshot(path=f"{shots}/el-mobile.png", full_page=True)

@@ -15,6 +15,7 @@ SEKCJE = {"metody": "Metody i pomiary", "mechanika": "Mechanika", "bryla": "Bry�
 ROLE_PRZED, ROLE_PO, ROLE_KLUCZ = ("wstęp",), ("polecenie", "warianty"), ("odpowiedź", "rozwiązanie", "wskazówki i rozwiązania zadań")
 assets = ROOT / "src/assets"
 UWAGI = {}  # id -> widoczna „Uwaga fizLOGOS” przy błędzie w kluczu CKE (z konfiguracji)
+RYSUNKI_PAKIETU = {}  # katalog ekstrakcji -> {nazwa pliku: rekord rysunku}
 POMIN = set()  # wycinki zbędne: tabela lub wzór przepisane w tekście (z konfiguracji)
 NAGLOWKI_TABEL = {}  # id -> nagłówki kolumn tabeli wariantów (z konfiguracji)
 
@@ -74,16 +75,23 @@ def figure(src):
 
 
 def figs(ext, katalog, roles, allowed):
+    """Rysunki podzadania wskazane przez GPT; plik z innego podzadania tego samego zadania brany z jego rekordu."""
+    own = {Path(f["plik"]).name: f for f in ext["rysunki"]}
+    lista = list(ext["rysunki"]) + [RYSUNKI_PAKIETU[katalog][n] for n in sorted(allowed)
+                                    if n not in own and n in RYSUNKI_PAKIETU[katalog]]
     return [{"key": figure(katalog / f["plik"]),
              "alt": f"Rysunek z zadania {ext['zadanie']} (zbiór CKE 2015, s. {f['strona']})"}
-            for f in ext["rysunki"] if f["rola"] in roles and Path(f["plik"]).name in allowed and Path(f["plik"]).name not in POMIN]
+            for f in lista if f["rola"] in roles and Path(f["plik"]).name in allowed and Path(f["plik"]).name not in POMIN]
 
 
 def groups(war):
+    """Warianty -> wiersze wyboru: cyfry, litery, liczby rzymskie (gdy są, np. I, II, III)."""
+    rzymskie = any(re.fullmatch(r"[IVX]{2,}", l) for l, _ in war)
     rows = {}
     for lab, txt in war:
-        rows.setdefault("d" if lab.isdigit() else "l", []).append((lab, clean(txt)))
-    return [rows[k] for k in ("d", "l") if k in rows]
+        k = "d" if lab.isdigit() else "r" if rzymskie and re.fullmatch(r"[IVX]+", lab) else "l"
+        rows.setdefault(k, []).append((lab, clean(txt)))
+    return [rows[k] for k in ("d", "l", "r") if k in rows]
 
 
 def task(r, ext, katalog):
@@ -92,7 +100,7 @@ def task(r, ext, katalog):
     t = {"id": f"{zad}.{pod}", "title": "", "lead": blocks(r["wstep"]),
          "leadFigs": figs(ext, katalog, ROLE_PRZED, allowed), "promptFigs": figs(ext, katalog, ROLE_PO, allowed),
          "keyFigs": figs(ext, katalog, ROLE_KLUCZ, allowed),
-         "prompt": flat(r["polecenie"]), "promptBlocks": blocks(r["polecenie"]),
+         "promptBlocks": blocks(r["polecenie"]),  # wersja jednowierszowa zbędna: widok i trening czytają promptBlocks
          "hint": clean(r["wskazowka"]), "pp": r["wymagania"], "max": 1, "noPoints": True, "zbior": True}
     if r["id"] in UWAGI:
         t["uwaga"] = UWAGI[r["id"]]
@@ -103,14 +111,20 @@ def task(r, ext, katalog):
         t.update(options=[clean(x[1]) for x in r["warianty"]], correct=r["poprawna"], explanations=[""] * len(r["poprawna"]))
         return t
     if typ in ("zamknięte", "P-F") and not r["poprawna"] and r["warianty"]:
-        t["promptBlocks"].append({"t": "table", "rows": [[l, clean(x)] for l, x in r["warianty"]]})
+        t["promptBlocks"].append({"t": "table", "head": False, "rows": [[l, clean(x)] for l, x in r["warianty"]]})
     if typ == "zamknięte" and r["poprawna"]:
         if any("|" in x for _, x in r["warianty"]):  # warianty-wiersze tabeli: tabela pod poleceniem, w przyciskach skrót
             naglowek = NAGLOWKI_TABEL.get(r["id"], [])
-            t["promptBlocks"].append({"t": "table", "rows": ([["", *naglowek]] if naglowek else []) +
+            t["promptBlocks"].append({"t": "table", "head": bool(naglowek), "rows": ([["", *naglowek]] if naglowek else []) +
                                       [[l, *[c.strip() for c in x.split("|")]] for l, x in r["warianty"]]})
             r = {**r, "warianty": [[l, ""] for l, _ in r["warianty"]]}  # treść wariantów jest w tabeli
         rows = groups(r["warianty"])
+        if len(rows) == 1 and len(r["poprawna"]) > 1:  # porządkowanie: ta sama lista wariantów w każdym wierszu
+            t["promptBlocks"].append({"t": "table", "head": False, "rows": [[l, x] for l, x in rows[0]]})
+            t.update(options=[f"{i + 1}." for i in range(len(r["poprawna"]))],
+                     rowChoices=[[l for l, _ in rows[0]]] * len(r["poprawna"]), correct=r["poprawna"],
+                     explanations=[""] * len(r["poprawna"]))
+            return t
         if len(rows) == len(r["poprawna"]) and all(any(l == c for l, _ in row) for row, c in zip(rows, r["poprawna"])):
             t.update(options=[", ".join(f"{l} – {x}" if x else l for l, x in row) for row in rows],
                      rowChoices=[[l for l, _ in row] for row in rows], correct=r["poprawna"], explanations=[""] * len(rows))
@@ -119,6 +133,8 @@ def task(r, ext, katalog):
     fields = [{"label": w["symbol"], "expected": w["wartosc"], "unit": w["jednostka"], "common": {},
                "tol": tolerancja(w), "scales": []} for w in r.get("wartosci") or []]
     t.update(fields=fields, checks=[s.strip() for s in re.split(r"(?<=\.)\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ])", clean(r["kryteria"])) if s.strip()])
+    if not fields and not t["checks"]:  # klucz CKE budzi wątpliwości: samoocena według rozwiązania i uwagi
+        t["checks"] = ["Wybór zgodny z rozwiązaniem.", "Wybór uzasadniony z uwzględnieniem uwagi fizLOGOS."]
     if typ == "rysunek":
         t["drawing"] = "grid"
     if not fields:
@@ -130,6 +146,17 @@ def tolerancja(w):
     """Tolerancja bezwzględna; przy zerowej z GPT: pół jednostki dla liczb całkowitych, inaczej 1%."""
     v, t = float(w["wartosc"]), float(w["tolerancja"] or 0)
     return abs(v) * t if t > 0 and v else (0.5 if v.is_integer() else abs(v) * 0.01)
+
+
+def wspolne_wstepy(js):
+    """Wstęp wspólny dla podzadań jednego zadania zapisany raz (ZL[n]); całość w bloku, by nazwa nie wyszła poza plik."""
+    leads, out = {}, []
+    for line in js:
+        def ref(m):
+            return f'"lead": ZL[{leads.setdefault(m.group(1), len(leads))}], "leadFigs"'
+        out.append(re.sub(r'"lead": (\[.*?\]), "leadFigs"', ref, line))
+    tabela = "const ZL=[" + ",\n".join(leads) + "];"
+    return "\n".join(out[:2] + ["{" + tabela] + out[2:] + ["}"]) + "\n"
 
 
 def zakres(ts):
@@ -146,11 +173,15 @@ def main(konfig_path):
     NAGLOWKI_TABEL.update(K.get("naglowki_tabel", {}))
     POMIN.update(K.get("pomin_rysunki", []))
     UWAGI.update(K.get("uwagi_fizlogos", {}))
+    KRYTERIA = K.get("kryteria_fizlogos", {})  # id -> kryteria bez komentarzy roboczych
     rekordy = []  # (rekord GPT, rekord ekstrakcji, katalog ekstrakcji)
     for p in K["pakiety"]:
         katalog = ROOT / p["ekstrakcja"]
         ext = {r["id"]: r for r in json.loads((katalog / "zbior.json").read_text("utf8"))}
+        RYSUNKI_PAKIETU[katalog] = {Path(f["plik"]).name: f for r in ext.values() for f in r["rysunki"]}
         for r in json.loads((ROOT / p["gpt"]).read_text("utf8")):
+            if r["id"] in KRYTERIA:
+                r["kryteria"] = KRYTERIA[r["id"]]
             rekordy.append((r, ext[r["id"]], katalog))
     raport = {}
     for slug, D in K["dzialy"].items():
@@ -172,7 +203,7 @@ def main(konfig_path):
             if code in by_topic:
                 b = {"section": sekcja, **meta, "code": code, "transfer": "", "cke": side(by_topic[code])}
                 js.append(f"bundles.push({json.dumps(b, ensure_ascii=False)});")
-        (ROOT / D["plik"]).write_text("\n".join(js) + "\n", "utf8")
+        (ROOT / D["plik"]).write_text(wspolne_wstepy(js), "utf8")
         raport[slug] = {k: len(v) for k, v in by_topic.items()}
     for p in assets.glob("zb-*.png"):
         if p.stem not in used:

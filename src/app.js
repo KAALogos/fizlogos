@@ -127,7 +127,7 @@ const nextStep = () => {
 };
 const esc = value => String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const SUBSCRIPT = /_\{([^}]+)\}|_([A-Za-z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]+)/g;
-const rich = value => esc(value).replace(SUBSCRIPT,(_,a,b)=>`<sub>${a||b}</sub>`).replace(/\^\{([^}]+)\}|\^([A-Za-z0-9]+)/g,(_,a,b)=>`<sup>${a||b}</sup>`);
+const rich = value => esc(value).replace(/→\{((?:[^{}]|\{[^{}]*\})+)\}/g,'<span class="vec">$1</span>').replace(SUBSCRIPT,(_,a,b)=>`<sub>${a||b}</sub>`).replace(/\^\{([^}]+)\}|\^([A-Za-z0-9]+)/g,(_,a,b)=>`<sup>${a||b}</sup>`);
 const plain = value => String(value??"").replace(SUBSCRIPT,(_,a,b)=>a||b);
 const selected = side => {
   const i = state.tabs[`${state.topic}-${side}`];
@@ -439,7 +439,7 @@ function updateProgress(){
   if(typeof refreshTrainerBadge==="function")refreshTrainerBadge();
 }
 
-const blocksHtml = (list,cls) => (list||[]).map(b=>b.t==="table"?`<div class="intro-table"><table>${b.rows.map((r,i)=>`<tr>${r.map(c=>i?`<td>${rich(c)}</td>`:`<th>${rich(c)}</th>`).join("")}</tr>`).join("")}</table></div>`:`<p class="${cls}">${rich(b.x)}</p>`).join("");
+const blocksHtml = (list,cls) => (list||[]).map(b=>b.t==="table"?`<div class="intro-table"><table>${b.rows.map((r,i)=>`<tr>${r.map(c=>i||b.head===false?`<td>${rich(c)}</td>`:`<th>${rich(c)}</th>`).join("")}</tr>`).join("")}</table></div>`:`<p class="${cls}">${rich(b.x)}</p>`).join("");
 const figList = list => (list||[]).map(f=>diagram(f.key,f.alt)).join("");
 function diagram(key,alt,extra=""){
   return `<button class="diagram ${extra}" type="button" data-zoom="${key}" aria-label="Powiększ wykres">

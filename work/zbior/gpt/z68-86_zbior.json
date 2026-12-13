@@ -1,0 +1,1553 @@
+[
+  {
+    "id": "z68.1",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "03",
+    "wymagania": "VI.8, VI.11, VI.12",
+    "typ": "zamknięte",
+    "wstep": "Stałą masę gazu poddano przemianom termodynamicznym 1 → 2 → 3, które przedstawiono\nna wykresie zależności ciśnienia gazu od jego objętości.",
+    "polecenie": "Zaznacz prawidłowe dokończenie zdania.\nWykresem prawidłowo przedstawiającym ten cykl przemian we współrzędnych zależności\nobjętości od temperatury bezwzględnej jest wykres",
+    "warianty": [
+      [
+        "A",
+        "z68_1_2.png"
+      ],
+      [
+        "B",
+        "z68_1_3.png"
+      ],
+      [
+        "C",
+        "z68_1_4.png"
+      ],
+      [
+        "D",
+        "z68_1_5.png"
+      ]
+    ],
+    "poprawna": [
+      "A"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "A",
+    "rozwiazanie": "Przemiana 1 → 2 przedstawiona na wykresie jest przemianą izobaryczną (p = const.),\nw trakcie której maleje objętość gazu, ponieważ zmniejsza się temperatura gazu.\nW przemianie tej objętość gazu jest wprost proporcjonalna do jego temperatury. Natomiast\nprzemiana 2 → 3 jest przemianą izochoryczną (V = const.), w trakcie której temperatura gazu\nwzrasta. W przemianie tej ciśnienie gazu jest wprost proporcjonalne do jego temperatury.\nLinia przerywana jest wykresem przemiany izotermicznej (T = const.), w której ciśnienie jest\nodwrotnie proporcjonalne do objętości gazu.\nZatem w przemianie 1 → 2 ciśnienie jest stałe, a maleje objętość gazu, co spowodowane jest\nzmniejszeniem jego temperatury, natomiast w przemianie 2 → 3 objętość jest stała, a wzrost\nciśnienia spowodowany jest wzrostem temperatury. Wykresem przedstawiającym tę sytuację\njest wykres A.",
+    "wskazowka": "Przeanalizuj każdą przemianę przy użyciu równania stanu gazu.",
+    "rysunki": [
+      "z68_1.png",
+      "z68_1_2.png",
+      "z68_1_3.png",
+      "z68_1_4.png",
+      "z68_1_5.png"
+    ],
+    "poprawki": [
+      "warianty: uwzględniono czwarty wykres bez wydrukowanej litery D (s. 72)."
+    ],
+    "uwagi": "Czwarty wykres w PDF nie ma oznaczenia literowego; technicznie przypisano D. Klucz A bez zmian."
+  },
+  {
+    "id": "z68.2",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "02",
+    "wymagania": "VI.3, VI.8, VI.10",
+    "typ": "otwarte",
+    "wstep": "Stałą masę gazu poddano przemianom termodynamicznym 1 → 2 → 3, które przedstawiono\nna wykresie zależności ciśnienia gazu od jego objętości.",
+    "polecenie": "Uzasadnij poniższe stwierdzenia.\nI. W trakcie przemiany 2 → 3 gaz nie wykonał pracy, ponieważ […] .\nII. W przemianie 1 → 2 energia wewnętrzna gazu zmniejszyła się ponieważ […] .",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "I: stała objętość; II: spadek temperatury.",
+    "odpowiedz": "I. […] objętość gazu nie uległa zmianie.\nII. […] zmalała temperatura gazu.",
+    "rozwiazanie": "Należy zauważyć, że w przemianie 2 → 3 objętość gazu nie uległa zmianie, zatem\nw przemianie tej praca wykonana przez gaz jest równa zeru. W przemianie 1 → 2 zmalała\nobjętość gazu przy niezmiennym ciśnieniu, zatem temperatura gazu musiała ulec\nzmniejszeniu. Ponieważ energia wewnętrzna gazu jest proporcjonalna do jego temperatury,\nz faktu zmniejszenia temperatury gazu wynika również zmniejszenie wartości energii\nwewnętrznej gazu.",
+    "wskazowka": "Powiąż zmianę objętości z pracą, a temperaturę z energią wewnętrzną.",
+    "rysunki": [
+      "z68_1.png"
+    ],
+    "poprawki": [],
+    "uwagi": ""
+  },
+  {
+    "id": "z69.1",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "01",
+    "wymagania": "VI.5, I.7",
+    "typ": "otwarte",
+    "wstep": "Obecnie obowiązującą jednostką ciepła jest dżul, często jednak nadal używa się w języku\npotocznym jednostki kaloria. Potocznie kalorie są „zjadane”, a kilokaloria oznacza\ntzw. wartość energetyczną, czyli ilość energii w danym produkcie, jaką organizm może\nprzyswoić przez trawienie. Mówimy, że jeżeli temperaturę 1 kg wody zwiększymy od 14,5°C\ndo 15,5°C, to do wody została dostarczona 1 kcal (kilokaloria) ciepła. Zależność pomiędzy\ndżulem i kalorią jest następująca 1cal = 4,1868 J. Ciepło właściwe nie jest wielkością stałą,\nzależy bowiem od wielu czynników, m.in. ciśnienia, sposobu dostarczania ciepła do układu\nczy temperatury. Na wykresie zilustrowano zmianę ciepła właściwego wody w funkcji\ntemperatury w stałym ciśnieniu równym 10^{5} Pa.\nŹródło: R. Resnick, D. Halliday, Fizyka 1, Warszawa 1990, s. 547.",
+    "polecenie": "Na podstawie wykresu oblicz, ile ciepła należy dostarczyć do 2 kg wody, aby zwiększyć\njej temperaturę od 34,5°C do 35,5°C. Wynik podaj w kaloriach. Oblicz, jak duży błąd\nwzględny popełnimy, jeżeli w obliczeniach przyjmiemy wartość ciepła właściwego\npodawaną w tablicach 4190 J/(kg ⋅ K).",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Q = 1995,8 cal; błąd względny około 0,003 (0,3%).",
+    "odpowiedz": "Q = 1995,8 cal\nBłąd względny wynosi 0,003, czyli 0,3%.",
+    "rozwiazanie": "Należy zauważyć, że wspomniany zakres temperatur odpowiada minimum na wykresie.\nZ wykresu można odczytać, że dla temperatury 35°C ciepło właściwe dla wody wynosi ok. 4178 J/(kg ⋅ K).\nCiepło, jakie należy dostarczyć do wody o masie 2 kg, aby zmienić temperaturę od 34,5°C do 35,5°C, obliczamy z zależności: Q = m ⋅ c ⋅ ΔT.\nPo podstawieniu danych liczbowych otrzymamy: Q = 8356 J [kg ⋅ J/(kg ⋅ K) ⋅ K = J].\nObliczoną energię należy wyrazić w kaloriach. Z tekstu wynika, że 1 cal = 4,1868 J.\nWobec tego: Q = 1995,8 cal.\nObliczamy ilość ciepła, jaką należy dostarczyć do wody, przyjmując za ciepło właściwe: c = 4190 J/(kg ⋅ K).\nDostarczone ciepło jest równe Q_{1} = 8380 J.\nObliczamy błąd względny: (Q_{1} − Q)/Q_{1} ≈ 3 ⋅ 10^{−3}.\nWidać, że popełniony błąd jest zaniedbywalny, co w pełni upoważnia nas do stosowania wartości tablicowej podczas większości obliczeń.",
+    "wskazowka": "Odczytaj ciepło właściwe w odpowiedniej temperaturze i porównaj dwa bilanse.",
+    "rysunki": [
+      "z69_1.png"
+    ],
+    "poprawki": [
+      "polecenie: Usunięto etykiety osi wykresu z tekstu; odtworzono potęgę i jednostkę ciepła właściwego.",
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF.",
+      "wstep/polecenie: wydzielono wprowadzenie z polecenia."
+    ],
+    "uwagi": "W CKE błąd względny odniesiono do wartości tablicowej Q_{1}; przy odniesieniu do wartości z wykresu wynik po zaokrągleniu jest taki sam."
+  },
+  {
+    "id": "z70.1",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "04",
+    "wymagania": "VI.15",
+    "typ": "zamknięte",
+    "wstep": "Sprawność silnika cieplnego, pracującego w cyklu Carnota jest równa 20%. Temperatura\nchłodnicy jest równa 127°C.",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nTemperatura źródła ciepła (grzejnicy) wynosi",
+    "warianty": [
+      [
+        "A",
+        "635°C."
+      ],
+      [
+        "B",
+        "508°C."
+      ],
+      [
+        "C",
+        "400°C."
+      ],
+      [
+        "D",
+        "227°C."
+      ]
+    ],
+    "poprawna": [
+      "D"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "D",
+    "rozwiazanie": "Sprawność silnika cieplnego, pracującego w cyklu Carnota można obliczyć ze wzoru:\nη = (T_{1} − T_{2})/T_{1} = 1 − T_{2}/T_{1}, gdzie T_{1} oraz T_{2} to temperatury źródła ciepła (grzejnicy) i chłodnicy wyrażone w kelwinach.\nTemperatura chłodnicy jest równa: T_{2} = 400 K (127 + 273 = 400).\nPonieważ sprawność 20% można wyrazić jako 0,2, możemy zatem zapisać, że 0,2 = 1 − T_{2}/T_{1}, czyli 0,8 = (400 K)/T_{1}, stąd T_{1} = 500 K.\nTemperatura w stopniach Celsjusza będzie więc równa: t = 227°C (500 – 273 = 227).",
+    "wskazowka": "Wyraź temperatury w kelwinach i zastosuj wzór na sprawność cyklu Carnota.",
+    "rysunki": [],
+    "poprawki": [
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF."
+    ],
+    "uwagi": "PP 2024 nie wymienia cyklu Carnota z nazwy; uznano za zastosowanie VI.15, choć wzór na sprawność maksymalną nie jest wprost wymagany."
+  },
+  {
+    "id": "z71.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M5",
+    "wymagania": "II.24",
+    "typ": "zamknięte",
+    "wstep": "Dwa otwarte naczynia o jednakowych objętościach w kształcie ściętych stożków napełniono\npo brzegi takimi samymi ilościami wody i ustawiono na płaskiej powierzchni stołu.\nPowierzchnia dna drugiego naczynia jest 2 razy większa niż pierwszego (patrz rysunek).",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nO ciśnieniach hydrostatycznych p i parciach F wywieranych na dna obu naczyń można\npowiedzieć, że",
+    "warianty": [
+      [
+        "A",
+        "p_{I} = p_{II} oraz F_{I} = F_{II}."
+      ],
+      [
+        "B",
+        "p_{I} = p_{II} oraz 2F_{I} = F_{II}."
+      ],
+      [
+        "C",
+        "2p_{I} = p_{II} oraz F_{I} = 2F_{II}."
+      ],
+      [
+        "D",
+        "2p_{I} = p_{II} oraz 2F_{I} = F_{II}."
+      ]
+    ],
+    "poprawna": [
+      "B"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "B",
+    "rozwiazanie": "Ciśnienie hydrostatyczne wywierane przez ciecz na dno naczynia obliczamy, korzystając\nze wzoru: p = ρ⋅ g ⋅ h , gdzie przez ρ oznaczono gęstość cieczy, g to wartość przyspieszenia\nziemskiego, a przez h oznaczono wysokość słupa cieczy.\nPonieważ dla obu naczyń wszystkie 3 wielkości (ρ , g i h) są takie same, zatem p_{I} = p_{II}.\nParcie cieczy na dno obliczamy, mnożąc ciśnienie przez powierzchnię dna naczynia.\nPonieważ powierzchnia dna w naczyniu II jest 2 razy większa niż w naczyniu I, a ciśnienia są\njednakowe, to prawdziwy jest związek: 2FI = F_{II}.",
+    "wskazowka": "Porównaj wysokości słupów cieczy oraz pola den.",
+    "rysunki": [
+      "z71_1.png"
+    ],
+    "poprawki": [
+      "warianty: Odtworzono zapis ze strony źródłowej PDF.",
+      "rozwiazanie: Ujednolicono zapis indeksów i potęg w notacji portalu."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z72.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M5",
+    "wymagania": "II.13, I.19",
+    "typ": "otwarte",
+    "wstep": "",
+    "polecenie": "Słonica oraz jej młode zamierzają przejść przez bagna.\nRozmiary liniowe słonicy są 4 razy większe niż słoniątka.\nZakładamy, że proporcje między rozmiarami poszczególnych\nczęści oraz średnie gęstości obu zwierząt są takie same (patrz\nrysunek).\nUstal, wykonując obliczenia, który z osobników będzie wywierał większe ciśnienie\nna podłoże podczas przejścia słoni przez bagna.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Ciśnienie dorosłej słonicy jest czterokrotnie większe.",
+    "odpowiedz": "Ciśnienie wywierane na podłoże przez osobnika dorosłego p_{D} jest 4 razy większe\nniż ciśnienie wywierane przez osobnika młodego p_{M}.",
+    "rozwiazanie": "Ciśnienie wywierane przez słonia jest równe stosunkowi jego ciężaru do pola powierzchni stóp. Ciężar słonia jest proporcjonalny do jego objętości oraz gęstości.\nCiśnienie wywierane przez zwierzęta jest proporcjonalne do stosunku ich objętości do pola powierzchni kończyn:\np = (m ⋅ g)/S = (ρ ⋅ V ⋅ g)/S.\nStosunek ciśnień wywieranych przez zwierzęta wynosi:\np_{D}/p_{M} = V_{D}/S_{D} ⋅ S_{M}/V_{M} = 4.\nOznacza to, że ciśnienie wywierane na podłoże przez osobnika dorosłego p_{D} jest 4 razy większe niż ciśnienie wywierane przez osobnika młodego p_{M}.",
+    "wskazowka": "Porównaj skalowanie objętości i pola powierzchni.",
+    "rysunki": [
+      "z72_1.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF.",
+      "odpowiedz: Ujednolicono zapis indeksów i potęg w notacji portalu."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z73.1",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "03",
+    "wymagania": "VI.8, VI.12",
+    "typ": "otwarte",
+    "wstep": "Sprężony azot stosowany między innymi w technice spawalniczej, dostarczany jest\nw wysokociśnieniowych butlach o pojemności 40 l. Według informacji podawanej\nprzez dostawcę, po rozprężeniu izotermicznym azotu do warunków normalnych\n(p_{0} = 1013 hPa i T_{0} = 273 K) zajmuje on objętość ok. 6,3 m^{3}.",
+    "polecenie": "Oszacuj ciśnienie w butli napełnionej azotem.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "p",
+        "wartosc": 15.95,
+        "jednostka": "MPa",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "p_{0} ≈ 15,95 MPa",
+    "rozwiazanie": "Korzystając z równania stanu gazu doskonałego lub równania Clapeyrona dla gazu sprężonego w butli i dla gazu znajdującego się pod ciśnieniem atmosferycznym, można wykazać, że iloczyn ciśnienia gazu i jego objętości (w tej samej temperaturze) jest wielkością stałą (prawo Boyle’a-Mariotte’a), zatem p_{p} ⋅ V_{p} = p_{0} ⋅ V_{0}.\nPo przekształceniu tej zależności otrzymamy:\np_{p} = (p_{0} ⋅ V_{0})/V_{p} [(hPa ⋅ m^{3})/m^{3} = hPa],\ndokonując obliczeń uzyskamy:\np_{p} = (1013 hPa ⋅ 6,3 m^{3})/(0,04 m^{3}) = 159547,5 hPa ≈ 15,95 MPa.",
+    "wskazowka": "Wykorzystaj stałość iloczynu ciśnienia i objętości w przemianie izotermicznej.",
+    "rysunki": [],
+    "poprawki": [
+      "odpowiedz: Odtworzono zapis ze strony źródłowej PDF.",
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF.",
+      "wstep: Ujednolicono zapis indeksów i potęg w notacji portalu."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: w odpowiedzi użyto symbolu p_{0}, który w treści oznacza ciśnienie normalne, nie ciśnienie w butli; liczba poprawna."
+  },
+  {
+    "id": "z73.2",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "02",
+    "wymagania": "VI.10, VI.12, II.20",
+    "typ": "otwarte",
+    "wstep": "Sprężony azot stosowany między innymi w technice spawalniczej, dostarczany jest\nw wysokociśnieniowych butlach o pojemności 40 l. Według informacji podawanej\nprzez dostawcę, po rozprężeniu izotermicznym azotu do warunków normalnych\n(p_{0} = 1013 hPa i T_{0} = 273 K) zajmuje on objętość ok. 6,3 m^{3}.",
+    "polecenie": "Oszacuj teoretyczną wysokość, na jaką można by podnieść samochód ciężarowy o masie 10 000 kg, wykorzystując całkowicie energię wewnętrzną azotu rozprężonego do objętości 6,3 m^{3}, przy ciśnieniu p_{0} = 1013 hPa i temperaturze T_{0} = 273 K.\nDla azotu będącego gazem dwuatomowego (N_{2}) średnia energia cząsteczki gazu dana jest równaniem: E_{śr} = (5/2) ⋅ k_{B} ⋅ T.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "h",
+        "wartosc": 16,
+        "jednostka": "m",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "h ≈ 16 m",
+    "rozwiazanie": "Liczbę moli azotu (n) znajdującego się w warunkach normalnych (p_{0} = 1013 hPa i T_{0} = 273 K) można obliczyć, dzieląc objętość gazu (6,3 m^{3}) przez objętość molową (22,4 dm^{3}).\nn = V/V_{mola} ≈ 281 moli\nEnergia wewnętrzna jest iloczynem liczby moli gazu, liczby Avogadro i średniej energii kinetycznej pojedynczej cząstki gazu.\nU = n ⋅ N_{A} ⋅ (5/2) ⋅ k_{B} ⋅ T,\nponieważ k_{B} = R/N_{A}, zatem:\nU = n ⋅ N_{A} ⋅ (5/2) ⋅ R/N_{A} ⋅ T = (5/2) ⋅ n ⋅ R ⋅ T\nU = (5/2) ⋅ 281 moli ⋅ 8,31 J/(mol ⋅ K) ⋅ 273 K ≈ 1,6 ⋅ 10^{6} J = 1,6 MJ.\nPorównując wartość energii wewnętrznej z energią potencjalną samochodu, otrzymamy:\nh = U/(m ⋅ g) = (1,6 ⋅ 10^{6})/(10^{4} ⋅ 10) ≈ 16 m [J/(kg ⋅ m/s^{2}) = (kg ⋅ m^{2}/s^{2})/(kg ⋅ m/s^{2}) = m].",
+    "wskazowka": "Wyznacz liczbę moli i porównaj energię wewnętrzną z energią potencjalną.",
+    "rysunki": [],
+    "poprawki": [
+      "polecenie: Odtworzono zapis ze strony źródłowej PDF.",
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF.",
+      "wstep: Ujednolicono zapis indeksów i potęg w notacji portalu."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z74.1",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "01",
+    "wymagania": "VI.4, I.7",
+    "typ": "otwarte",
+    "wstep": "Szybkowar jest naczyniem umożliwiającym gotowanie\npotraw. Składa się on z garnka i szczelnej pokrywki\nwykonanych z grubej metalowej blachy. W czasie\ngotowania woda w szybkowarze wrze w temperaturze\nwyższej od temperatury wrzenia pod ciśnieniem\natmosferycznym, co powoduje skrócenie czasu gotowania.\nSkrócenie to spowodowane jest wzrostem ciśnienia we wnętrzu szybkowaru. Pokrywka\nszybkowaru zaopatrzona jest w automatyczny zawór regulujący ciśnienie w szybkowarze poprzez\nwypuszczenie na zewnątrz części pary oraz w zawór bezpieczeństwa.\nŹródło: http://szybkowary.com/uzytkowanie/wskazowki-przed-1-gotowaniem/ [dostęp: 25.02.2015].\nPoniższy wykres przedstawia zależność temperatury wrzenia wody od ciśnienia.\n(1 bar – jednostka ciśnienia równa ok. 10^{5} Pa).",
+    "polecenie": "Zapisz, korzystając z danych przedstawionych na wykresie, wartość temperatury\nwrzenia wody w szybkowarze, jeśli automatyczny zawór utrzymuje ciśnienie 2 bary.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "t",
+        "wartosc": 120,
+        "jednostka": "°C",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "120°C",
+    "rozwiazanie": "Z wykresu można odczytać, że dla ciśnienia 2 barów temperatura wrzenia wody jest równa\n120°C.",
+    "wskazowka": "Odczytaj temperaturę z wykresu dla wskazanego ciśnienia.",
+    "rysunki": [
+      "z74_1.png",
+      "z74_1_2.png",
+      "z74_1_3.png"
+    ],
+    "poprawki": [
+      "wstep: Ujednolicono zapis indeksów i potęg w notacji portalu."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z74.2",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M5",
+    "wymagania": "II.13, II.24",
+    "typ": "otwarte",
+    "wstep": "Szybkowar jest naczyniem umożliwiającym gotowanie\npotraw. Składa się on z garnka i szczelnej pokrywki\nwykonanych z grubej metalowej blachy. W czasie\ngotowania woda w szybkowarze wrze w temperaturze\nwyższej od temperatury wrzenia pod ciśnieniem\natmosferycznym, co powoduje skrócenie czasu gotowania.\nSkrócenie to spowodowane jest wzrostem ciśnienia we wnętrzu szybkowaru. Pokrywka\nszybkowaru zaopatrzona jest w automatyczny zawór regulujący ciśnienie w szybkowarze poprzez\nwypuszczenie na zewnątrz części pary oraz w zawór bezpieczeństwa.\nŹródło: http://szybkowary.com/uzytkowanie/wskazowki-przed-1-gotowaniem/ [dostęp: 25.02.2015].\nPoniższy wykres przedstawia zależność temperatury wrzenia wody od ciśnienia.\n(1 bar – jednostka ciśnienia równa ok. 10^{5} Pa).",
+    "polecenie": "Automatyczny zawór umieszczony\nw pokrywce (w uproszczeniu)\nskłada się z rurki połączonej\nz pokrywką oraz z ciężarka\nzakończonego stożkiem. Stożek\nzamyka otwór rurki. Otwór\npozostaje zamknięty aż do chwili,\ngdy ciśnienie pary w szybkowarze\nspowoduje uniesienie ciężarka wypuszczając nadmiar pary, obniżając jednocześnie ciśnienie\nwewnątrz szybkowaru (rysunek).\nOszacuj masę ciężarka, jeśli para zaczyna wylatywać przez zawór przy ciśnieniu\n2 barów, a średnica rurki w pokrywce jest równa 4 mm.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "m",
+        "wartosc": 0.13,
+        "jednostka": "kg",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "m ≈ 0,13 kg",
+    "rozwiazanie": "Ciężarek zamyka wylot rurki, działając na nią siłą równą jego ciężarowi. Siła parcia wynikająca z ciśnienia pary w szybkowarze stara się unieść ciężarek, otwierając zawór.\nSytuacją graniczną, z punktu widzenia otwarcia zaworu, jest zrównoważenie się obu tych sił.\nNa ciężarek pionowo do dołu działają 2 siły, siła ciężkości ciężarka i siła wynikająca z ciśnienia atmosferycznego (1 bar). Natomiast pionowo do góry działa na niego siła wynikająca z ciśnienia wewnątrz szybkowaru (2 bary), czyli ciśnienie powodujące uniesienie ciężarka będzie równe: p = 2 bary − 1 bar = 1 bar = 10^{5} Pa.\nZatem: F_{parcia} = p ⋅ S = m ⋅ g.\nPole przekroju rurki można przedstawić równaniem:\nS = (π ⋅ d^{2})/4, gdzie d jest średnicą rurki.\nPo dokonaniu odpowiednich przekształceń:\nm = (π ⋅ p ⋅ d^{2})/(4 ⋅ g) = (3,14 ⋅ 10^{5} Pa ⋅ 4 ⋅ 10^{−3} m)/(4 ⋅ 10 m/s^{2}) ≈ 0,13 kg.",
+    "wskazowka": "Uwzględnij różnicę ciśnień po obu stronach zaworu.",
+    "rysunki": [
+      "z74_1.png",
+      "z74_1_2.png",
+      "z74_2_3.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF.",
+      "wstep: Ujednolicono zapis indeksów i potęg w notacji portalu."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: w podstawieniu liczbowym w rozwiązaniu pominięto kwadrat średnicy; wynik odpowiada prawidłowemu wzorowi."
+  },
+  {
+    "id": "z75.1",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "03",
+    "wymagania": "VI.12, II.13",
+    "typ": "otwarte",
+    "wstep": "W cylindrze, którego powierzchnia wewnętrznego przekroju poprzecznego wynosi 7 cm^{2}, znajduje się azot. Masa molowa azotu jest równa 28 g/mol.\nGaz początkowo zajmuje objętość 0,8 dm^{3}, a jego temperatura jest równa 15°C. Cylinder jest zamknięty tłokiem, którego masa wraz z obciążnikiem wynosi 8 kg (patrz rysunek). Tłok może się przemieszczać wewnątrz cylindra bez tarcia. Ciśnienie atmosferyczne ma wartość 1000 hPa. Ciepło molowe gazu dwuatomowego w stałej objętości wynosi (5/2) R.",
+    "polecenie": "Oblicz masę azotu w cylindrze.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "m",
+        "wartosc": 2,
+        "jednostka": "g",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "m = 2 g",
+    "rozwiazanie": "Ciśnienie gazu wewnątrz cylindra jest równe sumie ciśnienia atmosferycznego oraz ciśnienia wywieranego przez ciężar obciążenia.\nCiśnienie wywierane przez obciążenie: p_{c} = (m ⋅ g)/S.\nPo podstawieniu danych do wzoru otrzymujemy:\np_{c} = (8 kg ⋅ 10 m/s^{2})/(7 ⋅ 10^{−4} m^{2}) = 1,14 ⋅ 10^{5} Pa.\nCiśnienie wewnątrz cylindra: p = p_{atm} + p_{c}\np_{atm} = 10^{5} Pa\np = 2,14 ⋅ 10^{5} Pa.\nAby obliczyć masę gazu, należy skorzystać z równania Clapeyrona: p ⋅ V = (m/µ) ⋅ R ⋅ T.\nPrzekształcając to równanie, otrzymamy:\nm = µ ⋅ (p ⋅ V)/(R ⋅ T) [g/mol ⋅ (Pa ⋅ m^{3})/(J/(mol ⋅ K) ⋅ K) = g ⋅ ((N/m^{2}) ⋅ m^{3})/(N ⋅ m) = g].\nPo wstawieniu danych otrzymujemy:\nm = 28 ⋅ (2,14 ⋅ 10^{5} ⋅ 0,8 ⋅ 10^{−3})/(8,31 ⋅ 288) = 2 g.",
+    "wskazowka": "Oblicz całkowite ciśnienie gazu pod tłokiem i zastosuj równanie Clapeyrona.",
+    "rysunki": [
+      "z75_1.png"
+    ],
+    "poprawki": [
+      "wstep: Odtworzono zapis ze strony źródłowej PDF.",
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z75.2",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "02",
+    "wymagania": "VI.8, VI.11, VI.13, I.6",
+    "typ": "rysunek",
+    "wstep": "W cylindrze, którego powierzchnia wewnętrznego przekroju poprzecznego wynosi 7 cm^{2}, znajduje się azot. Masa molowa azotu jest równa 28 g/mol.\nGaz początkowo zajmuje objętość 0,8 dm^{3}, a jego temperatura jest równa 15°C. Cylinder jest zamknięty tłokiem, którego masa wraz z obciążnikiem wynosi 8 kg (patrz rysunek). Tłok może się przemieszczać wewnątrz cylindra bez tarcia. Ciśnienie atmosferyczne ma wartość 1000 hPa. Ciepło molowe gazu dwuatomowego w stałej objętości wynosi (5/2) R.",
+    "polecenie": "Załóżmy, że wewnątrz cylindra znajduje się 0,002 kg azotu. Gaz ten ogrzano do temperatury\n100°C.\nSporządź wykres zależności objętości azotu od dostarczonego ciepła. Oblicz pracę\nwykonaną przez gaz podczas ogrzewania.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Prosta od (0 J; 0,8 dm^{3}) do (177 J; 1,04 dm^{3}); W = 51,4 J.",
+    "odpowiedz": "Wykres zależności objętości gazu od dostarczonego ciepła.\nPraca wykonana przez gaz w przemianie izobarycznej W = 51,4 J.",
+    "rozwiazanie": "Aby sporządzić wykres zależności objętości gazu od dostarczonego do niego ciepła, należy wyznaczyć objętość końcową gazu oraz ilość ciepła dostarczonego do gazu.\nOgrzewanie gazu w cylindrze jest izobaryczne: V/T = V_{1}/T_{1}.\nObjętość końcowa gazu:\nV_{1} = V ⋅ T_{1}/T = 0,8 dm^{3} ⋅ (373 K)/(288 K) = 1,04 dm^{3}.\nCiepło dostarczone do gazu w przemianie izobarycznej: Q = C_{p} ⋅ m/µ ⋅ ΔT.\nPodstawiając dane do wzoru, otrzymujemy:\nQ = C_{p} ⋅ m/µ ⋅ ΔT = (7/2) ⋅ 8,31 J/(mol ⋅ K) ⋅ (2 g)/(28 g/mol) ⋅ 85 K = 177 J.\nAby sporządzić wykres, należy na osi poziomej nanieść dostarczone ciepło, a na osi pionowej objętość gazu:\nPraca wykonana przez gaz w przemianie izobarycznej jest równa iloczynowi ciśnienia gazu oraz zmiany jego objętości: W = p ⋅ ΔV.\nPodstawiając dane do wzoru, otrzymujemy:\nW = 2,14 ⋅ 10^{5} Pa ⋅ 0,24 ⋅ 10^{−3} m^{3} = 51,4 J.",
+    "wskazowka": "Wyznacz końcową objętość, dostarczone ciepło i pracę przy stałym ciśnieniu.",
+    "rysunki": [
+      "z75_1.png",
+      "z75_2_2.png",
+      "z75_2_3.png"
+    ],
+    "poprawki": [
+      "wstep: Odtworzono zapis ze strony źródłowej PDF.",
+      "odpowiedz: Odtworzono zapis ze strony źródłowej PDF.",
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z76.1",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "03",
+    "wymagania": "VI.8",
+    "typ": "zamknięte",
+    "wstep": "Na płycie grzejnej umieszczono 2 jednakowe naczynia. W każdym z nich znajduje się n moli\ngazu jednoatomowego. Początkowa temperatura gazu w obu naczyniach była jednakowa. Gaz\nw obu naczyniach pobierał od płyty taką samą ilość ciepła. Przyjmij, że dna naczyń\nto doskonałe przewodniki ciepła, a ściany i tłok są doskonałymi izolatorami ciepła. W\nnaczyniu I tłok był ruchomy i mógł poruszać się bez tarcia, w II zaś tłok był nieruchomy.\nnaczynie\nz nieruchomym tłokiem",
+    "polecenie": "W trakcie ogrzewania gazu w naczyniach 1 i 2 zachodziły odpowiednio przemiany:\n| Naczynie I | Naczynie II |",
+    "warianty": [
+      [
+        "A",
+        "izotermiczna | izobaryczna"
+      ],
+      [
+        "B",
+        "izobaryczna | izochoryczna"
+      ],
+      [
+        "C",
+        "izotermiczna | izochoryczna"
+      ],
+      [
+        "D",
+        "izochoryczna | izotermiczna"
+      ]
+    ],
+    "poprawna": [
+      "B"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "B",
+    "rozwiazanie": "Rozwiązywanie zadania wygodnie będzie zacząć od analizy procesu w naczyniu II –\nunieruchomiony tłok oznacza, że objętość gazu podczas ogrzewania nie ulega zmianie, jest\nto przemiana izochoryczna.\nW naczyniu I podczas ogrzewania będzie rosła temperatura gazu oraz jego ciśnienie,\nco spowoduje uniesienie się tłoka, a to spowoduje obniżenie ciśnienia do wartości\npoczątkowej. W tym wypadku ruchomy tłok zapewni stałość ciśnienia. Tak więc zachodzi\nprzemiana izobaryczna.",
+    "wskazowka": "Sprawdź, który tłok może zmieniać położenie.",
+    "rysunki": [
+      "z76_1.png"
+    ],
+    "poprawki": [
+      "polecenie: Przywrócono nagłówek tabeli wariantów."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z76.2",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "02",
+    "wymagania": "VI.3, VI.8, VI.10",
+    "typ": "P-F",
+    "wstep": "Na płycie grzejnej umieszczono 2 jednakowe naczynia. W każdym z nich znajduje się n moli\ngazu jednoatomowego. Początkowa temperatura gazu w obu naczyniach była jednakowa. Gaz\nw obu naczyniach pobierał od płyty taką samą ilość ciepła. Przyjmij, że dna naczyń\nto doskonałe przewodniki ciepła, a ściany i tłok są doskonałymi izolatorami ciepła. W\nnaczyniu I tłok był ruchomy i mógł poruszać się bez tarcia, w II zaś tłok był nieruchomy.\nnaczynie\nz nieruchomym tłokiem",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "W obu naczyniach przyrost energii wewnętrznej ΔU gazu jest jednakowy."
+      ],
+      [
+        "2",
+        "W obu naczyniach gaz podczas ogrzewania wykonał taką samą pracę."
+      ],
+      [
+        "3",
+        "Początkowo wartość średniej prędkości atomów gazu była w obu naczyniach jednakowa."
+      ]
+    ],
+    "poprawna": [
+      "F",
+      "F",
+      "P"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. F\n2. F\n3. P",
+    "rozwiazanie": "1. Skorzystaj z I zasady termodynamiki: ΔU = Q + W. Gaz ogrzewany w naczyniu I zwiększa swoją objętość, a więc wykonuje pracę. Przyrost energii wewnętrznej wynosi:\nΔU_{1} = Q − W. W naczyniu II gaz nie może wykonać pracy, bo jego objętość nie zmienia się, czyli ΔU_{2} = Q. Czyli ΔU_{1} ≠ ΔU_{2}.\n2. Praca związana jest ze zmianą objętości gazu. W naczyniu II gaz nie zmienia objętości, zatem nie wykonuje pracy.\n3. Temperatura w skali bezwzględnej to wielkość fizyczna wprost proporcjonalna do średniej energii kinetycznej ruchu postępowego cząsteczek. Skoro w obu naczyniach był ten sam gaz w tej samej temperaturze, to średnia energia kinetyczna ruchu postępowego atomów również była jednakowa. Z tego wynika, że wartości średniej prędkości atomów gazu w obu naczyniach były jednakowe.\nE_{Kśr} = (m ⋅ v^{2})/2 i E_{Kśr} = (3/2) k_{b} ⋅ T, (m ⋅ v^{2})/2 = (3/2) k_{b} ⋅ T ⇒ v = √(3k_{b}T/m).",
+    "wskazowka": "Porównaj bilanse energii i początkowe temperatury gazu.",
+    "rysunki": [
+      "z76_1.png"
+    ],
+    "poprawki": [
+      "warianty: ∆i → ΔU (s. 77).",
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: wzór √(3k_{b}T/m) dotyczy prędkości średniej kwadratowej, nie średniej wartości prędkości; ocena zdań pozostaje poprawna. W oznacza w kolejnych równaniach pracę o różnych konwencjach znaku."
+  },
+  {
+    "id": "z76.3",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "02",
+    "wymagania": "VI.13, VI.8",
+    "typ": "otwarte",
+    "wstep": "Na płycie grzejnej umieszczono 2 jednakowe naczynia. W każdym z nich znajduje się n moli\ngazu jednoatomowego. Początkowa temperatura gazu w obu naczyniach była jednakowa. Gaz\nw obu naczyniach pobierał od płyty taką samą ilość ciepła. Przyjmij, że dna naczyń\nto doskonałe przewodniki ciepła, a ściany i tłok są doskonałymi izolatorami ciepła. W\nnaczyniu I tłok był ruchomy i mógł poruszać się bez tarcia, w II zaś tłok był nieruchomy.\nnaczynie\nz nieruchomym tłokiem",
+    "polecenie": "Tę samą liczbę moli gazu jednoatomowego ogrzano izochorycznie, a następnie izobarycznie, dostarczając jednakowe ilości ciepła. Ciepło molowe gazu przy stałej objętości jest równe c_{V} = (3/2) R.\nWykaż, wykonując obliczenia, że stosunek przyrostu temperatury gazu podczas ogrzewania izobarycznego do przyrostu temperatury gazu podczas ogrzewania izochorycznego jest równy ΔT_{1}/ΔT_{2} = 3/5.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Zastosowanie Q = nCΔT i C_{p} = C_{V} + R; wykazanie ΔT_{1}/ΔT_{2} = 3/5.",
+    "odpowiedz": "Q = nC_{p}ΔT_{1} i Q = nC_{V}ΔT_{2}\nΔT_{1} = Q/(nC_{p}) i ΔT_{2} = Q/(nC_{V})\nΔT_{1}/ΔT_{2} = (Q/(nC_{p}))/(Q/(nC_{V})) ⇒ ΔT_{1}/ΔT_{2} = Q/(nC_{p}) ⋅ nC_{V}/Q ⇒ ΔT_{1}/ΔT_{2} = C_{V}/C_{p}\nC_{p} = C_{V} + R   c_{p} = (3/2) R + R = (5/2) R\nΔT_{1}/ΔT_{2} = C_{V}/C_{p} = ((3/2) R)/((5/2) R) = 3/5",
+    "rozwiazanie": "W obu procesach gaz pobrał jednakowe ilości ciepła. Zapisz wzory na ciepło pobrane przez gaz w obu przemianach – izobarycznej i izochorycznej:\nQ = nC_{p}ΔT_{1} i Q = nC_{V}ΔT_{2},\ngdzie c_{p} – ciepło molowe gazu przy stałym ciśnieniu, a c_{V} – ciepło molowe gazu przy stałej objętości.\nPrzekształć wzory do postaci: ΔT_{1} = Q/(nC_{p}) i ΔT_{2} = Q/(nC_{V}).\nPodziel stronami powyższe równania:\n(1) ΔT_{1}/ΔT_{2} = (Q/(nC_{p}))/(Q/(nC)) ⇒ ΔT_{1}/ΔT_{2} = Q/(nC_{p}) ⋅ nC_{V}/Q ⇒ ΔT_{1}/ΔT_{2} = C_{V}/C_{p}\nSkorzystaj ze wzoru C_{p} = C_{V} + R, oblicz ciepło molowe C_{p} = (3/2) R + R = (5/2) R i wstaw C_{p} = (5/2) R do (1):\nΔT_{1}/ΔT_{2} = C_{V}/C_{p} = ((3/2) R)/((5/2) R) = 3/5",
+    "wskazowka": "Zapisz ciepło pobrane w obu przemianach i podziel równania.",
+    "rysunki": [
+      "z76_1.png"
+    ],
+    "poprawki": [
+      "polecenie: Odtworzono zapis ze strony źródłowej PDF.",
+      "odpowiedz: Odtworzono zapis ze strony źródłowej PDF.",
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: w pierwszym złożonym ułamku rozwiązania s. 256 pominięto indeks V w mianowniku nC; dalsze wzory są poprawne."
+  },
+  {
+    "id": "z76.4",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "02",
+    "wymagania": "VI.8, VI.12, VI.13",
+    "typ": "otwarte",
+    "wstep": "Na płycie grzejnej umieszczono 2 jednakowe naczynia. W każdym z nich znajduje się n moli\ngazu jednoatomowego. Początkowa temperatura gazu w obu naczyniach była jednakowa. Gaz\nw obu naczyniach pobierał od płyty taką samą ilość ciepła. Przyjmij, że dna naczyń\nto doskonałe przewodniki ciepła, a ściany i tłok są doskonałymi izolatorami ciepła. W\nnaczyniu I tłok był ruchomy i mógł poruszać się bez tarcia, w II zaś tłok był nieruchomy.\nnaczynie\nz nieruchomym tłokiem",
+    "polecenie": "W trakcie izobarycznego rozprężania gaz pobrał ciepło Q = 2000 J.\nWykaż, że praca, jaką wykonał gaz, jest równa 800 J.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Wyprowadzenie W = QR/C_{p}; wykazanie W = 800 J.",
+    "odpowiedz": "W = pΔV\npV_{1} = nRT_{1} ⇒ V_{1} = nRT_{1}/p     pV_{2} = nRT_{2} ⇒ V_{2} = nRT_{2}/p\nΔV = nRT_{2}/p − nRT_{1}/p ⇒ ΔV = nR(T_{2} − T_{1})/p ⇒ ΔV = nRΔT/p\nQ = nC_{p}ΔT\nΔT = Q/(nC_{p})\nΔV = nRΔT/p = (nR ⋅ Q/(nC_{p}))/p = (Q ⋅ R)/(p ⋅ C_{p}).\nW = pΔV = p ⋅ (Q ⋅ R)/(p ⋅ C_{p})\nW = (Q ⋅ R)/C_{p} = (Q ⋅ R)/((5/2)R) = (2Q ⋅ R)/(5R) = 2Q/5 = 4000/5 = 800 J",
+    "rozwiazanie": "Skorzystaj ze wzoru na pracę objętościową gazu:\n(1) W = pΔV.\nZmianę objętości gazu oblicz, korzystając z równania Clapeyrona.\npV_{1} = nRT_{1} ⇒ V_{1} = nRT_{1}/p oraz pV_{2} = nRT_{2} ⇒ V_{2} = nRT_{2}/p\nΔV = nRT_{2}/p − nRT_{1}/p ⇒ ΔV = nR(T_{2} − T_{1})/p ⇒\n(2) ΔV = nRΔT/p.\nPrzyrost temperatury oblicz, korzystając z zależności: Q = nC_{p}ΔT.\n(3) ΔT = Q/(nC_{p})\nWstaw wzór (3) do wzoru (2) i oblicz zmianę objętości gazu:\n(4) ΔV = nRΔT/p = (nR ⋅ Q/(nC_{p}))/p = (Q ⋅ R)/(p ⋅ C_{p}).\nObliczoną zmianę objętości (4) wstaw do wzoru (1) i oblicz pracę:\nW = pΔV = p ⋅ (Q ⋅ R)/(p ⋅ C_{p})\nW = (Q ⋅ R)/C_{p} = (Q ⋅ R)/((5/2)R) = (2Q ⋅ R)/(5R) = 2Q/5 = 4000/5 = 800 J",
+    "wskazowka": "Powiąż zmianę objętości z temperaturą oraz ciepłem molowym.",
+    "rysunki": [
+      "z76_1.png"
+    ],
+    "poprawki": [
+      "polecenie: Odtworzono zapis ze strony źródłowej PDF.",
+      "odpowiedz: Odtworzono zapis ze strony źródłowej PDF.",
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z77.1",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "03",
+    "wymagania": "VI.8, VI.12",
+    "typ": "zamknięte",
+    "wstep": "Szklany cylinder miarowy otwartym końcem zanurzono tuż\npod powierzchnią wody. Cylinder miał długość 15 cm, a jego średnica\nwewnętrzna wynosiła 3 cm. Ciśnienie powietrza wynosiło 1000 hPa,\na jego temperatura 20°C. Cylinder ogrzewano przy pomocy strumienia\ngorącego powietrza i zauważono, że po pewnym czasie z cylindra\ndo wody zaczęły wydostawać się bąbelki powietrza.\nPowietrze potraktuj jak gaz doskonały.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nW cylindrze … przemiana spełniająca równanie V/T = const., ponieważ …",
+    "warianty": [
+      [
+        "1",
+        "zachodziła"
+      ],
+      [
+        "2",
+        "nie zachodziła"
+      ],
+      [
+        "A",
+        "ciśnienie wewnątrz cylindra nie ulegało zmianie."
+      ],
+      [
+        "B",
+        "zmianie uległa masa powietrza zamkniętego w cylindrze."
+      ],
+      [
+        "C",
+        "wzrosła temperatura powietrza wewnątrz cylindra."
+      ]
+    ],
+    "poprawna": [
+      "2",
+      "B"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "2. B",
+    "rozwiazanie": "W tekście zadania zapisano, że część powietrza wydostawała się z cylindra, więc masa\npowietrza nie była stała.",
+    "wskazowka": "Sprawdź, czy liczba moli gazu pozostaje stała.",
+    "rysunki": [
+      "z77_1.png"
+    ],
+    "poprawki": [
+      "warianty: Odtworzono zapis ze strony źródłowej PDF.",
+      "polecenie: Odtworzono wspólne komórki tabeli i ułamek."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z77.2",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "03",
+    "wymagania": "VI.8, VI.12",
+    "typ": "otwarte",
+    "wstep": "Szklany cylinder miarowy otwartym końcem zanurzono tuż\npod powierzchnią wody. Cylinder miał długość 15 cm, a jego średnica\nwewnętrzna wynosiła 3 cm. Ciśnienie powietrza wynosiło 1000 hPa,\na jego temperatura 20°C. Cylinder ogrzewano przy pomocy strumienia\ngorącego powietrza i zauważono, że po pewnym czasie z cylindra\ndo wody zaczęły wydostawać się bąbelki powietrza.\nPowietrze potraktuj jak gaz doskonały.",
+    "polecenie": "Po zakończeniu ogrzewania cylindra po pewnym czasie jego temperatura\n(wraz z powietrzem w jej wnętrzu) osiągnęła ponownie 20°C. Zauważono,\nże wewnątrz rurki znajduje się wtedy słup wody o wysokości 2 cm (patrz\nrysunek). Objętość wody w naczyniu była tak duża, że wpłynięcie jej\nczęści do cylindra praktycznie nie zmieniło poziomu wody w naczyniu.\nOblicz, do jakiej temperatury ogrzano powietrze wewnątrz rurki.\nPomijamy efekty związane z napięciem powierzchniowym oraz\nzakładamy, że ciśnienie hydrostatyczne słupa wody w cylindrze ma\nniewielki wpływ na obliczaną temperaturę powietrza.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "T",
+        "wartosc": 338,
+        "jednostka": "K",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "T_{1} = 338 K (t = 65°C)",
+    "rozwiazanie": "Należy rozważyć przemianę izobaryczną gazu po zakończeniu ogrzewania cylindra, czyli podczas ochładzania się powietrza w jego wnętrzu.\nPrzemianę izobaryczną podczas ochładzania powietrza można zapisać w postaci: V_{1}/T_{1} = V_{2}/T_{2},\ngdzie: T_{1} – szukana temperatura wewnątrz ogrzanego cylindra, V_{1} – objętość całego cylindra, T_{2} – temperatura końcowa powietrza w cylindrze, V_{2} – objętość powietrza w cylindrze wypełnionym częściowo wodą,\nWyznaczenie wzoru na T_{1}: T_{1} = T_{2} ⋅ V_{1}/V_{2}.\nNależy zauważyć, że V_{1} = S ⋅ H oraz V_{2} = S ⋅ h,\ngdzie: h – wysokość słupa powietrza w cylindrze z wodą (h = 13 cm), H – wysokość słupa powietrza w pustym cylindrze (H = 15 cm).\nWyznaczenie temperatury wewnątrz ogrzanego cylindra.\nT_{1} = T_{2} ⋅ (S ⋅ H)/(S ⋅ h) = 293 K ⋅ (15 cm)/(13 cm) = 338 K (t = 65°C)",
+    "wskazowka": "Rozpatrz chłodzenie gazu po ustaniu wypływu pęcherzyków.",
+    "rysunki": [
+      "z77_1.png",
+      "z77_2_2.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF.",
+      "odpowiedz: przywrócono indeks T_{1}."
+    ],
+    "uwagi": "Równoważny wynik w stopniach Celsjusza: 65°C."
+  },
+  {
+    "id": "z77.3",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M5",
+    "wymagania": "II.24, I.3",
+    "typ": "otwarte",
+    "wstep": "Szklany cylinder miarowy otwartym końcem zanurzono tuż\npod powierzchnią wody. Cylinder miał długość 15 cm, a jego średnica\nwewnętrzna wynosiła 3 cm. Ciśnienie powietrza wynosiło 1000 hPa,\na jego temperatura 20°C. Cylinder ogrzewano przy pomocy strumienia\ngorącego powietrza i zauważono, że po pewnym czasie z cylindra\ndo wody zaczęły wydostawać się bąbelki powietrza.\nPowietrze potraktuj jak gaz doskonały.",
+    "polecenie": "Wykaż, wykonując odpowiednie obliczenia, że ciśnienie hydrostatyczne słupa wody\no wysokości 2 cm ma niewielki wpływ na wynik poprzedniego zadania. Skomentuj\notrzymany wynik.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Ciśnienie 200 Pa; stanowi około 0,2% ciśnienia atmosferycznego, wpływ niewielki.",
+    "odpowiedz": "Ciśnienie słupa wody o wysokości 2 cm:\np = d_{w} ⋅ g ⋅ h = 1000 kg/m^{3} ⋅ 10 m/s^{2} ⋅ 2 ⋅ 10^{−2} m = 200 Pa\np = 200 Pa\nCiśnienie słupa wody stanowi 0,2 % ciśnienia atmosferycznego.",
+    "rozwiazanie": "Należy obliczyć ciśnienie słupa wody o wysokości 2 cm.\np = d_{w} ⋅ g ⋅ h = 1000 kg/m^{3} ⋅ 10 m/s^{2} ⋅ 2 ⋅ 10^{−2} m = 200 Pa\nNastępnie należy porównać ciśnienie słupa wody z ciśnieniem atmosferycznym.\nMożna stwierdzić, że ciśnienie słupa wody stanowi 0,2 % ciśnienia atmosferycznego.",
+    "wskazowka": "Porównaj ciśnienie hydrostatyczne z atmosferycznym.",
+    "rysunki": [
+      "z77_1.png"
+    ],
+    "poprawki": [
+      "odpowiedz: Odtworzono zapis ze strony źródłowej PDF.",
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z78.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M5",
+    "wymagania": "II.24",
+    "typ": "P-F",
+    "wstep": "Do naczynia I w kształcie prostopadłościanu, wlewano do pełna wodę, która przepłynęła\nprzez cienką rurkę do naczynia II w kształcie prostopadłościanu (patrz rysunek). Liczby obok\nboków naczyń oznaczają ich długość i są podane w decymetrach. Oba naczynia są otwarte.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Poziom wody w obu naczyniach w czasie jej nalewania powyżej rurki ustalał się na tym samym poziomie, ponieważ objętości obu naczyń były takie same."
+      ],
+      [
+        "2",
+        "Poziom wody w obu naczyniach był taki sam, ponieważ końce rurki łączącej naczynia były na tej samej wysokości."
+      ],
+      [
+        "3",
+        "W tej sytuacji ciśnienie w cieczy przy dnie naczynia II było 2 razy większe niż w naczyniu I."
+      ]
+    ],
+    "poprawna": [
+      "F",
+      "F",
+      "F"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. F\n2. F\n3. F",
+    "rozwiazanie": "1. W opisanej sytuacji mamy do czynienia z dwoma ciśnieniami: atmosferycznym\ni hydrostatycznym (słupa wody). W tym przypadku prawo Pascala jest spełnione, tak więc\nw naczyniach połączonych poziom cieczy wyrównuje się, zatem objętość naczyń nie wpływa\nna wyrównywanie się poziomów cieczy.\n2. W tym przypadku prawo Pascala jest spełnione, tak więc w naczyniach połączonych\npoziom cieczy wyrównuje się, zatem miejsce zamocowania rurki pozwalającej na przepływ\nwody między naczyniami I i II nie wpływa na wyrównywanie się poziomów cieczy.\n3. Chcąc wyznaczyć wartość ciśnienia w wodzie na dnie naczyń, dodajemy ciśnienie\natmosferyczne do hydrostatycznego opisanego wzorem: p_{h}=ρ·g·h. Całkowite ciśnienie\nopiszemy zależnością: p_{c}=ρ·g·h+p_{atm}.. Wartość ciśnienia hydrostatycznego jest 2 razy większa\nw naczyniu II niż w naczyniu I (bo wysokość słupa cieczy jest 2 razy większa),\nale po dodaniu ciśnienia atmosferycznego, które dla obu naczyń jest takie samo, całkowite\nciśnienie nie będzie 2 razy większe: p_{c1}=ρ·g·2+p_{atm}; p_{c2}=ρ·g·4+p_{atm}. Zatem: 2p_{c1} ≠ p_{c2}.",
+    "wskazowka": "Rozróżnij przyczynę wyrównania poziomów od wartości całkowitego ciśnienia.",
+    "rysunki": [
+      "z78_1.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: Ujednolicono zapis indeksów i potęg w notacji portalu."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z79.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M5",
+    "wymagania": "II.24, II.18",
+    "typ": "P-F",
+    "wstep": "Gęstość cieczy można wyznaczać, korzystając z naczyń połączonych. Do naczynia\nw kształcie litery U nalewamy 2 różne niemieszające się ze sobą ciecze (patrz rysunek).\nJeżeli gęstości cieczy są różne, to poziomy swobodne w obu rurkach znajdują się na różnych\nwysokościach. Gęstość cieczy ρ_{2} w prawej rurce możemy wyznaczyć, korzystając ze wzoru:\nρ_{2} = ρ_{1} ⋅ (h_{1} − h_{3})/(h_{2} − h_{3}).",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Analiza rysunku i wzoru pozwala ustalić, że gęstości obu cieczy spełniają związek ρ_{1} > ρ_{2}."
+      ],
+      [
+        "2",
+        "Opisana metoda pozwala wyznaczać gęstość cieczy tylko przy jednakowych średnicach obu pionowych rurek."
+      ],
+      [
+        "3",
+        "Jeżeli umieścimy naczynie w windzie poruszającej się ruchem przyspieszonym w górę, to nie można wyznaczyć gęstości cieczy."
+      ]
+    ],
+    "poprawna": [
+      "P",
+      "F",
+      "F"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. P\n2. F\n3. F",
+    "rozwiazanie": "Ocena poprawności wszystkich zdań wymaga analizy rysunku.\nCiśnienie słupów cieczy na zaznaczonym linią poziomie można\nwyrazić wzorem: p = ρ⋅ g ⋅ h , gdzie przez h oznaczono wysokości\nsłupów cieczy w obu rurkach mierzone od wskazanego poziomu.\nZgodnie z prawem Pascala ciśnienia w obu rurkach na poziomie\nwskazanym poziomą linią są jednakowe.\n1. Ponieważ ciśnienia na wskazanym poziomie są jednakowe,\nto iloczyny ρ·h dla obu cieczy są równe (wielkości te są więc\nodwrotnie proporcjonalne). Wyższy słup odpowiada mniejszej gęstości cieczy. Gęstości obu\ncieczy spełniają związek ρ_{1} > ρ_{2}.\n2. Opisana metoda pozwala wyznaczać gęstość cieczy przy dowolnych (różnych) średnicach\nobu pionowych rurek, ponieważ we wzorze ρ_{2} = ρ_{1} ⋅ (h_{1} − h_{3})/(h_{2} − h_{3}) nie występują pola powierzchni\nprzekroju poprzecznego (ciśnienie nie zależy od wielkości powierzchni).\n3. Po umieszczeniu naczynia w windzie poruszającej się z przyspieszeniem o wartości a\nw górę, można wyznaczyć gęstości cieczy, ponieważ będzie obowiązywał wzór\np = ρ⋅ (g + a )⋅ h i w każdej chwili wypadkowe przyspieszenie, działające na obie ciecze\nw obu rurkach, będzie wprawdzie większe od wartości przyspieszenia ziemskiego g,\nale jednakowe).",
+    "wskazowka": "Porównaj wysokości słupów od poziomu styku cieczy.",
+    "rysunki": [
+      "z79_1.png",
+      "z79_1_2.png"
+    ],
+    "poprawki": [
+      "wstep: Odtworzono zapis ze strony źródłowej PDF.",
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF.",
+      "wstep: Ujednolicono zapis indeksów i potęg w notacji portalu.",
+      "rozwiazanie: Ujednolicono zapis indeksów i potęg w notacji portalu.",
+      "warianty: przywrócono indeksy dolne ρ."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z79.2",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M5",
+    "wymagania": "II.24",
+    "typ": "otwarte",
+    "wstep": "Gęstość cieczy można wyznaczać, korzystając z naczyń połączonych. Do naczynia\nw kształcie litery U nalewamy 2 różne niemieszające się ze sobą ciecze (patrz rysunek).\nJeżeli gęstości cieczy są różne, to poziomy swobodne w obu rurkach znajdują się na różnych\nwysokościach. Gęstość cieczy ρ_{2} w prawej rurce możemy wyznaczyć, korzystając ze wzoru:\nρ_{2} = ρ_{1} ⋅ (h_{1} − h_{3})/(h_{2} − h_{3}).",
+    "polecenie": "Wyprowadź wzór ρ_{2} = ρ_{1} ⋅ (h_{1} − h_{3})/(h_{2} − h_{3}).",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Zapis równości ciśnień i wyprowadzenie wzoru podanego w poleceniu.",
+    "odpowiedz": "p = ρ ⋅ g ⋅ h\nρ_{1} ⋅ g ⋅ (h_{1} − h_{3}) + p_{atm} = ρ_{2} ⋅ g ⋅ (h_{2} − h_{3}) + p_{atm}\nρ_{2} = ρ_{1} ⋅ (h_{1} − h_{3})/(h_{2} − h_{3})",
+    "rozwiazanie": "Ciśnienia hydrostatyczne słupów cieczy na tym poziomie można\nwyrazić wzorem: p = ρ⋅ g ⋅ h , gdzie przez h oznaczono wysokości\nsłupów cieczy w obu rurkach mierzone od wskazanego poziomu\n(patrz rysunek).\nZgodnie z prawem Pascala ciśnienia w obu rurkach na poziomie\nwskazanym poziomą linią są jednakowe, prawdziwy, zatem jest\nzwiązek: ρ_{1} ⋅ g ⋅ (h_{1} − h_{3}) + p_{atm} = ρ_{2} ⋅ g ⋅ (h_{2} − h_{3}) + p_{atm}\nPo uproszceniu i przekształceniu wzór przyjmuje postać: ρ_{2} = ρ_{1} ⋅ (h_{1} − h_{3})/(h_{2} − h_{3})",
+    "wskazowka": "Przyrównaj ciśnienia na wysokości granicy cieczy.",
+    "rysunki": [
+      "z79_1.png",
+      "z79_2_2.png"
+    ],
+    "poprawki": [
+      "wstep: Odtworzono zapis ze strony źródłowej PDF.",
+      "polecenie: Odtworzono zapis ze strony źródłowej PDF.",
+      "odpowiedz: Odtworzono zapis ze strony źródłowej PDF.",
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF.",
+      "wstep: Ujednolicono zapis indeksów i potęg w notacji portalu."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z79.3",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M5",
+    "wymagania": "II.24",
+    "typ": "otwarte",
+    "wstep": "Gęstość cieczy można wyznaczać, korzystając z naczyń połączonych. Do naczynia\nw kształcie litery U nalewamy 2 różne niemieszające się ze sobą ciecze (patrz rysunek).\nJeżeli gęstości cieczy są różne, to poziomy swobodne w obu rurkach znajdują się na różnych\nwysokościach. Gęstość cieczy ρ_{2} w prawej rurce możemy wyznaczyć, korzystając ze wzoru:\nρ_{2} = ρ_{1} ⋅ (h_{1} − h_{3})/(h_{2} − h_{3}).",
+    "polecenie": "Gdy ciecze mieszają się ze sobą, należy użyć tzw. rurki Harrego. Są to 2 naczynia połączone\nze sobą w górnej części, ich dolne końce zanurzone są w naczyniach z dwiema cieczami.\nW górnej części znajduje się zawór, przez który odpompowuje się trochę powietrza (patrz\nrysunek).\nZapisz warunek równowagi cieczy w rurce Harrego, używając wszystkich oznaczeń\ni symboli przedstawionych na rysunku.\n[…] = p_{atm} = […]",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "p + (h_{2} − h_{1})ρ_{1}g = p_{atm} = p + (h_{3} − h_{4})ρ_{2}g.",
+    "odpowiedz": "p + (h_{2} − h_{1}) ⋅ ρ_{1} ⋅ g = p_{atm} = p + (h_{3} − h_{4}) ⋅ ρ_{2} ⋅ g",
+    "rozwiazanie": "Ciśnienia słupów cieczy (na poziomach powierzchni swobodnej cieczy w naczyniach) można\nwyrazić wzorem: ρ_{1} ⋅ g ⋅ (h_{2} − h_{1}) oraz ρ_{2} ⋅ g ⋅ (h_{3} − h_{4}) (patrz rysunek).\nRówność ciśnień wywieranych przez obie ciecze wynika z prawa Pascala.\nPonieważ na zewnątrz panuje ciśnienie atmosferyczne, a wewnątrz rurki ciśnienie powietrza\njest równe p, to na poziomach powierzchni swobodnej cieczy w obu naczyniach prawdziwy\njest związek: p + (h_{2} − h_{1}) ⋅ ρ_{1} ⋅ g = p_{atm} = p + (h_{3} − h_{4}) ⋅ ρ_{2} ⋅ g.",
+    "wskazowka": "Zapisz ciśnienie na poziomie powierzchni swobodnej każdej cieczy.",
+    "rysunki": [
+      "z79_1.png",
+      "z79_3_2.png"
+    ],
+    "poprawki": [
+      "wstep: Odtworzono zapis ze strony źródłowej PDF.",
+      "odpowiedz: Odtworzono zapis ze strony źródłowej PDF.",
+      "polecenie: Odtworzono zapis ze strony źródłowej PDF.",
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF.",
+      "wstep: Ujednolicono zapis indeksów i potęg w notacji portalu.",
+      "polecenie: Ujednolicono zapis indeksów i potęg w notacji portalu."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z80.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M5",
+    "wymagania": "II.24, II.13",
+    "typ": "otwarte",
+    "wstep": "Na statywie zawieszono wagę o dokładności 0,01 kg i podwieszono do niej plastikowe\nnaczynie w kształcie walca. Dno naczynia było cały czas ustawione poziomo, a jego pole\npowierzchni wynosiło 100 cm^{2}. W dnie znajdował się kołowy otwór o polu powierzchni\nrównym 4 cm^{2} zaklejony kawałkiem plastiku, którego masę można pominąć. Wagę\nwytarowano, gdy wiszące na niej naczynie było puste. Następnie do naczynia wlano wodę\no masie 1 kg (patrz rysunek) i tyle też wskazywała waga. W pewnym momencie przyklejony\nfragment plastiku odpadł i woda zaczęła wylewać się przez otwór w dnie.\nnaczynie z wodą",
+    "polecenie": "Oblicz wskazanie wagi tuż po odpadnięciu plastikowego fragmentu, gdy woda jeszcze się\nnie wylewała.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "m_{1}",
+        "wartosc": 0.96,
+        "jednostka": "kg",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "m_{1} = (S − S_{otw})/S ⋅ m_{0} = 0,96 kg",
+    "rozwiazanie": "Tuż po odpadnięciu plastikowego fragmentu wysokość słupa wody w naczyniu była taka sama jak przed. Ciśnienie hydrostatyczne na dnie naczynia było zatem również takie samo:\np = ρ ⋅ g ⋅ h,\ngdzie ρ – gęstość wody, g – wartość przyspieszenia ziemskiego, h – wysokość słupa wody.\nSiła parcia wody na dno naczynia przed odpadnięciem plastikowego fragmentu wynosiła:\nF_{0} = p ⋅ S,\ngdzie S = 100 cm^{2} jest polem powierzchni dna naczynia.\nSiła parcia wody na dno naczynia tuż po odpadnięciu plastikowego fragmentu była równa:\nF_{1} = p ⋅ (S − S_{otw}),\ngdzie S_{otw} = 4 cm^{2} jest polem powierzchni otworu w dnie naczynia.\nMasa wskazywana przez wagę jest w opisanej sytuacji wprost proporcjonalna do siły parcia wody na dno naczynia, a współczynnikiem proporcjonalności jest wartość przyspieszenia ziemskiego g.\nPrzed odpadnięciem plastikowego fragmentu waga wskazywała masę m_{0} = 1 kg, spełniającą relację: F_{0} = p ⋅ S = m_{0} ⋅ g,\nnatomiast tuż po jego odpadnięciu waga wskazywała masę m_{1}, spełniającą relację:\nF_{1} = p ⋅ (S − S_{otw}) = m_{1} ⋅ g.\nDzieląc stronami powyższe dwie relacje, otrzymuje się: m_{1}/m_{0} = (S − S_{otw})/S,\nstąd: m_{1} = (S − S_{otw})/S ⋅ m_{0} [cm^{2}/cm^{2} ⋅ kg = kg],\ngdzie S = 100 cm^{2} – pole powierzchni dna naczynia, S_{otw} = 4 cm^{2} – pole powierzchni otworu w dnie, m_{0} = 1 kg – masa wskazywana przez wagę przed odpadnięciem plastikowego fragmentu.\nm_{1} = (100 − 4)/100 ⋅ 1 = 0,96 kg.",
+    "wskazowka": "Porównaj parcie na dno przed i po odpadnięciu fragmentu.",
+    "rysunki": [
+      "z80_1.png"
+    ],
+    "poprawki": [
+      "odpowiedz: Odtworzono zapis ze strony źródłowej PDF.",
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF.",
+      "wstep: Ujednolicono zapis indeksów i potęg w notacji portalu."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: współczynnik proporcjonalności masy do siły to 1/g, a nie g (równania i wynik są poprawne). Model CKE zakłada zachowanie ciśnienia hydrostatycznego tuż po otwarciu."
+  },
+  {
+    "id": "z80.2",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M5",
+    "wymagania": "II.24, II.20",
+    "typ": "zamknięte",
+    "wstep": "Na statywie zawieszono wagę o dokładności 0,01 kg i podwieszono do niej plastikowe\nnaczynie w kształcie walca. Dno naczynia było cały czas ustawione poziomo, a jego pole\npowierzchni wynosiło 100 cm^{2}. W dnie znajdował się kołowy otwór o polu powierzchni\nrównym 4 cm^{2} zaklejony kawałkiem plastiku, którego masę można pominąć. Wagę\nwytarowano, gdy wiszące na niej naczynie było puste. Następnie do naczynia wlano wodę\no masie 1 kg (patrz rysunek) i tyle też wskazywała waga. W pewnym momencie przyklejony\nfragment plastiku odpadł i woda zaczęła wylewać się przez otwór w dnie.\nnaczynie z wodą",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nPrędkość wypływu wody z naczynia w miarę upływu czasu … ponieważ …",
+    "warianty": [
+      [
+        "1",
+        "rosła,"
+      ],
+      [
+        "2",
+        "pozostawała taka sama,"
+      ],
+      [
+        "3",
+        "malała,"
+      ],
+      [
+        "A",
+        "ciśnienie na dnie naczynia malało."
+      ],
+      [
+        "B",
+        "pole powierzchni otworu w dnie nie zmieniało się."
+      ],
+      [
+        "C",
+        "zwiększała się masa wody, która wypłynęła."
+      ]
+    ],
+    "poprawna": [
+      "3",
+      "A"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "3. A",
+    "rozwiazanie": "W miarę upływu czasu wysokość słupa wody i ciśnienie hydrostatyczne na dnie malało.\nMalała więc także wartość siły działającej na wodę wypływającą przez otwór, a woda\nosiągała coraz mniejszą prędkość. Gdyby wypływający przez otwór w dnie strumień wody\nskierować do góry (np. za pomocą rurki), to powinien on osiągnąć maksymalną wysokość\ntaką samą, jaka w danym momencie jest wysokość słupa wody w naczyniu (tak jak\nw naczyniach połączonych). Z kolei skierowany do góry strumień wody może osiągnąć tym\nwiększą wysokość, im większa jest jego prędkość. Wynika stąd, że im mniejsza wysokość\nsłupa wody w naczyniu, tym mniejsza jest prędkość wypływu wody przez otwór w dnie.",
+    "wskazowka": "Zastanów się, jak zmienia się wysokość słupa wody w trakcie wypływu.",
+    "rysunki": [
+      "z80_1.png"
+    ],
+    "poprawki": [
+      "polecenie: Przeniesiono wspólną komórkę tabeli do polecenia.",
+      "wstep: Ujednolicono zapis indeksów i potęg w notacji portalu.",
+      "rozwiazanie: Ujednolicono zapis indeksów i potęg w notacji portalu."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z81.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M5",
+    "wymagania": "II.24",
+    "typ": "zamknięte",
+    "wstep": "Dwa naczynia wypełniono wodą do tej samej wysokości h. Jedno z nich miało kształt\nsześcianu o długości krawędzi a, natomiast drugie miało kształt połowy tego sześcianu.\nNaczynia te zostały pokazane na rysunku w przekroju poprzecznym (wymiary obu naczyń\nw kierunku prostopadłym do płaszczyzny rysunku są jednakowe i wynoszą a). Dna obu\nnaczyń były ustawione poziomo.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nWartość siły nacisku wody na dno drugiego naczynia była … wartość siły nacisku wody na dno pierwszego naczynia, ponieważ …",
+    "warianty": [
+      [
+        "1",
+        "mniejsza niż"
+      ],
+      [
+        "2",
+        "taka sama jak"
+      ],
+      [
+        "3",
+        "większa niż"
+      ],
+      [
+        "A",
+        "ciężar wody w drugim naczyniu był mniejszy niż w pierwszym naczyniu."
+      ],
+      [
+        "B",
+        "ciśnienie hydrostatyczne na dnie każdego z naczyń było takie samo."
+      ],
+      [
+        "C",
+        "pole powierzchni ściany bocznej drugiego naczynia było większe niż pierwszego."
+      ]
+    ],
+    "poprawna": [
+      "2",
+      "B"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "2. B",
+    "rozwiazanie": "Wpływ ciśnienia atmosferycznego na ciśnienie w obu naczyniach był taki sam. Ciśnienie\nhydrostatyczne na dnie naczynia zależy od wysokości słupa wody nad dnem, a więc w obu\nnaczyniach było ono takie samo. Ponieważ pole powierzchni dna w obu naczyniach było takie\nsamo i wynosiło S_{I} = S_{II} = S = a^{2}, więc wartości sił nacisku wody na dna obu naczyń\nrównież były takie same: F_{I} = F_{II} = F = p ⋅ S,\ngdzie p jest ciśnieniem na dnie każdego z naczyń.\nNa pierwszy rzut oka wydaje się to paradoksalne, ponieważ ciężar wody w drugim naczyniu\njest mniejszy niż w pierwszym. Trzeba jednak zauważyć, że zgodnie z prawem Pascala\nciśnienie rozchodzi się jednakowo we wszystkich kierunkach, a więc ma wpływ nie tylko\nna siłę, z jaką woda działa na dno, ale także na ścianki boczne. W naczyniu II ciężar wody jest\nwprawdzie mniejszy niż w I, ale na siłę nacisku wody na dno naczynia składa się także\npionowa składowa siły oddziaływania między wodą, a ścianką ukośną.",
+    "wskazowka": "Porównaj wysokość cieczy i pole dna w obu naczyniach.",
+    "rysunki": [
+      "z81_1.png",
+      "z81_1_2.png"
+    ],
+    "poprawki": [
+      "polecenie: Przeniesiono wspólną komórkę tabeli do polecenia.",
+      "wstep: Usunięto etykiety rysunku z tekstu.",
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z82.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M5",
+    "wymagania": "II.24, II.25, VI.12",
+    "typ": "P-F",
+    "wstep": "Stalowy dzwon (keson) o masie 10,2 t w kształcie walca jest opuszczany w kierunku dna głębokiego zbiornika wodnego. Wysokość walca wynosi 2,5 m, a jego średnica zewnętrzna 1,5 m. Ścianki tego walca mają grubość 10 cm.\nGęstość wody w całym zbiorniku jest stała i wynosi 1000 kg/m^{3}, gęstość stali wynosi 7800 kg/m^{3}. Ciśnienie powietrza przy powierzchni zbiornika wynosi 1000 hPa, a jego temperatura 20°C. Temperatura wody w zbiorniku na głębokości 300 m wynosi 4°C. Można założyć, że powietrze wewnątrz dzwonu zachowuje się jak gaz doskonały.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Podczas opuszczania dzwonu rośnie ciśnienie powietrza w jego wnętrzu."
+      ],
+      [
+        "2",
+        "Siła wyporu działająca na całkowicie zanurzony dzwon rośnie wraz z głębokością."
+      ],
+      [
+        "3",
+        "Istnieje pewna graniczna grubość ścianek, przy zachowaniu wymiarów zewnętrznych dzwonu, przy których jego zanurzenie bez obciążenia nie byłoby możliwe."
+      ]
+    ],
+    "poprawna": [
+      "P",
+      "F",
+      "P"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. P\n2. F\n3. P",
+    "rozwiazanie": "1. Ciśnienie hydrostatyczne wody rośnie wraz ze wzrostem wysokości słupa wody. Im głębiej\njest dzwon, tym większe jest ciśnienie.\n2. Siła wyporu jest tym większa, im większa jest objętość ciała zanurzonego w cieczy.\nGdy dzwon wraz w powietrzem w jego wnętrzu się zanurza, to maleje objętość powietrza.\nGdy maleje objętość ciała zanurzonego, to maleje wartość siły wyporu.\n3. Gdyby średnia gęstość dzwonu (stali oraz powietrza w jego wnętrzu) była mniejsza\nod gęstości wody, to jego całkowite zanurzenie nie byłoby możliwe.",
+    "wskazowka": "Uwzględnij zmiany objętości powietrza wewnątrz dzwonu.",
+    "rysunki": [
+      "z82_1.png"
+    ],
+    "poprawki": [
+      "wstep: Odtworzono zapis ze strony źródłowej PDF.",
+      "wstep: Odtworzono zapis ze strony źródłowej PDF.",
+      "odpowiedz: Odtworzono zapis ze strony źródłowej PDF."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z82.2",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M5",
+    "wymagania": "II.13, II.25, I.5",
+    "typ": "rysunek",
+    "wstep": "Stalowy dzwon (keson) o masie 10,2 t w kształcie walca jest opuszczany w kierunku dna głębokiego zbiornika wodnego. Wysokość walca wynosi 2,5 m, a jego średnica zewnętrzna 1,5 m. Ścianki tego walca mają grubość 10 cm.\nGęstość wody w całym zbiorniku jest stała i wynosi 1000 kg/m^{3}, gęstość stali wynosi 7800 kg/m^{3}. Ciśnienie powietrza przy powierzchni zbiornika wynosi 1000 hPa, a jego temperatura 20°C. Temperatura wody w zbiorniku na głębokości 300 m wynosi 4°C. Można założyć, że powietrze wewnątrz dzwonu zachowuje się jak gaz doskonały.",
+    "polecenie": "Dzwon opuszczany jest na linie bardzo powoli, ruchem jednostajnym\nw kierunku dna zbiornika.\n• Na schematycznym rysunku narysuj i oznacz wektory sił\ndziałających na dzwon. Zachowaj proporcje między długościami\nwektorów tych sił.\n• Podaj nazwy tych sił.\n• Zapisz wartość siły wypadkowej.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Ciężar w dół, wypór i naciąg w górę; suma długości wektorów skierowanych w górę równa długości wektora ciężaru; siła wypadkowa 0 N.",
+    "odpowiedz": "Na dzwon ten działają 3 siły:\n– ciężar →{Q},\n– siła wyporu →{F_{w}},\n– siła naciągu liny →{N}.\nSiła wypadkowa ma wartość równą zeru.",
+    "rozwiazanie": "Dzwon znajduje się pod wodą oraz jest zawieszony na linie. Na dzwon ten działają 3 siły: ciężar →{Q}, siła wyporu →{F_{w}} oraz naciągu liny →{N}. Suma sił wyporu oraz naciągu liny jest równa ciężarowi. Siła wypadkowa ma więc wartość równą zeru.",
+    "wskazowka": "Zastosuj warunek równowagi sił podczas ruchu jednostajnego.",
+    "rysunki": [
+      "z82_1.png",
+      "z82_2_2.png",
+      "z82_2_3.png"
+    ],
+    "poprawki": [
+      "wstep: Odtworzono zapis ze strony źródłowej PDF.",
+      "wstep: Odtworzono zapis ze strony źródłowej PDF.",
+      "odpowiedz: Odtworzono zapis ze strony źródłowej PDF.",
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: rysunek odpowiedzi na s. 376 oznacza górny wektor symbolem Q zamiast N; tekst klucza poprawny."
+  },
+  {
+    "id": "z82.3",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M5",
+    "wymagania": "II.24, I.6",
+    "typ": "rysunek",
+    "wstep": "Stalowy dzwon (keson) o masie 10,2 t w kształcie walca jest opuszczany w kierunku dna głębokiego zbiornika wodnego. Wysokość walca wynosi 2,5 m, a jego średnica zewnętrzna 1,5 m. Ścianki tego walca mają grubość 10 cm.\nGęstość wody w całym zbiorniku jest stała i wynosi 1000 kg/m^{3}, gęstość stali wynosi 7800 kg/m^{3}. Ciśnienie powietrza przy powierzchni zbiornika wynosi 1000 hPa, a jego temperatura 20°C. Temperatura wody w zbiorniku na głębokości 300 m wynosi 4°C. Można założyć, że powietrze wewnątrz dzwonu zachowuje się jak gaz doskonały.",
+    "polecenie": "Naszkicuj na wykresie zależność ciśnienia wewnątrz dzwonu od głębokości jego\nzanurzenia od chwili zanurzenia do osiągnięcia dna. Pomiń wpływ temperatury wody\nna zmianę jej gęstości.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Rosnąca w przybliżeniu liniowa zależność p(h), początek 1000 hPa; końcowe ciśnienie nie musi być zaznaczone.",
+    "odpowiedz": "Wykres zależności ciśnienia wewnątrz cylindra od głębokości zanurzenia.",
+    "rozwiazanie": "Należy naszkicować zmiany ciśnienia w zależności od głębokości. Na wykresie musi być\nwidoczne, że ciśnienie na powierzchni wody wynosi 1000 hPa. Nie musi być zaznaczone\nkońcowe ciśnienie\nWykres może być liniowy, bo zmiana ciśnienia wywołana zmianą temperatury jest dużo\nmniejsza od zmiany wywołanej głębokością pod powierzchnią wody.",
+    "wskazowka": "Uwzględnij ciśnienie atmosferyczne oraz przyrost ciśnienia hydrostatycznego.",
+    "rysunki": [
+      "z82_1.png",
+      "z82_3_2.png"
+    ],
+    "poprawki": [
+      "wstep: Odtworzono zapis ze strony źródłowej PDF.",
+      "wstep: Odtworzono zapis ze strony źródłowej PDF.",
+      "odpowiedz: Odtworzono zapis ze strony źródłowej PDF."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z82.4",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "03",
+    "wymagania": "VI.12, II.24",
+    "typ": "otwarte",
+    "wstep": "Stalowy dzwon (keson) o masie 10,2 t w kształcie walca jest opuszczany w kierunku dna głębokiego zbiornika wodnego. Wysokość walca wynosi 2,5 m, a jego średnica zewnętrzna 1,5 m. Ścianki tego walca mają grubość 10 cm.\nGęstość wody w całym zbiorniku jest stała i wynosi 1000 kg/m^{3}, gęstość stali wynosi 7800 kg/m^{3}. Ciśnienie powietrza przy powierzchni zbiornika wynosi 1000 hPa, a jego temperatura 20°C. Temperatura wody w zbiorniku na głębokości 300 m wynosi 4°C. Można założyć, że powietrze wewnątrz dzwonu zachowuje się jak gaz doskonały.",
+    "polecenie": "Można założyć, że wysokość dzwonu jest mała w stosunku\ndo głębokości, na jaką został on zanurzony. Schematyczny rysunek tej\nsytuacji nie zachowuje skali.\nOblicz wysokość słupa powietrza wewnątrz dzwonu na głębokości\n300 m pod powierzchnią zbiornika.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "x",
+        "wartosc": 0.076,
+        "jednostka": "m",
+        "tolerancja": 0.06
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "Wysokość słupa powietrza wewnątrz dzwonu na głębokości 300 m wynosi x = 0,076 m .",
+    "rozwiazanie": "Obliczenie ciśnienia na głębokości 300 m pod powierzchnią wody:\np_{2} = ρ_{w} ⋅ g ⋅ H + p_{0} = 1000 kg/m^{3} ⋅ 10 m/s^{2} ⋅ 300 m + 10^{5} Pa = 3,1 ⋅ 10^{6} Pa\nZastosowanie równania stanu gazu doskonałego w postaci:\n(p_{0} ⋅ V_{1})/T_{1} = (p_{2} ⋅ V_{2})/T_{2}.\nZastosowanie wzoru na objętość powietrza w dzwonie w postaci: V_{1} = S ⋅ h oraz V_{2} = S ⋅ x.\nObliczenie wysokości słupa powietrza w dzwonie: S ⋅ x = S ⋅ h ⋅ (p_{0} ⋅ T_{2})/(p_{2} ⋅ T_{1})\nx = 2,5 m ⋅ (10^{5} Pa ⋅ 277 K)/(3,1 ⋅ 10^{6} Pa ⋅ 293 K) = 0,076 m.",
+    "wskazowka": "Wyznacz ciśnienie na głębokości i zastosuj równanie stanu do dwóch stanów gazu.",
+    "rysunki": [
+      "z82_1.png",
+      "z82_4_2.png"
+    ],
+    "poprawki": [
+      "wstep: Odtworzono zapis ze strony źródłowej PDF.",
+      "wstep: Odtworzono zapis ze strony źródłowej PDF.",
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF."
+    ],
+    "uwagi": "CKE przyjmuje pełną wysokość zewnętrzną 2,5 m jako początkową wysokość powietrza, pomijając grubość górnej ścianki i ewentualne wstępne sprężenie; wynik jest oszacowaniem."
+  },
+  {
+    "id": "z83.1",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "03",
+    "wymagania": "VI.9",
+    "typ": "zamknięte",
+    "wstep": "W zbiorniku o objętości 0,5 m^{3} znajduje się azot pod ciśnieniem 2,5·10^{5} Pa. Drugi zbiornik\no objętości 0,2 m^{3} zawiera dwutlenek węgla pod ciśnieniem 4·10^{5} Pa. Oba zbiorniki\npołączono szerokim wężem i otwarto powoli zawór, pozwalając na wymieszanie się gazów.\nMożna przyjąć, że przez cały czas temperatura gazów pozostawała stała i była równa 20°C,\noraz że gazy nie reagują ze sobą. Przyjmij, że gazy zachowują się jak gazy doskonałe.",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nWymieszanie się cząsteczek obu gazów w obu zbiornikach, po otwarciu zaworu, zachodziło\ndzięki",
+    "warianty": [
+      [
+        "A",
+        "zderzeniom niesprężystym."
+      ],
+      [
+        "B",
+        "dyfuzji i konwekcji."
+      ],
+      [
+        "C",
+        "tylko konwekcji."
+      ],
+      [
+        "D",
+        "tylko dyfuzji."
+      ]
+    ],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "D",
+    "rozwiazanie": "Cząsteczki obu gazów w zbiornikach wykonują chaotyczne ruchy postępowe. Po otwarciu\nzaworu znika bariera rozdzielająca oba gazy, co umożliwia ich wzajemne przenikanie. Dzięki\ntemu możliwe jest wymieszanie się po pewnym czasie obu gazów. Zjawisko wzajemnego\nprzenikania i mieszania się gazów nazywamy dyfuzją.",
+    "wskazowka": "Rozważ chaotyczny ruch cząsteczek po usunięciu przegrody.",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: Ujednolicono zapis indeksów i potęg w notacji portalu."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: różnica ciśnień powoduje również makroskopowy przepływ gazów; odpowiedź „tylko dyfuzji” nie jest bezwarunkowo poprawna. Zjawisko dyfuzji jest objęte modelem kinetycznym. Wariant B można bronić przy szerokim rozumieniu konwekcji; z powodu niejednoznaczności wyłączono ocenę automatyczną."
+  },
+  {
+    "id": "z83.2",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "03",
+    "wymagania": "VI.9, VI.10",
+    "typ": "zamknięte",
+    "wstep": "W zbiorniku o objętości 0,5 m^{3} znajduje się azot pod ciśnieniem 2,5·10^{5} Pa. Drugi zbiornik\no objętości 0,2 m^{3} zawiera dwutlenek węgla pod ciśnieniem 4·10^{5} Pa. Oba zbiorniki\npołączono szerokim wężem i otwarto powoli zawór, pozwalając na wymieszanie się gazów.\nMożna przyjąć, że przez cały czas temperatura gazów pozostawała stała i była równa 20°C,\noraz że gazy nie reagują ze sobą. Przyjmij, że gazy zachowują się jak gazy doskonałe.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nSzybkość mieszania się obu gazów w zbiornikach w wyższej temperaturze będzie … ponieważ …",
+    "warianty": [
+      [
+        "1",
+        "większa,"
+      ],
+      [
+        "2",
+        "mniejsza,"
+      ],
+      [
+        "3",
+        "taka sama,"
+      ],
+      [
+        "A",
+        "średnie energie kinetyczne cząsteczek obu gazów będą większe."
+      ],
+      [
+        "B",
+        "wzrosną ciśnienia obu gazów, co utrudni ich mieszanie się."
+      ],
+      [
+        "C",
+        "średnie prędkości cząsteczek obu gazów nadal będą jednakowe."
+      ]
+    ],
+    "poprawna": [
+      "1",
+      "A"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. A",
+    "rozwiazanie": "Cząsteczki obu gazów w zbiornikach wykonują chaotyczne ruchy postępowe od zderzenia\ndo zderzenia. Średnia energia kinetyczna ruchu postępowego cząsteczek jest proporcjonalna\ndo temperatury bezwzględnej gazu (w skali Kelwina).\nZatem im wyższa jest temperatura gazu, tym większa jest energia kinetyczna cząsteczek,\na także większa wartość średniej ich prędkości. Dlatego szybkość mieszania się (wzajemnego\nprzenikania/dyfuzji) obu gazów w zbiornikach w wyższej temperaturze będzie większa.",
+    "wskazowka": "Powiąż temperaturę z energią kinetyczną cząsteczek.",
+    "rysunki": [],
+    "poprawki": [
+      "polecenie: Przeniesiono wspólną komórkę tabeli do polecenia.",
+      "wstep: Ujednolicono zapis indeksów i potęg w notacji portalu."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z83.3",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "03",
+    "wymagania": "VI.12",
+    "typ": "otwarte",
+    "wstep": "W zbiorniku o objętości 0,5 m^{3} znajduje się azot pod ciśnieniem 2,5·10^{5} Pa. Drugi zbiornik\no objętości 0,2 m^{3} zawiera dwutlenek węgla pod ciśnieniem 4·10^{5} Pa. Oba zbiorniki\npołączono szerokim wężem i otwarto powoli zawór, pozwalając na wymieszanie się gazów.\nMożna przyjąć, że przez cały czas temperatura gazów pozostawała stała i była równa 20°C,\noraz że gazy nie reagują ze sobą. Przyjmij, że gazy zachowują się jak gazy doskonałe.",
+    "polecenie": "Wykaż, że łączną liczbę moli gazu po ich wymieszaniu się w obu zbiornikach można wyrazić wzorem n = (p_{1} ⋅ V_{1} + p_{2} ⋅ V_{2})/(R ⋅ T). Przez p i V oznaczono ciśnienia i objętości w obu zbiornikach.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Zastosowanie równania Clapeyrona do obu zbiorników i zsumowanie liczby moli.",
+    "odpowiedz": "p ⋅ V = n ⋅ R ⋅ T\nn = (p ⋅ V)/(R ⋅ T)\nn = n_{1} + n_{2}\nn = (p_{1} ⋅ V_{1} + p_{2} ⋅ V_{2})/(R ⋅ T)",
+    "rozwiazanie": "Stan gazu w naczyniu opisuje równanie Clapeyrona: p ⋅ V = n ⋅ R ⋅ T, które można przekształcić do postaci: n = (p ⋅ V)/(R ⋅ T), gdzie przez n oznaczono liczbę moli gazu.\nPonieważ łączna liczba moli obu gazów w obu zbiornikach jest równa: n = n_{1} + n_{2}, to po podstawieniu powyższego wzoru, w odniesieniu do n_{1} i n_{2}, można otrzymać zależność:\nn = (p_{1} ⋅ V_{1} + p_{2} ⋅ V_{2})/(R ⋅ T).",
+    "wskazowka": "Zsumuj liczby moli obliczone osobno dla obu zbiorników.",
+    "rysunki": [],
+    "poprawki": [
+      "polecenie: Odtworzono zapis ze strony źródłowej PDF.",
+      "odpowiedz: Odtworzono zapis ze strony źródłowej PDF.",
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF.",
+      "wstep: Ujednolicono zapis indeksów i potęg w notacji portalu."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z83.4",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "03",
+    "wymagania": "VI.12",
+    "typ": "otwarte",
+    "wstep": "W zbiorniku o objętości 0,5 m^{3} znajduje się azot pod ciśnieniem 2,5·10^{5} Pa. Drugi zbiornik\no objętości 0,2 m^{3} zawiera dwutlenek węgla pod ciśnieniem 4·10^{5} Pa. Oba zbiorniki\npołączono szerokim wężem i otwarto powoli zawór, pozwalając na wymieszanie się gazów.\nMożna przyjąć, że przez cały czas temperatura gazów pozostawała stała i była równa 20°C,\noraz że gazy nie reagują ze sobą. Przyjmij, że gazy zachowują się jak gazy doskonałe.",
+    "polecenie": "Oblicz w megapaskalach końcowe ciśnienie po wymieszaniu się gazów w obu\nzbiornikach.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "p_{k}",
+        "wartosc": 0.293,
+        "jednostka": "MPa",
+        "tolerancja": 0.04
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "p_{k} = 0,29 MPa ≈ 0,3 MPa",
+    "rozwiazanie": "Stan gazu w naczyniu opisuje równanie Clapeyrona: p ⋅ V = n ⋅ R ⋅ T.\nPonieważ łączna objętość obu zbiorników jest równa V_{1} + V_{2}, a całkowita liczba moli obu gazów jest równa: n = n_{1} + n_{2}, to równanie Clapeyrona opisujące stan gazu w naczyniach przyjmie postać: p_{k} ⋅ (V_{1} + V_{2}) = (n_{1} + n_{2}) ⋅ R ⋅ T.\nPo przekształceniu wzór na ciśnienie końcowe przyjmuje postać: p_{k} = ((n_{1} + n_{2}) ⋅ R ⋅ T)/(V_{1} + V_{2}).\nPonieważ liczby moli obu gazów nie są znane, należy wyznaczyć z równania Clapeyrona\nn_{1} = (p_{1} ⋅ V_{1})/(R ⋅ T) oraz n_{2} = (p_{2} ⋅ V_{2})/(R ⋅ T).\nPo podstawieniu tych związków do wzoru p_{k} = ((n_{1} + n_{2}) ⋅ R ⋅ T)/(V_{1} + V_{2}) można otrzymać wzór:\np_{k} = (p_{1} ⋅ V_{1} + p_{2} ⋅ V_{2})/(V_{1} + V_{2}), z którego można obliczyć ciśnienie końcowe gazów.\np_{k} = (2,5 ⋅ 10^{5} ⋅ 0,5 + 4 ⋅ 10^{5} ⋅ 0,2)/(0,5 + 0,2) = 0,293 MPa ≈ 0,3 MPa [(Pa ⋅ m^{3} + Pa ⋅ m^{3})/(m^{3} + m^{3}) = Pa]",
+    "wskazowka": "Wyraź końcowe ciśnienie za pomocą łącznej liczby moli i objętości.",
+    "rysunki": [],
+    "poprawki": [
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF.",
+      "wstep: Ujednolicono zapis indeksów i potęg w notacji portalu.",
+      "odpowiedz: Ujednolicono zapis indeksów i potęg w notacji portalu."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z84.1",
+    "decyzja": "pominąć",
+    "dzial": "termodynamika",
+    "temat": "02",
+    "wymagania": "VI.13",
+    "typ": "zamknięte",
+    "wstep": "Podczas analizy przemian gazowych zamiast ciepła właściwego gazu, wyrażonego w J/(kg ⋅ K), posługujemy w obliczeniach pojęciem ciepła molowego gazu, które wyrażamy w J/(mol ⋅ K).\nCiepło molowe gazu przy stałym ciśnieniu oznaczamy przez C_{p}, a ciepło molowe gazu przy stałej objętości przez C_{V}.",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nO molowym cieple gazu przy stałym ciśnieniu (C_{p}) i molowym cieple gazu przy stałej\nobjętości (C_{V}) możemy powiedzieć, że dla tego samego gazu C_{p} > C_{V}",
+    "warianty": [
+      [
+        "A",
+        "tylko dla gazu doskonałego."
+      ],
+      [
+        "B",
+        "tylko dla jednoatomowych gazów rzeczywistych."
+      ],
+      [
+        "C",
+        "tylko dla wieloatomowych gazów rzeczywistych."
+      ],
+      [
+        "D",
+        "dla gazu doskonałego oraz wszystkich gazów rzeczywistych."
+      ]
+    ],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "D",
+    "rozwiazanie": "Ciepło molowe gazu to ilość ciepła potrzebna do ogrzania 1 mola dowolnego gazu o 1 K.\nDefinicja ciepła molowego dotyczy wszystkich gazów, ponieważ ich ogrzewanie przebiega\nw podobny sposób.\nDla gazów ciepło właściwe zależy od rodzaju przemiany gazowej, dlatego wprowadzono\npojęcie ciepła molowego przy stałym ciśnieniu C_{p} (ciepło molowe w przemianie\nizobarycznej) i przy stałej objętości Cv (ciepło molowe w przemianie izochorycznej).\nOgrzewanie gazu przy stałym ciśnieniu wymaga dostarczenia większych ilości ciepła,\nponieważ podczas takiego ogrzewania gaz wykonuje także pracę związaną ze wzrostem jego\nobjętości i w związku z tym dla tego samego gazu zawsze prawdziwa jest relacja C_{p} > C_{V}.",
+    "wskazowka": "",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: Odtworzono zapis ze strony źródłowej PDF.",
+      "polecenie: Ujednolicono zapis indeksów i potęg w notacji portalu.",
+      "rozwiazanie: Ujednolicono zapis indeksów i potęg w notacji portalu."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: ścisła nierówność nie jest bezwarunkowa (przy zerowej rozszerzalności cieplnej możliwa jest równość). PP 2024 ogranicza interpretację związku ciepła molowego do gazu doskonałego; pytanie wymaga rozstrzygnięcia dla wszystkich gazów rzeczywistych."
+  },
+  {
+    "id": "z84.2",
+    "decyzja": "pominąć",
+    "dzial": "termodynamika",
+    "temat": "02",
+    "wymagania": "VI.13, VI.10",
+    "typ": "P-F",
+    "wstep": "Podczas analizy przemian gazowych zamiast ciepła właściwego gazu, wyrażonego w J/(kg ⋅ K), posługujemy w obliczeniach pojęciem ciepła molowego gazu, które wyrażamy w J/(mol ⋅ K).\nCiepło molowe gazu przy stałym ciśnieniu oznaczamy przez C_{p}, a ciepło molowe gazu przy stałej objętości przez C_{V}.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Ciepło molowe gazów jednoatomowych zależy od masy atomowej tych gazów."
+      ],
+      [
+        "2",
+        "Gazy wieloatomowe mają zawsze większe ciepło molowe niż gazy jednoatomowe."
+      ],
+      [
+        "3",
+        "Ciepło molowe gazu rośnie wraz ze wzrostem ciśnienia gazu podczas przemiany."
+      ]
+    ],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Klucz CKE: F, P, F; zadanie pominięte ze względu na nadmierne uogólnienia.",
+    "odpowiedz": "1. F\n2. P\n3. F",
+    "rozwiazanie": "Ciepło molowe gazu to ilość ciepła potrzebna do ogrzania 1 mola dowolnego gazu o 1 K.\nDefinicja ciepła molowego dotyczy wszystkich gazów, ponieważ ich ogrzewanie\n(prowadzące do wzrostu energii wewnętrznej) przebiega w podobny sposób.\nEnergia wewnętrzna gazu jednoatomowego jest sumą energii kinetycznych ruchu\npostępowego tworzących go atomów i nie zależy od ich masy atomowej.\nDla gazów złożonych z cząsteczek 2- lub więcej atomowych nie możemy już zakładać,\nże energia wewnętrzna jest wyłącznie sumą energii kinetycznych ruchu postępowego\ncząsteczek. W takich wypadkach istotny wkład do energii wewnętrznej gazu wnoszą inne\nrodzaje ruchu cząsteczek, takie jak ruch obrotowy lub oscylacyjny.\nWszystkie rodzaje cząsteczek gazu mogą uczestniczyć w ruchu postępowym. Dodatkowo\ndla cząsteczek gazów 2- lub wieloatomowych możliwy jest ruch obrotowy (cała cząsteczka\nwiruje wokół osi) oraz ruch drgający, polegający na zbliżaniu się i oddalaniu atomów\nwewnątrz cząsteczki. Liczbę wszystkich możliwych niezależnych rodzajów ruchu cząsteczki\nokreśla jej liczba stopni swobody. Zatem im większa liczba atomów w cząsteczce gazu, tym\nciepło molowe tego gazu jest większe.\n1. Ciepło molowe gazów jednoatomowych nie zależy od masy atomowej tego gazu.\n2. Gazy wieloatomowe mają zawsze większe ciepło molowe niż gazy jednoatomowe.\n3. Ciepło molowe gazu nie rośnie wraz ze wzrostem ciśnienia gazu podczas przemiany,\nponieważ jest wielkością charakterystyczną i stałą dla gazu.",
+    "wskazowka": "",
+    "rysunki": [],
+    "poprawki": [
+      "polecenie: Odtworzono typ P-F i wydzielono wiersze tabeli do wariantów.",
+      "wstep: Odtworzono zapis ze strony źródłowej PDF."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: twierdzenie o zawsze większym cieple molowym gazów wieloatomowych nie jest bezwarunkowe; zależy m.in. od temperatury i aktywnych stopni swobody. Pytanie dotyczy ogólnie gazów rzeczywistych, a nie tylko gazu doskonałego."
+  },
+  {
+    "id": "z84.3",
+    "decyzja": "pominąć",
+    "dzial": "termodynamika",
+    "temat": "02",
+    "wymagania": "VI.13, VI.8",
+    "typ": "zamknięte",
+    "wstep": "Podczas analizy przemian gazowych zamiast ciepła właściwego gazu, wyrażonego w J/(kg ⋅ K), posługujemy w obliczeniach pojęciem ciepła molowego gazu, które wyrażamy w J/(mol ⋅ K).\nCiepło molowe gazu przy stałym ciśnieniu oznaczamy przez C_{p}, a ciepło molowe gazu przy stałej objętości przez C_{V}.",
+    "polecenie": "Zaznacz właściwe stwierdzenie i jego poprawne uzasadnienie.\nMolowe ciepło gazu przy stałej objętości (C_{V}) w porównaniu z molowym ciepłem gazu przy\nstałym ciśnieniu (C_{p}) jest dla danego gazu zawsze … ponieważ podczas ogrzewania gazu przy stałej objętości temperatura gazu rośnie i gaz …",
+    "warianty": [
+      [
+        "1",
+        "większe,"
+      ],
+      [
+        "2",
+        "mniejsze,"
+      ],
+      [
+        "A",
+        "wykonuje dodatkowo pracę."
+      ],
+      [
+        "B",
+        "nie wykonuje dodatkowej pracy."
+      ]
+    ],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "2. B",
+    "rozwiazanie": "Ciepło molowe gazu to ilość ciepła potrzebna do ogrzania 1 mola dowolnego gazu o 1 K.\nDla gazów ciepło molowe zależy od rodzaju przemiany gazowej, dlatego wprowadzono\npojęcie ciepła molowego przy stałym ciśnieniu C_{p} (ciepło molowe w przemianie\nizobarycznej) i przy stałej objętości Cv (ciepło molowe w przemianie izochorycznej).\nOgrzewanie gazu przy stałym ciśnieniu wymaga dostarczenia większych ilości ciepła,\nponieważ podczas takiego ogrzewania gaz wykonuje także pracę związaną ze wzrostem\nobjętości i dlatego dla tego samego gazu zawsze prawdziwa jest relacja C_{p} > C_{V}.\nPodczas ogrzewania gazu przy stałej objętości gaz nie wykonuje pracy i całe dostarczone\nciepło wykorzystane jest na zwiększenie energii kinetycznej ruchu postępowego drobin gazu.",
+    "wskazowka": "",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: Odtworzono zapis ze strony źródłowej PDF.",
+      "polecenie: Przeniesiono wspólną komórkę tabeli do polecenia.",
+      "polecenie: Ujednolicono zapis indeksów i potęg w notacji portalu.",
+      "rozwiazanie: Ujednolicono zapis indeksów i potęg w notacji portalu."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: słowo „zawsze” wykracza poza model gazu doskonałego; dodatkowo w gazie wieloatomowym dostarczone ciepło może zwiększać także energię innych stopni swobody niż ruch postępowy. VI.13 dotyczy gazu doskonałego. Z tego względu pominięto."
+  },
+  {
+    "id": "z85.1",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "04",
+    "wymagania": "VI.11, VI.15, VI.8",
+    "typ": "otwarte",
+    "wstep": "W silniku cieplnym 1 mol gazu jednoatomowego poddawany jest kolejno przemianom A–B–C–A (patrz wykres). Praca wykonana przez gaz w przemianie izotermicznej B–C jest równa 2773 J, a ciepło molowe przy stałej objętości dla tego gazu C_{V} = (3/2) R.",
+    "polecenie": "Oblicz pracę wykonaną przez silnik w jednym cyklu.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "W",
+        "wartosc": 773,
+        "jednostka": "J",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "W = 773 J",
+    "rozwiazanie": "Pracę wykonaną przez silnik należy obliczyć jako pole figury ograniczonej wykresem przemian cyklu A–B–C–A. Pole to jest różnicą pól pod wykresem B–C i wykresem C–A.\nW = W_{B−C} − W_{C−A}\nPole pod krzywą B–C jest równe podanej pracy w przemianie izotermicznej W_{B−C} = 2773 J, a pole pod wykresem C–A można obliczyć jak pole prostokąta:\nW_{C−A} = (2000 − 1000) ⋅ 10^{2} ⋅ (0,04 − 0,02) = 2000 J [Pa ⋅ m^{3} = N/m^{2} ⋅ m^{3} = N ⋅ m = J]\nW = W_{B−C} − W_{C−A} = 2773 J − 2000 J = 773 J.",
+    "wskazowka": "Zsumuj ze znakami prace w poszczególnych przemianach.",
+    "rysunki": [
+      "z85_1.png"
+    ],
+    "poprawki": [
+      "wstep: Odtworzono zapis ze strony źródłowej PDF.",
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: w obliczeniu pracy C–A użyto różnicy ciśnień zamiast ciśnienia przemiany; liczbowo są one równe, więc wynik poprawny."
+  },
+  {
+    "id": "z85.2",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "03",
+    "wymagania": "VI.8, VI.10, VI.12",
+    "typ": "P-F",
+    "wstep": "W silniku cieplnym 1 mol gazu jednoatomowego poddawany jest kolejno przemianom A–B–C–A (patrz wykres). Praca wykonana przez gaz w przemianie izotermicznej B–C jest równa 2773 J, a ciepło molowe przy stałej objętości dla tego gazu C_{V} = (3/2) R.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "W przemianie A–B temperatura gazu w stopniach Celsjusza wzrosła 2-krotnie."
+      ],
+      [
+        "2",
+        "W przemianie B–C gaz nie pobiera ciepła."
+      ],
+      [
+        "3",
+        "W przemianie C–A energia wewnętrzna gazu zmalała."
+      ]
+    ],
+    "poprawna": [
+      "F",
+      "F",
+      "P"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. F\n2. F\n3. P",
+    "rozwiazanie": "1. Przemiana A–B jest izochoryczna. Objętość gazu jest stała, a dwukrotny wzrost ciśnienia\noznacza dwukrotny wzrost temperatury bezwzględnej gazu, ponieważ p/T = const.\nTemperatura bezwzględna jest wyrażana w kelwinach (K) i jej wartość nie jest\nproporcjonalna do temperatury wyrażonej w stopniach Celsjusza (°C).\n2. Przemiana B–C jest izotermiczna. Temperatura gazu jest stała, czyli nie zmienia się także\nenergia wewnętrzna gazu. Z I zasady termodynamiki wynika, że jeżeli gaz wykonuje pracę\ni nie zmienia swojej energii wewnętrznej, to musi pobierać ciepło.\n3. Przemiana C–A jest izobaryczna. Ciśnienie gazu jest stałe, a objętość gazu jest wprost\nproporcjonalna do temperatury V/T = const. Podczas przemiany objętość i temperatura gazu\nmaleją. Zmniejszenie temperatury oznacza zmniejszenie energii wewnętrznej gazu.",
+    "wskazowka": "Rozpoznaj przemiany i porównaj ich bilanse energii.",
+    "rysunki": [
+      "z85_1.png"
+    ],
+    "poprawki": [
+      "wstep: Odtworzono zapis ze strony źródłowej PDF.",
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z85.3",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "04",
+    "wymagania": "VI.15",
+    "typ": "otwarte",
+    "wstep": "W silniku cieplnym 1 mol gazu jednoatomowego poddawany jest kolejno przemianom A–B–C–A (patrz wykres). Praca wykonana przez gaz w przemianie izotermicznej B–C jest równa 2773 J, a ciepło molowe przy stałej objętości dla tego gazu C_{V} = (3/2) R.",
+    "polecenie": "Sprawność silnika pracującego w opisanym cyklu wynosi ok. 13,4%.\nOblicz, ile ciepła pobiera ten silnik w jednym cyklu, jeżeli w jednym cyklu silnik oddaje\ndo chłodnicy 5000 J.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "Q_{1}",
+        "wartosc": 5774,
+        "jednostka": "J",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "Q_{1} ≈ 5774 J",
+    "rozwiazanie": "Należy zastosować wzór na sprawność silnika cieplnego: η = (Q_{1} − Q_{2})/Q_{1} i po przekształceniu wzoru obliczyć ciepło pobrane przez silnik: Q_{1} = Q_{2}/(1 − η) = 5000/(1 − 0,134) ≈ 5774 J.",
+    "wskazowka": "Zapisz sprawność jako stosunek pracy do ciepła pobranego.",
+    "rysunki": [
+      "z85_1.png"
+    ],
+    "poprawki": [
+      "wstep: Odtworzono zapis ze strony źródłowej PDF.",
+      "odpowiedz: Odtworzono zapis ze strony źródłowej PDF.",
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z86.1",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "03",
+    "wymagania": "VI.12, I.7",
+    "typ": "otwarte",
+    "wstep": "Stałą masę dwutlenku węgla, który możemy traktować jak gaz doskonały, zamknięto\nw cylindrze ruchomym tłokiem, który mógł przesuwać się bez tarcia. Gaz poddawano\nprzemianom ABC, ADC i AC (patrz wykres). Temperatura gazu w stanie A była równa 20°C.",
+    "polecenie": "Oblicz masę gazu poddawanego przemianom.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "m",
+        "wartosc": 0.542,
+        "jednostka": "kg",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "m = 0,542 kg ≈ 0,54 kg",
+    "rozwiazanie": "Dla określonej masy gazu można zapisać równanie Clapeyrona: p ⋅ V = n ⋅ R ⋅ T i wyrazić liczbę moli jako iloraz masy gazu przez masę molową: n = m/µ.\nRównanie przyjmie wtedy postać: p ⋅ V = (m/µ) ⋅ R ⋅ T.\nPo przekształceniu można uzyskać wzór: m = (µ ⋅ p ⋅ V)/(R ⋅ T).\nZ wykresu można odczytać, że w stanie A ciśnienie i temperatura dwutlenku węgla były równe odpowiednio p = 3·10^{5} Pa, oraz V = 0,1 m^{3}.\nTemperatura gazu w kelwinach jest równa T = 293 K (20 + 273 = 293).\nMasa molowa dwutlenku węgla jest równa 44 g (odpowiednie dane dotyczące mas atomowych węgla i tlenu można odczytać z układu okresowego w zestawie Wybranych wzorów i stałych fizykochemicznych na egzamin maturalny z biologii, chemii i fizyki.\nPo podstawieniu wartości liczbowych do wzoru: m = (µ ⋅ p ⋅ V)/(R ⋅ T), obliczona masa gazu jest równa:\nm = (44 ⋅ 10^{−3} ⋅ 3 ⋅ 10^{5} ⋅ 0,1)/(8,31 ⋅ 293) = 0,542 kg [((kg/mol) ⋅ Pa ⋅ m^{3})/(J/(mol ⋅ K) ⋅ K) = ((kg/mol) ⋅ (N/m^{2}) ⋅ m^{3})/(N ⋅ m/(mol ⋅ K) ⋅ K) = kg]\nm = 0,542 kg ≈ 0,54 kg",
+    "wskazowka": "Odczytaj parametry stanu A i wyznacz liczbę moli.",
+    "rysunki": [
+      "z86_1.png"
+    ],
+    "poprawki": [
+      "wstep: Usunięto z tekstu etykiety osi wykresu.",
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: w rozwiązaniu nazwano objętość temperaturą, a jednostkę masy molowej zapisano jako g zamiast g/mol; wynik poprawny."
+  },
+  {
+    "id": "z86.2",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "02",
+    "wymagania": "VI.8, VI.11",
+    "typ": "zamknięte",
+    "wstep": "Stałą masę dwutlenku węgla, który możemy traktować jak gaz doskonały, zamknięto\nw cylindrze ruchomym tłokiem, który mógł przesuwać się bez tarcia. Gaz poddawano\nprzemianom ABC, ADC i AC (patrz wykres). Temperatura gazu w stanie A była równa 20°C.",
+    "polecenie": "Zaznacz właściwe stwierdzenie i jego poprawne uzasadnienie.\nGdyby gaz poddano izotermicznemu rozprężaniu (linia przerywana), to wykonana przez gaz\npraca w porównaniu z pracą W_{AC} (w przemianie AC) byłaby … ponieważ podczas tej przemiany …",
+    "warianty": [
+      [
+        "1",
+        "mniejsza,"
+      ],
+      [
+        "2",
+        "taka sama,"
+      ],
+      [
+        "3",
+        "większa,"
+      ],
+      [
+        "A",
+        "gaz oddaje ciepło do otoczenia."
+      ],
+      [
+        "B",
+        "gaz pobiera ciepło z otoczenia."
+      ],
+      [
+        "C",
+        "gaz nie pobiera i nie oddaje ciepła."
+      ]
+    ],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. B",
+    "rozwiazanie": "Praca wykonana przez gaz podczas rozprężania jest równa polu figury po wykresem\nzależności p(V).\nPole figury pod odcinkiem AC jest większe od pola figury pod krzywą AC.\nZ wykresu wynika więc, że gdyby gaz poddano izotermicznemu rozprężaniu (linia\nprzerywana), to wykonana przez gaz praca w porównaniu z pracą W_{AC} byłaby mniejsza.\nPodczas tej przemiany temperatura gazu jest stała, zatem pobiera on ciepło z otoczenia.",
+    "wskazowka": "Porównaj pola pod krzywymi oraz bilans energii w przemianie izotermicznej.",
+    "rysunki": [
+      "z86_1.png"
+    ],
+    "poprawki": [
+      "wstep: Usunięto z tekstu etykiety osi wykresu.",
+      "polecenie: Przeniesiono wspólną komórkę tabeli do polecenia.",
+      "polecenie: Ujednolicono zapis indeksów i potęg w notacji portalu.",
+      "rozwiazanie: Ujednolicono zapis indeksów i potęg w notacji portalu."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: pobieranie ciepła w przemianie izotermicznej nie uzasadnia mniejszej pracy w porównaniu z AC; brak poprawnego uzasadnienia wśród wariantów."
+  },
+  {
+    "id": "z86.3",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "02",
+    "wymagania": "VI.11, VI.8, I.3",
+    "typ": "otwarte",
+    "wstep": "Stałą masę dwutlenku węgla, który możemy traktować jak gaz doskonały, zamknięto\nw cylindrze ruchomym tłokiem, który mógł przesuwać się bez tarcia. Gaz poddawano\nprzemianom ABC, ADC i AC (patrz wykres). Temperatura gazu w stanie A była równa 20°C.",
+    "polecenie": "Oszacuj pracę wykonaną przez gaz podczas przemiany izotermicznej (linia przerywana).",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "W",
+        "wartosc": 33.75,
+        "jednostka": "kJ",
+        "tolerancja": 0.08
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "W ≈ 33,75 kJ",
+    "rozwiazanie": "Praca wykonana przez gaz podczas rozprężania jest równa polu powierzchni figury\npod izotermą, obliczanej jako iloczyn zmian ciśnienia i objętości.\nAby oszacować to pole powierzchni, należy podzielić figurę pod fragmentem izotermy AC\nna 3 jednakowe „kwadraty” (oznaczone w obliczeniach przez W_{□}), do których należy dodać\n2 jednakowe „trójkąty” i odjąć trzeci „trójkąt” (patrz poniższe wykresy). Następnie obliczyć\npola zacienionych figur.\n| W_{□} = 0,1 m^{3}·0,1 MPa | W_{1} = 0,5·0,1 m^{3}·0,05 MPa | W_{2} = 0,5·0,05 m^{3}·0,05 MPa |\n| W_{□} = 10 kJ | W_{1} = 2,5 kJ | W_{2} = 1,25 kJ |\nPraca wykonana przez gaz podczas rozprężania będzie równa:\nW ≈ 3·W_{□} + 2·W_{1} – W_{2} ≈ 30 kJ + 5 kJ – 1,25 kJ ≈ 33,75 kJ",
+    "wskazowka": "Oszacuj pole pod izotermą przez podział na proste figury.",
+    "rysunki": [
+      "z86_1.png",
+      "z86_3_2.png",
+      "z86_3_3.png",
+      "z86_3_4.png"
+    ],
+    "poprawki": [
+      "wstep: Usunięto z tekstu etykiety osi wykresu.",
+      "rozwiazanie: Odtworzono zapis ze strony źródłowej PDF.",
+      "rozwiazanie: Ujednolicono zapis indeksów i potęg w notacji portalu."
+    ],
+    "uwagi": ""
+  }
+]

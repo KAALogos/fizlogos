@@ -46,7 +46,7 @@ with sync_playwright() as pw:
     assert page.title() == "fizLOGOS · Mechanika", page.title()
     assert page.locator("#section-title").inner_text() == "Mechanika"
     assert page.locator("#toc .toc-sections button").count() == 12
-    assert page.locator("#progress").inner_text() == "0 / 54 oddanych", page.locator("#progress").inner_text()
+    assert page.locator("#progress").inner_text() == "0 / 141 oddanych", page.locator("#progress").inner_text()
     toc = page.locator("#toc .toc-topics > li")
     assert toc.count() == 5
     if shots: page.screenshot(path=f"{shots}/mech-start.png", full_page=True)
@@ -55,7 +55,7 @@ with sync_playwright() as pw:
     official_checked = 0
     for t in topics:
         code = page.evaluate(f"bundles[{t}].code")
-        sides = page.evaluate(f"sidesOf(bundles[{t}])")
+        sides = page.evaluate(f"sidesOf(bundles[{t}]).filter(s=>!bundles[{t}][s].book)")  # zbiór CKE 2015: verify_zbior_cke.py
         for side in sides:
             page.evaluate(f"goTo({t},'{side}',{{scroll:false}})")
             n = page.evaluate(f"bundles[{t}]['{side}'].tasks.length")
@@ -98,7 +98,7 @@ with sync_playwright() as pw:
                 page.screenshot(path=f"{shots}/mech-{t}-{side}.png", full_page=True)
     assert checked == 54, checked
     assert official_checked == 39, official_checked
-    assert page.locator("#progress").inner_text() == "54 / 54 oddanych"
+    assert page.locator("#progress").inner_text() == "54 / 141 oddanych"  # 87 ze zbioru CKE 2015 nieoddanych
     # CKE rounding variants and the required precision of individual fields.
     for t, side, j, field, full_count, cases in (
         (4, "cke4", 1, 0, 1, [("1,46", True), ("1,5", True), ("1,6", False)]),
@@ -145,11 +145,11 @@ with sync_playwright() as pw:
     assert "Bryła sztywna · Temat 1" in page.locator("#next-step").inner_text(), page.locator("#next-step").inner_text()
     page.locator("#toc .toc-sections [data-section-go='Termodynamika']").click()
     assert page.title() == "fizLOGOS · Termodynamika" and page.url.endswith("#termodynamika")
-    assert page.locator("#progress").inner_text() == "0 / 40 oddanych"
+    assert page.locator("#progress").inner_text() == "0 / 98 oddanych"  # 40 + 58 ze zbioru CKE 2015
     page.locator("#toc .toc-sections [data-section-go='Mechanika']").click()
     assert page.evaluate("state.topic") == 8
     page.reload(); page.locator("#part-tabs button").first.wait_for()
-    assert page.evaluate("state.topic") == 8 and page.locator("#progress").inner_text() == "54 / 54 oddanych"
+    assert page.evaluate("state.topic") == 8 and page.locator("#progress").inner_text() == "54 / 141 oddanych"
     mobile = browser.new_page(viewport={"width": 390, "height": 839}, offline=True)
     mobile.goto(target); mobile.locator("#part-tabs button").first.wait_for()
     if shots: mobile.screenshot(path=f"{shots}/mech-mobile.png", full_page=True)

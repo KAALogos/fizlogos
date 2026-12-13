@@ -22,8 +22,8 @@ with sync_playwright() as pw:
     tabs = page.locator("#part-tabs")
     assert tabs.locator('[data-part="theory"]').get_attribute("aria-pressed") == "true"
     assert "6 sekcji" in tabs.inner_text() and "0/3 sprawdzone" in tabs.inner_text()
-    assert tabs.locator("button").count() == 4
-    assert page.locator("#toc").inner_text().count("0/4 kroków") == 3 and "0/6 kroków" in page.locator("#toc").inner_text()
+    assert tabs.locator("button").count() == 5  # + krok „Zbiór 2015”
+    assert page.locator("#toc").inner_text().count("0/5 kroków") == 3 and "0/7 kroków" in page.locator("#toc").inner_text()
     assert page.locator("#toc").is_visible() and page.locator("#toc-toggle").is_hidden()
     assert page.locator("#toc details[open]").count() == 1
     assert page.locator("#toc [data-subtask]").count() == 0 and page.locator("#toc [data-section]").count() == 6
@@ -41,7 +41,7 @@ with sync_playwright() as pw:
     assert page.locator(".panel").count() == 1 and page.locator(".panel.cke").is_visible()
     assert tabs.locator('[data-part="cke"]').get_attribute("aria-pressed") == "true"
     assert tabs.locator('[data-part="theory"]').get_attribute("data-done") == "true"
-    assert "1/4 kroków" in page.locator('#toc [data-topic-sum="0"]').inner_text()
+    assert "1/5 kroków" in page.locator('#toc [data-topic-sum="0"]').inner_text()
     assert "Dalej: CKE · czerwiec 2025" in page.locator("#next-step").inner_text()
     gap = page.evaluate("document.getElementById('panels').getBoundingClientRect().top - document.getElementById('part-tabs').getBoundingClientRect().bottom")
     assert 0 <= gap < 40, gap
@@ -50,6 +50,9 @@ with sync_playwright() as pw:
     page.locator("#next-step [data-go]").click()
     assert page.locator(".panel").count() == 1 and page.locator('.panel[data-side="cke2"]').is_visible()
     assert page.locator("#compare").is_hidden()
+    assert "Dalej: CKE · Zbiór 2015" in page.locator("#next-step").inner_text()
+    page.locator("#next-step [data-go]").click()
+    assert page.locator(".panel").count() == 1 and page.locator('.panel[data-side="cke3"]').is_visible()
     assert "Dalej: Zadania fizLOGOS" in page.locator("#next-step").inner_text()
     page.locator("#next-step [data-go]").click()
     assert page.locator(".panel").count() == 1 and page.locator(".panel.own").is_visible()
@@ -68,12 +71,12 @@ with sync_playwright() as pw:
     own = page.locator(".panel.own")
     cke.locator("[data-action=check]").click()
     assert "Uzupełnij" in cke.locator("[data-message]").inner_text()
-    assert page.locator("#progress").inner_text() == "0 / 40 oddanych"
+    assert page.locator("#progress").inner_text() == "0 / 98 oddanych"
     for i, token in enumerate(("P", "F", "P")):
         cke.locator(f'input[data-value="{i}"][value="{token}"]').check()
     cke.locator("[data-action=check]").click()
     assert "2/2 pkt" in cke.locator("[data-message]").inner_text()
-    assert page.locator("#progress").inner_text() == "1 / 40 oddanych"
+    assert page.locator("#progress").inner_text() == "1 / 98 oddanych"
     cke.locator("[data-action=hint]").click()
     assert "V ∝ T/p" in cke.locator(".hint").inner_text()
     own.locator('[data-task="1"]').click()
@@ -92,7 +95,7 @@ with sync_playwright() as pw:
     page.reload()
     assert own.locator("[data-value]").input_value() == "4/9"
     assert "identyczne" in own.locator("[data-note]").input_value()
-    assert page.locator("#progress").inner_text() == "2 / 40 oddanych"
+    assert page.locator("#progress").inner_text() == "2 / 98 oddanych"
 
     cke.locator('[data-task="1"]').click()
     box = cke.locator(".sketch canvas").bounding_box()
@@ -264,7 +267,7 @@ with sync_playwright() as pw:
     assert page.locator('#part-tabs [data-part="theory"]').count() == 0
     page.locator("#mode").click()
     go(page, 3)
-    assert page.locator("#part-tabs button").count() == 6 and page.locator("#topic-intro").is_hidden()
+    assert page.locator("#part-tabs button").count() == 7 and page.locator("#topic-intro").is_hidden()
     assert page.locator("#science-lesson").is_hidden() and page.locator("#compare").is_visible()
     assert "PDF" not in page.locator(".panel.cke .meta-links").inner_text()
     def answer4(side, task, values):
@@ -359,7 +362,7 @@ with sync_playwright() as pw:
             panel.locator("[data-action=check]").click()
             message = panel.locator("[data-message]").inner_text()
             assert result in message, (topic, side, number, message)
-    assert official.locator("#progress").inner_text() == "28 / 40 oddanych"
+    assert official.locator("#progress").inner_text() == "28 / 98 oddanych"
     panel.locator(".solution summary").click()
     assert "w nagłówku zadania" in panel.locator(".solution .task-standard").inner_text().lower()
     assert "przy 2 pkt" in panel.locator(".solution .task-standard").inner_text()
@@ -398,7 +401,7 @@ with sync_playwright() as pw:
             if values == "0−":
                 panel.locator(".solution summary").click()
                 assert panel.locator("[data-method]").count() == 2
-    assert official.locator("#progress").inner_text() == "40 / 40 oddanych"
+    assert official.locator("#progress").inner_text() == "40 / 98 oddanych"
     official.close()
 
     mobile = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)

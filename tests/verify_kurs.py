@@ -172,7 +172,7 @@ with sync_playwright() as pw:
       [intros.length, bundles.length, allKeys.length,
        allKeys.filter(key => key.includes('-own-')).length]
     """)
-    assert counts == [39, 42, 282 + 57 + 152, 117], counts  # zbiór CKE 2015: Prąd 57 (+P4, P5), Partia 1 152 (+FJ05)
+    assert counts == [39, 42, 282 + 479, 117], counts  # zbiór CKE 2015: 479 podzadań (Partia 1: 209, Partia 2: 270), nowe tematy P4, P5, FJ05
 
     theory_figures = {
         "W01": "Ten sam ruch przedstawiony",

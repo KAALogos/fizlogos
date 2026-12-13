@@ -39,7 +39,7 @@ with sync_playwright() as pw:
     assert page.locator("#section-title").inner_text() == "Prąd elektryczny"
     assert page.locator("#toc .toc-sections button").count() == 12
     total = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Prąd elektryczny').reduce((n,t)=>n+sidesOf(bundles[t]).reduce((m,s)=>m+bundles[t][s].tasks.length,0),0)")
-    assert total == 24 + 57, total  # 24 zadania własne i CKE 2025–2026 + 57 ze zbioru CKE 2015
+    assert total == 24 + 58, total  # 24 zadania własne i CKE 2025–2026 + 58 ze zbioru CKE 2015
     assert page.locator("#progress").inner_text() == f"0 / {total} oddanych", page.locator("#progress").inner_text()
     toc = page.locator("#toc .toc-topics > li")
     assert toc.count() == 5  # P4 i P5: tematy ze zbioru CKE 2015
@@ -115,7 +115,7 @@ with sync_playwright() as pw:
             if shots:
                 page.evaluate(f"state.tabs['{t}-{side}']=0;update()")
                 page.screenshot(path=f"{shots}/pr-{t}-{side}.png", full_page=True)
-    assert checked == total - 57, checked
+    assert checked == total - 58, checked
     assert page.locator("#progress").inner_text() == f"{checked} / {total} oddanych"
 
     # Klucz CKE, czerwiec 2025, zadanie 8.1: przedział domknięty [2,9; 3,0] W.

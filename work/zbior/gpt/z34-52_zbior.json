@@ -1,0 +1,1628 @@
+[
+  {
+    "id": "z34.1",
+    "decyzja": "włączyć",
+    "dzial": "bryla",
+    "temat": "B1",
+    "wymagania": "III.1, III.3, III.4, II.17",
+    "typ": "otwarte",
+    "wstep": "„Niektóre prawa i zjawiska fizyczne wykorzystują od wielu lat twórcy ludowi w swoich\nwyrobach zabawkarskich, kontynuując tradycję dawnych mistrzów. Niełatwo dziś dociec,\nna ile ci mistrzowie znali prawa fizyki i wykorzystywali je świadomie. Faktem jest,\nże niejedna zabawka twórców ludowych przyciąga obecnie naszą uwagę niezwykłością\nbudowy i działania. Po dokładniejszej analizie możemy zauważyć w tych zabawkach\noryginalne i pomysłowe wykorzystanie zjawisk i praw fizycznych. Oto seria przykładów.\nJest to bardzo stara i prosta zabawka ludowa. Ma ona postać bryły obrotowej, składającej się\nz trzech połączonych ze sobą kul, wytoczonych z jednego kawałka drewna (patrz rysunek).\nPatrząc ku górze, stwierdzamy, że średnice kul tworzących korpus zabawki są coraz mniejsze.\nDodatkowo w dolnej części największej kuli umieszczony jest metalowy obciążnik […].\nMówiąc krótko, położenie środka masy (środka ciężkości) wańki-wstańki jest takie, że nie\nmożna jej w sposób trwały przewrócić ani położyć […]. Wańkę-wstańkę można również\nrozpatrywać jako dźwignię dwustronną o zmiennym punkcie podparcia”.\nŹródło: S. Bednarek, Fizyka w sklepie z zabawkami ludowymi, „Foton”, 2006 nr 92, s. 38.",
+    "polecenie": "Uzupełnij zdania, które wyjaśniają zasadę działania wańki-wstańki.\n1. Dla ustawionej pionowo zabawki moment siły ciężkości względem punktu styczności\nzabawki z podłożem jest […].\n2. Gdy przechylimy zabawkę w prawo do położenia poziomego, to punkt przyłożenia siły\nciężkości znajduje się po […] stronie od punktu styczności zabawki\nz podłożem.\n3. Gdy puścimy odchyloną w prawo zabawkę, to wykona ona kilka […]\ni powróci do ustawienia pionowego.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Moment równy zeru; po lewej stronie; drgania lub wahnięcia.",
+    "odpowiedz": "1. równy zeru\n2. lewej stronie\n3. drgań/wahnięć",
+    "rozwiazanie": "1. Pionowy kierunek działania siły ciężkości przechodzi przez punkt styczności zabawki\nz podłożem, a to oznacza, że kąt między siłą ciężkości i jej ramieniem wynosi 0°, czyli\nmoment siły jest równy 0.\n2. Przechylona w prawo zabawka powraca do położenia pionowego, czyli siła ciężkości ma\nmoment obracający zabawkę w lewo. Punkt przyłożenia siły ciężkości musi znajdować się po\nlewej stronie punktu styczności zabawki z podłożem.\n3. Zabawka odchylona w prawo powracając do położenia równowagi odchyli się na jeszcze\nw lewo, następnie znów w prawo i tak kilka razy, aż siły oporu spowodują zatrzymanie się\nzabawki. Zabawka wykona więc kilka wahnięć wokół pozycji pionowej.",
+    "wskazowka": "Rozważ położenie linii działania ciężaru względem punktu podparcia.",
+    "rysunki": [
+      "z34_1.png"
+    ],
+    "poprawki": [],
+    "uwagi": "BŁĄD KLUCZA CKE: w uzasadnieniu (s. 229) podano kąt 0° między wektorem ramienia od punktu podparcia do środka masy a siłą ciężkości; przy standardowej definicji wektora ramienia jest to 180°. Moment siły w obu przypadkach jest zerowy, więc odpowiedź CKE pozostaje poprawna."
+  },
+  {
+    "id": "z34.2",
+    "decyzja": "włączyć",
+    "dzial": "bryla",
+    "temat": "B1",
+    "wymagania": "III.1",
+    "typ": "otwarte",
+    "wstep": "„Niektóre prawa i zjawiska fizyczne wykorzystują od wielu lat twórcy ludowi w swoich\nwyrobach zabawkarskich, kontynuując tradycję dawnych mistrzów. Niełatwo dziś dociec,\nna ile ci mistrzowie znali prawa fizyki i wykorzystywali je świadomie. Faktem jest,\nże niejedna zabawka twórców ludowych przyciąga obecnie naszą uwagę niezwykłością\nbudowy i działania. Po dokładniejszej analizie możemy zauważyć w tych zabawkach\noryginalne i pomysłowe wykorzystanie zjawisk i praw fizycznych. Oto seria przykładów.\nJest to bardzo stara i prosta zabawka ludowa. Ma ona postać bryły obrotowej, składającej się\nz trzech połączonych ze sobą kul, wytoczonych z jednego kawałka drewna (patrz rysunek).\nPatrząc ku górze, stwierdzamy, że średnice kul tworzących korpus zabawki są coraz mniejsze.\nDodatkowo w dolnej części największej kuli umieszczony jest metalowy obciążnik […].\nMówiąc krótko, położenie środka masy (środka ciężkości) wańki-wstańki jest takie, że nie\nmożna jej w sposób trwały przewrócić ani położyć […]. Wańkę-wstańkę można również\nrozpatrywać jako dźwignię dwustronną o zmiennym punkcie podparcia”.\nŹródło: S. Bednarek, Fizyka w sklepie z zabawkami ludowymi, „Foton”, 2006 nr 92, s. 38.",
+    "polecenie": "Kule wykonano z takiego samego drewna, a metalowy\nobciążnik na spodzie największej kuli nie został jeszcze\nzamontowany.\nOblicz, na jakiej wysokości nad podłożem znajduje się\nśrodek masy układu 3 drewnianych kulek o promieniach\n3R, 2R, R w sytuacji, gdy zabawka stoi pionowo (patrz\nrysunek). Przyjmij R = 3 cm.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "x",
+        "wartosc": 13.0,
+        "jednostka": "cm",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "x = 13 cm",
+    "rozwiazanie": "Należy zauważyć, że masa kulek o takiej samej gęstości zależy od ich objętości, która jest\nproporcjonalna do trzeciej potęgi promienia kulki. Jeżeli przyjmiemy, że masa najmniejszej\nkulki o promieniu R jest równa m, to masa kulki o promieniu 2R jest równa 8m, a kulki\no promieniu 3R jest równa 27m.\nŚrodek masy zabawki obliczamy ze wzoru: x = (Σ_{i=1}^{n} x_{i}·m_{i})/(Σ_{i=1}^{n} m_{i}).\nx = (3R·27m + 8R·8m + 11R·m)/(27m + 8m + m) = 156R/36 = (156·3 cm)/36 = 13 cm.",
+    "wskazowka": "Wyznacz masy względne kul z ich objętości i zastosuj średnią ważoną.",
+    "rysunki": [
+      "z34_1.png",
+      "z34_2_2.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z34.3",
+    "decyzja": "włączyć",
+    "dzial": "bryla",
+    "temat": "B1",
+    "wymagania": "III.1, III.3, III.4",
+    "typ": "zamknięte",
+    "wstep": "„Niektóre prawa i zjawiska fizyczne wykorzystują od wielu lat twórcy ludowi w swoich\nwyrobach zabawkarskich, kontynuując tradycję dawnych mistrzów. Niełatwo dziś dociec,\nna ile ci mistrzowie znali prawa fizyki i wykorzystywali je świadomie. Faktem jest,\nże niejedna zabawka twórców ludowych przyciąga obecnie naszą uwagę niezwykłością\nbudowy i działania. Po dokładniejszej analizie możemy zauważyć w tych zabawkach\noryginalne i pomysłowe wykorzystanie zjawisk i praw fizycznych. Oto seria przykładów.\nJest to bardzo stara i prosta zabawka ludowa. Ma ona postać bryły obrotowej, składającej się\nz trzech połączonych ze sobą kul, wytoczonych z jednego kawałka drewna (patrz rysunek).\nPatrząc ku górze, stwierdzamy, że średnice kul tworzących korpus zabawki są coraz mniejsze.\nDodatkowo w dolnej części największej kuli umieszczony jest metalowy obciążnik […].\nMówiąc krótko, położenie środka masy (środka ciężkości) wańki-wstańki jest takie, że nie\nmożna jej w sposób trwały przewrócić ani położyć […]. Wańkę-wstańkę można również\nrozpatrywać jako dźwignię dwustronną o zmiennym punkcie podparcia”.\nŹródło: S. Bednarek, Fizyka w sklepie z zabawkami ludowymi, „Foton”, 2006 nr 92, s. 38.",
+    "polecenie": "Aby zabawka ustawiona tak, jak na poniższym rysunku, powróciła do pozycji pionowej,\nto jej środek ciężkości powinien znajdować się w punkcie:",
+    "warianty": [
+      [
+        "A",
+        "1."
+      ],
+      [
+        "B",
+        "2."
+      ],
+      [
+        "C",
+        "3."
+      ],
+      [
+        "D",
+        "4."
+      ]
+    ],
+    "poprawna": [
+      "A"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "A",
+    "rozwiazanie": "Zabawka, powracając do pozycji pionowej, powinna obrócić się w lewo. Jest to możliwe\nwtedy, gdy środek ciężkości zabawki będzie po lewej stronie punktu styczności zabawki\nz podłożem.",
+    "wskazowka": "Ustal, jaki zwrot momentu ciężaru umożliwi powrót do pionu.",
+    "rysunki": [
+      "z34_1.png",
+      "z34_3_2.png"
+    ],
+    "poprawki": [],
+    "uwagi": ""
+  },
+  {
+    "id": "z35.1",
+    "decyzja": "włączyć",
+    "dzial": "bryla",
+    "temat": "B2",
+    "wymagania": "II.8, III.4, III.5, I.3",
+    "typ": "otwarte",
+    "wstep": "Pierwszym akumulatorem energii było prawdopodobnie znane już w starożytności koło\ngarncarskie. Rzemieślnik wykonywał pracę podczas rozpędzania koła zamachowego,\na później mógł korzystać ze zgromadzonej w nim energii kinetycznej podczas formowania\ngliny. Koło zamachowe jest więc akumulatorem kinetycznym. Za pomocą takiego koła można\nbyło zmagazynować niewielką ilość energii na krótki czas. Pomysł ten wykorzystano\nw zabawkach. Dziecko rozpędzało koło zamachowe ukryte w zabawce, które następnie\noddawało zakumulowaną energię napędzając np. samochodzik.\nTen pomysł, ale na dużą skalę, postanowiono wykorzystać, konstruując autobus\nz akumulatorem kinetycznym, czyli żyrobus. Dokonała tego w latach 50. XX w. firma\nOerlikon. Akumulatorem kinetycznym było koło zamachowe w kształcie walca o masie\n1500 kg i średnicy 1,6 m wirujące w szczelnie zamkniętej obudowie. Rozpędzone koło\nobracało się z częstotliwością f = 3000 obr/min. Koło zamachowe umieszczone zostało w środku\npojazdu pomiędzy osiami.\nKoło zamachowe było rozpędzane przez silnik elektryczny. Odbywało się to na krańcowych\nprzystankach po podłączeniu żyrobusu do sieci elektrycznej za pomocą specjalnych odbieraków\nprądu zamontowanych na dachu. „Rozkręcanie” koła zamachowego trwało od 30 s do 3 minut.\nNastępnie, energia zmagazynowana w rozpędzonym kole zamachowym napędzała generator\nprądu (prądnicę), a wytworzoną w nim energią elektryczną napędzany był pojazd.\nW ten sposób naładowany żyrobus był w stanie pokonać trasę do 6 km z prędkością\n50–60 km/h, przewożąc do 35 osób. Żyrobus wykorzystywał energię zgromadzoną\nw akumulatorze kinetycznym tak, aby częstotliwość nie spadała poniżej 2100 obr/min. Poniżej tej\nwartości parametry trakcyjne autobusu znacznie zmniejszały się.\nEnergia zgromadzona w kole zamachowym wyraża się wzorem E_{k} = I·ω^{2}/2 , jej wartość zależy\nwięc od wartości momentu bezwładności koła i jego prędkości kątowej.\nPoniżej przedstawiono wzory pozwalające obliczyć momenty bezwładności dla kilku\nkształtów wirnika.\nDziś nie ma już żyrobusów na ulicach, lecz jeśli uważnie przeczytaliście ten artykuł,\nto powinniście mieć wrażenie, że ten pomysł już znacie – i to nie z ulic miasta, ale z torów\nwyścigowych Formuły 1, to przecież KERS (Kinetic Energy Recovery System), czyli system\nodzyskiwania energii kinetycznej.\nNa podstawie: http://gazeo.pl/samochody-hybrydowe-elektryczne/samochody-hybrydowe/Od-kola-\ngarncarskiego-do-systemu-KERS,artykul,6798.html [dostęp: 4.10.2014].\n| Jednorodne koło | Koło wydrążone | Jednorodny pierścień |\n| I = m·R^{2}/2 | I = m·(R^{2} + r^{2})/2 | I = m·R^{2} |",
+    "polecenie": "Żyrobus działał prawidłowo do chwili, gdy częstotliwość obrotów koła zamachowego\nzmniejszała się do 2100 obr/min. Przy tej częstotliwości należało uzupełnić energię koła\nzamachowego do wartości początkowej.\nOszacuj w megadżulach (MJ) energię zgromadzoną w kole zamachowym żyrobusu,\nktórą można było użyć w trakcie jego eksploatacji.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "ΔE_{k}",
+        "wartosc": 12.0,
+        "jednostka": "MJ",
+        "tolerancja": 0.05
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "ΔE_{k} ≈ 12 MJ",
+    "rozwiazanie": "W trakcie ruchu żyrobusu energia kinetyczna ruchu obrotowego wirnika stopniowo maleje,\ngdyż zamieniana jest na energię kinetyczną pojazdu.\nNależy więc obliczyć różnicę między początkową i końcową energią wirnika. Aby to zrobić,\nnależy obliczyć moment bezwładności wirnika i wartości prędkości kątowych wirnika –\npoczątkową i końcową. Potrzebne dane umieszczone są w tekście wstępnym oraz w treści\nzadania.\nω_{1} = 2πf_{1}, ω_{2} = 2πf_{2}\nf_{1} = 3000 obr/min = 50 Hz, f_{2} = 2100 obr/min = 35 Hz\nI = m·R^{2}/2, R = 0,8 m, E_{k} = I·ω^{2}/2\nΔE_{k} = I·ω_{1}^{2}/2 − I·ω_{2}^{2}/2 = (m·R^{2})/(2·2)·4π^{2}(f_{1}^{2} − f_{2}^{2}) [kg·m^{2}/s^{2} = N·m = J]\nΔE_{k} = (1500·0,8^{2})/4 · 4·3,14^{2}(50^{2} − 35^{2}) ≈ 12 MJ",
+    "wskazowka": "Oblicz różnicę energii ruchu obrotowego dla obu częstotliwości.",
+    "rysunki": [
+      "z35_1.png",
+      "z35_1_2.png",
+      "z35_1_3.png"
+    ],
+    "poprawki": [
+      "wstep: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "polecenie: „ 567 zmniejszała się do 2100 uszkodzony znak89.” → „ zmniejszała się do 2100 obr/min.”.",
+      "odpowiedz: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "wstep: wzory momentów bezwładności przepisano do tabeli; zachowano ilustracje geometrii wirników, pominięto diagramy odpowiedzi."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z35.2",
+    "decyzja": "włączyć",
+    "dzial": "bryla",
+    "temat": "B2",
+    "wymagania": "III.4, III.5",
+    "typ": "otwarte",
+    "wstep": "Pierwszym akumulatorem energii było prawdopodobnie znane już w starożytności koło\ngarncarskie. Rzemieślnik wykonywał pracę podczas rozpędzania koła zamachowego,\na później mógł korzystać ze zgromadzonej w nim energii kinetycznej podczas formowania\ngliny. Koło zamachowe jest więc akumulatorem kinetycznym. Za pomocą takiego koła można\nbyło zmagazynować niewielką ilość energii na krótki czas. Pomysł ten wykorzystano\nw zabawkach. Dziecko rozpędzało koło zamachowe ukryte w zabawce, które następnie\noddawało zakumulowaną energię napędzając np. samochodzik.\nTen pomysł, ale na dużą skalę, postanowiono wykorzystać, konstruując autobus\nz akumulatorem kinetycznym, czyli żyrobus. Dokonała tego w latach 50. XX w. firma\nOerlikon. Akumulatorem kinetycznym było koło zamachowe w kształcie walca o masie\n1500 kg i średnicy 1,6 m wirujące w szczelnie zamkniętej obudowie. Rozpędzone koło\nobracało się z częstotliwością f = 3000 obr/min. Koło zamachowe umieszczone zostało w środku\npojazdu pomiędzy osiami.\nKoło zamachowe było rozpędzane przez silnik elektryczny. Odbywało się to na krańcowych\nprzystankach po podłączeniu żyrobusu do sieci elektrycznej za pomocą specjalnych odbieraków\nprądu zamontowanych na dachu. „Rozkręcanie” koła zamachowego trwało od 30 s do 3 minut.\nNastępnie, energia zmagazynowana w rozpędzonym kole zamachowym napędzała generator\nprądu (prądnicę), a wytworzoną w nim energią elektryczną napędzany był pojazd.\nW ten sposób naładowany żyrobus był w stanie pokonać trasę do 6 km z prędkością\n50–60 km/h, przewożąc do 35 osób. Żyrobus wykorzystywał energię zgromadzoną\nw akumulatorze kinetycznym tak, aby częstotliwość nie spadała poniżej 2100 obr/min. Poniżej tej\nwartości parametry trakcyjne autobusu znacznie zmniejszały się.\nEnergia zgromadzona w kole zamachowym wyraża się wzorem E_{k} = I·ω^{2}/2 , jej wartość zależy\nwięc od wartości momentu bezwładności koła i jego prędkości kątowej.\nPoniżej przedstawiono wzory pozwalające obliczyć momenty bezwładności dla kilku\nkształtów wirnika.\nDziś nie ma już żyrobusów na ulicach, lecz jeśli uważnie przeczytaliście ten artykuł,\nto powinniście mieć wrażenie, że ten pomysł już znacie – i to nie z ulic miasta, ale z torów\nwyścigowych Formuły 1, to przecież KERS (Kinetic Energy Recovery System), czyli system\nodzyskiwania energii kinetycznej.\nNa podstawie: http://gazeo.pl/samochody-hybrydowe-elektryczne/samochody-hybrydowe/Od-kola-\ngarncarskiego-do-systemu-KERS,artykul,6798.html [dostęp: 4.10.2014].\n| Jednorodne koło | Koło wydrążone | Jednorodny pierścień |\n| I = m·R^{2}/2 | I = m·(R^{2} + r^{2})/2 | I = m·R^{2} |",
+    "polecenie": "Zapisz i uzasadnij, w jaki sposób należałoby zmodyfikować koło zamachowe żyrobusu,\nby bez zwiększania jego masy, promienia i maksymalnej częstotliwości wirowania\nzwiększyć zasięg pojazdu.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Przeniesienie masy ku obwodowi zwiększa moment bezwładności i energię przy tej samej prędkości kątowej.",
+    "odpowiedz": "Należy zmienić kształt koła zamachowego tak, by było cieńsze w środku, a grubsze przy\nobwodzie. Spowoduje to wzrost jego momentu bezwładności, a tym samym zgromadzonej\nw nim energii.",
+    "rozwiazanie": "Zwiększenie zasięgu pojazdu zostanie osiągnięte, gdy zostanie zwiększona energia\nzmagazynowana w kole zamachowym E_{k} = I·ω^{2}/2. W treści zadania zapisano, które wielkości\nnie mogą ulec zmianie, czyli: masa, promień i maksymalna częstotliwość wirowania.\nWynika stąd, że cel zostanie osiągnięty, gdy wzrośnie moment bezwładności koła\nzamachowego. Należy zatem zmienić kształt koła zamachowego tak, by było cieńsze\nw środku, a grubsze przy obwodzie. Spowoduje to wzrost jego momentu bezwładności, a tym\nsamym zgromadzonej w nim energii.",
+    "wskazowka": "Porównaj momenty bezwładności wirników o tej samej masie i promieniu.",
+    "rysunki": [
+      "z35_1.png",
+      "z35_1_2.png",
+      "z35_1_3.png"
+    ],
+    "poprawki": [
+      "wstep: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: „ <·=> zmagazynowana w kole zamachowym :; uszkodzony znak /” → „ zmagazynowana w kole zamachowym E_{k} = I·ω^{2}/2”.",
+      "wstep: wzory momentów bezwładności przepisano do tabeli; zachowano ilustracje geometrii wirników, pominięto diagramy odpowiedzi."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z35.3",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.20, IX.5, IX.10, I.7",
+    "typ": "otwarte",
+    "wstep": "Pierwszym akumulatorem energii było prawdopodobnie znane już w starożytności koło\ngarncarskie. Rzemieślnik wykonywał pracę podczas rozpędzania koła zamachowego,\na później mógł korzystać ze zgromadzonej w nim energii kinetycznej podczas formowania\ngliny. Koło zamachowe jest więc akumulatorem kinetycznym. Za pomocą takiego koła można\nbyło zmagazynować niewielką ilość energii na krótki czas. Pomysł ten wykorzystano\nw zabawkach. Dziecko rozpędzało koło zamachowe ukryte w zabawce, które następnie\noddawało zakumulowaną energię napędzając np. samochodzik.\nTen pomysł, ale na dużą skalę, postanowiono wykorzystać, konstruując autobus\nz akumulatorem kinetycznym, czyli żyrobus. Dokonała tego w latach 50. XX w. firma\nOerlikon. Akumulatorem kinetycznym było koło zamachowe w kształcie walca o masie\n1500 kg i średnicy 1,6 m wirujące w szczelnie zamkniętej obudowie. Rozpędzone koło\nobracało się z częstotliwością f = 3000 obr/min. Koło zamachowe umieszczone zostało w środku\npojazdu pomiędzy osiami.\nKoło zamachowe było rozpędzane przez silnik elektryczny. Odbywało się to na krańcowych\nprzystankach po podłączeniu żyrobusu do sieci elektrycznej za pomocą specjalnych odbieraków\nprądu zamontowanych na dachu. „Rozkręcanie” koła zamachowego trwało od 30 s do 3 minut.\nNastępnie, energia zmagazynowana w rozpędzonym kole zamachowym napędzała generator\nprądu (prądnicę), a wytworzoną w nim energią elektryczną napędzany był pojazd.\nW ten sposób naładowany żyrobus był w stanie pokonać trasę do 6 km z prędkością\n50–60 km/h, przewożąc do 35 osób. Żyrobus wykorzystywał energię zgromadzoną\nw akumulatorze kinetycznym tak, aby częstotliwość nie spadała poniżej 2100 obr/min. Poniżej tej\nwartości parametry trakcyjne autobusu znacznie zmniejszały się.\nEnergia zgromadzona w kole zamachowym wyraża się wzorem E_{k} = I·ω^{2}/2 , jej wartość zależy\nwięc od wartości momentu bezwładności koła i jego prędkości kątowej.\nPoniżej przedstawiono wzory pozwalające obliczyć momenty bezwładności dla kilku\nkształtów wirnika.\nDziś nie ma już żyrobusów na ulicach, lecz jeśli uważnie przeczytaliście ten artykuł,\nto powinniście mieć wrażenie, że ten pomysł już znacie – i to nie z ulic miasta, ale z torów\nwyścigowych Formuły 1, to przecież KERS (Kinetic Energy Recovery System), czyli system\nodzyskiwania energii kinetycznej.\nNa podstawie: http://gazeo.pl/samochody-hybrydowe-elektryczne/samochody-hybrydowe/Od-kola-\ngarncarskiego-do-systemu-KERS,artykul,6798.html [dostęp: 4.10.2014].\n| Jednorodne koło | Koło wydrążone | Jednorodny pierścień |\n| I = m·R^{2}/2 | I = m·(R^{2} + r^{2})/2 | I = m·R^{2} |",
+    "polecenie": "Uzupełnij diagram przemian energii zachodzących w trakcie eksploatacji żyrobusu.\nRozpocznij od rozpędzania koła zamachowego na krańcowym przystanku. Wpisz\nw odpowiednie miejsca rodzaj energii oraz nazwę urządzenia, które dokonywało jej\nprzemiany.\n| Rodzaj energii: | Urządzenie: |\n| 1. elektryczna, | A. silnik elektryczny, |\n| 2. energia kinetyczna koła zamachowego, | B. generator prądu (prądnica). |\n| 3. energia mechaniczna żyrobusu. | |",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "1, A, 2, B, 1, A, 3.",
+    "odpowiedz": "1 → A → 2 → B → 1 → A → 3",
+    "rozwiazanie": "Należy prześledzić opisane w tekście wstępnym przemiany energii w trakcie eksploatacji\nżyrobusu. Można najpierw wypełnić w diagramie miejsca dotyczące rodzajów energii\nrodzaj energii:\n1. elektryczna, 2. energia kinetyczna koła zamachowego, 3. energia mechaniczna żyrobusu:\n1 → [ ] → 2 → [ ] → 1 → [ ] → 3\na następnie uzupełnić miejsca dotyczące urządzeń, w których przemiany energii się odbywają\n(urządzenie: A. silnik elektryczny, B. generator prądu (prądnica)):\n1 → A → 2 → B → 1 → A → 3",
+    "wskazowka": "Prześledź przepływ energii między siecią, wirnikiem, prądnicą i napędem.",
+    "rysunki": [
+      "z35_1.png",
+      "z35_1_2.png",
+      "z35_1_3.png",
+      "z35_3_4.png"
+    ],
+    "poprawki": [
+      "wstep: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "odpowiedz: Odczytano diagram odpowiedzi, s. 363.",
+      "rozwiazanie: „3. energia mechaniczna żyrobusu: a następnie” → „3. energia mechaniczna żyrobusu: 1 → [ ] → 2 → [ ] → 1 → [ ] → 3 a następnie”.",
+      "rozwiazanie: Przepisano oba diagramy ze s. 230.",
+      "odpowiedz: przepisano diagram, zachowano jego kolejność.",
+      "wstep: wzory momentów bezwładności przepisano do tabeli; zachowano ilustracje geometrii wirników, pominięto diagramy odpowiedzi.",
+      "polecenie: odtworzono dwukolumnowy układ rodzajów energii i urządzeń."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z36.1",
+    "decyzja": "włączyć",
+    "dzial": "metody",
+    "temat": "W01",
+    "wymagania": "I.1, III.3",
+    "typ": "otwarte",
+    "wstep": "Jeżeli na długim cienkim pręcie zawiesimy bryłę i obrócimy ją z położenia\nrównowagi o niewielki kąt α, to wskutek skręcenia pręta na kulę zacznie\ndziałać moment siły M, starający się obrócić bryłę ponownie do położenia\nrównowagi. Puszczona bryła będzie wykonywać drgania obrotowe/torsyjne\nwokół pionowej osi przechodzącej przez pręt. Moment siły działający\nna bryłę jest proporcjonalny do wielkości kąta skręcenia α i dla małych\nwartości kąta można go opisać wzorem M = – D · α, gdzie przez D\noznaczono moment kierujący dla tego wahadła, który jest wielkością stałą\ncharakterystyczną dla danego pręta i zależy od jego rozmiarów oraz\nmateriału z jakiego jest on wykonany. Okres drgań takiego wahadła można\nwyrazić wzorem T = 2π√(I/D), gdzie przez I oznaczono moment\nbezwładności bryły. Widzimy tu pełną analogię do drgań wahadła matematycznego,\nfizycznego lub drgań kulki zawieszonej na sprężynie.\nPrzykładem prostego wahadła torsyjnego jest np. jednorodna kula zawieszona na sztywno\nzamocowanym pręcie (patrz rysunek).",
+    "polecenie": "Wyraź jednostkę momentu kierującego w jednostkach podstawowych układu SI.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "kg·m^{2}/s^{2}, dopuszczalny zapis z radianem w mianowniku.",
+    "odpowiedz": "[D] = [kg·m^{2}/s^{2}] lub [D] = [kg·m^{2}/(s^{2}·rad)]",
+    "rozwiazanie": "Jeżeli w podanym w treści zadania wzorze T = 2π√(I/D) obie strony równania zostaną podniesione do kwadratu i przekształcimy to równanie do postaci: D = 4π^{2}·I/T^{2}, to, ponieważ moment bezwładności I ≈ m·r^{2}, możemy zapisać: [D] = [I/T^{2}] = [kg·m^{2}/s^{2}].\nPonieważ drgania wahadła torsyjnego można opisać wzorem M = – D·α, zatem po przekształceniu: D = −M/α, gdzie przez M oznaczono moment siły, a α jest kątem mierzonym w radianach.\nAnalizując jednostki, można zapisać [D] = [M/α] = [kg·m^{2}/(s^{2}·rad)].",
+    "wskazowka": "Wyraź moment siły i kąt w jednostkach SI.",
+    "rysunki": [
+      "z36_1.png"
+    ],
+    "poprawki": [
+      "wstep: „ I wyrazić wzorem T = 2π , gdzie przez I oznaczono moment D” → „ wyrazić wzorem T = 2π√(I/D), gdzie przez I oznaczono moment”.",
+      "odpowiedz: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z36.2",
+    "decyzja": "włączyć",
+    "dzial": "drgania",
+    "temat": "D2",
+    "wymagania": "V.1, V.3, V.5, V.6, III.4, I.19",
+    "typ": "otwarte",
+    "wstep": "Jeżeli na długim cienkim pręcie zawiesimy bryłę i obrócimy ją z położenia\nrównowagi o niewielki kąt α, to wskutek skręcenia pręta na kulę zacznie\ndziałać moment siły M, starający się obrócić bryłę ponownie do położenia\nrównowagi. Puszczona bryła będzie wykonywać drgania obrotowe/torsyjne\nwokół pionowej osi przechodzącej przez pręt. Moment siły działający\nna bryłę jest proporcjonalny do wielkości kąta skręcenia α i dla małych\nwartości kąta można go opisać wzorem M = – D · α, gdzie przez D\noznaczono moment kierujący dla tego wahadła, który jest wielkością stałą\ncharakterystyczną dla danego pręta i zależy od jego rozmiarów oraz\nmateriału z jakiego jest on wykonany. Okres drgań takiego wahadła można\nwyrazić wzorem T = 2π√(I/D), gdzie przez I oznaczono moment\nbezwładności bryły. Widzimy tu pełną analogię do drgań wahadła matematycznego,\nfizycznego lub drgań kulki zawieszonej na sprężynie.\nPrzykładem prostego wahadła torsyjnego jest np. jednorodna kula zawieszona na sztywno\nzamocowanym pręcie (patrz rysunek).",
+    "polecenie": "Uzupełnij, korzystając z analogii między drgającą na sprężynie kulką, a wahadłem\ntorsyjnym, poniższą tabelę.\n| | Wahadło sprężynowe | Wahadło torsyjne |\n| Przyczyna powodująca ruch | | M = – D·α |\n| Wychylenie | x = A sin((2π/T)t + ϕ) | |\n| Okres drgań | | T = 2π√(I/D) |\n| Energia potencjalna | E_{p} = 0,5 k·x^{2} | |",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "F = −kx; α = α_{max} sin(2πt/T + ϕ); T = 2π√(m/k); E_{p} = 0,5Dα^{2}.",
+    "odpowiedz": "| | Wahadło sprężynowe | Wahadło torsyjne |\n| Przyczyna powodująca ruch | F = – k·x | M = – D·α |\n| Wychylenie | x = A sin((2π/T)t + ϕ) | α = α_{max} sin(2πt/T + ϕ) |\n| Okres drgań | T = 2π√(m/k) | T = 2π√(I/D) |\n| Energia potencjalna | E_{p} = 0,5 k·x^{2} | E_{p} = 0,5 D·α^{2} |",
+    "rozwiazanie": "Jeżeli mamy porównać drgające wahadło sprężynowe i torsyjne, to można zapisać\nnastępujące analogie między podstawowymi wielkościami fizycznymi i wzorami dla obu\nwahadeł.\n| Wahadło sprężynowe | Wahadło torsyjne |\n| chwilowe wychylenie z położenia równowagi x; x = A sin(2πt/T + ϕ) | chwilowy kąt skręcenia α; α = α_{max} sin(2πt/T + ϕ) |\n| maksymalne wychylenie z położenia równowagi A | maksymalny kąt skręcenia α_{max} |\n| współczynnik sprężystości k | moment kierujący dla tego wahadła D |\n| prędkość liniowa ciężarka v | prędkość kątowa bryły ω |\n| przyspieszenie liniowe ciężarka a | przyspieszenie kątowe bryły ε |\n| okres drgań T = 2π√(k/m) | okres drgań T = 2π√(I/D) |\n| energia potencjalna E_{p} = 0,5 k·x^{2} | energia potencjalna E_{p} = 0,5 D·α^{2} |",
+    "wskazowka": "Zestaw odpowiedniki wychylenia, siły, masy i współczynnika sprężystości w obu modelach.",
+    "rysunki": [
+      "z36_1.png"
+    ],
+    "poprawki": [
+      "wstep: „ I wyrazić wzorem T = 2π , gdzie przez I oznaczono moment D” → „ wyrazić wzorem T = 2π√(I/D), gdzie przez I oznaczono moment”.",
+      "polecenie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "odpowiedz: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: w tabeli wskazówek (s. 231) okres wahadła sprężynowego podano jako 2π√(k/m), natomiast poprawny jest 2π√(m/k), podany w odpowiedzi."
+  },
+  {
+    "id": "z36.3",
+    "decyzja": "włączyć",
+    "dzial": "drgania",
+    "temat": "D2",
+    "wymagania": "V.2, V.5, III.4, I.7",
+    "typ": "zamknięte",
+    "wstep": "Jeżeli na długim cienkim pręcie zawiesimy bryłę i obrócimy ją z położenia\nrównowagi o niewielki kąt α, to wskutek skręcenia pręta na kulę zacznie\ndziałać moment siły M, starający się obrócić bryłę ponownie do położenia\nrównowagi. Puszczona bryła będzie wykonywać drgania obrotowe/torsyjne\nwokół pionowej osi przechodzącej przez pręt. Moment siły działający\nna bryłę jest proporcjonalny do wielkości kąta skręcenia α i dla małych\nwartości kąta można go opisać wzorem M = – D · α, gdzie przez D\noznaczono moment kierujący dla tego wahadła, który jest wielkością stałą\ncharakterystyczną dla danego pręta i zależy od jego rozmiarów oraz\nmateriału z jakiego jest on wykonany. Okres drgań takiego wahadła można\nwyrazić wzorem T = 2π√(I/D), gdzie przez I oznaczono moment\nbezwładności bryły. Widzimy tu pełną analogię do drgań wahadła matematycznego,\nfizycznego lub drgań kulki zawieszonej na sprężynie.\nPrzykładem prostego wahadła torsyjnego jest np. jednorodna kula zawieszona na sztywno\nzamocowanym pręcie (patrz rysunek).",
+    "polecenie": "Przyspieszenie grawitacyjne na Księżycu jest ok. 6 razy mniejsze niż na Ziemi.\nZaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nGdyby możliwe było przeniesienie wahadła torsyjnego z Ziemi na Księżyc, to okres drgań\ntakiego wahadła na Księżycu porównany z okresem drgań na Ziemi byłby",
+    "warianty": [
+      [
+        "1",
+        "6 razy większy,"
+      ],
+      [
+        "2",
+        "taki sam,"
+      ],
+      [
+        "3",
+        "6 razy mniejszy,"
+      ],
+      [
+        "A",
+        "ponieważ po przeniesieniu na Księżyc | siła skręcająca, która działa na drgającą masę, będzie 6 razy większa."
+      ],
+      [
+        "B",
+        "ponieważ po przeniesieniu na Księżyc | moment siły działający na drgającą masę będzie 6 razy większy."
+      ],
+      [
+        "C",
+        "ponieważ po przeniesieniu na Księżyc | drgania będą odbywać się w próżni, czyli praktycznie bez oporów ruchu."
+      ],
+      [
+        "D",
+        "ponieważ po przeniesieniu na Księżyc | masa zawieszonej na pręcie bryły i sprężystość pręta nie uległa zmianie."
+      ],
+      [
+        "E",
+        "ponieważ po przeniesieniu na Księżyc | siła grawitacji działająca na drgającą masę będzie 6 razy mniejsza."
+      ],
+      [
+        "F",
+        "ponieważ po przeniesieniu na Księżyc | siła sprężystości działająca na drgającą masę będzie 6 razy mniejsza."
+      ]
+    ],
+    "poprawna": [
+      "2",
+      "D"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "2. D",
+    "rozwiazanie": "Drganie wahadła torsyjnego jest spowodowane sprężystością pręta i występowaniem\nmomentu siły M, proporcjonalnego do kąta skręcenia α, starającego się obrócić bryłę\nponownie do położenia równowagi. Związek tych dwóch wielkości można opisać wzorem\nM = – D · α.\nZmiana natężenia pola grawitacyjnego lub jego brak nie ma więc wpływu na okres drgań.\nGdyby możliwe było przeniesienie wahadła torsyjnego z Ziemi na Księżyc, to okres drgań\ntakiego wahadła na Księżycu porównany z okresem drgań na Ziemi byłby taki sam, ponieważ\npo przeniesieniu na Księżyc masa zawieszonej na pręcie bryły i sprężystość pręta nie uległa\nzmianie.\nNa Księżycu, w stanie zmniejszonego ciążenia, jest możliwe doprowadzenie wahadła\ntorsyjnego do drgań bez zmiany okresu, w porównaniu z okresem drgań na Ziemi, ponieważ\ndecyduje o nich działanie momentu siły, pochodzącego od sprężystego pręta, a nie jak\nw przypadku wahadła matematycznego działanie składowej siły ciężkości lub działanie\nmomentu siły związanego z siłą ciężkości w przypadku wahadła fizycznego.",
+    "wskazowka": "Sprawdź, jakie parametry występują we wzorze na okres wahadła torsyjnego.",
+    "rysunki": [
+      "z36_1.png"
+    ],
+    "poprawki": [
+      "wstep: „ I wyrazić wzorem T = 2π , gdzie przez I oznaczono moment D” → „ wyrazić wzorem T = 2π√(I/D), gdzie przez I oznaczono moment”.",
+      "warianty: zachowano łącznik tabeli w oddzielnej komórce uzasadnienia (separator „ | ”)."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z36.4",
+    "decyzja": "włączyć",
+    "dzial": "drgania",
+    "temat": "D2",
+    "wymagania": "V.2, V.3, III.4, I.7",
+    "typ": "P-F",
+    "wstep": "Jeżeli na długim cienkim pręcie zawiesimy bryłę i obrócimy ją z położenia\nrównowagi o niewielki kąt α, to wskutek skręcenia pręta na kulę zacznie\ndziałać moment siły M, starający się obrócić bryłę ponownie do położenia\nrównowagi. Puszczona bryła będzie wykonywać drgania obrotowe/torsyjne\nwokół pionowej osi przechodzącej przez pręt. Moment siły działający\nna bryłę jest proporcjonalny do wielkości kąta skręcenia α i dla małych\nwartości kąta można go opisać wzorem M = – D · α, gdzie przez D\noznaczono moment kierujący dla tego wahadła, który jest wielkością stałą\ncharakterystyczną dla danego pręta i zależy od jego rozmiarów oraz\nmateriału z jakiego jest on wykonany. Okres drgań takiego wahadła można\nwyrazić wzorem T = 2π√(I/D), gdzie przez I oznaczono moment\nbezwładności bryły. Widzimy tu pełną analogię do drgań wahadła matematycznego,\nfizycznego lub drgań kulki zawieszonej na sprężynie.\nPrzykładem prostego wahadła torsyjnego jest np. jednorodna kula zawieszona na sztywno\nzamocowanym pręcie (patrz rysunek).",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Drgania wahadła torsyjnego mogą być przykładem drgań harmonicznych."
+      ],
+      [
+        "2",
+        "Zwiększenie długości pręta w wahadle torsyjnym wpływa na zmianę okresu drgań."
+      ],
+      [
+        "3",
+        "Okres drgań wahadła torsyjnego nie zależy od masy kuli zawieszonej na pręcie."
+      ],
+      [
+        "4",
+        "W stanie nieważkości nie jest możliwe doprowadzenie wahadła torsyjnego do drgań."
+      ]
+    ],
+    "poprawna": [
+      "P",
+      "P",
+      "F",
+      "F"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. P\n2. P\n3. F\n4. F",
+    "rozwiazanie": "1. Drgania wahadła torsyjnego mogą być przykładem drgań harmonicznych, ponieważ\nmoment siły działający na bryłę jest proporcjonalny do wielkości kąta skręcenia α\ni dla małych wartości kąta można go opisać wzorem M = – D · α.\nWystępuje tu pełna analogia do drgań harmonicznych wahadła matematycznego, w którym\ndziałająca na wahadło siła (dla małych wartości x) jest proporcjonalna do wychylenia x.\n2. Zwiększenie długości pręta w wahadle torsyjnym wpływa na zmianę okresu drgań,\nponieważ zmieniają się własności sprężyste pręta, a więc i moment kierujący wahadła. Jest on\nwielkością stałą, charakterystyczną dla danego pręta, ale zależy od jego rozmiarów oraz\nmateriału z jakiego jest on wykonany (patrz tekst wprowadzający do zadania).\n3. Okres drgań wahadła torsyjnego zależy od masy kuli zawieszonej na pręcie, ponieważ\nwe wzorze T = 2π√(I/D) występuje moment bezwładności I, który dla kuli jest równy 0,4 m·r^{2}.\n4. W stanie nieważkości jest możliwe doprowadzenie wahadła torsyjnego do drgań, ponieważ\ndecyduje o nich działanie momentu siły, pochodzącego od sprężystego pręta, a nie jak\nw przypadku wahadła matematycznego działanie składowej siły ciężkości lub działanie\nmomentu siły związanego z siłą ciężkości w przypadku wahadła fizycznego.",
+    "wskazowka": "Przeanalizuj proporcjonalność momentu do kąta oraz parametry podanego wzoru na okres.",
+    "rysunki": [
+      "z36_1.png"
+    ],
+    "poprawki": [
+      "wstep: „ I wyrazić wzorem T = 2π , gdzie przez I oznaczono moment D” → „ wyrazić wzorem T = 2π√(I/D), gdzie przez I oznaczono moment”.",
+      "rozwiazanie: „ I we wzorze T = 2π występuje moment bezwładności I, który dla ku” → „ we wzorze T = 2π√(I/D) występuje moment bezwładności I, który dla kuli jest równy 0,4 m·r^{2}.”.",
+      "warianty: przepisano wiersze tabeli P/F jako numer i treść."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z37.1",
+    "decyzja": "włączyć",
+    "dzial": "bryla",
+    "temat": "B2",
+    "wymagania": "III.6, III.7, I.7",
+    "typ": "P-F",
+    "wstep": "Żyrokompasem nazywamy zespół urządzeń, które\npozwalają na wyznaczenie kursu, jakim płynie statek.\nNa rysunku przedstawiono przekrój przez płaszczyznę\npionową żyrokompasu. Kula żyroskopowa umieszczona\njest w będącej elektrolitem cieczy podtrzymującej.\nAby ograniczyć przesunięcia liniowe kuli żyroskopowej,\numieszczono ją wewnątrz wydrążonej kuli, nazywanej\nkulą naśladującą. Zakończenie kuli naśladującej\nułożyskowane jest w stoliku, dzięki czemu silnik\nelektryczny obraca kulę naśladująca w płaszczyźnie\nhoryzontalnej. Obudowa żyrokompasu zakończona jest\npodstawą, którą przymocowuje się na stałe do pokładu\nstatku.\nKula żyroskopowa utrzymuje się centralnie wewnątrz kuli naśladującej dzięki równowadze sił\nwyporu oraz ciężkości. Równowaga sił wyporu i ciężkości zależy od gęstości elektrolitu,\na więc jego temperatury. System ogrzewania oraz chłodzenia utrzymuje stałą temperaturę\nelektrolitu wynoszącą 52°C.\nWewnątrz kuli żyroskopowej znajduje się zespół 2 żyroskopów wyznaczających północ.\nNa powierzchni kuli znajdują się elektrody doprowadzające napięcie do jej wnętrza.\nŻyroskopy zainstalowane w hermetycznej kuli wirują napędzane silnikami elektrycznymi.\nDzięki ruchowi obrotowemu Ziemi oraz jej grawitacji powstaje kierunkowa siła, która\nsprawia, że kula żyroskopowa ustawia się w kierunku linii łączącej bieguny ziemskie. Jeśli\nstatek zmieni kurs, elektryczny system śledzący sprawia, że wewnętrzna obudowa odtwarza\npołożenie kuli żyroskopowej w azymucie.\nNa podstawie: http://irm.am.szczecin.pl/student/instrukcje1r/cw1.pdf [dostęp: 15.11.2014].",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Podstawą działania żyrokompasów jest zasada zachowania momentu pędu."
+      ],
+      [
+        "2",
+        "Żyrokompasy wskazują położenie biegunów magnetycznych Ziemi."
+      ],
+      [
+        "3",
+        "Żyrokompasy są odporne na zakłócenia ziemskiego pola magnetycznego."
+      ]
+    ],
+    "poprawna": [
+      "P",
+      "F",
+      "P"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. P\n2. F\n3. P",
+    "rozwiazanie": "1. Rozkręcona do dużych prędkości obrotowych kula żyrokompasu dąży do utrzymania osi\nswojego obrotu.\n2. Pole magnetyczne nie ma wpływu na kulę żyrokompasu.\n3. Skoro pole magnetyczne nie ma wpływu na kulę żyrokompasu, to jego anomalie też nie\nmają wpływu.",
+    "wskazowka": "Odróżnij stabilność kierunku osi wirnika od działania kompasu magnetycznego.",
+    "rysunki": [
+      "z37_1.png"
+    ],
+    "poprawki": [
+      "warianty: przepisano wiersze tabeli P/F jako numer i treść."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z37.2",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M5",
+    "wymagania": "II.25, VI.1",
+    "typ": "otwarte",
+    "wstep": "Żyrokompasem nazywamy zespół urządzeń, które\npozwalają na wyznaczenie kursu, jakim płynie statek.\nNa rysunku przedstawiono przekrój przez płaszczyznę\npionową żyrokompasu. Kula żyroskopowa umieszczona\njest w będącej elektrolitem cieczy podtrzymującej.\nAby ograniczyć przesunięcia liniowe kuli żyroskopowej,\numieszczono ją wewnątrz wydrążonej kuli, nazywanej\nkulą naśladującą. Zakończenie kuli naśladującej\nułożyskowane jest w stoliku, dzięki czemu silnik\nelektryczny obraca kulę naśladująca w płaszczyźnie\nhoryzontalnej. Obudowa żyrokompasu zakończona jest\npodstawą, którą przymocowuje się na stałe do pokładu\nstatku.\nKula żyroskopowa utrzymuje się centralnie wewnątrz kuli naśladującej dzięki równowadze sił\nwyporu oraz ciężkości. Równowaga sił wyporu i ciężkości zależy od gęstości elektrolitu,\na więc jego temperatury. System ogrzewania oraz chłodzenia utrzymuje stałą temperaturę\nelektrolitu wynoszącą 52°C.\nWewnątrz kuli żyroskopowej znajduje się zespół 2 żyroskopów wyznaczających północ.\nNa powierzchni kuli znajdują się elektrody doprowadzające napięcie do jej wnętrza.\nŻyroskopy zainstalowane w hermetycznej kuli wirują napędzane silnikami elektrycznymi.\nDzięki ruchowi obrotowemu Ziemi oraz jej grawitacji powstaje kierunkowa siła, która\nsprawia, że kula żyroskopowa ustawia się w kierunku linii łączącej bieguny ziemskie. Jeśli\nstatek zmieni kurs, elektryczny system śledzący sprawia, że wewnętrzna obudowa odtwarza\npołożenie kuli żyroskopowej w azymucie.\nNa podstawie: http://irm.am.szczecin.pl/student/instrukcje1r/cw1.pdf [dostęp: 15.11.2014].",
+    "polecenie": "W wyniku wzrostu temperatury zmalała gęstość elektrolitu znajdującego się pomiędzy kulą\nżyrokompasu oraz kulą naśladującą.\nWyjaśnij, w jaki sposób wpłynie to na wartość sił wyporu oraz ciężaru działających\nna kulę żyrokompasu.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Siła wyporu maleje przy stałej objętości zanurzonej; ciężar pozostaje stały.",
+    "odpowiedz": "Gdy maleje gęstość cieczy, w której pływa kula, to maleje wartość siły wyporu działającej\nna tę kulę. Wartość ciężaru kuli nie zmienia się, bo nie zmieniła się masa kuli.",
+    "rozwiazanie": "Gdy maleje gęstość cieczy, w której pływa kula, to maleje wartość siły wyporu działającej\nna tę kulę. Wynika to ze wzoru na siłę wyporu: F_{w} = ρ_{cieczy}·g·V.\nWartość ciężaru kuli nie zmienia się, bo nie zmieniła się masa kuli.",
+    "wskazowka": "Porównaj zależność ciężaru i siły wyporu od gęstości cieczy.",
+    "rysunki": [
+      "z37_1.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: „F = ρ ⋅ g ⋅ V . w cieczy” → „F_{w} = ρ_{cieczy}·g·V.”."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z37.3",
+    "decyzja": "włączyć",
+    "dzial": "bryla",
+    "temat": "B2",
+    "wymagania": "II.8, II.20, III.5",
+    "typ": "otwarte",
+    "wstep": "Żyrokompasem nazywamy zespół urządzeń, które\npozwalają na wyznaczenie kursu, jakim płynie statek.\nNa rysunku przedstawiono przekrój przez płaszczyznę\npionową żyrokompasu. Kula żyroskopowa umieszczona\njest w będącej elektrolitem cieczy podtrzymującej.\nAby ograniczyć przesunięcia liniowe kuli żyroskopowej,\numieszczono ją wewnątrz wydrążonej kuli, nazywanej\nkulą naśladującą. Zakończenie kuli naśladującej\nułożyskowane jest w stoliku, dzięki czemu silnik\nelektryczny obraca kulę naśladująca w płaszczyźnie\nhoryzontalnej. Obudowa żyrokompasu zakończona jest\npodstawą, którą przymocowuje się na stałe do pokładu\nstatku.\nKula żyroskopowa utrzymuje się centralnie wewnątrz kuli naśladującej dzięki równowadze sił\nwyporu oraz ciężkości. Równowaga sił wyporu i ciężkości zależy od gęstości elektrolitu,\na więc jego temperatury. System ogrzewania oraz chłodzenia utrzymuje stałą temperaturę\nelektrolitu wynoszącą 52°C.\nWewnątrz kuli żyroskopowej znajduje się zespół 2 żyroskopów wyznaczających północ.\nNa powierzchni kuli znajdują się elektrody doprowadzające napięcie do jej wnętrza.\nŻyroskopy zainstalowane w hermetycznej kuli wirują napędzane silnikami elektrycznymi.\nDzięki ruchowi obrotowemu Ziemi oraz jej grawitacji powstaje kierunkowa siła, która\nsprawia, że kula żyroskopowa ustawia się w kierunku linii łączącej bieguny ziemskie. Jeśli\nstatek zmieni kurs, elektryczny system śledzący sprawia, że wewnętrzna obudowa odtwarza\npołożenie kuli żyroskopowej w azymucie.\nNa podstawie: http://irm.am.szczecin.pl/student/instrukcje1r/cw1.pdf [dostęp: 15.11.2014].",
+    "polecenie": "W skład kuli żyroskopowej pewnego żyrokompasu wchodzi krążek o masie 800 g i promieniu\n10 cm. Momenty bezwładności: walca – I_{w} = (1/2)m·R^{2}, kuli – I_{k} = (2/5)m·R^{2},\ngdzie: m – masa bryły, R – promień bryły\nOblicz, jaką pracę należy wykonać, aby krążek ten rozpędzić do 40 000 obrotów\nna minutę.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "W",
+        "wartosc": 35.1,
+        "jednostka": "kJ",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "Wykonana praca jest równa zmianie energii kinetycznej ruchu obrotowego krążka i wynosi\nW = 35,1 kJ.",
+    "rozwiazanie": "Wykonana praca jest równa zmianie energii kinetycznej ruchu obrotowego krążka. Należy\nwięc obliczyć zmianę energii kinetycznej ruchu obrotowego krążka.\nEnergię kinetyczną ruchu obrotowego można obliczyć, korzystając ze wzoru: E_{k obr} = (1/2)I·ω^{2}.\nNależy wstawić do tego wzoru wartość momentu bezwładności oraz wzór wiążący prędkość kątową z częstotliwością obrotów. Otrzyma się wówczas: E_{k obr} = π^{2}·m·R^{2}·f^{2}.\nPo wstawieniu danych do wzoru otrzyma się:\nE_{k obr} = π^{2}·0,8 kg·(0,1 m)^{2}·(667 Hz)^{2} = 35,1 kJ.\nWykonana praca jest równa zmianie energii kinetycznej ruchu obrotowego krążka,\nwięc wynosi: W = 35,1 kJ.",
+    "wskazowka": "Przelicz obroty na sekundę i użyj momentu bezwładności krążka.",
+    "rysunki": [
+      "z37_1.png"
+    ],
+    "poprawki": [
+      "polecenie: „ 1 2 2 2 10 cm. Momenty bezwładności: walca – I = m ⋅ R , kuli – ” → „ 10 cm. Momenty bezwładności: walca – I_{w} = (1/2)m·R^{2}, kuli – I_{k} = (2/5)m·R^{2},”.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z37.4",
+    "decyzja": "włączyć",
+    "dzial": "termodynamika",
+    "temat": "01",
+    "wymagania": "VI.5, II.20, I.1",
+    "typ": "otwarte",
+    "wstep": "Żyrokompasem nazywamy zespół urządzeń, które\npozwalają na wyznaczenie kursu, jakim płynie statek.\nNa rysunku przedstawiono przekrój przez płaszczyznę\npionową żyrokompasu. Kula żyroskopowa umieszczona\njest w będącej elektrolitem cieczy podtrzymującej.\nAby ograniczyć przesunięcia liniowe kuli żyroskopowej,\numieszczono ją wewnątrz wydrążonej kuli, nazywanej\nkulą naśladującą. Zakończenie kuli naśladującej\nułożyskowane jest w stoliku, dzięki czemu silnik\nelektryczny obraca kulę naśladująca w płaszczyźnie\nhoryzontalnej. Obudowa żyrokompasu zakończona jest\npodstawą, którą przymocowuje się na stałe do pokładu\nstatku.\nKula żyroskopowa utrzymuje się centralnie wewnątrz kuli naśladującej dzięki równowadze sił\nwyporu oraz ciężkości. Równowaga sił wyporu i ciężkości zależy od gęstości elektrolitu,\na więc jego temperatury. System ogrzewania oraz chłodzenia utrzymuje stałą temperaturę\nelektrolitu wynoszącą 52°C.\nWewnątrz kuli żyroskopowej znajduje się zespół 2 żyroskopów wyznaczających północ.\nNa powierzchni kuli znajdują się elektrody doprowadzające napięcie do jej wnętrza.\nŻyroskopy zainstalowane w hermetycznej kuli wirują napędzane silnikami elektrycznymi.\nDzięki ruchowi obrotowemu Ziemi oraz jej grawitacji powstaje kierunkowa siła, która\nsprawia, że kula żyroskopowa ustawia się w kierunku linii łączącej bieguny ziemskie. Jeśli\nstatek zmieni kurs, elektryczny system śledzący sprawia, że wewnętrzna obudowa odtwarza\npołożenie kuli żyroskopowej w azymucie.\nNa podstawie: http://irm.am.szczecin.pl/student/instrukcje1r/cw1.pdf [dostęp: 15.11.2014].",
+    "polecenie": "W pewnym momencie przestał normalnie funkcjonować czujnik temperatury elektrolitu\nżyrokompasu. Masa elektrolitu w tym modelu żyrokompasu wynosiła 8 kg. W wyniku\nogrzania jego temperatura wzrosła do 58°C. Po usunięciu awarii zadziałał system chłodzenia\ni temperatura elektrolitu ponownie wynosiła 52°C. Ciepło właściwe elektrolitu\nw żyrokompasie wynosi 4000 J/(kg·K).\nOblicz szybkość przepływu ciepła z elektrolitu na zewnątrz, jeśli powrót do temperatury\nnormalnej pracy żyrokompasu trwał 5 minut. Wynik podaj w jednostkach układu SI.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "Q/t",
+        "wartosc": 640.0,
+        "jednostka": "J/s",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "Szybkość przepływu ciepła: Q/t = 640 J/s.",
+    "rozwiazanie": "Aby obliczyć ilość ciepła, które wypłynęło z elektrolitu, należy skorzystać ze wzoru:\nQ = c_{w}·m·ΔT.\nPo podstawieniu danych do wzoru otrzyma się: Q = 4000 J/(kg·K)·8 kg·6 K = 192 kJ\nObliczenie szybkości przepływu ciepła: Q/t = 192 kJ/300 s = 640 J/s.",
+    "wskazowka": "Wyznacz ciepło oddane podczas chłodzenia i podziel je przez czas.",
+    "rysunki": [
+      "z37_1.png"
+    ],
+    "poprawki": [
+      "polecenie: „ J w żyrokompasie wynosi 4000 . kg ⋅ K” → „ w żyrokompasie wynosi 4000 J/(kg·K).”.",
+      "odpowiedz: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z38.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M4",
+    "wymagania": "II.15, II.16, II.20",
+    "typ": "otwarte",
+    "wstep": "Kulka o masie 2·m uderza centralnie z prędkością v w nieruchomą kulkę o masie m. Kulka\nuderzająca zmniejsza na skutek zderzenia swoją prędkość do (1/3)v, ale nadal porusza się w tę\nsamą stronę.",
+    "polecenie": "Wykaż, wykonując obliczenia i odwołując się do odpowiednich zasad zachowania,\nże zderzenie kulek było doskonale sprężyste.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "v_{2} = 4v/3; E_{1} = E_{2} = mv^{2}; zderzenie doskonale sprężyste.",
+    "odpowiedz": "Zderzenie kulek było doskonale sprężyste, ponieważ zachowany został pęd i energia układu\nkulek.",
+    "rozwiazanie": "Zderzenie jest doskonale sprężyste, jeżeli spełniona jest zasada zachowania pędu i zasada\nzachowania energii.\nZ zasady zachowania pędu należy obliczyć prędkość v_{2} uzyskaną przez drugą kulkę na skutek zderzenia: 2·m·v = 2·m·(1/3)v + m·v_{2}, skąd v_{2} = (4/3)v.\nTeraz należy sprawdzić, czy spełniona jest zasada zachowania energii, obliczając energię początkową E_{1} i końcową E_{2} układu kulek:\nE_{1} = (2·m·v^{2})/2 = m·v^{2}\nE_{2} = (2·m·((1/3)v)^{2})/2 + (m·((4/3)v)^{2})/2 = (1/9)m·v^{2} + (8/9)m·v^{2} = m·v^{2}.\nZasada zachowania energii jest spełniona, E_{1} = E_{2}.",
+    "wskazowka": "Z zasady zachowania pędu wyznacz prędkość drugiej kulki, a następnie porównaj energie kinetyczne.",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: „ 1 uderzająca zmniejsza na skutek zderzenia swoją prędkość do v ,” → „ uderzająca zmniejsza na skutek zderzenia swoją prędkość do (1/3)v, ale nadal porusza się w tę”.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z39.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M4",
+    "wymagania": "II.13, II.14",
+    "typ": "otwarte",
+    "wstep": "Na poziomym torze ustawiono model pojazdu z silnikiem rakietowym (patrz rysunek). Masa\ncałkowita pojazdu razem z rakietą wynosi M. Podczas pracy silnik rakietowy wyrzuca gazy\nspalinowe z prędkością o wartości v. Na początku pracy silnik wyrzuca k kilogramów spalin\nna sekundę. Zakładamy, że na początku ruchu pojazdu można zaniedbać siły oporu ruchu.",
+    "polecenie": "Udowodnij, że przyspieszenie pojazdu na początku ruchu można zapisać za pomocą\nwzoru:\na = (k·v)/M\ngdzie: M – masa pojazdu razem z rakietą, v – wartość prędkości wylotowej spalin, k – masa\nspalin wyrzucanych przez silnik rakietowy w jednostce czasu.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "F = kv, F = Ma, a = kv/M.",
+    "odpowiedz": "a = (k·v)/M",
+    "rozwiazanie": "Z II zasady dynamiki wynika, że wartość siły napędzającej wózek można obliczyć ze wzoru:\nF = M ⋅ a.\nNapęd wózka stanowi silnik rakietowy, którego siła odrzutu: F = Δp/t.\nOtrzymujemy więc: M·a = Δp/t (*)\nZmiana pędu wózka: Δp = Δm·v.\nZmiana masy w czasie: Δm/t = k.\nWstawiając to do równania (*) otrzymujemy: M·a = k·v.\nPrzekształcając ostatnie równanie, otrzymujemy wzór: a = (k·v)/M.",
+    "wskazowka": "Powiąż siłę odrzutu ze zmianą pędu w jednostce czasu.",
+    "rysunki": [
+      "z39_1.png"
+    ],
+    "poprawki": [
+      "polecenie: „k ⋅ v a = M” → „a = (k·v)/M”.",
+      "odpowiedz: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z39.2",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.13",
+    "typ": "zamknięte",
+    "wstep": "Na poziomym torze ustawiono model pojazdu z silnikiem rakietowym (patrz rysunek). Masa\ncałkowita pojazdu razem z rakietą wynosi M. Podczas pracy silnik rakietowy wyrzuca gazy\nspalinowe z prędkością o wartości v. Na początku pracy silnik wyrzuca k kilogramów spalin\nna sekundę. Zakładamy, że na początku ruchu pojazdu można zaniedbać siły oporu ruchu.",
+    "polecenie": "Zakładamy, że przez pierwszych kilka sekund wartość siły napędzającej pojazd pozostaje stała.\nZaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nPrzez pierwszych kilka sekund ruchu pojazd porusza się ruchem",
+    "warianty": [
+      [
+        "1",
+        "jednostajnie przyspieszonym,"
+      ],
+      [
+        "2",
+        "niejednostajnie przyspieszonym,"
+      ],
+      [
+        "A",
+        "ponieważ | porusza się zgodnie z II zasadą dynamiki pod wpływem siły napędzającej."
+      ],
+      [
+        "B",
+        "ponieważ | wartość siły napędzającej jest stała, a maleje masa całkowita pojazdu."
+      ],
+      [
+        "C",
+        "ponieważ | zgodnie z przyjętym modelem można zaniedbać siły oporu ruchu, a masa pojazdu jest stała."
+      ]
+    ],
+    "poprawna": [
+      "2",
+      "B"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "2. B",
+    "rozwiazanie": "Przyspieszenie ciała poruszającego się pod wpływem siły wypadkowej: a = F/M.\nW sytuacji przedstawionej w treści zadania wartość siły pozostaje stała, a maleje masa\nporuszającego się pojazdu. Tak więc wartość przyspieszenia rośnie. Ruch, w którym wartość\nprzyspieszenia rośnie, nazywamy niejednostajnie przyspieszonym.",
+    "wskazowka": "Rozważ zmianę przyspieszenia przy stałej sile i zmniejszającej się masie.",
+    "rysunki": [
+      "z39_1.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: „F Przyspieszenie ciała poruszającego się pod wpływem siły wypadko” → „Przyspieszenie ciała poruszającego się pod wpływem siły wypadkowej: a = F/M.”.",
+      "warianty: zachowano łącznik tabeli w oddzielnej komórce uzasadnienia (separator „ | ”)."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z40.1",
+    "decyzja": "włączyć",
+    "dzial": "bryla",
+    "temat": "B1",
+    "wymagania": "III.1, III.3, I.7",
+    "typ": "zamknięte",
+    "wstep": "Uczniowie pod opieką nauczyciela zbudowali „działo magnetyczne” rozpędzające gwóźdź\nza pomocą pola magnetycznego. Pole to wytwarzano w wyniku krótkotrwałego przepływu\nprądu przez zwojnicę. Chcąc wyznaczyć wartość prędkości, jaką uzyskuje poziomo\nporuszający się gwóźdź, postanowili strzelić nim z bardzo małej odległości w środek\naluminiowej puszki po napoju, w ¼ objętości wypełnionej piaskiem (rysunek).\nWbicie gwoździa w puszkę powodowało jej przesunięcie po podłożu.",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nAby wykonany pomiar prędkości pocisku był możliwy i obarczony jak najmniejszym błędem,\nuczniowie powinni ustawić wylot działa na poziomie oznaczonym na rysunku cyfrą",
+    "warianty": [
+      [
+        "A",
+        "1."
+      ],
+      [
+        "B",
+        "2."
+      ],
+      [
+        "C",
+        "3."
+      ],
+      [
+        "D",
+        "4."
+      ]
+    ],
+    "poprawna": [
+      "D"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "D",
+    "rozwiazanie": "Ponieważ gęstość samej puszki zawierającej w sobie powietrze jest dużo mniejsza od gęstości\npiasku, można stwierdzić, że środek masy puszki z piaskiem znajduje się w przybliżeniu\nw połowie wysokości piasku w puszce, czyli na poziomie opisanym jako poziom 4. Uderzenie\ngwoździa na poziomach 1, 2 i 3 spowoduje oprócz ewentualnego przesunięcia puszki również\njej obrót (prawa strona puszki może się unieść) i w konsekwencji częściową stratę energii\nruchu postępowego gwoździa na energię ruchu obrotowego puszki, która w całkowitym\nbilansie energii nie spowoduje przesunięcia puszki.\nW sytuacji, gdy gwóźdź uderzy w puszkę na poziomie środka masy puszki z piaskiem nie\ndojdzie do jej obrotu.",
+    "wskazowka": "Rozważ, przy jakim położeniu linii działania siły moment względem środka masy będzie najmniejszy.",
+    "rysunki": [
+      "z40_1.png"
+    ],
+    "poprawki": [
+      "wstep: „ 1 2 3 4 Widok z boku Widok z góry” → „”."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z40.2",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M4",
+    "wymagania": "II.15, II.16, II.17, II.20",
+    "typ": "otwarte",
+    "wstep": "Uczniowie pod opieką nauczyciela zbudowali „działo magnetyczne” rozpędzające gwóźdź\nza pomocą pola magnetycznego. Pole to wytwarzano w wyniku krótkotrwałego przepływu\nprądu przez zwojnicę. Chcąc wyznaczyć wartość prędkości, jaką uzyskuje poziomo\nporuszający się gwóźdź, postanowili strzelić nim z bardzo małej odległości w środek\naluminiowej puszki po napoju, w ¼ objętości wypełnionej piaskiem (rysunek).\nWbicie gwoździa w puszkę powodowało jej przesunięcie po podłożu.",
+    "polecenie": "Wykaż, że prędkość gwoździa można obliczyć, korzystając z równania:\nv_{0} = ((M + m)/m)·√(2·g·µ·s),\ngdzie: M – masa puszki z piaskiem, m – masa gwoździa, g – przyspieszenie ziemskie,\nµ – współczynnik tarcia puszki o podłoże, s – droga przebyta przez puszkę.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Zachowanie pędu; energia kinetyczna po zderzeniu równa wartości pracy tarcia; wykazanie podanej zależności.",
+    "odpowiedz": "Ponieważ gwóźdź wbija się w puszkę (zderzenie jest niesprężyste), w zderzeniu tym\nspełniona jest jedynie zasada zachowania pędu, zatem pęd gwoździa przed zderzeniem jest\nrówny pędowi puszki i gwoździa po zderzeniu, czyli: m·v_{0} = u·(M + m), skąd można wyznaczyć prędkość puszki z wbitym gwoździem: u = (m·v_{0})/(M + m).\nEnergię kinetyczną puszki z wbitym gwoździem można przedstawić w postaci: E_{k} = ((M + m)·u^{2})/2, skąd po wstawieniu równania: u = (m·v_{0})/(M + m) i dokonaniu przekształceń otrzymamy: E_{k} = (m^{2}·v_{0}^{2})/(2·(M + m)).\nNa poruszającą się po podłożu puszkę działa siła tarcia T = µ·m·g, która wykonuje pracę na drodze s, powodując zmniejszenie prędkości, a zatem również energii kinetycznej puszki aż do 0. Wartość pracy siły tarcia możemy przedstawić jako: W = µ·m·g·s.\nPorównując pracę siły tarcia z energią kinetyczną, możemy wyznaczyć prędkość gwoździa: v_{0} = ((M + m)/m)·√(2·g·µ·s).",
+    "rozwiazanie": "Ponieważ gwóźdź wbija się w puszkę (zderzenie jest niesprężyste), w zderzeniu tym\nspełniona jest jedynie zasada zachowania pędu, zatem pęd gwoździa przed zderzeniem jest\nrówny pędowi puszki i gwoździa po zderzeniu, czyli: m·v_{0} = u·(M + m), skąd można wyznaczyć prędkość puszki z wbitym gwoździem: u = (m·v_{0})/(M + m).\nEnergię kinetyczną puszki z wbitym gwoździem można przedstawić w postaci: E_{k} = ((M + m)·u^{2})/2, skąd po wstawieniu równania: u = (m·v_{0})/(M + m) i dokonaniu przekształceń otrzymamy: E_{k} = (m^{2}·v_{0}^{2})/(2·(M + m)).\nNa poruszającą się po podłożu puszkę działa siła tarcia T = µ·m·g, która wykonuje pracę na drodze s, powodując zmniejszenie prędkości, a zatem również energii kinetycznej puszki aż do 0. Wartość pracy siły tarcia możemy przedstawić jako: W = µ·m·g·s.\nPorównując pracę siły tarcia z energią kinetyczną, możemy wyznaczyć prędkość gwoździa: v_{0} = ((M + m)/m)·√(2·g·µ·s).",
+    "wskazowka": "Zastosuj zasadę zachowania pędu do zderzenia i bilans pracy tarcia do późniejszego ruchu.",
+    "rysunki": [
+      "z40_1.png"
+    ],
+    "poprawki": [
+      "wstep: „ 1 2 3 4 Widok z boku Widok z góry” → „”.",
+      "polecenie: „M +m = 2⋅g⋅µ⋅s , v0 m” → „v_{0} = ((M + m)/m)·√(2·g·µ·s),”.",
+      "odpowiedz: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: w odpowiedzi i rozwiązaniu w sile oraz pracy tarcia użyto m zamiast M + m. Podany wynik końcowy jest poprawny, lecz nie wynika z tak zapisanego bilansu."
+  },
+  {
+    "id": "z41.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M4",
+    "wymagania": "II.15, II.16, II.20, VI.3",
+    "typ": "zamknięte",
+    "wstep": "Metalowa kula o masie 2 kg spadła swobodnie z pewnej wysokości i uderzyła w podłoże z prędkością 5 m/s. Tuż po odbiciu od podłoża kula porusza się z prędkością o wartości 3 m/s.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nW opisanej sytuacji w układzie kula–podłoże spełniona jest (są) zasada (zasady) zachowania",
+    "warianty": [
+      [
+        "1",
+        "jedynie pędu,"
+      ],
+      [
+        "2",
+        "jedynie energii,"
+      ],
+      [
+        "3",
+        "pędu i energii,"
+      ],
+      [
+        "A",
+        "ponieważ | część pędu i energii zostaje przekazana podłożu."
+      ],
+      [
+        "B",
+        "ponieważ | energia kinetyczna kuli uległa zmianie."
+      ],
+      [
+        "C",
+        "ponieważ | pęd kuli uległ zmianie."
+      ]
+    ],
+    "poprawna": [
+      "3",
+      "A"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "3. A",
+    "rozwiazanie": "W każdym zderzeniu (w opisanej sytuacji kuli z podłożem) spełniona jest zasada zachowania\npędu. Energia kinetyczna kuli po zderzeniu jest mniejsza niż przed zderzeniem, zatem część\ntej energii musiała zostać przekazana podłożu. Zarówno część pędu i energii kuli została\nprzekazana podłożu. Zatem w układzie kula–podłoże spełniona jest zarówno zasada\nzachowania pędu, jak i zasada zachowania energii.",
+    "wskazowka": "Rozważ cały układ kula–podłoże, a nie samą kulę.",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "warianty: zachowano łącznik tabeli w oddzielnej komórce uzasadnienia (separator „ | ”)."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z42.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M4",
+    "wymagania": "II.13, II.15, II.20, I.7",
+    "typ": "P-F",
+    "wstep": "Z plastikowej butelki po napoju uczniowie zbudowali\n„rakietę wodną”. W korku butelki zamocowali dyszę,\na do bocznej powierzchni butelki przykleili stateczniki.\nDo rakiety zamocowali również spadochron, który\notwierał się podczas rozpoczęcia opadania rakiety\n(rysunek). Po nalaniu do rakiety pewnej ilości wody\ni wtłoczeniu do niej sprężonego powietrza zwolnili\nbutelkę, która wzniosła się na pewną wysokość.\nLot rakiety sfilmowali z pewnej odległości, podczas\npionowego wznoszenia oraz opadania i na podstawie analizy zarejestrowanego filmu\nnaszkicowali przedstawiony poniżej wykres zależności wysokości rakiety od czasu trwania jej\nlotu.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Wznoszenie się rakiety wyjaśniamy, odwołując się do zasady zachowania pędu."
+      ],
+      [
+        "2",
+        "Podczas opadania rakiety na spadochronie jej energia potencjalna malała, powodując wzrost energii kinetycznej rakiety."
+      ],
+      [
+        "3",
+        "Wysokość, na jaką wzniesie się rakieta, jest uzależniona od ilości wody nalanej do butelki."
+      ]
+    ],
+    "poprawna": [
+      "P",
+      "F",
+      "P"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. P\n2. F\n3. P",
+    "rozwiazanie": "1. Strumień wody wyrzucany jest do dołu z pewną prędkością, zatem musi na niego działać\nsiła. Zgodnie z III zasadą dynamiki na butelkę z wodą działać będzie siła o takiej samej\nwartości, tym samym kierunku, lecz przeciwnie zwrócona. Butelka z wodą stanowi układ\nodosobniony, w którym jest spełniona zasada zachowania pędu.\n2. Na podstawie wykresu można stwierdzić (pomijając nieliniowy fragment wykresu),\nże w czasie opadania wysokość jest liniową funkcją czasu, z czego wynika, że rakieta\nna spadochronie opadała ruchem jednostajnym. Zatem w czasie opadania energia kinetyczna\nrakiety była stała, natomiast energia potencjalna ciężkości malała, gdyż wysokość, na jakiej\nznajdowała się rakieta, była coraz mniejsza. Pierwsza część stwierdzenia (dotycząca zmiany\nenergii potencjalnej) jest prawdziwa, natomiast druga (dotycząca zmiany energii kinetycznej)\njest fałszywa.\n3. Nalanie do butelki małej ilości wody spowoduje, że woda zostanie wyrzucona z butelki\nw bardzo krótkim czasie i rakieta nie wzniesie się na dużą wysokość. Nalanie z kolei zbyt\ndużej ilości wody spowoduje, że w butelce zawarta będzie mała ilość sprężonego powietrza,\nktóre wypchnie z butelki jedynie część wody, zatem butelka również nie wzniesie się na dużą\nwysokość.",
+    "wskazowka": "Zinterpretuj odrzut wody oraz nachylenie wykresu wysokości w czasie opadania.",
+    "rysunki": [
+      "z42_1.png",
+      "z42_1_2.png"
+    ],
+    "poprawki": [
+      "warianty: przepisano wiersze tabeli P/F jako numer i treść."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: układ butelka–woda nie jest ściśle odosobniony (działają siły zewnętrzne, w tym ciężar); zasada zachowania pędu w fazie odrzutu wymaga przybliżenia lub uwzględnienia impulsu sił zewnętrznych. Klucz P, F, P zachowano."
+  },
+  {
+    "id": "z43.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M4",
+    "wymagania": "II.15, II.16",
+    "typ": "zamknięte",
+    "wstep": "Kulka, poruszając się po gładkiej powierzchni stołu z prędkością o wartości 5 m/s, uderza w kulkę o takiej samej masie poruszającą się w tę samą stronę z prędkością 1 m/s.",
+    "polecenie": "Zaznacz właściwą odpowiedź oraz jej poprawne uzasadnienie.\nCzy jest możliwe, że kulki po zderzeniu doskonale sprężystym będą poruszać się\nz prędkościami o wartościach 4 m/s i 2 m/s w tę stronę, co poprzednio?",
+    "warianty": [
+      [
+        "1",
+        "Tak,"
+      ],
+      [
+        "2",
+        "Nie,"
+      ],
+      [
+        "A",
+        "ponieważ przy takich wartościach prędkości | jest spełniona zasada zachowania pędu."
+      ],
+      [
+        "B",
+        "ponieważ przy takich wartościach prędkości | nie jest spełniona zasada zachowania pędu."
+      ],
+      [
+        "C",
+        "ponieważ przy takich wartościach prędkości | jest spełniona zasada zachowania energii."
+      ],
+      [
+        "D",
+        "ponieważ przy takich wartościach prędkości | nie jest spełniona zasada zachowania energii."
+      ]
+    ],
+    "poprawna": [
+      "2",
+      "D"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "2. D",
+    "rozwiazanie": "Należy sprawdzić, czy w opisanej sytuacji spełniona jest zasada zachowania pędu i zasada\nzachowania energii. Do odpowiednich wzorów wystarczy wstawić wartości prędkości przed\ni po zderzeniu.\nm ⋅ 5 + m ⋅1 = m ⋅ 4 + m ⋅ 2 (Zasada zachowania pędu jest spełniona).\n(m·5^{2})/2 + (m·1^{2})/2 ≠ (m·4^{2})/2 + (m·2^{2})/2 (Zasada zachowania energii nie jest spełniona).",
+    "wskazowka": "Sprawdź obie zasady zachowania dla podanych prędkości.",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "polecenie: „ m m z prędkościami o wartościach 4 i 2 w tę stronę, co poprzedni” → „ z prędkościami o wartościach 4 m/s i 2 m/s w tę stronę, co poprzednio?”.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rysunki: usunięto omyłkowo przypisane grafiki rakiety z s. 45 (zadanie 42).",
+      "warianty: zachowano łącznik tabeli w oddzielnej komórce uzasadnienia (separator „ | ”)."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z44.1",
+    "decyzja": "pominąć",
+    "dzial": "mechanika",
+    "temat": "M4",
+    "wymagania": "II.15, II.16",
+    "typ": "otwarte",
+    "wstep": "W laboratorium balistycznym testowano karabin strzelający pociskami o masie m_{p} = 0,04 kg,\nktórych prędkość przy wylocie z lufy ma wartość v_{p} = [wartość nieczytelna]. Wahadło balistyczne\nto worek wypełniony materiałem, w którym grzęźnie pocisk. Masa wahadła jest równa m_{w} = 4 kg\ni jest ono zawieszone tak, że może obracać się wokół osi, do której zamocowana\njest nić. W wahadło uderza pocisk karabinowy i grzęźnie w nim. Przyjmij, że zderzenie jest\nidealnie niesprężyste.",
+    "polecenie": "Wykaż, że początkowa wartość prędkości wahadła z wbitym pociskiem jest równa\n9,9 m/s.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Zastosowanie zasady zachowania pędu; wynik 9,9 m/s.",
+    "odpowiedz": "Pocisk grzęznący w worku wahadła balistycznego ulega zderzeniu niesprężystemu. Podczas\ntego zderzenia spełniona jest zasada zachowania pędu, ale nie jest spełniona zasada\nzachowania energii mechanicznej. Część energii kinetycznej pocisku ulega w trakcie\nzderzenia zamianie w inne formy energii, np. w energię wewnętrzną (ciepło), pracę.\nDlatego wartość prędkości wahadła z wbitym pociskiem obliczysz, stosując zasadę\nzachowania pędu.\nUkład tworzą dwa ciała: pocisk i wahadło. Pęd układu przed zderzeniem jest równy:\np_{p} = m_{p}·v_{p}.\nPęd układu po zderzeniu jest równy: p_{k} = (m_{p} + m_{w})·v.\nZgodnie z zasadą zachowania pędu p_{p} = p_{k}, czyli: m_{p}·v_{p} = (m_{p} + m_{w})·v,\nzatem: v = (m_{p}·v_{p})/(m_{w} + m_{p}) = 9,9 m/s.",
+    "rozwiazanie": "Pocisk grzęznący w worku wahadła balistycznego ulega zderzeniu niesprężystemu. Podczas\ntego zderzenia spełniona jest zasada zachowania pędu, ale nie jest spełniona zasada\nzachowania energii mechanicznej. Część energii kinetycznej pocisku ulega w trakcie\nzderzenia zamianie w inne formy energii, np. w energię wewnętrzną (ciepło), pracę.\nDlatego wartość prędkości wahadła z wbitym pociskiem obliczysz, stosując zasadę\nzachowania pędu.\nUkład tworzą dwa ciała: pocisk i wahadło. Pęd układu przed zderzeniem jest równy:\np_{p} = m_{p}·v_{p}.\nPęd układu po zderzeniu jest równy: p_{k} = (m_{p} + m_{w})·v.\nZgodnie z zasadą zachowania pędu p_{p} = p_{k}, czyli: m_{p}·v_{p} = (m_{p} + m_{w})·v,\nzatem: v = (m_{p}·v_{p})/(m_{w} + m_{p}) = 9,9 m/s.",
+    "wskazowka": "",
+    "rysunki": [
+      "z44_1.png"
+    ],
+    "poprawki": [
+      "wstep: Brak widocznych symboli na s. 46; odtworzono dane z obliczeń s. 234–236; v_{p} = 1000 m/s to rekonstrukcja niepewna z wyniku 9,9 m/s.",
+      "polecenie: Odtworzono wynik z klucza s. 365.",
+      "odpowiedz: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "wstep: nie wstawiono domniemanej prędkości jako wartości źródłowej; pozostawiono informację o nieczytelności."
+    ],
+    "uwagi": "Pominięto: w PDF s. 46 nie renderują się wartości mas i prędkości. Masa została odtworzona z rozwiązania; prędkość 1000 m/s jest wnioskiem z zaokrąglonego wyniku, nie odczytem."
+  },
+  {
+    "id": "z44.2",
+    "decyzja": "pominąć",
+    "dzial": "mechanika",
+    "temat": "M3",
+    "wymagania": "II.9, II.10, II.15, II.16, II.20",
+    "typ": "otwarte",
+    "wstep": "W laboratorium balistycznym testowano karabin strzelający pociskami o masie m_{p} = 0,04 kg,\nktórych prędkość przy wylocie z lufy ma wartość v_{p} = [wartość nieczytelna]. Wahadło balistyczne\nto worek wypełniony materiałem, w którym grzęźnie pocisk. Masa wahadła jest równa m_{w} = 4 kg\ni jest ono zawieszone tak, że może obracać się wokół osi, do której zamocowana\njest nić. W wahadło uderza pocisk karabinowy i grzęźnie w nim. Przyjmij, że zderzenie jest\nidealnie niesprężyste.",
+    "polecenie": "Wahadło zawieszone jest na lince o długości l = 1 m.\nOblicz minimalną wartość prędkości pocisku, dla której worek z wbitym weń pociskiem\nzatoczy okrąg. Pomiń opory ruchu.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "v_{p min}",
+        "wartosc": 714.18,
+        "jednostka": "m/s",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "v_{p min} = 714,18 m/s",
+    "rozwiazanie": "Opisane w zadaniu zdarzenie możemy podzielić na 2 etapy. W pierwszym pocisk i wahadło\nulegają niesprężystemu zderzeniu, a w drugim wahadło z wbitym pociskiem wznosi się\nw polu grawitacyjnym Ziemi.\nAby został spełniony warunek opisany w zadaniu (zatoczenie okręgu przez worek),\nnić wahadła cały czas musi być naprężona. W granicznym przypadku – w najwyższym\npunkcie toru – prędkość wahadła musi być co najmniej taka, by naprężenie nici F_{N} = 0 N (czyli nić wyprostowana, lecz nie napięta).\nW inercjalnym układzie odniesienia rolę siły dośrodkowej pełni wypadkowa siły ciężkości i naprężenia nici.\nF_{d} = F_{g} + F_{N} ⇒ F_{N} = F_{d} − F_{g}\nF_{N} = m·v_{G}^{2}/l − m·g, gdzie v_{G} to prędkość w najwyższym punkcie toru.\nNajmniejszą wartość prędkości, jaką musi mieć wahadło w najwyższym punkcie toru należy obliczyć z warunku: F_{N} = 0 N.\nm·v_{G}^{2}/l − m·g = 0 ⇒ m·v_{G}^{2}/l = m·g ⇒ v_{G}^{2} = m·g·l/m\nZ tego wynika, że wartość prędkość wahadła w najwyższym punkcie musi być co najmniej równa: v_{G} = √(g·l).\nZapisz zasadę zachowania energii dla wahadła:\n(1) ((m_{p}+m_{w})·v^{2})/2 = (m_{p}+m_{w})·g·2l + ((m_{p}+m_{w})·v_{G}^{2})/2,\noraz zasadę zachowania pędu:\n(2) m_{p}·v_{p min} = (m_{p}+m_{w})·v.\nRozwiąż ten układ równań i oblicz wartość minimalnej prędkości pocisku, która spowoduje, że worek zatoczy okrąg.\nE_{C2} = (m_{p}+m_{w})·g2l + ((m_{p}+m_{w})v_{G}^{2})/2\nE_{C1} = ((m_{p}+m_{w})v^{2})/2\nPo uproszczeniu równania (1) otrzymasz:\n(3) v^{2}/2 = g·2l + v_{G}^{2}/2.\nSkorzystaj ze związku: v_{G} = √(g·l) i wstaw go do wzoru (3):\nv^{2} = 4·g·l + (√(g·l))^{2} ⇒ v^{2} = 4·g·l + g·l ⇒ v = √(5·g·l).\nObliczoną wartość prędkości wstaw do wzoru (2) i oblicz wartość v_{p min}:\nm_{p}·v_{p min} = (m_{p}+m_{w})·√(5·g·l)\nv_{p min} = ((m_{p}+m_{w})·√(5·g·l))/m_{p}\nv_{p min} = ((0,04+4)·√(5·10·1))/0,04 = 28,567/0,04 = 714,18 [(kg·√(m/s^{2}·m))/kg = √(m^{2}/s^{2}) = m/s]",
+    "wskazowka": "",
+    "rysunki": [
+      "z44_1.png",
+      "z44_2_2.png",
+      "z44_2_3.png",
+      "z44_2_4.png"
+    ],
+    "poprawki": [
+      "wstep: Brak widocznych symboli na s. 46; odtworzono dane z obliczeń s. 234–236; v_{p} = 1000 m/s to rekonstrukcja niepewna z wyniku 9,9 m/s.",
+      "polecenie: „o długości .” → „o długości l = 1 m.”.",
+      "odpowiedz: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "wstep: nie wstawiono domniemanej prędkości jako wartości źródłowej; pozostawiono informację o nieczytelności."
+    ],
+    "uwagi": "Pominięto: w PDF s. 46 brak czytelnych wartości i symboli. Dane w treści odtworzono z rozwiązania (s. 234–235), nie są dosłownym odczytem."
+  },
+  {
+    "id": "z44.3",
+    "decyzja": "pominąć",
+    "dzial": "mechanika",
+    "temat": "M3",
+    "wymagania": "II.9, II.10, II.13",
+    "typ": "otwarte",
+    "wstep": "W laboratorium balistycznym testowano karabin strzelający pociskami o masie m_{p} = 0,04 kg,\nktórych prędkość przy wylocie z lufy ma wartość v_{p} = [wartość nieczytelna]. Wahadło balistyczne\nto worek wypełniony materiałem, w którym grzęźnie pocisk. Masa wahadła jest równa m_{w} = 4 kg\ni jest ono zawieszone tak, że może obracać się wokół osi, do której zamocowana\njest nić. W wahadło uderza pocisk karabinowy i grzęźnie w nim. Przyjmij, że zderzenie jest\nidealnie niesprężyste.",
+    "polecenie": "Podczas testu pocisk po uderzeniu w worek ugrzązł w nim, a worek z pociskiem został\nwprawiony w ruch po okręgu. Przyjmij, że prędkość wahadła w najwyższym punkcie toru\nma wartość 7,6 m/s.\nOblicz wartość siły naprężającej linę w najwyższym punkcie toru ruchu.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "F_{N}",
+        "wartosc": 193.0,
+        "jednostka": "N",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "F_{N} ≈ 193 N",
+    "rozwiazanie": "Skoro worek porusza się ruchem po okręgu, to musi na niego działać siła dośrodkowa.\nW przypadku wahadła rolę siły dośrodkowej spełnia wypadkowa siły ciężkości →{F_{C}} i naprężenia linki na której wahadło jest zawieszone →{F_{N}}.\nF_{d} = F_{g} + F_{N} ⇒ F_{N} = F_{d} − F_{g}\nF_{N} = m·v^{2}/l − m·g\nF_{N} = 4,04·7,6^{2}/1 − 4,04·10 ≈ 193 N",
+    "wskazowka": "",
+    "rysunki": [
+      "z44_1.png",
+      "z44_3_2.png"
+    ],
+    "poprawki": [
+      "wstep: Brak widocznych symboli na s. 46; odtworzono dane z obliczeń s. 234–236; v_{p} = 1000 m/s to rekonstrukcja niepewna z wyniku 9,9 m/s.",
+      "polecenie: „ma wartość .” → „ma wartość 7,6 m/s.”.",
+      "odpowiedz: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "wstep: nie wstawiono domniemanej prędkości jako wartości źródłowej; pozostawiono informację o nieczytelności."
+    ],
+    "uwagi": "Pominięto: w PDF s. 46 brak czytelnych wartości i symboli. Dane w treści odtworzono z rozwiązania (s. 236), nie są dosłownym odczytem."
+  },
+  {
+    "id": "z45.1",
+    "decyzja": "włączyć",
+    "dzial": "grawitacja",
+    "temat": "G2",
+    "wymagania": "IV.6, III.6, III.7, II.20",
+    "typ": "otwarte",
+    "wstep": "Wokół Ziemi po orbicie eliptycznej krążą dwa identyczne sztuczne satelity oznaczone 1 i 2.\nW pewnej chwili oba satelity znajdują się względem Ziemi tak, jak pokazano na rysunku.\nPrzyjmij, że układ Ziemia–satelity jest izolowany od działania sił zewnętrznych.",
+    "polecenie": "Oblicz, ile wynosi stosunek energii kinetycznych satelitów w punktach 1 i 2.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "E_{k1}/E_{k2}",
+        "wartosc": 25.0,
+        "jednostka": "",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "E_{k1}/E_{k2} = 25",
+    "rozwiazanie": "Zasada zachowania momentu pędu dla satelitów w punktach 1 i 2 może być zapisana\nw postaci: r_{1}·m·v_{1} = r_{2}·m·v_{2} (w tych punktach wektory promieni i prędkości są do siebie prostopadłe).\nZwiązek ten można również uzyskać korzystając z II prawa Keplera.\nPo podstawieniu danych liczbowych i uwzględnieniu, że masy satelitów są jednakowe, uzyskamy związek: v_{1}/v_{2} = r_{2}/r_{1} = 5.\nStosunek energii kinetycznych można więc obliczyć z poniższej zależności:\nE_{k1}/E_{k2} = ((m·v_{1}^{2})/2)/((m·v_{2}^{2})/2) = (r_{1}/r_{2})^{2} = (5)^{2} = 25.",
+    "wskazowka": "Zastosuj zachowanie momentu pędu w apsydach orbity i porównaj energie kinetyczne.",
+    "rysunki": [
+      "z45_1.png"
+    ],
+    "poprawki": [
+      "odpowiedz: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: Zachowano odwrócony iloraz z PDF (s. 236), nie poprawiano błędu źródła."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: w ostatnim wzorze rozwiązania (s. 236) odwrócono iloraz promieni, zapisano (r_{1}/r_{2})^{2} zamiast (r_{2}/r_{1})^{2}. Wynik 25 jest poprawny."
+  },
+  {
+    "id": "z45.2",
+    "decyzja": "włączyć",
+    "dzial": "grawitacja",
+    "temat": "G2",
+    "wymagania": "IV.3, IV.6, IV.7",
+    "typ": "P-F",
+    "wstep": "Wokół Ziemi po orbicie eliptycznej krążą dwa identyczne sztuczne satelity oznaczone 1 i 2.\nW pewnej chwili oba satelity znajdują się względem Ziemi tak, jak pokazano na rysunku.\nPrzyjmij, że układ Ziemia–satelity jest izolowany od działania sił zewnętrznych.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Po upływie połowy okresu obiegu (od momentu przedstawionego na rysunku) oba satelity zamienią się miejscami."
+      ],
+      [
+        "2",
+        "Aby satelity krążyły tak jak na rysunku, ich masy muszą być jednakowe."
+      ],
+      [
+        "3",
+        "Całkowita energia mechaniczna każdego z satelitów krążącego wokół Ziemi ma wartość ujemną."
+      ],
+      [
+        "4",
+        "Oba satelity osiągną największą prędkość liniową, gdy znajdą się w położeniu oznaczonym cyfrą 2."
+      ]
+    ],
+    "poprawna": [
+      "P",
+      "F",
+      "P",
+      "F"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. P\n2. F\n3. P\n4. F",
+    "rozwiazanie": "1. Ruch każdego z satelitów odbywa się ze stałą prędkością polową (zgodnie z II prawem\nKeplera). Zatem promień wodzący każdego z satelitów w tym samym czasie zakreśli takie\nsame pola powierzchni (satelita przebędzie takie same części elipsy w tym samym czasie –\npołowie okresu).\n2. Rolę siły dośrodkowej pełni w tej sytuacji siła grawitacji.\nm·v^{2}/r = G·m·M_{Z}/r^{2}\nPonieważ po obu stronach wzoru występuje masa satelity, można ją uprościć, co wskazuje na to, że ruch satelity nie zależy od jego masy.\n3. Układ Ziemia–satelita można traktować jak układ zamknięty. Ponieważ oba obiekty są ze sobą związane, ich całkowita energia mechaniczna musi być ujemna. Energia ta wyraża się wzorem: E_{mech} = −G·m·M_{Z}/(2r).\n4. Analiza wzoru m·v^{2}/r = G·m·M_{Z}/r^{2} prowadzi do związku: m·v^{2} = G·m·M_{Z}/r.\nWynika z niego, że ze wzrostem odległości satelity od Ziemi maleje jego prędkość liniowa.",
+    "wskazowka": "Zastosuj II prawo Keplera i rozważ energię satelity na związanej orbicie.",
+    "rysunki": [
+      "z45_1.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "warianty: przepisano wiersze tabeli P/F jako numer i treść."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: w uzasadnieniu 2–4 użyto wzorów dla orbity kołowej do orbity eliptycznej. Energia całkowita wynosi −GMm/(2a), gdzie a jest wielką półosią, nie chwilową odległością r; prędkość opisuje równanie vis-viva. Odpowiedzi P, F, P, F są poprawne w przyjętym modelu."
+  },
+  {
+    "id": "z46.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.20, II.21",
+    "typ": "otwarte",
+    "wstep": "Karol strzelał z wiatrówki do drewnianego klocka zawieszonego na lince o długości 2 m\n(patrz rysunek). Do strzelania używał śrutu* o masie 0,5 g. Podczas wystrzału w wiatrówce\nwydziela się 15 J energii. Śrut w momencie opuszczania lufy posiada tylko połowę tej energii.\nPodczas lotu w powietrzu na drodze 10 m śrut traci 20% energii kinetycznej, którą miał\nw chwili opuszczenia lufy.\n* śrut – mały ołowiany pocisk o kształcie zbliżonym do kuli wystrzeliwany z lufy wiatrówki\nprzy pomocy sprężonego gazu.",
+    "polecenie": "Oblicz wartość prędkości śrutu w momencie uderzenia w drewniany klocek.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "v",
+        "wartosc": 155.0,
+        "jednostka": "m/s",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "Wartość prędkości śrutu w momencie dotarcia do klocka wynosi v = 155 m/s.",
+    "rozwiazanie": "W treści zadania zapisano, że energia kinetyczna śrutu w momencie opuszczania lufy jest\nrówna połowie energii wydzielonej w momencie wystrzału. Można to zapisać następująco:\nE_{k0} = (1/2)E_{pocz}.\nPodczas lotu śrut traci 0,2 swojej początkowej energii kinetycznej: E_{k} = 0,8 E_{k0}.\nCzyli energia kinetyczna śrutu w momencie dotarcia do klocka wynosi:\nE_{k} = 0,8((1/2)E_{pocz}) = 6 J.\nEnergię kinetyczną zapisujemy w postaci: E_{k} = (1/2)·m·v^{2}.\nZ powyższego równania można obliczyć wartość prędkości śrutu w momencie dotarcia do klocka:\nv = √(2·E_{k}/m) [√(J/kg) = √((kg·m^{2}/s^{2})/kg) = m/s]\nObliczenie wartości prędkości:\nv = √((2·6)/(0,5·10^{−3})) = 155 m/s.",
+    "wskazowka": "Uwzględnij obie straty energii i związek energii kinetycznej z prędkością.",
+    "rysunki": [
+      "z46_1.png"
+    ],
+    "poprawki": [
+      "wstep: „ drewniany klocek” → „”.",
+      "odpowiedz: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z46.2",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M4",
+    "wymagania": "II.15, II.16, II.20",
+    "typ": "otwarte",
+    "wstep": "Karol strzelał z wiatrówki do drewnianego klocka zawieszonego na lince o długości 2 m\n(patrz rysunek). Do strzelania używał śrutu* o masie 0,5 g. Podczas wystrzału w wiatrówce\nwydziela się 15 J energii. Śrut w momencie opuszczania lufy posiada tylko połowę tej energii.\nPodczas lotu w powietrzu na drodze 10 m śrut traci 20% energii kinetycznej, którą miał\nw chwili opuszczenia lufy.\n* śrut – mały ołowiany pocisk o kształcie zbliżonym do kuli wystrzeliwany z lufy wiatrówki\nprzy pomocy sprężonego gazu.",
+    "polecenie": "Podczas innego strzału śrut dotarł do klocka z prędkością\no wartości 100 m/s. Po zderzeniu z klockiem śrut pozostaje\nw drewnie, a klocek podnosi się na wysokość 5 cm (patrz rysunek).\nZakładamy, że masa śrutu jest dużo mniejsza od masy klocka.\nOblicz, jaka część energii kinetycznej śrutu uległa rozproszeniu\npodczas zderzenia z klockiem.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "k",
+        "wartosc": 0.99,
+        "jednostka": "",
+        "tolerancja": 0.01
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "k = (E_{k} − E_{p})/E_{k} = 0,99",
+    "rozwiazanie": "Aby rozwiązać to zadanie, należy porównać energię kinetyczną pocisku tuż przed uderzeniem\nw klocek z energią potencjalną klocka na wysokości h ponad położeniem początkowym.\nZasada zachowania energii mechanicznej dla ruchu klocka od zatrzymania się w nim pocisku\ndo wzniesienia się na maksymalną wysokość:\n(1/2)M·v_{x}^{2} = M·g·h,\ngdzie: M – masa klocka, v_{x} – wartość prędkości klocka po wbiciu się w niego pocisku, h – wysokość, na jaką wzniesie się klocek.\nPodczas zderzenia śrutu z klockiem spełniona jest zasada zachowania pędu:\nm·v = M·v_{x},\ngdzie: m – masa śrutu, v – wartość prędkości śrutu w momencie zderzenia z klockiem.\nKorzystając z obu równań, można obliczyć masę klocka:\nM = m·v/√(2·g·h) [kg·(m/s)/√(m/s^{2}·m) = kg]\nObliczenie masy klocka:\nM = 0,5·10^{−3}·100/√(2·10·5·10^{−2}) = 0,05 kg.\nObliczenie, jaka część energii kinetycznej śrutu została rozproszona podczas zderzenia:\nk = (E_{k} − E_{p})/E_{k} = ((1/2)m·v^{2} − M·g·h)/((1/2)m·v^{2}).\nPo podstawieniu danych do wzoru otrzymamy:\nk = ((1/2)·0,5·10^{−3}·100^{2} − 0,05·10·5·10^{−2})/((1/2)·0,5·10^{−3}·100^{2}) = 0,99.",
+    "wskazowka": "Oddziel zderzenie niesprężyste od późniejszego wznoszenia klocka.",
+    "rysunki": [
+      "z46_1.png",
+      "z46_2_2.png"
+    ],
+    "poprawki": [
+      "wstep: „ drewniany klocek” → „”.",
+      "polecenie: „ m o wartości 100 . Po zderzeniu z klockiem śrut pozostaje s” → „ o wartości 100 m/s. Po zderzeniu z klockiem śrut pozostaje”.",
+      "polecenie: „ m podczas zderzenia” → „ podczas zderzenia”.",
+      "odpowiedz: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z47.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M4",
+    "wymagania": "II.15, I.7",
+    "typ": "otwarte",
+    "wstep": "Na poziomym stole ustawiono dwie identyczne równie pochyłe o masie M. Jedną z nich\nprzymocowano do stołu (równia 1) natomiast druga spoczywała na stole nieprzymocowana\n(równia 2). Dwa identyczne samochodziki, o masie 100 g każdy, rozpędzono na poziomym\nodcinku stołu tak, że po osiągnięciu przez każdy z nich prędkości v_{0} = 4 m/s zaczęły wjeżdżać\nna równie. Pierwszy wjeżdżał na równię 1, drugi na równię 2. Równia 2 zaczęła poruszać się\npodczas wjazdu na nią samochodu. Tarcie pomiędzy równią i stołem pomijamy.",
+    "polecenie": "Oblicz masę równi wiedząc, że samochodzik wjechał na równię 2 i zatrzymał się na niej.\nRównia poruszała się wraz z samochodzikiem z prędkością o wartości\nv = 0,5 m/s.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "M",
+        "wartosc": 700.0,
+        "jednostka": "g",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "M = 700 g",
+    "rozwiazanie": "Masę równi możemy obliczyć z zasady zachowania pędu.\nPęd samochodu tuż przed wjazdem na równię jest taki sam, jak pęd równi wraz ze stojącym\nna niej samochodem: m·v_{0} = (m + M)·v.\nZatem: M = (m·υ_{0})/υ − m [kg·(m/s)/(m/s) = kg],\nGdzie: m – to masa samochodu, M – masa równi, natomiast v_{1} i v to wartości prędkości odpowiednio samochodu i równi wraz samochodem.\nKorzystając z tych danych, można obliczyć M = 700 g.",
+    "wskazowka": "Zapisz pęd układu przed wjazdem i po zatrzymaniu samochodziku względem równi.",
+    "rysunki": [
+      "z47_1.png",
+      "z47_1_2.png"
+    ],
+    "poprawki": [
+      "wstep: „v0 = 4 ms” → „v_{0} = 4 m/s”.",
+      "wstep: „ Równia 1 przymocowana Równia 2 nie przymocowana do stołu do stoł” → „”.",
+      "polecenie: „v = 0,5 ms” → „v = 0,5 m/s”.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: w objaśnieniu oznaczeń w rozwiązaniu użyto v_{1} zamiast v_{0}; rachunek i wynik są poprawne."
+  },
+  {
+    "id": "z47.2",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.12, II.13, II.23",
+    "typ": "zamknięte",
+    "wstep": "Na poziomym stole ustawiono dwie identyczne równie pochyłe o masie M. Jedną z nich\nprzymocowano do stołu (równia 1) natomiast druga spoczywała na stole nieprzymocowana\n(równia 2). Dwa identyczne samochodziki, o masie 100 g każdy, rozpędzono na poziomym\nodcinku stołu tak, że po osiągnięciu przez każdy z nich prędkości v_{0} = 4 m/s zaczęły wjeżdżać\nna równie. Pierwszy wjeżdżał na równię 1, drugi na równię 2. Równia 2 zaczęła poruszać się\npodczas wjazdu na nią samochodu. Tarcie pomiędzy równią i stołem pomijamy.",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nSamochodzik, wjeżdżając na równię 1 o kącie nachylenia α, do chwili zatrzymania się\nporuszał się ruchem",
+    "warianty": [
+      [
+        "A",
+        "jednostajnie opóźnionym z opóźnieniem o wartości a = g·cos α."
+      ],
+      [
+        "B",
+        "jednostajnie opóźnionym z opóźnieniem o wartości a = g·sin α."
+      ],
+      [
+        "C",
+        "jednostajnie opóźnionym z opóźnieniem o wartości a = g/sin α."
+      ],
+      [
+        "D",
+        "jednostajnie opóźnionym z opóźnieniem o wartości a = g/cos α."
+      ]
+    ],
+    "poprawna": [
+      "B"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "B",
+    "rozwiazanie": "Podczas ruchu autka na równi działa na niego siła ciężkości. Siłę ciężkości rozkładamy\nna składowe, prostopadłą do płaszczyzny równi siłę nacisku oraz równoległą do płaszczyzny\nrówni. Składowa prostopadła do równi dociska do niej samochód, zgodnie z III zasadą\ndynamiki, równia działa na samochód siłą sprężystości, która jest równa, co do wartości sile\nnacisku, ale ma przeciwny zwrot. Wypadkową siłą powodującą ruch samochodu jest siła\nzsuwająca, będąca wypadkową siły sprężystości podłoża i siły ciężkości.\nF_{g} – siła ciężkości.\nF_{N} – siła nacisku samochodu na równię.\nF_{s} – siła zsuwająca.\nF_{1} – siła sprężystości podłoża.\nJeśli kąt nachylenia równi do poziomu oznaczymy przez α, to: F_{s} = F_{g}⋅ sin α.\nZ II zasady dynamiki Newtona wiemy, że: F_{s} = m ⋅ a.\nZ porównania zależności otrzymamy równanie: m ⋅ a = F_{g}⋅ sin α.\nNależy jeszcze uwzględnić, że: F_{g} = m ⋅ g.\nOstatecznie otrzymamy a = g⋅ sin α.",
+    "wskazowka": "Rozłóż ciężar na składowe równoległą i prostopadłą do równi.",
+    "rysunki": [
+      "z47_1.png",
+      "z47_1_2.png",
+      "z47_2_3.png"
+    ],
+    "poprawki": [
+      "wstep: „v0 = 4 ms” → „v_{0} = 4 m/s”.",
+      "wstep: „ Równia 1 przymocowana Równia 2 nie przymocowana do stołu do stoł” → „”.",
+      "warianty: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: odtworzono indeksy dolne oznaczeń sił."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z47.3",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M4",
+    "wymagania": "II.15, II.20, II.23",
+    "typ": "otwarte",
+    "wstep": "Na poziomym stole ustawiono dwie identyczne równie pochyłe o masie M. Jedną z nich\nprzymocowano do stołu (równia 1) natomiast druga spoczywała na stole nieprzymocowana\n(równia 2). Dwa identyczne samochodziki, o masie 100 g każdy, rozpędzono na poziomym\nodcinku stołu tak, że po osiągnięciu przez każdy z nich prędkości v_{0} = 4 m/s zaczęły wjeżdżać\nna równie. Pierwszy wjeżdżał na równię 1, drugi na równię 2. Równia 2 zaczęła poruszać się\npodczas wjazdu na nią samochodu. Tarcie pomiędzy równią i stołem pomijamy.",
+    "polecenie": "Oblicz stosunek wysokości, na jakie wjadą samochody na obu równiach, jeżeli masa\nrówni wynosi 0,7 kg.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "h_{1}/h_{2}",
+        "wartosc": 1.142857142857,
+        "jednostka": "",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "h_{1}/h_{2} = 8/7",
+    "rozwiazanie": "Najpierw obliczymy wysokość, na jaką wjedzie samochód na równi przymocowanej do stołu.\nWykorzystamy zasadę zachowania energii mechanicznej. W tym przypadku zasada ta ma\npostać:\n(m·υ_{0}^{2})/2 = mgh_{1} ⇒ h_{1} = υ_{0}^{2}/(2g) [(m^{2}/s^{2})/(m/s^{2}) = m]\nPo podstawieniu danych: h_{1} = 0,8 m.\nW przypadku równi, która zaczyna się poruszać wraz z samochodem, energia kinetyczna samochodu nie zamienia się całkowicie na jego energię potencjalną.\nMusimy w bilansie energii uwzględnić poruszającą się bez tarcia równię.\nZasada zachowania energii będzie miała w tym przypadku postać:\n(m·υ_{0}^{2})/2 = mgh_{2} + ((m + M)·υ_{1}^{2})/2\nh_{2} = (m·υ_{0}^{2} − (m+M)·υ_{1}^{2})/(2·m·g)\nPo podstawieniu danych uzyskujemy:\nh_{2} = (0,1·4^{2} − (0,1+0,7)·0,5^{2})/(2·0,1·10) = 0,7 [kg·(m/s)^{2}/(kg·m/s^{2}) = m^{2}/s^{2}·s^{2}/m = m]\nh_{2} = 0,7 m.\nWobec tego stosunek wysokości, na jakie wjadą samochody, wynosi:\nh_{1}/h_{2} = 8/7.",
+    "wskazowka": "Porównaj bilanse energii, uwzględniając ruch drugiej równi.",
+    "rysunki": [
+      "z47_1.png",
+      "z47_1_2.png"
+    ],
+    "poprawki": [
+      "wstep: „v0 = 4 ms” → „v_{0} = 4 m/s”.",
+      "wstep: „ Równia 1 przymocowana Równia 2 nie przymocowana do stołu do stoł” → „”.",
+      "odpowiedz: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z48.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.22, I.7",
+    "typ": "otwarte",
+    "wstep": "Pewien kolarz jechał trasą, której\nprzekrój poprzeczny przedstawiono\nna rysunku. Linią przerywaną\nzaznaczono tor środka masy układu\nkolarz–rower. Kolarz wystartował\nw punkcie A trasy. Masa kolarza\nwraz z rowerem wynosiła 80 kg.\nPodczas jazdy działała na niego siła oporu ruchu. Trener planujący jazdę oszacował, że praca\nsił oporu działających na kolarza podczas jazdy od punktu A do C trasy wynosi 4800 J.\nZałóżmy, że podczas jazdy wartość siły\noporu ruchu działająca na kolarza\nzmieniała się w sposób przedstawiony\nna wykresie. Aby dojechać od punktu A\ndo C trasy, kolarz wykonał pracę\nrównoważącą wpływ sił oporu na ruch.",
+    "polecenie": "Oblicz maksymalną wartość siły oporu ruchu działającej na kolarza jadącego\npo opisanej trasie.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "F_{op}",
+        "wartosc": 240.0,
+        "jednostka": "N",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "F_{op} = 240 N",
+    "rozwiazanie": "Można zauważyć, że praca jest liczbowo równa polu powierzchni pod wykresem zależności\nsiły od drogi: W = (1/2)F_{op}·40 m.\nWyznaczenie maksymalnej wartości siły oporu ruchu: F_{op} = 2·W/40 m = 9600 J/40 m = 240 N.",
+    "wskazowka": "Oblicz pole pod wykresem siły oporu od drogi.",
+    "rysunki": [
+      "z48_1.png",
+      "z48_1_2.png"
+    ],
+    "poprawki": [
+      "wstep: „ 20 m 20 m” → „”.",
+      "odpowiedz: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: usunięto osierocony licznik 1."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z48.2",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.20, II.22, I.7",
+    "typ": "otwarte",
+    "wstep": "Pewien kolarz jechał trasą, której\nprzekrój poprzeczny przedstawiono\nna rysunku. Linią przerywaną\nzaznaczono tor środka masy układu\nkolarz–rower. Kolarz wystartował\nw punkcie A trasy. Masa kolarza\nwraz z rowerem wynosiła 80 kg.\nPodczas jazdy działała na niego siła oporu ruchu. Trener planujący jazdę oszacował, że praca\nsił oporu działających na kolarza podczas jazdy od punktu A do C trasy wynosi 4800 J.\nZałóżmy, że podczas jazdy wartość siły\noporu ruchu działająca na kolarza\nzmieniała się w sposób przedstawiony\nna wykresie. Aby dojechać od punktu A\ndo C trasy, kolarz wykonał pracę\nrównoważącą wpływ sił oporu na ruch.",
+    "polecenie": "Oblicz wartość prędkości kolarza w punkcie B trasy. Przyjmij, że kolarz ten podczas\njazdy nie pedałował.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "v",
+        "wartosc": 11.8,
+        "jednostka": "m/s",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "v = 11,8 m/s",
+    "rozwiazanie": "Zgodnie z zasadą zachowania suma energii początkowej oraz wykonanej pracy jest równa\nenergii końcowej. W rozważanym przypadku siły oporu ruchu wykonują pracę ujemną.\n1 2\nMożna zapisać to w sposób następujący: m·g·h − W = (1/2)·m·v^{2}.\nZ powyższego równania należy wyznaczyć wartość prędkości kolarza:\nv = √(2(m·g·h − W)/m) [√((kg·m/s^{2}·m − kg·m^{2}/s^{2})/kg) = √(m^{2}/s^{2}) = m/s]\nPo podstawieniu danych do wzoru uzyskuje się: v = √(2(80·10·10 − 2400)/80) m/s = 11,8 m/s.",
+    "wskazowka": "Odejmij pracę siły oporu od początkowej energii potencjalnej.",
+    "rysunki": [
+      "z48_1.png",
+      "z48_1_2.png"
+    ],
+    "poprawki": [
+      "wstep: „ 20 m 20 m” → „”.",
+      "odpowiedz: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z48.3",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.17, II.20, I.7",
+    "typ": "otwarte",
+    "wstep": "Pewien kolarz jechał trasą, której\nprzekrój poprzeczny przedstawiono\nna rysunku. Linią przerywaną\nzaznaczono tor środka masy układu\nkolarz–rower. Kolarz wystartował\nw punkcie A trasy. Masa kolarza\nwraz z rowerem wynosiła 80 kg.\nPodczas jazdy działała na niego siła oporu ruchu. Trener planujący jazdę oszacował, że praca\nsił oporu działających na kolarza podczas jazdy od punktu A do C trasy wynosi 4800 J.\nZałóżmy, że podczas jazdy wartość siły\noporu ruchu działająca na kolarza\nzmieniała się w sposób przedstawiony\nna wykresie. Aby dojechać od punktu A\ndo C trasy, kolarz wykonał pracę\nrównoważącą wpływ sił oporu na ruch.",
+    "polecenie": "Załóżmy, że podczas jazdy na kolarza działała siła oporu ruchu, a kolarz ten podczas jazdy\nnie pedałował. Startując z punktu A, dojechał do punktu D trasy.\nUzupełnij tabelę, wpisując jedno ze słów: maleje, rośnie, nie zmienia się tak, aby powstała\nprawidłowa wypowiedź opisująca zmiany energii kinetycznej, energii potencjalnej oraz\nenergii mechanicznej kolarza jadącego po opisanej trasie.\n| Odcinek trasy | A–B | B–D |\n| Energia kinetyczna | | |\n| Energia potencjalna | | |\n| Energia mechaniczna | | |",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "A–B: kinetyczna rośnie, potencjalna maleje, mechaniczna maleje; B–D: kinetyczna maleje, potencjalna rośnie, mechaniczna maleje.",
+    "odpowiedz": "| Odcinek trasy | A–B | B–D |\n| Energia kinetyczna | rośnie | maleje |\n| Energia potencjalna | maleje | rośnie |\n| Energia mechaniczna | maleje | maleje |",
+    "rozwiazanie": "Podczas jazdy kolarza działają na niego siły oporu ruchu, więc jego całkowita energia\nmechaniczna maleje na całej trasie.\nPodczas jazdy z góry energia potencjalna zamienia się w kinetyczną, a podczas jazdy w górę\nenergia kinetyczna zamienia się w potencjalną.",
+    "wskazowka": "Porównaj zmiany wysokości i wpływ pracy sił oporu na energię mechaniczną.",
+    "rysunki": [
+      "z48_1.png",
+      "z48_1_2.png"
+    ],
+    "poprawki": [
+      "wstep: „ 20 m 20 m” → „”."
+    ],
+    "uwagi": "Niepewność: wniosek o monotoniczności energii kinetycznej na całym odcinku wymaga porównania lokalnych składowych sił; klucz odczytano bez zmian."
+  },
+  {
+    "id": "z49.1",
+    "decyzja": "włączyć",
+    "dzial": "drgania",
+    "temat": "D3",
+    "wymagania": "V.1, V.6, II.13, II.17, II.20",
+    "typ": "otwarte",
+    "wstep": "Na stole w laboratorium zamocowano sprężynę o współczynniku sprężystości k = 25 N/m,\ndo której doczepiono drewniany klocek (patrz rysunek).\nSprężynę rozciągnięto o x_{1} = 10 cm i puszczono, co spowodowało ruch klocka. Podczas ruchu\nna klocek działała stała siła tarcia kinetycznego o wartości 1 N. Maksymalna siła tarcia\nstatycznego klocka o podłoże jest większa od 1 N.",
+    "polecenie": "Oblicz współrzędną x końca sprężyny w chwili, gdy energia kinetyczna klocka będzie\nmaksymalna.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "x",
+        "wartosc": 4.0,
+        "jednostka": "cm",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "x = 4 cm",
+    "rozwiazanie": "Na klocek podczas ruchu w lewo działają w kierunku poziomym 2 siły: w lewo siła\nsprężystości sprężyny, w prawo siła tarcia kinetycznego o podłoże (patrz rysunek).\nWartość siły sprężystości podczas ruchu do położenia równowagi maleje. Wartość siły tarcia\njest stała. Klocek przyspiesza do momentu, gdy siła sprężystości i siła tarcia zrównoważą się.\nW tym momencie energia kinetyczna klocka będzie maksymalna.\nNależy zapisać warunek równoważenia się siły tarcia i sprężystości.\nSiły te muszą mieć przeciwne zwroty (ten warunek jest spełniony dla x > 0) i takie same\nwartości.\nWarunek dotyczący wartości sił (wartości obu sił są zawsze dodatnie, natomiast współrzędna\nwektora siły T jest dodatnia, a siły F ujemna w przyjętym na rysunku układzie\nwspółrzędnych), czyli F = T można zapisać jako: k ⋅ x = T ,\nT 1 N\nskąd można obliczyć: x = T/k = 1 N/(25 N/m) = 0,04 m = 4 cm.",
+    "wskazowka": "Ustal położenie, w którym zmienia się zwrot siły wypadkowej.",
+    "rysunki": [
+      "z49_1.png",
+      "z49_1_2.png"
+    ],
+    "poprawki": [
+      "wstep: „N Na stole w laboratorium zamocowano sprężynę o współczynniku spr” → „Na stole w laboratorium zamocowano sprężynę o współczynniku sprężystości k = 25 N/m,”.",
+      "wstep: „x1 = 10 cm” → „x_{1} = 10 cm”.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z49.2",
+    "decyzja": "włączyć",
+    "dzial": "drgania",
+    "temat": "D1",
+    "wymagania": "V.1, II.13, II.17, I.6",
+    "typ": "rysunek",
+    "wstep": "Na stole w laboratorium zamocowano sprężynę o współczynniku sprężystości k = 25 N/m,\ndo której doczepiono drewniany klocek (patrz rysunek).\nSprężynę rozciągnięto o x_{1} = 10 cm i puszczono, co spowodowało ruch klocka. Podczas ruchu\nna klocek działała stała siła tarcia kinetycznego o wartości 1 N. Maksymalna siła tarcia\nstatycznego klocka o podłoże jest większa od 1 N.",
+    "polecenie": "Narysuj wykres zależności F_{x}(x) współrzędnej F_{x} wypadkowej siły działającej na klocek\nod wydłużenia sprężyny x dla 0 cm ≤ x ≤ 10 cm.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Odcinek prostej od (0 cm; 1 N) do (10 cm; −1,5 N), z przecięciem osi x przy 4 cm.",
+    "odpowiedz": "F_{x}(x) – odcinek prostej łączący punkty (0 cm; 1 N) i (10 cm; −1,5 N).",
+    "rozwiazanie": "Współrzędna wektora wypadkowej siły wyraża się wzorem: F_{x} = −k·x + T. Zależność ta jest liniową funkcją położenia x klocka. Wykres zależności F_{x}(x) jest linią prostą. Aby narysować wykres, należy obliczyć wartości F_{x} dla np. x = 0 cm i x = 10 cm.\nF_{x} = −k·x + T [N/m·m + N = N]\nF_{x}(0) = −25·0 + 1 = 1 N\nF_{x}(0,1) = −25·0,1 + 1 = −1,5 N",
+    "wskazowka": "Zapisz algebraicznie sumę siły sprężystości i tarcia kinetycznego.",
+    "rysunki": [
+      "z49_1.png",
+      "z49_2_2.png",
+      "z49_2_3.png"
+    ],
+    "poprawki": [
+      "wstep: „N Na stole w laboratorium zamocowano sprężynę o współczynniku spr” → „Na stole w laboratorium zamocowano sprężynę o współczynniku sprężystości k = 25 N/m,”.",
+      "wstep: „x1 = 10 cm” → „x_{1} = 10 cm”.",
+      "odpowiedz: Przepisano wykres odpowiedzi s. 367 jako jego równoważny opis.",
+      "polecenie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z49.3",
+    "decyzja": "włączyć",
+    "dzial": "drgania",
+    "temat": "D3",
+    "wymagania": "V.6, II.17, II.20",
+    "typ": "otwarte",
+    "wstep": "Na stole w laboratorium zamocowano sprężynę o współczynniku sprężystości k = 25 N/m,\ndo której doczepiono drewniany klocek (patrz rysunek).\nSprężynę rozciągnięto o x_{1} = 10 cm i puszczono, co spowodowało ruch klocka. Podczas ruchu\nna klocek działała stała siła tarcia kinetycznego o wartości 1 N. Maksymalna siła tarcia\nstatycznego klocka o podłoże jest większa od 1 N.",
+    "polecenie": "Wykaż, że klocek zatrzyma się po przebyciu drogi 12 cm. Zapisz, czy klocek\npo zatrzymaniu pozostanie w spoczynku. Odpowiedź uzasadnij.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Droga 12 cm; po zatrzymaniu siła sprężystości 0,5 N jest równoważona przez tarcie statyczne.",
+    "odpowiedz": "Po przebyciu drogi 12 cm klocek zatrzyma się i pozostanie w spoczynku, ponieważ siła tarcia\nstatycznego będzie równoważyć siłę sprężystości.",
+    "rozwiazanie": "Należy zastosować zasadę zachowania energii i uwzględnić pracę wykonaną przez siłę tarcia.\nW położeniu początkowym i końcowym sprężyna posiada energię potencjalną sprężystości.\n(k·x_{1}^{2})/2 = (k·x_{2}^{2})/2 + T·s, gdzie droga s = x_{1} + |x_{2}| = 10 cm + |−2 cm| = 12 cm\nObliczona z zasady zachowania energii droga s ma wartość:\ns = (k·(x_{1}^{2} − x_{2}^{2}))/(2·T) = (25·(0,1^{2} − (−0,02)^{2}))/(2·1) = 0,12 m\nTo, czy po zatrzymaniu się klocek pozostanie w spoczynku, zależy od sił działających na klocek w tym położeniu. Siła sprężystości ma wtedy wartość: F = 25 N/m·0,02 m = 0,5 N.\nMaksymalna wartość siły tarcia statycznego jest większa od 1 N, tarcie statyczne może więc zrównoważyć siłę sprężystości i klocek pozostanie w spoczynku.",
+    "wskazowka": "Zapisz bilans energii sprężystości i pracy tarcia, a następnie sprawdź warunek spoczynku.",
+    "rysunki": [
+      "z49_1.png"
+    ],
+    "poprawki": [
+      "wstep: „N Na stole w laboratorium zamocowano sprężynę o współczynniku spr” → „Na stole w laboratorium zamocowano sprężynę o współczynniku sprężystości k = 25 N/m,”.",
+      "wstep: „x1 = 10 cm” → „x_{1} = 10 cm”.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: usunięto osierocone wykładniki 2."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: w rozwiązaniu przyjęto x_{2} = −2 cm i s = 12 cm przed ich wykazaniem. Należy rozwiązać równanie z s = x_{1} − x_{2}, co daje x_{2} = −2 cm (odrzucając rozwiązanie początkowe). Wynik klucza poprawny."
+  },
+  {
+    "id": "z49.4",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.20",
+    "typ": "zamknięte",
+    "wstep": "Na stole w laboratorium zamocowano sprężynę o współczynniku sprężystości k = 25 N/m,\ndo której doczepiono drewniany klocek (patrz rysunek).\nSprężynę rozciągnięto o x_{1} = 10 cm i puszczono, co spowodowało ruch klocka. Podczas ruchu\nna klocek działała stała siła tarcia kinetycznego o wartości 1 N. Maksymalna siła tarcia\nstatycznego klocka o podłoże jest większa od 1 N.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nPodczas ruchu klocka pracy nie wykonuje siła",
+    "warianty": [
+      [
+        "1",
+        "ciężkości,"
+      ],
+      [
+        "2",
+        "sprężystości sprężyny,"
+      ],
+      [
+        "3",
+        "tarcia,"
+      ],
+      [
+        "A",
+        "ponieważ | ma taki sam zwrot jak przemieszczenie klocka."
+      ],
+      [
+        "B",
+        "ponieważ | jest prostopadła do przemieszczenia klocka."
+      ],
+      [
+        "C",
+        "ponieważ | jest zwrócona przeciwnie do przemieszczenia klocka."
+      ]
+    ],
+    "poprawna": [
+      "1",
+      "B"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. B",
+    "rozwiazanie": "→\nPraca siły →{F} na drodze s wyraża się wzorem: W = F ⋅ s ⋅ cos α, gdzie kąt α jest kątem\nzawartym między wektorem siły i wektorem przemieszczenia. Pracy nie wykonuje siła, która\njest prostopadła do wektora przemieszczenia (cos 90° = 0), czyli siła ciężkości.",
+    "wskazowka": "Zwróć uwagę na kąt między siłą i przemieszczeniem.",
+    "rysunki": [
+      "z49_1.png"
+    ],
+    "poprawki": [
+      "wstep: „N Na stole w laboratorium zamocowano sprężynę o współczynniku spr” → „Na stole w laboratorium zamocowano sprężynę o współczynniku sprężystości k = 25 N/m,”.",
+      "wstep: „x1 = 10 cm” → „x_{1} = 10 cm”.",
+      "rozwiazanie: odtworzono oznaczenie wektora siły oraz znak stopnia.",
+      "warianty: zachowano łącznik tabeli w oddzielnej komórce uzasadnienia (separator „ | ”)."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z50.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M4",
+    "wymagania": "II.15, II.16, I.3",
+    "typ": "otwarte",
+    "wstep": "„[…] Układ Słoneczny jest pełen odłamków skalnych krążących po trudnych do przewidzenia\norbitach. Jeden z nich minął Ziemię o włos. Astronomowie zauważyli go niemal w ostatniej\nchwili – gdy głaz zbliżył się do naszej planety na odległość 120 tys. km. […]\nUczeni mają już kilka pomysłów, jak uchronić Ziemię przed zderzeniem z kosmicznym\nintruzem. […] Jeden z nich to zastosowanie technologii tzw. impaktu kinetycznego – nagłego\ndostarczenia asteroidzie ogromnej ilości energii, co zmieniłoby jej orbitę. Można by tego\ndokonać, wysyłając na asteroidę bezzałogowy statek kosmiczny i rozbijając go z impetem\nna jej powierzchni. Taki projekt ratunkowy, noszący znamienną nazwę Misja Don Kiszota\n(Don Quichote Mission), opracowuje Europejska Agencja Kosmiczna. Zakłada on,\nże najpierw w stronę asteroidy wysłany zostanie statek badawczy o nazwie Sancho, który\nzbada dokładnie kurs obiektu, jego wielkość, powierzchnię i skład chemiczny. Po uzyskaniu\ntych danych w stronę asteroidy poleci drugi pojazd o nazwie Hidalgo, który pędząc\nz ogromną szybkością, rozbije się na jej powierzchni. Jak obliczają naukowcy, rozpędzenie\nHidalga do 10 km/s wystarczy, by zepchnąć z dotychczasowej orbity nawet 500-metrową\nasteroidę […]”.\nŹródło: http://www.newsweek.pl/kamienie-z-nieba,53307,1,1.html [dostęp: 23.07.2014].\nZałóżmy, że asteroida o masie 10^{10} kg zderzyła się ze statkiem kosmicznym o masie 1000 kg,\nktóry uderzył w asteroidę z prędkością o wartości 10 km/s, prostopadłą do prędkości\nasteroidy.",
+    "polecenie": "Oszacuj wartość dodatkowej prędkości, którą uzyska asteroida w wyniku niesprężystego\nzderzenia ze statkiem.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "v_{2}",
+        "wartosc": 0.001,
+        "jednostka": "m/s",
+        "tolerancja": 0.05
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "v_{2} ≈ 10^{−3} m/s",
+    "rozwiazanie": "W wyniku zderzenia asteroida uzyska prędkość →{v_{2}} w kierunku prostopadłym do początkowego kierunku swojego ruchu.\nNależy zastosować zasadę zachowania pędu z uwzględnieniem, że w chwili zderzenia wektory prędkości asteroidy →{v} i statku →{v_{1}} są do siebie prostopadłe, czyli asteroida nie ma początkowo pędu w kierunku ruchu statku.\nZapisujemy zasadę zachowania pędu i obliczamy uzyskaną prędkość:\nm·v_{1} = (M + m)·v_{2}\nv_{2} = (m·v_{1})/(M + m) [kg·(m/s)/kg = m/s]\nv_{2} = (10^{3}·10^{4})/(10^{10} + 10^{3}) ≈ 10^{−3} m/s",
+    "wskazowka": "Rozpatrz składową pędu w kierunku ruchu statku.",
+    "rysunki": [
+      "z50_1.png"
+    ],
+    "poprawki": [
+      "wstep: „1010 kg” → „10^{10} kg”.",
+      "odpowiedz: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z51.1",
+    "decyzja": "włączyć",
+    "dzial": "grawitacja",
+    "temat": "G2",
+    "wymagania": "IV.1, IV.6, III.3, III.7",
+    "typ": "otwarte",
+    "wstep": "Kiedy Johannes Kepler ogłaszał światu swe prawa ruchu planet, nie potrafił podać ich\nteoretycznej interpretacji. Są to bowiem prawa empiryczne, czyli takie, które powstawały\nna podstawie obserwacji. Przeprowadził je Tychon Brahe, z którym Kepler współpracował,\ni którego zastąpił w 1601 r. na stanowisku cesarskiego matematyka. Teoretyczną interpretację\npodał dopiero Izaak Newton, formułując prawo powszechnego ciążenia – to właśnie z tego\nprawa wynikają prawa Keplera.\nPlanety krążą wokół Słońca pod wpływem siły grawitacji działającej między nimi a naszą\ngwiazdą. Siła grawitacji jest siłą centralną, zawsze działa wzdłuż linii łączącej planetę\nze Słońcem. Odcinek łączący planetę z gwiazdą nazywamy promieniem wodzącym.\nWedług drugiego prawa Keplera w jednakowych odstępach czasu promień wodzący planety\nzakreśla jednakowe pola powierzchni. Można je sformułować także inaczej: Moment pędu\nplanety obiegającej Słońce jest wielkością stałą. Wynika z niego, że planeta najszybciej\nporusza się w peryhelium, a najwolniej w aphelium.",
+    "polecenie": "Wykaż, że w trakcie ruchu planety wokół Słońca spełniona jest zasada zachowania\nmomentu pędu.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Moment siły grawitacji jest zerowy, więc moment pędu jest stały.",
+    "odpowiedz": "Należy posłużyć się II zasadą dynamiki dla ruchu obrotowego w postaci uogólnionej: ΔL/Δt = M.\nJeżeli moment pędu planety jest zachowany, to znaczy, że zmiana momentu pędu ΔL = 0.\nWarunek ten zostanie spełniony, gdy wypadkowy moment sił działających na planetę również jest równy M = 0. Jedyną siłą działającą na planetę, jest siła grawitacji gwiazdy.\nNależy zauważyć, że siła ta jest siłą centralną, czyli →{r} ∥ →{F} ⇒ sin ∠(→{r}, →{F}) = 0.\nZ tego wynika, że: M = F·r·sin ∠(→{r}, →{F}) = F·r·0 = 0,\nnastępnie: ΔL/Δt = 0 ⇒ ΔL = 0 ⇒ L = const.",
+    "rozwiazanie": "Należy posłużyć się II zasadą dynamiki dla ruchu obrotowego w postaci uogólnionej: ΔL/Δt = M.\nJeżeli moment pędu planety jest zachowany, to znaczy, że zmiana momentu pędu ΔL = 0.\nWarunek ten zostanie spełniony, gdy wypadkowy moment sił działających na planetę również jest równy M = 0. Jedyną siłą działającą na planetę, jest siła grawitacji gwiazdy.\nNależy zauważyć, że siła ta jest siłą centralną, czyli →{r} ∥ →{F} ⇒ sin ∠(→{r}, →{F}) = 0.\nZ tego wynika, że: M = F·r·sin ∠(→{r}, →{F}) = F·r·0 = 0,\nnastępnie: ΔL/Δt = 0 ⇒ ΔL = 0 ⇒ L = const.",
+    "wskazowka": "Wyznacz moment siły centralnej względem Słońca.",
+    "rysunki": [
+      "z51_1.png"
+    ],
+    "poprawki": [
+      "odpowiedz: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z51.2",
+    "decyzja": "włączyć",
+    "dzial": "grawitacja",
+    "temat": "G2",
+    "wymagania": "IV.6, III.6, III.7",
+    "typ": "otwarte",
+    "wstep": "Kiedy Johannes Kepler ogłaszał światu swe prawa ruchu planet, nie potrafił podać ich\nteoretycznej interpretacji. Są to bowiem prawa empiryczne, czyli takie, które powstawały\nna podstawie obserwacji. Przeprowadził je Tychon Brahe, z którym Kepler współpracował,\ni którego zastąpił w 1601 r. na stanowisku cesarskiego matematyka. Teoretyczną interpretację\npodał dopiero Izaak Newton, formułując prawo powszechnego ciążenia – to właśnie z tego\nprawa wynikają prawa Keplera.\nPlanety krążą wokół Słońca pod wpływem siły grawitacji działającej między nimi a naszą\ngwiazdą. Siła grawitacji jest siłą centralną, zawsze działa wzdłuż linii łączącej planetę\nze Słońcem. Odcinek łączący planetę z gwiazdą nazywamy promieniem wodzącym.\nWedług drugiego prawa Keplera w jednakowych odstępach czasu promień wodzący planety\nzakreśla jednakowe pola powierzchni. Można je sformułować także inaczej: Moment pędu\nplanety obiegającej Słońce jest wielkością stałą. Wynika z niego, że planeta najszybciej\nporusza się w peryhelium, a najwolniej w aphelium.",
+    "polecenie": "1 lutego 2001 r. Japończyk Kaou Ikeya i Chińczyk Daging Zang odkryli (niezależnie\nod siebie) kometę o najdłuższym okresie obiegu wokół Słońca – 438 lat. Mimośród jej orbity\nwynosi e = 0,99. W tabeli podano podstawowe informacje o parametrach ruchu orbitalnego\nkomety.\n| | W peryhelium | W aphelium |\n| Odległość od Słońca (j.a.) | 0,507 | 114,86 |\n| Prędkość orbitalna (km/s) | 59,02 | |\nWykonaj niezbędne obliczenia i uzupełnij tabelę o wartość prędkości orbitalnej komety\nw aphelium.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "v_{a}",
+        "wartosc": 0.26,
+        "jednostka": "km/s",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "v_{a} = 0,26 km/s",
+    "rozwiazanie": "Należy skorzystać z zasady zachowania momentu pędu i zapisać ją dla komety w peryhelium i aphelium.\n(1) m_{k}·v_{p}·r_{p} sin ∠(→{r_{p}}, →{v_{p}}) = m_{k}·v_{a}·r_{a} sin ∠(→{r_{a}}, →{v_{a}}).\nNa rysunku widać, że wektor prędkości komety jest prostopadły do wektora →{r} zarówno w peryhelium, jak i w aphelium. Z tego wynika, że:\n(2) sin ∠(→{r_{p}}, →{v_{p}}) = sin ∠(→{r_{a}}, →{v_{a}}) = sin 90° = 1.\nUwzględniając (2) i przekształcając (1), należy obliczyć v_{a}.\nv_{p}·r_{p} = v_{a}·r_{a} ⇒ v_{a} = (v_{p}·r_{p})/r_{a} ⇒ v_{a} = (59,02·0,507)/114,86 = 0,26 [(km/s·j.a.)/j.a. = km/s]",
+    "wskazowka": "Porównaj momenty pędu w peryhelium i aphelium.",
+    "rysunki": [
+      "z51_1.png",
+      "z51_2_2.png"
+    ],
+    "poprawki": [
+      "polecenie: „B uszkodzony znak0,99” → „e = 0,99”.",
+      "polecenie: „Duszkodzony znak Prędkość orbitalna C uszkodzony znak” → „Prędkość orbitalna (km/s)”.",
+      "odpowiedz: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z51.3",
+    "decyzja": "włączyć",
+    "dzial": "grawitacja",
+    "temat": "G2",
+    "wymagania": "IV.3, IV.6",
+    "typ": "otwarte",
+    "wstep": "Kiedy Johannes Kepler ogłaszał światu swe prawa ruchu planet, nie potrafił podać ich\nteoretycznej interpretacji. Są to bowiem prawa empiryczne, czyli takie, które powstawały\nna podstawie obserwacji. Przeprowadził je Tychon Brahe, z którym Kepler współpracował,\ni którego zastąpił w 1601 r. na stanowisku cesarskiego matematyka. Teoretyczną interpretację\npodał dopiero Izaak Newton, formułując prawo powszechnego ciążenia – to właśnie z tego\nprawa wynikają prawa Keplera.\nPlanety krążą wokół Słońca pod wpływem siły grawitacji działającej między nimi a naszą\ngwiazdą. Siła grawitacji jest siłą centralną, zawsze działa wzdłuż linii łączącej planetę\nze Słońcem. Odcinek łączący planetę z gwiazdą nazywamy promieniem wodzącym.\nWedług drugiego prawa Keplera w jednakowych odstępach czasu promień wodzący planety\nzakreśla jednakowe pola powierzchni. Można je sformułować także inaczej: Moment pędu\nplanety obiegającej Słońce jest wielkością stałą. Wynika z niego, że planeta najszybciej\nporusza się w peryhelium, a najwolniej w aphelium.",
+    "polecenie": "Schematyczny rysunek przedstawia Ziemię w czterech punktach jej orbity okołosłonecznej.\nDługości łuków krzywej BCD i DAB są jednakowe.\nWyjaśnij, dlaczego Ziemia pokona łuk DAB w czasie krótszym niż łuk BCD.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Na łuku DAB Ziemia porusza się szybciej; przy równych długościach czas jest krótszy.",
+    "odpowiedz": "Oba łuki mają tę samą długość, ale punkty łuku BCD znajdują się dalej od Słońca niż łuku\nDAB i planeta porusza się po nim wolniej, dlatego jego pokonanie wymaga dłuższego czasu.",
+    "rozwiazanie": "Należy zauważyć, że oba łuki DAB i BCD mają tę samą długość.\nW trakcie ruchu po orbicie wartość prędkości Ziemi ulega zmianie i jest tym mniejsza,\nim dalej od Słońca znajduje się nasza planeta.\nOba łuki mają tę samą długość, ale punkty łuku BCD znajdują się dalej od Słońca niż łuku\nDAB i planeta porusza się po nim wolniej, dlatego jego pokonanie wymaga dłuższego czasu.",
+    "wskazowka": "Porównaj prędkości orbitalne w pobliżu i z dala od Słońca.",
+    "rysunki": [
+      "z51_1.png",
+      "z51_3_2.png"
+    ],
+    "poprawki": [],
+    "uwagi": ""
+  },
+  {
+    "id": "z52.1",
+    "decyzja": "włączyć",
+    "dzial": "atomowa",
+    "temat": "FA01",
+    "wymagania": "XI.1, II.15, VI.3, I.7",
+    "typ": "P-F",
+    "wstep": "„Nowe, hybrydowe ogniwo wielkości paznokcia łączy zalety źródeł fotowoltaicznych\ni cieplnych. Dwie najczęściej stosowane metody przemiany energii słonecznej na prąd\nelektryczny mają właściwe sobie ograniczenia. Ogniwa fotowoltaiczne, które wytwarzają\nprąd elektryczny, absorbując fotony, osiągają wydajność zaledwie 20%. To dlatego,\nże elektrony są wzbudzane tylko przez fotony o długości fali z niewielkiego wycinka widma\nsłonecznego. Generatory cieplne, które wykorzystują promieniowanie słoneczne\ndo podgrzania medium, mają wyższą wydajność niż ogniwa fotowoltaiczne, ale trudno je\nzmniejszyć do rozmiarów umożliwiających zainstalowanie ich na dachu domu. Typowy układ\ntego typu zawiera zwierciadła o dużej powierzchni, które skupiają promieniowanie,\naby zamienić ciecz w parę napędzającą turbinę. Aby obejść te ograniczenia, badacze\nz Massachusetts Institute of Technology opracowali urządzenie, które łączy w sobie elementy\nobydwu metod. Wyniki zostały przedstawione w lutowym numerze Nature Nanotechnology\n[…]. Przyrząd nazwano słonecznym ogniwem termofotowoltaicznym. Pierwszym etapem jest\nkonwersja promieniowania słonecznego na energię cieplną. Służą do tego nanorurki węglowe,\nktóre absorbują promieniowanie z niemal całego widma słonecznego. Zebrane ciepło ogrzewa\nkryształ fotoniczny z warstw krzemu i dwutlenku krzemu. Kiedy osiąga on temperaturę mniej\nwięcej 1000°C, zaczyna się żarzyć, emitując promieniowanie o długości fali idealnie\ndopasowanej do umieszczonego pod nim ogniwa fotowoltaicznego, które z kolei wytwarza\nprąd elektryczny […]”.\nŹródło: G. Giler, Podwójnie słoneczne, „Świat nauki”, 2014 nr 5 (273), s. 11.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Zasada zachowania energii nie jest spełniona, ponieważ wydajność ogniwa fotowoltaicznego wynosi zaledwie 20%."
+      ],
+      [
+        "2",
+        "Długość fali, za pośrednictwem której ciało wypromieniowuje największą ilość energii i temperatura promieniującego ciała powiązane są zależnością: λ_{max}·T = 2,9·10^{−3} m·K. Wynika z tego, że maksymalna długość fali idealnie dopasowanej do umieszczonego pod kryształem fotonicznym ogniwa fotowoltaicznego wynosi: 2,28 µm."
+      ],
+      [
+        "3",
+        "W czasie przepływu uzyskanego prądu fotowoltaicznego przez przewodnik zasada zachowania pędu nie jest spełniona dla elektronów zderzających się z węzłami sieci."
+      ]
+    ],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. F\n2. P\n3. F",
+    "rozwiazanie": "1. Zasada zachowania energii spełniona jest zawsze.\n2. Należy skorzystać z zależności λ_{max}T = 2,9 ·10^{−3} m·K oraz odczytać z tekstu temperaturę\n1000°C, wyrazić ją na kelwinach T = 1273K, a następnie obliczyć λ_{max} = 2,28 µm.\n3. W czasie zderzeń elektronów z węzłami sieci działają tylko siły wewnętrzne, a te nie\nzmieniają pędu układu zderzających się ciał, zatem zasada zachowania pędu jest spełniona.",
+    "wskazowka": "Sprawdź bilans energii, przelicz temperaturę na kelwiny i rozpatrz cały układ zderzających się ciał.",
+    "rysunki": [],
+    "poprawki": [
+      "warianty: „λmax·T = 2,9 ·10-3” → „λ_{max}·T = 2,9·10^{−3}”.",
+      "rozwiazanie: Odtworzono zapis wzorów, indeksów i układ wierszy z PDF CKE.",
+      "warianty: przepisano wiersze tabeli P/F jako numer i treść."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: zdanie 3 jest niejednoznaczne, gdyż pęd samych elektronów nie musi być zachowany; zachowany jest pęd całego izolowanego układu elektron–sieć. W zdaniu 2 długość fali maksimum widma nie jest maksymalną długością fali emitowanej. Zachowano odpowiedź CKE; automatyczny klucz pozostawiono pusty. Wymaganie XI.1 jest fakultatywne i nie podlega bezpośrednio egzaminowaniu; potrzebną zależność podano w zadaniu."
+  },
+  {
+    "id": "z52.2",
+    "decyzja": "włączyć",
+    "dzial": "fale-optyka",
+    "temat": "FO02",
+    "wymagania": "X.6, I.7",
+    "typ": "zamknięte",
+    "wstep": "„Nowe, hybrydowe ogniwo wielkości paznokcia łączy zalety źródeł fotowoltaicznych\ni cieplnych. Dwie najczęściej stosowane metody przemiany energii słonecznej na prąd\nelektryczny mają właściwe sobie ograniczenia. Ogniwa fotowoltaiczne, które wytwarzają\nprąd elektryczny, absorbując fotony, osiągają wydajność zaledwie 20%. To dlatego,\nże elektrony są wzbudzane tylko przez fotony o długości fali z niewielkiego wycinka widma\nsłonecznego. Generatory cieplne, które wykorzystują promieniowanie słoneczne\ndo podgrzania medium, mają wyższą wydajność niż ogniwa fotowoltaiczne, ale trudno je\nzmniejszyć do rozmiarów umożliwiających zainstalowanie ich na dachu domu. Typowy układ\ntego typu zawiera zwierciadła o dużej powierzchni, które skupiają promieniowanie,\naby zamienić ciecz w parę napędzającą turbinę. Aby obejść te ograniczenia, badacze\nz Massachusetts Institute of Technology opracowali urządzenie, które łączy w sobie elementy\nobydwu metod. Wyniki zostały przedstawione w lutowym numerze Nature Nanotechnology\n[…]. Przyrząd nazwano słonecznym ogniwem termofotowoltaicznym. Pierwszym etapem jest\nkonwersja promieniowania słonecznego na energię cieplną. Służą do tego nanorurki węglowe,\nktóre absorbują promieniowanie z niemal całego widma słonecznego. Zebrane ciepło ogrzewa\nkryształ fotoniczny z warstw krzemu i dwutlenku krzemu. Kiedy osiąga on temperaturę mniej\nwięcej 1000°C, zaczyna się żarzyć, emitując promieniowanie o długości fali idealnie\ndopasowanej do umieszczonego pod nim ogniwa fotowoltaicznego, które z kolei wytwarza\nprąd elektryczny […]”.\nŹródło: G. Giler, Podwójnie słoneczne, „Świat nauki”, 2014 nr 5 (273), s. 11.",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nW generatorach cieplnych do skupiania wiązek na pewno nie znajdą zastosowania zwierciadła",
+    "warianty": [
+      [
+        "A",
+        "płaskie."
+      ],
+      [
+        "B",
+        "sferyczne wklęsłe."
+      ],
+      [
+        "C",
+        "sferyczne wypukłe."
+      ],
+      [
+        "D",
+        "paraboliczne wklęsłe."
+      ]
+    ],
+    "poprawna": [
+      "C"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "C",
+    "rozwiazanie": "Do skupiania promieni służą zwierciadła wklęsłe. Małe zwierciadła płaskie można ustawić\ntak, by ich łączna powierzchnia przypominała zwierciadło wklęsłe, zatem do skupiania\nwiązek nie może służyć tylko zwierciadło wypukłe.",
+    "wskazowka": "Porównaj zachowanie promieni odbitych od zwierciadeł o różnej krzywiźnie.",
+    "rysunki": [],
+    "poprawki": [],
+    "uwagi": ""
+  },
+  {
+    "id": "z52.3",
+    "decyzja": "włączyć",
+    "dzial": "atomowa",
+    "temat": "FA01",
+    "wymagania": "XI.2, VI.3, I.7",
+    "typ": "otwarte",
+    "wstep": "„Nowe, hybrydowe ogniwo wielkości paznokcia łączy zalety źródeł fotowoltaicznych\ni cieplnych. Dwie najczęściej stosowane metody przemiany energii słonecznej na prąd\nelektryczny mają właściwe sobie ograniczenia. Ogniwa fotowoltaiczne, które wytwarzają\nprąd elektryczny, absorbując fotony, osiągają wydajność zaledwie 20%. To dlatego,\nże elektrony są wzbudzane tylko przez fotony o długości fali z niewielkiego wycinka widma\nsłonecznego. Generatory cieplne, które wykorzystują promieniowanie słoneczne\ndo podgrzania medium, mają wyższą wydajność niż ogniwa fotowoltaiczne, ale trudno je\nzmniejszyć do rozmiarów umożliwiających zainstalowanie ich na dachu domu. Typowy układ\ntego typu zawiera zwierciadła o dużej powierzchni, które skupiają promieniowanie,\naby zamienić ciecz w parę napędzającą turbinę. Aby obejść te ograniczenia, badacze\nz Massachusetts Institute of Technology opracowali urządzenie, które łączy w sobie elementy\nobydwu metod. Wyniki zostały przedstawione w lutowym numerze Nature Nanotechnology\n[…]. Przyrząd nazwano słonecznym ogniwem termofotowoltaicznym. Pierwszym etapem jest\nkonwersja promieniowania słonecznego na energię cieplną. Służą do tego nanorurki węglowe,\nktóre absorbują promieniowanie z niemal całego widma słonecznego. Zebrane ciepło ogrzewa\nkryształ fotoniczny z warstw krzemu i dwutlenku krzemu. Kiedy osiąga on temperaturę mniej\nwięcej 1000°C, zaczyna się żarzyć, emitując promieniowanie o długości fali idealnie\ndopasowanej do umieszczonego pod nim ogniwa fotowoltaicznego, które z kolei wytwarza\nprąd elektryczny […]”.\nŹródło: G. Giler, Podwójnie słoneczne, „Świat nauki”, 2014 nr 5 (273), s. 11.",
+    "polecenie": "Zapisz kolejność przemian energetycznych zachodzących w nowych ogniwach\ntermofotowoltaicznych.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Energia świetlna – energia cieplna – energia świetlna – energia elektryczna.",
+    "odpowiedz": "Energia świetlna – energia cieplna – energia świetlna – energia elektryczna.",
+    "rozwiazanie": "Odpowiedź na pytanie można znaleźć we fragmencie tekstu: Zebrane ciepło ogrzewa kryształ\nfotoniczny z warstw krzemu i dwutlenku krzemu. Kiedy osiąga on temperaturę mniej więcej\n1000°C, zaczyna się żarzyć, emitując promieniowanie o długości fali idealnie dopasowanej\ndo umieszczonego pod nim ogniwa fotowoltaicznego, które z kolei wytwarza prąd elektryczny.\nZatem kolejność przemian energetycznych zachodzi w porządku: energia świetlna – energia\ncieplna – energia świetlna – energia elektryczna.",
+    "wskazowka": "Wyszukaj w tekście kolejne etapy konwersji energii.",
+    "rysunki": [],
+    "poprawki": [],
+    "uwagi": "Przemiany energii odczytywane z tekstu; promieniowanie termiczne jest treścią fakultatywną (XI.1), niewymaganą do samodzielnego wyprowadzenia."
+  }
+]

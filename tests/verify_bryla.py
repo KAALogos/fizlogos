@@ -37,9 +37,10 @@ with sync_playwright() as pw:
     assert page.title() == "fizLOGOS · Bryła sztywna", page.title()
     assert page.locator("#section-title").inner_text() == "Bryła sztywna"
     assert page.locator("#toc .toc-sections button").count() == 12
-    total = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Bryła sztywna').reduce((n,t)=>n+sidesOf(bundles[t]).reduce((m,s)=>m+bundles[t][s].tasks.length,0),0)")
+    total = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Bryła sztywna').reduce((n,t)=>n+sidesOf(bundles[t]).filter(s=>!bundles[t][s].book).reduce((m,s)=>m+bundles[t][s].tasks.length,0),0)")  # bez kroku „Zbiór 2015” (sprawdza go verify_zbior_cke.py)
+    zb = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Bryła sztywna').reduce((n,t)=>n+sidesOf(bundles[t]).filter(s=>bundles[t][s].book).reduce((m,s)=>m+bundles[t][s].tasks.length,0),0)")
     assert total == 27, total
-    assert page.locator("#progress").inner_text() == f"0 / {total} oddanych", page.locator("#progress").inner_text()
+    assert page.locator("#progress").inner_text() == f"0 / {total + zb} oddanych", page.locator("#progress").inner_text()
     toc = page.locator("#toc .toc-topics > li")
     assert toc.count() == 3
     if shots: page.screenshot(path=f"{shots}/bryla-start.png", full_page=True)
@@ -48,7 +49,7 @@ with sync_playwright() as pw:
     official_checked = 0
     for t in topics:
         code = page.evaluate(f"bundles[{t}].code")
-        sides = page.evaluate(f"sidesOf(bundles[{t}])")
+        sides = page.evaluate(f"sidesOf(bundles[{t}]).filter(s=>!bundles[{t}][s].book)")
         for side in sides:
             page.evaluate(f"goTo({t},'{side}',{{scroll:false}})")
             n = page.evaluate(f"bundles[{t}]['{side}'].tasks.length")
@@ -97,7 +98,7 @@ with sync_playwright() as pw:
                 page.screenshot(path=f"{shots}/bryla-{t}-{side}.png", full_page=True)
     assert checked == total, checked
     assert official_checked == 18, official_checked
-    assert page.locator("#progress").inner_text() == f"{total} / {total} oddanych"
+    assert page.locator("#progress").inner_text() == f"{total} / {total + zb} oddanych"
     page.evaluate("goTo(11,'cke3',{scroll:false});state.tabs['11-cke3']=0;update()")
     panel = page.locator('.panel[data-side="cke3"]')
     for speed, correct in (("3,54", True), ("3,536", True), ("3,4", False), ("3,6", False)):
@@ -118,7 +119,7 @@ with sync_playwright() as pw:
     assert "znak" in panel.locator("[data-message]").inner_text()
     imgs = 0
     for t in topics:
-        for side in page.evaluate(f"sidesOf(bundles[{t}])"):
+        for side in page.evaluate(f"sidesOf(bundles[{t}]).filter(s=>!bundles[{t}][s].book)"):
             page.evaluate(f"goTo({t},'{side}',{{scroll:false}})")
             for j in range(page.evaluate(f"bundles[{t}]['{side}'].tasks.length")):
                 page.evaluate(f"state.tabs['{t}-{side}']={j};update()")
@@ -144,7 +145,7 @@ with sync_playwright() as pw:
     page.evaluate("goTo(11,'own',{scroll:false})")
     assert "Grawitacja · Temat 1" in page.locator("#next-step").inner_text(), page.locator("#next-step").inner_text()
     page.reload(); page.locator("#part-tabs button").first.wait_for()
-    assert page.locator("#progress").inner_text() == f"{total} / {total} oddanych"
+    assert page.locator("#progress").inner_text() == f"{total} / {total + zb} oddanych"
     mobile = browser.new_page(viewport={"width": 390, "height": 839}, offline=True)
     mobile.goto(target + "#bryla"); mobile.locator("#part-tabs button").first.wait_for()
     if shots: mobile.screenshot(path=f"{shots}/bryla-mobile.png", full_page=True)

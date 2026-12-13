@@ -1,0 +1,1594 @@
+[
+  {
+    "id": "z1.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M3",
+    "wymagania": "II.4, II.11",
+    "typ": "zamknięte",
+    "wstep": "Tor kolejki dziecięcej przedstawiono na rysunku poniżej. Fragment między punktami 1 i 3 jest łukiem okręgu o promieniu 1 m i długości 3,14 m. Prostoliniowe odcinki mają taką długość jak łuk. Lokomotywa rusza z punktu 1 (patrz rysunek), z przyspieszeniem stycznym do toru o wartości 1 m/s^{2}.",
+    "polecenie": "Zaznacz poprawne dokończenie zdania. Po upływie czasu 1 s lokomotywa znajdzie się w punkcie oznaczonym cyfrą",
+    "warianty": [
+      [
+        "A",
+        "1."
+      ],
+      [
+        "B",
+        "2."
+      ],
+      [
+        "C",
+        "3."
+      ],
+      [
+        "D",
+        "4."
+      ]
+    ],
+    "poprawna": [
+      "B"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "B",
+    "rozwiazanie": "Aby określić punkt, w którym znalazła się lokomotywa, należy obliczyć drogę, jaką pokonała ona w czasie 1 s ruchu. Ponieważ w zadaniu podano wartość przyspieszenia stycznego dla tego ciała, zatem korzystamy ze wzoru na drogę w ruchu jednostajnie przyspieszonym bez prędkości początkowej. s = (a · t^{2})/2. Po podstawieniu obliczamy: s = (1·1^{2})/2 = 0,5 m [m/s^{2} · s^{2} = m]. Długość półokręgu wynosi 3,14 m. Zatem droga, jaką pokonała lokomotywa w czasie 1 s, stanowi 1/6 długości łuku.",
+    "wskazowka": "Wykorzystaj zależność drogi od czasu przy stałym przyspieszeniu stycznym.",
+    "rysunki": [
+      "z1_1.png"
+    ],
+    "poprawki": [
+      "wstep: „m do toru o wartości 1 s2” → „do toru o wartości 1 m/s^{2}”.",
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z1.2",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M3",
+    "wymagania": "II.8, II.11, II.13",
+    "typ": "P-F",
+    "wstep": "Tor kolejki dziecięcej przedstawiono na rysunku poniżej. Fragment między punktami 1 i 3 jest łukiem okręgu o promieniu 1 m i długości 3,14 m. Prostoliniowe odcinki mają taką długość jak łuk. Lokomotywa rusza z punktu 1 (patrz rysunek), z przyspieszeniem stycznym do toru o wartości 1 m/s^{2}.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Ponieważ lokomotywa porusza się ruchem jednostajnie przyspieszonym, wartość przyspieszenia dośrodkowego w punkcie 4 wynosi 1 m/s^{2}."
+      ],
+      [
+        "2",
+        "Gdyby lokomotywa pokonywała łuk między punktami 1 i 3 ruchem jednostajnym z prędkością o wartości 2 m/s, to czas potrzebny na jego pokonanie wyniósłby 1,57 s."
+      ],
+      [
+        "3",
+        "Podczas ruchu lokomotywy po łuku z przyspieszeniem stycznym do toru o wartości 1 m/s^{2} wartość wypadkowej siły działającej na wagonik była stała."
+      ]
+    ],
+    "poprawna": [
+      "F",
+      "P",
+      "F"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. F 2. P 3. F",
+    "rozwiazanie": "1. W opisanej sytuacji przyspieszenie dośrodkowe występuje tylko w przypadku ruchu ciała po okręgu. W punkcie 4 lokomotywa znajduje się już na linii prostej, zatem wartość przyspieszenia dośrodkowego w tym punkcie będzie wynosić 0 m/s^{2}. 2. Długość półokręgu wynosi 3,14 m. Jednocześnie drogę w ruchu jednostajnym możemy obliczyć ze wzoru: s = v·t, skąd t = s/v = 3,14/2 = 1,57 m. 3. Podczas ruchu po okręgu z niezerowym przyspieszeniem stycznym, wartość prędkości ciała rośnie, a zatem rośnie też wartość przyspieszenia dośrodkowego. Całkowite przyspieszenie zmienia swą wartość w czasie. Z II zasady dynamiki Newtona wiemy, że a = F/m. Jeżeli masa jest stała, a przyspieszenie rośnie, to siła też musi zmienia swą wartość.",
+    "wskazowka": "Rozróżnij przyspieszenie styczne i dośrodkowe oraz ich wpływ na siłę wypadkową.",
+    "rysunki": [
+      "z1_1.png"
+    ],
+    "poprawki": [
+      "wstep: „m do toru o wartości 1 s2” → „do toru o wartości 1 m/s^{2}”.",
+      "rozwiazanie: „m przyspieszenia dośrodkowego w tym punkcie będzie wynosić 0 s2” → „przyspieszenia dośrodkowego w tym punkcie będzie wynosić 0 m/s^{2}”.",
+      "rozwiazanie: „s 3,14 obliczyć ze wzoru: s = v·t, skąd t = v = 2 =1,57 m” → „obliczyć ze wzoru: s = v·t, skąd t = s/v = 3,14/2 = 1,57 m”.",
+      "rozwiazanie: „F że a = m” → „że a = F/m”.",
+      "warianty: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: w rozwiązaniu podano jednostkę m zamiast s przy czasie 1,57."
+  },
+  {
+    "id": "z2.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M1",
+    "wymagania": "II.5, I.8",
+    "typ": "zamknięte",
+    "wstep": "Na wykresie przedstawiono zależność wartości prędkości poruszającego się po linii prostej samochodu w funkcji czasu.",
+    "polecenie": "Zaznacz poprawne dokończenie zdania. Na podstawie wykresu można stwierdzić, że samochód poruszał się ruchem:",
+    "warianty": [
+      [
+        "A",
+        "jednostajnym."
+      ],
+      [
+        "B",
+        "jednostajnie opóźnionym."
+      ],
+      [
+        "C",
+        "jednostajnie przyspieszonym."
+      ],
+      [
+        "D",
+        "niejednostajnie przyspieszonym."
+      ]
+    ],
+    "poprawna": [
+      "D"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "D",
+    "rozwiazanie": "Ruchem jednostajnym porusza się ciało, gdy wartość prędkości w czasie jest stała. Ruchem jednostajnie zmiennym porusza się ciało, gdy wartość prędkości jest liniową funkcją czasu. Ruchem niejednostajnie zmiennym porusza się ciało, gdy wartość prędkości nie jest liniową funkcją czasu. Jeżeli prędkość ciała rośnie nierównomiernie, tzn. w kolejnych odcinkach czasu zmienia się o inną wartość, to taki ruch nazywamy niejednostajnie przyspieszonym.",
+    "wskazowka": "Zwróć uwagę na kształt wykresu prędkości.",
+    "rysunki": [
+      "z2_1.png"
+    ],
+    "poprawki": [
+      "wstep: „ v, m/s t, s” → „”."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z2.2",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M1",
+    "wymagania": "II.5, I.3",
+    "typ": "otwarte",
+    "wstep": "Na wykresie przedstawiono zależność wartości prędkości poruszającego się po linii prostej samochodu w funkcji czasu.",
+    "polecenie": "Oszacuj z nadmiarem wartość drogi pokonanej przez samochód w czasie drugiej sekundy jego ruchu.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "s",
+        "wartosc": 2.5,
+        "jednostka": "m",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "s = 2,5 m",
+    "rozwiazanie": "Mając do dyspozycji wykres przedstawiający zależność wartości prędkości ciała od czasu, drogę w dowolnym ruchu można wyznaczyć, obliczając pole powierzchni ograniczone krzywą i osią czasu. Ponieważ w zadaniu pytanie dotyczy drogi pokonanej w ciągu drugiej sekundy ruchu, zatem ograniczamy figurę pomiędzy 1 s a 2 s. Jednocześnie, szacując pole powierzchni nieznanej figury z nadmiarem, przybliżamy ją do jednej ze znanych figur płaskich – w tym przypadku będzie to pole trapezu (zakreskowane na rysunku). Obliczając pole trapezu, otrzymujemy: s = ((a+b)·h)/2 = ((1+4)·1)/2 = 2,5 m [m/s · s = m].",
+    "wskazowka": "Oszacuj pole pod wykresem w odpowiednim przedziale czasu.",
+    "rysunki": [
+      "z2_1.png",
+      "z2_2_2.png"
+    ],
+    "poprawki": [
+      "wstep: „ v, m/s t, s” → „”.",
+      "rozwiazanie: „v, m/s t, s ” → „”.",
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z2.3",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.3, II.13, I.5",
+    "typ": "rysunek",
+    "wstep": "Na wykresie przedstawiono zależność wartości prędkości poruszającego się po linii prostej samochodu w funkcji czasu.",
+    "polecenie": "Na rysunku przedstawiono poruszający się samochód oraz wektor jego prędkości chwilowej. Zaznacz na tym samym rysunku wektory chwilowego przyspieszenia i wypadkowej siły działającej na to ciało.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Oba wektory poziome, skierowane w lewo, zgodnie ze zwrotem wektora prędkości.",
+    "odpowiedz": "z2_3_3.png",
+    "rozwiazanie": "Mając do dyspozycji wykres przedstawiający zależność wartości prędkości ciała od czasu możemy odczytać, że wraz z upływem czasu rośnie niejednostajnie wartość prędkości ciała. Zatem ruch tego ciała określamy jako niejednostajnie przyspieszony. Kierunek i zwrot wektora przyspieszenia jest zatem z kierunkiem i zwrotem wektora prędkości. Jednocześnie, korzystając z II zasady dynamiki Newtona, stwierdzamy, że kierunek i zwrot wektora wypadkowej siły działającej na ciało jest zgodny z kierunkiem i zwrotem wektora przyspieszenia.",
+    "wskazowka": "Porównaj zwroty przyspieszenia i siły wypadkowej z kierunkiem ruchu.",
+    "rysunki": [
+      "z2_1.png",
+      "z2_3_2.png",
+      "z2_3_3.png"
+    ],
+    "poprawki": [
+      "wstep: „ v, m/s t, s” → „”.",
+      "odpowiedz: Odpowiedź CKE ma postać rysunku; wpisano jego nazwę z ekstrakcji."
+    ],
+    "uwagi": "W rozwiązaniu CKE brak słowa „zgodny” w zdaniu o przyspieszeniu; zachowano oryginał."
+  },
+  {
+    "id": "z3.1",
+    "decyzja": "pominąć",
+    "dzial": "mechanika",
+    "temat": "M1",
+    "wymagania": "II.1, II.4, II.6",
+    "typ": "zamknięte",
+    "wstep": "Dwaj piechurzy rozpoczęli marsz po poziomym prostym odcinku drogi. Na wykresie przedstawiono zależność położenia od czasu dla każdego z nich.",
+    "polecenie": "Zaznacz poprawne dokończenie zdania. Wartości prędkości obu piechurów oraz ich prędkości względnej są równe odpowiednio (Piechur I | Piechur II | Prędkość względna)",
+    "warianty": [
+      [
+        "A",
+        "125 m/min | 100 m/min | 25 m/min"
+      ],
+      [
+        "B",
+        "125 m/min | 100 m/min | 225 m/min"
+      ],
+      [
+        "C",
+        "100 m/min | 125 m/min | 25 m/min"
+      ],
+      [
+        "D",
+        "100 m/min | 125 m/min | 225 m/min"
+      ]
+    ],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "D",
+    "rozwiazanie": "Zwróć uwagę na to, że wykres dotyczy współrzędnej położenia. Analiza wykresu pozwala na stwierdzenie, że obaj piechurzy poruszają się w przeciwne strony, pierwszy z nich oddala się, a drugi zbliża do początku układu współrzędnych, czyli punktu x = 0. Wartość prędkości pierwszego piechura jest równa (500 m)/(5 min), czyli 100 m/min, a drugiego (500 m)/(4 min), czyli 125 m/min. Wartość prędkości względnej jest równa sumie obu prędkości, czyli 225 m/min, ponieważ poruszają się w przeciwne strony.",
+    "wskazowka": "",
+    "rysunki": [
+      "z3_1.png"
+    ],
+    "poprawki": [
+      "wstep: „ 0 1 2 3 4 5 6 7 t, min” → „”.",
+      "warianty: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "polecenie: „odpowiednio” → „odpowiednio (Piechur I | Piechur II | Prędkość względna)”.",
+      "rozwiazanie: „500 m Wartość prędkości pierwszego piechura jest równa, czyli 100 mmin, a drugiego 5 min 500 m, czyli 125 mmin. 4 min” → „Wartość prędkości pierwszego piechura jest równa (500 m)/(5 min), czyli 100 m/min, a drugiego (500 m)/(4 min), czyli 125 m/min.”.",
+      "rozwiazanie: „225 mmin” → „225 m/min”."
+    ],
+    "uwagi": "BRAK RYSUNKU: s. 8 – na dostępnym wykresie brak skali i jednostki osi położenia oraz oznaczenia I; nie można jednoznacznie odczytać wartości drogi."
+  },
+  {
+    "id": "z3.2",
+    "decyzja": "pominąć",
+    "dzial": "mechanika",
+    "temat": "M1",
+    "wymagania": "II.5, II.6",
+    "typ": "P-F",
+    "wstep": "Dwaj piechurzy rozpoczęli marsz po poziomym prostym odcinku drogi. Na wykresie przedstawiono zależność położenia od czasu dla każdego z nich.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Obaj piechurzy byli w ruchu jednocześnie przez 3 minuty marszu."
+      ],
+      [
+        "2",
+        "Piechur I minął piechura II po upływie około 90 s od momentu wyruszenia piechura I."
+      ],
+      [
+        "3",
+        "Piechur II w drugiej minucie swojego ruchu przeszedł nieco ponad 200 m."
+      ]
+    ],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. P 2. P 3. F",
+    "rozwiazanie": "1. Ruch pierwszego piechura zaczął się po upływie pierwszej minuty, a drugiego piechura zakończył się w końcu czwartej minuty ruchu. Obaj byli więc w ruchu jednocześnie przez 3 minuty. 2. Od momentu wyruszenia I piechura do spotkania (przecięcie linii na wykresie) upłynęło około 1,5 minuty, czyli ok. 90 s. 3. Druga minuta ruchu to przedział na osi czasu pomiędzy liczbami 1 i 2, czyli jedna minuta. Jeśli odczytamy na wykresie przebytą w tym czasie drogę, to okaże się, że jest ona mniejsza niż 200 m (wynosi ok. 130 m).",
+    "wskazowka": "",
+    "rysunki": [
+      "z3_1.png"
+    ],
+    "poprawki": [
+      "wstep: „ 0 1 2 3 4 5 6 7 t, min” → „”."
+    ],
+    "uwagi": "BRAK RYSUNKU: s. 8 – na dostępnym wykresie brak skali i jednostki osi położenia oraz oznaczenia I; nie można jednoznacznie odczytać wartości drogi."
+  },
+  {
+    "id": "z4.1",
+    "decyzja": "pominąć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.13",
+    "typ": "zamknięte",
+    "wstep": "Trzy jednakowe kuchenne elektroniczne wagi o masie 250 g każda, służące do odmierzania mas produktów spożywczych, ustawiono jedna na drugiej, a na górnej szalce wagi postawiono kubek o masie 150 g. Całość znajduje się na poziomym blacie stołu (patrz rysunek).",
+    "polecenie": "Zaznacz poprawne dokończenie zdania. Wskazania wag oznaczonych cyframi 1, 2 i 3 wynoszą odpowiednio (Waga nr 1 | Waga nr 2 | Waga nr 3)",
+    "warianty": [
+      [
+        "A",
+        "150 g | 250 g | 250 g"
+      ],
+      [
+        "B",
+        "150 g | 400 g | 650 g"
+      ],
+      [
+        "C",
+        "400 g | 650 g | 750 g"
+      ],
+      [
+        "D",
+        "400 g | 650 g | 900 g"
+      ]
+    ],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "B",
+    "rozwiazanie": "Analiza rysunku pozwala zauważyć, że waga nr 1 wskazuje tylko masę kubka, czyli 150 g. Na szalce drugiej wagi stoi pierwsza waga z kubkiem. Ich łączna masa jest równa: 150 g + 250 g = 400 g. I takie też jest wskazanie wagi nr 2. Na szalce trzeciej wagi postawiono dwie wagi, w tym jedną z kubkiem. Wskazanie wagi nr 3 jest więc równe: 150 g + 250 g + 250 g = 650 g.",
+    "wskazowka": "",
+    "rysunki": [
+      "z4_1.png"
+    ],
+    "poprawki": [
+      "polecenie: „odpowiednio” → „odpowiednio (Waga nr 1 | Waga nr 2 | Waga nr 3)”."
+    ],
+    "uwagi": "BRAK RYSUNKU: s. 8 – na ilustracji wag nie ma numerów 1–3; klucz zakłada numerowanie od góry."
+  },
+  {
+    "id": "z5.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.13, II.17",
+    "typ": "zamknięte",
+    "wstep": "Lokomotywa, jadąc ze stałą prędkością, ciągnie kilka przyczepionych do niej wagonów.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie. Wartość siły oddziaływania w połączeniu między sąsiednimi wagonami jest …, ponieważ …",
+    "warianty": [
+      [
+        "1",
+        "tym większa, im dane połączenie znajduje się bliżej lokomotywy,"
+      ],
+      [
+        "2",
+        "jednakowa we wszystkich połączeniach,"
+      ],
+      [
+        "3",
+        "tym mniejsza, im dane połączenie znajduje się bliżej lokomotywy,"
+      ],
+      [
+        "A",
+        "tym większą wartość ma całkowita siła oporu działająca na wagony znajdujące się przed nim."
+      ],
+      [
+        "B",
+        "każdy wagon porusza się ze stałą prędkością, co oznacza, że wartości sił oddziaływania z sąsiednimi wagonami muszą być równe."
+      ],
+      [
+        "C",
+        "tym większą wartość ma całkowita siła oporu działająca na wagony znajdujące się za nim."
+      ]
+    ],
+    "poprawna": [
+      "1",
+      "C"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. C",
+    "rozwiazanie": "Rozważmy dla przykładu jadącą ze stałą prędkością lokomotywę ciągnącą 3 wagony. Opisaną sytuację przedstawiono na uproszczonym rysunku. Przyjęto takie oznaczenia, że wektory wszystkich sił zwróconych zgodnie ze zwrotem prędkości pociągu mają znaki dodatnie, natomiast wektory wszystkich sił zwróconych przeciwnie niż zwrot prędkości pociągu mają znaki ujemne. Siłę ciągu lokomotywy oznaczono przez →{F_{c}}. Na lokomotywę działa siła oporu −→{F_{op0}}, na 1. wagon −→{F_{op1}}, na 2. wagon −→{F_{op2}}, a na 3. −→{F_{op3}}. Odpowiednio oznaczono także siły oddziaływania między sąsiednimi wagonami, np. siłę oddziaływania między 1., a 2. wagonem −→{F_{12}} (siła działająca na 1. wagon) oraz →{F_{12}} (siła działająca na 2. wagon). Analogicznie oznaczono siły oddziaływania w pozostałych połączeniach. Wartości wyżej wymienionych sił oznaczmy tymi samymi symbolami bez wektorów, a więc: F_{op0}, F_{op1}, F_{op2}, F_{op3}, F_{01}, F_{12}, F_{23}, F_{c}. Pociąg porusza się ze stałą prędkością, więc wypadkowa siła działająca na każdy wagon musi być równa 0. Oznacza to, że na przykład dla 2. wagonu zachodzi równość: F_{12} = F_{op2} + F_{23}. Jak widać, wartość siły oddziaływania z wagonem znajdującym się bliżej lokomotywy jest większa niż wartość siły oddziaływania z wagonem znajdującym się dalej od lokomotywy (stwierdzenie 1). Jak już zostało wspomniane, wypadkowa siła działająca na każdy wagon jest równa 0, a więc zachodzą następujące równości: dla 3. wagonu F_{23} = F_{op3}, dla 2. wagonu F_{12} = F_{op2} + F_{23}, co po uwzględnieniu, że F_{23} = F_{op3} można zapisać F_{12} = F_{op2} + F_{op3}, dla 1. wagonu F_{01} = F_{12} + F_{op1}, co po uwzględnieniu, że F_{12} = F_{op2} + F_{op3} można zapisać F_{01} = F_{op1} + F_{op2} + F_{op3}. Analogiczne rozważania można przeprowadzić dla dowolnej liczby wagonów. Jak widać, wartość siły oddziaływania między wagonami w danym połączeniu jest równa sumie wartości sił oporu działających na wagony znajdujące się za nim (uzasadnienie C).",
+    "wskazowka": "Rozważ równowagę sił działających na wagony za wybranym połączeniem.",
+    "rysunki": [
+      "z5_1.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "warianty: Rozdzielono kolumny stwierdzeń i uzasadnień zgodnie z tabelą CKE.",
+      "polecenie: Odtworzono łącznik „ponieważ” z tabeli wariantów."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z6.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.12, II.13, II.17",
+    "typ": "rysunek",
+    "wstep": "Na zakończenie sezonu narciarskiego odbywały się nietypowe zawody narciarskie. Zawody polegały na przejechaniu na nartach przez zbiornik z wodą. Rozpędzony narciarz wjeżdżał na powierzchnię wody, a następnie ślizgając się po jej powierzchni docierał do drugiego brzegu (patrz rysunek). Podczas jazdy po wodzie zmniejszała się wartość prędkości narciarza. Masa narciarza razem z nartami wynosi 90 kg. Odległość między brzegami zbiornika z wodą wynosi 20 m.",
+    "polecenie": "Na rysunku dorysuj i oznacz wektory sił działających na narciarza jadącego po powierzchni wody. Zaznacz siłę wypadkową.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Siła ciężkości w dół, reakcja wody w górę o tej samej wartości, siła oporu i wypadkowa przeciwnie do ruchu.",
+    "odpowiedz": "z6_1_2.png",
+    "rozwiazanie": "W kierunku pionowym na narciarza działają dwie siły: siła ciężkości →{Q} oraz siła →{R}, pojawiająca się w wyniku ślizgania się nart po powierzchni wody. Siły te równoważą się. W kierunku poziomym działa siła oporu ruchu →{F_{op}}. Powoduje ona ruch opóźniony.",
+    "wskazowka": "Rozpatrz siły działające w pionie i poziomie.",
+    "rysunki": [
+      "z6_1.png",
+      "z6_1_2.png"
+    ],
+    "poprawki": [
+      "wstep: Przywrócono ostatni wiersz wstępu ze s. 9.",
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "odpowiedz: Odpowiedź CKE ma postać rysunku; wpisano jego nazwę z ekstrakcji."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z6.2",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.20, II.17",
+    "typ": "otwarte",
+    "wstep": "Na zakończenie sezonu narciarskiego odbywały się nietypowe zawody narciarskie. Zawody polegały na przejechaniu na nartach przez zbiornik z wodą. Rozpędzony narciarz wjeżdżał na powierzchnię wody, a następnie ślizgając się po jej powierzchni docierał do drugiego brzegu (patrz rysunek). Podczas jazdy po wodzie zmniejszała się wartość prędkości narciarza. Masa narciarza razem z nartami wynosi 90 kg. Odległość między brzegami zbiornika z wodą wynosi 20 m.",
+    "polecenie": "Narciarz tuż przed wjechaniem do wody poruszał się z prędkością o wartości 18 m/s, a tuż po wyjechaniu z wody 12 m/s. Oblicz wartość średniej siły oporu ruchu narciarza podczas jazdy po powierzchni wody. Należy założyć, że wartość tej siły była stała.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "F_{h}",
+        "wartosc": 405,
+        "jednostka": "N",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "Wartość siły oporu ruchu wynosi F_{h} = 405 N.",
+    "rozwiazanie": "Należy zauważyć, że wypadkowa siła działająca na narciarza podczas jazdy po powierzchni wody powoduje zmianę jego energii kinetycznej: W_{h} = ∆E_{k}. Podstawiając do tego równania wzory na pracę siły hamującej oraz zmianę energii kinetycznej narciarza: W_{h} = F_{h} ⋅ s ⋅ cos 180° = −F_{h} ⋅ s, ∆E_{k} = (1/2)m(v_{2}^{2} − v_{1}^{2}), otrzymamy: −F_{h} ⋅ s = (1/2)m(v_{2}^{2} − v_{1}^{2}). Przekształcając powyższe wyrażenie, uzyskamy: F_{h} = m/(2⋅s) (v_{1}^{2} − v_{2}^{2}) [kg/m ⋅ m^{2}/s^{2} = N]. Obliczenie wartości siły oporu ruchu: F_{h} = 90/(2⋅20) (18^{2} − 12^{2}) N = 405 N.",
+    "wskazowka": "Porównaj zmianę energii kinetycznej z pracą siły oporu.",
+    "rysunki": [
+      "z6_1.png"
+    ],
+    "poprawki": [
+      "wstep: Przywrócono ostatni wiersz wstępu ze s. 9.",
+      "polecenie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "odpowiedz: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z7.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M1",
+    "wymagania": "II.1, II.4, I.1",
+    "typ": "otwarte",
+    "wstep": "Pasażer jadącego pociągu zaobserwował przez okno, że słupki rozmieszczone co 200 m po jednej ze stron linii kolejowej mija dokładnie co 5 s. Zmierzył także, że jadącemu w przeciwnym kierunku pociągowi o długości 220 m złożonemu z lokomotywy oraz 8 wagonów przejazd obok okna, przez które patrzył, zajęło 4 s.",
+    "polecenie": "Oblicz wartości prędkości obu pociągów, zakładając, że poruszały się ruchem jednostajnym. Wyniki wyraź w kilometrach na godzinę.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "144 km/h dla pociągu obserwatora, 54 km/h dla mijanego; uwzględnienie przeciwnych zwrotów prędkości.",
+    "odpowiedz": "v_{0} = 144 km/h (wartość prędkości pociągu, w którym jechał obserwator)\nv_{1} = 54 km/h (wartość prędkości mijanego pociągu).",
+    "rozwiazanie": "Wartość prędkości pociągu, w którym jechał pasażer, była równa: v_{0} = s_{0}/t_{0} = 40 m/s = 144 km/h, gdzie: s_{0} = 200 m odległość między słupkami, t_{0} = 5 s odstęp czasowy między mijaniem kolejnych słupków. Wartość prędkości względnej obu pociągów wynosiła: v_{w} = l/t_{1} = 55 m/s = 198 km/h, gdzie: l = 220 m długość mijanego pociągu, t_{1} = 4 s czas przejazdu drugiego pociągu obok okna, przez które patrzył obserwator. Wartość prędkości mijanego pociągu była natomiast równa: v_{1} = v_{w} − v_{0} = 15 m/s = 54 km/h.",
+    "wskazowka": "Najpierw wyznacz prędkość względem słupków, potem prędkość względną pociągów.",
+    "rysunki": [],
+    "poprawki": [
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "odpowiedz: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z8.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.18, II.24",
+    "typ": "otwarte",
+    "wstep": "Pasażer pociągu wiózł akwarium o następujących wymiarach wewnętrznych: długość 40 cm, szerokość 25 cm, wysokość 25 cm. Akwarium to zostało wypełnione wodą do wysokości 20 cm i nie było zakryte od góry. Umieszczono je poziomo, a jego najdłuższa krawędź była równoległa do kierunku jazdy. Opisaną sytuację przedstawiono w przekroju poprzecznym na uproszczonym rysunku.",
+    "polecenie": "Oblicz maksymalną wartość opóźnienia pociągu podczas hamowania, przy którym woda w całości pozostanie w akwarium.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "a",
+        "wartosc": 2.5,
+        "jednostka": "m/s^{2}",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "a = 0,25 ⋅ g ≈ 2,45 m/s^{2} ≈ 2,5 m/s^{2}",
+    "rozwiazanie": "Podczas hamowania powierzchnia wody jest nachylona pod pewnym kątem α w stosunku do poziomu. Sytuację taką pokazano w przekroju poprzecznym na rysunku 1. Możemy przyjąć następujące oznaczenia sił działających na element masy wody ∆m znajdujący się na powierzchni: siła ciężkości →{F_{c}} (jej wartość jest równa F_{c} = ∆m ⋅ g), składowa siły ciężkości leżąca w płaszczyźnie rysunku równoległa do powierzchni wody →{F_{c II}} (jej wartość jest równa F_{c II} = F_{c} ⋅ sin α = ∆m ⋅ g ⋅ sin α), siła bezwładności →{F_{b}} (jej wartość jest równa F_{b} = ∆m ⋅ a), składowa siły bezwładności leżąca w płaszczyźnie rysunku równoległa do powierzchni wody →{F_{b II}} (jej wartość jest równa F_{b II} = F_{b} ⋅ cos α = ∆m ⋅ a ⋅ cos α), gdzie g jest wartością przyspieszenia ziemskiego, natomiast a – wartością opóźnienia pociągu podczas hamowania. Zachodzi równość: F_{c II} = F_{b II}, zatem ∆m ⋅ g ⋅ sin α = ∆m ⋅ a ⋅ cos α, stąd g ⋅ sin α = a ⋅ cos α, a więc tg α = sin α/cos α = a/g. Jak można zobaczyć na rysunku 2, maksymalny kąt α nachylenia lustra wody w stosunku do poziomu, przy którym woda w całości pozostanie w akwarium, spełnia relację: tg α = (5 cm)/(20 cm) = (10 cm)/(40 cm) = 0,25. Tak więc a/g = tg α = 0,25, a zatem maksymalna wartość opóźnienia pociągu podczas hamowania, przy którym woda w całości pozostanie w akwarium, jest równa: a = 0,25 ⋅ g ≈ 2,45 m/s^{2} ≈ 2,5 m/s^{2}.",
+    "wskazowka": "Rozłóż siły działające na element cieczy w układzie hamującego pociągu.",
+    "rysunki": [
+      "z8_1.png",
+      "z8_1_2.png",
+      "z8_1_3.png"
+    ],
+    "poprawki": [
+      "wstep: „ kierunek ruchu pociągu” → „”.",
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "odpowiedz: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z9.1",
+    "decyzja": "włączyć",
+    "dzial": "drgania",
+    "temat": "D3",
+    "wymagania": "V.6, II.20",
+    "typ": "otwarte",
+    "wstep": "Wyrzutnię służącą do badania rzutu poziomego tworzy sprężyna o stałej sprężystości k = 200 N/m miotająca kulkę o masie m = 10 g. Po zwolnieniu ściśniętej o x = 4 cm sprężyny kulka została wyrzucona poziomo. Upadając na podłoże z pianki, wydrążyła kanał (patrz rysunek), który pozwolił zmierzyć kąt, jaki w chwili upadku tworzył z kierunkiem pionowym wektor prędkości kulki. Kąt ten był równy α = 60°. W czasie lotu pocisku pomiń opory ruchu.",
+    "polecenie": "Oblicz wartość prędkości, z jaką wystrzelona została kulka.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "v_{0}",
+        "wartosc": 5.66,
+        "jednostka": "m/s",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "v_{0} = 5,66 m/s",
+    "rozwiazanie": "Energia zgromadzona w ściśniętej sprężynie zostanie przekazana kulce i zamieniona na jej energię kinetyczną. Skorzystaj z zasady zachowania energii i oblicz wartość prędkości kulki. E_{ps} = E_{k}; (k·x^{2})/2 = (m·v_{0}^{2})/2; v_{0} = √((k·x^{2})/m) = √((200·0,04^{2})/0,01) = √32 = 5,66 [√(((N/m)·m^{2})/kg) = √(((kg·m/s^{2})·m)/kg) = √(m^{2}/s^{2}) = m/s].",
+    "wskazowka": "Przyrównaj energię sprężystości do energii kinetycznej kulki.",
+    "rysunki": [
+      "z9_1.png"
+    ],
+    "poprawki": [
+      "wstep: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "odpowiedz: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z9.2",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M1",
+    "wymagania": "II.7, II.4",
+    "typ": "otwarte",
+    "wstep": "Wyrzutnię służącą do badania rzutu poziomego tworzy sprężyna o stałej sprężystości k = 200 N/m miotająca kulkę o masie m = 10 g. Po zwolnieniu ściśniętej o x = 4 cm sprężyny kulka została wyrzucona poziomo. Upadając na podłoże z pianki, wydrążyła kanał (patrz rysunek), który pozwolił zmierzyć kąt, jaki w chwili upadku tworzył z kierunkiem pionowym wektor prędkości kulki. Kąt ten był równy α = 60°. W czasie lotu pocisku pomiń opory ruchu.",
+    "polecenie": "Przyjmij, że kulka wystrzelona została z prędkością o wartości v_{0} = 5,66 m/s. Wykaż, że czas lotu kulki wynosi t = 1/3 s.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Wykazanie zależności tg α = v_{0}/(gt), podstawienie i uzyskanie t ≈ 1/3 s.",
+    "odpowiedz": "tg α = v_{0}/(gt) ⇒ g · t · tg α = v_{0}; t = v_{0}/(g · tg α) [(m/s)/(m/s^{2}) = m/s · s^{2}/m = s]; t = 5,66/(10 · 1,732) = 0,327 s; t ≈ 1/3 s",
+    "rozwiazanie": "Wykorzystaj informację o kącie, jaki z kierunkiem pionowym tworzy w chwili upadku wektor prędkości kulki α = 60°. Ponieważ pomijamy opory ruchu, jedyną działającą na nią w trakcie lotu siłą jest siła grawitacji. Rozpatrzmy osobno ruch kulki w kierunku poziomym i pionowym. W kierunku poziomym nie działa na nią żadna siła, zgodnie z I zasadą dynamiki kulka porusza się ruchem jednostajnym prostoliniowym. W chwili upadku wartość składowej poziomej jej prędkości jest równa v_{0}. W kierunku pionowym kulka porusza się ruchem jednostajnie przyspieszonym z przyspieszeniem ziemskim (spada swobodnie). W chwili upadku składowa pionowa jej prędkości osiągnie wartość v_{y} = g · t. Tangens kąta pomiędzy tymi wektorami jest równy: tg α = v_{0}/(gt) ⇒ g · t · tg α = v_{0}, stąd: t = v_{0}/(g · tg α) [(m/s)/(m/s^{2}) = m/s · s^{2}/m = s]; t = 5,66/(10 · 1,732) = 0,327 ≈ 1/3 s.",
+    "wskazowka": "Rozłóż prędkość na składowe i wykorzystaj tangens kąta.",
+    "rysunki": [
+      "z9_1.png",
+      "z9_2_2.png",
+      "z9_2_3.png"
+    ],
+    "poprawki": [
+      "wstep: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "polecenie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "odpowiedz: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "polecenie: „t ≈ 1/3 s” → „t = 1/3 s”."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z9.3",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M1",
+    "wymagania": "II.7, I.5",
+    "typ": "otwarte",
+    "wstep": "Wyrzutnię służącą do badania rzutu poziomego tworzy sprężyna o stałej sprężystości k = 200 N/m miotająca kulkę o masie m = 10 g. Po zwolnieniu ściśniętej o x = 4 cm sprężyny kulka została wyrzucona poziomo. Upadając na podłoże z pianki, wydrążyła kanał (patrz rysunek), który pozwolił zmierzyć kąt, jaki w chwili upadku tworzył z kierunkiem pionowym wektor prędkości kulki. Kąt ten był równy α = 60°. W czasie lotu pocisku pomiń opory ruchu.",
+    "polecenie": "Oblicz wartość prędkości, z jaką kulka uderzyła w piankę, wykorzystując jedynie znajomość kąta α = 60° i prędkości początkowej kulki v_{0} = 5,66 m/s.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "v_{w}",
+        "wartosc": 6.54,
+        "jednostka": "m/s",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "v_{w} = 6,54 m/s",
+    "rozwiazanie": "Sporządź pomocniczy rysunek ilustrujący opisaną w treści zadania sytuację. Skorzystaj z zależności: sin α = v_{0}/v_{w} ⇒ v_{w} = v_{0}/sin α; v_{w} = 5,66/0,866 = 6,54 m/s.",
+    "wskazowka": "Powiąż wartość prędkości wypadkowej ze składową poziomą.",
+    "rysunki": [
+      "z9_1.png",
+      "z9_3_2.png"
+    ],
+    "poprawki": [
+      "wstep: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "polecenie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "odpowiedz: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z10.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M1",
+    "wymagania": "II.7, II.4",
+    "typ": "otwarte",
+    "wstep": "W wysokiej wieży zamku księcia Arnolda zamknięta została księżniczka Eliza. Pewnego dnia udało się jej zdobyć plany zamku, dzięki którym możliwa była jej ucieczka. Plany umieściła wewnątrz kapsułki, którą zamierzała rzucić w taki sposób, aby wylądowała u stóp ukochanego rycerza Rolanda. Roland znajduje się po drugiej stronie fosy, w odległości 15 m od wieży. W chwili wyrzutu kapsułka znajduje się na wysokości 20 m (patrz rysunek). Zakładamy, że podczas lotu na kapsułkę nie działają siły oporu powietrza, a kierunek początkowy prędkości kapsułki był poziomy.",
+    "polecenie": "Oblicz wartość prędkości, z jaką księżniczka Eliza powinna wyrzucić kapsułkę, aby ta upadła u stóp Rolanda.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "v",
+        "wartosc": 7.5,
+        "jednostka": "m/s",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "Wartość prędkości początkowej: v = 7,5 m/s.",
+    "rozwiazanie": "W kierunku poziomym ruch jest jednostajny, bo na kapsułkę w tym kierunku nie działają siły. Równanie drogi w kierunku poziomym: s = v ⋅ t. W kierunku pionowym na kapsułkę działa siła ciężkości, pod wpływem której porusza się ona ruchem jednostajnie przyspieszonym bez prędkości początkowej. Równanie drogi w kierunku pionowym: h = (1/2) ⋅ g ⋅ t^{2}. Z ostatniego równania należy wyznaczyć czasu lotu kapsułki: t = √((2 ⋅ h)/g). Z równania drogi w kierunku poziomym należy wyznaczyć wartość prędkości początkowej: v = s/t = s ⋅ √(g/(2 ⋅ h)). Po podstawieniu danych do wzoru otrzymujemy: v = 15 m ⋅ √((10 m/s^{2})/(2 ⋅ 20 m)) = 7,5 m/s.",
+    "wskazowka": "Wyznacz czas spadania, a następnie użyj równania ruchu poziomego.",
+    "rysunki": [
+      "z10_1.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "odpowiedz: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "rysunki: Usunięto obrazy wzorów przepisanych do tekstu lub dołączono rysunek wspólny dla zadania."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z10.2",
+    "decyzja": "włączyć",
+    "dzial": "metody",
+    "temat": "W02",
+    "wymagania": "I.6, I.9, I.14, V.1",
+    "typ": "rysunek",
+    "wstep": "W wysokiej wieży zamku księcia Arnolda zamknięta została księżniczka Eliza. Pewnego dnia udało się jej zdobyć plany zamku, dzięki którym możliwa była jej ucieczka. Plany umieściła wewnątrz kapsułki, którą zamierzała rzucić w taki sposób, aby wylądowała u stóp ukochanego rycerza Rolanda. Roland znajduje się po drugiej stronie fosy, w odległości 15 m od wieży. W chwili wyrzutu kapsułka znajduje się na wysokości 20 m (patrz rysunek). Zakładamy, że podczas lotu na kapsułkę nie działają siły oporu powietrza, a kierunek początkowy prędkości kapsułki był poziomy.",
+    "polecenie": "Niestety, w wyniku złego dobrania parametrów ruchu kapsułka wpadła do wody. Księżniczka postanowiła przygotować specjalną procę. Dysponowała gumą o nieznanym współczynniku sprężystości, którą planowała użyć do budowy procy. W celu wyznaczenia współczynnika sprężystości gumy Eliza zawieszała na niej woreczek z kulkami o masie 100 g każda (patrz rysunek). Wyniki pomiarów zapisała w tabeli.\n| Masa kulek m (g) | 0 | 100 | 200 | 300 | 400 | 500 |\n| Wydłużenie gumy x (cm) | 0 | 0,3 | 0,7 | 0,9 | 1,1 | 1,5 |\nNiepewność pomiarowa wydłużenia gumy wynosiła ± 0,1 cm.\nA. Na podstawie danych z tabeli sporządź wykres zależności wydłużenia gumy od siły rozciągającej. Na wykresie zaznacz niepewności pomiarowe.\nB. Na podstawie wykresu oblicz współczynnik sprężystości gumy badanej przez księżniczkę Elizę.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Wykres x(F), F w N, x w cm, punkty pomiarowe z niepewnością ±0,1 cm, prosta najlepszego dopasowania, współczynnik sprężystości około 333 N/m z nachylenia.",
+    "odpowiedz": "Wykres zależności rozciągnięcia gumy od ciężaru kulek. Współczynnik sprężystości gumy k = 333 N/m.",
+    "rozwiazanie": "Na osi poziomej należy zaznaczyć wartość siły rozciągającej, a na osi pionowej – rozciągnięcie gumy. Siłą rozciągającą jest ciężar kulek. Znając masę kulek, można obliczyć ciężar obciążenia. Na wykresie należy nanieść punkty pomiarowe. W treści zadania podano niepewność pomiarową wydłużenia gumy. Do każdego punktu pomiarowego należy dorysować odcinek niepewności pomiarowej. Na tak przygotowanym wykresie należy poprowadzić prostą najlepszego dopasowania. Wybierając punkt leżący na prostej, należy zapisać wartość siły oraz odpowiadające tej wartości rozciągnięcie gumy. Korzystając ze wzoru: F = −k ⋅ x, można obliczyć współczynnik sprężystości gumy. k = F/x = (3 N)/(0,9 ⋅ 10^{−2} m) = 333 N/m.",
+    "wskazowka": "Przelicz masy na ciężary i wyznacz nachylenie prostej najlepszego dopasowania.",
+    "rysunki": [
+      "z10_1.png",
+      "z10_2_2.png",
+      "z10_2_3.png",
+      "z10_2_1.png"
+    ],
+    "poprawki": [
+      "polecenie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "odpowiedz: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "uwagi: „s. 12” → „s. 11”."
+    ],
+    "uwagi": "BRAK RYSUNKU: s. 11 – schemat gumy z obciążeniem (oznaczenia l_{0}, x); dane tabelaryczne wystarczają do rozwiązania. W obliczeniu k używa się wartości siły; znak minus w prawie Hooke’a odnosi się do zwrotu siły sprężystości."
+  },
+  {
+    "id": "z10.3",
+    "decyzja": "włączyć",
+    "dzial": "drgania",
+    "temat": "D3",
+    "wymagania": "V.6, II.20",
+    "typ": "otwarte",
+    "wstep": "W wysokiej wieży zamku księcia Arnolda zamknięta została księżniczka Eliza. Pewnego dnia udało się jej zdobyć plany zamku, dzięki którym możliwa była jej ucieczka. Plany umieściła wewnątrz kapsułki, którą zamierzała rzucić w taki sposób, aby wylądowała u stóp ukochanego rycerza Rolanda. Roland znajduje się po drugiej stronie fosy, w odległości 15 m od wieży. W chwili wyrzutu kapsułka znajduje się na wysokości 20 m (patrz rysunek). Zakładamy, że podczas lotu na kapsułkę nie działają siły oporu powietrza, a kierunek początkowy prędkości kapsułki był poziomy.",
+    "polecenie": "Po sporządzeniu procy księżniczka Eliza umieściła ją w takim miejscu wieży, że kapsuła z wiadomością dla Rolanda powinna być wystrzelona poziomo z prędkością o wartości 10 m/s. Schematyczny rysunek procy oraz uproszczony schemat działania procy do obliczeń przedstawiono na rysunkach. Współczynnik sprężystości gumy użytej do budowy procy wynosi 300 N/m. Masa kapsułki wynosi 100 g. Oblicz, na jaką odległość d księżniczka Eliza musi naciągnąć gumę procy, aby kapsułka została wystrzelona z prędkością o wartości 10 m/s.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "x",
+        "wartosc": 0.129,
+        "jednostka": "m",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "Rozciągnięcie procy wynosi x = 12,9⋅10^{−2} m.",
+    "rozwiazanie": "Aby rozwiązać to zadanie, należy skorzystać z zasady zachowania energii mechanicznej. Energia potencjalna sprężystości rozciągniętej gumy zamieni się w energię kinetyczną kapsułki: E_{ps} = E_{k}. Pamiętać przy tym należy, że do budowy procy użyto gumy złożonej na połowę: (1/2)⋅(2k)⋅x^{2} = (1/2)⋅m⋅v^{2}, gdzie: k – współczynnik sprężystości gumy, x – rozciągnięcie procy, m – masa kapsułki, v – wartość prędkości kapsułki w chwili wystrzelenia. Przekształcając powyższe równanie, otrzymamy: x = √((m⋅v^{2})/(2⋅k)) [√((kg⋅(m/s)^{2})/(N/m)) = √((N⋅m)/(N/m)) = m]. Po podstawieniu danych do wzoru otrzymamy: x = √((0,1⋅10^{2})/(2⋅300)) m = 12,9⋅10^{−2} m.",
+    "wskazowka": "Porównaj energię zgromadzoną w gumie z energią kinetyczną kapsułki.",
+    "rysunki": [
+      "z10_1.png",
+      "z10_3_2.png",
+      "z10_3_3.png"
+    ],
+    "poprawki": [
+      "polecenie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "odpowiedz: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "rysunki: Usunięto obrazy wzorów przepisanych do tekstu lub dołączono rysunek wspólny dla zadania.",
+      "uwagi: Doprecyzowano założenia fizyczne po obejrzeniu schematu."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: schemat na s. 12 pozwala utożsamić d z wydłużeniem każdej gałęzi gumy; rozwiązanie przyjmuje 2k jako sztywność układu. Jeżeli podane 300 N/m dotyczy całej gumy przed złożeniem na pół, każda połowa ma sztywność 2k, a obie razem 4k. Wynik CKE wymaga założenia, że k dotyczy pojedynczej gałęzi. Zachowano odpowiedź źródłową."
+  },
+  {
+    "id": "z11.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.20, II.4, III.7",
+    "typ": "P-F",
+    "wstep": "Blobbing jest jedną z ekstremalnych atrakcji parków wodnych. Osoba, która ma być „wystrzelona” w powietrze, kładzie się na końcu wielkiego szczelnego worka z tworzywa wypełnionego powietrzem pod niewielkim ciśnieniem. Worek ze względów bezpieczeństwa umieszczony jest na powierzchni dość głębokiego akwenu wodnego. Na drugi koniec worka skacze z podwyższonej platformy druga osoba (a nawet 2 lub 3 osoby), wystrzeliwując leżącego wysoko do góry. Zdjęcie przedstawia poszczególne fazy takiego „skoku”. Źródło: http://mainundmeer.de/index.php/aktiv_event/events/schweinfurt-blobbt.html [dostęp: 25.02.2015]. Analizując zdjęcie, można na podstawie wysokości, z jakiej spada osoba skacząca i wysokości na jaką jest wyrzucana druga osoba, oszacować straty energii na ok. 35% (przy założeniu, że masa osoby skaczącej i wyrzucanej są do siebie zbliżone).",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Umieszczenie worka na twardym betonowym podłożu nie miałoby wpływu na wartość strat energii."
+      ],
+      [
+        "2",
+        "Osoba wyrzucona do góry (fotografia) w chwili oderwania się od powierzchni worka poruszała się jedynie ruchem postępowym."
+      ],
+      [
+        "3",
+        "Wartość opóźnienia w czasie zderzenia z workiem osoby spadającej jest większa od wartości przyspieszenia osoby wyrzucanej do góry."
+      ]
+    ],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. F 2. F 3. P",
+    "rozwiazanie": "1. W sytuacji, gdy worek znajduje się na powierzchni wody podczas przekazywania energii kinetycznej osoby skaczącej osobie wyrzucanej, woda, na której spoczywa worek, ulega odkształceniu, pochłaniając część energii osoby skaczącej. Gdyby worek znajdował się na twardym betonowym podłożu, powyższa sytuacja nie miałaby miejsca, zatem straty energii byłyby mniejsze. 2. Na fotografii można zauważyć, że osoba wyrzucona do góry podczas lotu wykonuje pełny obrót. Osoba wyrzucona podczas lotu nie może sama sobie nadać ruchu obrotowego (wynika to z zasady zachowania momentu pędu i III zasady dynamiki dla ruchu obrotowego), zatem w chwili oderwania się od powierzchni worka musiała poruszać się ruchem obrotowym. 3. Osoba wyrzucona wznosi się na mniejszą maksymalną wysokość w porównaniu z wysokością, z jakiej znajdowała się osoba spadająca, czyli maksymalna prędkość, jaką uzyskuje osoba wyrzucona, jest mniejsza od maksymalnej prędkości osoby spadającej. Droga hamowania osoby spadającej i droga przyspieszania osoby wyrzucanej są praktycznie takie same, czyli osoba wyrzucana poruszała się z mniejszym przyspieszeniem.",
+    "wskazowka": "Rozważ przemiany energii, moment pędu i zmiany prędkości.",
+    "rysunki": [
+      "z11_1.png"
+    ],
+    "poprawki": [],
+    "uwagi": "BŁĄD KLUCZA CKE: w uzasadnieniu pkt 3 przyjęto równość dróg hamowania i przyspieszania bez danych; pkt 1 zależy od właściwości podłoża, a pkt 2 nie uwzględnia możliwości obrotu deformowalnego ciała przy zerowym całkowitym momencie pędu. Klucz zachowano; wymagana weryfikacja założeń. Brak bezwarunkowo poprawnej pełnej sekwencji P–F, dlatego pole poprawna pozostaje puste."
+  },
+  {
+    "id": "z11.2",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M1",
+    "wymagania": "II.4, I.3",
+    "typ": "otwarte",
+    "wstep": "Blobbing jest jedną z ekstremalnych atrakcji parków wodnych. Osoba, która ma być „wystrzelona” w powietrze, kładzie się na końcu wielkiego szczelnego worka z tworzywa wypełnionego powietrzem pod niewielkim ciśnieniem. Worek ze względów bezpieczeństwa umieszczony jest na powierzchni dość głębokiego akwenu wodnego. Na drugi koniec worka skacze z podwyższonej platformy druga osoba (a nawet 2 lub 3 osoby), wystrzeliwując leżącego wysoko do góry. Zdjęcie przedstawia poszczególne fazy takiego „skoku”. Źródło: http://mainundmeer.de/index.php/aktiv_event/events/schweinfurt-blobbt.html [dostęp: 25.02.2015]. Analizując zdjęcie, można na podstawie wysokości, z jakiej spada osoba skacząca i wysokości na jaką jest wyrzucana druga osoba, oszacować straty energii na ok. 35% (przy założeniu, że masa osoby skaczącej i wyrzucanej są do siebie zbliżone).",
+    "polecenie": "Wysokość lotu osoby wyrzuconej do góry (fotografia obok) można oszacować na około 8 m. Oszacuj całkowity czas lotu wyrzuconej osoby. Pomiń opory ruchu w powietrzu.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "∆t_{c}",
+        "wartosc": 2.6,
+        "jednostka": "s",
+        "tolerancja": 0.05
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "∆t_{c} ≈ 2,6 s",
+    "rozwiazanie": "Można przyjąć, że czas wznoszenia na maksymalną wysokość i opadania z maksymalnej wysokości są sobie równe. Każdy z tych czasów można obliczyć, korzystając z kinematycznych równań ruchu: h = v_{0} ⋅ ∆t + (g ⋅ ∆t^{2})/2, oraz v = v_{0} + g∆t. Rozpatrując, np. czas wznoszenia, po uwzględnieniu, że ruch jest jednostajnie opóźniony i dokonaniu przekształceń, otrzymamy: ∆t = √((2 ⋅ h)/g). Po dokonaniu obliczeń otrzymamy czas wznoszenia: ∆t = √((2 ⋅ 8 m)/10) ≈ 1,3 s. Zatem całkowity czas lotu: ∆t_{c} = 2 ⋅ 1,3 s = 2,6 s.",
+    "wskazowka": "Wyznacz czas wznoszenia na podaną wysokość.",
+    "rysunki": [
+      "z11_1.png",
+      "z11_3_2.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "odpowiedz: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "rysunki: Usunięto obrazy wzorów przepisanych do tekstu lub dołączono rysunek wspólny dla zadania.",
+      "rysunki: Przyłączono fotografię wspólną ze s. 13, odnotowaną przy z11.3."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z11.3",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.20, II.21",
+    "typ": "otwarte",
+    "wstep": "Blobbing jest jedną z ekstremalnych atrakcji parków wodnych. Osoba, która ma być „wystrzelona” w powietrze, kładzie się na końcu wielkiego szczelnego worka z tworzywa wypełnionego powietrzem pod niewielkim ciśnieniem. Worek ze względów bezpieczeństwa umieszczony jest na powierzchni dość głębokiego akwenu wodnego. Na drugi koniec worka skacze z podwyższonej platformy druga osoba (a nawet 2 lub 3 osoby), wystrzeliwując leżącego wysoko do góry. Zdjęcie przedstawia poszczególne fazy takiego „skoku”. Źródło: http://mainundmeer.de/index.php/aktiv_event/events/schweinfurt-blobbt.html [dostęp: 25.02.2015]. Analizując zdjęcie, można na podstawie wysokości, z jakiej spada osoba skacząca i wysokości na jaką jest wyrzucana druga osoba, oszacować straty energii na ok. 35% (przy założeniu, że masa osoby skaczącej i wyrzucanej są do siebie zbliżone).",
+    "polecenie": "Jedną z rekordowych wysokości lotu uzyskano w 2011 r. Wysokość, na jaką wzniosła się wtedy wystrzelona osoba, wyniosła 17 m. Na worek skoczyły wówczas jednocześnie 3 osoby z platformy znajdującej się na wysokości ok. 10 m. Na podstawie: http://biurorekordow.pl/blobbing-rekord-guinessa- na-najwyzszy-skok/ [dostęp: 16.06.2015]. Zbadaj, czy wartość straty energii podczas tego rekordowego skoku była taka sama, jak strata energii określona na podstawie przedstawionego zdjęcia. Przyjmij, że masy wszystkich 4 osób biorących udział w skoku były jednakowe.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Strata około 43%, większa niż 35% na fotografii, obliczona z porównania energii potencjalnych.",
+    "odpowiedz": "Straty energii wynosiły ok. 43% i były większe od strat energii określonych na podstawie przedstawionego zdjęcia.",
+    "rozwiazanie": "Podczas skoku energia potencjalna 3 osób skaczących z platformy, po szeregu przemian energii, zamienia się częściowo w energię potencjalną osoby wystrzelonej. Sprawność procesu przemian energii opisuje równanie: η = (m ⋅ g ⋅ H_{max.})/(3 ⋅ m ⋅ g ⋅ h), gdzie: H_{max.} jest wysokością, na jaką wzniosła się osoba wyrzucana, h jest wysokością, z jakiej skakały 3 osoby. Zatem: η = H_{max.}/(3 ⋅ h) = (17 m)/(3 ⋅ 10 m) ≈ 0,57 = 57%. Czyli straty energii wyniosły ok. 43% i były większe niż przy skoku przedstawionym na fotografii.",
+    "wskazowka": "Porównaj energię potencjalną osób skaczących i osoby wyrzuconej.",
+    "rysunki": [
+      "z11_1.png",
+      "z11_3_2.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "rysunki: Usunięto obrazy wzorów przepisanych do tekstu lub dołączono rysunek wspólny dla zadania.",
+      "rysunki: Przywrócono fotografię ze s. 13."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z12.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.17, II.20",
+    "typ": "otwarte",
+    "wstep": "Tor do curlingu (zimowa dyscyplina sportowa, w której gracze mają za zadanie umieścić największą ilość kamieni w tzw. „domu”), ma długość 45,72 m i szerokość 5 m. Masa kamienia nie może być większa niż 19,96 kg. Kamienie popycha się po gładkiej powierzchni lodu tak, by dotarły do „domu”.",
+    "polecenie": "Zawodnik wypuścił kamień rozpędzony do prędkości 5 m/s, który poruszał się po linii prostej nie wykonując rotacji i zatrzymał się po przebyciu 45 m. Oblicz współczynnik tarcia kamienia o lód.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "f",
+        "wartosc": 0.028,
+        "jednostka": "",
+        "tolerancja": 0.04
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "f = 0,028",
+    "rozwiazanie": "Rozwiązując to zadanie, możemy skorzystać z zasady zachowania energii, porównując zmianę energii kinetycznej kamienia z pracą sił tarcia. Zmianę energii kinetycznej kamienia można opisać zależnością: ∆E_{k} = 0 − (mv^{2})/2, a pracę sił tarcia: W = T · s · cos α, cos α = −1, stąd: W = −T·s, gdzie: T = f · m · g. Po porównaniu ∆E_{k} = W, podstawieniu i przedzieleniu przez (−1): (mv^{2})/2 = f·m·g·s, Otrzymujemy: f = v^{2}/(2sg) = 0,028 [(m^{2}/s^{2})/(m·m/s^{2}) = 1].",
+    "wskazowka": "Przyrównaj pracę tarcia do ubytku energii kinetycznej.",
+    "rysunki": [],
+    "poprawki": [
+      "polecenie: „m Zawodnik wypuścił kamień rozpędzony do prędkości 5 s” → „Zawodnik wypuścił kamień rozpędzony do prędkości 5 m/s”.",
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z12.2",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M4",
+    "wymagania": "II.15, II.16",
+    "typ": "otwarte",
+    "wstep": "Tor do curlingu (zimowa dyscyplina sportowa, w której gracze mają za zadanie umieścić największą ilość kamieni w tzw. „domu”), ma długość 45,72 m i szerokość 5 m. Masa kamienia nie może być większa niż 19,96 kg. Kamienie popycha się po gładkiej powierzchni lodu tak, by dotarły do „domu”.",
+    "polecenie": "Podczas zderzenia niecentralnego dwóch kamieni na lodzie słychać charakterystyczny odgłos uderzenia kamienia o kamień. Uzupełnij zdanie, wstawiając w miejsca kropek odpowiednie słowa tak, aby uzyskać zdanie prawdziwe. W zderzeniu tym nie jest spełniona zasada zachowania […] (pędu / energii mechanicznej), natomiast zasada zachowania […] (pędu / energii mechanicznej) układu kamieni jest spełniona, ponieważ w układzie tym podczas zderzenia działają tylko siły wewnętrzne.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "W pierwszej luce „energii mechanicznej”, w drugiej „pędu”.",
+    "odpowiedz": "energii mechanicznej, pędu",
+    "rozwiazanie": "Fala akustyczna unosi część energii układu, zatem zasada zachowania energii mechanicznej nie jest spełniona. Ponadto należy przeanalizować rodzaje sił działających w układzie – w tym przypadku działają tylko siły wewnętrzne, czego konsekwencją jest spełnienie zasady zachowania pędu.",
+    "wskazowka": "Uwzględnij energię unoszoną przez dźwięk i warunek zachowania pędu.",
+    "rysunki": [],
+    "poprawki": [],
+    "uwagi": ""
+  },
+  {
+    "id": "z12.3",
+    "decyzja": "pominąć",
+    "dzial": "bryla",
+    "temat": "B3",
+    "wymagania": "III.5, II.20, II.17",
+    "typ": "otwarte",
+    "wstep": "Tor do curlingu (zimowa dyscyplina sportowa, w której gracze mają za zadanie umieścić największą ilość kamieni w tzw. „domu”), ma długość 45,72 m i szerokość 5 m. Masa kamienia nie może być większa niż 19,96 kg. Kamienie popycha się po gładkiej powierzchni lodu tak, by dotarły do „domu”.",
+    "polecenie": "Zawodnik wypuścił kolejny raz kamień, nadając mu całkowitą energię kinetyczną 249,5 J w taki sposób, że obracając się, poruszał się po linii prostej. Zatrzymał się tym razem po przebyciu drogi 40 m. Wyjaśnij, odwołując się do odpowiedniego prawa, dlaczego droga pokonana przez kamień w tej sytuacji była krótsza od drogi, którą przebyłby, nie obracając się (pomimo nadania mu tej samej całkowitej energii kinetycznej).",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Odwołanie do zasady zachowania energii oraz rozróżnienie energii ruchu postępowego i obrotowego; uwzględnienie rozpraszania obu składowych przez tarcie.",
+    "odpowiedz": "Zgodnie z zasadą zachowania energii całkowita energia początkowa kamienia została zamieniona w przypadku dłuższej drogi na pracę przeciwko sile tarcia. W drugim przypadku (krótszej drogi) ta sama energia początkowa zamieniona została na energię kinetyczną ruchu obrotowego oraz pracę przeciwko sile tarcia.",
+    "rozwiazanie": "Zgodnie z zasadą zachowania energii, całkowita energia początkowa kamienia została zamieniona w przypadku dłuższej drogi na pracę przeciwko sile tarcia. W drugim przypadku (krótszej drogi) ta sama energia początkowa zamieniona została na energię kinetyczną ruchu obrotowego oraz pracę przeciwko sile tarcia.",
+    "wskazowka": "",
+    "rysunki": [],
+    "poprawki": [],
+    "uwagi": "BŁĄD KLUCZA CKE: po zatrzymaniu kamienia energia kinetyczna obrotowa również zostaje rozproszona, nie stanowi końcowego składnika bilansu. Sama zasada zachowania energii nie wystarcza do wyznaczenia krótszej drogi bez modelu tarcia i momentu hamującego. Zachowano oryginalną odpowiedź."
+  },
+  {
+    "id": "z13.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M1",
+    "wymagania": "II.4",
+    "typ": "otwarte",
+    "wstep": "Do latającego lampionu przymocowano ciężarek o masie 20 g w taki sposób, że może on być od niego odłączony w każdej chwili podczas lotu. Lampion wraz z ciężarkiem wznosił się pionowo do góry ze stałą prędkością o wartości 2 m/s. Po 4 s lotu lampionu z powierzchni ziemi wyrzucono pionowo do góry gumową piłeczkę, nadając jej prędkość początkową o wartości v_{0}.",
+    "polecenie": "Oblicz, z jaką prędkością v_{0} należy wyrzucić z powierzchni ziemi piłeczkę, aby spotkała się z lampionem tylko raz. Opory ruchu pomijamy.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "v_{0}",
+        "wartosc": 14.8,
+        "jednostka": "m/s",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "v_{0} = 14,8 m/s",
+    "rozwiazanie": "Oznaczmy wysokość, na jakiej spotkają się piłeczka i lampion przez h, natomiast czas lotu piłeczki do góry, jako t. Piłeczka porusza się w górę ruchem jednostajnie opóźnionym. Drogę, jaką przebędzie ona do spotkania z lampionem, można zapisać równaniem: h = v_{0} ⋅ t − (g ⋅ t^{2})/2. Lampion porusza się do góry ruchem jednostajnym, pamiętaj, że czas ruchu lampionu wynosi t_{1} + t, lampion leciał już do góry przez 4 s, zanim wyrzucono piłeczkę. Drogę, jaką przebył lampion do momentu spotkania z piłeczką, zapisz jako: h = v_{1}⋅(t_{1} + t). Ponieważ lampion i piłeczka mają spotkać się na wysokości h, otrzymujemy równanie: v_{0}⋅t − (g⋅t^{2})/2 = v_{1}⋅(t_{1} + t). Ponieważ wszystkie wielkości fizyczne wyrażone są w podstawowych jednostkach układu SI, wstawimy do równania tylko ich wartości: 2⋅(4+t) = v_{0}⋅t − 5⋅t^{2}. Piłeczka tylko raz spotka się z lampionem, jeżeli w chwili spotkania ich prędkości będą jednakowe, czyli v_{0} − gt = v_{1}. Czas wznoszenia piłeczki: t = (v_{0} − v_{1})/g = (v_{0} − 2)/10 wstawiamy do wzoru: 2⋅(4+t) = v_{0}⋅t − 5⋅t^{2} i otrzymujemy równanie na v_{0}, czyli: 8 = (v_{0} − 2)^{2}/20, które ma rozwiązanie v_{0} = 14,6 m/s.",
+    "wskazowka": "Zapisz zależności wysokości obu ciał i rozważ warunek styczności ich wykresów.",
+    "rysunki": [
+      "z13_1.png"
+    ],
+    "poprawki": [
+      "wstep: „m. Po 4 s lotu lampionu z powierzchni ziemi prędkością o wartości 2 s” → „prędkością o wartości 2 m/s. Po 4 s lotu lampionu z powierzchni ziemi”.",
+      "wstep: „v0” → „v_{0}”.",
+      "polecenie: „v0” → „v_{0}”.",
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "odpowiedz: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "uwagi: „s. 354” → „s. 355”."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: odpowiedź s. 355 to 14,8 m/s, rozwiązanie s. 209 to 14,6 m/s; dla g = 10 m/s^{2} otrzymuje się 14,65 m/s, a dla g = 9,81 m/s^{2} około 14,53 m/s. Ponadto przy zderzeniu warunek „tylko raz” zależy od modelu kontaktu; CKE zakłada styczność torów czasowych."
+  },
+  {
+    "id": "z13.2",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.20",
+    "typ": "otwarte",
+    "wstep": "Do latającego lampionu przymocowano ciężarek o masie 20 g w taki sposób, że może on być od niego odłączony w każdej chwili podczas lotu. Lampion wraz z ciężarkiem wznosił się pionowo do góry ze stałą prędkością o wartości 2 m/s. Po 4 s lotu lampionu z powierzchni ziemi wyrzucono pionowo do góry gumową piłeczkę, nadając jej prędkość początkową o wartości v_{0}.",
+    "polecenie": "Po 4 s lotu od lampionu został zdalnie odczepiony ciężarek. Oblicz wartość prędkości ciężarka tuż przed uderzeniem w ziemię.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "v",
+        "wartosc": 12.8,
+        "jednostka": "m/s",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "v = 12,8 m/s",
+    "rozwiazanie": "Po odłączeniu ciężarek znajduje się na wysokości h i nie zacznie od razu spadać, gdyż ma prędkość początkową skierowaną do góry o wartości 2 m/s. Tę samą prędkość uzyska ponownie, znalazłszy się na tej wysokości. Zadanie można rozwiązać, korzystając z zasady zachowania energii. Na początku ruchu ciężarek miał energię kinetyczną E_{k} = (m⋅v_{0}^{2})/2 i energię potencjalną E_{p} = m⋅g⋅h. Tuż przed uderzeniem w ziemię ma energię kinetyczną E_{1} = (m⋅v^{2})/2. Z zasady zachowania energii uzyskujemy: (m⋅v_{0}^{2})/2 + m⋅g⋅h = (m⋅v^{2})/2. Wyznaczając z powyższego równania prędkość ciężarka tuż przed uderzeniem w ziemię, otrzymujemy: v = √(v_{0}^{2} + gh). Po wstawieniu danych liczbowych otrzymujemy v = 12,8 m/s [√(m^{2}/s^{2}) = m/s].",
+    "wskazowka": "Zastosuj zasadę zachowania energii mechanicznej między chwilą odłączenia a uderzeniem.",
+    "rysunki": [
+      "z13_1.png"
+    ],
+    "poprawki": [
+      "wstep: „m. Po 4 s lotu lampionu z powierzchni ziemi prędkością o wartości 2 s” → „prędkością o wartości 2 m/s. Po 4 s lotu lampionu z powierzchni ziemi”.",
+      "wstep: „v0” → „v_{0}”.",
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "odpowiedz: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "rysunki: Usunięto obrazy wzorów przepisanych do tekstu lub dołączono rysunek wspólny dla zadania."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: w przekształconym wzorze na s. 209 brakuje czynnika 2 przed gh; wynik liczbowy odpowiada poprawnemu wzorowi."
+  },
+  {
+    "id": "z13.3",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.13, II.15, II.20, II.25",
+    "typ": "P-F",
+    "wstep": "Do latającego lampionu przymocowano ciężarek o masie 20 g w taki sposób, że może on być od niego odłączony w każdej chwili podczas lotu. Lampion wraz z ciężarkiem wznosił się pionowo do góry ze stałą prędkością o wartości 2 m/s. Po 4 s lotu lampionu z powierzchni ziemi wyrzucono pionowo do góry gumową piłeczkę, nadając jej prędkość początkową o wartości v_{0}.",
+    "polecenie": "Po 4 s lotu od lampionu został zdalnie odczepiony ciężarek. Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Wartość prędkości lampionu po odczepieniu ciężarka można obliczyć, korzystając z zasady zachowania pędu."
+      ],
+      [
+        "2",
+        "Zaraz po odczepieniu lampion będzie poruszał się w dół ruchem jednostajnie przyspieszonym."
+      ],
+      [
+        "3",
+        "Wartość prędkości ciężarka tuż przed zderzeniem z ziemią będzie wynosiła 2 m/s."
+      ]
+    ],
+    "poprawna": [
+      "P",
+      "F",
+      "F"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. P 2. F 3. F",
+    "rozwiazanie": "1. Bezpośrednio przed odłączeniem ciężarek wraz z lampionem porusza się ruchem jednostajnym do góry z prędkością o wartości 2 m/s. Tuż po odłączeniu ciężarka zarówno lampion, jak i ciężarek będą poruszały się nadal do góry. Wartość prędkości ciężarka będzie wynosiła 2 m/s, natomiast wartość prędkości lampionu możemy policzyć z zasady zachowania pędu. 2. Po odczepieniu ciężarka lampion nadal będzie poruszał się do góry, zmieni się jednak prędkość wznoszenia. Gdy lampion wznosił się ruchem jednostajnym, to siła wyporu była sumą ciężaru i siły oporu. Gdy odpadnie ciężarek, to siła wypadkowa działająca na lampion będzie zwrócona w górę, co spowoduje przyspieszenie lampionu. Ustali się nowa, większa prędkość wtedy, gdy po wzroście siły oporu znowu siły zrównoważą się. 3. Wartość prędkości ciężarka tuż przed uderzeniem w ziemię musi być większa od 2 m/s, gdyż taką prędkość miał on na wysokości 8 m, wynika to z zasady zachowania energii mechanicznej.",
+    "wskazowka": "Rozważ prędkości tuż po odłączeniu oraz późniejsze działanie sił.",
+    "rysunki": [
+      "z13_1.png"
+    ],
+    "poprawki": [
+      "wstep: „m. Po 4 s lotu lampionu z powierzchni ziemi prędkością o wartości 2 s” → „prędkością o wartości 2 m/s. Po 4 s lotu lampionu z powierzchni ziemi”.",
+      "wstep: „v0” → „v_{0}”.",
+      "warianty: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: dla natychmiastowego odłączenia bez impulsu prędkość lampionu pozostaje taka sama, lecz dla późniejszego ruchu lampionu działają siły zewnętrzne; stwierdzenie 1 nie precyzuje chwili. Zachowano klucz P, F, F."
+  },
+  {
+    "id": "z14.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.13, II.22, V.2",
+    "typ": "zamknięte",
+    "wstep": "Na poruszający się w prawo klocek działa siła →{F} = k ⋅ →{x}, gdzie k jest stałym dodatnim współczynnikiem (patrz rysunek).",
+    "polecenie": "Zaznacz poprawne dokończenie zdania. W opisanej sytuacji klocek będzie poruszał się ruchem …, a pracę siły F na odcinku ∆x = x − 0 obliczymy ze wzoru …",
+    "warianty": [
+      [
+        "1",
+        "jednostajnie zmiennym,"
+      ],
+      [
+        "2",
+        "przyspieszonym,"
+      ],
+      [
+        "3",
+        "harmonicznym,"
+      ],
+      [
+        "4",
+        "jednostajnym,"
+      ],
+      [
+        "A",
+        "W = k ⋅ ∆x"
+      ],
+      [
+        "B",
+        "W = (1/2) ⋅ k ⋅ ∆x"
+      ],
+      [
+        "C",
+        "W = k ⋅ ∆x^{2}"
+      ],
+      [
+        "D",
+        "W = (1/2) ⋅ k ⋅ ∆x^{2}"
+      ]
+    ],
+    "poprawna": [
+      "2",
+      "D"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "2. D",
+    "rozwiazanie": "Należy sprawdzić, czy pod działaniem siły →{F} = k ⋅ →{x} możliwe są wymienione ruchy. Ruch nie może być jednostajny (4), ponieważ siły nie równoważą się. Wartość siły nie jest stała, lecz zależy od współrzędnej położenia, czyli nie może to być ruch jednostajnie zmienny (1). Wektor siły ma zwrot zgodny z wektorem położenia, dlatego nie może to być ruch harmoniczny (3). Wartość siły rośnie proporcjonalnie do x, czyli rośnie także przyspieszenie klocka. Wektor siły ma zwrot zgodny z wektorem prędkości klocka. Z podanych ruchów może to być jedynie ruch przyspieszony (2). Ponieważ wartość siły rośnie proporcjonalnie do x, to pracę tej siły można obliczyć, wstawiając do wzoru na pracę średnią wartość siły na odcinku ∆x: F_{sr} = (1/2) ⋅ F = (1/2) ⋅ k ⋅ ∆x, skąd: W = F_{sr} ⋅ ∆x = (1/2) ⋅ k ⋅ ∆x ⋅ ∆x = (1/2) ⋅ k ⋅ ∆x^{2}. Pracę tej siły można także obliczyć jako pole figury pod wykresem zależności F(x). Figura pod wykresem jest trójkątem, czyli: W = (1/2) ⋅ F ⋅ ∆x = (1/2) ⋅ k ⋅ ∆x ⋅ ∆x = (1/2) ⋅ k ⋅ ∆x^{2}.",
+    "wskazowka": "Zbadaj zwrot siły i pole pod wykresem jej zależności od położenia.",
+    "rysunki": [
+      "z14_1.png",
+      "z14_1_2.png"
+    ],
+    "poprawki": [
+      "wstep: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "warianty: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "polecenie: „ruchem” → „ruchem …, a pracę siły F na odcinku ∆x = x − 0 obliczymy ze wzoru …”.",
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "rozwiazanie: „F_{śr} = (1/2) ⋅ F = (1/2) ⋅ k ⋅ ∆x; W = (1/2) ⋅ k ⋅ ∆x ⋅ ∆x” → „F_{sr} = (1/2) ⋅ F = (1/2) ⋅ k ⋅ ∆x, skąd: W = F_{sr} ⋅ ∆x = (1/2) ⋅ k ⋅ ∆x ⋅ ∆x”."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z15.1",
+    "decyzja": "włączyć",
+    "dzial": "bryla",
+    "temat": "B1",
+    "wymagania": "III.3",
+    "typ": "zamknięte",
+    "wstep": "W pokoju o wymiarach 5 m na 5 m na środku sufitu wisi żyrandol o ciężarze 20 N.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie. Wartość wypadkowego momentu sił działających na żyrandol względem punku A (patrz rysunek) tego pokoju jest równa …, ponieważ …",
+    "warianty": [
+      [
+        "1",
+        "0 N · m,"
+      ],
+      [
+        "2",
+        "20 N · m,"
+      ],
+      [
+        "3",
+        "100√2 N · m,"
+      ],
+      [
+        "A",
+        "kąt pomiędzy wektorem siły ciężkości i ramieniem siły wynosi 90°."
+      ],
+      [
+        "B",
+        "ciężar żyrandola jest równoważony przez siłę sprężystości sufitu."
+      ],
+      [
+        "C",
+        "moment siły w tym przypadku możemy obliczyć, korzystając z zależności M = F · r, gdzie F oznacza ciężar żyrandola, a r odległość od miejsca zamocowania żyrandola do punktu A."
+      ]
+    ],
+    "poprawna": [
+      "1",
+      "B"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. B",
+    "rozwiazanie": "Na żyrandol działają dwie siły, ciężar i siła reakcji (sprężystości sufitu). Wypadkowa siła działająca na ciało wynosi będzie wynosiła 0 N. Wartość wypadkowego momentu sił M = F · r · sin α będzie więc wynosiła 0 N · m.",
+    "wskazowka": "Uwzględnij momenty obu sił działających na żyrandol.",
+    "rysunki": [
+      "z15_1.png"
+    ],
+    "poprawki": [
+      "warianty: Rozdzielono kolumny stwierdzeń i uzasadnień zgodnie z tabelą CKE.",
+      "polecenie: Odtworzono łącznik „ponieważ” z tabeli wariantów."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z16.1",
+    "decyzja": "włączyć",
+    "dzial": "bryla",
+    "temat": "B2",
+    "wymagania": "III.4, III.5",
+    "typ": "zamknięte",
+    "wstep": "Cylindryczne naczynie w kształcie walca jest częściowo wypełnione zamarzniętą wodą. Naczynie to umieszczono na środku wirującej ze stałą prędkością kątową, płaskiej poziomo ustawionej tarczy (patrz rysunek 1). Po pewnym czasie lód roztopił się, a powierzchnia swobodna wody przyjęła kształt przedstawiony na rysunku 2. Przez cały ten czas prędkość kątowa nie ulegała zmianie.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie. Energia kinetyczna ruchu obrotowego wody wraz z naczyniem …, ponieważ …",
+    "warianty": [
+      [
+        "1",
+        "wzrosła,"
+      ],
+      [
+        "2",
+        "zmalała,"
+      ],
+      [
+        "3",
+        "nie zmieniła się,"
+      ],
+      [
+        "A",
+        "momenty sił dośrodkowych nie zmieniły się."
+      ],
+      [
+        "B",
+        "moment pędu układu zmalał."
+      ],
+      [
+        "C",
+        "moment bezwładności układu wzrósł."
+      ]
+    ],
+    "poprawna": [
+      "1",
+      "C"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. C",
+    "rozwiazanie": "Energię kinetyczną w ruchu obrotowym obliczamy, korzystając ze wzoru E_{k} = (I·ω^{2})/2. W opisanej sytuacji prędkość kątowa nie ulega zmianie, natomiast moment bezwładności obliczamy jako I = ∑m_{i}r_{i}^{2}, gdzie znak ∑ oznacza sumę skończonej liczby elementów. W sytuacji, gdy lód uległ stopieniu, część wody przy brzegach uniosła się ku górze, zatem część masy zwiększyła odległość od osi obrotu, czyli moment bezwładności układu naczynie-woda rośnie i w konsekwencji energia kinetyczna ruchu obrotowego układu również wzrasta.",
+    "wskazowka": "Sprawdź, jak zmiana rozkładu masy wpływa na energię przy stałej prędkości kątowej.",
+    "rysunki": [
+      "z16_1.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "warianty: Rozdzielono kolumny stwierdzeń i uzasadnień zgodnie z tabelą CKE.",
+      "polecenie: Odtworzono łącznik „ponieważ” z tabeli wariantów."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z17.1",
+    "decyzja": "włączyć",
+    "dzial": "bryla",
+    "temat": "B2",
+    "wymagania": "III.4, II.13",
+    "typ": "otwarte",
+    "wstep": "Na krążek o masie 2 kg i promieniu 40 cm nawinięto nierozciągliwą linkę, do której końca przymocowano niewielkie wiadro o masie 0,5 kg. Następnie wyznaczano przyspieszenie, z jakim wiadro opada. Do wiadra wielokrotnie dolewano po 0,5 kg wody, tak, że podczas ostatniego eksperymentu w wiadrze znajdowało się 2,5 kg wody. W tabeli zamieszczono wartości przyspieszenia wiadra z wodą w zależności od masy wody w wiadrze. \n| Lp. | m_{w} (kg) | a (m/s^{2}) |\n| 1. | 0,0 | 3,3 |\n| 2. | 0,5 | 5,0 |\n| 3. | 1,0 | 6,0 |\n| 4. | 1,5 | 6,7 |\n| 5. | 2,0 | 7,1 |\n| 6. | 2,5 | ……… |",
+    "polecenie": "Moment bezwładności krążka wynosi I = (1/2)m_{1} ⋅ R^{2}, natomiast masę linki pomijamy. Uzupełnij ostatni wiersz tabeli, wykonując niezbędne obliczenia.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "a",
+        "wartosc": 7.5,
+        "jednostka": "m/s^{2}",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "a = 7,5 m/s^{2}",
+    "rozwiazanie": "Na rysunku zaznaczono siły działające na wiadro i linkę, →{F_{g}} oznacza ciężar wiadra z wodą, natomiast →{F_{N}} to siła naciągu linki. Wiadro z wodą porusza się w dół ruchem jednostajne przyspieszonym. Wypadkowa siła działająca na wiadro ma wartość F_{w} = F_{g} − F_{N}. Z II zasady dynamiki F_{w} = M⋅a, gdzie M to masa wiadra z wodą. Wobec tego M⋅a = F_{g} − F_{N}. Krążek obraca się pod wpływem momentu siły →{F_{N}}. Wartość momentu siły wynosi M_{F} = F_{N}⋅R. Z II zasady dynamiki dla ruchu obrotowego można zapisać wartość momentu siły M_{F} = I⋅ε, gdzie I to moment bezwładności krążka I = (1/2)m_{1}⋅R^{2}, natomiast ε to wartość przyspieszenia kątowego krążka. Z tego wynika, że I⋅ε = F_{N}⋅R. W obliczeniach należy uwzględnić związek pomiędzy przyspieszeniem kątowym i liniowym a = R⋅ε. Z powyższych rozważań otrzymujemy układ równań:\nM⋅a = F_{g} − F_{N} (ruch postępowy wiadra)\nI⋅ε = F_{N}⋅R (ruch obrotowy krążka)\nI = (1/2)m_{1}⋅R^{2}\na = R⋅ε.\nRozwiązując powyższy układ równań, wyznaczamy przyspieszenie liniowe wiadra: a = (M⋅g)/((1/2)m_{1}+M) [(kg⋅m/s^{2})/kg = m/s^{2}]. Po podstawieniu danych liczbowych otrzymujemy a = 7,5 m/s^{2}.",
+    "wskazowka": "Zapisz równania dynamiki wiadra i krążka oraz związek przyspieszeń.",
+    "rysunki": [
+      "z17_1.png",
+      "z17_1_2.png"
+    ],
+    "poprawki": [
+      "wstep: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "polecenie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "odpowiedz: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z17.2",
+    "decyzja": "włączyć",
+    "dzial": "bryla",
+    "temat": "B2",
+    "wymagania": "III.4, II.13",
+    "typ": "P-F",
+    "wstep": "Na krążek o masie 2 kg i promieniu 40 cm nawinięto nierozciągliwą linkę, do której końca przymocowano niewielkie wiadro o masie 0,5 kg. Następnie wyznaczano przyspieszenie, z jakim wiadro opada. Do wiadra wielokrotnie dolewano po 0,5 kg wody, tak, że podczas ostatniego eksperymentu w wiadrze znajdowało się 2,5 kg wody. W tabeli zamieszczono wartości przyspieszenia wiadra z wodą w zależności od masy wody w wiadrze. \n| Lp. | m_{w} (kg) | a (m/s^{2}) |\n| 1. | 0,0 | 3,3 |\n| 2. | 0,5 | 5,0 |\n| 3. | 1,0 | 6,0 |\n| 4. | 1,5 | 6,7 |\n| 5. | 2,0 | 7,1 |\n| 6. | 2,5 | ……… |",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Wartość przyspieszenia kątowego krążka dla każdej ilości wody była taka sama."
+      ],
+      [
+        "2",
+        "Masa wiadra nie ma wpływu na wartość przyspieszenia opadającego układu."
+      ],
+      [
+        "3",
+        "Wartość przyspieszenia liniowego opadającego wiadra z wodą nie zależy od promienia krążka na który nawinięto sznur."
+      ]
+    ],
+    "poprawna": [
+      "F",
+      "F",
+      "P"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. F 2. F 3. P",
+    "rozwiazanie": "1. Związek pomiędzy wartościami przyspieszenia kątowego ε i liniowego a można zapisać jako ε = a/R. Wartość przyspieszenia liniowego zależy od masy wody w wiadrze. W związku z tym, jeżeli masa wiadra i znajdującej się w nim wody zmienia się, zmianie ulega także wartość przyspieszenia kątowego. 2. Wartość przyspieszenia opadającego układu zależy od jego masy. Ponieważ układ ten stanowi wiadro z wodą, jego masa jest równa sumie mas wiadra i wody. W związku z tym wartość przyspieszenia zależy zarówno od masy wiadra, jak i znajdującej się w nim wody. 3. Wartość przyspieszenia opadającego wiadra z wodą zależy od mas wody, wiadra i krążka, natomiast nie zależy ona od promienia krążka (patrz rozwiązanie zadania 17.1.).",
+    "wskazowka": "Przeanalizuj zależność przyspieszenia od mas i promienia krążka.",
+    "rysunki": [
+      "z17_1.png"
+    ],
+    "poprawki": [
+      "wstep: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "rozwiazanie: „a jako ε=.Wartość przyspieszenia liniowego zależy od masy wody w wiadrze. W związku R” → „jako ε = a/R. Wartość przyspieszenia liniowego zależy od masy wody w wiadrze. W związku”."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z18.1",
+    "decyzja": "pominąć",
+    "dzial": "fale-optyka",
+    "temat": "FO01",
+    "wymagania": "X.12, II.4",
+    "typ": "otwarte",
+    "wstep": "Samochód straży pożarnej wyruszył spod remizy, poruszając się ruchem jednostajnie przyspieszonym. Syrena samochodu emitowała ciągły sygnał dźwiękowy o częstotliwości 1200 Hz. Po upływie 10 s od chwili ruszenia samochodu, przechodzień, stojący na poboczu na wprost zbliżającego się samochodu, usłyszał dźwięk o częstotliwości 1275 Hz. Przyjmij, m. że prędkość dźwięku w powietrzu wynosi 340 s",
+    "polecenie": "Oblicz drogę, jaką przebył samochód w czasie pierwszych 10 s ruchu.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "s",
+        "wartosc": 100,
+        "jednostka": "m",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "s = 100 m",
+    "rozwiazanie": "Korzystając z równania opisującego częstotliwość dźwięku w zjawisku Dopplera: f = f_{0} ⋅ v_{dź}/(v_{dź} − u), można wyznaczyć prędkość u samochodu w chwili, gdy obserwator usłyszał dźwięk o częstotliwości 1275 Hz, u = (v_{dź} ⋅ (f − f_{0}))/f. Prędkość tę można określić również, korzystając z równań opisujących kinematycznie prędkość i drogę w ruchu samochodu: u = a ⋅ ∆t oraz s = (a ⋅ ∆t^{2})/2, z których wynika, że drogę przebytą przez samochód można wyrazić, jako s = (u ⋅ ∆t)/2. Po wstawieniu do powyższego równania za u zależności: u = (v_{dź} ⋅ (f − f_{0}))/f, otrzymamy: s = (v_{dź} ⋅ (f − f_{0})⋅∆t)/(2 ⋅ f) i po dokonaniu obliczeń s = 100 m.",
+    "wskazowka": "",
+    "rysunki": [],
+    "poprawki": [
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: 10 s dotyczy chwili odebrania dźwięku, nie emisji. Bez odległości obserwatora nie da się ustalić prędkości samochodu po 10 s, chyba że zaniedbuje się czas propagacji."
+  },
+  {
+    "id": "z19.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M1",
+    "wymagania": "II.4",
+    "typ": "otwarte",
+    "wstep": "Marek odprowadził swoją przyjaciółkę Ewę na dworzec kolejowy. Dziewczyna wsiadła do pierwszego wagonu pociągu składającego się z 5 wagonów, a chłopak pozostał na peronie, stojąc obok początku pierwszego wagonu. Długości wagonów wchodzących w skład pociągu były jednakowe. Gdy pociąg zaczął poruszać się ruchem jednostajnie przyspieszonym, Marek zauważył, że pierwszy wagon mijał go przez 10 s.",
+    "polecenie": "Oblicz, jak długo będzie go mijał ostatni wagon, zakładając, że wartość przyspieszenia pociągu nie ulega zmianie.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "t",
+        "wartosc": 2.4,
+        "jednostka": "s",
+        "tolerancja": 0.05
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "Czas przejazdu 5. wagonu wynosi t = 2,4 s.",
+    "rozwiazanie": "Podczas rozwiązywania zadania należy zwrócić uwagę na to, że w ruchu jednostajnie przyspieszonym bez prędkości początkowej drogi przebywane przez ciało w kolejnych równych odstępach czasu mają się do siebie jak kolejne liczby nieparzyste: s_{1}/s_{1} = 1, s_{2}/s_{1} = 3, s_{3}/s_{1} = 5, itd. Przez pierwsze 10 s ruchu pociągu obok Marka przejechał 1 wagon, więc przez kolejne 10 s przejadą obok Marka kolejne 3 wagony. Oznacza to, że przez 20 s przejadą 4 wagony: 4 ⋅ x = (1/2) ⋅ a ⋅ t_{2}^{2} gdzie: x – długość jednego wagonu, t_{2} = 20 s. Zapisanie drogi przebytej przez 5 wagonów: 5⋅x = (1/2) ⋅ a ⋅ t_{x}^{2}. Wstawienie do powyższego równania długości wagonu x: 5 ⋅ (1/8) ⋅ a ⋅ t_{2}^{2} = (1/2) ⋅ a ⋅ t_{x}^{2}. Wyznaczenie czasu przejazdu 5 wagonów: t_{x} = 22,4 s. Podanie czasu przejazdu 5. wagonu: t = 2,4 s.",
+    "wskazowka": "Porównaj drogi przebywane od chwili ruszenia przy mijaniu kolejnych wagonów.",
+    "rysunki": [],
+    "poprawki": [
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z19.2",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.18, II.24",
+    "typ": "rysunek",
+    "wstep": "Marek odprowadził swoją przyjaciółkę Ewę na dworzec kolejowy. Dziewczyna wsiadła do pierwszego wagonu pociągu składającego się z 5 wagonów, a chłopak pozostał na peronie, stojąc obok początku pierwszego wagonu. Długości wagonów wchodzących w skład pociągu były jednakowe. Gdy pociąg zaczął poruszać się ruchem jednostajnie przyspieszonym, Marek zauważył, że pierwszy wagon mijał go przez 10 s.",
+    "polecenie": "Gdy Ewa wchodziła do przedziału, zauważyła stojący na półce przy oknie kubek z napojem. Pociąg poruszał się wówczas ruchem przyspieszonym. Na schematycznym rysunku zaznacz powierzchnię cieczy w naczyniu podczas ruchu przyspieszonego pociągu. Linią przerywaną zaznaczono poziom cieczy, gdy pociąg jedzie ruchem jednostajnym po linii prostej.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Powierzchnia cieczy nachylona: wyższa po stronie przeciwnej do zwrotu przyspieszenia pociągu.",
+    "odpowiedz": "z19_2_2.png",
+    "rozwiazanie": "Podczas ruchu przyspieszonego pociągu wnętrze wagonu można potraktować jako układ nieinercjalny. W układzie tym działają siły bezwładności, których zwrot jest przeciwny do zwrotu przyspieszenia. Siły bezwładności powodują, że poziom cieczy w naczyniu będzie wyższy po stronie kubka leżącej przeciwnie do zwrotu przyspieszenia wagonu.",
+    "wskazowka": "Rozważ kierunek siły bezwładności działającej na ciecz.",
+    "rysunki": [
+      "z19_2.png",
+      "z19_2_2.png"
+    ],
+    "poprawki": [
+      "polecenie: „gdy pociąg jedzie pociągu” → „gdy pociąg jedzie”.",
+      "odpowiedz: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "odpowiedz: Odpowiedź CKE ma postać rysunku; wpisano jego nazwę z ekstrakcji."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z19.3",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.17, II.18",
+    "typ": "otwarte",
+    "wstep": "Marek odprowadził swoją przyjaciółkę Ewę na dworzec kolejowy. Dziewczyna wsiadła do pierwszego wagonu pociągu składającego się z 5 wagonów, a chłopak pozostał na peronie, stojąc obok początku pierwszego wagonu. Długości wagonów wchodzących w skład pociągu były jednakowe. Gdy pociąg zaczął poruszać się ruchem jednostajnie przyspieszonym, Marek zauważył, że pierwszy wagon mijał go przez 10 s.",
+    "polecenie": "W przedziale Ewa siedziała twarzą do kierunku jazdy pociągu. Jej walizka znajdowała się na półce nad jej głową. Płaszczyzna półki była pozioma. Współczynnik tarcia między walizką a półką wynosił 0,4. Oblicz największą wartość przyspieszenia podczas hamowania pociągu, przy której walizka nie spadnie z półki.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "a",
+        "wartosc": 4,
+        "jednostka": "m/s^{2}",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "Wartość maksymalnego przyspieszenia wagonu wynosi a = 4 m/s^{2}.",
+    "rozwiazanie": "Należy zauważyć, że maksymalna siła bezwładności działająca na walizkę jest równa maksymalnej wartości siły tarcia statycznego: f ⋅ m ⋅ g = m ⋅ a. Z powyższego równania można obliczyć wartość maksymalnego przyspieszenia pociągu: a = f ⋅ g = 4 m/s^{2}.",
+    "wskazowka": "Porównaj siłę potrzebną do hamowania walizki z maksymalnym tarciem statycznym.",
+    "rysunki": [],
+    "poprawki": [
+      "rozwiazanie: „m a = f ⋅ g = 4. 2s” → „a = f ⋅ g = 4 m/s^{2}.”.",
+      "odpowiedz: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z20.1",
+    "decyzja": "włączyć",
+    "dzial": "bryla",
+    "temat": "B2",
+    "wymagania": "III.4",
+    "typ": "otwarte",
+    "wstep": "Zorbing to rodzaj sportu ekstremalnego nawiązujący swą nazwą do bohatera powieści Nikosa Kazantzakisa Grek Zorba. Polega on na staczaniu się ze stromego zbocza wewnątrz powłoki zbudowanej z wytrzymałego tworzywa sztucznego, odpornego na przebicie i inne uszkodzenia. Zorba zbudowana jest z dwóch współśrodkowych powłok połączonych łącznikami, a przestrzeń między nimi wypełnia powietrze stanowiące amortyzację chroniącą człowieka umocowanego wewnątrz mniejszej powłoki. Źródło: http://pl.wikipedia.org/wiki/Zorbing [dostęp: 14.01.2015].",
+    "polecenie": "W parku rozrywki zbudowano tor zjazdowy i przed dopuszczeniem go do eksploatacji przeprowadzono testy. Podczas testów człowieka zastępował zamocowany w kuli walec o masie 80 kg i promieniu r = 25 cm. Zewnętrzna sfera ma średnicę d_{Z} = 3,2 m i masę m_{Z} = 58 kg, wewnętrzna d_{W} = 2 m i masa m_{Z} = 22 kg.\nMoment bezwładności względem osi przechodzącej przez środek masy\n| sfera | kula | walec prostopadle do osi | walec wzdłuż osi |\n| I = (2 ⋅ m ⋅ r^{2})/3 | I = (2 ⋅ m ⋅ r^{2})/5 | I = (m ⋅ l^{2})/12 | I = (m ⋅ r^{2})/2 |\n| m – masa, r – promień | m – masa, r – promień | m – masa, l – długość | m – masa, r – promień |\nPrzyjmij, że zorbę tworzą dwie współsrodkowe sfery i zamocowany do nich walec. Pomiń wpływ łączników na całkowity moment bezwładności. Wykaż, że moment bezwładności zorby z walcem wewntąrz, względem osi zanaczonej na rysunku, jest równy I = 140,32 kg · m^{2}.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Sumowanie momentów bezwładności obu sfer i walca względem wskazanej osi, podstawienie danych, wykazanie wyniku zgodnego z kluczem.",
+    "odpowiedz": "I = 140,32 kg · m^{2}",
+    "rozwiazanie": "Należy zauważyć, że moment bezwładności całej zorby równy jest sumie momentów bezwładności jej składników: I = I_{dużej sfery} + I_{małej sfery} + I_{walca}. Potrzebne dane podane zostały w treści zadania. I = (2·m_{Z}·r_{Z}^{2})/3 + (2·m_{W}·r_{W}^{2})/3 + (m·d_{W}^{2})/12, gdzie d_{W} to długość walca równa średnicy mniejszej kuli. I = (2·58·1,6^{2})/3 + (2·22·1^{2})/3 + (80·2^{2})/12 = 99,98 + 14,67 + 26,67 = 140,32 [kg · m^{2}].",
+    "wskazowka": "Zsumuj momenty bezwładności poszczególnych części względem wspólnej osi.",
+    "rysunki": [
+      "z20_1.png"
+    ],
+    "poprawki": [
+      "polecenie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "odpowiedz: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: (2·58·1,6^{2})/3 = 98,9867, a nie 99,98; z podanych wzorów suma wynosi około 140,32 (98,99 + 14,67 + 26,67). Ponadto dla pełnego walca o niezerowym promieniu względem poprzecznej osi centralnej brak składnika mr^{2}/4. W treści masa wewnętrznej sfery oznaczona powtórnie m_{Z}; pozostawiono źródło."
+  },
+  {
+    "id": "z20.2",
+    "decyzja": "włączyć",
+    "dzial": "bryla",
+    "temat": "B3",
+    "wymagania": "III.5, II.20",
+    "typ": "otwarte",
+    "wstep": "Zorbing to rodzaj sportu ekstremalnego nawiązujący swą nazwą do bohatera powieści Nikosa Kazantzakisa Grek Zorba. Polega on na staczaniu się ze stromego zbocza wewnątrz powłoki zbudowanej z wytrzymałego tworzywa sztucznego, odpornego na przebicie i inne uszkodzenia. Zorba zbudowana jest z dwóch współśrodkowych powłok połączonych łącznikami, a przestrzeń między nimi wypełnia powietrze stanowiące amortyzację chroniącą człowieka umocowanego wewnątrz mniejszej powłoki. Źródło: http://pl.wikipedia.org/wiki/Zorbing [dostęp: 14.01.2015]. W parku rozrywki zbudowano tor zjazdowy i przed dopuszczeniem go do eksploatacji przeprowadzono testy. Podczas testów człowieka zastępował zamocowany w kuli walec o masie 80 kg i promieniu r = 25 cm. Zewnętrzna sfera ma średnicę d_{Z} = 3,2 m i masę m_{Z} = 58 kg, wewnętrzna d_{W} = 2 m i masa m_{Z} = 22 kg.",
+    "polecenie": "Zorba zaczyna staczać się bez poślizgu po torze, który przedstawiony jest na rysunku poniżej. Przyjmij, że jej moment bezwładności względem osi przechodzącej przez środek masy jest równy I = 140,32 kg · m^{2}. Oblicz wartość prędkości liniowej środka masy zorby na progu toru.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "v",
+        "wartosc": 19.3,
+        "jednostka": "m/s",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "v = 19,3 m/s",
+    "rozwiazanie": "Należy zastosować zasadę zachowania energii i uwzględnić energię kinetyczną ruchu obrotowego, m – masa zorby i walca, r_{Z} – promień zewnętrznej sfery: mg(h + r_{Z}) = mv^{2}/2 + Iω^{2}/2 + mg(h_{1} + r_{Z}), następnie zastosować związek pomiędzy prędkością liniową i kątową: v = ω · r, mg(h + r_{Z}) = mv^{2}/2 + (I(v/r_{Z})^{2})/2 + mg(h_{1} + r_{Z}) i obliczyć wartość prędkości: mgh + mgr_{Z} = mv^{2}/2 + Iv^{2}/(2r_{Z}^{2}) + mgh_{1} + mgr_{Z}; v^{2}(m/2 + I/(2r_{Z}^{2})) = mgh − mgh_{1} ⇒ v = √((mg(h − h_{1}))/(m/2 + I/(2r_{Z}^{2}))) [√((kg·m/s^{2}·m)/(kg − (kg·m^{2})/m^{2})) = √(((kg·m^{2})/s^{2})/kg) = √(m^{2}/s^{2}) = m/s]. v = √((160·10(30 − 5))/(160/2 + 140,32/(2·2,56))) ⇒ v = 19,3 m/s.",
+    "wskazowka": "Uwzględnij obie składowe energii kinetycznej i warunek toczenia.",
+    "rysunki": [
+      "z20_2.png"
+    ],
+    "poprawki": [
+      "polecenie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "odpowiedz: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "wstep: Dołączono dane wspólne z podzadania 20.1, potrzebne do samodzielnego rozwiązania."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: w sprawdzeniu jednostek w mianowniku widnieje minus zamiast plusa."
+  },
+  {
+    "id": "z20.3",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M1",
+    "wymagania": "II.7",
+    "typ": "otwarte",
+    "wstep": "Zorbing to rodzaj sportu ekstremalnego nawiązujący swą nazwą do bohatera powieści Nikosa Kazantzakisa Grek Zorba. Polega on na staczaniu się ze stromego zbocza wewnątrz powłoki zbudowanej z wytrzymałego tworzywa sztucznego, odpornego na przebicie i inne uszkodzenia. Zorba zbudowana jest z dwóch współśrodkowych powłok połączonych łącznikami, a przestrzeń między nimi wypełnia powietrze stanowiące amortyzację chroniącą człowieka umocowanego wewnątrz mniejszej powłoki. Źródło: http://pl.wikipedia.org/wiki/Zorbing [dostęp: 14.01.2015].",
+    "polecenie": "Przyjmij, że wartość prędkości liniowej środka masy zorby na progu toru jest równa 19,3 m/s. Oblicz odległość od podstawy progu, w jakiej wyląduje zorba. Wszystkie opory ruchu pomijamy.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "z",
+        "wartosc": 19.3,
+        "jednostka": "m",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "z = 19,3 m",
+    "rozwiazanie": "Należy skorzystać ze wzoru na zasięg rzutu poziomego: z = v · √((2·h_{1})/g) = 19,3 · √((2·5)/10) = 19,3 m [m/s · √(m/(m/s^{2})) = m/s · √(m·s^{2}/m) = m/s · s = m].",
+    "wskazowka": "Wyznacz czas lotu z wysokości progu i wykorzystaj ruch poziomy.",
+    "rysunki": [
+      "z20_2.png"
+    ],
+    "poprawki": [
+      "polecenie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "odpowiedz: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "rysunki: Usunięto obrazy wzorów przepisanych do tekstu lub dołączono rysunek wspólny dla zadania."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z20.4",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M1",
+    "wymagania": "II.7, II.13",
+    "typ": "zamknięte",
+    "wstep": "Zorbing to rodzaj sportu ekstremalnego nawiązujący swą nazwą do bohatera powieści Nikosa Kazantzakisa Grek Zorba. Polega on na staczaniu się ze stromego zbocza wewnątrz powłoki zbudowanej z wytrzymałego tworzywa sztucznego, odpornego na przebicie i inne uszkodzenia. Zorba zbudowana jest z dwóch współśrodkowych powłok połączonych łącznikami, a przestrzeń między nimi wypełnia powietrze stanowiące amortyzację chroniącą człowieka umocowanego wewnątrz mniejszej powłoki. Źródło: http://pl.wikipedia.org/wiki/Zorbing [dostęp: 14.01.2015].",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie. Wartość poziomej składowej prędkości środka masy zorby, jaką miała ona tuż po wylądowaniu, była …, ponieważ …",
+    "warianty": [
+      [
+        "1",
+        "mniejsza niż na progu,"
+      ],
+      [
+        "2",
+        "taka sama jak na progu,"
+      ],
+      [
+        "3",
+        "większa niż na progu,"
+      ],
+      [
+        "A",
+        "w kierunku poziomym nie działa na nią siła."
+      ],
+      [
+        "B",
+        "cały czas działa siła grawitacji."
+      ]
+    ],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "2. A",
+    "rozwiazanie": "W trakcie lotu zorby działa na nią jedynie siła grawitacji. Wynika z tego, że składowa pozioma prędkości nie ulega zmianie, gdyż w tym kierunku nie działa żadna siła. Tak więc wartość poziomej składowej prędkości środka masy zorby jest taka sama na progu, jak po wylądowaniu.",
+    "wskazowka": "Rozważ siły działające podczas lotu oraz ewentualnego kontaktu z podłożem.",
+    "rysunki": [
+      "z20_2.png"
+    ],
+    "poprawki": [
+      "rysunki: Usunięto obrazy wzorów przepisanych do tekstu lub dołączono rysunek wspólny dla zadania.",
+      "warianty: Rozdzielono kolumny stwierdzeń i uzasadnień zgodnie z tabelą CKE.",
+      "polecenie: Odtworzono łącznik „ponieważ” z tabeli wariantów."
+    ],
+    "uwagi": "BŁĄD KLUCZA CKE: „tuż po wylądowaniu” może oznaczać stan po kontakcie z podłożem, kiedy siła tarcia może zmienić składową poziomą prędkości; uzasadnienie CKE dotyczy lotu do chwili zetknięcia z podłożem. Żadna odpowiedź nie jest bezwarunkowo poprawna."
+  },
+  {
+    "id": "z21.1",
+    "decyzja": "włączyć",
+    "dzial": "bryla",
+    "temat": "B1",
+    "wymagania": "III.1, III.3",
+    "typ": "otwarte",
+    "wstep": "Drewniana półka w kształcie trójkąta równobocznego o boku a = 20 cm i wysokości h przymocowana jest prostopadle do pionowej ściany. Ciężar półki jest równy 1,4 N. Na półce należy zamocować stalową rurkę przyciętą tak, aby rurka nie wystawała poza półkę (patrz rysunek). Długość rurki zależy więc od miejsca położenia rurki na półce. W celu oszacowania wytrzymałości mocowania półki do ściany należy obliczyć moment siły ciężkości półki oraz maksymalny moment siły ciężkości rurki względem punktu O. Rurkę mocowaną do półki należy przyciąć do odpowiedniej długości, dlatego ciężar rurki, a więc i siła nacisku rurki na półkę, zależy od miejsca zamocowania rurki według wzoru: F = F_{0} ⋅ (1 − x/h), gdzie: F_{0} – ciężar rurki o długości a, x – współrzędna miejsca mocowania rurki, h – wysokość trójkąta równobocznego.",
+    "polecenie": "Oblicz moment siły ciężkości półki (bez zamontowanej rurki) względem punktu O.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "M",
+        "wartosc": 0.08,
+        "jednostka": "N⋅m",
+        "tolerancja": 0.04
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "M ≈ 0,08 N ⋅ m",
+    "rozwiazanie": "Siła ciężkości przyłożona jest w geometrycznym środku trójkąta równobocznego. Środek ten znajduje się w odległości h/3 od ściany. Wysokość trójkąta obliczamy ze wzoru h = a ⋅ √3/2. Moment siły ciężkości półki jest równy: (1/3) ⋅ h ⋅ Q = (1/3) ⋅ 0,2 m ⋅ √3/2 ⋅ 1,4 N ≈ 0,08 N ⋅ m.",
+    "wskazowka": "Wyznacz odległość środka ciężkości trójkąta od ściany.",
+    "rysunki": [
+      "z21_1.png",
+      "z21_1_2.png"
+    ],
+    "poprawki": [
+      "wstep: „[znak do sprawdzenia] − x [znak do sprawdzenia] F = F ⋅ [znak do sprawdzenia]1 [znak do sprawdzenia], 0 [znak do sprawdzenia] h [znak do sprawdzenia]” → „F = F_{0} ⋅ (1 − x/h),”.",
+      "wstep: „F0” → „F_{0}”.",
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "rysunki: Usunięto obrazy wzorów przepisanych do tekstu lub dołączono rysunek wspólny dla zadania.",
+      "rysunki: Przywrócono schemat siły ciężkości ze s. 214."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z21.2",
+    "decyzja": "włączyć",
+    "dzial": "bryla",
+    "temat": "B1",
+    "wymagania": "III.3",
+    "typ": "otwarte",
+    "wstep": "Drewniana półka w kształcie trójkąta równobocznego o boku a = 20 cm i wysokości h przymocowana jest prostopadle do pionowej ściany. Ciężar półki jest równy 1,4 N. Na półce należy zamocować stalową rurkę przyciętą tak, aby rurka nie wystawała poza półkę (patrz rysunek). Długość rurki zależy więc od miejsca położenia rurki na półce. W celu oszacowania wytrzymałości mocowania półki do ściany należy obliczyć moment siły ciężkości półki oraz maksymalny moment siły ciężkości rurki względem punktu O. Rurkę mocowaną do półki należy przyciąć do odpowiedniej długości, dlatego ciężar rurki, a więc i siła nacisku rurki na półkę, zależy od miejsca zamocowania rurki według wzoru: F = F_{0} ⋅ (1 − x/h), gdzie: F_{0} – ciężar rurki o długości a, x – współrzędna miejsca mocowania rurki, h – wysokość trójkąta równobocznego.",
+    "polecenie": "Ustal, analizując zależność momentu siły od odległości M(x), dla jakiej wartości współrzędnej x punktu zamocowania rurki otrzymamy największy moment siły nacisku rurki F względem punktu O.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Zapis M(x) = F_{0}(1 − x/h)x i wskazanie maksimum dla x = h/2.",
+    "odpowiedz": "x = h/2",
+    "rozwiazanie": "Zapisanie funkcji przedstawiającej zależność momentu siły od współrzędnej x. M(x) = F_{0} ⋅ (1 − x/h) ⋅ x. Wykresem funkcji jest parabola o miejscach zerowych x_{1} = 0 i x_{2} = h. Wartość funkcji M(x) jest największa w wierzchołku paraboli x = h/2.",
+    "wskazowka": "Zapisz moment siły jako funkcję współrzędnej i znajdź jej maksimum.",
+    "rysunki": [
+      "z21_1.png"
+    ],
+    "poprawki": [
+      "wstep: „[znak do sprawdzenia] − x [znak do sprawdzenia] F = F ⋅ [znak do sprawdzenia]1 [znak do sprawdzenia], 0 [znak do sprawdzenia] h [znak do sprawdzenia]” → „F = F_{0} ⋅ (1 − x/h),”.",
+      "wstep: „F0” → „F_{0}”.",
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "odpowiedz: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z22.1",
+    "decyzja": "włączyć",
+    "dzial": "bryla",
+    "temat": "B1",
+    "wymagania": "III.3",
+    "typ": "zamknięte",
+    "wstep": "Dolna część szuflady pewnego biurka styka się od dołu z poziomą powierzchnią pod szufladą. Nad szufladą znajduje się blat. Pozioma powierzchnia pod szufladą i blat są do siebie równoległe (patrz rysunek). Na rysunku pokazano także niewielką wolną przestrzeń między górną częścią szuflady, a blatem biurka. Poza częściami biurka pokazanymi na rysunku nie ma innych mechanizmów przytrzymujących opisaną szufladę.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie. Jeżeli środek masy szuflady znajduje się na prawo od linii A–B, to zwiększanie wysunięcia szuflady powoduje, że siła oddziaływania między górną częścią szuflady a blatem biurka …, ponieważ …",
+    "warianty": [
+      [
+        "1",
+        "zmniejsza się,"
+      ],
+      [
+        "2",
+        "nie zmienia się,"
+      ],
+      [
+        "3",
+        "zwiększa się,"
+      ],
+      [
+        "A",
+        "coraz mniejsza część szuflady znajduje się na lewo od linii A–B."
+      ],
+      [
+        "B",
+        "siła ta jest zawsze równa zeru."
+      ],
+      [
+        "C",
+        "musi być równoważony coraz większy moment siły ciężkości szuflady."
+      ]
+    ],
+    "poprawna": [
+      "3",
+      "C"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "3. C",
+    "rozwiazanie": "Jeżeli środek masy szuflady znajduje się na prawo od linii A–B, to sytuacja wygląda tak, jak przedstawiono w przekroju poprzecznym na poniższym rysunku. Punkt O oznacza środek masy szuflady. W przekroju poprzecznym szuflada styka się od dołu z poziomą powierzchnią tylko w punkcie C, natomiast od góry z blatem biurka tylko w punkcie D. Odległość między poziomą powierzchnią pod szufladą, a blatem nad szufladą jest niewiele większa od wysokości szuflady, więc możemy przyjąć przybliżenie, że wysunięta szuflada jest zorientowana poziomo, choć tak naprawdę jest pochylona pod niewielkim kątem. Siłę ciężkości szuflady oznaczono przez →{F_{c}}, siłę, z jaką pozioma powierzchnia działa od dołu na szufladę →{F_{n}}, a siłę z jaką działa blat biurka na górną część szuflady przez →{F_{r}}. Ramiona sił →{F_{c}} oraz →{F_{r}} względem osi prostopadłej do płaszczyzny rysunku przechodzącej przez punkt C oznaczono odpowiednio przez l oraz r. Względem wspomnianej osi szuflada nie obraca się, więc momenty sił ciężkości i działania blatu na szufladę względem tej osi muszą równoważyć się, a zatem zachodzi równość ich wartości: F_{c}⋅l = F_{r}⋅r, gdzie: F_{c} – wartość siły →{F_{c}}, F_{r} – wartość siły →{F_{r}}. Wartość siły, z jaką działa blat biurka na górną część szuflady, wynosi zatem: F_{r} = (F_{c}⋅l)/r. Wraz z wysuwaniem szuflady l rośnie, natomiast r maleje, więc siła oddziaływania między górną częścią szuflady a blatem biurka rośnie.",
+    "wskazowka": "Porównaj ramiona siły ciężkości i reakcji blatu względem punktu podparcia.",
+    "rysunki": [
+      "z22_1.png",
+      "z22_1_2.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: Odtworzono zapis źródłowy: ułamki, indeksy, potęgi, znaki lub kolejność wierszy.",
+      "warianty: Rozdzielono kolumny stwierdzeń i uzasadnień zgodnie z tabelą CKE.",
+      "polecenie: Odtworzono łącznik „ponieważ” z tabeli wariantów."
+    ],
+    "uwagi": ""
+  }
+]

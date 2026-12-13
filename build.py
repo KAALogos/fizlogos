@@ -22,6 +22,7 @@ def build(output):
             "tasks.js", "tasks_mech.js", "tasks_bryla.js", "tasks_graw.js",
             "tasks_drg.js", "tasks_el.js", "tasks_pr.js", "tasks_kurs.js", "wzory.js", "tasks_pr_zbior.js",
             "tasks_metody_zbior.js", "tasks_mag_zbior.js", "tasks_fo_zbior.js", "tasks_fa_zbior.js", "tasks_fj_zbior.js",
+            "tasks_el_zbior.js", "tasks_drg_zbior.js", "tasks_bryla_zbior.js", "tasks_graw_zbior.js", "tasks_termo_zbior.js", "tasks_mech_zbior.js",
         )),
         "__COACHING__": (SOURCE / "coaching.js").read_text("utf8"),
         "__INTROS__": (SOURCE / "intros.js").read_text("utf8"),

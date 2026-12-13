@@ -25,7 +25,7 @@ with sync_playwright() as pw:
           if(/\\[znak do sprawdzenia\\]|\\$|\\\\frac|[₀-₉]/.test(JSON.stringify(x)))out.push(x.id+": znaki z ekstrakcji");
         }}
       return {n,out};}""")
-    assert rep["n"] == 57, rep["n"]
+    assert rep["n"] == 58, rep["n"]  # 57 z rozdziału 1.6 i 92.2 z rozdziału 1.4
     assert not rep["out"], rep["out"]
     page.locator("#part-tabs button", has_text="Zbiór 2015").click()
     panel = page.locator("#panels .panel").first
@@ -38,4 +38,4 @@ with sync_playwright() as pw:
     panel.locator("[data-action=check]").click()
     assert "1/1 poprawnych" in panel.locator("[data-message]").inner_text()
     assert not errors, errors
-    print("OK zbiór CKE 2015 w dziale Prąd: 57 podzadań, P1–P3 + P4 i P5, tabele, rysunki, ocena")
+    print("OK zbiór CKE 2015 w dziale Prąd: 58 podzadań, P1–P3 + P4 i P5, tabele, rysunki, ocena")

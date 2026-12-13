@@ -23,9 +23,10 @@ with sync_playwright() as pw:
     assert page.title() == "fizLOGOS · Grawitacja", page.title()
     assert page.locator("#section-title").inner_text() == "Grawitacja"
     assert page.locator("#toc .toc-sections button").count() == 12
-    total = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Grawitacja').reduce((n,t)=>n+sidesOf(bundles[t]).reduce((m,s)=>m+bundles[t][s].tasks.length,0),0)")
+    total = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Grawitacja').reduce((n,t)=>n+sidesOf(bundles[t]).filter(s=>!bundles[t][s].book).reduce((m,s)=>m+bundles[t][s].tasks.length,0),0)")  # bez kroku „Zbiór 2015” (sprawdza go verify_zbior_cke.py)
+    zb = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Grawitacja').reduce((n,t)=>n+sidesOf(bundles[t]).filter(s=>bundles[t][s].book).reduce((m,s)=>m+bundles[t][s].tasks.length,0),0)")
     assert total == 39, total
-    assert page.locator("#progress").inner_text() == f"0 / {total} oddanych", page.locator("#progress").inner_text()
+    assert page.locator("#progress").inner_text() == f"0 / {total + zb} oddanych", page.locator("#progress").inner_text()
     toc = page.locator("#toc .toc-topics > li")
     assert toc.count() == 3
     if shots: page.screenshot(path=f"{shots}/graw-start.png", full_page=True)
@@ -33,7 +34,7 @@ with sync_playwright() as pw:
     checked = 0
     for t in topics:
         code = page.evaluate(f"bundles[{t}].code")
-        sides = page.evaluate(f"sidesOf(bundles[{t}])")
+        sides = page.evaluate(f"sidesOf(bundles[{t}]).filter(s=>!bundles[{t}][s].book)")
         for side in sides:
             page.evaluate(f"goTo({t},'{side}',{{scroll:false}})")
             n = page.evaluate(f"bundles[{t}]['{side}'].tasks.length")
@@ -75,7 +76,7 @@ with sync_playwright() as pw:
                 page.evaluate(f"state.tabs['{t}-{side}']=0;update()")
                 page.screenshot(path=f"{shots}/graw-{t}-{side}.png", full_page=True)
     assert checked == total, checked
-    assert page.locator("#progress").inner_text() == f"{total} / {total} oddanych"
+    assert page.locator("#progress").inner_text() == f"{total} / {total + zb} oddanych"
 
     # Oba polecenia autorskie wymagają zaokrąglenia do jedności.
     for topic, task, field, count, neighbors in (
@@ -155,7 +156,7 @@ with sync_playwright() as pw:
     assert "półoś" in panel.locator("[data-message]").inner_text()
     imgs = 0
     for t in topics:
-        for side in page.evaluate(f"sidesOf(bundles[{t}])"):
+        for side in page.evaluate(f"sidesOf(bundles[{t}]).filter(s=>!bundles[{t}][s].book)"):
             page.evaluate(f"goTo({t},'{side}',{{scroll:false}})")
             for j in range(page.evaluate(f"bundles[{t}]['{side}'].tasks.length")):
                 page.evaluate(f"state.tabs['{t}-{side}']={j};update()")
@@ -192,7 +193,7 @@ with sync_playwright() as pw:
     page.evaluate("goTo(14,'own',{scroll:false})")
     assert "Drgania · Temat 1" in page.locator("#next-step").inner_text(), page.locator("#next-step").inner_text()
     page.reload(); page.locator("#part-tabs button").first.wait_for()
-    assert page.locator("#progress").inner_text() == f"{total} / {total} oddanych"
+    assert page.locator("#progress").inner_text() == f"{total} / {total + zb} oddanych"
     mobile = browser.new_page(viewport={"width": 390, "height": 839})
     mobile.goto(target + "#grawitacja"); mobile.locator("#part-tabs button").first.wait_for()
     if shots: mobile.screenshot(path=f"{shots}/graw-mobile.png", full_page=True)

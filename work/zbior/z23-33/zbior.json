@@ -422,6 +422,11 @@
         "plik": "rysunki/z25_1.png",
         "strona": 23,
         "rola": "polecenie"
+      },
+      {
+        "plik": "rysunki/z25_1_k.png",
+        "strona": 357,
+        "rola": "odpowiedź"
       }
     ],
     "uwagi_ekstrakcji": [
@@ -478,6 +483,16 @@
         "plik": "rysunki/z26_1_3.png",
         "strona": 220,
         "rola": "wskazówki i rozwiązania zadań"
+      },
+      {
+        "plik": "rysunki/z26_0.png",
+        "strona": 24,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z26_1_0.png",
+        "strona": 24,
+        "rola": "polecenie"
       }
     ],
     "uwagi_ekstrakcji": []
@@ -514,6 +529,11 @@
         "plik": "rysunki/z26_2.png",
         "strona": 358,
         "rola": "odpowiedź"
+      },
+      {
+        "plik": "rysunki/z26_0.png",
+        "strona": 24,
+        "rola": "wstęp"
       }
     ],
     "uwagi_ekstrakcji": [
@@ -551,7 +571,13 @@
         429
       ]
     },
-    "rysunki": [],
+    "rysunki": [
+      {
+        "plik": "rysunki/z26_0.png",
+        "strona": 24,
+        "rola": "wstęp"
+      }
+    ],
     "uwagi_ekstrakcji": [
       "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 220 (omówienie).",
       "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 358 (odpowiedź).",
@@ -590,7 +616,13 @@
         429
       ]
     },
-    "rysunki": [],
+    "rysunki": [
+      {
+        "plik": "rysunki/z26_0.png",
+        "strona": 24,
+        "rola": "wstęp"
+      }
+    ],
     "uwagi_ekstrakcji": []
   },
   {
@@ -627,7 +659,13 @@
         429
       ]
     },
-    "rysunki": [],
+    "rysunki": [
+      {
+        "plik": "rysunki/z26_0.png",
+        "strona": 24,
+        "rola": "wstęp"
+      }
+    ],
     "uwagi_ekstrakcji": [
       "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 221 (omówienie)."
     ]

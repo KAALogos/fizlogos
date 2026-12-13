@@ -23,6 +23,26 @@
     {
       "gpt": "work/zbior/gpt/r1.8_zbior.json",
       "ekstrakcja": "work/zbior/r1.8"
+    },
+    {
+      "gpt": "work/zbior/gpt/z1-22_zbior.json",
+      "ekstrakcja": "work/zbior/z1-22"
+    },
+    {
+      "gpt": "work/zbior/gpt/z23-33_zbior.json",
+      "ekstrakcja": "work/zbior/z23-33"
+    },
+    {
+      "gpt": "work/zbior/gpt/z34-52_zbior.json",
+      "ekstrakcja": "work/zbior/z34-52"
+    },
+    {
+      "gpt": "work/zbior/gpt/z68-86_zbior.json",
+      "ekstrakcja": "work/zbior/z68-86"
+    },
+    {
+      "gpt": "work/zbior/gpt/z87-100_zbior.json",
+      "ekstrakcja": "work/zbior/z87-100"
     }
   ],
   "naglowki_tabel": {
@@ -44,7 +64,43 @@
     "z132.3": "W rozwiązaniu CKE ułamek wydrukowano odwrotnie; poprawna postać to y = fx/(x − f). Wynik 30 cm jest prawidłowy.",
     "z133.3": "W podstawieniu CKE w mianowniku zapisano 4·42 zamiast 4·98,5; wynik f_{1} = 20,15 cm odpowiada poprawnemu mianownikowi.",
     "z194.1": "W rachunku pośrednim CKE dla 12 mln lat świetlnych brakuje czynnika 10^{6}; wynik końcowy jest poprawny.",
-    "z67.1": "Klucz CKE (3B – ładunek taki sam) jest błędny. Wiadro było obojętne, jest izolowane, a kulka go nie dotyka, więc całkowity ładunek wiadra pozostaje równy zeru. Ładunek równy ładunkowi kulki pojawia się tylko na zewnętrznej powierzchni wiadra, a na wewnętrznej – ładunek przeciwnego znaku. Poprawna para to 1B."
+    "z67.1": "Klucz CKE (3B – ładunek taki sam) jest błędny. Wiadro było obojętne, jest izolowane, a kulka go nie dotyka, więc całkowity ładunek wiadra pozostaje równy zeru. Ładunek równy ładunkowi kulki pojawia się tylko na zewnętrznej powierzchni wiadra, a na wewnętrznej – ładunek przeciwnego znaku. Poprawna para to 1B.",
+    "z1.2": "W rozwiązaniu CKE przy czasie 1,57 wpisano jednostkę m zamiast s.",
+    "z10.3": "Wynik CKE zakłada, że sztywność 300 N/m ma każda z dwóch gałęzi gumy procy, więc obie razem mają sztywność 2k.",
+    "z11.1": "Klucz CKE (1 F, 2 F, 3 P) opiera się na założeniach, których treść nie podaje wprost, m.in. na równości dróg przyspieszania i hamowania w zdaniu 3.",
+    "z13.1": "Odpowiedź CKE podaje 14,8 m/s, a rozwiązanie 14,6 m/s; dla g = 10 m/s^{2} otrzymuje się ok. 14,65 m/s.",
+    "z13.2": "W przekształconym wzorze w rozwiązaniu CKE brakuje czynnika 2 przed gh; wynik liczbowy odpowiada poprawnemu wzorowi.",
+    "z20.1": "W rozwiązaniu CKE (2·58·1,6^{2})/3 = 98,99, a nie 99,98.",
+    "z20.2": "W sprawdzeniu jednostek w rozwiązaniu CKE w mianowniku powinien być plus zamiast minusa.",
+    "z20.4": "Uzasadnienie CKE (2A) dotyczy prędkości w chwili zetknięcia z podłożem; po zetknięciu tarcie może zmienić poziomą składową prędkości.",
+    "z26.3": "W rozwiązaniu CKE mowa o 6 pomiarach, choć jest ich 5; średnia jest obliczona poprawnie.",
+    "z27.2": "W podstawieniu CKE wpisano 15 zamiast 50 (masa ciężarka w gramach); wynik 4,1 cm^{3} odpowiada masie 50 g.",
+    "z30.3": "Klucz CKE (3C) zakłada, że wskazanie akcelerometru nie obejmuje przyspieszenia ziemskiego; bez tego założenia w spoczynku akcelerometr wskazywałby g.",
+    "z36.2": "W tabeli w rozwiązaniu CKE okres zapisano jako 2π√(k/m); poprawny wzór to T = 2π√(m/k), jak w odpowiedzi.",
+    "z40.2": "W zapisie siły i pracy tarcia w rozwiązaniu CKE użyto m zamiast M + m; wynik końcowy jest poprawny.",
+    "z45.1": "W ostatnim wzorze rozwiązania CKE odwrócono iloraz promieni: powinno być (r_{2}/r_{1})^{2}. Wynik 25 jest poprawny.",
+    "z45.2": "Uzasadnienie CKE korzysta ze wzorów dla orbity kołowej; dla orbity eliptycznej energia całkowita wynosi −GMm/(2a), gdzie a to wielka półoś.",
+    "z52.1": "W zdaniu 3 zachowany jest pęd całego układu elektrony–sieć krystaliczna, a nie samych elektronów, dlatego zdanie jest niejednoznaczne. Klucz CKE: 1 F, 2 P, 3 F.",
+    "z74.2": "W podstawieniu liczbowym w rozwiązaniu CKE pominięto kwadrat średnicy; wynik odpowiada poprawnemu wzorowi.",
+    "z76.2": "Wzór √(3k_{B}T/m) daje prędkość średnią kwadratową, a nie średnią wartość prędkości.",
+    "z80.1": "Współczynnik proporcjonalności masy do siły to 1/g, a nie g; równania i wynik są poprawne.",
+    "z82.2": "Na rysunku w odpowiedzi CKE górny wektor oznaczono Q zamiast N.",
+    "z83.1": "Różnica ciśnień wywołuje także makroskopowy przepływ gazu, więc odpowiedź „tylko dyfuzja” nie jest jednoznaczna. Klucz CKE: D.",
+    "z86.2": "Pobieranie ciepła w przemianie izotermicznej nie uzasadnia mniejszej pracy niż w przemianie AC; żaden wariant uzasadnienia nie jest w pełni poprawny. Klucz CKE: 1B.",
+    "z88.3": "W rachunku jednostek w rozwiązaniu CKE wpisano N/m^{3} zamiast N/m^{2}.",
+    "z89.2": "W rozwiązaniu CKE zapisano ∆U = U_{3} − U_{2} zamiast U_{3} − U_{1}; klucz 3A jest poprawny.",
+    "z94.2": "Ze wzoru podanego we wstępie i czasów odczytanych w rozwiązaniu (t_{g} = 6 min, t_{w} = 8 min) otrzymuje się c_{g} ≈ 2417 J/(kg·K). Rozwiązanie CKE odwraca stosunek czasów i podaje 2275 J/(kg·K).",
+    "z97.3": "W rozwiązaniu CKE odwrócono zależność przyrostów temperatur; poprawnie ∆T_{°C} = (5/9)·∆T_{°F}. Wynik jest poprawny.",
+    "z99.3": "W zapisie błędu względnego w rozwiązaniu CKE brakuje wartości bezwzględnej; bez niej wynik byłby ujemny (−0,55%).",
+    "z100.2": "Zdania 3 nie da się rozstrzygnąć na podstawie pomiarów dla 25, 60 i 90°C; efekt Mpemby nie występuje zawsze. Klucz CKE: 1 F, 2 P, 3 F.",
+    "z92.1": "W ogólnym wzorze (*) w rozwiązaniu CKE zamiast ∆t_{o} wpisano ∆t_{2}.",
+    "z92.2": "W ogólnym wzorze (*) w rozwiązaniu CKE zamiast ∆t_{o} wpisano ∆t_{2}.",
+    "z92.3": "W ogólnym wzorze (*) w rozwiązaniu CKE zamiast ∆t_{o} wpisano ∆t_{2}.",
+    "z92.4": "W ogólnym wzorze (*) w rozwiązaniu CKE zamiast ∆t_{o} wpisano ∆t_{2}.",
+    "z92.5": "W ogólnym wzorze (*) w rozwiązaniu CKE zamiast ∆t_{o} wpisano ∆t_{2}.",
+    "z92.6": "W ogólnym wzorze (*) w rozwiązaniu CKE zamiast ∆t_{o} wpisano ∆t_{2}.",
+    "z31.4": "Prędkość ustalona zależy od siły naciągu liny: większy ciężar daje większy moment napędzający, który równoważy się z momentem tarcia sprzęgła dopiero przy większej prędkości obrotowej. Klucz CKE uznaje to stwierdzenie za błędne, bo przy danym ciężarze naciąg nie zmienia się w czasie.",
+    "z99.2": "Mol jest jednostką podstawową SI, dlatego poprawny wynik to kg·m^{5}/(s^{2}·mol^{2}). Klucz CKE dopuszcza także kg·m^{5}/s^{2}, traktując liczbę moli jako bezwymiarową."
   },
   "dzialy": {
     "prad": {
@@ -135,6 +191,82 @@
           "tag": "Przenikliwość, dawki i zastosowania"
         }
       }
+    },
+    "elektrostatyka": {
+      "plik": "src/tasks_el_zbior.js",
+      "istniejace": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    },
+    "drgania": {
+      "plik": "src/tasks_drg_zbior.js",
+      "istniejace": [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "nowe": {
+        "Rezonans mechaniczny": "D2"
+      }
+    },
+    "bryla": {
+      "plik": "src/tasks_bryla_zbior.js",
+      "istniejace": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "przypisania": {
+        "z157.1": "B2"
+      }
+    },
+    "grawitacja": {
+      "plik": "src/tasks_graw_zbior.js",
+      "istniejace": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "nowe": {
+        "Odległości astronomiczne i paralaksa": "G3",
+        "Fazy i zaćmienia Księżyca": "G1"
+      }
+    },
+    "termodynamika": {
+      "plik": "src/tasks_termo_zbior.js",
+      "istniejace": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "przypisania": {
+        "z155.2": "01"
+      }
+    },
+    "mechanika": {
+      "plik": "src/tasks_mech_zbior.js",
+      "istniejace": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "nowe": {
+        "Praca i energia mechaniczna": "M4"
+      }
     }
+  },
+  "kryteria_fizlogos": {
+    "z20.1": "Sumowanie momentów bezwładności obu sfer i walca względem wskazanej osi, podstawienie danych i wykazanie podanego wyniku.",
+    "z31.4": "Wskazanie stwierdzeń o zależności prędkości od długości liny i od siły naciągu liny.",
+    "z92.3": "Równość ciepła pobranego przez oba układy; przekształcenie bilansu do wzoru na c_{o} z ∆t_{o} w mianowniku.",
+    "z94.2": "Odczyt czasów stygnięcia z wykresu. Obliczenie mas obu cieczy. Zastosowanie zależności podanej we wstępie.",
+    "z99.2": "Rachunek jednostek prowadzący do kg·m^{5}/(s^{2}·mol^{2}).",
+    "z100.2": "Zdanie 1: F. Zdanie 2: P. Zdanie 3 oceniane tylko na podstawie pomiarów opisanych w tekście.",
+    "z125.2": "F_{p} = ρgxS, F_{s} = kx, k = ρgS, m_{1} = ρSl, T = 2π√(m_{1}/k), l = gT^{2}/(4π^{2})."
   }
 }

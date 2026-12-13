@@ -12,6 +12,10 @@ DOPISKI = [
     ("r1.5b", "z137_2.png", 138, (125, 478, 450, 738), "polecenie", ["z137.2"]),
     ("r1.5b", "z122_3.png", 389, (70, 76, 505, 404), "odpowiedź", ["z122.3"]),
     ("r1.7", "z177_1.png", 182, (318, 442, 568, 722), "wstęp", ["z177.1"]),  # zastępuje wycinek z tekstem z sąsiedniej szpalty
+    ("z1-22", "z10_2_1.png", 11, (452, 512, 545, 628), "polecenie", ["z10.2"]),
+    ("z23-33", "z26_0.png", 24, (62, 82, 542, 248), "wstęp", ["z26.1", "z26.2", "z26.3", "z26.4", "z26.5"]),
+    ("z23-33", "z26_1_0.png", 24, (150, 310, 440, 450), "polecenie", ["z26.1"]),
+    ("z23-33", "z25_1_k.png", 357, (66, 530, 440, 740), "odpowiedź", ["z25.1"]),
 ]
 doc = pymupdf.open(PDF)
 for pakiet, plik, strona, rect, rola, ids in DOPISKI:

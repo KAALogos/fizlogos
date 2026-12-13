@@ -6,7 +6,8 @@ from playwright.sync_api import sync_playwright
 root = Path(__file__).resolve().parents[1]
 target = (root / "index.html").as_uri()
 edge = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
-OCZEKIWANE = {"Metody i pomiary": 30, "Magnetyzm": 20, "Fale i optyka": 62, "Fizyka atomowa": 15, "Fizyka jądrowa": 25, "Prąd elektryczny": 57}
+OCZEKIWANE = {"Termodynamika": 58, "Mechanika": 87, "Bryła sztywna": 28, "Grawitacja": 24, "Drgania": 32, "Elektrostatyka": 12,
+              "Prąd elektryczny": 58, "Metody i pomiary": 54, "Magnetyzm": 20, "Fale i optyka": 64, "Fizyka atomowa": 17, "Fizyka jądrowa": 25}  # Partia 1 + Partia 2 = 479
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=environ.get("FIZLOGOS_BROWSER") or (str(edge) if edge.exists() else None), headless=True)
     page = browser.new_page(viewport={"width": 1390, "height": 1024}, offline=True)
@@ -18,7 +19,7 @@ with sync_playwright() as pw:
       const idx=Object.fromEntries(bundles.map((b,i)=>[b.code,i]));
       for(const [t,b] of bundles.entries()) for(const s of sidesOf(b)){ if(!b[s].tasks.some(x=>x.zbior))continue;
         if(!b[s].book)out.push(b.code+": brak opisu zbioru");
-        for(const x of b[s].tasks){n[b.section]=(n[b.section]||0)+1;
+        for(const x of b[s].tasks){const sec=b.section||"Termodynamika";n[sec]=(n[sec]||0)+1;
           if(!x.zbior)out.push(x.id+": zadanie spoza zbioru w kroku zbioru");
           if(!x.pp)out.push(x.id+": brak wymagań"); if(!x.hint)out.push(x.id+": brak wskazówki"); if(!x.key)out.push(x.id+": brak rozwiązania");
           for(const f of [...x.leadFigs,...x.promptFigs,...x.keyFigs]) if(!ART[f.key])out.push(x.id+": brak rysunku "+f.key);
@@ -51,5 +52,5 @@ with sync_playwright() as pw:
     ok = page.evaluate("""()=>{const b=bundles.find(b=>b.code==="FJ05");return b.cke.tasks.filter(x=>x.correct).length}""")
     assert ok >= 1
     assert not errors, errors
-    print("OK zbiór CKE 2015, Partia 1:", ", ".join(f"{k} {v}" for k, v in OCZEKIWANE.items() if k != "Prąd elektryczny"),
+    print("OK zbiór CKE 2015, Partie 1–2:", ", ".join(f"{k} {v}" for k, v in OCZEKIWANE.items() if k != "Prąd elektryczny"),
           "· indeksy tematów 0–40 bez zmian, FJ05 dopisany na końcu · rysunki, wymagania, wskazówki, klucze, ocena")
