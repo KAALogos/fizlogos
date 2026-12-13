@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-URI = (ROOT / "fizLOGOS-termodynamika.html").as_uri()
+URI = (ROOT / "index.html").as_uri()
 EDGE = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
 BROWSER = environ.get("FIZLOGOS_BROWSER") or (str(EDGE) if EDGE.exists() else None)
 
@@ -172,7 +172,7 @@ with sync_playwright() as pw:
       [intros.length, bundles.length, allKeys.length,
        allKeys.filter(key => key.includes('-own-')).length]
     """)
-    assert counts == [39, 39, 282, 117], counts
+    assert counts == [39, 41, 282 + 57, 117], counts  # +2 tematy i 57 podzadań ze zbioru CKE 2015 (Prąd)
 
     theory_figures = {
         "W01": "Ten sam ruch przedstawiony",
@@ -184,7 +184,6 @@ with sync_playwright() as pw:
         "FA01": "Poziomy wodoru od",
         "FA02": "Fotoemisja z katody",
         "FJ01": "Zegar świetlny dla v = 0,8c",
-        "FJ04": "Rozszczepienie jądra uranu-235",
     }
     for code, expected in OWN.items():
         topic = page.evaluate("code => bundles.findIndex(bundle => bundle.code === code)", code)

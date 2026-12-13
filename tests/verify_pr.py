@@ -3,7 +3,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
-target = (root / "fizLOGOS-termodynamika.html").as_uri()
+target = (root / "index.html").as_uri()
 edge = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
 browser_path = environ.get("FIZLOGOS_BROWSER") or (str(edge) if edge.exists() else None)
 shots = environ.get("FIZLOGOS_SHOTS")
@@ -39,10 +39,10 @@ with sync_playwright() as pw:
     assert page.locator("#section-title").inner_text() == "Prąd elektryczny"
     assert page.locator("#toc .toc-sections button").count() == 12
     total = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Prąd elektryczny').reduce((n,t)=>n+sidesOf(bundles[t]).reduce((m,s)=>m+bundles[t][s].tasks.length,0),0)")
-    assert total == 24, total
+    assert total == 24 + 57, total  # 24 zadania własne i CKE 2025–2026 + 57 ze zbioru CKE 2015
     assert page.locator("#progress").inner_text() == f"0 / {total} oddanych", page.locator("#progress").inner_text()
     toc = page.locator("#toc .toc-topics > li")
-    assert toc.count() == 3
+    assert toc.count() == 5  # P4 i P5: tematy ze zbioru CKE 2015
     if shots: page.screenshot(path=f"{shots}/pr-start.png", full_page=True)
     intro = page.locator("#topic-intro")
     for i, (title, sections, figures, answer) in enumerate(THEORY):
@@ -78,6 +78,7 @@ with sync_playwright() as pw:
             page.evaluate(f"goTo({t},'{side}',{{scroll:false}})")
             n = page.evaluate(f"bundles[{t}]['{side}'].tasks.length")
             code = page.evaluate(f"bundles[{t}].code")
+            if page.evaluate(f"bundles[{t}]['{side}'].tasks.some(x=>x.zbior)"): continue  # sprawdza verify_pr_zbior.py
             answers = SOURCE_ANSWERS[code, side]
             assert len(answers) == n
             info = page.locator(f'#part-tabs [data-part="{side}"] small').inner_text()
@@ -114,8 +115,8 @@ with sync_playwright() as pw:
             if shots:
                 page.evaluate(f"state.tabs['{t}-{side}']=0;update()")
                 page.screenshot(path=f"{shots}/pr-{t}-{side}.png", full_page=True)
-    assert checked == total, checked
-    assert page.locator("#progress").inner_text() == f"{total} / {total} oddanych"
+    assert checked == total - 57, checked
+    assert page.locator("#progress").inner_text() == f"{checked} / {total} oddanych"
 
     # Klucz CKE, czerwiec 2025, zadanie 8.1: przedział domknięty [2,9; 3,0] W.
     page.locator("#toc summary", has_text="Siła elektromotoryczna i opór wewnętrzny").click()
@@ -153,7 +154,7 @@ with sync_playwright() as pw:
     assert "Prąd elektryczny · Temat 1" in page.locator("#next-step").inner_text(), page.locator("#next-step").inner_text()
     page.evaluate("goTo(21,'cke',{scroll:false})")
     page.reload(); page.locator("#part-tabs button").first.wait_for()
-    assert page.locator("#progress").inner_text() == f"{total} / {total} oddanych"
+    assert page.locator("#progress").inner_text() == f"{checked} / {total} oddanych"
     mobile = browser.new_page(viewport={"width": 390, "height": 839}, offline=True)
     mobile.goto(target + "#prad"); mobile.locator("#part-tabs button").first.wait_for()
     assert mobile.locator("#topic-intro").is_visible()

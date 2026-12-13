@@ -362,10 +362,6 @@ W zrównoważonej gwieździe wytwarzana energia podtrzymuje warunki, w których 
 
 Gwiazda podobna do Słońca po fazie czerwonego olbrzyma pozostawia białego karła. W dostatecznie masywnej gwieździe jądro może się zapaść, a zewnętrzne warstwy mogą zostać wyrzucone jako supernowa. Pozostałością, zależnie od masy i przebiegu zjawiska, może być gwiazda neutronowa lub czarna dziura. Horyzont zdarzeń czarnej dziury jest granicą, zza której sygnał świetlny nie dociera do odległego obserwatora.
 
-:::rysunek fj04-energia-gwiazd
-Rozszczepienie jądra uranu-235 na bar-141, krypton-92 i trzy neutrony z wydzieleniem ok. 200 MeV energii, wypadkowa synteza czterech protonów w jądro helu-4 (z emisją pozytonów, neutrin i energii Q > 0) oraz dwie główne ścieżki ewolucji gwiazd: od gwiazdy podobnej do Słońca przez czerwonego olbrzyma do mgławicy planetarnej i białego karła oraz od masywnej gwiazdy przez zapadnięcie jądra (z możliwym wybuchem supernowej) do gwiazdy neutronowej lub czarnej dziury.
-:::
-
 :::pytanie
 Reaktor dostarcza 900 MW mocy cieplnej przy stałej sprawności 1/3. Ile energii elektrycznej wyprodukuje w 2 h?
 Odpowiedź: Moc elektryczna wynosi 300 MW. Energia to 600 MWh, czyli 2,16·10^{12} J.

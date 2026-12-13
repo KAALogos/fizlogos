@@ -1,5 +1,4 @@
 """Rysuje schematy SVG do wstępów i lekcji o pracy (src/figures/*.svg)."""
-import base64
 import math
 import re
 import random
@@ -1010,172 +1009,6 @@ def f_light_clock():
     return course_figure_svg("fj01", 594, "Zegar świetlny dla v = 0,8c i bilans energii elektronu", body)
 
 
-def f_nuclear_energy():
-    def sub(v):
-        return f'<tspan baseline-shift="sub" font-size="72%">{v}</tspan>'
-
-    def sup(v):
-        return f'<tspan baseline-shift="super" font-size="72%">{v}</tspan>'
-
-    def nucleon(cx, cy, r, kind):
-        grad = "proton" if kind == "p" else "neutron"
-        stroke = "#6D1E10" if kind == "p" else "#103147"
-        return f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="url(#{grad})" stroke="{stroke}" stroke-width="0.7"/>'
-
-    def cluster(cx, cy, count, r_ball, seed, proton_ratio=0.4):
-        rng = random.Random(seed)
-        pts = [(0.0, 0.0)]
-        ring = 1
-        while len(pts) < count:
-            rad = ring * r_ball * 1.38
-            n_ring = max(6, int(round(2 * math.pi * rad / (r_ball * 1.45))))
-            phase = rng.uniform(0, 2 * math.pi)
-            for k in range(n_ring):
-                if len(pts) >= count:
-                    break
-                ang = phase + 2 * math.pi * k / n_ring + rng.uniform(-0.12, 0.12)
-                pts.append((rad * math.cos(ang), rad * math.sin(ang)))
-            ring += 1
-        kinds = ["p" if i < round(count * proton_ratio) else "n" for i in range(len(pts))]
-        rng.shuffle(kinds)
-        order = sorted(zip(pts, kinds), key=lambda item: math.hypot(item[0][0], item[0][1]), reverse=True)
-        out = []
-        for (dx, dy), kind in order:
-            out.append(nucleon(cx + dx, cy + dy, r_ball, kind))
-        return out
-
-    def starburst(cx, cy, r_out=22, r_in=10, spikes=10):
-        pts = []
-        for i in range(spikes * 2):
-            r = r_out if i % 2 == 0 else r_in
-            ang = i * math.pi / spikes - math.pi / 2
-            pts.append(f"{cx + r * math.cos(ang):.1f},{cy + r * math.sin(ang):.1f}")
-        return f'<polygon points="{" ".join(pts)}" fill="url(#energy-glow)" stroke="{HEAT}" stroke-width="1.2"/>'
-
-    def medallion(cx, cy, r, img_b64, ring_color, cid):
-        return [
-            f'<clipPath id="{cid}"><circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}"/></clipPath>',
-            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r + 2.5:.1f}" fill="#0E1525" stroke="{ring_color}" stroke-width="2.2"/>',
-            f'<image href="data:image/webp;base64,{img_b64}" x="{cx - r:.1f}" y="{cy - r:.1f}" '
-            f'width="{2 * r:.1f}" height="{2 * r:.1f}" clip-path="url(#{cid})" preserveAspectRatio="xMidYMid slice"/>',
-        ]
-
-    assets_dir = Path(__file__).resolve().parent / "assets" / "fj04"
-    imgs = {
-        name: base64.b64encode((assets_dir / f"{name}.webp").read_bytes()).decode("ascii")
-        for name in ("sun", "red_giant", "white_dwarf", "massive_star", "supernova", "neutron_star", "black_hole")
-    }
-
-    body = [
-        '<defs>'
-        '<radialGradient id="proton" cx="32%" cy="28%" r="70%">'
-        '<stop offset="0%" stop-color="#F29B82"/><stop offset="48%" stop-color="#B83B24"/><stop offset="100%" stop-color="#6B1B0D"/>'
-        '</radialGradient>'
-        '<radialGradient id="neutron" cx="32%" cy="28%" r="70%">'
-        '<stop offset="0%" stop-color="#87B5D1"/><stop offset="48%" stop-color="#1B4D6E"/><stop offset="100%" stop-color="#0C2638"/>'
-        '</radialGradient>'
-        '<radialGradient id="energy-glow" cx="50%" cy="50%" r="55%">'
-        '<stop offset="0%" stop-color="#FFF9DC"/><stop offset="60%" stop-color="#F2B84B"/><stop offset="100%" stop-color="#D96B27"/>'
-        '</radialGradient>'
-        '<radialGradient id="plasma-halo" cx="50%" cy="50%" r="50%">'
-        '<stop offset="0%" stop-color="#F7DCD4" stop-opacity="0.85"/><stop offset="100%" stop-color="#FCFBF8" stop-opacity="0"/>'
-        '</radialGradient>'
-        '</defs>',
-        # Panel A: Rozszczepienie U-235
-        rect(12, 12, 586, 266, PAPER, GRID, 1, 4),
-        text(28, 40, "A. Rozszczepienie ciężkiego jądra", "start", 17.5, weight="bold"),
-        text(58, 127, "n", size=13, c=ACC, weight="bold"),
-        nucleon(58, 148, 6.2, "n"),
-        line(71, 148, 114, 148, ACC, 2.2, arrow=True),
-        *cluster(164, 148, 25, 6.2, seed=235, proton_ratio=0.40),
-        text(164, 206, f"{sup('235')}{sub('92')}U", size=14, weight="bold"),
-        line(214, 148, 268, 148, INK, 2.2, arrow=True),
-        *cluster(328, 108, 15, 5.8, seed=141, proton_ratio=0.40),
-        line(362, 102, 392, 92, ACC, 1.8, arrow=True),
-        text(416, 112, f"{sup('141')}{sub('56')}Ba", size=13.5, weight="bold"),
-        *cluster(328, 190, 11, 5.8, seed=92, proton_ratio=0.42),
-        line(356, 195, 388, 204, ACC, 1.8, arrow=True),
-        text(414, 194, f"{sup('92')}{sub('36')}Kr", size=13.5, weight="bold"),
-        nucleon(456, 128, 5.5, "n"),
-        line(465, 126, 488, 118, ACC, 1.7, arrow=True),
-        nucleon(456, 150, 5.5, "n"),
-        line(465, 150, 490, 150, ACC, 1.7, arrow=True),
-        nucleon(456, 172, 5.5, "n"),
-        line(465, 174, 488, 182, ACC, 1.7, arrow=True),
-        text(476, 206, "3 n", size=12.5, c=ACC, weight="bold"),
-        starburst(542, 134, 21, 10, 10),
-        text(542, 173, "+ energia", size=12.5, c=HEAT, weight="bold"),
-        text(542, 191, "ok. 200 MeV", size=11.5, c=HEAT),
-        line(28, 232, 582, 232, GRID, 1),
-        nucleon(42, 255, 5.5, "p"),
-        text(54, 260, "proton", "start", 11.5),
-        nucleon(120, 255, 5.5, "n"),
-        text(132, 260, "neutron", "start", 11.5),
-        text(576, 260, f"n + {sup('235')}U → {sup('141')}Ba + {sup('92')}Kr + 3n  (ΣA = 236, ΣZ = 92)", "end", 11.5, c=INK),
-
-        # Panel B: Synteza lekkich jąder
-        rect(12, 290, 586, 216, PAPER, GRID, 1, 4),
-        text(28, 318, "B. Synteza lekkich jąder (wypadkowo w Słońcu)", "start", 17.5, weight="bold"),
-        f'<circle cx="116" cy="382" r="52" fill="url(#plasma-halo)"/>',
-        nucleon(64, 358, 7.0, "p"),
-        nucleon(64, 406, 7.0, "p"),
-        nucleon(104, 344, 7.0, "p"),
-        nucleon(104, 420, 7.0, "p"),
-        line(74, 362, 118, 378, HEAT, 1.8, arrow=True),
-        line(74, 402, 118, 386, HEAT, 1.8, arrow=True),
-        line(113, 350, 132, 372, HEAT, 1.8, arrow=True),
-        line(113, 414, 132, 392, HEAT, 1.8, arrow=True),
-        text(28, 452, "4 p  (gorąca plazma · tunelowanie)", "start", 11.2, c=HEAT),
-        line(198, 382, 254, 382, INK, 2.2, arrow=True),
-        # Jądro 4He
-        nucleon(308, 375, 7.5, "p"),
-        nucleon(322, 376, 7.5, "n"),
-        nucleon(309, 389, 7.5, "n"),
-        nucleon(321, 389, 7.5, "p"),
-        text(315, 422, f"{sup('4')}{sub('2')}He", size=14, weight="bold"),
-        line(342, 372, 382, 354, ACC, 1.7, arrow=True),
-        text(414, 356, f"2 e{sup('+')}", size=13, c=ACC, weight="bold"),
-        line(342, 392, 382, 410, GREEN, 1.7, arrow=True),
-        text(414, 415, f"2 ν{sub('e')}", size=13, c=GREEN, weight="bold"),
-        starburst(522, 368, 22, 10, 10),
-        text(522, 408, "+ energia", size=12.5, c=HEAT, weight="bold"),
-        text(522, 426, "Q > 0", size=11.5, c=HEAT),
-        text(305, 488, "Jądro helu jest silniej związane niż swobodne protony — różnica mas uwalnia się jako energia.", size=11.2),
-
-        # Panel C: Ewolucja gwiazd
-        rect(12, 518, 586, 398, PAPER, GRID, 1, 4),
-        text(28, 546, "C. Dwie ścieżki ewolucji gwiazd", "start", 17.5, weight="bold"),
-        text(28, 574, "1. Masa podobna do Słońca", "start", 12.5, c=ACC, weight="bold"),
-        *medallion(92, 624, 34, imgs["sun"], ACC, "clip-sun"),
-        text(92, 678, "Gwiazda jak Słońce", size=11.5),
-        line(134, 624, 214, 624, ACC, 2.2, arrow=True),
-        *medallion(264, 624, 38, imgs["red_giant"], ACC, "clip-giant"),
-        text(264, 678, "Czerwony olbrzym", size=11.5),
-        line(310, 624, 412, 624, ACC, 2.2, arrow=True),
-        text(361, 608, "odrzucenie warstw", size=10.8, c=ACC),
-        *medallion(464, 624, 36, imgs["white_dwarf"], ACC, "clip-dwarf"),
-        text(464, 678, "Mgławica planetarna", size=11.5),
-        text(464, 695, "i biały karzeł", size=11.5, c=ACC, weight="bold"),
-
-        line(28, 712, 582, 712, GRID, 1),
-        text(28, 738, "2. Masywna gwiazda", "start", 12.5, c=HEAT, weight="bold"),
-        *medallion(92, 810, 35, imgs["massive_star"], HEAT, "clip-massive"),
-        text(92, 864, "Masywna gwiazda", size=11.5),
-        line(134, 810, 212, 810, HEAT, 2.2, arrow=True),
-        *medallion(262, 810, 38, imgs["supernova"], HEAT, "clip-sn"),
-        text(262, 866, "Zapadnięcie jądra", size=11.5, weight="bold"),
-        text(262, 883, "(możliwy wybuch supernowej)", size=10.5, c=HEAT),
-        f'<path d="M308 803 Q348 764 388 764" fill="none" stroke="{HEAT}" stroke-width="2.2" marker-end="url(#ar)"/>',
-        f'<path d="M308 817 Q348 856 388 856" fill="none" stroke="{HEAT}" stroke-width="2.2" marker-end="url(#ar)"/>',
-        *medallion(426, 764, 31, imgs["neutron_star"], HEAT, "clip-ns"),
-        text(468, 760, "Gwiazda", "start", 11.5, weight="bold"),
-        text(468, 777, "neutronowa", "start", 11.5, weight="bold"),
-        *medallion(426, 856, 31, imgs["black_hole"], HEAT, "clip-bh"),
-        text(468, 861, "Czarna dziura", "start", 11.5, weight="bold"),
-    ]
-    return course_figure_svg("fj04", 928, "Rozszczepienie, synteza i dwie ścieżki ewolucji gwiazd", body)
-
-
 def f_reversibility():
     b = [cylinder(60, 40, 110, 170, 100, seed=8, label="bez tarcia, powoli"),
          line(115, 92, 115, 70, ACC, 2, arrow=True), line(115, 120, 115, 142, ACC, 2, arrow=True),
@@ -1198,7 +1031,6 @@ FIGURES = {
     "fa01-widmo-wodoru": (f_hydrogen_spectrum, "Poziomy wodoru i trzy widzialne linie Balmera."),
     "fa02-fotoefekt": (f_photoelectric, "Fotokomórka, próg fotoemisji i rozkład trafień elektronów."),
     "fj01-zegar-swietlny": (f_light_clock, "Zegar świetlny dla v = 0,8c w dwóch układach odniesienia oraz bilans energii elektronu."),
-    "fj04-energia-gwiazd": (f_nuclear_energy, "Rozszczepienie U-235, synteza w łańcuchu protonowym i dwa główne tory ewolucji gwiazd."),
     "t3-cylindry": (f_cylinders, "Dwa cylindry z gazem. W cylindrze A tłok przesuwa się w dół, energia przez pracę dopływa do gazu. W cylindrze B tłok przesuwa się w górę, energia odpływa od gazu."),
     "t3-tlok": (lambda: f_piston_area(), "Cylinder z tłokiem o powierzchni S przesuniętym o h. Dodatkowa objętość ΔV = S·h, siła gazu F = p·S skierowana w górę."),
     "t3-pole": (f_pv_curve, "Wykres p(V): krzywa od X (2 dm³; 150 kPa) do Y (4 dm³; 75 kPa), kierunek od Y do X. Obszar pod krzywą przybliżony wąskimi prostokątami."),

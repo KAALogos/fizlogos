@@ -3,7 +3,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
-target = (root / "fizLOGOS-termodynamika.html").as_uri() + "#termodynamika"
+target = (root / "index.html").as_uri() + "#termodynamika"
 edge = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
 browser_path = environ.get("FIZLOGOS_BROWSER") or (str(edge) if edge.exists() else None)
 def go(pg, topic, part="cke"):

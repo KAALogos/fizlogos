@@ -84,7 +84,7 @@ Do osadzenia wykorzystaj dotychczasowe mechanizmy. SVG teorii trafiają do `src/
 
 ## Uruchomienie
 
-Otwórz `fizLOGOS-termodynamika.html` w przeglądarce. Plik zawiera kod i ilustracje. Linki do publikacji CKE wymagają dostępu do Internetu. Zapis postępu korzysta z pamięci lokalnej przeglądarki.
+Otwórz `index.html` w przeglądarce. Plik zawiera kod i ilustracje. Linki do publikacji CKE wymagają dostępu do Internetu. Zapis postępu korzysta z pamięci lokalnej przeglądarki.
 
 Po zmianie źródeł uruchom `python build.py`. Po zmianie lekcji (`src/intros.md` lub `src/intros_kurs.md`) uruchom wcześniej `python tools/intros_md.py`. Po zmianie generatora ilustracji z teorii uruchom najpierw `python tools/intro_figures.py`. Do budowania wystarcza standardowa biblioteka Pythona 3.10 lub nowszego.
 

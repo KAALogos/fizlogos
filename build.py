@@ -20,7 +20,7 @@ def build(output):
         )),
         "__TASKS__": "\n".join((SOURCE / name).read_text("utf8") for name in (
             "tasks.js", "tasks_mech.js", "tasks_bryla.js", "tasks_graw.js",
-            "tasks_drg.js", "tasks_el.js", "tasks_pr.js", "tasks_kurs.js", "wzory.js",
+            "tasks_drg.js", "tasks_el.js", "tasks_pr.js", "tasks_kurs.js", "wzory.js", "tasks_pr_zbior.js",
         )),
         "__COACHING__": (SOURCE / "coaching.js").read_text("utf8"),
         "__INTROS__": (SOURCE / "intros.js").read_text("utf8"),
@@ -41,5 +41,5 @@ def build(output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Zbuduj samodzielny HTML projektu fizLOGOS.")
-    parser.add_argument("--output", type=Path, default=ROOT / "fizLOGOS-termodynamika.html")
+    parser.add_argument("--output", type=Path, default=ROOT / "index.html")
     build(parser.parse_args().output)
