@@ -27,6 +27,38 @@ def hdim(x0, x1, y, label, c=INK, size=13):
     return line(x0, y, x1, y, c, 1.3, arrow=True) + line(x1, y, x0, y, c, 1.3, arrow=True) + text((x0 + x1) / 2, y - 7, label, size=size, c=c)
 
 
+def dual(s):
+    return s.replace("<svg ", '<svg data-dual-style="quanta" ', 1)
+
+
+def qcircle(cx, cy, r, fill="none", c=INK, w=1.8, dash="", cls="q-fill"):
+    return circle(cx, cy, r, fill, c, w, dash).replace("<circle ", f'<circle class="{cls}" ', 1)
+
+
+def qarrow(x0, y0, x1, y1, c=ACC, w=2.4, dash="", cls="q-construct"):
+    return arrow(x0, y0, x1, y1, c, w, dash).replace("<line ", f'<line class="{cls}" ', 1)
+
+
+def qline(x1, y1, x2, y2, c=INK, w=1.6, arrow_end=False, dash="", cls="q-construct"):
+    return line(x1, y1, x2, y2, c, w, arrow_end, dash).replace("<line ", f'<line class="{cls}" ', 1)
+
+
+def qarc(cx, cy, r, a0, a1, c=INK, w=1.4, arrow_end=False, cls="q-construct"):
+    return arc(cx, cy, r, a0, a1, c, w, arrow_end).replace("<path ", f'<path class="{cls}" ', 1)
+
+
+def qpoly(pts, c=INK, w=2.4, fill="none", dash="", cls="q-accent"):
+    return poly(pts, c, w, fill, dash).replace("<polyline ", f'<polyline class="{cls}" ', 1)
+
+
+def qtext(x, y, s, anchor="middle", size=15, c=INK, italic=False, weight="", cls="q-construct-text"):
+    return text(x, y, s, anchor, size, c, italic, weight).replace("<text ", f'<text class="{cls}" ', 1)
+
+
+def qdot(x, y, r=4.5, c=ACC, cls="q-solid"):
+    return f'<circle class="{cls}" cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{c}"/>'
+
+
 # ---------- Temat 1: moment siły i równowaga ----------
 
 def f_srodek_masy():
@@ -35,12 +67,15 @@ def f_srodek_masy():
     A, B, C, S = a.p(0, 0), a.p(3, 0), a.p(0, 3), a.p(0.5, 1.5)
     b += [line(*A, *B, INK, 3), line(*A, *C, INK, 3)]
     for p, lab, m, dx, dy, anc in ((A, "A", 2, -14, -14, "end"), (B, "B", 1, -12, 44, "end"), (C, "C", 3, 34, -10, "start")):
-        b += [dot(*p, 6), arrow(p[0] + 22, p[1], p[0] + 22, p[1] + 18 * m, GREEN, 2.2),
+        b += [dot(*p, 6), qarrow(p[0] + 22, p[1], p[0] + 22, p[1] + 18 * m, GREEN, 2.2, cls="q-construct"),
               text(p[0] + dx, p[1] + dy, f"{lab} ({m} kg)", anc, 14, weight="bold")]
-    b += [line(S[0], S[1], S[0], A[1], ACC, 1.2, dash="5 4"), line(S[0], S[1], A[0], S[1], ACC, 1.2, dash="5 4"),
-          dot(*S, 6, ACC), text(S[0] + 10, S[1] - 8, "S", "start", 15, ACC, weight="bold"),
-          arrow(S[0] + 3, S[1], S[0] + 3, S[1] + 108, ACC, 2.4, dash="7 4"), text(S[0] + 12, S[1] + 60, "wypadkowy ciężar", "start", 12, ACC)]
-    return svg(500, 400, "".join(b))
+    b += [qline(S[0], S[1], S[0], A[1], ACC, 1.2, dash="5 4", cls="q-construct"),
+          qline(S[0], S[1], A[0], S[1], ACC, 1.2, dash="5 4", cls="q-construct"),
+          f'<circle class="q-star-fill" cx="{S[0]:.1f}" cy="{S[1]:.1f}" r="6" fill="{ACC}" stroke="{INK}" stroke-width="1.4"/>',
+          qtext(S[0] + 10, S[1] - 8, "S", "start", 15, ACC, weight="bold", cls="q-accent-text"),
+          qarrow(S[0] + 3, S[1], S[0] + 3, S[1] + 108, ACC, 2.4, dash="7 4", cls="q-accent"),
+          qtext(S[0] + 12, S[1] + 60, "wypadkowy ciężar", "start", 12, ACC, cls="q-accent-text")]
+    return dual(svg(500, 400, "".join(b)))
 
 
 def f_klucz():
@@ -48,16 +83,21 @@ def f_klucz():
     O, A, H = a.p(0, 0), a.p(0.4, 0), a.p(0.1, -0.1732)
     c, s = math.cos(math.radians(30)), math.sin(math.radians(30))
     k = 400 / 0.6
-    b = [rect(O[0] - 6, O[1] - 9, A[0] - O[0] + 12, 18, FILL, INK, 1.4, 7), dot(*O, 5), text(O[0] + 6, O[1] - 14, "O", "start", 15, weight="bold"),
+    b = [rect(O[0] - 6, O[1] - 9, A[0] - O[0] + 12, 18, FILL, INK, 1.4, 7).replace("<rect ", '<rect class="q-fill" ', 1),
+         dot(*O, 5), text(O[0] + 6, O[1] - 14, "O", "start", 15, weight="bold"),
          dot(*A, 4.5), text(A[0] + 4, A[1] + 26, "A", "start", 15, weight="bold")]
     L1, L2 = -0.42, 0.16
     b += [line(A[0] + L1 * k * c, A[1] - L1 * k * s, A[0] + L2 * k * c, A[1] - L2 * k * s, GRID, 1.6, dash="6 5")]
-    b += [arrow(A[0], A[1], A[0] + 100 * c, A[1] - 100 * s, ACC, 2.8), text(A[0] + 100 * c - 10, A[1] - 100 * s - 12, "F = 25 N", "end", 14, ACC, True)]
-    b += [line(*O, *H, GREEN, 2), text((O[0] + H[0]) / 2 + 10, (O[1] + H[1]) / 2 + 2, "d = 0,2 m", "start", 13, GREEN, True), dot(*H, 3.5, GREEN),
-          text(H[0] + 6, H[1] + 18, "H", "start", 14, GREEN)]
+    b += [qarrow(A[0], A[1], A[0] + 100 * c, A[1] - 100 * s, ACC, 2.8, cls="q-accent"),
+          qtext(A[0] + 100 * c - 10, A[1] - 100 * s - 12, "F = 25 N", "end", 14, ACC, True, cls="q-accent-text")]
+    b += [qline(*O, *H, GREEN, 2, cls="q-construct"),
+          qtext((O[0] + H[0]) / 2 + 10, (O[1] + H[1]) / 2 + 2, "d = 0,2 m", "start", 13, GREEN, True, cls="q-construct-text"),
+          qdot(*H, 3.5, GREEN, "q-solid"),
+          qtext(H[0] + 6, H[1] + 18, "H", "start", 14, GREEN, cls="q-construct-text")]
     b += [arc(A[0], A[1], 40, 0, 30, INK, 1.4), text(A[0] + 46, A[1] + 2, "30°", "start", 13),
-          hdim(O[0], A[0], O[1] - 40, "0,4 m"), arc(O[0], O[1], 30, 120, 240, ACC, 1.6, True), text(O[0] - 40, O[1] + 6, "+", "end", 15, ACC)]
-    return svg(560, 290, "".join(b))
+          hdim(O[0], A[0], O[1] - 40, "0,4 m"), qarc(O[0], O[1], 30, 120, 240, ACC, 1.6, True, cls="q-construct"),
+          qtext(O[0] - 40, O[1] + 6, "+", "end", 15, ACC, cls="q-construct-text")]
+    return dual(svg(560, 290, "".join(b)))
 
 
 def f_para():
@@ -65,54 +105,70 @@ def f_para():
     for i, (px, ref, lab, arms) in enumerate(((0, 0.0, "O", ("0,3 m", "0,3 m")), (300, -0.3, "O'", ("0", "0,6 m")))):
         cx, cy, k = 150 + px, 140, 300
         xA, xB = cx - 0.3 * k, cx + 0.3 * k
-        b += [panel_title(20 + px, 24, "A" if i == 0 else "B"), rect(xA, cy - 6, xB - xA, 12, FILL, INK, 1.4, 5),
+        b += [panel_title(20 + px, 24, "A" if i == 0 else "B"),
+              rect(xA, cy - 6, xB - xA, 12, FILL, INK, 1.4, 5).replace("<rect ", '<rect class="q-fill" ', 1),
               text(xA - 6, cy - 12, "A", "end", 14, weight="bold"), text(xB + 6, cy - 12, "B", "start", 14, weight="bold"),
-              arrow(xA, cy, xA, cy + 70, ACC, 2.6), text(xA + 8, cy + 66, "F_A = 10 N", "start", 13, ACC),
-              arrow(xB, cy, xB, cy - 70, ACC, 2.6), text(xB - 6, cy - 62, "F_B = 10 N", "end", 13, ACC)]
+              qarrow(xA, cy, xA, cy + 70, ACC, 2.6, cls="q-accent"),
+              qtext(xA + 8, cy + 66, "F_A = 10 N", "start", 13, ACC, cls="q-accent-text"),
+              qarrow(xB, cy, xB, cy - 70, ACC, 2.6, cls="q-accent"),
+              qtext(xB - 6, cy - 62, "F_B = 10 N", "end", 13, ACC, cls="q-accent-text")]
         rx = cx + ref * k
-        b += [dot(rx, cy, 5, GREEN), text(rx + (0 if i == 0 else 12), cy + 28, lab, "middle" if i == 0 else "start", 14, GREEN, weight="bold")]
+        b += [f'<circle class="q-star-fill" cx="{rx:.1f}" cy="{cy:.1f}" r="5" fill="{GREEN}" stroke="{INK}" stroke-width="1.4"/>',
+              qtext(rx + (0 if i == 0 else 12), cy + 28, lab, "middle" if i == 0 else "start", 14, GREEN, weight="bold", cls="q-construct-text")]
         if i == 0:
             b += [hdim(xA, rx, cy + 105, arms[0]), hdim(rx, xB, cy + 105, arms[1])]
         else:
             b += [hdim(rx, xB, cy + 105, arms[1]), text(rx, cy + 128, "ramię F_A = 0", "start", 12)]
-        b += [arc(rx, cy, 34, 20, 160, GREEN, 1.6, True)]
-    return svg(600, 280, "".join(b))
+        b += [qarc(rx, cy, 34, 20, 160, GREEN, 1.6, True, cls="q-construct")]
+    return dual(svg(600, 280, "".join(b)))
 
 
 def f_tarcza():
     cx, cy, R = 150, 160, 120
     xA, xB = cx + 0.4 * R, cx + R
-    b = [panel_title(20, 24, "A"), circle(cx, cy, R, FILL), dot(cx, cy, 5), text(cx - 8, cy + 20, "O", "end", 14, weight="bold"),
+    b = [panel_title(20, 24, "A"), qcircle(cx, cy, R, FILL, cls="q-fill"), dot(cx, cy, 5), text(cx - 8, cy + 20, "O", "end", 14, weight="bold"),
          line(cx, cy, xB, cy, INK, 1.2), dot(xA, cy, 4.5), dot(xB, cy, 4.5), text(xA, cy + 22, "A", size=14, weight="bold"),
          text(xB + 8, cy + 22, "B", "start", 14, weight="bold"),
-         arrow(xA, cy, xA, cy - 40, ACC, 2.4), arrow(xB, cy, xB, cy - 100, ACC, 2.4), text(xB + 6, cy - 92, "v_B", "start", 14, ACC, True),
-         text(xA + 6, cy - 34, "v_A", "start", 14, ACC, True), line(xA, cy, xA, cy + 30, GRID, 1, dash="3 3"), line(xB, cy, xB, cy + 54, GRID, 1, dash="3 3"),
-         arrow(xA, cy + 30, xA - 26, cy + 30, GREEN, 2), arrow(xB, cy + 54, xB - 65, cy + 54, GREEN, 2),
-         text(xB - 70, cy + 59, "a_d", "end", 14, GREEN, True), arc(cx, cy, 40, 100, 220, ACC, 1.6, True)]
+         qarrow(xA, cy, xA, cy - 40, ACC, 2.4, cls="q-accent"),
+         qarrow(xB, cy, xB, cy - 100, ACC, 2.4, cls="q-accent"),
+         qtext(xB + 6, cy - 92, "v_B", "start", 14, ACC, True, cls="q-accent-text"),
+         qtext(xA + 6, cy - 34, "v_A", "start", 14, ACC, True, cls="q-accent-text"),
+         line(xA, cy, xA, cy + 30, GRID, 1, dash="3 3"), line(xB, cy, xB, cy + 54, GRID, 1, dash="3 3"),
+         qarrow(xA, cy + 30, xA - 26, cy + 30, GREEN, 2, cls="q-construct"),
+         qarrow(xB, cy + 54, xB - 65, cy + 54, GREEN, 2, cls="q-construct"),
+         qtext(xB - 70, cy + 59, "a_d", "end", 14, GREEN, True, cls="q-construct-text"),
+         qarc(cx, cy, 40, 100, 220, ACC, 1.6, True, cls="q-construct")]
     cx2, R2 = 380, 70
-    b += [panel_title(300, 24, "B"), circle(cx2, cy, R2, FILL), dot(cx2, cy, 4), line(cx2, cy, cx2 + R2, cy, INK, 1.2),
-          dot(cx2 + 0.4 * R2, cy, 4), dot(cx2 + R2, cy, 4), arrow(cx2 + 0.4 * R2, cy, cx2 + 0.4 * R2, cy - 24, RED, 2.2),
-          arrow(cx2 + R2, cy, cx2 + R2, cy - 60, RED, 2.2), text(cx2 + R2 + 6, cy - 54, "a_t", "start", 14, RED, True),
+    b += [panel_title(300, 24, "B"), qcircle(cx2, cy, R2, FILL, cls="q-fill"), dot(cx2, cy, 4), line(cx2, cy, cx2 + R2, cy, INK, 1.2),
+          dot(cx2 + 0.4 * R2, cy, 4), dot(cx2 + R2, cy, 4),
+          qarrow(cx2 + 0.4 * R2, cy, cx2 + 0.4 * R2, cy - 24, RED, 2.2, cls="q-accent"),
+          qarrow(cx2 + R2, cy, cx2 + R2, cy - 60, RED, 2.2, cls="q-accent"),
+          qtext(cx2 + R2 + 6, cy - 54, "a_t", "start", 14, RED, True, cls="q-accent-text"),
           text(cx2, cy + R2 + 26, "ε > 0", size=14)]
     a = Axes(520, 270, 220, 200, (0, 3.3), (0, 9))
-    b += [panel_title(500, 24, "C"), a.draw(range(0, 4), range(0, 10, 2), "t [s]", "ω [rad/s]"), poly([a.p(0, 2), a.p(3, 8)], ACC, 2.6)]
-    return svg(780, 300, "".join(b))
+    b += [panel_title(500, 24, "C"), a.draw(range(0, 4), range(0, 10, 2), "t [s]", "ω [rad/s]"),
+          qpoly([a.p(0, 2), a.p(3, 8)], ACC, 2.6, cls="q-accent")]
+    return dual(svg(780, 300, "".join(b)))
 
 
 def f_nawiniecie():
     cx, cy, k = 170, 90, 400
     R = 0.15 * k
     xA = cx + R
-    b = [circle(cx, cy, R, FILL), dot(cx, cy, 5), text(cx - 8, cy - 8, "O", "end", 14, weight="bold"),
+    b = [qcircle(cx, cy, R, FILL, cls="q-fill"), dot(cx, cy, 5), text(cx - 8, cy - 8, "O", "end", 14, weight="bold"),
          line(cx, cy, xA, cy, INK, 1.4), text((cx + xA) / 2, cy - 8, "R", size=14, italic=True),
          line(xA, cy, xA, cy + 0.5 * k, INK, 2), dot(xA, cy, 4), text(xA + 8, cy - 8, "A", "start", 14, weight="bold"),
-         rect(xA - 4, cy + 4, 8, 8, "none", INK, 1), arc(cx, cy, R + 16, 100, 220, ACC, 1.6, True), text(cx - R - 26, cy - 30, "+", "end", 16, ACC)]
+         rect(xA - 4, cy + 4, 8, 8, "none", INK, 1), qarc(cx, cy, R + 16, 100, 220, ACC, 1.6, True, cls="q-construct"),
+         qtext(cx - R - 26, cy - 30, "+", "end", 16, ACC, cls="q-construct-text")]
     y0, y1 = cy + 0.4 * k, cy + 0.1 * k
-    b += [rect(xA - 7, y0 - 4, 14, 8, "#ffffff", RED, 1.4), text(xA + 14, y0 + 5, "znacznik przed", "start", 12, RED),
-          rect(xA - 7, y1 - 4, 14, 8, RED, RED, 1.4), text(xA + 14, y1 + 5, "znacznik po", "start", 12, RED),
-          bar(xA + 150, y0, xA + 150, y1, "q = 0,3 m", INK), arrow(xA + 270, cy + 0.45 * k, xA + 270, cy + 0.05 * k, GREEN, 1.8),
-          text(xA + 276, cy + 0.05 * k + 6, "q", "start", 14, GREEN, True)]
-    return svg(540, 310, "".join(b))
+    b += [rect(xA - 7, y0 - 4, 14, 8, "#ffffff", RED, 1.4).replace("<rect ", '<rect class="q-badge" ', 1),
+          qtext(xA + 14, y0 + 5, "znacznik przed", "start", 12, RED, cls="q-accent-text"),
+          rect(xA - 7, y1 - 4, 14, 8, RED, RED, 1.4).replace("<rect ", '<rect class="q-construct" ', 1),
+          qtext(xA + 14, y1 + 5, "znacznik po", "start", 12, RED, cls="q-accent-text"),
+          bar(xA + 150, y0, xA + 150, y1, "q = 0,3 m", INK),
+          qarrow(xA + 270, cy + 0.45 * k, xA + 270, cy + 0.05 * k, GREEN, 1.8, cls="q-construct"),
+          qtext(xA + 276, cy + 0.05 * k + 6, "q", "start", 14, GREEN, True, cls="q-construct-text")]
+    return dual(svg(540, 310, "".join(b)))
 
 
 def f_punkt_wewnetrzny():
@@ -120,33 +176,43 @@ def f_punkt_wewnetrzny():
     cx, R = 170, 0.4 * k
     S, P, C = (cx, gy - R), (cx, gy - 0.6 * k), (cx, gy)
     u = 40
-    b = [ground(30, 330, gy), circle(cx, gy - R, R, FILL), arc(cx, gy - R, 40, 150, 30, ACC, 1.6, True),
+    b = [ground(30, 330, gy), qcircle(cx, gy - R, R, FILL, cls="q-fill"), qarc(cx, gy - R, 40, 150, 30, ACC, 1.6, True, cls="q-construct"),
          dot(*S, 5), text(S[0] - 8, S[1] + 18, "S", "end", 14, weight="bold"), dot(*P, 4.5), text(P[0] - 8, P[1] + 4, "P", "end", 14, weight="bold"),
          dot(*C, 4.5), text(C[0] + 10, C[1] - 18, "C", "start", 14, weight="bold"),
-         arrow(S[0], S[1], S[0] + 2 * u, S[1], ACC, 2.4), text(S[0] + 2 * u + 4, S[1] + 5, "v_S", "start", 13, ACC, True),
-         arrow(P[0], P[1] - 5, P[0] + 2 * u, P[1] - 5, ACC, 2.2), arrow(P[0], P[1] + 5, P[0] + u, P[1] + 5, GREEN, 2.2),
-         text(P[0] + 2 * u + 4, P[1] - 4, "v_S", "start", 13, ACC, True), text(P[0] + u + 4, P[1] + 16, "ω·|SP|", "start", 12, GREEN),
-         arrow(C[0], C[1] - 7, C[0] + 2 * u, C[1] - 7, ACC, 2), arrow(C[0], C[1] - 20, C[0] - 2 * u, C[1] - 20, GREEN, 2)]
-    b += [panel_title(380, 40, "Punkt P"), arrow(390, 100, 390 + 2 * u, 100, ACC, 2.2), arrow(390 + 2 * u, 100, 390 + 3 * u, 100, GREEN, 2.2),
+         qarrow(S[0], S[1], S[0] + 2 * u, S[1], ACC, 2.4, cls="q-accent"),
+         qtext(S[0] + 2 * u + 4, S[1] + 5, "v_S", "start", 13, ACC, True, cls="q-accent-text"),
+         qarrow(P[0], P[1] - 5, P[0] + 2 * u, P[1] - 5, ACC, 2.2, cls="q-accent"),
+         qarrow(P[0], P[1] + 5, P[0] + u, P[1] + 5, GREEN, 2.2, cls="q-dash"),
+         qtext(P[0] + 2 * u + 4, P[1] - 4, "v_S", "start", 13, ACC, True, cls="q-accent-text"),
+         qtext(P[0] + u + 4, P[1] + 16, "ω·|SP|", "start", 12, GREEN, cls="q-construct-text"),
+         qarrow(C[0], C[1] - 7, C[0] + 2 * u, C[1] - 7, ACC, 2, cls="q-accent"),
+         qarrow(C[0], C[1] - 20, C[0] - 2 * u, C[1] - 20, GREEN, 2, cls="q-dash")]
+    b += [panel_title(380, 40, "Punkt P"),
+          qarrow(390, 100, 390 + 2 * u, 100, ACC, 2.2, cls="q-accent"),
+          qarrow(390 + 2 * u, 100, 390 + 3 * u, 100, GREEN, 2.2, cls="q-dash"),
           arrow(390, 130, 390 + 3 * u, 130, INK, 2.8), text(390, 155, "v_P = 3 m/s", "start", 13, INK, True), text(380, 200, "skala: 40 px = 1 m/s", "start", 11)]
-    return svg(560, 300, "".join(b))
+    return dual(svg(560, 300, "".join(b)))
 
 
 def f_naped():
     gy, R = 230, 90
     cx = 160
     S, C = (cx, gy - R), (cx, gy)
-    b = [panel_title(20, 24, "A"), ground(30, 300, gy), circle(cx, gy - R, R, FILL), dot(*S, 5), dot(*C, 4.5),
+    b = [panel_title(20, 24, "A"), ground(30, 300, gy), qcircle(cx, gy - R, R, FILL, cls="q-fill"), dot(*S, 5), dot(*C, 4.5),
          text(S[0] + 10, S[1] + 20, "S", "start", 14, weight="bold"), text(C[0] - 8, C[1] + 22, "C", "end", 14, weight="bold"),
-         arc(cx, gy - R, 36, 150, 30, ACC, 1.8, True), text(cx, gy - R - 46, "M_napędowy", size=12, c=ACC),
-         arrow(C[0], C[1] - 4, C[0] + 70, C[1] - 4, RED, 2.6), text(C[0] + 60, C[1] - 12, "T", "middle", 14, RED, True),
-         arrow(C[0] - 12, C[1], C[0] - 12, C[1] - 70, GREEN, 2.4), text(C[0] - 18, C[1] - 60, "N", "end", 14, GREEN, True),
+         qarc(cx, gy - R, 36, 150, 30, ACC, 1.8, True, cls="q-construct"),
+         qtext(cx, gy - R - 46, "M_napędowy", size=12, c=ACC, cls="q-construct-text"),
+         qarrow(C[0], C[1] - 4, C[0] + 70, C[1] - 4, RED, 2.6, cls="q-accent"),
+         qtext(C[0] + 60, C[1] - 12, "T", "middle", 14, RED, True, cls="q-accent-text"),
+         qarrow(C[0] - 12, C[1], C[0] - 12, C[1] - 70, GREEN, 2.4, cls="q-construct"),
+         qtext(C[0] - 18, C[1] - 60, "N", "end", 14, GREEN, True, cls="q-construct-text"),
          arrow(S[0], S[1], S[0], S[1] + 70, INK, 2.4), text(S[0] + 6, S[1] + 66, "mg", "start", 14, INK, True)]
     cx2 = 450
-    b += [panel_title(330, 24, "B · bez tarcia"), ground(340, 560, gy), circle(cx2, gy - R, R, FILL), dot(cx2, gy - R, 5),
-          arc(cx2, gy - R, 36, 150, 30, ACC, 1.8, True), arrow(cx2, gy - 6, cx2 - 60, gy - 6, ACC, 2, dash="6 4"),
-          text(cx2, gy + 34, "dolna powierzchnia: poślizg w lewo", size=11, c=ACC)]
-    return svg(580, 290, "".join(b))
+    b += [panel_title(330, 24, "B · bez tarcia"), ground(340, 560, gy), qcircle(cx2, gy - R, R, FILL, cls="q-fill"), dot(cx2, gy - R, 5),
+          qarc(cx2, gy - R, 36, 150, 30, ACC, 1.8, True, cls="q-construct"),
+          qarrow(cx2, gy - 6, cx2 - 60, gy - 6, ACC, 2, dash="6 4", cls="q-accent"),
+          qtext(cx2, gy + 34, "dolna powierzchnia: poślizg w lewo", size=11, c=ACC, cls="q-accent-text")]
+    return dual(svg(580, 290, "".join(b)))
 
 
 # ---------- Wiązki fizLOGOS ----------
