@@ -202,6 +202,20 @@ with sync_playwright() as pw:
             figure = intro.get_by_role("img", name=theory_figures[code], exact=False)
             assert figure.is_visible()
             assert figure.evaluate("node => node.localName") == "svg"
+        if code == "W02":
+            lab = page.locator("#sim-lab")
+            assert lab.get_by_role("img", name="Symulacja podziałki przyrządu", exact=False).is_visible()
+            assert lab.locator('[data-result="unc"]').inner_text() == "±0,10 cm"
+            lab.locator('[data-res="0.50"]').click()
+            assert lab.locator('[data-result="unc"]').inner_text() == "±0,50 cm"
+            lab.get_by_role("button", name="Nowa seria").click()
+            assert lab.locator('[data-result="unc"]').is_visible()
+            lab.get_by_role("button", name="Od początku").click()
+            assert lab.locator('[data-result="unc"]').inner_text() == "±0,10 cm"
+            page.locator("#mode").click()
+            assert lab.is_hidden()
+            page.locator("#mode").click()
+            assert lab.is_visible()
         if code == "FO03":
             lab = page.locator("#sim-lab")
             assert lab.get_by_role("img", name="Wykres względnego natężenia", exact=False).is_visible()

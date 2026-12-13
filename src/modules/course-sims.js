@@ -2210,10 +2210,1094 @@
     };
   }
 
+  /* ===================================================================
+     5. W02 — Niepewność pomiaru, rozdzielczość przyrządu i model sprężyny
+     =================================================================== */
+  function mountUncertaintySim(root) {
+    const LOADS = [0.5, 1.0, 1.5, 2.0];
+    const SLOPE = 2.0; // cm/N -> Δl_mod(F) = 2,00 · F
+    const BASE_NOISE = [-0.041, 0.036, -0.029, 0.042, -0.018, 0.024, -0.035, 0.031, -0.015, 0.028, -0.026, 0.019];
+
+    root.innerHTML = `
+      <article class="sim-card sim-ciechanowski">
+        <div class="sim-head">
+          <div>
+            <p class="sim-kicker">Doświadczenie · Metody i pomiary</p>
+            <h3 class="sim-title">Niepewność pomiaru i model sprężyny</h3>
+          </div>
+          <div class="sim-head-actions">
+            <button type="button" class="quiet sim-play" data-resample>Nowa seria</button>
+            <button type="button" class="quiet sim-play" data-reset>Od początku</button>
+          </div>
+        </div>
+        <div class="sim-pane">
+          <canvas class="sim-canvas" role="img" aria-label="Symulacja podziałki przyrządu i wykresu wydłużenia sprężyny z przedziałami niepewności"></canvas>
+        </div>
+        <div class="sim-presets" role="group" aria-label="Rozdzielczość przyrządu (działka)">
+          <button type="button" class="sim-preset" data-res="0.05" aria-pressed="false">Działka 0,05 cm</button>
+          <button type="button" class="sim-preset" data-res="0.10" aria-pressed="true">Działka 0,10 cm</button>
+          <button type="button" class="sim-preset" data-res="0.20" aria-pressed="false">Działka 0,20 cm</button>
+          <button type="button" class="sim-preset" data-res="0.50" aria-pressed="false">Działka 0,50 cm</button>
+        </div>
+        <div class="sim-controls">
+          <label class="sim-range-wrap">
+            <span>Liczba odczytów dla <i>F</i> = 1,00 N: <i>n</i> <b class="mono" data-value="n" aria-hidden="true"></b></span>
+            <input type="range" min="1" max="12" step="1" value="5" data-param="n">
+          </label>
+        </div>
+        <div class="sim-telemetry">
+          <div><span>Średnia dla 1,00 N</span><strong class="mono" data-result="mean"></strong></div>
+          <div><span>Niepewność <i>u</i>(Δ<i>l</i>)</span><strong class="mono" data-result="unc"></strong></div>
+          <div><span>Niepewność względna</span><strong class="mono" data-result="rel"></strong></div>
+          <div><span>Porównanie z 2,00 cm</span><strong data-result="verdict"></strong></div>
+        </div>
+        <p class="sim-hint">Założenia modelu: każdy odczyt kwantowany jest do działki przyrządu <i>d</i>, a niepewność szacujemy jako większą z dwóch wartości: działki <i>d</i> albo połowy rozstępu (<i>x</i><sub>max</sub> − <i>x</i><sub>min</sub>)/2. Jeśli przedział <span class="sim-ink-heat">[<i>x̄</i> − <i>u</i>; <i>x̄</i> + <i>u</i>]</span> obejmuje prostą modelu <span class="sim-ink-blue">Δ<i>l</i> = 2,00 · <i>F</i></span>, wynik jest z nią zgodny.</p>
+      </article>`;
+
+    const canvas = root.querySelector("canvas");
+    const nInput = root.querySelector('[data-param="n"]');
+    const nOut = root.querySelector('[data-value="n"]');
+    const resBtns = [...root.querySelectorAll("[data-res]")];
+    const outMean = root.querySelector('[data-result="mean"]');
+    const outUnc = root.querySelector('[data-result="unc"]');
+    const outRel = root.querySelector('[data-result="rel"]');
+    const outVerdict = root.querySelector('[data-result="verdict"]');
+
+    let resolution = 0.10;
+    let rawNoise = [...BASE_NOISE];
+    let otherNoise = [-0.03, 0.02, -0.025, 0.03];
+    let stopped = false;
+
+    const quantize = (val, step) => Math.round(val / step) * step;
+
+    function computePhysics() {
+      const n = Number(nInput.value);
+      const readings = rawNoise.slice(0, n).map((e) => quantize(SLOPE * 1.0 + e, resolution));
+      const sum = readings.reduce((a, b) => a + b, 0);
+      const mean = sum / n;
+      const minV = Math.min(...readings);
+      const maxV = Math.max(...readings);
+      const halfRange = 0.5 * (maxV - minV);
+      const unc = Math.max(resolution, halfRange);
+      const relPct = (unc / Math.max(0.01, Math.abs(mean))) * 100;
+      const consistent = Math.abs(mean - SLOPE * 1.0) <= unc + 1e-6;
+
+      const series = LOADS.map((F, idx) => {
+        if (Math.abs(F - 1.0) < 0.05) {
+          return { F, val: mean, u: unc };
+        }
+        return { F, val: quantize(SLOPE * F + otherNoise[idx], resolution), u: resolution };
+      });
+      return { n, res: resolution, readings, mean, unc, relPct, consistent, series };
+    }
+
+    function syncOutputs(phys) {
+      nOut.textContent = String(phys.n);
+      nInput.setAttribute("aria-valuetext", `${phys.n} odczytów`);
+      resBtns.forEach((b) =>
+        b.setAttribute("aria-pressed", String(Math.abs(Number(b.dataset.res) - phys.res) < 0.005))
+      );
+      outMean.textContent = `${fmtPl(phys.mean, 2)} cm`;
+      outUnc.textContent = `\u00B1${fmtPl(phys.unc, 2)} cm`;
+      outRel.textContent = `${fmtPl(phys.relPct, 1)}%`;
+      outVerdict.textContent = phys.consistent ? "zgodny z modelem" : "poza przedziałem";
+    }
+
+    function drawRulerPanel(ctx, x0, y0, pw, ph, phys, th) {
+      ctx.save();
+      ctx.fillStyle = th.inkMuted;
+      ctx.font = "700 11px Segoe UI, system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(`ODCZYTY DLA F = 1,00 N (DZIAŁKA ${fmtPl(phys.res, 2)} cm)`, x0 + 8, y0 + 16);
+
+      const rx = x0 + 24;
+      const rw = pw - 48;
+      const ry = y0 + ph * 0.62;
+      const minCm = 1.2;
+      const maxCm = 2.8;
+      const toX = (v) => rx + ((v - minCm) / (maxCm - minCm)) * rw;
+
+      // Zakres przedziału niepewności [mean - u, mean + u]
+      const loX = Math.max(rx, toX(phys.mean - phys.unc));
+      const hiX = Math.min(rx + rw, toX(phys.mean + phys.unc));
+      ctx.fillStyle = th.isDark ? "rgba(240,113,82,0.18)" : "rgba(184,59,36,0.12)";
+      ctx.fillRect(loX, ry - 48, hiX - loX, 48);
+
+      // Linijka z działką równą wybranej rozdzielczości
+      ctx.fillStyle = th.plateBg;
+      ctx.fillRect(rx, ry, rw, 34);
+      ctx.strokeStyle = th.lineSep;
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(rx, ry, rw, 34);
+
+      const stepsCount = Math.round((maxCm - minCm) / phys.res);
+      for (let i = 0; i <= stepsCount; i++) {
+        const cm = minCm + i * phys.res;
+        const tx = toX(cm);
+        const major = Math.abs(Math.round(cm * 2) - cm * 2) < 0.02;
+        ctx.strokeStyle = major ? th.inkMain : th.inkSubtle;
+        ctx.lineWidth = major ? 1.5 : 1;
+        ctx.beginPath();
+        ctx.moveTo(tx, ry);
+        ctx.lineTo(tx, ry + (major ? 14 : 8));
+        ctx.stroke();
+        if (major) {
+          ctx.fillStyle = th.inkMain;
+          ctx.font = "10.5px Consolas, monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(fmtPl(cm, 1), tx, ry + 26);
+        }
+      }
+
+      // Linia modelu 2,00 cm
+      const modX = toX(2.0);
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = th.blueCol;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(modX, ry - 58);
+      ctx.lineTo(modX, ry);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = th.blueCol;
+      ctx.font = "700 10.5px Segoe UI, system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("model: 2,00 cm", modX, ry - 63);
+
+      // Poszczególne odczyty (ułożone kaskadowo pionowo, żeby się nie zlewały)
+      phys.readings.forEach((val, idx) => {
+        const px = toX(val);
+        const py = ry - 12 - (idx % 4) * 9;
+        ctx.beginPath();
+        ctx.arc(px, py, 3.3, 0, Math.PI * 2);
+        ctx.fillStyle = th.heatCol;
+        ctx.fill();
+      });
+
+      // Znacznik średniej i niepewności
+      const meanX = toX(phys.mean);
+      ctx.strokeStyle = th.heatCol;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(meanX, ry - 48);
+      ctx.lineTo(meanX, ry);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(loX, ry + 48);
+      ctx.lineTo(hiX, ry + 48);
+      ctx.moveTo(loX, ry + 43);
+      ctx.lineTo(loX, ry + 53);
+      ctx.moveTo(hiX, ry + 43);
+      ctx.lineTo(hiX, ry + 53);
+      ctx.stroke();
+
+      ctx.fillStyle = th.heatCol;
+      ctx.font = "700 11px Segoe UI, system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(`x\u0304 = ${fmtPl(phys.mean, 2)} \u00B1 ${fmtPl(phys.unc, 2)} cm`, meanX, ry + 64);
+      ctx.restore();
+    }
+
+    function drawModelPanel(ctx, x0, y0, pw, ph, phys, th) {
+      ctx.save();
+      ctx.fillStyle = th.inkMuted;
+      ctx.font = "700 11px Segoe UI, system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("DOPASOWANIE DO MODELU \u0394l(F) = 2,00\u00B7F", x0 + 8, y0 + 16);
+
+      const gx = x0 + 44;
+      const gy = y0 + 30;
+      const gw = pw - 58;
+      const gh = ph - 68;
+      drawGrid(ctx, gx, gy, gw, gh, 5, 5, th.p);
+
+      const fMax = 2.5;
+      const dlMax = 5.0;
+      const toX = (F) => gx + (F / fMax) * gw;
+      const toY = (dl) => gy + gh - (dl / dlMax) * gh;
+
+      // Prosta modelu
+      ctx.strokeStyle = th.blueCol;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(toX(0), toY(0));
+      ctx.lineTo(toX(2.4), toY(4.8));
+      ctx.stroke();
+
+      // Punkty z kreskami niepewności ±u
+      phys.series.forEach((pt) => {
+        const px = toX(pt.F);
+        const py = toY(pt.val);
+        const yTop = toY(Math.min(dlMax, pt.val + pt.u));
+        const yBot = toY(Math.max(0, pt.val - pt.u));
+        ctx.strokeStyle = th.heatCol;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(px, yTop);
+        ctx.lineTo(px, yBot);
+        ctx.moveTo(px - 4, yTop);
+        ctx.lineTo(px + 4, yTop);
+        ctx.moveTo(px - 4, yBot);
+        ctx.lineTo(px + 4, yBot);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(px, py, Math.abs(pt.F - 1.0) < 0.05 ? 4.8 : 3.6, 0, Math.PI * 2);
+        ctx.fillStyle = Math.abs(pt.F - 1.0) < 0.05 ? th.heatCol : th.goldCol;
+        ctx.fill();
+      });
+
+      // Osie
+      ctx.font = "10.5px Consolas, monospace";
+      ctx.fillStyle = th.inkMuted;
+      ctx.textAlign = "center";
+      for (let f = 0; f <= 2.5 + 1e-6; f += 0.5) {
+        ctx.fillText(fmtPl(f, 1), toX(f), gy + gh + 14);
+      }
+      ctx.fillText("Siła F [N]", gx + gw * 0.5, gy + gh + 30);
+
+      ctx.textAlign = "right";
+      for (let dl = 0; dl <= 5; dl += 1) {
+        ctx.fillText(`${dl}`, gx - 6, toY(dl) + 3.5);
+      }
+      ctx.save();
+      ctx.translate(x0 + 14, gy + gh * 0.5);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = "center";
+      ctx.font = "600 11px Segoe UI, system-ui, sans-serif";
+      ctx.fillText("\u0394l [cm]", 0, 0);
+      ctx.restore();
+      ctx.restore();
+    }
+
+    function draw() {
+      if (stopped) return;
+      const phys = computePhysics();
+      syncOutputs(phys);
+      const th = courseTheme();
+      const rect = canvas.getBoundingClientRect();
+      const stacked = rect.width < 560;
+      const fitted = fitCanvas(canvas, stacked ? 460 : 305);
+      if (!fitted) return;
+      const { ctx, w, h } = fitted;
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = th.surfaceBg;
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = th.lineSep;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(0.5, 0.5, w - 1, h - 1);
+
+      if (stacked) {
+        const hTop = h * 0.49;
+        drawRulerPanel(ctx, 8, 8, w - 16, hTop - 8, phys, th);
+        drawModelPanel(ctx, 8, hTop + 4, w - 16, h - hTop - 12, phys, th);
+      } else {
+        const wLeft = w * 0.5;
+        drawRulerPanel(ctx, 8, 8, wLeft - 10, h - 16, phys, th);
+        drawModelPanel(ctx, wLeft + 4, 8, w - wLeft - 12, h - 16, phys, th);
+      }
+    }
+
+    resBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        resolution = Number(btn.dataset.res);
+        draw();
+      });
+    });
+
+    nInput.addEventListener("input", draw);
+
+    root.querySelector("[data-resample]").addEventListener("click", () => {
+      rawNoise = Array.from({ length: 12 }, () => (Math.random() - 0.5) * 0.14);
+      otherNoise = LOADS.map(() => (Math.random() - 0.5) * 0.09);
+      draw();
+    });
+
+    root.querySelector("[data-reset]").addEventListener("click", () => {
+      resolution = 0.10;
+      nInput.value = "5";
+      rawNoise = [...BASE_NOISE];
+      otherNoise = [-0.03, 0.02, -0.025, 0.03];
+      draw();
+    });
+
+    const observer = new ResizeObserver(draw);
+    observer.observe(canvas);
+    draw();
+
+    return {
+      stop: () => {
+        stopped = true;
+        observer.disconnect();
+      },
+      redraw: draw
+    };
+  }
+
+  /* ===================================================================
+     6. E3 — Ruch ładunku w jednorodnym polu elektrycznym
+     =================================================================== */
+  function mountElectricFieldSim(root) {
+    const QM_RATIO = 0.01; // |q|/m [C/kg] -> przy E = 200 N/C daje |a_y| = 2,0 m/s^2
+    const X_MAX_M = 0.10;  // długość okładek 10 cm
+    const X_OUT_M = 0.08;  // punkt pomiarowy z lekcji 3.2 (8,0 cm)
+    const PLATE_Y_M = 0.064; // +/- 6,4 cm od osi wlotowej (daje czysty odstęp dla wektora F przy dy = 4 cm)
+
+    root.innerHTML = `
+      <article class="sim-card sim-ciechanowski">
+        <div class="sim-head">
+          <div>
+            <p class="sim-kicker">Doświadczenie · Elektrostatyka</p>
+            <h3 class="sim-title">Ładunek w jednorodnym polu elektrycznym</h3>
+          </div>
+          <div class="sim-head-actions">
+            <div class="sim-mode-switch" role="group" aria-label="Tryb wizualizacji">
+              <button type="button" data-view="anim" aria-pressed="true">Animacja</button>
+              <button type="button" data-view="static" aria-pressed="false">Statyczna</button>
+            </div>
+            <button type="button" class="quiet sim-play" data-action="play">Pauza</button>
+            <button type="button" class="quiet sim-play" data-reset>Od początku</button>
+          </div>
+        </div>
+        <div class="sim-pane">
+          <canvas class="sim-canvas" role="img" aria-label="Symulacja toru cząstki naładowanej w jednorodnym polu elektrycznym z wektorami siły i prędkości"></canvas>
+        </div>
+        <div class="sim-presets" role="group" aria-label="Znak ładunku">
+          <button type="button" class="sim-preset" data-sign="1" aria-pressed="true">Ładunek +<i>q</i></button>
+          <button type="button" class="sim-preset" data-sign="-1" aria-pressed="false">Ładunek \u2212<i>q</i></button>
+        </div>
+        <div class="sim-controls">
+          <label class="sim-range-wrap">
+            <span>Natężenie pola <i>E</i> (w dół) <b class="mono" data-value="field" aria-hidden="true"></b></span>
+            <input type="range" min="0" max="400" step="20" value="200" data-param="field">
+          </label>
+          <label class="sim-range-wrap">
+            <span>Prędkość początkowa <i>v</i><sub>0</sub> <b class="mono" data-value="v0" aria-hidden="true"></b></span>
+            <input type="range" min="0.2" max="1.0" step="0.1" value="0.4" data-param="v0">
+          </label>
+        </div>
+        <div class="sim-presets" role="group" aria-label="Przypadki kontrolne">
+          <button type="button" class="sim-preset" data-preset="pos" aria-pressed="true">+<i>q</i>, <i>E</i> = 200 N/C</button>
+          <button type="button" class="sim-preset" data-preset="neg" aria-pressed="false">\u2212<i>q</i>, <i>E</i> = 200 N/C</button>
+          <button type="button" class="sim-preset" data-preset="zero" aria-pressed="false"><i>E</i> = 0 N/C (ruch prostoliniowy)</button>
+        </div>
+        <div class="sim-telemetry">
+          <div><span>Przyspieszenie <i>a</i><sub>y</sub></span><strong class="mono" data-result="ay"></strong></div>
+          <div><span>Odchylenie przy <i>x</i> = 8 cm</span><strong class="mono" data-result="dy"></strong></div>
+          <div><span>Kierunek odchylenia</span><strong data-result="dir"></strong></div>
+          <div><span>Szybkość przy <i>x</i> = 8 cm</span><strong class="mono" data-result="vout"></strong></div>
+        </div>
+        <p class="sim-hint">Wektor pola <b><i>E</i></b> jest skierowany pionowo w dół. Składowa pozioma prędkości <span class="sim-ink-blue"><i>v</i><sub>x</sub> = <i>v</i><sub>0</sub></span> pozostaje stała, a <span class="sim-ink-heat">siła elektryczna <i>F</i> = <i>qE</i></span> nadaje cząstce pionowe przyspieszenie. Przy <i>E</i> = 0 tor jest linią prostą.</p>
+      </article>`;
+
+    const canvas = root.querySelector("canvas");
+    const fieldInput = root.querySelector('[data-param="field"]');
+    const v0Input = root.querySelector('[data-param="v0"]');
+    const fieldOut = root.querySelector('[data-value="field"]');
+    const v0Out = root.querySelector('[data-value="v0"]');
+    const signBtns = [...root.querySelectorAll("[data-sign]")];
+    const presetBtns = [...root.querySelectorAll("[data-preset]")];
+    const outAy = root.querySelector('[data-result="ay"]');
+    const outDy = root.querySelector('[data-result="dy"]');
+    const outDir = root.querySelector('[data-result="dir"]');
+    const outVout = root.querySelector('[data-result="vout"]');
+
+    const simState = {
+      sign: 1,
+      viewMode: "anim",
+      playing: true,
+      phase: 0.72
+    };
+    let rafId = 0;
+    let lastTs = null;
+    let stopped = false;
+
+    function computePhysics() {
+      const E = Number(fieldInput.value);
+      const v0 = Number(v0Input.value);
+      const ay = -simState.sign * QM_RATIO * E; // oś y w górę, E w dół
+      const tMax = X_MAX_M / v0;
+      const tHitPlate = Math.abs(ay) > 1e-6 ? Math.sqrt((2 * PLATE_Y_M) / Math.abs(ay)) : Infinity;
+      const tFlight = Math.min(tMax, tHitPlate);
+      const hitPlate = tHitPlate < tMax;
+      const tOut = X_OUT_M / v0;
+      const dyOutM = 0.5 * ay * tOut * tOut;
+      const dyOutCm = dyOutM * 100;
+      const vyOut = ay * tOut;
+      const vOut = Math.hypot(v0, vyOut);
+      return { E, v0, sign: simState.sign, ay, tMax, tFlight, hitPlate, dyOutCm, vOut };
+    }
+
+    function syncOutputs(phys) {
+      fieldOut.textContent = `${fmtPl(phys.E, 0)} N/C`;
+      fieldInput.setAttribute("aria-valuetext", `${fmtPl(phys.E, 0)} niutona na kulomb`);
+      v0Out.textContent = `${fmtPl(phys.v0, 2)} m/s`;
+      v0Input.setAttribute("aria-valuetext", `${fmtPl(phys.v0, 2)} metra na sekundę`);
+      signBtns.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.sign) === phys.sign)));
+
+      outAy.textContent = `${fmtSignedPl(phys.ay, 1, phys.ay > 0.01)} m/s\u00B2`;
+      if (phys.hitPlate && Math.abs(phys.dyOutCm) > PLATE_Y_M * 100) {
+        outDy.textContent = "uderza w okładkę";
+      } else {
+        outDy.textContent = `${fmtSignedPl(phys.dyOutCm, 1, phys.dyOutCm > 0.01)} cm`;
+      }
+      outDir.textContent =
+        phys.E === 0 ? "brak (ruch po prostej)" :
+        phys.ay < 0 ? "w dół (zgodnie z E)" : "w górę (przeciwnie do E)";
+      outVout.textContent = `${fmtPl(phys.vOut, 2)} m/s`;
+
+      const eq = (a, b) => Math.abs(a - b) < 0.05;
+      const activePreset =
+        phys.E === 0 ? "zero" :
+        phys.sign === 1 && eq(phys.E, 200) && eq(phys.v0, 0.4) ? "pos" :
+        phys.sign === -1 && eq(phys.E, 200) && eq(phys.v0, 0.4) ? "neg" : "";
+      presetBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.preset === activePreset)));
+    }
+
+    function draw() {
+      if (stopped) return;
+      const phys = computePhysics();
+      syncOutputs(phys);
+      const th = courseTheme();
+      const mobile = canvas.getBoundingClientRect().width < 520;
+      const fitted = fitCanvas(canvas, mobile ? 340 : 305);
+      if (!fitted) return;
+      const { ctx, w, h } = fitted;
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = th.surfaceBg;
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = th.lineSep;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(0.5, 0.5, w - 1, h - 1);
+
+      const xLeft = 48;
+      const xRight = w - 28;
+      const yTopPlate = 42;
+      const yBotPlate = h - 38;
+      const yMid = (yTopPlate + yBotPlate) * 0.5;
+      const halfSpanPx = yMid - yTopPlate;
+
+      const toPxX = (xm) => xLeft + (xm / X_MAX_M) * (xRight - xLeft);
+      const toPxY = (ym) => yMid - (ym / PLATE_Y_M) * halfSpanPx;
+
+      // Linie pola E (skierowane w dół, znikają przy E = 0)
+      if (phys.E > 0) {
+        ctx.save();
+        ctx.globalAlpha = 0.25 + 0.55 * (phys.E / 400);
+        for (let i = 1; i <= 6; i++) {
+          const lx = xLeft + ((xRight - xLeft) * i) / 7;
+          drawArrow(ctx, lx, yTopPlate + 10, lx, yBotPlate - 10, th.goldCol, 1.3);
+        }
+        ctx.restore();
+      }
+
+      // Okładki kondensatora
+      ctx.save();
+      ctx.fillStyle = phys.E > 0 ? th.heatCol : th.inkSubtle;
+      ctx.fillRect(xLeft, yTopPlate - 7, xRight - xLeft, 7);
+      ctx.fillStyle = phys.E > 0 ? th.blueCol : th.inkSubtle;
+      ctx.fillRect(xLeft, yBotPlate, xRight - xLeft, 7);
+      ctx.font = "700 11px Segoe UI, system-ui, sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillStyle = phys.E > 0 ? th.heatCol : th.inkSubtle;
+      ctx.fillText(phys.E > 0 ? "+ + +" : "E = 0", xRight, yTopPlate - 13);
+      ctx.fillStyle = phys.E > 0 ? th.blueCol : th.inkSubtle;
+      ctx.fillText(phys.E > 0 ? "\u2212 \u2212 \u2212" : "brak pola", xRight, yBotPlate + 20);
+      ctx.restore();
+
+      // Oś pozioma y = 0 i płaszczyzna odczytu x = 8,0 cm
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = th.lineSep;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(xLeft - 14, yMid);
+      ctx.lineTo(xRight, yMid);
+      ctx.moveTo(toPxX(X_OUT_M), yTopPlate + 4);
+      ctx.lineTo(toPxX(X_OUT_M), yBotPlate - 4);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = th.inkMuted;
+      ctx.font = "600 10.5px Segoe UI, system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("x = 8,0 cm", toPxX(X_OUT_M), yBotPlate + 20);
+      ctx.textAlign = "left";
+      ctx.fillText(
+        phys.E > 0 ? `TOR CZĄSTKI (E = ${fmtPl(phys.E, 0)} N/C w dół)` : "TOR PROSTOLINIOWY (E = 0)",
+        14,
+        20
+      );
+
+      // Tor paraboliczny
+      const colMain = phys.sign > 0 ? th.heatCol : th.blueCol;
+      ctx.save();
+      ctx.strokeStyle = colMain;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      const segs = 72;
+      for (let i = 0; i <= segs; i++) {
+        const t = (i / segs) * phys.tFlight;
+        const px = toPxX(phys.v0 * t);
+        const py = toPxY(0.5 * phys.ay * t * t);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Pozycja cząstki + wektory v oraz F
+      const tCur = simState.viewMode === "anim"
+        ? simState.phase * phys.tFlight
+        : Math.min(X_OUT_M / phys.v0, phys.tFlight);
+      const curX = toPxX(phys.v0 * tCur);
+      const curY = toPxY(0.5 * phys.ay * tCur * tCur);
+      const vx = phys.v0;
+      const vy = phys.ay * tCur;
+
+      // Wektor prędkości stycznej
+      drawArrow(ctx, curX, curY, curX + vx * 62, curY - vy * 36, th.blueCol, 2.2);
+      ctx.fillStyle = th.blueCol;
+      ctx.font = "700 11px Segoe UI, system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("v", curX + vx * 62 + 4, curY - vy * 36 + 3);
+
+      // Wektor siły elektrycznej (znika dla E = 0)
+      if (phys.E > 0) {
+        const fDirCanvasY = phys.ay < 0 ? 1 : -1;
+        const fLen = 16 + (phys.E / 400) * 16;
+        drawArrow(ctx, curX, curY, curX, curY + fDirCanvasY * fLen, th.heatCol, 2.2);
+        ctx.fillStyle = th.heatCol;
+        ctx.textAlign = "right";
+        ctx.fillText("F", curX - 7, curY + fDirCanvasY * fLen * 0.6 + 3);
+      }
+
+      // Cząstka ze znakiem
+      ctx.beginPath();
+      ctx.arc(curX, curY, 9.5, 0, Math.PI * 2);
+      ctx.fillStyle = colMain;
+      ctx.fill();
+      ctx.strokeStyle = th.surfaceBg;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "700 11px Segoe UI, system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(phys.sign > 0 ? "+q" : "\u2212q", curX, curY + 3.8);
+    }
+
+    function tick(ts) {
+      if (stopped) return;
+      if (lastTs == null) lastTs = ts;
+      const dt = Math.min((ts - lastTs) / 1000, 0.05);
+      lastTs = ts;
+      if (simState.viewMode === "anim" && simState.playing) {
+        simState.phase = (simState.phase + dt * 0.42) % 1;
+        draw();
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function applyPreset(name) {
+      if (name === "pos") {
+        simState.sign = 1;
+        fieldInput.value = "200";
+        v0Input.value = "0.4";
+      } else if (name === "neg") {
+        simState.sign = -1;
+        fieldInput.value = "200";
+        v0Input.value = "0.4";
+      } else if (name === "zero") {
+        fieldInput.value = "0";
+      }
+      draw();
+    }
+
+    signBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        simState.sign = Number(btn.dataset.sign);
+        draw();
+      });
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
+    });
+
+    [fieldInput, v0Input].forEach((inp) => inp.addEventListener("input", draw));
+
+    bindModeControls(
+      root,
+      simState,
+      () => draw(),
+      () => {
+        simState.viewMode = "anim";
+        simState.playing = true;
+        simState.phase = 0.2;
+        applyPreset("pos");
+      }
+    );
+
+    const observer = new ResizeObserver(draw);
+    observer.observe(canvas);
+    draw();
+    rafId = requestAnimationFrame(tick);
+
+    return {
+      stop: () => {
+        stopped = true;
+        cancelAnimationFrame(rafId);
+        observer.disconnect();
+      },
+      redraw: draw
+    };
+  }
+
+  /* ===================================================================
+     7. P2 — Źródło z SEM i oporem wewnętrznym pod obciążeniem + U(I)
+     =================================================================== */
+  function mountSourceSim(root) {
+    const EMF = 10.0;
+
+    root.innerHTML = `
+      <article class="sim-card sim-ciechanowski">
+        <div class="sim-head">
+          <div>
+            <p class="sim-kicker">Doświadczenie · Prąd elektryczny</p>
+            <h3 class="sim-title">Źródło pod obciążeniem i charakterystyka <i>U</i>(<i>I</i>)</h3>
+          </div>
+          <div class="sim-head-actions">
+            <div class="sim-mode-switch" role="group" aria-label="Tryb wizualizacji">
+              <button type="button" data-view="anim" aria-pressed="true">Animacja</button>
+              <button type="button" data-view="static" aria-pressed="false">Statyczna</button>
+            </div>
+            <button type="button" class="quiet sim-play" data-action="play">Pauza</button>
+            <button type="button" class="quiet sim-play" data-reset>Od początku</button>
+          </div>
+        </div>
+        <div class="sim-pane">
+          <canvas class="sim-canvas" role="img" aria-label="Schemat obwodu ze źródłem o oporze wewnętrznym oraz wykres U od I i bilans mocy"></canvas>
+        </div>
+        <div class="sim-presets" role="group" aria-label="Stan wyłącznika">
+          <button type="button" class="sim-preset" data-circuit="closed" aria-pressed="true">Obwód zamknięty</button>
+          <button type="button" class="sim-preset" data-circuit="open" aria-pressed="false">Obwód otwarty (<i>I</i> = 0)</button>
+        </div>
+        <div class="sim-controls">
+          <label class="sim-range-wrap">
+            <span>Opór odbiornika <i>R</i> <b class="mono" data-value="rload" aria-hidden="true"></b></span>
+            <input type="range" min="0.5" max="20.0" step="0.5" value="8.0" data-param="rload">
+          </label>
+          <label class="sim-range-wrap">
+            <span>Opór wewnętrzny <i>R</i><sub>w</sub> <b class="mono" data-value="rw" aria-hidden="true"></b></span>
+            <input type="range" min="0.5" max="5.0" step="0.5" value="2.0" data-param="rw">
+          </label>
+        </div>
+        <div class="sim-presets" role="group" aria-label="Przykłady z lekcji">
+          <button type="button" class="sim-preset" data-preset="lesson" aria-pressed="true">Przykład 2.4 (8 \u03A9, 2 \u03A9)</button>
+          <button type="button" class="sim-preset" data-preset="open" aria-pressed="false">Bieg jałowy (I = 0, U = \u2130)</button>
+          <button type="button" class="sim-preset" data-preset="match" aria-pressed="false">R = R<sub>w</sub> (maks. moc odb.)</button>
+        </div>
+        <div class="sim-telemetry">
+          <div><span>Natężenie prądu <i>I</i></span><strong class="mono" data-result="current"></strong></div>
+          <div><span>Napięcie zaciskowe <i>U</i></span><strong class="mono" data-result="voltage"></strong></div>
+          <div><span>Moc źródła \u2130\u00B7<i>I</i></span><strong class="mono" data-result="p-source"></strong></div>
+          <div><span>Bilans <i>P</i><sub>odb</sub> + <i>P</i><sub>wew</sub></span><strong class="mono" data-result="p-split"></strong></div>
+        </div>
+        <p class="sim-hint">Przy otwartym obwodzie <i>I</i> = 0, więc napięcie zaciskowe równa się <span class="sim-ink-blue">SEM \u2130 = 10,0 V</span>. Pod obciążeniem <i>U</i> = \u2130 \u2212 <i>I</i>\u00B7<i>R</i><sub>w</sub>, a całkowita moc źródła \u2130\u00B7<i>I</i> dzieli się między <span class="sim-ink-blue">odbiornik (<i>U</i>\u00B7<i>I</i>)</span> oraz <span class="sim-ink-heat">opór wewnętrzny (<i>I</i>\u00B2<i>R</i><sub>w</sub>)</span>.</p>
+      </article>`;
+
+    const canvas = root.querySelector("canvas");
+    const rLoadInput = root.querySelector('[data-param="rload"]');
+    const rwInput = root.querySelector('[data-param="rw"]');
+    const rLoadOut = root.querySelector('[data-value="rload"]');
+    const rwOut = root.querySelector('[data-value="rw"]');
+    const circuitBtns = [...root.querySelectorAll("[data-circuit]")];
+    const presetBtns = [...root.querySelectorAll("[data-preset]")];
+    const outI = root.querySelector('[data-result="current"]');
+    const outU = root.querySelector('[data-result="voltage"]');
+    const outPsrc = root.querySelector('[data-result="p-source"]');
+    const outPsplit = root.querySelector('[data-result="p-split"]');
+
+    const simState = {
+      circuit: "closed",
+      viewMode: "anim",
+      playing: true,
+      clock: 0
+    };
+    let rafId = 0;
+    let lastTs = null;
+    let stopped = false;
+
+    function computePhysics() {
+      const R = Number(rLoadInput.value);
+      const Rw = Number(rwInput.value);
+      const isOpen = simState.circuit === "open";
+      const I = isOpen ? 0 : EMF / (R + Rw);
+      const U = isOpen ? EMF : EMF - I * Rw;
+      const pSrc = EMF * I;
+      const pLoad = U * I;
+      const pInt = I * I * Rw;
+      const Iz = EMF / Rw;
+      return { R, Rw, isOpen, I, U, pSrc, pLoad, pInt, Iz };
+    }
+
+    function syncOutputs(phys) {
+      rLoadOut.textContent = `${fmtPl(phys.R, 1)} \u03A9`;
+      rLoadInput.setAttribute("aria-valuetext", `${fmtPl(phys.R, 1)} oma`);
+      rLoadInput.disabled = phys.isOpen;
+      rwOut.textContent = `${fmtPl(phys.Rw, 1)} \u03A9`;
+      rwInput.setAttribute("aria-valuetext", `${fmtPl(phys.Rw, 1)} oma`);
+
+      circuitBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.circuit === simState.circuit)));
+      outI.textContent = `${fmtPl(phys.I, 2)} A`;
+      outU.textContent = `${fmtPl(phys.U, 2)} V`;
+      outPsrc.textContent = `${fmtPl(phys.pSrc, 1)} W`;
+      outPsplit.textContent = `${fmtPl(phys.pLoad, 1)} W + ${fmtPl(phys.pInt, 1)} W`;
+
+      const eq = (a, b) => Math.abs(a - b) < 0.05;
+      const activePreset =
+        phys.isOpen ? "open" :
+        eq(phys.R, 8.0) && eq(phys.Rw, 2.0) ? "lesson" :
+        eq(phys.R, phys.Rw) ? "match" : "";
+      presetBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.preset === activePreset)));
+    }
+
+    function drawCircuitPanel(ctx, x0, y0, pw, ph, phys, th) {
+      ctx.save();
+      ctx.fillStyle = th.inkMuted;
+      ctx.font = "700 11px Segoe UI, system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("OBWÓD ZE ŹRÓDŁEM (\u2130 = 10,0 V) I BILANS MOCY", x0 + 8, y0 + 16);
+
+      const cx1 = x0 + 44;
+      const cx2 = x0 + pw - 36;
+      const cy1 = y0 + 44;
+      const cy2 = y0 + ph - 78;
+      const midX = (cx1 + cx2) * 0.5;
+      const midY = (cy1 + cy2) * 0.5;
+
+      // Ramka rzeczywistego źródła (SEM + R_w) na górnej gałęzi
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = th.goldCol;
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(cx1 + 26, cy1 - 22, cx2 - cx1 - 52, 44);
+      ctx.restore();
+
+      // Przewody pętli głównej (lewa, prawa, dolna, górna z przerwą na wyłącznik w lewej gałęzi)
+      ctx.strokeStyle = th.inkMain;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      // Góra
+      ctx.moveTo(cx1, cy1); ctx.lineTo(midX - 44, cy1);
+      ctx.moveTo(midX - 28, cy1); ctx.lineTo(midX + 6, cy1);
+      ctx.moveTo(midX + 54, cy1); ctx.lineTo(cx2, cy1);
+      // Prawa gałąź
+      ctx.moveTo(cx2, cy1); ctx.lineTo(cx2, cy2);
+      // Dół do opornika R
+      ctx.moveTo(cx2, cy2); ctx.lineTo(midX + 26, cy2);
+      ctx.moveTo(midX - 26, cy2); ctx.lineTo(cx1, cy2);
+      // Lewa gałąź z przerwą wyłącznika
+      ctx.moveTo(cx1, cy2); ctx.lineTo(cx1, midY + 14);
+      ctx.moveTo(cx1, midY - 14); ctx.lineTo(cx1, cy1);
+      ctx.stroke();
+
+      // Wyłącznik po lewej
+      ctx.strokeStyle = phys.isOpen ? th.heatCol : th.greenCol;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(cx1, midY + 14);
+      if (phys.isOpen) ctx.lineTo(cx1 - 14, midY - 10);
+      else ctx.lineTo(cx1, midY - 14);
+      ctx.stroke();
+
+      // Ogniwo SEM na górze
+      ctx.strokeStyle = th.inkMain;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(midX - 44, cy1 - 14); ctx.lineTo(midX - 44, cy1 + 14); ctx.stroke();
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(midX - 28, cy1 - 8); ctx.lineTo(midX - 28, cy1 + 8); ctx.stroke();
+      ctx.fillStyle = th.inkMain;
+      ctx.font = "700 11px Segoe UI, system-ui, sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText("\u2130", midX - 50, cy1 - 7);
+
+      // Opór wewnętrzny R_w (pomarańczowy prostokąt obok ogniwa)
+      ctx.fillStyle = th.heatCol;
+      ctx.fillRect(midX + 6, cy1 - 9, 48, 18);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "700 10px Consolas, monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(`Rw=${fmtPl(phys.Rw, 1)}`, midX + 30, cy1 + 3.5);
+
+      // Amperomierz na prawej gałęzi
+      ctx.beginPath();
+      ctx.arc(cx2, midY, 13, 0, Math.PI * 2);
+      ctx.fillStyle = th.surfaceBg;
+      ctx.fill();
+      ctx.strokeStyle = th.blueCol;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.fillStyle = th.blueCol;
+      ctx.font = "700 11px Segoe UI, system-ui, sans-serif";
+      ctx.fillText("A", cx2, midY + 4);
+
+      // Odbiornik R na dole (niebieski)
+      ctx.fillStyle = th.blueCol;
+      ctx.fillRect(midX - 26, cy2 - 9, 52, 18);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "700 10px Consolas, monospace";
+      ctx.fillText(`R=${fmtPl(phys.R, 1)}`, midX, cy2 + 3.5);
+
+      // Woltomierz V w gałęzi równoległej powyżej źródła lub pod ramką
+      ctx.fillStyle = th.goldCol;
+      ctx.font = "700 10.5px Segoe UI, system-ui, sans-serif";
+      ctx.fillText(`U = ${fmtPl(phys.U, 2)} V  |  I = ${fmtPl(phys.I, 2)} A`, midX, midY + 4);
+
+      // Animowany przepływ prądu przy zamkniętym obwodzie
+      if (simState.viewMode === "anim" && phys.I > 0.01) {
+        const speed = 0.25 + Math.min(1.5, phys.I * 0.25);
+        const pts = [
+          [cx1, cy1], [cx2, cy1], [cx2, cy2], [cx1, cy2]
+        ];
+        const segLen = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+        const lens = [segLen(pts[0], pts[1]), segLen(pts[1], pts[2]), segLen(pts[2], pts[3]), segLen(pts[3], pts[0])];
+        const totalL = lens.reduce((a, b) => a + b, 0);
+        const count = 8;
+        for (let k = 0; k < count; k++) {
+          let d = (((simState.clock * speed * 120) + (k / count) * totalL) % totalL);
+          for (let s = 0; s < 4; s++) {
+            if (d <= lens[s]) {
+              const t = d / lens[s];
+              const px = pts[s][0] + (pts[(s + 1) % 4][0] - pts[s][0]) * t;
+              const py = pts[s][1] + (pts[(s + 1) % 4][1] - pts[s][1]) * t;
+              ctx.beginPath();
+              ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+              ctx.fillStyle = th.blueCol;
+              ctx.fill();
+              break;
+            }
+            d -= lens[s];
+          }
+        }
+      }
+
+      // Pasek bilansu mocy u dołu panelu
+      const barX = x0 + 16;
+      const barY = y0 + ph - 40;
+      const barW = pw - 32;
+      const barH = 16;
+      ctx.fillStyle = th.plateBg;
+      ctx.fillRect(barX, barY, barW, barH);
+      if (phys.pSrc > 0.05) {
+        const wLoad = barW * (phys.pLoad / phys.pSrc);
+        ctx.fillStyle = th.blueCol;
+        ctx.fillRect(barX, barY, wLoad, barH);
+        ctx.fillStyle = th.heatCol;
+        ctx.fillRect(barX + wLoad, barY, barW - wLoad, barH);
+      }
+      ctx.strokeStyle = th.lineSep;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(barX, barY, barW, barH);
+
+      ctx.fillStyle = th.inkMuted;
+      ctx.font = "600 10.5px Segoe UI, system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(`P odb = ${fmtPl(phys.pLoad, 1)} W  |  P wew = ${fmtPl(phys.pInt, 1)} W  |  \u03A3 = ${fmtPl(phys.pSrc, 1)} W`, barX, barY + 30);
+      ctx.restore();
+    }
+
+    function drawCharPanel(ctx, x0, y0, pw, ph, phys, th) {
+      ctx.save();
+      ctx.fillStyle = th.inkMuted;
+      ctx.font = "700 11px Segoe UI, system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("CHARAKTERYSTYKA U(I) = \u2130 \u2212 I\u00B7Rw", x0 + 8, y0 + 16);
+
+      const gx = x0 + 44;
+      const gy = y0 + 30;
+      const gw = pw - 58;
+      const gh = ph - 68;
+      const iMax = Math.max(5, Math.ceil(phys.Iz));
+      const uMax = 12;
+      drawGrid(ctx, gx, gy, gw, gh, 5, 4, th.p);
+
+      const toX = (i) => gx + (i / iMax) * gw;
+      const toY = (u) => gy + gh - (u / uMax) * gh;
+
+      // Prosta charakterystyki źródła od (0, EMF) do (Iz, 0)
+      ctx.strokeStyle = th.blueCol;
+      ctx.lineWidth = 2.3;
+      ctx.beginPath();
+      ctx.moveTo(toX(0), toY(EMF));
+      ctx.lineTo(toX(phys.Iz), toY(0));
+      ctx.stroke();
+
+      // Punkty krańcowe SEM i prąd zwarcia I_z
+      ctx.beginPath();
+      ctx.arc(toX(0), toY(EMF), 3.6, 0, Math.PI * 2);
+      ctx.arc(toX(phys.Iz), toY(0), 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = th.goldCol;
+      ctx.fill();
+
+      // Bieżący punkt pracy (I, U)
+      const px = toX(phys.I);
+      const py = toY(phys.U);
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = th.heatCol;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(px, toY(0));
+      ctx.lineTo(px, py);
+      ctx.lineTo(gx, py);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.beginPath();
+      ctx.arc(px, py, 5.2, 0, Math.PI * 2);
+      ctx.fillStyle = th.heatCol;
+      ctx.fill();
+      ctx.strokeStyle = th.surfaceBg;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = th.heatCol;
+      ctx.font = "700 10.8px Segoe UI, system-ui, sans-serif";
+      ctx.textAlign = phys.I > iMax * 0.6 ? "right" : "left";
+      ctx.fillText(`(${fmtPl(phys.I, 2)} A; ${fmtPl(phys.U, 2)} V)`, px + (phys.I > iMax * 0.6 ? -8 : 8), Math.max(gy + 16, py - 9));
+
+      // Osie
+      ctx.font = "10.5px Consolas, monospace";
+      ctx.fillStyle = th.inkMuted;
+      ctx.textAlign = "center";
+      const ticks = 5;
+      for (let k = 0; k <= ticks; k++) {
+        const iv = (iMax * k) / ticks;
+        ctx.fillText(fmtPl(iv, iMax % 5 === 0 ? 0 : 1), toX(iv), gy + gh + 14);
+      }
+      ctx.fillText("Natężenie I [A]", gx + gw * 0.5, gy + gh + 30);
+
+      ctx.textAlign = "right";
+      for (let u = 0; u <= 12; u += 3) {
+        ctx.fillText(`${u}`, gx - 6, toY(u) + 3.5);
+      }
+      ctx.save();
+      ctx.translate(x0 + 14, gy + gh * 0.5);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = "center";
+      ctx.font = "600 11px Segoe UI, system-ui, sans-serif";
+      ctx.fillText("U [V]", 0, 0);
+      ctx.restore();
+      ctx.restore();
+    }
+
+    function draw() {
+      if (stopped) return;
+      const phys = computePhysics();
+      syncOutputs(phys);
+      const th = courseTheme();
+      const rect = canvas.getBoundingClientRect();
+      const stacked = rect.width < 560;
+      const fitted = fitCanvas(canvas, stacked ? 470 : 310);
+      if (!fitted) return;
+      const { ctx, w, h } = fitted;
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = th.surfaceBg;
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = th.lineSep;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(0.5, 0.5, w - 1, h - 1);
+
+      if (stacked) {
+        const hTop = h * 0.52;
+        drawCircuitPanel(ctx, 8, 8, w - 16, hTop - 8, phys, th);
+        drawCharPanel(ctx, 8, hTop + 4, w - 16, h - hTop - 12, phys, th);
+      } else {
+        const wLeft = w * 0.51;
+        drawCircuitPanel(ctx, 8, 8, wLeft - 10, h - 16, phys, th);
+        drawCharPanel(ctx, wLeft + 4, 8, w - wLeft - 12, h - 16, phys, th);
+      }
+    }
+
+    function tick(ts) {
+      if (stopped) return;
+      if (lastTs == null) lastTs = ts;
+      const dt = Math.min((ts - lastTs) / 1000, 0.05);
+      lastTs = ts;
+      if (simState.viewMode === "anim" && simState.playing) {
+        simState.clock += dt;
+        draw();
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function applyPreset(name) {
+      if (name === "lesson") {
+        simState.circuit = "closed";
+        rLoadInput.value = "8.0";
+        rwInput.value = "2.0";
+      } else if (name === "open") {
+        simState.circuit = "open";
+      } else if (name === "match") {
+        simState.circuit = "closed";
+        rwInput.value = "2.0";
+        rLoadInput.value = "2.0";
+      }
+      draw();
+    }
+
+    circuitBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        simState.circuit = btn.dataset.circuit;
+        draw();
+      });
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
+    });
+
+    [rLoadInput, rwInput].forEach((inp) => inp.addEventListener("input", draw));
+
+    bindModeControls(
+      root,
+      simState,
+      () => draw(),
+      () => {
+        simState.viewMode = "anim";
+        simState.playing = true;
+        simState.clock = 0;
+        applyPreset("lesson");
+      }
+    );
+
+    const observer = new ResizeObserver(draw);
+    observer.observe(canvas);
+    draw();
+    rafId = requestAnimationFrame(tick);
+
+    return {
+      stop: () => {
+        stopped = true;
+        cancelAnimationFrame(rafId);
+        observer.disconnect();
+      },
+      redraw: draw
+    };
+  }
+
   window.FizCourseSims = {
     mountLensSim,
     mountPhotoelectricSim,
     mountCollisionSim,
-    mountOscillatorSim
+    mountOscillatorSim,
+    mountUncertaintySim,
+    mountElectricFieldSim,
+    mountSourceSim
   };
 })();
