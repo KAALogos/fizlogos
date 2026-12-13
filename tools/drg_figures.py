@@ -35,8 +35,33 @@ def lab(a, x, y, s, anchor="middle", size=14, c=INK, italic=False, weight="", dx
     return text(px + dx, py + dy, s, anchor, size, c, italic, weight)
 
 
-def curve(a, f, t0, t1, c=ACC, w=2.4, dash="", n=240):
-    return poly([a.p(t0 + (t1 - t0) * i / n, f(t0 + (t1 - t0) * i / n)) for i in range(n + 1)], c, w, dash=dash)
+def curve(a, f, t0, t1, c=ACC, w=2.4, dash="", n=240, cls=""):
+    pts = [a.p(t0 + (t1 - t0) * i / n, f(t0 + (t1 - t0) * i / n)) for i in range(n + 1)]
+    return (f'<polyline{(f" class=\"{cls}\"") if cls else ""} points="{" ".join("%.1f,%.1f" % p for p in pts)}" '
+            f'fill="none" stroke="{c}" stroke-width="{w}"' + (f' stroke-dasharray="{dash}"' if dash else "") + "/>")
+
+
+def dual(s):
+    return s.replace("<svg ", '<svg data-dual-style="quanta" ', 1)
+
+
+def with_hatch(s):
+    pat = ('<pattern id="drg-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+           '<line x1="0" y1="0" x2="0" y2="7" stroke="#171614" stroke-width="1.2" stroke-opacity="0.45"/></pattern>')
+    return s.replace("</defs>", pat + "</defs>", 1)
+
+
+def qtext(x, y, s, cls="q-accent-text", anchor="middle", size=14, c=RED, italic=False, weight=""):
+    return text(x, y, s, anchor, size, c, italic, weight).replace("<text ", f'<text class="{cls}" ', 1)
+
+
+def qdot(x, y, r=4.0, c=ACC):
+    return f'<circle class="q-solid" cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{c}"/>'
+
+
+def qlab(a, x, y, s, cls="q-construct-text", anchor="middle", size=14, c=ACC, italic=False, weight="", dx=0, dy=0):
+    px, py = a.p(x, y)
+    return qtext(px + dx, py + dy, s, cls, anchor, size, c, italic, weight)
 
 
 def spring(x0, y0, x1, y1, n=9, amp=7, c=INK, w=1.6, lead=10):
@@ -104,45 +129,59 @@ def f_membrana():
         px = lambda x: a.p(x, 0)[0]  # noqa: E731
         b += [wall(px(-6.6), y - 18, y + 18, -1), wall(px(6.6), y - 18, y + 18, 1),
               spring(px(-6.6), y, px(xm), y, 8, 6), spring(px(xm), y, px(6.6), y, 8, 6),
+              f'<rect class="q-soft-glow" x="{px(xm) - 8:.1f}" y="{y - 24:.1f}" width="16" height="48" rx="4" fill="#1B4D6E18"/>',
               line(px(0), y - 30, px(0), y + 46, MUTED, 1.2, dash="5 4"),
-              line(px(xm), y - 22, px(xm), y + 22, INK, 5)]
+              f'<line class="q-construct" x1="{px(xm):.1f}" y1="{y - 22:.1f}" x2="{px(xm):.1f}" y2="{y + 22:.1f}" stroke="{ACC}" stroke-width="5" stroke-linecap="round"/>']
         b += [line(px(-6), y + 40, px(6) + 12, y + 40, INK, 1.2, arrow=True), text(px(6) + 14, y + 36, "x [cm]", "start", 12)]
         for t in range(-6, 7, 2):
             b += [line(px(t), y + 36, px(t), y + 44, INK, 1), text(px(t), y + 58, fmt(t) if t <= 0 else "+" + fmt(t), size=11, c=MUTED)]
         b += [panel_title(20, y + 4, title)]
         if xm == -4:
-            b += [arrow(px(xm), y - 32, px(xm + 4), y - 32, ACC, 2.6), text(px(xm + 4) + 6, y - 28, "F_w", "start", 14, ACC, True)]
+            b += [f'<line class="q-accent" x1="{px(xm):.1f}" y1="{y - 32:.1f}" x2="{px(xm + 4):.1f}" y2="{y - 32:.1f}" stroke="{RED}" stroke-width="2.6" marker-end="url(#ar)"/>',
+                  qtext(px(xm + 4) + 6, y - 28, "F_w", "q-accent-text", "start", 14, RED, True)]
         elif xm == 2:
-            b += [arrow(px(xm), y - 32, px(xm - 2), y - 32, ACC, 2.6), text(px(xm - 2) - 6, y - 28, "F_w", "end", 14, ACC, True)]
+            b += [f'<line class="q-accent" x1="{px(xm):.1f}" y1="{y - 32:.1f}" x2="{px(xm - 2):.1f}" y2="{y - 32:.1f}" stroke="{RED}" stroke-width="2.6" marker-end="url(#ar)"/>',
+                  qtext(px(xm - 2) - 6, y - 28, "F_w", "q-accent-text", "end", 14, RED, True)]
         else:
-            b += [text(px(0) + 10, y - 28, "F_w = 0", "start", 14, ACC, True)]
-    return svg(760, 400, "".join(b))
+            b += [qtext(px(0) + 10, y - 28, "F_w = 0", "q-construct-text", "start", 14, ACC, True)]
+    return dual(svg(760, 400, "".join(b)))
 
 
 def f_fazy():
     a = Axes(70, 260, 620, 220, (0, 0.4), (-7, 8.6))
     xt = [i * 0.05 for i in range(9)]
-    b = [zero_axes(a, xt, [-6, -3, 0, 3, 6], "t [s]", "x [mm]"),
-         curve(a, lambda t: 6 * math.cos(10 * math.pi * t), 0, 0.4, ACC, 2.6),
-         curve(a, lambda t: 6 * math.cos(10 * math.pi * t - math.pi / 2), 0, 0.4, GREEN, 2.6, dash="8 5")]
+    sx0, sy_top = a.p(0, 8.2)
+    sx1, sy_bot = a.p(0.05, -7)
+    b = [f'<rect class="q-soft-glow" x="{sx0:.1f}" y="{sy_top:.1f}" width="{sx1 - sx0:.1f}" height="{sy_bot - sy_top:.1f}" fill="#1B4D6E12"/>',
+         zero_axes(a, xt, [-6, -3, 0, 3, 6], "t [s]", "x [mm]"),
+         curve(a, lambda t: 6 * math.cos(10 * math.pi * t), 0, 0.4, ACC, 2.7, cls="q-construct"),
+         curve(a, lambda t: 6 * math.cos(10 * math.pi * t - math.pi / 2), 0, 0.4, RED, 2.7, dash="8 5", cls="q-accent"),
+         qdot(*a.p(0, 6), 4.0, ACC), qdot(*a.p(0.05, 6), 4.0, RED)]
     (x0, y), (x1, _) = a.p(0, 7.3), a.p(0.05, 7.3)
     b += [line(x0, y, x1, y, INK, 1.3, arrow=True), line(x1, y, x0, y, INK, 1.3, arrow=True), text((x0 + x1) / 2, y - 8, "T/4", size=13)]
-    b += [line(560, 26, 600, 26, ACC, 2.6), text(608, 31, "A", "start", 14, ACC, weight="bold"),
-          line(640, 26, 680, 26, GREEN, 2.6, dash="8 5"), text(688, 31, "B", "start", 14, GREEN, weight="bold")]
-    return svg(760, 300, "".join(b))
+    b += [f'<line class="q-construct" x1="560" y1="26" x2="600" y2="26" stroke="{ACC}" stroke-width="2.7"/>',
+          qtext(608, 31, "A", "q-construct-text", "start", 14, ACC, weight="bold"),
+          f'<line class="q-accent" x1="640" y1="26" x2="680" y2="26" stroke="{RED}" stroke-width="2.7" stroke-dasharray="8 5"/>',
+          qtext(688, 31, "B", "q-accent-text", "start", 14, RED, weight="bold")]
+    return dual(svg(760, 300, "".join(b)))
 
 
 def f_wykresy_faza():
-    rows = [("x/A", lambda u: math.cos(2 * math.pi * u), ACC), ("v_x/v_max", lambda u: -math.sin(2 * math.pi * u), GREEN),
-            ("a_x/a_max", lambda u: -math.cos(2 * math.pi * u), RED)]
+    rows = [("x/A", lambda u: math.cos(2 * math.pi * u), ACC, "q-construct", ""),
+            ("v_x/v_max", lambda u: -math.sin(2 * math.pi * u), GREEN, "q-construct", "8 4"),
+            ("a_x/a_max", lambda u: -math.cos(2 * math.pi * u), RED, "q-accent", "")]
     b = []
     xt = [0, 0.25, 0.5, 0.75, 1, 1.25]
-    for k, (name, f, c) in enumerate(rows):
+    for k, (name, f, c, cls, dash) in enumerate(rows):
         a = Axes(90, 150 + k * 180, 600, 110, (0, 1.25), (-1.15, 1.15))
-        b += [zero_axes(a, xt, [-1, -0.5, 0, 0.5, 1], "t/T" if k == 2 else "", name), curve(a, f, 0, 1.25, c, 2.6)]
+        sx0, sy_top = a.p(0, 1.15)
+        sx1, sy_bot = a.p(0.25, -1.15)
+        b += [f'<rect class="q-soft-glow" x="{sx0:.1f}" y="{sy_top:.1f}" width="{sx1 - sx0:.1f}" height="{sy_bot - sy_top:.1f}" fill="#1B4D6E10"/>',
+              zero_axes(a, xt, [-1, -0.5, 0, 0.5, 1], "t/T" if k == 2 else "", name),
+              curve(a, f, 0, 1.25, c, 2.6, dash=dash, cls=cls)]
         for u in xt:
-            b += [dot(*a.p(u, round(f(u), 9)), 3.6, c)]
-    return svg(760, 530, "".join(b))
+            b += [qdot(*a.p(u, round(f(u), 9)), 3.8, c)]
+    return dual(svg(760, 530, "".join(b)))
 
 
 # ---------- Temat 2: siła sprężystości i okres ----------
@@ -226,38 +265,49 @@ def f_wahadlo():
 
 def f_pomiar_wahadla():
     a = Axes(80, 320, 560, 280, (0, 1.2), (0, 5))
+    tri = " ".join("%.1f,%.1f" % a.p(x, y) for x, y in [(0.25, 1), (1, 1), (1, 4)])
+    (px0, py0), (px1, py1) = a.p(0, 0), a.p(1.2, 4.8)
     b = [a.draw([0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2], [0, 1, 2, 3, 4, 5], "l [m]", "T² [s²]"),
-         seg(a, (0, 0), (1.2, 4.8), ACC, 2.4)]
-    b += [polygon([a.p(0.25, 1), a.p(1, 1), a.p(1, 4)], "#1B4D6E14"), seg(a, (0.25, 1), (1, 1), INK, 1.3, dash="5 4"),
-          seg(a, (1, 1), (1, 4), INK, 1.3, dash="5 4"), lab(a, 0.625, 1, "Δl = 0,75 m", "middle", 13, dy=20),
-          lab(a, 1.02, 2.5, "Δ(T²) = 3,00 s²", "start", 13)]
+         f'<polygon class="q-fill" points="{tri}" fill="#1B4D6E18" stroke="none"/>',
+         f'<line class="q-construct" x1="{px0:.1f}" y1="{py0:.1f}" x2="{px1:.1f}" y2="{py1:.1f}" stroke="{ACC}" stroke-width="2.6"/>',
+         seg(a, (0.25, 1), (1, 1), INK, 1.3, dash="5 4"),
+         seg(a, (1, 1), (1, 4), INK, 1.3, dash="5 4"), lab(a, 0.625, 1, "Δl = 0,75 m", "middle", 13, dy=20),
+         lab(a, 1.02, 2.5, "Δ(T²) = 3,00 s²", "start", 13)]
     for q in [(0.25, 1), (0.5, 2), (0.75, 3), (1, 4)]:
-        b += [dot(*a.p(*q), 5, INK)]
-    return svg(720, 360, "".join(b))
+        b += [qdot(*a.p(*q), 5, ACC)]
+    return dual(svg(720, 360, "".join(b)))
 
 
 # ---------- Temat 3: energia drgań i zderzenia ----------
 
 def f_energia_sprezyny():
     a = Axes(80, 320, 560, 280, (0, 10), (0, 12))
-    b = [polygon([a.p(0, 0), a.p(6, 0), a.p(6, 7.2)], "#1B4D6E26"),
+    tri = " ".join("%.1f,%.1f" % a.p(x, y) for x, y in [(0, 0), (6, 0), (6, 7.2)])
+    (px0, py0), (px1, py1) = a.p(0, 0), a.p(10, 12)
+    b = [f'<polygon class="q-drg-hatch" points="{tri}" fill="#1B4D6E26" stroke="{ACC}" stroke-width="1"/>',
          a.draw([0, 2, 4, 6, 8, 10], [0, 2, 4, 6, 8, 10, 12], "u = |Δl| [cm]", "F [N]"),
-         seg(a, (0, 0), (10, 12), ACC, 2.6), seg(a, (6, 0), (6, 7.2), INK, 1.4, dash="5 4"),
-         dot(*a.p(6, 7.2), 4.5, ACC), lab(a, 5.8, 7.6, "F = 7,2 N", "end", 13), lab(a, 4.3, 1.6, "E_s", "middle", 16, ACC, True, weight="bold"),
-         lab(a, 9.6, 12, "k = 120 N/m", "end", 13, ACC, dy=-6)]
-    return svg(720, 360, "".join(b))
+         f'<line class="q-construct" x1="{px0:.1f}" y1="{py0:.1f}" x2="{px1:.1f}" y2="{py1:.1f}" stroke="{ACC}" stroke-width="2.7"/>',
+         seg(a, (6, 0), (6, 7.2), INK, 1.4, dash="5 4"),
+         qdot(*a.p(6, 7.2), 4.8, ACC),
+         lab(a, 5.8, 7.6, "F = 7,2 N", "end", 13),
+         qlab(a, 4.3, 1.6, "E_s", "q-construct-text", "middle", 16, ACC, True, weight="bold"),
+         qlab(a, 9.6, 12, "k = 120 N/m", "q-construct-text", "end", 13, ACC, dy=-6)]
+    return with_hatch(dual(svg(720, 360, "".join(b))))
 
 
 def f_energia_drgan():
     a = Axes(80, 320, 580, 270, (-1, 1), (0, 1.12))
+    (px0, py0), (px1, py1) = a.p(-1, 1), a.p(1, 1)
     b = [a.draw([-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1], [0, 0.25, 0.5, 0.75, 1], "x/A", "E/E_całk"),
-         curve(a, lambda u: u * u, -1, 1, RED, 2.6), curve(a, lambda u: 1 - u * u, -1, 1, GREEN, 2.6, dash="8 5"),
-         seg(a, (-1, 1), (1, 1), ACC, 2.6, dash="2 4")]
+         curve(a, lambda u: u * u, -1, 1, RED, 2.7, cls="q-accent"),
+         curve(a, lambda u: 1 - u * u, -1, 1, GREEN, 2.7, dash="8 5", cls="q-construct"),
+         f'<line class="q-construct" x1="{px0:.1f}" y1="{py0:.1f}" x2="{px1:.1f}" y2="{py1:.1f}" stroke="{ACC}" stroke-width="2.4" stroke-dasharray="2 4"/>']
     for u in (-1, -0.5, 0, 0.5, 1):
-        b += [dot(*a.p(u, u * u), 3.8, RED), dot(*a.p(u, 1 - u * u), 3.8, GREEN)]
-    b += [lab(a, 0.5, 0.25, "E_p", "start", 14, RED, True, dx=12, dy=12), lab(a, -0.5, 0.75, "E_k", "end", 14, GREEN, True, dx=-12, dy=-2),
-          lab(a, 0.15, 1, "E_całk", "start", 14, ACC, True, dy=-10)]
-    return svg(720, 350, "".join(b))
+        b += [qdot(*a.p(u, u * u), 4.0, RED), qdot(*a.p(u, 1 - u * u), 4.0, GREEN)]
+    b += [qlab(a, 0.5, 0.25, "E_p", "q-accent-text", "start", 14, RED, True, dx=12, dy=12),
+          qlab(a, -0.5, 0.75, "E_k", "q-construct-text", "end", 14, GREEN, True, dx=-12, dy=-2),
+          qlab(a, 0.15, 1, "E_całk", "q-construct-text", "start", 14, ACC, True, dy=-10)]
+    return dual(svg(720, 350, "".join(b)))
 
 
 def f_bilans_zderzenia():
@@ -272,13 +322,18 @@ def f_bilans_zderzenia():
                 yy = y0 - v * H
                 b += [line(60, yy, 720, yy, GRID, 1), text(52, yy + 4, fmt(v), "end", 12)]
             b += [text(14, 60, "E/E_pocz", "start", 13)]
-        b += [rect(x0 + 20, y0 - ek * H, 60, ek * H, GREEN + "CC", GREEN, 1.2),
-              rect(x0 + 100, y0 - es * H, 60, max(es * H, 0.01), RED + "CC", RED, 1.2),
-              text(x0 + 50, y0 + 20, "E_k", size=14, c=GREEN, italic=True), text(x0 + 130, y0 + 20, "E_s", size=14, c=RED, italic=True),
-              text(x0 + 90, y0 + 50, title, size=13, weight="bold")]
-        b += [text(x0 + 50, y0 - ek * H - 8, fmt(ek), size=12), text(x0 + 130, y0 - es * H - 8, fmt(es), size=12)]
-    b += [line(60, 280, 720, 280, INK, 1.6), text(390, 40, "E_k + E_s = 1 w każdej chwili", size=14, c=ACC)]
-    return svg(740, 350, "".join(b))
+        b += [f'<rect class="q-bar-rest" x="{x0 + 20}" y="{y0 - ek * H:.1f}" width="60" height="{ek * H:.1f}" fill="{GREEN}CC" stroke="{GREEN}" stroke-width="1.4"/>']
+        if es > 0:
+            b += [f'<rect class="q-drg-hatch" x="{x0 + 100}" y="{y0 - es * H:.1f}" width="60" height="{es * H:.1f}" fill="{RED}CC" stroke="{RED}" stroke-width="1.4"/>']
+        else:
+            b += [f'<line class="q-accent" x1="{x0 + 100}" y1="{y0}" x2="{x0 + 160}" y2="{y0}" stroke="{RED}" stroke-width="2.2"/>']
+        b += [qtext(x0 + 50, y0 + 20, "E_k", "q-construct-text", size=14, c=GREEN, italic=True),
+              qtext(x0 + 130, y0 + 20, "E_s", "q-accent-text", size=14, c=RED, italic=True),
+              text(x0 + 90, y0 + 50, title, size=13, weight="bold"),
+              text(x0 + 50, y0 - ek * H - 8, fmt(ek), size=12),
+              text(x0 + 130, y0 - es * H - 8, fmt(es), size=12)]
+    b += [line(60, 280, 720, 280, INK, 1.6), qtext(390, 40, "E_k + E_s = 1 w każdej chwili", "q-construct-text", size=14, c=ACC)]
+    return with_hatch(dual(svg(740, 350, "".join(b))))
 
 
 # ---------- Wiązki fizLOGOS ----------
