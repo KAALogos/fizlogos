@@ -1,6 +1,6 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-root=Path(__file__).resolve().parents[2]; target=(root/"fizLOGOS-termodynamika.html").as_uri(); S=root/"work/shots_zb"
+root=Path(__file__).resolve().parents[2]; target=(root/"index.html").as_uri(); S=root/"work/shots_zb"
 edge="C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
 with sync_playwright() as pw:
     br=pw.chromium.launch(executable_path=edge,headless=True); page=br.new_page(viewport={"width":1390,"height":1024},offline=True)

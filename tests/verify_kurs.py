@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-URI = (ROOT / "fizLOGOS-termodynamika.html").as_uri()
+URI = (ROOT / "index.html").as_uri()
 EDGE = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
 BROWSER = environ.get("FIZLOGOS_BROWSER") or (str(EDGE) if EDGE.exists() else None)
 

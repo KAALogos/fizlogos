@@ -75,4 +75,4 @@ python tests/verify_bryla.py
 python tests/verify_graw.py
 ```
 
-Po `python build.py` wynikowy [fizLOGOS-termodynamika.html](fizLOGOS-termodynamika.html) ma ok. `2,41 MB` (wobec `5,12 MB` przed optymalizacją).
+Po `python build.py` wynikowy [index.html](index.html) ma ok. `2,41 MB` (wobec `5,12 MB` przed optymalizacją).

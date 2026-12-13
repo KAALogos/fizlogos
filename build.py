@@ -41,5 +41,5 @@ def build(output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Zbuduj samodzielny HTML projektu fizLOGOS.")
-    parser.add_argument("--output", type=Path, default=ROOT / "fizLOGOS-termodynamika.html")
+    parser.add_argument("--output", type=Path, default=ROOT / "index.html")
     build(parser.parse_args().output)

@@ -3,7 +3,7 @@ from os import environ
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 root = Path(__file__).resolve().parents[1]
-target = (root / "fizLOGOS-termodynamika.html").as_uri()
+target = (root / "index.html").as_uri()
 edge = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=environ.get("FIZLOGOS_BROWSER") or (str(edge) if edge.exists() else None), headless=True)
