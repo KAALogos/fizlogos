@@ -233,9 +233,10 @@ def f_conical():
     O = (200, 260)
     P = (O[0], O[1] - 0.8 * s)
     K = (O[0] + 0.6 * s, O[1])
-    b = [f'<ellipse cx="{O[0]}" cy="{O[1]}" rx="{0.6 * s}" ry="{0.15 * s}" fill="none" stroke="{INK}" stroke-width="1.3" stroke-dasharray="6 4"/>',
+    b = [f'<ellipse class="q-ghost" cx="{O[0]}" cy="{O[1]}" rx="{0.6 * s}" ry="{0.15 * s}" fill="none" stroke="{INK}" stroke-width="1.3" stroke-dasharray="6 4"/>',
          line(O[0] - 40, P[1], O[0] + 40, P[1], INK, 3), line(*P, *O, INK, 1, dash="4 3"), line(*P, *K, INK, 1.8),
-         line(*O, *K, INK, 1.1, dash="4 3"), dot(*O, 3.5), dot(*K, 7, ACC)]
+         line(*O, *K, INK, 1.1, dash="4 3"), dot(*O, 3.5),
+         f'<circle class="q-star-fill" cx="{K[0]:.1f}" cy="{K[1]:.1f}" r="7.5" fill="{ACC}" stroke="{INK}" stroke-width="1.2"/>']
     b += [arc(*P, 46, -90, -90 + 36.87), text(P[0] + 12, P[1] + 62, "θ", "start", 15, italic=True)]
     b += [text(P[0] - 48, P[1] + 6, "P", "end", 15, weight="bold"), text(O[0] - 10, O[1] + 18, "O", "end", 15, weight="bold"),
           text(K[0] + 12, K[1] + 18, "K", "start", 15, weight="bold"), text((O[0] + K[0]) / 2, O[1] + 18, "r = 0,6 m", size=12),
@@ -245,9 +246,10 @@ def f_conical():
     T = (K[0] + ux * L, K[1] + uy * L)
     b += [arrow(*K, *T, GREEN), arrow(*K, T[0], K[1], GREEN, 1.6, "6 4"), arrow(*K, K[0], T[1], GREEN, 1.6, "6 4"),
           line(T[0], K[1], *T, INK, 0.9, dash="3 3"), line(K[0], T[1], *T, INK, 0.9, dash="3 3"),
-          arrow(K[0], K[1] + 6, K[0], K[1] + 6 + L * 0.8, RED)]
-    b += [text(T[0] - 6, T[1] - 6, "F_n", "end", 15, GREEN, True), text(K[0] + 8, K[1] + 80, "F_g", "start", 15, RED, True)]
-    return svg(440, 380, "".join(b))
+          f'<line class="q-accent" x1="{K[0]:.1f}" y1="{K[1] + 6:.1f}" x2="{K[0]:.1f}" y2="{K[1] + 6 + L * 0.8:.1f}" stroke="{RED}" stroke-width="2.4" marker-end="url(#ar)"/>']
+    b += [text(T[0] - 6, T[1] - 6, "F_n", "end", 15, GREEN, True),
+          f'<text class="q-accent-text" x="{K[0] + 8:.1f}" y="{K[1] + 80:.1f}" text-anchor="start" font-size="15" fill="{RED}" font-style="italic" font-weight="bold">F<tspan baseline-shift="sub" font-size="72%">g</tspan></text>']
+    return svg(440, 380, "".join(b)).replace("<svg ", '<svg data-dual-style="quanta" ', 1)
 
 
 # ---------- Temat 4 ----------
@@ -275,7 +277,7 @@ def f_momentum_sum():
 
 
 def cart(x, y, w, label, fill="#EAE4D8"):
-    return (rect(x - w / 2, y - 34, w, 30, fill, INK, 1.6, 5)
+    return (f'<rect class="q-fill" x="{x - w / 2:.1f}" y="{y - 34:.1f}" width="{w}" height="30" rx="5" fill="{fill}" stroke="{INK}" stroke-width="1.6"/>'
             + f'<circle cx="{x - w / 4:.1f}" cy="{y:.1f}" r="6" fill="white" stroke="{INK}" stroke-width="1.6"/>'
             + f'<circle cx="{x + w / 4:.1f}" cy="{y:.1f}" r="6" fill="white" stroke="{INK}" stroke-width="1.6"/>'
             + text(x, y - 14, label, size=12, weight="bold"))
@@ -284,12 +286,14 @@ def cart(x, y, w, label, fill="#EAE4D8"):
 def f_merge():
     k = 20
     b = [panel_title(20, 28, "Przed zderzeniem"), line(20, 116, 520, 116, INK, 1.4)]
-    b += [cart(90, 110, 70, "A · 2 kg"), cart(450, 110, 90, "B · 4 kg"),
-          arrow(128, 80, 128 + 6 * k, 80, ACC), text(128 + 3 * k, 70, "v_A = 6 m/s", size=12, c=ACC),
-          arrow(402, 80, 402 - 3 * k, 80, GREEN), text(402 - 1.5 * k, 70, "v_B = 3 m/s", size=12, c=GREEN)]
-    b += [panel_title(20, 168, "Po zderzeniu"), line(20, 256, 520, 256, INK, 1.4), cart(225, 250, 70, "A"), cart(305, 250, 90, "B"),
+    b += [cart(90, 110, 70, "A · 2 kg", "#E1EDF4"), cart(450, 110, 90, "B · 4 kg", "#F5E4DE"),
+          f'<line class="q-construct" x1="128" y1="80" x2="{128 + 6 * k}" y2="80" stroke="{ACC}" stroke-width="2.4" marker-end="url(#ar)"/>',
+          f'<text class="q-construct-text" x="{128 + 3 * k}" y="65" text-anchor="middle" font-size="12" fill="{ACC}" font-style="italic" font-weight="bold">v<tspan baseline-shift="sub" font-size="72%">A</tspan> = 6 m/s</text>',
+          arrow(402, 80, 402 - 3 * k, 80, GREEN), text(402 - 1.5 * k, 65, "v_B = 3 m/s", size=12, c=GREEN)]
+    b += [panel_title(20, 168, "Po zderzeniu"), line(20, 256, 520, 256, INK, 1.4),
+          cart(225, 250, 70, "A", "#E1EDF4"), cart(305, 250, 90, "B", "#F5E4DE"),
           text(400, 236, "spoczynek", "start", 13)]
-    return svg(540, 280, "".join(b))
+    return svg(540, 280, "".join(b)).replace("<svg ", '<svg data-dual-style="quanta" ', 1)
 
 
 # ---------- Temat 5 ----------
@@ -342,10 +346,10 @@ def f_submerged():
     s = 440
     X = lambda x: 50 + x * s  # noqa: E731
     Y = lambda y: 290 - y * s * 0.9  # noqa: E731
-    b = [f'<rect x="{X(0)}" y="{Y(0.5):.1f}" width="{0.5 * s}" height="{Y(0) - Y(0.5):.1f}" fill="{WATER}"/>',
+    b = [f'<rect class="q-fill" x="{X(0)}" y="{Y(0.5):.1f}" width="{0.5 * s}" height="{Y(0) - Y(0.5):.1f}" fill="{WATER}"/>',
          f'<path d="M{X(0)} {Y(0.6):.1f}V{Y(0):.1f}H{X(0.5)}V{Y(0.6):.1f}" fill="none" stroke="{INK}" stroke-width="2.2"/>',
-         line(X(0), Y(0.5), X(0.5), Y(0.5), "#1B4D6E", 1.6),
-         rect(X(0.2), f"{Y(0.25):.1f}", 0.1 * s, f"{Y(0.15) - Y(0.25):.1f}", "#C9C0B1", INK, 1.6)]
+         f'<line class="q-construct" x1="{X(0)}" y1="{Y(0.5):.1f}" x2="{X(0.5)}" y2="{Y(0.5):.1f}" stroke="{ACC}" stroke-width="1.8"/>',
+         f'<rect class="q-fill" x="{X(0.2):.1f}" y="{Y(0.25):.1f}" width="{0.1 * s:.1f}" height="{Y(0.15) - Y(0.25):.1f}" fill="#C9C0B1" stroke="{INK}" stroke-width="1.6"/>']
     xm, top_, bot_ = X(0.25), Y(0.25), Y(0.15)
     xp = X(0.225)
     b += [arrow(xp, top_ - 34, xp, top_ - 2, INK, 1.8), arrow(xp, bot_ + 52, xp, bot_ + 2, INK, 1.8)]
@@ -354,7 +358,7 @@ def f_submerged():
     xw = X(0.275)
     b += [arrow(xw, (top_ + bot_) / 2 + 8, xw, top_ - 40, GREEN, 2.6), text(xw + 8, top_ - 26, "F_w", "start", 15, GREEN, True)]
     b += [text(X(0.5) + 10, Y(0.5) + 4, "woda", "start", 12), text(X(0.3) + 40, Y(0.2) + 4, "V = 1 dm³", "start", 12)]
-    return svg(330, 310, "".join(b))
+    return svg(330, 310, "".join(b)).replace("<svg ", '<svg data-dual-style="quanta" ', 1)
 
 
 def barometer(cx, base, scale, h_label, top_label, atm_label, hide_scale=False):
@@ -362,12 +366,15 @@ def barometer(cx, base, scale, h_label, top_label, atm_label, hide_scale=False):
     surf = base
     h = 1.0 * scale
     top = surf - 1.2 * scale
-    b = [f'<rect x="{cx - 90}" y="{surf}" width="180" height="50" fill="{WATER}"/>',
+    b = [f'<rect class="q-fill" x="{cx - 90}" y="{surf}" width="180" height="50" fill="{WATER}"/>',
          f'<path d="M{cx - 90} {surf - 20}V{surf + 50}H{cx + 90}V{surf - 20}" fill="none" stroke="{INK}" stroke-width="2.2"/>',
-         f'<rect x="{cx - tube_w / 2}" y="{surf - h:.1f}" width="{tube_w}" height="{h + 30:.1f}" fill="{WATER}"/>',
+         f'<rect class="q-fill" x="{cx - tube_w / 2}" y="{surf - h:.1f}" width="{tube_w}" height="{h + 30:.1f}" fill="{WATER}"/>',
          f'<path d="M{cx - tube_w / 2} {surf + 30}V{top:.1f}H{cx + tube_w / 2}V{surf + 30}" fill="none" stroke="{INK}" stroke-width="1.8"/>',
-         line(cx - 130, surf, cx + 130, surf, INK, 1, dash="5 4"), line(cx - tube_w / 2, surf - h, cx + tube_w / 2, surf - h, "#1B4D6E", 1.6),
-         dot(cx, surf, 3.5, ACC), dot(cx + 55, surf, 3.5, ACC), bar(cx - 40, surf, cx - 40, surf - h, h_label, INK, -1),
+         line(cx - 130, surf, cx + 130, surf, INK, 1, dash="5 4"),
+         f'<line class="q-construct" x1="{cx - tube_w / 2}" y1="{surf - h:.1f}" x2="{cx + tube_w / 2}" y2="{surf - h:.1f}" stroke="{ACC}" stroke-width="1.8"/>',
+         f'<circle class="q-solid" cx="{cx}" cy="{surf}" r="3.5" fill="{ACC}"/>',
+         f'<circle class="q-solid" cx="{cx + 55}" cy="{surf}" r="3.5" fill="{ACC}"/>',
+         bar(cx - 40, surf, cx - 40, surf - h, h_label, INK, -1),
          text(cx + 14, (top + surf - h) / 2 + 5, top_label, "start", 12, ACC), text(cx + 40, surf - 28, atm_label, "start", 12, ACC),
          text(cx + 134, surf + 4, "y = 0", "start", 12)]
     del hide_scale
@@ -375,7 +382,7 @@ def barometer(cx, base, scale, h_label, top_label, atm_label, hide_scale=False):
 
 
 def f_barometer():
-    return svg(420, 330, barometer(180, 260, 190, "h = 1 m", "p_pary", "p_at"))
+    return svg(420, 330, barometer(180, 260, 190, "h = 1 m", "p_pary", "p_at")).replace("<svg ", '<svg data-dual-style="quanta" ', 1)
 
 
 # ---------- Wiązki fizLOGOS ----------

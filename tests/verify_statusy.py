@@ -36,6 +36,7 @@ with sync_playwright() as pw:
         box = b.bounding_box(); assert box["x"] >= 0 and box["x"] + box["width"] <= 391, box
     mobile.locator("[data-open-sections]").click()
     assert mobile.locator("#toc").evaluate("e=>e.classList.contains('open')")
+    mobile.locator("#toc .toc-sections button").first.wait_for(state="visible", timeout=5000)
     assert mobile.locator("#toc .toc-sections button").first.is_visible()
     mobile.locator("#toc .toc-sections [data-section-go='Drgania']").click()
     assert mobile.locator("#section-title").inner_text() == "Drgania"

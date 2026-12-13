@@ -25,16 +25,24 @@ def meter(x, y, symbol):
 def connections():
     return svg(494, 237, "".join([
         text(247, 25, "Połączenie szeregowe", weight="bold"),
-        line(60, 67, 434, 67), resistor(174, 67, "R_1"), resistor(320, 67, "R_2"),
+        line(60, 67, 434, 67),
+        f'<rect class="q-fill" x="148" y="58" width="52" height="18" fill="{FILL}" stroke="{INK}" stroke-width="1.5"/>',
+        text(174, 48, "R_1"),
+        f'<rect class="q-fill" x="294" y="58" width="52" height="18" fill="{FILL}" stroke="{INK}" stroke-width="1.5"/>',
+        text(320, 48, "R_2"),
         dot(60, 67), dot(434, 67), text(43, 73, "A"), text(451, 73, "B"),
         text(247, 115, "Połączenie równoległe", weight="bold"),
-        line(112, 150, 382, 150), line(112, 212, 382, 212),
+        f'<line class="q-construct" x1="112" y1="150" x2="382" y2="150" stroke="{ACC}" stroke-width="1.8"/>',
+        f'<line class="q-accent" x1="112" y1="212" x2="382" y2="212" stroke="{HEAT}" stroke-width="1.8"/>',
         line(112, 150, 112, 212), line(382, 150, 382, 212),
         line(60, 181, 112, 181), line(382, 181, 434, 181),
-        resistor(247, 150, "R_1"), resistor(247, 212, "R_2"),
+        f'<rect class="q-fill" x="221" y="141" width="52" height="18" fill="{FILL}" stroke="{ACC}" stroke-width="1.5"/>',
+        text(247, 131, "R_1"),
+        f'<rect class="q-fill" x="221" y="203" width="52" height="18" fill="{FILL}" stroke="{HEAT}" stroke-width="1.5"/>',
+        text(247, 193, "R_2"),
         dot(60, 181), dot(112, 181), dot(382, 181), dot(434, 181),
         text(43, 187, "A"), text(451, 187, "B"),
-    ]))
+    ])).replace("<svg ", '<svg data-dual-style="quanta" ', 1)
 
 
 def bridge_dividers():
@@ -63,12 +71,15 @@ def source_plot():
     axes = Axes(51, 212, 378, 163, (0, 4), (0, 10))
     body = [
         axes.draw(range(5), range(0, 11, 2), "I [A]", "U [V]"),
-        line(*axes.p(0, 10), *axes.p(4, 0), ACC, 2.8),
+        f'<line class="q-construct" x1="{axes.p(0, 10)[0]:.1f}" y1="{axes.p(0, 10)[1]:.1f}" x2="{axes.p(4, 0)[0]:.1f}" y2="{axes.p(4, 0)[1]:.1f}" stroke="{ACC}" stroke-width="2.8"/>',
     ]
     for label, current, voltage in [("P", 0.8, 8), ("Q", 2.4, 4)]:
         x, y = axes.p(current, voltage)
-        body.extend([dot(x, y, ACC), text(x + 8, y - 8, label, "start", c=ACC)])
-    return svg(466, 248, "".join(body))
+        body.extend([
+            f'<circle class="q-solid" cx="{x:.1f}" cy="{y:.1f}" r="4.2" fill="{HEAT}"/>',
+            f'<text class="q-accent-text" x="{x + 8:.1f}" y="{y - 8:.1f}" text-anchor="start" font-size="14" fill="{HEAT}" font-weight="bold">{label}</text>',
+        ])
+    return svg(466, 248, "".join(body)).replace("<svg ", '<svg data-dual-style="quanta" ', 1)
 
 
 def instruments():
@@ -99,19 +110,24 @@ def instruments():
 
 def diode():
     body = []
-    for y, title, left, right in [
-        (82, "Polaryzacja w kierunku przewodzenia", "+", "−"),
-        (201, "Polaryzacja w kierunku zaporowym", "−", "+"),
+    for y, title, left, right, cls_line in [
+        (82, "Polaryzacja w kierunku przewodzenia", "+", "−", "q-construct"),
+        (201, "Polaryzacja w kierunku zaporowym", "−", "+", "q-accent"),
     ]:
         body.extend([
             text(247, y - 52, title, weight="bold"), line(99, y, 395, y),
-            f'<path d="M225 {y-16} L257 {y} L225 {y+16} Z" fill="{PAPER}" stroke="{INK}" stroke-width="1.6"/>',
-            line(257, y - 16, 257, y + 16, INK, 2),
-            dot(99, y), dot(395, y), text(75, y + 7, left, size=20), text(419, y + 7, right, size=20),
+            f'<path class="q-fill" d="M225 {y-16} L257 {y} L225 {y+16} Z" fill="{FILL}" stroke="{INK}" stroke-width="1.6"/>',
+            line(257, y - 16, 257, y + 16, INK, 2.2),
+            dot(99, y), dot(395, y),
+            f'<text class="{cls_line}-text" x="75" y="{y + 7}" text-anchor="middle" font-size="20" fill="{HEAT if left == "+" else ACC}" font-weight="bold">{left}</text>',
+            f'<text class="{cls_line}-text" x="419" y="{y + 7}" text-anchor="middle" font-size="20" fill="{HEAT if right == "+" else ACC}" font-weight="bold">{right}</text>',
             text(99, y + 28, "anoda"), text(395, y + 28, "katoda"),
         ])
-    body.extend([line(182, 59, 312, 59, ACC, 1.8, arrow=True), text(247, 50, "I", c=ACC)])
-    return svg(494, 247, "".join(body))
+    body.extend([
+        f'<line class="q-construct" x1="182" y1="59" x2="312" y2="59" stroke="{ACC}" stroke-width="2.0" marker-end="url(#ar)"/>',
+        f'<text class="q-construct-text" x="247" y="50" text-anchor="middle" font-size="14" fill="{ACC}" font-style="italic" font-weight="bold">I</text>',
+    ])
+    return svg(494, 247, "".join(body)).replace("<svg ", '<svg data-dual-style="quanta" ', 1)
 
 
 def rectification():
@@ -129,8 +145,9 @@ def rectification():
             curve.append(axes.p(i / 4, abs(wave) if is_output else wave))
         points = " ".join(f"{x:.1f},{y:.1f}" for x, y in curve)
         color = GREEN if is_output else ACC
-        body.append(f'<polyline points="{points}" fill="none" stroke="{color}" stroke-width="2.8"/>')
-    return svg(465, 372, "".join(body))
+        cls = "q-accent" if is_output else "q-construct"
+        body.append(f'<polyline class="{cls}" points="{points}" fill="none" stroke="{color}" stroke-width="2.8"/>')
+    return svg(465, 372, "".join(body)).replace("<svg ", '<svg data-dual-style="quanta" ', 1)
 
 
 if __name__ == "__main__":

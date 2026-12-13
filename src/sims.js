@@ -699,7 +699,9 @@ function mountProjectileSim(root) {
       ctx.textAlign = "center";
       [0, 15, 30, 45].forEach(xx => ctx.fillText(String(xx), X(xx), y0 + ph + 16));
       ctx.fillStyle = p.ink; ctx.font = "italic 13px Georgia,serif";
-      ctx.fillText("y, m", 22, y0 + 10); ctx.fillText("x, m", x0 + pw - 2, y0 + ph + 16);
+      ctx.fillText("y, m", 22, y0 + 10);
+      ctx.textAlign = "right";
+      ctx.fillText("x, m", x0 + pw, y0 + ph - 7);
     }
 
     // vy(t) graph
@@ -735,7 +737,8 @@ function mountProjectileSim(root) {
       [0, 1, 2, 3, 4].forEach(tt => ctx.fillText(String(tt), X(tt), y0 + ph + 16));
       ctx.fillStyle = p.ink; ctx.font = "italic 13px Georgia,serif";
       ctx.fillText("vᵧ", 18, y0 + 10);
-      ctx.fillText("t, s", x0 + pw - 2, y0 + ph + 16);
+      ctx.textAlign = "right";
+      ctx.fillText("t, s", x0 + pw, Y(0) - 7);
     }
   }
 
