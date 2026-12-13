@@ -578,7 +578,7 @@ function renderPanel(side){
       ${coach?probesMarkup(coach,ans):""}
       ${reasonMarkup(coach,ans,task,side)}
       ${state.exam?'':`<details class="solution"><summary>Rozwiązanie${task.checks?.length?" i kryteria metody":""}</summary>
-       <p>${rich(solution)}</p>${task.zbior?figList(task.keyFigs):""}${task.checks?.length?`<p><strong>Samoocena toku rozumowania</strong></p>${task.checks.map((line,i)=>`<label><input type="checkbox" data-method="${i}" ${ans.method[i]?"checked":""}>${rich(line)}</label>`).join("")}`:""}
+       <p>${rich(solution)}</p>${task.zbior?figList(task.keyFigs):""}${task.uwaga?`<p class="uwaga-fiz"><strong>Uwaga fizLOGOS.</strong> ${rich(task.uwaga)}</p>`:""}${task.checks?.length?`<p><strong>Samoocena toku rozumowania</strong></p>${task.checks.map((line,i)=>`<label><input type="checkbox" data-method="${i}" ${ans.method[i]?"checked":""}>${rich(line)}</label>`).join("")}`:""}
        <p class="task-standard">${rich(task.note||(!task.correct?"Sprawdzanie automatyczne dotyczy wpisanych wyników. Ocenę metody porównaj z kryteriami.":""))}</p></details>`}
       ${coach?`<div class="skill-note"><strong>Ćwiczysz tę umiejętność</strong><p>${rich(coach.skill)}</p>
         <small>${b.req||"Podstawa programowa 2024"} · ${rich(task.pp)}</small>

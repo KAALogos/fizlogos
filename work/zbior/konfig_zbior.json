@@ -36,6 +36,16 @@
     "z174_1.png",
     "z124_1_2.png"
   ],
+  "uwagi_fizlogos": {
+    "z63.4": "W rozwiązaniu CKE do wzoru podstawiono 0,32 A, choć w treści podano I = 0,34 A; wynik 281 odpowiada wartości 0,34 A.",
+    "z120.2": "Odpowiedź D wynika z odczytu wykresu. Obliczenie z równania siatki daje ok. 740 nm – takiej wartości nie ma wśród wariantów.",
+    "z124.2": "Na osi R wykresu w źródle wpisano jednostkę cm; wartości na osi są w metrach, co potwierdza rozwiązanie.",
+    "z131.5": "W rozwiązaniu CKE w mianowniku zapisano 1,14 zamiast 1,41; wynik 0,71% odpowiada wartości 1,41.",
+    "z132.3": "W rozwiązaniu CKE ułamek wydrukowano odwrotnie; poprawna postać to y = fx/(x − f). Wynik 30 cm jest prawidłowy.",
+    "z133.3": "W podstawieniu CKE w mianowniku zapisano 4·42 zamiast 4·98,5; wynik f_{1} = 20,15 cm odpowiada poprawnemu mianownikowi.",
+    "z194.1": "W rachunku pośrednim CKE dla 12 mln lat świetlnych brakuje czynnika 10^{6}; wynik końcowy jest poprawny.",
+    "z67.1": "Klucz CKE (3B – ładunek taki sam) jest błędny. Wiadro było obojętne, jest izolowane, a kulka go nie dotyka, więc całkowity ładunek wiadra pozostaje równy zeru. Ładunek równy ładunkowi kulki pojawia się tylko na zewnętrznej powierzchni wiadra, a na wewnętrznej – ładunek przeciwnego znaku. Poprawna para to 1B."
+  },
   "dzialy": {
     "prad": {
       "plik": "src/tasks_pr_zbior.js",

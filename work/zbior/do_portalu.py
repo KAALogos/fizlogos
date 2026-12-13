@@ -14,6 +14,7 @@ SEKCJE = {"metody": "Metody i pomiary", "mechanika": "Mechanika", "bryla": "Bry�
           "atomowa": "Fizyka atomowa", "jadrowa": "Fizyka jądrowa"}
 ROLE_PRZED, ROLE_PO, ROLE_KLUCZ = ("wstęp",), ("polecenie", "warianty"), ("odpowiedź", "rozwiązanie", "wskazówki i rozwiązania zadań")
 assets = ROOT / "src/assets"
+UWAGI = {}  # id -> widoczna „Uwaga fizLOGOS” przy błędzie w kluczu CKE (z konfiguracji)
 POMIN = set()  # wycinki zbędne: tabela lub wzór przepisane w tekście (z konfiguracji)
 NAGLOWKI_TABEL = {}  # id -> nagłówki kolumn tabeli wariantów (z konfiguracji)
 
@@ -93,12 +94,16 @@ def task(r, ext, katalog):
          "keyFigs": figs(ext, katalog, ROLE_KLUCZ, allowed),
          "prompt": flat(r["polecenie"]), "promptBlocks": blocks(r["polecenie"]),
          "hint": clean(r["wskazowka"]), "pp": r["wymagania"], "max": 1, "noPoints": True, "zbior": True}
+    if r["id"] in UWAGI:
+        t["uwaga"] = UWAGI[r["id"]]
     rozw, odp = flat(r["rozwiazanie"]), flat(r["odpowiedz"])
     t["key"] = (f"Odpowiedź CKE: {odp}" if odp else "") + (f" Rozwiązanie: {rozw}" if rozw else "")
     typ = r["typ"]
     if typ == "P-F" and r["poprawna"] and len(r["poprawna"]) == len(r["warianty"]):
         t.update(options=[clean(x[1]) for x in r["warianty"]], correct=r["poprawna"], explanations=[""] * len(r["poprawna"]))
         return t
+    if typ in ("zamknięte", "P-F") and not r["poprawna"] and r["warianty"]:
+        t["promptBlocks"].append({"t": "table", "rows": [[l, clean(x)] for l, x in r["warianty"]]})
     if typ == "zamknięte" and r["poprawna"]:
         if any("|" in x for _, x in r["warianty"]):  # warianty-wiersze tabeli: tabela pod poleceniem, w przyciskach skrót
             naglowek = NAGLOWKI_TABEL.get(r["id"], [])
@@ -140,6 +145,7 @@ def main(konfig_path):
     K = json.loads(Path(konfig_path).read_text("utf8"))
     NAGLOWKI_TABEL.update(K.get("naglowki_tabel", {}))
     POMIN.update(K.get("pomin_rysunki", []))
+    UWAGI.update(K.get("uwagi_fizlogos", {}))
     rekordy = []  # (rekord GPT, rekord ekstrakcji, katalog ekstrakcji)
     for p in K["pakiety"]:
         katalog = ROOT / p["ekstrakcja"]

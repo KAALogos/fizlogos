@@ -1731,6 +1731,7 @@ body[data-mode="exam"] .exam-banner {
   color: var(--accent);
 }
 .solution p { margin-block: 8px; }
+.solution .uwaga-fiz { border-left: 3px solid var(--accent-heat); background: var(--accent-heat-soft); padding: 8px 12px; }
 .solution label {
   display: flex;
   gap: 8px;
