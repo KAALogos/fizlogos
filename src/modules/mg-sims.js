@@ -20,7 +20,7 @@ const sel = (id, label, options) => `<label class="mg-field">
   <select data-in="${id}">${options.map(([value, name]) =>
     `<option value="${value}">${name}</option>`).join('')}</select>
 </label>`;
-const buttons=`<div class="mg-buttons"><button type="button" data-action="play">Odtwórz</button><button type="button" data-action="reset">Od początku</button></div>`;
+const buttons=`<div class="mg-buttons"><div class="sim-mode-switch" role="group" aria-label="Tryb wizualizacji"><button type="button" data-view="anim" aria-pressed="true">Animacja</button><button type="button" data-view="static" aria-pressed="false">Statyczna</button></div><button type="button" data-action="play">Odtwórz</button><button type="button" data-action="reset">Od początku</button></div>`;
 const visual = '<div class="mg-visual" data-el="visual" tabindex="0" role="group" aria-label="Wizualizacja z przewijaniem poziomym"></div>';
 const svg=(body,desc,w=600,h=330)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${desc}"><rect width="${w}" height="${h}" rx="4" fill="${c.paper}"/>${body}</svg>`;
 const text=(x,y,s,color=c.ink,anchor='start',size=14)=>`<text x="${x}" y="${y}" fill="${color}" text-anchor="${anchor}" font-size="${size}" font-family="Arial,sans-serif">${s}</text>`;
@@ -50,11 +50,19 @@ function common(root, html, { draw, step, reset, change }) {
   const get = id => find(`[data-in="${id}"]`);
   const val = id => Number(get(id).value);
   const play = find('[data-action="play"]');
+  const viewBtns = [...panel.querySelectorAll('[data-view]')];
+  let viewMode = 'anim';
   let raf = 0;
   let running = false;
   let last = null;
   let stopped = false;
   const api = { find, get, val, output };
+
+  function syncViewMode(nextMode) {
+    viewMode = nextMode;
+    viewBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === viewMode)));
+    play.disabled = viewMode === 'static';
+  }
 
   function output(id, value) {
     find(`[data-out="${id}"]`).textContent = value;
@@ -82,7 +90,18 @@ function common(root, html, { draw, step, reset, change }) {
     else pause();
   }
 
+  viewBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.view;
+      if (next === viewMode) return;
+      if (next === 'static') pause();
+      syncViewMode(next);
+      redraw();
+    });
+  });
+
   play.addEventListener('click', () => {
+    if (viewMode === 'static') return;
     if (running) {
       pause();
       return;
@@ -94,6 +113,7 @@ function common(root, html, { draw, step, reset, change }) {
   });
   find('[data-action="reset"]').addEventListener('click', () => {
     pause();
+    syncViewMode('anim');
     reset(api);
     redraw();
   });

@@ -300,29 +300,42 @@ def f_u_tube():
     lx0, lx1, rx0, rx1 = 80, 80 + 0.1 * s, 260, 260 + 0.2 * s
     inner = y0 - 0.08 * s
     path = (f"M{lx0} {top}V{y0}H{rx1}V{top}M{rx0} {top}V{inner}H{lx1}V{top}")
-    b = [f'<path d="M{lx0} {surf}V{y0}H{rx1}V{surf}H{rx0}V{inner}H{lx1}V{surf}Z" fill="{WATER}"/>',
-         f'<path d="{path}" fill="none" stroke="{INK}" stroke-width="2.2"/>',
-         line(lx0, surf, lx1, surf, "#1B4D6E", 1.6), line(rx0, surf, rx1, surf, "#1B4D6E", 1.6)]
+    b = [f'<path class="q-fill" d="M{lx0} {surf}V{y0}H{rx1}V{surf}H{rx0}V{inner}H{lx1}V{surf}Z" fill="{WATER}"/>',
+         f'<path d="{path}" fill="none" stroke="{INK}" stroke-width="2.2" stroke-linejoin="round"/>',
+         f'<line class="q-construct" x1="{lx0}" y1="{surf}" x2="{lx1}" y2="{surf}" stroke="{ACC}" stroke-width="1.8"/>',
+         f'<line class="q-construct" x1="{rx0}" y1="{surf}" x2="{rx1}" y2="{surf}" stroke="{ACC}" stroke-width="1.8"/>']
     yA = y0 - 0.2 * s
     A, B = ((lx0 + lx1) / 2, yA), ((rx0 + rx1) / 2, yA)
-    b += [line(lx0 - 20, yA, rx1 + 20, yA, ACC, 1.2, dash="6 4"), dot(*A, 4.5, ACC), dot(*B, 4.5, ACC),
-          text(A[0] + 10, A[1] - 8, "A", "start", 15, ACC, weight="bold"), text(B[0] + 10, B[1] - 8, "B", "start", 15, ACC, weight="bold"),
-          bar(rx1 + 30, surf, rx1 + 30, yA, "h = 0,3 m", INK), text(lx0 + 20, surf - 14, "p_0", size=14, italic=True),
-          text((rx0 + rx1) / 2, surf - 14, "p_0", size=14, italic=True), text(lx1 + 8, top + 14, "0,1 m", "start", 11),
+    b += [f'<line class="q-construct" x1="{lx0 - 20}" y1="{yA}" x2="{rx1 + 20}" y2="{yA}" stroke="{ACC}" stroke-width="1.3" stroke-dasharray="6 4"/>',
+          f'<circle class="q-solid" cx="{A[0]:.1f}" cy="{A[1]:.1f}" r="4.5" fill="{ACC}"/>',
+          f'<circle class="q-solid" cx="{B[0]:.1f}" cy="{B[1]:.1f}" r="4.5" fill="{ACC}"/>',
+          f'<text class="q-construct-text" x="{A[0] + 10:.1f}" y="{A[1] - 8:.1f}" text-anchor="start" font-size="15" fill="{ACC}" font-weight="bold">A</text>',
+          f'<text class="q-construct-text" x="{B[0] + 10:.1f}" y="{B[1] - 8:.1f}" text-anchor="start" font-size="15" fill="{ACC}" font-weight="bold">B</text>',
+          bar(rx1 + 30, surf, rx1 + 30, yA, "h = 0,3 m", INK),
+          text(lx0 + 20, surf - 14, "p_0", size=14, italic=True),
+          text((rx0 + rx1) / 2, surf - 14, "p_0", size=14, italic=True),
+          text(lx1 + 8, top + 14, "0,1 m", "start", 11),
           text(rx1 + 8, top + 14, "0,2 m", "start", 11)]
-    return svg(480, 330, "".join(b))
+    return svg(480, 330, "".join(b)).replace("<svg ", '<svg data-dual-style="quanta" ', 1)
 
 
 def f_press():
-    b = [f'<path d="M60 70V230H400V70M100 70V190H330V70" fill="none" stroke="{INK}" stroke-width="2.2"/>',
-         f'<path d="M62 120V228H398V120H332V192H98V120Z" fill="{WATER}"/>',
-         rect(62, 108, 36, 12, "url(#hatch)", INK, 1.4), rect(332, 108, 66, 12, "url(#hatch)", INK, 1.4),
-         rect(62, 160, 36, 10, "none", INK, 1, dash="4 3"), rect(332, 98, 66, 10, "none", INK, 1, dash="4 3")]
-    b += [arrow(80, 50, 80, 104, ACC), text(90, 56, "F_1", "start", 15, ACC, True), arrow(365, 96, 365, 30, GREEN),
-          text(375, 40, "F_2", "start", 15, GREEN, True)]
+    b = [f'<path class="q-fill" d="M62 120V228H398V120H332V192H98V120Z" fill="{WATER}"/>',
+         f'<path d="M60 70V230H400V70M100 70V190H330V70" fill="none" stroke="{INK}" stroke-width="2.2" stroke-linejoin="round"/>',
+         # Tłoki z tłoczyskami i pozycje przemieszczenia
+         rect(77, 82, 6, 26, "#D5CFC4", INK, 1.2),
+         rect(361, 66, 8, 42, "#D5CFC4", INK, 1.2),
+         rect(62, 108, 36, 12, "url(#hatch)", INK, 1.4),
+         rect(332, 108, 66, 12, "url(#hatch)", INK, 1.4),
+         f'<rect class="q-ghost" x="62" y="160" width="36" height="10" fill="none" stroke="{INK}" stroke-width="1" stroke-dasharray="4 3"/>',
+         f'<rect class="q-ghost" x="332" y="98" width="66" height="10" fill="none" stroke="{INK}" stroke-width="1" stroke-dasharray="4 3"/>']
+    b += [f'<line class="q-construct" x1="80" y1="36" x2="80" y2="82" stroke="{ACC}" stroke-width="2.4" marker-end="url(#ar)"/>',
+          f'<text class="q-construct-text" x="92" y="48" text-anchor="start" font-size="15" fill="{ACC}" font-style="italic" font-weight="bold">F<tspan baseline-shift="sub" font-size="72%">1</tspan></text>',
+          arrow(365, 64, 365, 22, GREEN),
+          text(377, 36, "F_2", "start", 15, GREEN, True)]
     b += [text(80, 250, "S_1 = 4 cm²", size=12), text(365, 250, "S_2 = 20 cm²", size=12),
           bar(40, 114, 40, 165, "d_1 = 5 cm", INK, -1), bar(420, 114, 420, 103, "d_2 = 1 cm", INK, 1)]
-    return svg(560, 270, '<g transform="translate(50 0)">' + "".join(b) + "</g>")
+    return svg(560, 270, '<g transform="translate(50 0)">' + "".join(b) + "</g>").replace("<svg ", '<svg data-dual-style="quanta" ', 1)
 
 
 def f_submerged():

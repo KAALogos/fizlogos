@@ -40,15 +40,23 @@ def connections():
 def bridge_dividers():
     body = [
         line(71, 34, 400, 34), line(71, 235, 400, 235),
-        text(62, 40, "9 V", "end"), text(62, 241, "0 V", "end"),
-        line(144, 135, 344, 135), meter(244, 135, "V"),
-        text(128, 141, "M"), text(360, 141, "N"),
+        f'<text class="q-accent-text" x="62" y="40" text-anchor="end" font-size="15" fill="{HEAT}" font-weight="bold">9 V</text>',
+        f'<text class="q-construct-text" x="62" y="241" text-anchor="end" font-size="15" fill="{ACC}" font-weight="bold">0 V</text>',
+        f'<line class="q-construct" x1="144" y1="135" x2="344" y2="135" stroke="{ACC}" stroke-width="1.6"/>',
+        f'<circle class="q-star-fill" cx="244" cy="135" r="17" fill="{PAPER}" stroke="{ACC}" stroke-width="1.8"/>',
+        f'<text class="q-construct-text" x="244" y="141" text-anchor="middle" font-size="15" fill="{ACC}" font-weight="bold">V</text>',
+        text(128, 141, "M", weight="bold"), text(360, 141, "N", weight="bold"),
     ]
     for x, upper, lower in [(144, "10 Ω", "15 Ω"), (344, "14 Ω", "21 Ω")]:
-        body.extend([line(x, 34, x, 235), resistor(x, 77, upper, vertical=True),
-                     resistor(x, 191, lower, vertical=True),
-                     dot(x, 34), dot(x, 135), dot(x, 235)])
-    return svg(450, 259, "".join(body))
+        body.extend([
+            line(x, 34, x, 235),
+            f'<rect class="q-fill" x="{x - 9}" y="{77 - 22}" width="18" height="44" fill="{FILL}" stroke="{INK}" stroke-width="1.5"/>',
+            text(x + 17, 77 + 5, upper, "start"),
+            f'<rect class="q-fill" x="{x - 9}" y="{191 - 22}" width="18" height="44" fill="{FILL}" stroke="{INK}" stroke-width="1.5"/>',
+            text(x + 17, 191 + 5, lower, "start"),
+            dot(x, 34), dot(x, 135), dot(x, 235),
+        ])
+    return svg(450, 259, "".join(body)).replace("<svg ", '<svg data-dual-style="quanta" ', 1)
 
 
 def source_plot():

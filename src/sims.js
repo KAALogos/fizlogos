@@ -104,6 +104,35 @@ function drawGrid(ctx, x0, y0, w, h, cols, rows, p) {
 
 const fmtPl = (v, d = 1) => Number(v).toFixed(d).replace(".", ",");
 
+function attachViewModeSwitch(root, opts = {}) {
+  const head = root.querySelector(".sim-head");
+  const seg = head && head.querySelector(".sim-seg");
+  const actions = document.createElement("div");
+  actions.className = "sim-head-actions";
+  const sw = document.createElement("div");
+  sw.className = "sim-mode-switch";
+  sw.setAttribute("role", "group");
+  sw.setAttribute("aria-label", "Tryb wizualizacji");
+  sw.innerHTML = `<button type="button" data-view="anim" aria-pressed="true">Animacja</button><button type="button" data-view="static" aria-pressed="false">Statyczna</button>`;
+  if (head) {
+    if (seg) head.replaceChild(actions, seg);
+    else head.appendChild(actions);
+    actions.appendChild(sw);
+    if (seg) actions.appendChild(seg);
+  }
+  let viewMode = "anim";
+  const btns = [...sw.querySelectorAll("[data-view]")];
+  sw.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-view]");
+    if (!btn || btn.dataset.view === viewMode) return;
+    viewMode = btn.dataset.view;
+    btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === viewMode)));
+    if (opts.playBtn) opts.playBtn.disabled = viewMode === "static";
+    if (opts.onMode) opts.onMode(viewMode);
+  });
+  return { isStatic: () => viewMode === "static" };
+}
+
 /* =====================================================================
    1. TERMODYNAMIKA · TEMAT 1: Krzywa T(t) + Komora cząsteczek
    ===================================================================== */
@@ -280,28 +309,41 @@ function mountMeltingSim(root) {
     }
   }
 
-  function loop() {
-    clock += 1;
-    if (playing) {
-      t = t >= 340 ? 0 : t + 0.65;
-      slider.value = String(Math.round(t));
+  const view = attachViewModeSwitch(root, {
+    playBtn,
+    onMode: (modeName) => {
+      if (modeName === "static") { playing = false; playBtn.textContent = "Odtwórz"; }
+      else { playing = true; playBtn.textContent = "Pauza"; }
+      draw();
     }
-    draw();
+  });
+
+  function loop() {
+    if (!view.isStatic()) {
+      clock += 1;
+      if (playing) {
+        t = t >= 340 ? 0 : t + 0.65;
+        slider.value = String(Math.round(t));
+      }
+      draw();
+    }
     raf = requestAnimationFrame(loop);
   }
 
-  slider.addEventListener("input", () => { playing = false; playBtn.textContent = "Odtwórz"; t = Number(slider.value); });
-  playBtn.addEventListener("click", () => { playing = !playing; playBtn.textContent = playing ? "Pauza" : "Odtwórz"; });
+  slider.addEventListener("input", () => { playing = false; playBtn.textContent = "Odtwórz"; t = Number(slider.value); draw(); });
+  playBtn.addEventListener("click", () => { playing = !playing; playBtn.textContent = playing ? "Pauza" : "Odtwórz"; draw(); });
   stBtns.forEach(b => b.addEventListener("click", () => {
     playing = false; playBtn.textContent = "Odtwórz";
     t = b.dataset.st === "AB" ? 30 : b.dataset.st === "BC" ? 160 : 300;
     slider.value = String(t);
+    draw();
   }));
   plotC.addEventListener("click", e => {
     const r = plotC.getBoundingClientRect(), pw = r.width - 58;
     const x = e.clientX - r.left - 44;
     t = Math.max(0, Math.min(340, Math.round((x / pw) * 360)));
     playing = false; playBtn.textContent = "Odtwórz"; slider.value = String(t);
+    draw();
   });
 
   draw();
@@ -496,26 +538,38 @@ function mountPistonSim(root) {
     }
   }
 
-  function loop() {
-    if (playing) {
-      if (mode === "isocomp") {
-        V = V <= 1.0 ? 4.0 : V - 0.015;
-      } else {
-        V = V >= 4.0 ? 1.0 : V + 0.015;
-      }
-      slider.value = V.toFixed(2);
+  const view = attachViewModeSwitch(root, {
+    playBtn,
+    onMode: (modeName) => {
+      if (modeName === "static") { playing = false; playBtn.textContent = "Odtwórz"; }
+      else { playing = true; playBtn.textContent = "Pauza"; }
+      draw();
     }
-    draw();
+  });
+
+  function loop() {
+    if (!view.isStatic()) {
+      if (playing) {
+        if (mode === "isocomp") {
+          V = V <= 1.0 ? 4.0 : V - 0.015;
+        } else {
+          V = V >= 4.0 ? 1.0 : V + 0.015;
+        }
+        slider.value = V.toFixed(2);
+      }
+      draw();
+    }
     raf = requestAnimationFrame(loop);
   }
 
-  slider.addEventListener("input", () => { playing = false; playBtn.textContent = "Odtwórz"; V = Number(slider.value); });
-  playBtn.addEventListener("click", () => { playing = !playing; playBtn.textContent = playing ? "Pauza" : "Odtwórz"; });
+  slider.addEventListener("input", () => { playing = false; playBtn.textContent = "Odtwórz"; V = Number(slider.value); draw(); });
+  playBtn.addEventListener("click", () => { playing = !playing; playBtn.textContent = playing ? "Pauza" : "Odtwórz"; draw(); });
   modeBtns.forEach(b => b.addEventListener("click", () => {
     mode = b.dataset.pm;
     playing = false; playBtn.textContent = "Odtwórz";
     V = mode === "isocomp" ? 3.2 : 2.0;
     slider.value = String(V);
+    draw();
   }));
 
   draw();
@@ -685,19 +739,30 @@ function mountProjectileSim(root) {
     }
   }
 
-  function loop() {
-    if (playing) {
-      frac = frac >= 1 ? 0 : frac + 0.0045;
-      slider.value = String(Math.round(frac * 100));
+  const view = attachViewModeSwitch(root, {
+    playBtn,
+    onMode: (modeName) => {
+      if (modeName === "static") { playing = false; playBtn.textContent = "Odtwórz"; }
+      else { playing = true; playBtn.textContent = "Pauza"; }
+      draw();
     }
-    draw();
+  });
+
+  function loop() {
+    if (!view.isStatic()) {
+      if (playing) {
+        frac = frac >= 1 ? 0 : frac + 0.0045;
+        slider.value = String(Math.round(frac * 100));
+      }
+      draw();
+    }
     raf = requestAnimationFrame(loop);
   }
 
-  slider.addEventListener("input", () => { playing = false; playBtn.textContent = "Odtwórz"; frac = Number(slider.value) / 100; });
-  angSlider.addEventListener("input", () => { alpha = Number(angSlider.value); });
-  playBtn.addEventListener("click", () => { playing = !playing; playBtn.textContent = playing ? "Pauza" : "Odtwórz"; });
-  angBtns.forEach(b => b.addEventListener("click", () => { alpha = Number(b.dataset.ang); angSlider.value = String(alpha); }));
+  slider.addEventListener("input", () => { playing = false; playBtn.textContent = "Odtwórz"; frac = Number(slider.value) / 100; draw(); });
+  angSlider.addEventListener("input", () => { alpha = Number(angSlider.value); draw(); });
+  playBtn.addEventListener("click", () => { playing = !playing; playBtn.textContent = playing ? "Pauza" : "Odtwórz"; draw(); });
+  angBtns.forEach(b => b.addEventListener("click", () => { alpha = Number(b.dataset.ang); angSlider.value = String(alpha); draw(); }));
 
   draw();
   raf = requestAnimationFrame(loop);
@@ -829,18 +894,29 @@ function mountRollingSim(root) {
     });
   }
 
-  function loop() {
-    if (playing) {
-      phiDeg = phiDeg >= 450 ? 0 : phiDeg + 1.4;
-      slider.value = String(Math.round(phiDeg));
+  const view = attachViewModeSwitch(root, {
+    playBtn,
+    onMode: (modeName) => {
+      if (modeName === "static") { playing = false; playBtn.textContent = "Odtwórz"; }
+      else { playing = true; playBtn.textContent = "Pauza"; }
+      draw();
     }
-    draw();
+  });
+
+  function loop() {
+    if (!view.isStatic()) {
+      if (playing) {
+        phiDeg = phiDeg >= 450 ? 0 : phiDeg + 1.4;
+        slider.value = String(Math.round(phiDeg));
+      }
+      draw();
+    }
     raf = requestAnimationFrame(loop);
   }
 
-  slider.addEventListener("input", () => { playing = false; playBtn.textContent = "Odtwórz"; phiDeg = Number(slider.value); });
-  playBtn.addEventListener("click", () => { playing = !playing; playBtn.textContent = playing ? "Pauza" : "Odtwórz"; });
-  vmBtns.forEach(b => b.addEventListener("click", () => { vmode = b.dataset.vm; }));
+  slider.addEventListener("input", () => { playing = false; playBtn.textContent = "Odtwórz"; phiDeg = Number(slider.value); draw(); });
+  playBtn.addEventListener("click", () => { playing = !playing; playBtn.textContent = playing ? "Pauza" : "Odtwórz"; draw(); });
+  vmBtns.forEach(b => b.addEventListener("click", () => { vmode = b.dataset.vm; draw(); }));
 
   draw();
   raf = requestAnimationFrame(loop);
@@ -1003,15 +1079,26 @@ function mountKeplerSim(root) {
     }
   }
 
+  const view = attachViewModeSwitch(root, {
+    playBtn,
+    onMode: (modeName) => {
+      if (modeName === "static") { playing = false; playBtn.textContent = "Odtwórz"; }
+      else { playing = true; playBtn.textContent = "Pauza"; }
+      draw();
+    }
+  });
+
   function loop() {
-    if (playing) M = (M + 0.018) % (Math.PI * 2);
-    draw();
+    if (!view.isStatic()) {
+      if (playing) M = (M + 0.018) % (Math.PI * 2);
+      draw();
+    }
     raf = requestAnimationFrame(loop);
   }
 
-  slider.addEventListener("input", () => { e = Number(slider.value); });
-  playBtn.addEventListener("click", () => { playing = !playing; playBtn.textContent = playing ? "Pauza" : "Odtwórz"; });
-  eccBtns.forEach(b => b.addEventListener("click", () => { e = Number(b.dataset.ecc); slider.value = String(e); }));
+  slider.addEventListener("input", () => { e = Number(slider.value); draw(); });
+  playBtn.addEventListener("click", () => { playing = !playing; playBtn.textContent = playing ? "Pauza" : "Odtwórz"; draw(); });
+  eccBtns.forEach(b => b.addEventListener("click", () => { e = Number(b.dataset.ecc); slider.value = String(e); draw(); }));
 
   draw();
   raf = requestAnimationFrame(loop);
@@ -1183,15 +1270,24 @@ function mountEngineSim(root) {
     }
   }
 
+  const view = attachViewModeSwitch(root, {
+    onMode: (modeName) => {
+      if (modeName === "static") phase = 0.35;
+      draw();
+    }
+  });
+
   function loop() {
-    phase = (phase + 0.012) % 1;
-    draw();
+    if (!view.isStatic()) {
+      phase = (phase + 0.012) % 1;
+      draw();
+    }
     raf = requestAnimationFrame(loop);
   }
 
-  thS.addEventListener("input", () => { Th = Number(thS.value); });
-  tcS.addEventListener("input", () => { Tc = Number(tcS.value); });
-  devBtns.forEach(b => b.addEventListener("click", () => { dev = b.dataset.dev; }));
+  thS.addEventListener("input", () => { Th = Number(thS.value); draw(); });
+  tcS.addEventListener("input", () => { Tc = Number(tcS.value); draw(); });
+  devBtns.forEach(b => b.addEventListener("click", () => { dev = b.dataset.dev; draw(); }));
 
   draw();
   raf = requestAnimationFrame(loop);
@@ -1297,17 +1393,28 @@ function mountCircleSim(root) {
     }
   }
 
-  function loop() {
-    if (playing) {
-      theta = (theta + v * 0.011) % (Math.PI * 2);
+  const view = attachViewModeSwitch(root, {
+    playBtn,
+    onMode: (modeName) => {
+      if (modeName === "static") { playing = false; playBtn.textContent = "Odtwórz"; }
+      else { playing = true; playBtn.textContent = "Pauza"; }
+      draw();
     }
-    draw();
+  });
+
+  function loop() {
+    if (!view.isStatic()) {
+      if (playing) {
+        theta = (theta + v * 0.011) % (Math.PI * 2);
+      }
+      draw();
+    }
     raf = requestAnimationFrame(loop);
   }
 
-  slider.addEventListener("input", () => { v = Number(slider.value); });
-  playBtn.addEventListener("click", () => { playing = !playing; playBtn.textContent = playing ? "Pauza" : "Odtwórz"; });
-  cmBtns.forEach(b => b.addEventListener("click", () => { mode = b.dataset.cm; }));
+  slider.addEventListener("input", () => { v = Number(slider.value); draw(); });
+  playBtn.addEventListener("click", () => { playing = !playing; playBtn.textContent = playing ? "Pauza" : "Odtwórz"; draw(); });
+  cmBtns.forEach(b => b.addEventListener("click", () => { mode = b.dataset.cm; draw(); }));
 
   draw();
   raf = requestAnimationFrame(loop);

@@ -64,7 +64,7 @@
 }
 
 .mg-field select,
-.mg-buttons button {
+.mg-buttons > button {
   background: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
@@ -75,17 +75,18 @@
 .mg-buttons {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   margin: 8px 0 14px;
 }
 
-.mg-buttons button {
+.mg-buttons > button {
   font: 600 15px var(--font-sans);
   min-height: 44px;
   cursor: pointer;
 }
 
-.mg-buttons button:first-child {
+.mg-buttons > button[data-action="play"] {
   background: #235C46;
   color: white;
   border-color: #235C46;
