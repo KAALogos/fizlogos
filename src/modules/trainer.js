@@ -598,13 +598,15 @@ var refreshTrainerBadge = (() => {
     const dlg = $("trainer");
     if (!dlg) return;
     const revCount = reviewKeys().length;
-    const bodyHtml = tr.tab === "review"
-      ? renderReviewQueue()
-      : tr.view === "active"
-        ? renderActiveExam()
-        : tr.view === "report"
-          ? renderReport()
-          : renderSetup();
+    const bodyHtml = tr.tab === "graph"
+      ? `<div id="graph-lab-root"></div>`
+      : tr.tab === "review"
+        ? renderReviewQueue()
+        : tr.view === "active"
+          ? renderActiveExam()
+          : tr.view === "report"
+            ? renderReport()
+            : renderSetup();
 
     dlg.innerHTML = `
       <header class="tr-head">
@@ -613,6 +615,7 @@ var refreshTrainerBadge = (() => {
           <div class="tr-tabs" role="tablist" aria-label="Tryby treningu">
             <button type="button" role="tab" data-tr-tab="exam" aria-selected="${tr.tab === "exam"}">Próbna matura</button>
             <button type="button" role="tab" data-tr-tab="review" aria-selected="${tr.tab === "review"}">Do poprawy <span class="tr-tab-count" ${revCount === 0 ? "hidden" : ""}>${revCount}</span></button>
+            <button type="button" role="tab" data-tr-tab="graph" aria-selected="${tr.tab === "graph"}">Wykresy CKE</button>
           </div>
         </div>
         <div class="tr-head-actions">
@@ -622,6 +625,9 @@ var refreshTrainerBadge = (() => {
       </header>
       <div class="tr-body">${bodyHtml}</div>
     `;
+    if (tr.tab === "graph" && typeof mountGraphLab === "function") {
+      mountGraphLab(dlg.querySelector("#graph-lab-root"));
+    }
     refreshBadge();
   }
 
@@ -688,6 +694,7 @@ var refreshTrainerBadge = (() => {
     });
 
     dlg.addEventListener("input", event => {
+      if (tr.tab === "graph") return;
       const node = event.target;
       if (tr.tab === "exam" && tr.view === "active" && tr.exam) {
         const ans = tr.exam.answers[tr.exam.index];
@@ -716,6 +723,7 @@ var refreshTrainerBadge = (() => {
     });
 
     dlg.addEventListener("change", event => {
+      if (tr.tab === "graph") return;
       const node = event.target;
       if (node.hasAttribute("data-tr-sec")) {
         const sec = node.dataset.trSec;
