@@ -2526,7 +2526,11 @@ const SIMS = {
   13: mountKeplerSim,
   [bundles.findIndex(({ code }) => code === "MG02")]: FizMG.mountLorentz,
   [bundles.findIndex(({ code }) => code === "MG03")]: FizMG.mountInduction,
+  [bundles.findIndex(({ code }) => code === "M4")]: FizCourseSims.mountCollisionSim,
+  [bundles.findIndex(({ code }) => code === "D2")]: FizCourseSims.mountOscillatorSim,
   [bundles.findIndex(({ code }) => code === "FO03")]: mountInterferenceSim,
+  [bundles.findIndex(({ code }) => code === "FO04")]: FizCourseSims.mountLensSim,
+  [bundles.findIndex(({ code }) => code === "FA02")]: FizCourseSims.mountPhotoelectricSim,
   [bundles.findIndex(({ code }) => code === "FJ01")]: mountLightClockSim,
   [bundles.findIndex(({ code }) => code === "FJ03")]: mountDecaySim
 };

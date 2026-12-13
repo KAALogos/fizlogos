@@ -220,6 +220,52 @@ with sync_playwright() as pw:
             assert lab.is_hidden()
             page.locator("#mode").click()
             assert lab.is_visible()
+        if code == "FO04":
+            lab = page.locator("#sim-lab")
+            assert lab.get_by_role("img", name="Interaktywna konstrukcja biegu promieni", exact=False).is_visible()
+            assert lab.locator('[data-result="y"]').inner_text() == "+36,0 cm"
+            assert lab.locator('[data-result="m"]').inner_text() == "−2,00"
+            lab.locator('[data-preset="virtual"]').click()
+            assert lab.locator('[data-result="y"]').inner_text() == "−12,0 cm"
+            assert lab.locator('[data-result="m"]').inner_text() == "+2,00"
+            lab.locator('[data-preset="focus"]').click()
+            assert lab.locator('[data-result="y"]').inner_text() == "∞"
+            lab.locator('[data-preset="div"]').click()
+            assert lab.locator('[data-result="y"]').inner_text() == "−7,2 cm"
+            assert lab.locator('[data-result="m"]').inner_text() == "+0,40"
+            lab.get_by_role("button", name="Statyczna").click()
+            assert lab.get_by_role("button", name="Statyczna").get_attribute("aria-pressed") == "true"
+            lab.get_by_role("button", name="Animacja").click()
+            lab.get_by_role("button", name="Od początku").click()
+            assert lab.locator('[data-result="y"]').inner_text() == "+36,0 cm"
+            page.locator("#mode").click()
+            assert lab.is_hidden()
+            page.locator("#mode").click()
+            assert lab.is_visible()
+        if code == "FA02":
+            lab = page.locator("#sim-lab")
+            assert lab.get_by_role("img", name="Symulacja fotokomórki", exact=False).is_visible()
+            assert lab.locator('[data-result="ek"]').inner_text() == "1,11 eV"
+            assert lab.locator('[data-result="emission"]').inner_text() == "60%"
+            lab.locator('[data-preset="below"]').click()
+            assert lab.locator('[data-result="ek"]').inner_text() == "0,00 eV"
+            assert lab.locator('[data-result="emission"]').inner_text() == "0% (brak emisji)"
+            lab.locator('[data-preset="bright"]').click()
+            assert lab.locator('[data-result="ek"]').inner_text() == "1,11 eV"
+            assert lab.locator('[data-result="emission"]').inner_text() == "100%"
+            lab.get_by_role("button", name="Cynk", exact=False).click()
+            assert lab.locator('[data-result="ek"]').inner_text() == "0,00 eV"
+            assert lab.locator('[data-result="emission"]').inner_text() == "0% (brak emisji)"
+            lab.get_by_role("button", name="Statyczna").click()
+            assert lab.get_by_role("button", name="Statyczna").get_attribute("aria-pressed") == "true"
+            lab.get_by_role("button", name="Animacja").click()
+            lab.get_by_role("button", name="Od początku").click()
+            assert lab.locator('[data-result="ek"]').inner_text() == "1,11 eV"
+            assert lab.locator('[data-result="emission"]').inner_text() == "60%"
+            page.locator("#mode").click()
+            assert lab.is_hidden()
+            page.locator("#mode").click()
+            assert lab.is_visible()
         if code == "FJ01":
             fig_wrap = intro.locator("figure.intro-figure").first
             assert fig_wrap.get_attribute("data-fig-style") == "quanta"

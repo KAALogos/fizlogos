@@ -25,7 +25,7 @@ def build(output):
         "__COACHING__": (SOURCE / "coaching.js").read_text("utf8"),
         "__INTROS__": (SOURCE / "intros.js").read_text("utf8"),
         "__SIMS__": "\n".join((SOURCE / name).read_text("utf8") for name in (
-            "modules/mg-physics.js", "modules/mg-sims.js", "sims.js",
+            "modules/mg-physics.js", "modules/mg-sims.js", "modules/course-sims.js", "sims.js",
         )),
         "__APP__": (SOURCE / "app.js").read_text("utf8"),
         "__IMAGES__": json.dumps(assets),
