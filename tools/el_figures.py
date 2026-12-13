@@ -72,6 +72,59 @@ def stand(x, ytop, ybot, w=10):
     return rect(x - w / 2, ytop, w, ybot - ytop, "#E9DFC9", MUTED, 1.2) + line(x - 26, ybot, x + 26, ybot, INK, 2.2)
 
 
+def dual(s):
+    return s.replace("<svg ", '<svg data-dual-style="quanta" ', 1)
+
+
+def with_hatches(s):
+    pat = (
+        '<pattern id="drg-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+        '<line x1="0" y1="0" x2="0" y2="7" stroke="#171614" stroke-width="1.1" stroke-opacity="0.32"/></pattern>'
+        '<pattern id="hatch-alt" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">'
+        '<line x1="0" y1="0" x2="0" y2="7" stroke="#171614" stroke-width="1.1" stroke-opacity="0.38"/></pattern>'
+    )
+    return s.replace("</defs>", pat + "</defs>", 1)
+
+
+def qarrow(x0, y0, x1, y1, c=ACC, w=2.4, dash="", cls="q-construct"):
+    return arrow(x0, y0, x1, y1, c, w, dash).replace("<line ", f'<line class="{cls}" ', 1)
+
+
+def qline(x1, y1, x2, y2, c=INK, w=1.6, arrow_end=False, dash="", cls="q-construct"):
+    return line(x1, y1, x2, y2, c, w, arrow_end, dash).replace("<line ", f'<line class="{cls}" ', 1)
+
+
+def qpoly(pts, c=INK, w=2.4, fill="none", dash="", cls="q-accent"):
+    return poly(pts, c, w, fill, dash).replace("<polyline ", f'<polyline class="{cls}" ', 1)
+
+
+def qpolygon(pts, fill, c="none", w=1.0, cls="q-drg-hatch"):
+    return f'<polygon class="{cls}" points="{" ".join("%.1f,%.1f" % p for p in pts)}" fill="{fill}" stroke="{c}" stroke-width="{w}"/>'
+
+
+def qtext(x, y, s, anchor="middle", size=15, c=INK, italic=False, weight="", cls="q-construct-text"):
+    return text(x, y, s, anchor, size, c, italic, weight).replace("<text ", f'<text class="{cls}" ', 1)
+
+
+def qdot(x, y, r=4.5, c=INK, cls="q-solid"):
+    return f'<circle class="{cls}" cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{c}"/>'
+
+
+def qsign(x, y, s, size=15):
+    return sign(x, y, s, size).replace("<text ", f'<text class="{"q-accent-text" if s == "+" else "q-construct-text"}" ', 1)
+
+
+def qcharge(x, y, s, r=13, size=17):
+    c, f = (RED, POS_FILL) if s == "+" else (ACC, NEG_FILL)
+    cls_t = "q-accent-text" if s == "+" else "q-construct-text"
+    return (circle(x, y, r, f, c, 1.8).replace("<circle ", '<circle class="q-badge" ', 1)
+            + qtext(x, y + size * 0.42, "+" if s == "+" else "−", size=size, c=c, weight="bold", cls=cls_t))
+
+
+def qstand(x, ytop, ybot, w=10):
+    return rect(x - w / 2, ytop, w, ybot - ytop, "#E9DFC9", MUTED, 1.2).replace("<rect ", '<rect class="q-fill" ', 1) + line(x - 26, ybot, x + 26, ybot, INK, 2.2)
+
+
 # ---------- Temat 1 ----------
 
 def f_zachowanie():
@@ -81,17 +134,18 @@ def f_zachowanie():
         b += [panel_title(ox, 34, title)]
         for j, (name, nneg, q) in enumerate([("A", na, "Q_A"), ("B", nb, "Q_B")]):
             x = ox + 20 + j * 200
-            b += [rect(x, 90, 150, 100, FILL, INK, 1.6, 6), text(x + 75, 82, name, size=16, weight="bold")]
+            b += [rect(x, 90, 150, 100, FILL, INK, 1.6, 6).replace("<rect ", '<rect class="q-fill" ', 1), text(x + 75, 82, name, size=16, weight="bold")]
             for i in range(4):
-                b += [sign(x + 22 + i * 35, 118, "+", 17)]
+                b += [qsign(x + 22 + i * 35, 118, "+", 17)]
             for i in range(nneg):
-                b += [sign(x + 22 + i * (106 / max(nneg - 1, 1)) if nneg > 4 else x + 22 + i * 35, 162, "−", 17)]
+                b += [qsign(x + 22 + i * (106 / max(nneg - 1, 1)) if nneg > 4 else x + 22 + i * 35, 162, "−", 17)]
         if k == 0:
             b += [text(ox + 195, 230, "Q_A = 0,  Q_B = 0", size=16)]
         else:
-            b += [arrow(ox + 140, 64, ox + 250, 64, ACC, 2.2), text(ox + 195, 56, "elektron", size=14, c=ACC),
+            b += [qarrow(ox + 140, 64, ox + 250, 64, ACC, 2.2, cls="q-construct"),
+                  qtext(ox + 195, 56, "elektron", size=14, c=ACC, cls="q-construct-text"),
                   text(ox + 195, 230, "Q_A = +e,  Q_B = −e", size=16)]
-    return svg(900, 250, "".join(b))
+    return dual(svg(900, 250, "".join(b)))
 
 
 def f_coulomb():
@@ -101,17 +155,21 @@ def f_coulomb():
                                              ("II · ładunki różnoimienne: przyciąganie", "−", True)]):
         y = 90 + k * 150
         xa, xb = 190, 190 + 6 * s
-        b += [panel_title(20, y - 52, title), line(70, y, 760, y, GRID, 1.2), charge(xa, y, "+"), charge(xb, y, sb),
+        b += [panel_title(20, y - 52, title), line(70, y, 760, y, GRID, 1.2), qcharge(xa, y, "+"), qcharge(xb, y, sb),
               text(xa, y + 36, "A", size=15, weight="bold"), text(xb, y + 36, "B", size=15, weight="bold"),
               hdim(xa, xb, y + 52, "r = 6 cm", 13, MUTED, dy=16)]
         L = 1.5 * s
         if inward:
-            b += [arrow(xa + 16, y - 24, xa + 16 + L, y - 24, RED, 2.6), text(xa + 16 + L + 6, y - 20, "F_A", "start", 15, RED, True),
-                  arrow(xb - 16, y - 24, xb - 16 - L, y - 24, RED, 2.6), text(xb - 16 - L - 6, y - 20, "F_B", "end", 15, RED, True)]
+            b += [qarrow(xa + 16, y - 24, xa + 16 + L, y - 24, RED, 2.6, cls="q-accent"),
+                  qtext(xa + 16 + L + 6, y - 20, "F_A", "start", 15, RED, True, cls="q-accent-text"),
+                  qarrow(xb - 16, y - 24, xb - 16 - L, y - 24, RED, 2.6, cls="q-accent"),
+                  qtext(xb - 16 - L - 6, y - 20, "F_B", "end", 15, RED, True, cls="q-accent-text")]
         else:
-            b += [arrow(xa - 16, y - 24, xa - 16 - L, y - 24, RED, 2.6), text(xa - 16 - L - 6, y - 20, "F_A", "end", 15, RED, True),
-                  arrow(xb + 16, y - 24, xb + 16 + L, y - 24, RED, 2.6), text(xb + 16 + L + 6, y - 20, "F_B", "start", 15, RED, True)]
-    return svg(780, 320, "".join(b))
+            b += [qarrow(xa - 16, y - 24, xa - 16 - L, y - 24, RED, 2.6, cls="q-accent"),
+                  qtext(xa - 16 - L - 6, y - 20, "F_A", "end", 15, RED, True, cls="q-accent-text"),
+                  qarrow(xb + 16, y - 24, xb + 16 + L, y - 24, RED, 2.6, cls="q-accent"),
+                  qtext(xb + 16 + L + 6, y - 20, "F_B", "start", 15, RED, True, cls="q-accent-text")]
+    return dual(svg(780, 320, "".join(b)))
 
 
 def f_skladowe():
@@ -127,13 +185,15 @@ def f_skladowe():
             b += [text(P(0, t)[0] - 7, P(0, t)[1] + 4, fmt(t), "end", 11, MUTED)]
     b += [text(P(0, 0)[0] - 7, P(0, 0)[1] + 18, "O", "end", 14, weight="bold")]
     b += [line(*P(2, 4), *P(2, 0), MUTED, 1.2, dash="4 4"), line(*P(2, 4), *P(0, 4), MUTED, 1.2, dash="4 4")]
-    b += [arrow(*P(0, 0), *P(4, 3), ACC, 2.6), arrow(*P(0, 0), *P(-2, 1), ACC, 2.6),
-          arrow(*P(4, 3), *P(2, 4), ACC, 2.2, "7 5"), arrow(*P(0, 0), *P(2, 4), GREEN, 3)]
-    b += [text(P(4, 3)[0] + 10, P(4, 3)[1] + 8, "F_1 = (4, 3) mN", "start", 15, ACC, True),
-          text(P(-2, 1)[0] - 8, P(-2, 1)[1] - 8, "F_2 = (−2, 1) mN", "end", 15, ACC, True),
-          text(P(3.1, 3.75)[0] + 6, P(3.1, 3.75)[1] - 10, "F_2", "start", 14, ACC, True),
-          text(P(2, 4)[0] + 4, P(2, 4)[1] - 16, "F_w = (2, 4) mN", "middle", 15, GREEN, True)]
-    return svg(700, 420, "".join(b))
+    b += [qarrow(*P(0, 0), *P(4, 3), ACC, 2.6, cls="q-construct"),
+          qarrow(*P(0, 0), *P(-2, 1), ACC, 2.6, cls="q-construct"),
+          qarrow(*P(4, 3), *P(2, 4), ACC, 2.2, "7 5", cls="q-construct"),
+          qarrow(*P(0, 0), *P(2, 4), GREEN, 3, cls="q-accent")]
+    b += [qtext(P(4, 3)[0] + 10, P(4, 3)[1] + 8, "F_1 = (4, 3) mN", "start", 15, ACC, True, cls="q-construct-text"),
+          qtext(P(-2, 1)[0] - 8, P(-2, 1)[1] - 8, "F_2 = (−2, 1) mN", "end", 15, ACC, True, cls="q-construct-text"),
+          qtext(P(3.1, 3.75)[0] + 6, P(3.1, 3.75)[1] - 10, "F_2", "start", 14, ACC, True, cls="q-construct-text"),
+          qtext(P(2, 4)[0] + 4, P(2, 4)[1] - 16, "F_w = (2, 4) mN", "middle", 15, GREEN, True, cls="q-accent-text")]
+    return dual(svg(700, 420, "".join(b)))
 
 
 def f_linie_pola():
@@ -151,31 +211,33 @@ def f_linie_pola():
             xm, ym = cx + 1.55 * s * math.cos(a), cy - 1.55 * s * math.sin(a)
             d = 1 if sg == "+" else -1
             b += [arrow(xm - d * 6 * math.cos(a), ym + d * 6 * math.sin(a), xm + d * 6 * math.cos(a), ym - d * 6 * math.sin(a), INK, 1.5)]
-        b += [charge(cx, cy, sg, 15)]
+        b += [qcharge(cx, cy, sg, 15)]
         a = math.radians(45)
         x0, y0 = cx + 2.1 * s * math.cos(a), cy - 2.1 * s * math.sin(a)
         d = 1 if sg == "+" else -1
-        b += [arrow(x0, y0, x0 + d * 36 * math.cos(a), y0 - d * 36 * math.sin(a), GREEN, 3),
-              text(x0 + 20, y0 + 22 if sg == "+" else y0 + 10, "E", "start", 16, GREEN, True)]
+        b += [qarrow(x0, y0, x0 + d * 36 * math.cos(a), y0 - d * 36 * math.sin(a), GREEN, 3, cls="q-accent"),
+              qtext(x0 + 20, y0 + 22 if sg == "+" else y0 + 10, "E", "start", 16, GREEN, True, cls="q-accent-text")]
     # III: pole jednorodne
     P = S(650, 305, s)
     b += [panel_title(620, 34, "III · pole jednorodne")]
-    b += [rect(P(0, 5)[0] - 8, P(0, 5)[1], 8, 5 * s, POS_FILL, RED, 1.6), rect(P(5, 5)[0], P(5, 5)[1], 8, 5 * s, NEG_FILL, ACC, 1.6)]
+    b += [rect(P(0, 5)[0] - 8, P(0, 5)[1], 8, 5 * s, POS_FILL, RED, 1.6).replace("<rect ", '<rect class="q-badge" ', 1),
+          rect(P(5, 5)[0], P(5, 5)[1], 8, 5 * s, NEG_FILL, ACC, 1.6).replace("<rect ", '<rect class="q-badge" ', 1)]
     for i in range(5):
         y = 0.5 + i
-        b += [sign(P(0, y)[0] - 20, P(0, y)[1], "+", 15), sign(P(5, y)[0] + 20, P(5, y)[1], "−", 15),
+        b += [qsign(P(0, y)[0] - 20, P(0, y)[1], "+", 15), qsign(P(5, y)[0] + 20, P(5, y)[1], "−", 15),
               line(*P(0, y), *P(5, y), INK, 1.5), arrow(P(2.3, y)[0], P(2.3, y)[1], P(2.7, y)[0], P(2.7, y)[1], INK, 1.5)]
-    b += [arrow(P(3.3, 3.5)[0], P(3.3, 3.5)[1], P(4.3, 3.5)[0], P(4.3, 3.5)[1], GREEN, 3), text(P(3.8, 3.5)[0], P(3.8, 3.5)[1] - 10, "E", size=16, c=GREEN, italic=True)]
-    return svg(930, 340, "".join(b))
+    b += [qarrow(P(3.3, 3.5)[0], P(3.3, 3.5)[1], P(4.3, 3.5)[0], P(4.3, 3.5)[1], GREEN, 3, cls="q-accent"),
+          qtext(P(3.8, 3.5)[0], P(3.8, 3.5)[1] - 10, "E", size=16, c=GREEN, italic=True, cls="q-accent-text")]
+    return dual(svg(930, 340, "".join(b)))
 
 
 def f_sfera():
     P = S(200, 190, 55)
     b = [line(*P(-3.6, 0), P(6.4, 0)[0], P(6.4, 0)[1], MUTED, 1.2, arrow=True), text(P(6.4, 0)[0] - 4, P(6.4, 0)[1] - 8, "x", "end", 14, MUTED, True)]
-    b += [circle(*P(0, 0), 2 * 55, "#F7EFE6", INK, 2)]
+    b += [circle(*P(0, 0), 2 * 55, "#F7EFE6", INK, 2).replace("<circle ", '<circle class="q-fill" ', 1)]
     for i in range(12):
         a = math.radians(30 * i + 15)
-        b += [sign(P(0, 0)[0] + 1.75 * 55 * math.cos(a), P(0, 0)[1] - 1.75 * 55 * math.sin(a), "+", 15)]
+        b += [qsign(P(0, 0)[0] + 1.75 * 55 * math.cos(a), P(0, 0)[1] - 1.75 * 55 * math.sin(a), "+", 15)]
     for a in (90, 180, 270):
         r = math.radians(a)
         b += [arrow(P(0, 0)[0] + 2.25 * 55 * math.cos(r), P(0, 0)[1] - 2.25 * 55 * math.sin(r),
@@ -185,9 +247,10 @@ def f_sfera():
           line(*P(0, 0), *P(-2 * math.cos(math.radians(30)), 2 * math.sin(math.radians(30))), INK, 1.4),
           text(*P(-0.8, 0.68), "R", "middle", 16, italic=True),
           dot(*P(5, 0), 4.5), text(P(5, 0)[0] + 2, P(5, 0)[1] + 22, "P", size=15, weight="bold"),
-          arrow(*P(5, 0), *P(6.1, 0), GREEN, 3), text(P(5.6, 0)[0], P(5.6, 0)[1] - 12, "E", size=16, c=GREEN, italic=True),
+          qarrow(*P(5, 0), *P(6.1, 0), GREEN, 3, cls="q-accent"),
+          qtext(P(5.6, 0)[0], P(5.6, 0)[1] - 12, "E", size=16, c=GREEN, italic=True, cls="q-accent-text"),
           hdim(P(0, 0)[0], P(5, 0)[0], P(0, -3.55)[1], "r", 16, INK, dy=20)]
-    return svg(600, 410, "".join(b))
+    return dual(svg(600, 410, "".join(b)))
 
 
 def sphere_q(cx, cy, r, signs, around=False, side=None):
@@ -203,6 +266,19 @@ def sphere_q(cx, cy, r, signs, around=False, side=None):
     return "".join(out)
 
 
+def qsphere_q(cx, cy, r, signs, around=False, side=None):
+    out = [circle(cx, cy, r, "url(#sphere-grad)", INK, 1.8).replace("<circle ", '<circle class="q-fill" ', 1)]
+    if around:
+        for i in range(len(signs)):
+            a = math.radians(360 * i / len(signs) + 90)
+            out.append(qsign(cx + 0.72 * r * math.cos(a), cy - 0.72 * r * math.sin(a), signs[i], 14))
+    elif side is not None:
+        for i, a in enumerate((-50, -25, 0, 25, 50)):
+            aa = math.radians(a + (180 if side < 0 else 0))
+            out.append(qsign(cx + 0.72 * r * math.cos(aa), cy - 0.72 * r * math.sin(aa), signs[i % len(signs)], 14))
+    return "".join(out)
+
+
 def f_indukcja():
     s, r = 42, 42
     b = []
@@ -213,21 +289,22 @@ def f_indukcja():
         P = S(250, oy, s)
         b += [panel_title(20, oy - 74, title)]
         if rod:
-            b += [rect(P(-3, 0)[0] - 8, oy - 48, 16, 96, NEG_FILL, ACC, 1.6, 4)]
+            b += [rect(P(-3, 0)[0] - 8, oy - 48, 16, 96, NEG_FILL, ACC, 1.6, 4).replace("<rect ", '<rect class="q-badge" ', 1)]
             for j in range(5):
-                b += [sign(P(-3, 0)[0], oy - 36 + j * 18, "−", 14)]
+                b += [qsign(P(-3, 0)[0], oy - 36 + j * 18, "−", 14)]
             b += [text(P(-3, 0)[0], oy + 68, "pręt", size=13, c=MUTED)]
         ax, bx = P(0, 0)[0], P(dx, 0)[0]
-        b += [stand(ax, oy + r, oy + r + 30), stand(bx, oy + r, oy + r + 30)]
+        b += [qstand(ax, oy + r, oy + r + 30), qstand(bx, oy + r, oy + r + 30)]
         if k < 2:
-            b += [sphere_q(ax, oy, r, "+", side=-1), sphere_q(bx, oy, r, "−", side=1)]
+            b += [qsphere_q(ax, oy, r, "+", side=-1), qsphere_q(bx, oy, r, "−", side=1)]
         else:
-            b += [sphere_q(ax, oy, r, "++++++", around=True), sphere_q(bx, oy, r, "−−−−−−", around=True),
+            b += [qsphere_q(ax, oy, r, "++++++", around=True), qsphere_q(bx, oy, r, "−−−−−−", around=True),
                   text(ax, oy - r - 12, "Q_A = +18 nC", size=14), text(bx, oy - r - 12, "Q_B = −18 nC", size=14)]
         b += [text(ax - 32, oy + r + 26, "A", "end", 15, weight="bold"), text(bx + 32, oy + r + 26, "B", "start", 15, weight="bold")]
         if k == 0:
-            b += [arrow(ax + 10, oy - 4, bx - 10, oy - 4, ACC, 2.4), text((ax + bx) / 2, oy + r + 22, "elektrony", size=12, c=ACC)]
-    return svg(640, 600, "".join(b))
+            b += [qarrow(ax + 10, oy - 4, bx - 10, oy - 4, ACC, 2.4, cls="q-construct"),
+                  qtext((ax + bx) / 2, oy + r + 22, "elektrony", size=12, c=ACC, cls="q-construct-text")]
+    return dual(svg(640, 600, "".join(b)))
 
 
 def shell(P, hole=True):
@@ -236,31 +313,38 @@ def shell(P, hole=True):
     return rect(x0, y0, x1 - x0, y1 - y0, METAL, INK, 1.6) + rect(i0, j0, i1 - i0, j1 - j0, "#FCFBF8", INK, 1.2)
 
 
+def qshell(P):
+    (x0, y0), (x1, y1) = P(0, 4), P(6, 0)
+    (i0, j0), (i1, j1) = P(0.4, 3.6), P(5.6, 0.4)
+    return (rect(x0, y0, x1 - x0, y1 - y0, METAL, INK, 1.6).replace("<rect ", '<rect class="q-drg-hatch" ', 1)
+            + rect(i0, j0, i1 - i0, j1 - j0, "#FCFBF8", INK, 1.2).replace("<rect ", '<rect class="q-badge" ', 1))
+
+
 def f_klatka():
     s = 42
     P = S(150, 270, s)
     b = [panel_title(20, 34, "I · powłoka w polu płytki dodatniej")]
-    b += [rect(P(-2, 5)[0] - 8, P(-2, 5)[1], 8, 6 * s, POS_FILL, RED, 1.6)]
+    b += [rect(P(-2, 5)[0] - 8, P(-2, 5)[1], 8, 6 * s, POS_FILL, RED, 1.6).replace("<rect ", '<rect class="q-badge" ', 1)]
     for j in range(6):
-        b += [sign(P(-2, 0)[0] - 20, P(-2, 4.6 - j * 0.9)[1], "+", 14)]
-    b += [shell(P)]
+        b += [qsign(P(-2, 0)[0] - 20, P(-2, 4.6 - j * 0.9)[1], "+", 14)]
+    b += [qshell(P)]
     for y in (0.5, 1.25, 2, 2.75, 3.5):
         b += [line(*P(-2, y), *P(0, y), INK, 1.5), arrow(P(-1.2, y)[0], P(-1.2, y)[1], P(-0.8, y)[0], P(-0.8, y)[1], INK, 1.5),
-              sign(P(0.2, y)[0], P(0.2, y)[1], "−", 13), sign(P(5.8, y)[0], P(5.8, y)[1], "+", 13),
+              qsign(P(0.2, y)[0], P(0.2, y)[1], "−", 13), qsign(P(5.8, y)[0], P(5.8, y)[1], "+", 13),
               arrow(*P(6, y), *P(7.4, y), INK, 1.5)]
     for yy, top in ((4.7, True), (-0.7, False)):
         xs, ys = P(-2, yy)
         xe, ye = P(1.5, 4 if top else 0)
         cx, cy = xe, ys
         b += [f'<path d="M{xs:.1f} {ys:.1f} Q{cx:.1f} {cy:.1f} {xe:.1f} {ye:.1f}" fill="none" stroke="{INK}" stroke-width="1.5" marker-end="url(#ar)"/>']
-    b += [text(P(3, 2)[0], P(3, 2)[1] + 6, "E = 0", size=17, c=GREEN, weight="bold"),
+    b += [qtext(P(3, 2)[0], P(3, 2)[1] + 6, "E = 0", size=17, c=GREEN, weight="bold", cls="q-accent-text"),
           text(P(3, 4)[0], P(3, 4)[1] - 10, "metal: E = 0", size=13, c=MUTED)]
     Q = S(600, 270, s)
-    b += [panel_title(560, 34, "II · powłoka bez źródła zewnętrznego"), shell(Q)]
+    b += [panel_title(560, 34, "II · powłoka bez źródła zewnętrznego"), qshell(Q)]
     for i, (x, y) in enumerate([(1.4, 2.8), (3.2, 1.2), (4.6, 2.6)]):
         b += [dot(*Q(x, y), 4.5), text(Q(x, y)[0] + 8, Q(x, y)[1] - 6, f"P_{i + 1}", "start", 14)]
-    b += [text(Q(3, -0.7)[0], Q(3, -0.7)[1] + 6, "E = 0 we wnęce", size=16, c=GREEN, weight="bold")]
-    return svg(900, 320, "".join(b))
+    b += [qtext(Q(3, -0.7)[0], Q(3, -0.7)[1] + 6, "E = 0 we wnęce", size=16, c=GREEN, weight="bold", cls="q-accent-text")]
+    return dual(with_hatches(svg(900, 320, "".join(b))))
 
 
 def f_ostrze():
@@ -271,7 +355,7 @@ def f_ostrze():
     t1 = (R * math.cos(al), R * math.sin(al))
     t2 = (R * math.cos(al), -R * math.sin(al))
     (ax, ay), (bx, by), (tx, ty) = P(*t1), P(*t2), P(d, 0)
-    path = (f'<path d="M{tx:.1f} {ty:.1f} L{ax:.1f} {ay:.1f} A{R * s:.1f} {R * s:.1f} 0 1 0 {bx:.1f} {by:.1f} Z" '
+    path = (f'<path class="q-fill" d="M{tx:.1f} {ty:.1f} L{ax:.1f} {ay:.1f} A{R * s:.1f} {R * s:.1f} 0 1 0 {bx:.1f} {by:.1f} Z" '
             f'fill="{METAL}" stroke="{INK}" stroke-width="2"/>')
     b = [path]
     for ang in (100, 140, 180, 220, 260):
@@ -281,22 +365,22 @@ def f_ostrze():
         b += [arrow(x0, y0, x1, y1, INK, 1.4)]
     for ang in (90, 120, 150, 180, 210, 240, 270):
         a = math.radians(ang)
-        b += [sign(*P(1.68 * math.cos(a), 1.68 * math.sin(a)), "+", 14)]
+        b += [qsign(*P(1.68 * math.cos(a), 1.68 * math.sin(a)), "+", 14)]
     nx, ny = math.sin(al), math.cos(al)  # normalna do górnej krawędzi
     for f in (0.35, 0.62, 0.82):
         x = t1[0] + (d - t1[0]) * f
         y = t1[1] * (1 - f)
         for sgn in (1, -1):
             yy = y * sgn
-            b += [sign(*P(x - 0.32 * nx, yy - 0.32 * ny * sgn), "+", 13)]
+            b += [qsign(*P(x - 0.32 * nx, yy - 0.32 * ny * sgn), "+", 13)]
             b += [arrow(*P(x, yy), *P(x + 1.1 * nx, yy + 1.1 * ny * sgn), INK, 1.4)]
     for ang in (-30, -10, 10, 30):
         a = math.radians(ang)
         b += [arrow(*P(d, 0), *P(d + 1.6 * math.cos(a), 1.6 * math.sin(a)), INK, 1.4)]
-    b += [sign(*P(d - 0.55, 0), "+", 13)]
+    b += [qsign(*P(d - 0.55, 0), "+", 13)]
     b += [text(P(0, -2.8)[0], P(0, -2.8)[1] + 10, "część zaokrąglona", size=14, c=MUTED),
           text(P(d, -1.2)[0], P(d, -1.2)[1] + 10, "ostrze", size=14, c=MUTED)]
-    return svg(660, 350, "".join(b))
+    return dual(svg(660, 350, "".join(b)))
 
 
 def f_dielektryk():
@@ -307,24 +391,25 @@ def f_dielektryk():
         b += [panel_title(20 + k * 450, 34, title)]
         if k:
             for y in (-0.6, 0.5, 1.5, 2.5, 3.6):
-                b += [arrow(P(-0.6, y)[0], P(-0.6, y)[1], P(6.6, y)[0], P(6.6, y)[1], PALE, 1.6)]
-            b += [text(P(6.6, 3.6)[0] - 4, P(6.6, 3.6)[1] - 10, "E_zew", "end", 15, ACC, True)]
+                b += [qarrow(P(-0.6, y)[0], P(-0.6, y)[1], P(6.6, y)[0], P(6.6, y)[1], PALE, 1.6, cls="q-ghost-faint")]
+            b += [qtext(P(6.6, 3.6)[0] - 4, P(6.6, 3.6)[1] - 10, "E_zew", "end", 15, ACC, True, cls="q-construct-text")]
         x0, y0 = P(0, 3)
-        b += [rect(x0, y0, 6 * s, 3 * s, "#F3EEE3" if not k else "#F3EEE3CC", INK, 1.6, 4)]
+        b += [rect(x0, y0, 6 * s, 3 * s, "#F3EEE3" if not k else "#F3EEE3CC", INK, 1.6, 4).replace("<rect ", '<rect class="q-badge" ', 1)]
         for i in range(3):
             for j in range(2):
                 cx, cy = P(1 + 2 * i, 0.7 + 1.6 * j)
                 b += [f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="34" ry="20" fill="#FCFBF8" stroke="{MUTED}" stroke-width="1.2"/>']
                 if k == 0:
-                    b += [dot(cx, cy, 3, INK), sign(cx - 10, cy - 1, "+", 13), sign(cx + 10, cy - 1, "−", 13)]
+                    b += [dot(cx, cy, 3, INK), qsign(cx - 10, cy - 1, "+", 13), qsign(cx + 10, cy - 1, "−", 13)]
                 else:
-                    b += [sign(cx - 0.2 * s, cy, "−", 15), sign(cx + 0.2 * s, cy, "+", 15)]
+                    b += [qsign(cx - 0.2 * s, cy, "−", 15), qsign(cx + 0.2 * s, cy, "+", 15)]
         if k:
             for j in range(4):
                 y = 0.4 + j * 0.75
-                b += [sign(P(0.18, y)[0], P(0.18, y)[1], "−", 14), sign(P(5.82, y)[0], P(5.82, y)[1], "+", 14)]
-            b += [arrow(*P(4, 1.5), *P(2, 1.5), RED, 2.8), text(P(3, 1.5)[0], P(3, 1.5)[1] - 14, "E_pol", size=15, c=RED, italic=True)]
-    return svg(900, 330, "".join(b))
+                b += [qsign(P(0.18, y)[0], P(0.18, y)[1], "−", 14), qsign(P(5.82, y)[0], P(5.82, y)[1], "+", 14)]
+            b += [qarrow(*P(4, 1.5), *P(2, 1.5), RED, 2.8, cls="q-accent"),
+                  qtext(P(3, 1.5)[0], P(3, 1.5)[1] - 14, "E_pol", size=15, c=RED, italic=True, cls="q-accent-text")]
+    return dual(svg(900, 330, "".join(b)))
 
 
 # ---------- Temat 3 ----------
@@ -333,38 +418,41 @@ def f_odchylenie():
     P = S(90, 220, 60)
     b = []
     for x in [0.5 + i for i in range(6)]:
-        b += [line(*P(x, 3), *P(x, -3), PALE, 1.4), arrow(P(x, 0.9)[0], P(x, 0.9)[1], P(x, 0.4)[0], P(x, 0.4)[1], PALE, 1.4),
-              arrow(P(x, -2.1)[0], P(x, -2.1)[1], P(x, -2.6)[0], P(x, -2.6)[1], PALE, 1.4)]
-    b += [text(P(0.9, 3.3)[0], P(0.9, 3.3)[1], "linie pola E", "start", 13, "#5D7A8E")]
+        b += [qline(*P(x, 3), *P(x, -3), PALE, 1.4, cls="q-ghost-faint"),
+              qarrow(P(x, 0.9)[0], P(x, 0.9)[1], P(x, 0.4)[0], P(x, 0.4)[1], PALE, 1.4, cls="q-ghost-faint"),
+              qarrow(P(x, -2.1)[0], P(x, -2.1)[1], P(x, -2.6)[0], P(x, -2.6)[1], PALE, 1.4, cls="q-ghost-faint")]
+    b += [qtext(P(0.9, 3.3)[0], P(0.9, 3.3)[1], "linie pola E", "start", 13, "#5D7A8E", cls="q-construct-text")]
     b += [line(*P(-0.6, 0), P(6.6, 0)[0], P(6.6, 0)[1], INK, 1.3, arrow=True), line(*P(0, -3.2), P(0, 3.3)[0], P(0, 3.3)[1], INK, 1.3, arrow=True),
           text(P(6.6, 0)[0] + 4, P(6.6, 0)[1] + 5, "x", "start", 15, italic=True), text(P(0, 3.3)[0] + 8, P(0, 3.3)[1], "y", "start", 15, italic=True),
           text(P(0, 0)[0] - 8, P(0, 0)[1] + 20, "O", "end", 15, weight="bold")]
     pts_p = [P(x / 20, -(x / 20) ** 2 / 12) for x in range(121)]
     pts_n = [P(x / 20, (x / 20) ** 2 / 12) for x in range(121)]
-    b += [poly(pts_p, RED, 2.6), poly(pts_n, ACC, 2.6)]
-    b += [arrow(*P(0, 0), *P(1, 0), GREEN, 3), text(P(0.45, 0.45)[0], P(0.45, 0.45)[1], "v_A", size=15, c=GREEN, italic=True)]
-    for sg, c in ((-1, RED), (1, ACC)):
+    b += [qpoly(pts_p, RED, 2.6, cls="q-accent"), qpoly(pts_n, ACC, 2.6, cls="q-construct")]
+    b += [qarrow(*P(0, 0), *P(1, 0), GREEN, 3, cls="q-construct"),
+          qtext(P(0.45, 0.45)[0], P(0.45, 0.45)[1], "v_A", size=15, c=GREEN, italic=True, cls="q-construct-text")]
+    for sg, c, cls_l, cls_t in ((-1, RED, "q-accent", "q-accent-text"), (1, ACC, "q-construct", "q-construct-text")):
         x, y = 3, sg * 9 / 12
-        b += [dot(*P(x, y), 5, c), arrow(*P(x, y), *P(x, y + sg * 0.85), c, 2.4),
-              arrow(*P(x, y), *P(x + 1.1, y + sg * 0.55), GREEN, 2.4),
-              text(P(x, y + sg * 0.85)[0] - 8, P(x, y + sg * 0.85)[1] + (14 if sg < 0 else -2), "a", "end", 15, c, True),
-              text(P(x + 1.1, y + sg * 0.55)[0] + 6, P(x + 1.1, y + sg * 0.55)[1] + 5, "v", "start", 15, GREEN, True)]
-    b += [text(P(6, -3)[0] + 6, P(6, -3)[1] + 6, "+q", "start", 17, RED, weight="bold"),
-          text(P(6, 3)[0] + 6, P(6, 3)[1] + 6, "−q", "start", 17, ACC, weight="bold")]
-    return svg(560, 430, "".join(b))
+        b += [qdot(*P(x, y), 5, c, "q-solid"), qarrow(*P(x, y), *P(x, y + sg * 0.85), c, 2.4, cls=cls_l),
+              qarrow(*P(x, y), *P(x + 1.1, y + sg * 0.55), GREEN, 2.4, cls="q-construct"),
+              qtext(P(x, y + sg * 0.85)[0] - 8, P(x, y + sg * 0.85)[1] + (14 if sg < 0 else -2), "a", "end", 15, c, True, cls=cls_t),
+              qtext(P(x + 1.1, y + sg * 0.55)[0] + 6, P(x + 1.1, y + sg * 0.55)[1] + 5, "v", "start", 15, GREEN, True, cls="q-construct-text")]
+    b += [qtext(P(6, -3)[0] + 6, P(6, -3)[1] + 6, "+q", "start", 17, RED, weight="bold", cls="q-accent-text"),
+          qtext(P(6, 3)[0] + 6, P(6, 3)[1] + 6, "−q", "start", 17, ACC, weight="bold", cls="q-construct-text")]
+    return dual(svg(560, 430, "".join(b)))
 
 
 def f_ekwipotencjalne():
     P = S(90, 262, 64)
     b = [grid(P, 0, 6, -2, 3, 1)]
     for x, v in zip((0, 2, 4, 6), (30, 20, 10, 0)):
-        b += [line(*P(x, -2), *P(x, 3), GREEN, 1.8, dash="7 5"), text(P(x, 3)[0], P(x, 3)[1] - 24, f"V = {v} V", size=14, c=GREEN)]
+        b += [qline(*P(x, -2), *P(x, 3), GREEN, 1.8, dash="7 5", cls="q-construct"),
+              qtext(P(x, 3)[0], P(x, 3)[1] - 24, f"V = {v} V", size=14, c=GREEN, cls="q-construct-text")]
     for y in (-1, 0, 1, 2):
-        b += [arrow(P(-0.4, y)[0], P(-0.4, y)[1], P(6.4, y)[0], P(6.4, y)[1], ACC, 1.6)]
-    b += [text(P(6.45, 2.5)[0], P(6.45, 2.5)[1], "E = 500 N/C", "end", 14, ACC)]
+        b += [qarrow(P(-0.4, y)[0], P(-0.4, y)[1], P(6.4, y)[0], P(6.4, y)[1], ACC, 1.6, cls="q-accent")]
+    b += [qtext(P(6.45, 2.5)[0], P(6.45, 2.5)[1], "E = 500 N/C", "end", 14, ACC, cls="q-accent-text")]
     A, B, C = P(0, 0), P(4, 2), P(4, -1)
-    b += [line(*A, *B, INK, 1.6, dash="5 4"), line(*A, *P(4, 0), RED, 2.4)]
-    b += [text(P(1, 0)[0], P(1, 0)[1] + 22, "4 cm", size=14, c=RED)]
+    b += [line(*A, *B, INK, 1.6, dash="5 4"), qline(*A, *P(4, 0), RED, 2.4, cls="q-accent")]
+    b += [qtext(P(1, 0)[0], P(1, 0)[1] + 22, "4 cm", size=14, c=RED, cls="q-accent-text")]
     for (x, y), name, dx in ((A, "A", -10), (B, "B", 10), (C, "C", 10)):
         b += [dot(x, y, 5), text(x + dx, y - 9, name, "end" if dx < 0 else "start", 16, weight="bold")]
     for t in range(0, 7):
@@ -372,38 +460,41 @@ def f_ekwipotencjalne():
     for t in range(-2, 4):
         b += [text(P(-0.5, t)[0] - 6, P(-0.5, t)[1] + 4, fmt(t), "end", 11, MUTED)]
     b += [text(P(6.5, -2)[0], P(6.5, -2)[1] + 36, "x [cm]", "end", 13), text(P(-0.5, 3)[0] - 6, P(-0.5, 3)[1] - 8, "y [cm]", "end", 13)]
-    return svg(560, 440, "".join(b))
+    return dual(svg(560, 440, "".join(b)))
 
 
 def f_praca_wykres():
     a = Axes(80, 320, 480, 260, (0, 6), (0, 5.4))
-    b = [polygon([a.p(0, 0), a.p(0, 1), a.p(2, 1), a.p(2, 0)], "#D7E4EE"),
-         polygon([a.p(2, 0), a.p(2, 1), a.p(4, 5), a.p(4, 0)], "#DCE8DF"),
+    b = [qpolygon([a.p(0, 0), a.p(0, 1), a.p(2, 1), a.p(2, 0)], "#D7E4EE", "none", 1.0, "q-drg-hatch"),
+         qpolygon([a.p(2, 0), a.p(2, 1), a.p(4, 5), a.p(4, 0)], "#DCE8DF", "none", 1.0, "q-hatch-alt"),
          a.draw(range(7), range(6), "s [cm]", "F [mN]"),
-         poly([a.p(0, 1), a.p(2, 1), a.p(4, 5), a.p(6, 3)], RED, 2.8),
+         qpoly([a.p(0, 1), a.p(2, 1), a.p(4, 5), a.p(6, 3)], RED, 2.8, cls="q-accent"),
          line(*a.p(2, 0), *a.p(2, 1), INK, 1, dash="4 3"), line(*a.p(4, 0), *a.p(4, 5), INK, 1, dash="4 3"),
-         text(*a.p(1, 0.42), "1", size=17, c=ACC, weight="bold"), text(*a.p(3.25, 1.2), "2", size=17, c=GREEN, weight="bold")]
+         qtext(*a.p(1, 0.42), "1", size=17, c=ACC, weight="bold", cls="q-construct-text"),
+         qtext(*a.p(3.25, 1.2), "2", size=17, c=GREEN, weight="bold", cls="q-accent-text")]
     b += [arrow(*a.p(4.4, 1.6), *a.p(5.8, 1.6), INK, 1.6), text(*a.p(5.1, 1.9), "siła zgodna z ruchem", size=13)]
-    return svg(620, 370, "".join(b))
+    return dual(with_hatches(svg(620, 370, "".join(b))))
 
 
 def f_kondensator():
     s = 40
     P = S(230, 330, s)
-    b = [rect(P(0, 7)[0] - 12, P(0, 7)[1], 12, 7 * s, POS_FILL, RED, 1.6), rect(P(3, 7)[0], P(3, 7)[1], 12, 7 * s, NEG_FILL, ACC, 1.6)]
+    b = [rect(P(0, 7)[0] - 12, P(0, 7)[1], 12, 7 * s, POS_FILL, RED, 1.6).replace("<rect ", '<rect class="q-badge" ', 1),
+         rect(P(3, 7)[0], P(3, 7)[1], 12, 7 * s, NEG_FILL, ACC, 1.6).replace("<rect ", '<rect class="q-badge" ', 1)]
     for i in range(7):
         y = 0.5 + i
-        b += [sign(P(0, y)[0] + 10, P(0, y)[1], "+", 14), sign(P(3, y)[0] - 10, P(3, y)[1], "−", 14)]
+        b += [qsign(P(0, y)[0] + 10, P(0, y)[1], "+", 14), qsign(P(3, y)[0] - 10, P(3, y)[1], "−", 14)]
     for y in (1.2, 2.35, 3.5, 4.65, 5.8):
         b += [line(*P(0.35, y), *P(2.65, y), INK, 1.5), arrow(P(1.0, y)[0], P(1.0, y)[1], P(1.3, y)[0], P(1.3, y)[1], INK, 1.5)]
     for y0, bend in ((7, 1), (0, -1)):
         (x0, yy0), (x1, yy1) = P(0, y0), P(3, y0)
         cy = yy0 - bend * 46
         b += [f'<path d="M{x0:.1f} {yy0:.1f} Q{(x0 + x1) / 2:.1f} {cy:.1f} {x1:.1f} {yy1:.1f}" fill="none" stroke="{INK}" stroke-width="1.3" marker-end="url(#ar)"/>']
-    b += [arrow(*P(1.0, 4.08), *P(2.0, 4.08), GREEN, 3), text(P(1.0, 4.08)[0] - 6, P(1.0, 4.08)[1] + 6, "E", "end", 16, GREEN, True)]
+    b += [qarrow(*P(1.0, 4.08), *P(2.0, 4.08), GREEN, 3, cls="q-accent"),
+          qtext(P(1.0, 4.08)[0] - 6, P(1.0, 4.08)[1] + 6, "E", "end", 16, GREEN, True, cls="q-accent-text")]
     b += [hdim(P(0, 0)[0], P(3, 0)[0], P(0, -0.9)[1], "d = 3 cm", 14, INK, dy=20),
           text(P(1.5, 0)[0], P(1.5, -0.9)[1] + 46, "U = 120 V", size=15)]
-    return svg(580, 440, "".join(b))
+    return dual(svg(580, 440, "".join(b)))
 
 
 # ---------- Wiązki ----------

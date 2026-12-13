@@ -59,20 +59,63 @@ def panel_title(x, y, s):
     return text(x, y, s, "start", 13, INK, weight="bold")
 
 
+def dual(s):
+    return s.replace("<svg ", '<svg data-dual-style="quanta" ', 1)
+
+
+def with_hatches(s):
+    pat = (
+        '<pattern id="drg-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+        '<line x1="0" y1="0" x2="0" y2="7" stroke="#171614" stroke-width="1.1" stroke-opacity="0.32"/></pattern>'
+        '<pattern id="hatch-alt" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">'
+        '<line x1="0" y1="0" x2="0" y2="7" stroke="#171614" stroke-width="1.1" stroke-opacity="0.38"/></pattern>'
+    )
+    return s.replace("</defs>", pat + "</defs>", 1)
+
+
+def qarrow(x0, y0, x1, y1, c=ACC, w=2.4, dash="", cls="q-construct"):
+    return arrow(x0, y0, x1, y1, c, w, dash).replace("<line ", f'<line class="{cls}" ', 1)
+
+
+def qvec(a, p0, p1, c=ACC, w=2.4, dash="", cls="q-construct"):
+    (x0, y0), (x1, y1) = a.p(*p0), a.p(*p1)
+    return qarrow(x0, y0, x1, y1, c, w, dash, cls)
+
+
+def qseg(a, p0, p1, c=INK, w=1.6, dash="", cls="q-construct"):
+    return seg(a, p0, p1, c, w, dash).replace("<line ", f'<line class="{cls}" ', 1)
+
+
+def qtext(x, y, s, anchor="middle", size=15, c=INK, italic=False, weight="", cls="q-construct-text"):
+    return text(x, y, s, anchor, size, c, italic, weight).replace("<text ", f'<text class="{cls}" ', 1)
+
+
+def qarc(cx, cy, r, a0, a1, c=INK, w=1.4, arrow_end=False, cls="q-construct"):
+    return arc(cx, cy, r, a0, a1, c, w, arrow_end).replace("<path ", f'<path class="{cls}" ', 1)
+
+
+def qpolygon(pts, fill, c="none", w=1.0, cls="q-drg-hatch"):
+    return f'<polygon class="{cls}" points="{" ".join("%.1f,%.1f" % p for p in pts)}" fill="{fill}" stroke="{c}" stroke-width="{w}"/>'
+
+
+def qdot(x, y, r=4.5, c=ACC, cls="q-solid"):
+    return f'<circle class="{cls}" cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{c}"/>'
+
+
 # ---------- Temat 1 ----------
 
 def f_tor():
     a = Axes(60, 300, 400, 260, (0, 8), (0, 6.5))
     b = [a.draw(range(0, 9), range(0, 7), "x [m]", "y [m]")]
     A, B, C = a.p(1, 1), a.p(5, 1), a.p(5, 4)
-    b += [arrow(*A, *B, INK, 2.6), arrow(*B, *C, INK, 2.6), arrow(*A, *C, ACC, 2.2, dash="7 5")]
+    b += [arrow(*A, *B, INK, 2.6), arrow(*B, *C, INK, 2.6), qarrow(*A, *C, ACC, 2.2, dash="7 5", cls="q-accent")]
     b += [dot(*A), dot(*B), dot(*C)]
     b += [text(A[0] - 10, A[1] + 20, "A", "end", 15, weight="bold"), text(B[0] + 10, B[1] + 20, "B", "start", 15, weight="bold"),
           text(C[0] + 10, C[1] - 6, "C", "start", 15, weight="bold")]
     b += [text((A[0] + B[0]) / 2, A[1] + 22, "4 m", size=13), text(B[0] + 10, (B[1] + C[1]) / 2 + 4, "3 m", "start", 13),
-          text((A[0] + C[0]) / 2 - 14, (A[1] + C[1]) / 2 - 8, "Δr, |Δr| = 5 m", "end", 14, ACC, True),
+          qtext((A[0] + C[0]) / 2 - 14, (A[1] + C[1]) / 2 - 8, "Δr, |Δr| = 5 m", "end", 14, ACC, True, cls="q-accent-text"),
           text(*a.p(2.2, 1.25), "tor", "start", 14)]
-    return svg(500, 335, "".join(b))
+    return dual(svg(500, 335, "".join(b)))
 
 
 def f_acc_graphs():
@@ -80,17 +123,17 @@ def f_acc_graphs():
     bot = Axes(70, 375, 380, 165, (0, 6.4), (0, 8))
     b = [top.draw(range(0, 7), range(-2, 4), "t [s]", "a_x [m/s²]"), bot.draw(range(0, 7), range(0, 9, 2), "t [s]", "v_x [m/s]")]
     b.append(seg(top, (0, 0), (6.4, 0), INK, 1.2))
-    b.append(polygon([top.p(0, 0), top.p(0, 2), top.p(2, 2), top.p(2, 0)], FILL))
-    b.append(polygon([top.p(2, 0), top.p(2, -1), top.p(6, -1), top.p(6, 0)], "#DCECE4"))
-    b += [seg(top, (0, 2), (2, 2), ACC, 2.6), seg(top, (2, -1), (6, -1), GREEN, 2.6),
-          f'<circle cx="{top.p(2, 2)[0]:.1f}" cy="{top.p(2, 2)[1]:.1f}" r="4" fill="white" stroke="{ACC}" stroke-width="1.6"/>',
-          dot(*top.p(2, -1), 4, GREEN)]
+    b.append(qpolygon([top.p(0, 0), top.p(0, 2), top.p(2, 2), top.p(2, 0)], FILL, "none", 1.0, "q-drg-hatch"))
+    b.append(qpolygon([top.p(2, 0), top.p(2, -1), top.p(6, -1), top.p(6, 0)], "#DCECE4", "none", 1.0, "q-hatch-alt"))
+    b += [qseg(top, (0, 2), (2, 2), ACC, 2.6, cls="q-construct"), qseg(top, (2, -1), (6, -1), GREEN, 2.6, cls="q-accent"),
+          f'<circle class="q-badge" cx="{top.p(2, 2)[0]:.1f}" cy="{top.p(2, 2)[1]:.1f}" r="4" fill="white" stroke="{ACC}" stroke-width="1.6"/>',
+          qdot(*top.p(2, -1), 4, GREEN, "q-solid")]
     b += [text(*top.p(1, 1.0), "Δv_x = +4 m/s", size=12), text(*top.p(4, -0.65), "Δv_x = −4 m/s", size=12)]
     b.append(poly([bot.p(0, 3), bot.p(2, 7), bot.p(6, 3)], INK, 2.6))
     for t in (2, 6):
         b.append(line(top.p(t, 0)[0], top.y0 - top.h, bot.p(t, 0)[0], bot.y0, INK, 1, dash="4 3"))
     b += [dot(*bot.p(0, 3), 4), dot(*bot.p(2, 7), 4), dot(*bot.p(6, 3), 4)]
-    return svg(500, 405, "".join(b))
+    return dual(with_hatches(svg(500, 405, "".join(b))))
 
 
 def f_projectile():
@@ -98,26 +141,31 @@ def f_projectile():
     b = [a.draw(range(0, 6), range(0, 5), "x [m]", "y [m]")]
     xs = [k * 4.52 / 60 for k in range(61)]
     b.append(poly([a.p(x, max(0, 4 - 9.81 * x * x / 50)) for x in xs], INK, 2.4))
-    b += [dot(*a.p(0, 4)), vec(a, (0, 4), (1.25, 4), GREEN), text(*a.p(0.65, 4.32), "v_0x = 5 m/s", size=12, c=GREEN)]
+    b += [dot(*a.p(0, 4)), qvec(a, (0, 4), (1.25, 4), GREEN, cls="q-construct"),
+          qtext(*a.p(0.65, 4.32), "v_0x = 5 m/s", size=12, c=GREEN, cls="q-construct-text")]
     P = a.p(2, 3.2152)
     b += [dot(*P), text(P[0] - 8, P[1] - 8, "P", "end", 15, weight="bold"),
-          vec(a, (2, 3.2152), (3.25, 2.2342), ACC), text(*a.p(3.35, 2.45), "v", "start", 16, ACC, True),
-          arrow(P[0], P[1] + 4, P[0], P[1] + 62, RED), text(P[0] - 8, P[1] + 52, "a, a_y = −g", "end", 14, RED, True)]
+          qvec(a, (2, 3.2152), (3.25, 2.2342), ACC, cls="q-construct"),
+          qtext(*a.p(3.35, 2.45), "v", "start", 16, ACC, True, cls="q-construct-text"),
+          qarrow(P[0], P[1] + 4, P[0], P[1] + 62, RED, cls="q-accent"),
+          qtext(P[0] - 8, P[1] + 52, "a, a_y = −g", "end", 14, RED, True, cls="q-accent-text")]
     b.append(text(*a.p(4.4, 0.35), "x = 4,52 m", "end", 12))
-    return svg(500, 315, "".join(b))
+    return dual(svg(500, 315, "".join(b)))
 
 
 # ---------- Temat 2 ----------
 
 def f_forces_top():
     a = Axes(140, 270, 280, 240, (-1.5, 4), (-1, 4.5))
-    b = [rect(*a.p(-1, 0.5), a.p(1, 0)[0] - a.p(-1, 0)[0], a.p(0, -0.5)[1] - a.p(0, 0.5)[1], "#EFEAE0", INK, 1.6, 6)]
+    b = [rect(*a.p(-1, 0.5), a.p(1, 0)[0] - a.p(-1, 0)[0], a.p(0, -0.5)[1] - a.p(0, 0.5)[1], "#EFEAE0", INK, 1.6, 6).replace("<rect ", '<rect class="q-fill" ', 1)]
     b += [seg(a, (3, 0), (3, 4), INK, 1.2, "5 4"), seg(a, (0, 4), (3, 4), INK, 1.2, "5 4")]
-    b += [vec(a, (0, 0), (3, 0), ACC), vec(a, (0, 0), (0, 4), GREEN), vec(a, (0, 0), (3, 4), RED, 2.4, "8 5"), dot(*a.p(0, 0), 4)]
-    b += [text(*a.p(3.1, -0.35), "F_1 = 6 N", "start", 14, ACC, True), text(*a.p(0.15, 4.15), "F_2 = 8 N", "start", 14, GREEN, True),
-          text(*a.p(3.1, 4.15), "F_W = 10 N", "start", 14, RED, True)]
+    b += [qvec(a, (0, 0), (3, 0), ACC, cls="q-construct"), qvec(a, (0, 0), (0, 4), GREEN, cls="q-construct"),
+          qvec(a, (0, 0), (3, 4), RED, 2.4, "8 5", cls="q-accent"), dot(*a.p(0, 0), 4)]
+    b += [qtext(*a.p(3.1, -0.35), "F_1 = 6 N", "start", 14, ACC, True, cls="q-construct-text"),
+          qtext(*a.p(0.15, 4.15), "F_2 = 8 N", "start", 14, GREEN, True, cls="q-construct-text"),
+          qtext(*a.p(3.1, 4.15), "F_W = 10 N", "start", 14, RED, True, cls="q-accent-text")]
     b += [text(20, 270, "widok z góry", "start", 13), text(20, 288, "skala: 1 jednostka = 2 N", "start", 12)]
-    return svg(470, 300, "".join(b))
+    return dual(svg(470, 300, "".join(b)))
 
 
 def f_incline():
@@ -169,11 +217,12 @@ def f_incline():
 def f_force_time():
     a = Axes(70, 250, 380, 210, (0, 5.4), (-4, 8))
     b = [a.draw(range(0, 6), range(-4, 9, 2), "t [s]", "F_Wx [N]"), seg(a, (0, 0), (5.4, 0), INK, 1.2)]
-    b.append(polygon([a.p(0, 0), a.p(0, 6), a.p(2, 6), a.p(2, 0)], FILL))
-    b.append(polygon([a.p(2, 0), a.p(2, -2), a.p(5, -2), a.p(5, 0)], "#F8E3DC"))
-    b += [seg(a, (0, 6), (2, 6), ACC, 2.6), seg(a, (2, -2), (5, -2), RED, 2.6)]
-    b += [text(*a.p(1, 3), "popęd > 0", size=13, c=ACC), text(*a.p(3.5, -1.15), "popęd < 0", size=13, c=RED)]
-    return svg(500, 285, "".join(b))
+    b.append(qpolygon([a.p(0, 0), a.p(0, 6), a.p(2, 6), a.p(2, 0)], FILL, "none", 1.0, "q-drg-hatch"))
+    b.append(qpolygon([a.p(2, 0), a.p(2, -2), a.p(5, -2), a.p(5, 0)], "#F8E3DC", "none", 1.0, "q-hatch-alt"))
+    b += [qseg(a, (0, 6), (2, 6), ACC, 2.6, cls="q-construct"), qseg(a, (2, -2), (5, -2), RED, 2.6, cls="q-accent")]
+    b += [qtext(*a.p(1, 3), "popęd > 0", size=13, c=ACC, cls="q-construct-text"),
+          qtext(*a.p(3.5, -1.15), "popęd < 0", size=13, c=RED, cls="q-accent-text")]
+    return dual(with_hatches(svg(500, 285, "".join(b))))
 
 
 # ---------- Temat 3 ----------
@@ -184,33 +233,41 @@ def f_circle_arc():
     r = a.p(0.6, 0)[0] - O[0]
     b = [seg(a, (-0.8, 0), (0.8, 0), GRID, 1), seg(a, (0, -0.8), (0, 0.8), GRID, 1),
          f'<circle cx="{O[0]:.1f}" cy="{O[1]:.1f}" r="{r:.1f}" fill="none" stroke="{INK}" stroke-width="1.8"/>',
-         arc(*O, r, 8, 82, ACC, 2.6, True), seg(a, (0, 0), (0.6, 0), INK, 1.2), seg(a, (0, 0), (0, 0.6), INK, 1.2),
+         qarc(*O, r, 8, 82, ACC, 2.6, True, cls="q-construct"), seg(a, (0, 0), (0.6, 0), INK, 1.2), seg(a, (0, 0), (0, 0.6), INK, 1.2),
          arc(*O, 30, 0, 90, INK, 1.2), text(O[0] + 28, O[1] - 26, "φ", "start", 15, italic=True), dot(*O, 4)]
     A, B = a.p(0.6, 0), a.p(0, 0.6)
-    b += [dot(*A), dot(*B), arrow(A[0], A[1], A[0], A[1] - 70, GREEN), arrow(B[0], B[1], B[0] - 70, B[1], GREEN),
+    b += [dot(*A), dot(*B), qarrow(A[0], A[1], A[0], A[1] - 70, GREEN, cls="q-accent"),
+          qarrow(B[0], B[1], B[0] - 70, B[1], GREEN, cls="q-accent"),
           text(A[0] + 10, A[1] + 18, "A", "start", 15, weight="bold"), text(B[0] + 8, B[1] - 8, "B", "start", 15, weight="bold"),
-          text(A[0] + 8, A[1] - 60, "v", "start", 16, GREEN, True), text(B[0] - 64, B[1] - 8, "v", "start", 16, GREEN, True),
+          qtext(A[0] + 8, A[1] - 60, "v", "start", 16, GREEN, True, cls="q-accent-text"),
+          qtext(B[0] - 64, B[1] - 8, "v", "start", 16, GREEN, True, cls="q-accent-text"),
           text(O[0] - 8, O[1] + 18, "O", "end", 15, weight="bold"), text(O[0] + r / 2, O[1] + 18, "r = 0,6 m", size=12)]
-    return svg(400, 330, "".join(b))
+    return dual(svg(400, 330, "".join(b)))
 
 
 def f_braking():
     O = (60, 260)
     r = 200
-    b = [arc(*O, r, -5, 60, INK, 2), arc(*O, r + 0.01, 2, 28, ACC, 2.6, True), dot(*O, 4),
+    b = [arc(*O, r, -5, 60, INK, 2), qarc(*O, r + 0.01, 2, 28, ACC, 2.6, True, cls="q-construct"), dot(*O, 4),
          text(O[0] - 8, O[1] + 18, "O", "end", 15, weight="bold"), line(*O, O[0] + r, O[1], INK, 1.1, dash="5 4"),
          text(O[0] + r / 2, O[1] + 18, "R = 25 m", size=12)]
     P = (O[0] + r, O[1])
-    b += [dot(*P), text(P[0] + 10, P[1] + 18, "P", "start", 15, weight="bold"), arrow(P[0], P[1], P[0], P[1] - 70, GREEN),
-          text(P[0] + 8, P[1] - 60, "v", "start", 16, GREEN, True)]
+    b += [dot(*P), text(P[0] + 10, P[1] + 18, "P", "start", 15, weight="bold"),
+          qarrow(P[0], P[1], P[0], P[1] - 70, GREEN, cls="q-accent"),
+          qtext(P[0] + 8, P[1] - 60, "v", "start", 16, GREEN, True, cls="q-accent-text")]
     c = (500, 90)
     k = 34
-    b += [rect(380, 30, 180, 175, "white", GRID, 1.2, 8), text(470, 52, "przyspieszenia w P", size=12)]
+    b += [rect(380, 30, 180, 175, "white", GRID, 1.2, 8).replace("<rect ", '<rect class="q-badge" ', 1),
+          text(470, 52, "przyspieszenia w P", size=12)]
     b += [rect(c[0] - 4 * k, c[1], 4 * k, 3 * k, "none", INK, 1, dash="4 3")]
-    b += [arrow(*c, c[0] - 4 * k, c[1], ACC), arrow(*c, c[0], c[1] + 3 * k, GREEN), arrow(*c, c[0] - 4 * k, c[1] + 3 * k, RED), dot(*c, 3.5)]
-    b += [text(c[0] - 2 * k, c[1] - 6, "a_r = 4 m/s²", size=12, c=ACC), text(c[0] + 6, c[1] + 1.5 * k, "a_s =", "start", 12, GREEN), text(c[0] + 6, c[1] + 1.5 * k + 16, "3 m/s²", "start", 12, GREEN),
-          text(c[0] - 2.6 * k, c[1] + 3 * k + 18, "a = 5 m/s²", size=12, c=RED)]
-    return svg(580, 290, "".join(b))
+    b += [qarrow(*c, c[0] - 4 * k, c[1], ACC, cls="q-construct"),
+          qarrow(*c, c[0], c[1] + 3 * k, GREEN, cls="q-construct"),
+          qarrow(*c, c[0] - 4 * k, c[1] + 3 * k, RED, 2.8, cls="q-accent"), dot(*c, 3.5)]
+    b += [qtext(c[0] - 2 * k, c[1] - 6, "a_r = 4 m/s²", size=12, c=ACC, cls="q-construct-text"),
+          qtext(c[0] + 6, c[1] + 1.5 * k, "a_s =", "start", 12, GREEN, cls="q-construct-text"),
+          qtext(c[0] + 6, c[1] + 1.5 * k + 16, "3 m/s²", "start", 12, GREEN, cls="q-construct-text"),
+          qtext(c[0] - 2.6 * k, c[1] + 3 * k + 18, "a = 5 m/s²", size=12, c=RED, cls="q-accent-text")]
+    return dual(svg(580, 290, "".join(b)))
 
 
 def f_vertical_side():
@@ -219,13 +276,18 @@ def f_vertical_side():
     r = a.p(0.5, 0)[0] - S[0]
     P = a.p(0.5, 0)
     b = [f'<circle cx="{S[0]:.1f}" cy="{S[1]:.1f}" r="{r:.1f}" fill="none" stroke="{INK}" stroke-width="1.4" stroke-dasharray="5 4"/>',
-         line(*S, *P, INK, 1.8), dot(*S, 4), dot(*P, 7, ACC), text(S[0] - 8, S[1] - 8, "S", "end", 15, weight="bold"),
+         line(*S, *P, INK, 1.8), dot(*S, 4),
+         f'<circle class="q-star-fill" cx="{P[0]:.1f}" cy="{P[1]:.1f}" r="7" fill="{ACC}" stroke="{INK}" stroke-width="1.2"/>',
+         text(S[0] - 8, S[1] - 8, "S", "end", 15, weight="bold"),
          text(P[0] + 10, P[1] + 22, "P", "start", 15, weight="bold")]
-    b += [arrow(P[0] - 6, P[1], P[0] - 6 - 1.6 * 38, P[1], GREEN), text(P[0] - 40, P[1] - 18, "F_n = 1,6 N", "middle", 12, GREEN),
-          arrow(P[0], P[1] + 6, P[0], P[1] + 6 + 1.962 * 38, RED), text(P[0] + 8, P[1] + 70, "F_g = 1,962 N", "start", 12, RED),
-          arrow(P[0], P[1] - 8, P[0], P[1] - 70, ACC, 2), text(P[0] + 8, P[1] - 58, "v", "start", 16, ACC, True)]
+    b += [qarrow(P[0] - 6, P[1], P[0] - 6 - 1.6 * 38, P[1], GREEN, cls="q-construct"),
+          qtext(P[0] - 40, P[1] - 18, "F_n = 1,6 N", "middle", 12, GREEN, cls="q-construct-text"),
+          qarrow(P[0], P[1] + 6, P[0], P[1] + 6 + 1.962 * 38, RED, cls="q-accent"),
+          qtext(P[0] + 8, P[1] + 70, "F_g = 1,962 N", "start", 12, RED, cls="q-accent-text"),
+          qarrow(P[0], P[1] - 8, P[0], P[1] - 70, ACC, 2, cls="q-construct"),
+          qtext(P[0] + 8, P[1] - 58, "v", "start", 16, ACC, True, cls="q-construct-text")]
     b.append(text(S[0], S[1] + r + 24, "r = 0,5 m", size=12))
-    return svg(420, 330, "".join(b))
+    return dual(svg(420, 330, "".join(b)))
 
 
 def f_conical():
@@ -257,23 +319,33 @@ def f_conical():
 def f_momentum():
     a = Axes(60, 300, 330, 250, (-5, 3), (-1, 6))
     b = [a.draw(range(-5, 4), range(-1, 7), "p_x [kg·m/s]", "p_y [kg·m/s]"), seg(a, (0, -1), (0, 6), INK, 1.2), seg(a, (-5, 0), (3, 0), INK, 1.2)]
-    b += [vec(a, (0, 0), (2, 5), ACC), vec(a, (2, 5), (-4, 5), RED, 2.4, "8 5"), vec(a, (0, 0), (-4, 5), GREEN)]
-    b += [text(*a.p(1.4, 2.4), "p_przed", "start", 14, ACC, True), text(*a.p(-1, 5.3), "J_W", "middle", 14, RED, True),
-          text(*a.p(-2.4, 2.4), "p_po", "end", 14, GREEN, True)]
-    return svg(430, 330, "".join(b))
+    b += [qvec(a, (0, 0), (2, 5), ACC, cls="q-construct"),
+          qvec(a, (2, 5), (-4, 5), RED, 2.4, "8 5", cls="q-accent"),
+          qvec(a, (0, 0), (-4, 5), GREEN, cls="q-construct")]
+    b += [qtext(*a.p(1.4, 2.4), "p_przed", "start", 14, ACC, True, cls="q-construct-text"),
+          qtext(*a.p(-1, 5.3), "J_W", "middle", 14, RED, True, cls="q-accent-text"),
+          qtext(*a.p(-2.4, 2.4), "p_po", "end", 14, GREEN, True, cls="q-construct-text")]
+    return dual(svg(430, 330, "".join(b)))
 
 
 def f_momentum_sum():
     a = Axes(60, 310, 210, 270, (-3, 4), (-7, 7))
     b = [a.draw(range(-3, 5), range(-6, 7, 2), "p_x", "p_y"), seg(a, (0, -7), (0, 7), INK, 1.2), seg(a, (-3, 0), (4, 0), INK, 1.2)]
-    b += [vec(a, (0, 0), (3, 4), ACC), vec(a, (0, 0), (-1, 2), GREEN), vec(a, (0, 0), (-2, -6), RED)]
-    b += [text(*a.p(3.1, 4.2), "p_1", "start", 15, ACC, True), text(*a.p(-1.1, 2.3), "p_2", "end", 15, GREEN, True),
-          text(*a.p(-2.1, -6.1), "p_3", "end", 15, RED, True)]
+    b += [qvec(a, (0, 0), (3, 4), ACC, cls="q-construct"),
+          qvec(a, (0, 0), (-1, 2), GREEN, cls="q-construct"),
+          qvec(a, (0, 0), (-2, -6), RED, cls="q-accent")]
+    b += [qtext(*a.p(3.1, 4.2), "p_1", "start", 15, ACC, True, cls="q-construct-text"),
+          qtext(*a.p(-1.1, 2.3), "p_2", "end", 15, GREEN, True, cls="q-construct-text"),
+          qtext(*a.p(-2.1, -6.1), "p_3", "end", 15, RED, True, cls="q-accent-text")]
     c = Axes(320, 260, 140, 200, (-0.5, 3.5), (-0.5, 6.5))
-    b += [vec(c, (0, 0), (3, 4), ACC), vec(c, (3, 4), (2, 6), GREEN), vec(c, (2, 6), (0, 0), RED), dot(*c.p(0, 0), 3.5),
-          text(*c.p(2.2, 1.6), "p_1", "start", 14, ACC, True), text(*c.p(2.7, 5.3), "p_2", "start", 14, GREEN, True),
-          text(*c.p(0.7, 3.4), "p_3", "end", 14, RED, True), text(390, 300, "suma = 0", size=14, weight="bold")]
-    return svg(500, 340, "".join(b))
+    b += [qvec(c, (0, 0), (3, 4), ACC, cls="q-construct"),
+          qvec(c, (3, 4), (2, 6), GREEN, cls="q-construct"),
+          qvec(c, (2, 6), (0, 0), RED, cls="q-accent"), dot(*c.p(0, 0), 3.5),
+          qtext(*c.p(2.2, 1.6), "p_1", "start", 14, ACC, True, cls="q-construct-text"),
+          qtext(*c.p(2.7, 5.3), "p_2", "start", 14, GREEN, True, cls="q-construct-text"),
+          qtext(*c.p(0.7, 3.4), "p_3", "end", 14, RED, True, cls="q-accent-text"),
+          text(390, 300, "suma = 0", size=14, weight="bold")]
+    return dual(svg(500, 340, "".join(b)))
 
 
 def cart(x, y, w, label, fill="#EAE4D8"):
