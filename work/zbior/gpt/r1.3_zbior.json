@@ -1,0 +1,1501 @@
+[
+  {
+    "id": "z53.1",
+    "decyzja": "włączyć",
+    "dzial": "magnetyzm",
+    "temat": "MG01",
+    "wymagania": "IX.6, I.8",
+    "typ": "zamknięte",
+    "wstep": "Dwa równoległe bardzo długie przewody, przez którymi płyną prądy o natężeniach I_{1} = 5 A i I_{2} = 10 A, umieszczono w powietrzu w odległości d = 30 cm od siebie.",
+    "polecenie": "Wskaż, na którym wykresie poprawnie przedstawiono zależność B_{1}(r) indukcji pola magnetycznego wytworzonego tylko przez przewodnik, w którym płynie prąd o natężeniu I_{1} w odległości r od tego przewodnika.",
+    "warianty": [
+      [
+        "A",
+        "z53_1_2.png"
+      ],
+      [
+        "B",
+        "z53_1_3.png"
+      ],
+      [
+        "C",
+        "z53_1_4.png"
+      ],
+      [
+        "D",
+        "z53_1_5.png"
+      ]
+    ],
+    "poprawna": [
+      "C"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "C",
+    "rozwiazanie": "Wartość indukcji pola magnetycznego wytworzonego przez przewodnik prostoliniowy\nmożesz obliczyć ze wzoru: B(r) = (μ_{0}μ_{r}I)/(2πr).\nZauważ, że wartość indukcji B jest w tym wzorze odwrotnie proporcjonalna do odległości r.\nZależność indukcji pola magnetycznego B(r), wytworzonego tylko przez przewodnik, w którym płynie prąd o natężeniu I_{1}, poprawnie przedstawiono więc na wykresie C.",
+    "wskazowka": "Zależność indukcji od odległości wynika ze wzoru dla długiego prostoliniowego przewodnika.",
+    "rysunki": [
+      "z53_1.png",
+      "z53_1_2.png",
+      "z53_1_3.png",
+      "z53_1_4.png",
+      "z53_1_5.png"
+    ],
+    "poprawki": [
+      "wstep: odczytano I_{1}, I_{2}, d i znaki = (s. 54); zachowano oryginalne „przez którymi”.",
+      "polecenie: 'K ⟨uszkodzony znak ekstrakcji⟩L⟨uszkodzony znak ekstrakcji⟩' → 'B_{1}(r)'",
+      "polecenie: 'o natężeniu M w odległości L' → 'o natężeniu I_{1} w odległości r'",
+      "rozwiazanie: 'OPOQ<\\nmożesz obliczyć ze wzoru: N⟨uszkodzony znak ekstrakcji⟩A⟨uszkodzony znak ekstrakcji⟩\\n/RS .' → 'możesz obliczyć ze wzoru: B(r) = (μ_{0}μ_{r}I)/(2πr).'",
+      "rozwiazanie: 'B⟨uszkodzony znak ekstrakcji⟩A⟨uszkodzony znak ekstrakcji⟩' → 'B(r)'",
+      "rozwiazanie: '+⟨uszkodzony znak ekstrakcji⟩' → 'I_{1}'",
+      "warianty: odtworzono graficzne warianty A–D według kolejności w PDF i nazw ekstrakcji",
+      "typ: korekta typu: wybór jednej odpowiedzi z czterech rysunków"
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z53.2",
+    "decyzja": "włączyć",
+    "dzial": "magnetyzm",
+    "temat": "MG01",
+    "wymagania": "IX.1, IX.2, IX.6, I.5, I.7",
+    "typ": "otwarte",
+    "wstep": "Dwa równoległe bardzo długie przewody, przez którymi płyną prądy o natężeniach I_{1} = 5 A i I_{2} = 10 A, umieszczono w powietrzu w odległości d = 30 cm od siebie.",
+    "polecenie": "Na wykresie przedstawiono zależność B_{1}(r) i B_{2}(r) wartości indukcji pól magnetycznych wytworzonych przez prądy w punkcie znajdującym się między przewodami, w odległości r od lewego przewodnika.\nUzupełnij zdania, wpisując w wykropkowane miejsca odpowiednie stwierdzenia wybrane spośród wyrażeń w nawiasie.\n(takie same, różne, zgodne, przeciwne, skierowane w górę rysunku, skierowane w dół rysunku, równe zeru, różne od zera)\nPunkt przecięcia obu wykresów to punkt, w którym wartości wektorów indukcji pola magnetycznego pochodzącego od obu przewodników mają ……………… wartości.\nPonieważ wartości wektorów indukcji pola magnetycznego pochodzącego od obu przewodników mają w tym punkcie ……………… zwroty, to wypadkowe pole magnetyczne jest ……………… .",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Trzy uzupełnienia w kolejności: takie same, przeciwne, równe zeru.",
+    "odpowiedz": "takie same, przeciwne, równe zeru",
+    "rozwiazanie": "W punkcie przecięcia wykresów wartości obu funkcji są sobie równe B_{1}(r) = B_{2}(r), czyli\nwartości wektorów indukcji pola magnetycznego wytworzone w tym punkcie przez każdy z przewodników są jednakowe. Aby ustalić zwrot wektorów indukcji pola magnetycznego, należy posłużyć się regułą prawej dłoni dla przewodnika prostoliniowego.\nJak pokazuje powyższy rysunek zwroty obu wektorów są przeciwne. Tak więc wypadkowe\npole magnetyczne jest równe B_{C} = B_{1} − B_{2} = 0 T.",
+    "wskazowka": "W punkcie przecięcia porównaj wartości indukcji i zastosuj regułę prawej dłoni do obu przewodników.",
+    "rysunki": [
+      "z53_1.png",
+      "z53_2_2.png",
+      "z53_2_3.png"
+    ],
+    "poprawki": [
+      "wstep: odczytano I_{1}, I_{2}, d i znaki = (s. 54); zachowano oryginalne „przez którymi”.",
+      "polecenie: 'N⟨uszkodzony znak ekstrakcji⟩A⟨uszkodzony znak ekstrakcji⟩ i N/⟨uszkodzony znak ekstrakcji⟩A⟨uszkodzony znak ekstrakcji⟩' → 'B_{1}(r) i B_{2}(r)'",
+      "polecenie: 'odległości A' → 'odległości r'",
+      "rozwiazanie: 'N⟨uszkodzony znak ekstrakcji⟩A⟨uszkodzony znak ekstrakcji⟩N/⟨uszkodzony znak ekstrakcji⟩A⟨uszkodzony znak ekstrakcji⟩' → 'B_{1}(r) = B_{2}(r)'",
+      "rozwiazanie: 'NT ⟨uszkodzony znak ekstrakcji⟩N⟨uszkodzony znak ekstrakcji⟩U N/ ⟨uszkodzony znak ekstrakcji⟩0 T' → 'B_{w} = B_{1} − B_{2} = 0 T'",
+      "rozwiazanie: 'B_{w} =' → 'B_{C} ='",
+      "polecenie: przywrócono wykropkowane miejsca zgodnie z PDF"
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z54.1",
+    "decyzja": "włączyć",
+    "dzial": "elektrostatyka",
+    "temat": "E1",
+    "wymagania": "VII.2, I.5, I.7",
+    "typ": "rysunek",
+    "wstep": "Dwa ładunki dodatnie o wartościach q_{1} = 2 µC i q_{2} = 4 µC znajdują się w odległości R = 2 m\nod siebie. Na prostej łączącej ładunki, pomiędzy nimi, ustawiono trzeci ładunek dodatni q_{3}, przy czym odległość ładunku q_{3} od q_{1} była zmieniana. W tabeli przedstawiono wartości siły wypadkowej działającej na ładunek q_{3} w zależności od odległości od ładunku q_{1}.\nPod wpływem działających sił ładunki nie mogą się poruszać.\n| x (m) | F_{w} (N) |\n| 0,2 | 0,439 |\n| 0,3 | 0,188 |\n| 0,4 | 0,099 |\n| 0,5 | 0,056 |",
+    "polecenie": "Narysuj opisany układ ładunków, gdy x = 0,2 m i zaznacz na nim siły działające\nna ładunek q_{3}. Następnie oblicz wartość tego ładunku.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "q_{3}",
+        "wartosc": 1,
+        "jednostka": "µC",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "Rysunek q_{1}, q_{3}, q_{2} w tej kolejności; F_{13} w prawo, F_{23} w lewo; prawo Coulomba i różnica sił; q_{3} = 1 µC.",
+    "odpowiedz": "q_{3} = 1 µC",
+    "rozwiazanie": "Na rysunku przedstawiono opisaną w treści zadania sytuację.\nF_{13} to wartość siły, z jaką ładunek q_{1} działa na q_{3}, natomiast F_{23} to wartość siły, z jaką ładunek q_{2} działa na q_{3}. Wartość siły wypadkowej zapiszemy jako: F_{w} = F_{13} − F_{23}.\nNatomiast wartości sił F_{13} i F_{23} zgodnie z prawem Coulomba mają postać:\nF_{13} = k (q_{1}·q_{3})/x²    F_{23} = k (q_{2}·q_{3})/(R − x)²,\ngdzie x oznacza odległość pomiędzy ładunkami q_{1} i q_{3}, natomiast R − x to odległość pomiędzy ładunkami q_{2} i q_{3}. Pamiętać należy, że R = 2 m.\nSiła wypadkowa wobec powyższego wyraża się zależnością:\nF_{w} = k·(q_{1}·q_{3})/x² − k (q_{2}·q_{3})/(R − x)².\nZ czego wynika, że:\nq_{3} = F_{w}/((k·q_{1})/x² − (k·q_{2})/(R − x)²) [N/(((N·m²)/C²·C)/m²) = (N·m²·C)/(N·m²) = C].\nChcąc obliczyć wartość ładunku q_{3}, z tabeli należy wybrać dowolną wartość siły wypadkowej i odpowiadającą jej odległość.\nPo podstawieniu danych liczbowych otrzymamy q_{3} = 1 µC.",
+    "wskazowka": "Należy zapisać siły od obu ładunków osobno, uwzględniając ich zwroty i różne odległości.",
+    "rysunki": [],
+    "poprawki": [
+      "rozwiazanie: s. 56: ułamki, analiza jednostek, indeksy; usunięto etykiety rysunku wtrącone do tekstu (brak nazwy pliku w ekstrakcji).",
+      "wstep: przywrócono indeksy dolne lub wykładniki jednostek: Fw, q1, q2, q3",
+      "polecenie: przywrócono indeksy dolne lub wykładniki jednostek: q3",
+      "odpowiedz: przywrócono indeksy dolne lub wykładniki jednostek: q3"
+    ],
+    "uwagi": "Rysunek rozwiązania jest na s. 56 PDF, ale ekstrakcja nie zawiera nazwy PNG; kryteria obejmują rysunek i wartość liczbową."
+  },
+  {
+    "id": "z54.2",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M2",
+    "wymagania": "II.13, VII.2",
+    "typ": "zamknięte",
+    "wstep": "Dwa ładunki dodatnie o wartościach q_{1} = 2 µC i q_{2} = 4 µC znajdują się w odległości R = 2 m\nod siebie. Na prostej łączącej ładunki, pomiędzy nimi, ustawiono trzeci ładunek dodatni q_{3}, przy czym odległość ładunku q_{3} od q_{1} była zmieniana. W tabeli przedstawiono wartości siły wypadkowej działającej na ładunek q_{3} w zależności od odległości od ładunku q_{1}.\nPod wpływem działających sił ładunki nie mogą się poruszać.\n| x (m) | F_{w} (N) |\n| 0,2 | 0,439 |\n| 0,3 | 0,188 |\n| 0,4 | 0,099 |\n| 0,5 | 0,056 |",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nGdyby w opisanej sytuacji ładunek q_{2} mógł się poruszać, to pod wpływem siły wypadkowej działającej na niego ze strony nieruchomych ładunków q_{1} i q_{3} poruszałby się ruchem",
+    "warianty": [
+      [
+        "1",
+        "jednostajnie przyspieszonym,"
+      ],
+      [
+        "2",
+        "jednostajnie opóźnionym,"
+      ],
+      [
+        "3",
+        "niejednostajnie zmiennym,"
+      ],
+      [
+        "A",
+        "ponieważ wartość siły wypadkowej jest jest stała w czasie ruchu."
+      ],
+      [
+        "B",
+        "ponieważ wartość siły wypadkowej jest zmienna w czasie ruchu."
+      ],
+      [
+        "C",
+        "ponieważ wartość siły wypadkowej jest równa zeru."
+      ]
+    ],
+    "poprawna": [
+      "3",
+      "B"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "3. B",
+    "rozwiazanie": "Gdyby w opisanej sytuacji ładunek q_{2} mógł się poruszać, to pod wpływem siły wypadkowej działającej na niego ze strony nieruchomych ładunków q_{1} i q_{3} poruszałby się ruchem niejednostajnie zmiennym.\nNa ładunek działają dwie siły, których wartości zmieniają się wraz z odległością. Im większa odległość, tym wartości sił są mniejsze, a co za tym idzie – maleje wartość siły wypadkowej.\nWobec tego pod działaniem siły zmiennej w czasie ładunek będzie poruszał się ruchem zmiennym niejednostajnie.",
+    "wskazowka": "Sprawdź, czy wraz ze zmianą położenia ładunku zmienia się wartość siły wypadkowej.",
+    "rysunki": [],
+    "poprawki": [
+      "warianty: odtworzono warianty z tabeli lub rozbitego składu PDF w postaci par [etykieta, tekst]",
+      "warianty: wspólny łącznik tabeli „ponieważ wartość siły wypadkowej jest” dołączono do każdego uzasadnienia.",
+      "wstep: przywrócono indeksy dolne lub wykładniki jednostek: Fw, q1, q2, q3",
+      "polecenie: przywrócono indeksy dolne lub wykładniki jednostek: q1, q2, q3",
+      "rozwiazanie: przywrócono indeksy dolne lub wykładniki jednostek: q1, q2, q3"
+    ],
+    "uwagi": "W tabeli źródłowej s. 56 w łączniku i wariancie A powtarza się słowo „jest”; zachowano oryginalną treść."
+  },
+  {
+    "id": "z55.1",
+    "decyzja": "pominąć",
+    "dzial": "elektrostatyka",
+    "temat": "Pojemność i energia kondensatorów",
+    "wymagania": "VII.10",
+    "typ": "otwarte",
+    "wstep": "Dwie metalowe płyty o powierzchni 3 cm² każda ustawiono równolegle w odległości 2 cm od siebie. Powstał w ten sposób płaski kondensator powietrzny. Kondensator ten podłączono do źródła napięcia stałego 9 V. Następnie do środka kondensatora wprowadzono odizolowaną metalową płytę, która dotknęła dolnej okładki. Metalowa płyta miała grubość 1 cm i powierzchnię 3 cm² (patrz rysunek).",
+    "polecenie": "Oblicz zmianę energii kondensatora po wprowadzeniu metalowej płytki w porównaniu ze stanem bez płytki.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "ΔE",
+        "wartosc": 5.38e-12,
+        "jednostka": "J",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "ΔE = 5,38·10^{−12} J",
+    "rozwiazanie": "Po wprowadzeniu metalowej płytki do wnętrza kondensatora jego pojemność rośnie, bo powstał kondensator, który ma mniejszą odległość między swoimi okładkami:\nC_{1} = ε_{0}·S/d; C_{2} = ε_{0}·S/((1/2)d) = 2·ε_{0}·S/d = 2·C_{1}.\nEnergia naładowanego kondensatora przed umieszczeniem wewnątrz metalowej płytki:\nE_{1} = (1/2)·C_{1}·U² = (1/2) ε_{0}·S/d·U².\nEnergia naładowanego kondensatora po umieszczeniu wewnątrz metalowej płytki:\nE_{2} = ε_{0} S/d·U².\nZmiana energii naładowanego kondensatora:\nΔE = E_{2} − E_{1} = ε_{0} S/d·U² − (1/2) ε_{0} S/d·U² = (1/2) ε_{0} S/d·U² [C²/(N·m²)·m²/m·V² = C²/J·J²/C² = J].\nPo podstawieniu danych do wzoru otrzymujemy:\nΔE = (1/2)·8,85·10^{−12}·(3·10^{−4})/(2·10^{−2})·81 = 5,38·10^{−12} J.",
+    "wskazowka": "",
+    "rysunki": [
+      "z55_1.png",
+      "z55_1_2.png",
+      "z55_1_3.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: odtworzono rozbite wzory i znaki według PDF",
+      "odpowiedz: odtworzono zapis odpowiedzi z PDF",
+      "wstep: przywrócono indeksy dolne lub wykładniki jednostek: cm2"
+    ],
+    "uwagi": "Wymaga wzorów na pojemność kondensatora płaskiego i energię naładowanego kondensatora, których PP 2024 nie obejmuje. Wymagania wskazują jedynie część zgodną z PP 2024."
+  },
+  {
+    "id": "z56.1",
+    "decyzja": "włączyć",
+    "dzial": "elektrostatyka",
+    "temat": "E2",
+    "wymagania": "VII.1, VII.6",
+    "typ": "zamknięte",
+    "wstep": "Metalową kulę zamocowano na izolującym elektrycznie uchwycie. Kulę tę zbliżono do naładowanej dodatnio płyty (patrz rysunek).",
+    "polecenie": "Zaznacz prawidłowe zakończenie zdania.\nRozkład ładunków na kuli poprawnie przedstawiono na rysunku",
+    "warianty": [
+      [
+        "A",
+        ""
+      ],
+      [
+        "B",
+        ""
+      ],
+      [
+        "C",
+        ""
+      ],
+      [
+        "D",
+        ""
+      ]
+    ],
+    "poprawna": [
+      "C"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "C",
+    "rozwiazanie": "Kula jest izolowana elektrycznie, więc całkowita liczba ładunków na tej kuli nie ulegnie zmianie. Ładunki w wyniku zjawiska indukcji elektrostatycznej zostaną rozsunięte.",
+    "wskazowka": "Należy rozważyć przemieszczenie elektronów w izolowanej metalowej kuli z zachowaniem jej całkowitego ładunku.",
+    "rysunki": [
+      "z56_1.png",
+      "z56_1_2.png",
+      "z56_1_3.png",
+      "z56_1_4.png",
+      "z56_1_5.png",
+      "z56_1_6.png",
+      "z56_1_7.png",
+      "z56_1_8.png",
+      "z56_1_9.png",
+      "z56_1_10.png",
+      "z56_1_11.png"
+    ],
+    "poprawki": [
+      "warianty: przywrócono etykiety A–D z s. 57; 11 fragmentów ilustracji nie pozwala ustalić przyporządkowania nazw bez PNG",
+      "typ: korekta typu: wybór jednej odpowiedzi z czterech rysunków"
+    ],
+    "uwagi": "PDF jest czytelny, ale brak samodzielnych PNG. Ekstrakcja wskazuje 11 fragmentów rysunków; przyporządkowanie wariantów A–D wymaga sprawdzenia po imporcie grafik."
+  },
+  {
+    "id": "z57.1",
+    "decyzja": "włączyć",
+    "dzial": "elektrostatyka",
+    "temat": "E3",
+    "wymagania": "VII.9, II.20",
+    "typ": "zamknięte",
+    "wstep": "Proton i elektron przyspieszano napięciem elektrycznym i wstrzeliwano w pole magnetyczne o indukcji →{B} prostopadle do linii pola. Obie cząstki zataczały półokręgi i opuszczały obszar pola magnetycznego. Na rysunku zaznaczono schematycznie tylko tor protonu.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nPorównując prędkości obu cząstek można stwierdzić, że jeżeli przyspieszano je tym samym napięciem U, to prędkość protonu jest",
+    "warianty": [
+      [
+        "1",
+        "taka sama jak prędkość elektronu,"
+      ],
+      [
+        "2",
+        "większa niż prędkość elektronu,"
+      ],
+      [
+        "3",
+        "mniejsza niż prędkość elektronu,"
+      ],
+      [
+        "A",
+        "ponieważ obie cząstki mają taką samą energię kinetyczną."
+      ],
+      [
+        "B",
+        "ponieważ proton ma większą masę i taki sam ładunek jak elektron."
+      ],
+      [
+        "C",
+        "ponieważ elektron ma większy pęd."
+      ]
+    ],
+    "poprawna": [
+      "3",
+      "B"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "3. B",
+    "rozwiazanie": "Zauważ, że cząstki mają ładunki elektryczne o takiej samej wartości oraz zostały przyspieszone tym samym napięciem, co oznacza, że zyskały taką samą energię kinetyczną:\n(m·v²)/2 = q·U.\nWyznaczając v = √((2·q·U)/m), należy stwierdzić, że skoro proton ma większą masę, to uzyska prędkość o mniejszej wartości.",
+    "wskazowka": "Należy porównać przyrost energii kinetycznej przy tym samym napięciu, a następnie uwzględnić masy cząstek.",
+    "rysunki": [
+      "z57_1.png"
+    ],
+    "poprawki": [
+      "wstep: 'NWX' → '→{B}'",
+      "rozwiazanie: odtworzono rozbite wzory i znaki według PDF",
+      "warianty: odtworzono warianty z tabeli lub rozbitego składu PDF w postaci par [etykieta, tekst]",
+      "warianty: wspólny łącznik tabeli „prędkość elektronu, ponieważ” dołączono do każdego uzasadnienia."
+    ],
+    "uwagi": "Klucz CKE 3.B zachowano. W uzasadnieniu „taki sam ładunek” należy rozumieć jako jednakową wartość bezwzględną ładunku; znaki protonu i elektronu są przeciwne. A także opisuje prawdziwą przesłankę, ale samodzielnie nie wyjaśnia różnicy prędkości."
+  },
+  {
+    "id": "z57.2",
+    "decyzja": "włączyć",
+    "dzial": "magnetyzm",
+    "temat": "MG02",
+    "wymagania": "IX.2, IX.4, II.10",
+    "typ": "zamknięte",
+    "wstep": "Proton i elektron przyspieszano napięciem elektrycznym i wstrzeliwano w pole magnetyczne o indukcji →{B} prostopadle do linii pola. Obie cząstki zataczały półokręgi i opuszczały obszar pola magnetycznego. Na rysunku zaznaczono schematycznie tylko tor protonu.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nGdy obie cząstki przyspieszymy do takich samych wartości prędkości, to promień okręgu, jaki zatoczy proton w polu magnetycznym, w porównaniu z promieniem okręgu zatoczonego przez elektron w tym polu, jest",
+    "warianty": [
+      [
+        "1",
+        "taki sam,"
+      ],
+      [
+        "2",
+        "większy,"
+      ],
+      [
+        "3",
+        "mniejszy,"
+      ],
+      [
+        "A",
+        "ponieważ obie cząstki mają taką samą energię kinetyczną."
+      ],
+      [
+        "B",
+        "ponieważ proton ma większą masę i taki sam ładunek jak elektron."
+      ],
+      [
+        "C",
+        "ponieważ elektron ma większy pęd."
+      ]
+    ],
+    "poprawna": [
+      "2",
+      "B"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "2. B",
+    "rozwiazanie": "Zauważ, że od chwili wejścia cząstki naładowanej w obszar pola magnetycznego działa na nią siła Lorentza, która spełnia rolę siły dośrodkowej.\nF_{d} = F_{L}\n(m·v²)/r = q·v·B·sin 90°\n(m·v)/r = q·B\nr = (m·v)/(q·B).\nZatem proton zatoczy okrąg o większym promieniu, gdyż ma większą masę przy tym samym ładunku.",
+    "wskazowka": "Należy przyrównać siłę Lorentza do siły dośrodkowej i porównać promienie przy tych samych wartościach prędkości.",
+    "rysunki": [
+      "z57_1.png"
+    ],
+    "poprawki": [
+      "wstep: 'NWX' → '→{B}'",
+      "rozwiazanie: odtworzono rozbite wzory i znaki według PDF",
+      "warianty: odtworzono warianty z tabeli lub rozbitego składu PDF w postaci par [etykieta, tekst]",
+      "warianty: wspólny łącznik tabeli „ponieważ” dołączono do każdego uzasadnienia."
+    ],
+    "uwagi": "Wariant B mówi o „takim samym ładunku”; w rzeczywistości cząstki mają przeciwne znaki i jednakowe wartości bezwzględne ładunku. Zachowano oryginał."
+  },
+  {
+    "id": "z58.1",
+    "decyzja": "włączyć",
+    "dzial": "elektrostatyka",
+    "temat": "E3",
+    "wymagania": "VII.3, VII.7, II.13, I.7, I.9",
+    "typ": "otwarte",
+    "wstep": "W jednorodnych polach elektrycznych przyspieszano cząstkę poruszającą się równolegle do linii tych pól. Na wykresie przedstawiono zależność wartości przyspieszenia uzyskiwanego przez cząstkę od wartości natężenia pola. W tabeli zapisano masy i wartości ładunków wybranych cząstek.\n| Nazwa cząstki | Masa (kg) | Ładunek (C) |\n| elektron | 9,11·10^{−31} | 1,6·10^{−19} |\n| proton | 1,67·10^{−27} | 1,6·10^{−19} |\n| cząstka alfa | 6,68·10^{−27} | 3,2·10^{−19} |\n| neutron | 1,67·10^{−27} | 0 |",
+    "polecenie": "Na podstawie danych zawartych na wykresie oraz w tabeli oblicz i zapisz, którą z wymienionych w tabeli cząstek przyspieszano w polu elektrycznym. W obliczeniach pomiń wpływ siły grawitacji na ruch cząstki.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Zastosowanie F = q·E i F = m·a; odczyt q/m ≈ 10^{8} C/kg; identyfikacja protonu.",
+    "odpowiedz": "Proton.",
+    "rozwiazanie": "Na cząstkę naładowaną w obszarze pola elektrycznego działa siła F = q·E.\nZ II zasady dynamiki Newtona: a = F/m, zatem a = (q·E)/m, ponieważ wykresem zależności a(E) jest linia prosta, a współczynnik kierunkowy (czyli tangens nachylenia prostej do osi OX) będzie wynosić q/m.\nObliczamy tg α na podstawie danych zawartych na wykresie q/m = tg α ≈ 10^{8} i sprawdzamy, dla jakiej cząstki stosunek ładunku przez masę równy jest w przybliżeniu 10^{8}. Tak jest dla protonu.",
+    "wskazowka": "Należy połączyć zależność siły od natężenia pola z drugą zasadą dynamiki i odczytać nachylenie wykresu.",
+    "rysunki": [
+      "z58_1.png",
+      "z58_1_2.png"
+    ],
+    "poprawki": [
+      "wstep: wydzielono wstęp z polecenia i odtworzono tabelę z s. 59",
+      "polecenie: usunięto etykiety wykresu, wstęp przeniesiono do właściwego pola",
+      "rozwiazanie: odtworzono rozbite wzory i znaki według PDF"
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z59.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "Praca i energia mechaniczna",
+    "wymagania": "II.20, I.1, XII.5",
+    "typ": "otwarte",
+    "wstep": "Cyklotron AIC-144 służy do przyspieszania między innymi deuteronów (jąder izotopu wodoru ^{2}_{1}D). Maksymalna energia kinetyczna opuszczających cyklotron jąder wynosi\n60 MeV, a wartość indukcji pola magnetycznego 1 T.\nNa podstawie: http://nauka.money.pl/aparatura-badawcza/cyklotron-izochroniczny-aic-144-935543.html;\nhttp://www.ifj.edu.pl/str/dc/publikacje/1971.pdf [dostęp: 17.06.2015].",
+    "polecenie": "Oblicz wartość prędkości deuteronu opuszczającego cyklotron AIC-144.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "v",
+        "wartosc": 75800000.0,
+        "jednostka": "m/s",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "v = 7,58·10^{7} m/s",
+    "rozwiazanie": "W treści zadania zapisano, że maksymalna energia, jaką uzyskują deuterony, wynosi 60 MeV.\nKorzystając z przeliczenia jednostek 1eV = 1,6·10^{−19} J, otrzymujemy: 60 MeV = 96·10^{−12} J.\nWzór opisujący energię kinetyczną to: E_{k} = (m·v²)/2.\nPo przekształceniu: v = √((2·E_{k})/m) = √((192·10^{−12})/(3,34·10^{−27})) = 7,58·10^{7} m/s [√(J/kg) = √((kg·m²)/(kg·s²)) = m/s].",
+    "wskazowka": "Należy przeliczyć energię kinetyczną na dżule i zastosować jej związek z masą i prędkością deuteronu.",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: '21D' → '^{2}_{1}D'",
+      "odpowiedz: odtworzono zapis odpowiedzi z PDF",
+      "rozwiazanie: odtworzono rozbite wzory i znaki według PDF"
+    ],
+    "uwagi": "Błąd źródła na s. 244: 60 MeV = 9,6·10^{−12} J, nie 96·10^{−12} J. W liczniku pod pierwiastkiem powinno być 19,2·10^{−12}, nie 192·10^{−12}. Wynik 7,58·10^{7} m/s jest zgodny z klasycznym obliczeniem po poprawnym przeliczeniu energii. Zachowano tekst CKE. Ujęcie relatywistyczne (XII.2) daje nieco mniejszą wartość; w kluczu CKE zastosowano klasyczne E_{k}."
+  },
+  {
+    "id": "z59.2",
+    "decyzja": "włączyć",
+    "dzial": "magnetyzm",
+    "temat": "MG02",
+    "wymagania": "IX.2, IX.4, II.8, II.10, I.6",
+    "typ": "rysunek",
+    "wstep": "Cyklotron AIC-144 służy do przyspieszania między innymi deuteronów (jąder izotopu wodoru ^{2}_{1}D). Maksymalna energia kinetyczna opuszczających cyklotron jąder wynosi\n60 MeV, a wartość indukcji pola magnetycznego 1 T.\nNa podstawie: http://nauka.money.pl/aparatura-badawcza/cyklotron-izochroniczny-aic-144-935543.html;\nhttp://www.ifj.edu.pl/str/dc/publikacje/1971.pdf [dostęp: 17.06.2015].",
+    "polecenie": "Napięcie pomiędzy duantami zmienia się tak, jak pokazano na wykresie.\nUzupełnij dane na osi czasu, wpisując co najmniej dwie wartości. Załóż, że zmianę natężenia pola elektrycznego w czasie przebywania deuteronu między duantami można pominąć.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "T ≈ 1,31·10^{−7} s; poprawnie wyskalowane co najmniej dwa punkty osi czasu, np. 3,25·10^{−8} s i 16,4·10^{−8} s (jak w kluczu CKE).",
+    "odpowiedz": "z59_2_2.png",
+    "rozwiazanie": "Na cząstkę naładowaną w cyklotronie działa siła Lorenza, która pełni rolę siły dośrodkowej.\nZ porównania wartości sił otrzymujemy:\n(1) q·v·B = (m·v²)/R.\nJednocześnie cząstka porusza się po okręgu ruchem jednostajnym, zatem wzór opisujący prędkość jej ruchu to:\n(2) v = (2·π·R)/T.\nPo podstawieniu za v wzoru (2) do wzoru (1) i przekształceniu otrzymujemy wzór pozwalający obliczyć okres obiegu cząstki (a zatem okres zmian pola elektrycznego).\nT = (2·π·m)/(q·B) = (2·3,14·2·1,67·10^{−27})/(1,6·10^{−19}·1) = 13,12·10^{−8} s.\nWykres rozpoczyna się od zera i pierwsza dana naniesiona została dla ¼ wartości okresu.",
+    "wskazowka": "Należy wyznaczyć okres obiegu z warunku siły dośrodkowej i dopasować go do fazy przebiegu napięcia.",
+    "rysunki": [
+      "z59_2.png",
+      "z59_2_2.png"
+    ],
+    "poprawki": [
+      "wstep: '21D' → '^{2}_{1}D'",
+      "polecenie: '\\nU,\\nV' → ''",
+      "odpowiedz: odpowiedź graficzna s. 368; etykiety osi nie są samodzielną odpowiedzią",
+      "rozwiazanie: odtworzono rozbite wzory i znaki według PDF",
+      "typ: korekta typu: odpowiedź wymaga uzupełnienia rysunku lub wykresu"
+    ],
+    "uwagi": "Klucz graficzny s. 368 podaje 3,25·10^{−8} s i 16,4·10^{−8} s; T/4 przy T z rozwiązania to 3,28·10^{−8} s. Zachowano źródłowe zaokrąglenie."
+  },
+  {
+    "id": "z60.1",
+    "decyzja": "włączyć",
+    "dzial": "elektrostatyka",
+    "temat": "E2",
+    "wymagania": "VII.6, VII.9, VII.10",
+    "typ": "P-F",
+    "wstep": "Dwie jednakowe, równoległe do siebie okładki kondensatora płaskiego były jednorodnie naładowane różnoimiennymi ładunkami o takich samych wartościach. Kondensator ten nie był podłączony do źródła napięcia. Przyjmujemy, że pole elektrostatyczne między okładkami kondensatora było jednorodne, a poza tym obszarem – równe zeru. Pomiędzy okładki wsunięto nienaładowaną elektrycznie, wykonaną z przewodnika płytkę. Płytka miała grubość x, przy czym 0 < x < d, gdzie d – odległość między okładkami kondensatora. Pozostałe wymiary płytki były takie same jak wymiary okładek kondensatora. Pole powierzchni okładek wynosiło S. Płytka nie stykała się z żadną z okładek kondensatora. Opisaną sytuację przedstawiono na rysunku. Przestrzeń między okładkami kondensatora była wypełniona powietrzem, którego względną przenikalność elektryczną można przyjąć za równą 1 i traktować ten kondensator tak samo, jakby między jego okładkami znajdowała się próżnia.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.\nPo wsunięciu płytki między okładki kondensatora",
+    "warianty": [
+      [
+        "1",
+        "natężenie pola elektrostatycznego w całej przestrzeni między okładkami kondensatora było równe zeru."
+      ],
+      [
+        "2",
+        "natężenie pola elektrostatycznego wewnątrz płytki wynosiło zero."
+      ],
+      [
+        "3",
+        "wartość napięcia między okładkami zmniejszyła się."
+      ]
+    ],
+    "poprawna": [
+      "F",
+      "P",
+      "P"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. F\n2. P\n3. P",
+    "rozwiazanie": "Na brzegach metalowej płytki wyindukowały się ładunki elektryczne o przeciwnych znakach i takich samych wartościach, jak ładunki na najbliższych okładkach kondensatora. Opisaną sytuację pokazano na rysunku.\nPowstały dwa połączone szeregowo kondensatory.\n1. Pomiędzy okładkami kondensatora, a płytką natężenie pola elektrostatycznego było takie samo, jak przed włożeniem płytki (linie pola elektrostatycznego równoległe do siebie, a wartości ładunków na brzegach płytki takie same, jak na okładkach kondensatora).\n2. W przewodniku umieszczonym w polu elektrycznym następuje przepływ ładunku. Trwa on tak długo, aż wewnątrz przewodnika zaniknie pole elektryczne i ustali się stały potencjał – wówczas na nośniki nie działają już siły, które wymuszałyby ich dalszy ruch. W efekcie natężenie pola w dowolnym punkcie wewnątrz przewodnika staje się równe zeru.\n3. Przed włożeniem płytki, wartość napięcia między okładkami kondensatora była równa\nU = E·d, gdzie E – wartość natężenia pola elektrostatycznego, d – odległość między\nokładkami kondensatora. Po włożeniu płytki napięcie miało wartość:\nU' = E·y_{1} + E·y_{2} = E(y_{1} + y_{2}) = E(d − x) < E·d = U (y_{1}, y_{2} są odległościami między\nzewnętrznymi okładkami kondensatora a brzegami płytki, natomiast x jest grubością płytki).",
+    "wskazowka": "Należy rozpatrzyć oddzielnie pole w przewodniku i w szczelinach powietrznych, a potem obliczyć napięcie.",
+    "rysunki": [
+      "z60_1.png",
+      "z60_1_2.png",
+      "z60_1_3.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: \"U ' = E ⋅ y + E ⋅ y = E(y + y ) = E(d − x) < E ⋅ d = U (y1, y2 są odległościami między\\n1 2 1 2\" → \"U' = E·y_{1} + E·y_{2} = E(y_{1} + y_{2}) = E(d − x) < E·d = U (y_{1}, y_{2} są odległościami między\"",
+      "warianty: wydzielono trzy zdania tabeli P/F"
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z60.2",
+    "decyzja": "pominąć",
+    "dzial": "elektrostatyka",
+    "temat": "Pojemność i energia kondensatorów",
+    "wymagania": "VII.10",
+    "typ": "otwarte",
+    "wstep": "Dwie jednakowe, równoległe do siebie okładki kondensatora płaskiego były jednorodnie naładowane różnoimiennymi ładunkami o takich samych wartościach. Kondensator ten nie był podłączony do źródła napięcia. Przyjmujemy, że pole elektrostatyczne między okładkami kondensatora było jednorodne, a poza tym obszarem – równe zeru. Pomiędzy okładki wsunięto nienaładowaną elektrycznie, wykonaną z przewodnika płytkę. Płytka miała grubość x, przy czym 0 < x < d, gdzie d – odległość między okładkami kondensatora. Pozostałe wymiary płytki były takie same jak wymiary okładek kondensatora. Pole powierzchni okładek wynosiło S. Płytka nie stykała się z żadną z okładek kondensatora. Opisaną sytuację przedstawiono na rysunku. Przestrzeń między okładkami kondensatora była wypełniona powietrzem, którego względną przenikalność elektryczną można przyjąć za równą 1 i traktować ten kondensator tak samo, jakby między jego okładkami znajdowała się próżnia.",
+    "polecenie": "Kondensator z przewodzącą płytką między jego okładkami można traktować jako układ dwóch kondensatorów połączonych szeregowo. Pojemności kondensatorów C_{1} i C_{2} oraz pojemność zastępczą C układu tych dwóch kondensatorów połączonych szeregowo spełniają relację 1/C = 1/C_{1} + 1/C_{2}.\nKorzystając z powyższych informacji, wyprowadź wzór na pojemność kondensatora po wsunięciu między jego okładki metalowej płytki. Pojemność wyraź przez pole powierzchni okładek i płytki S, odległość między okładkami kondensatora d, grubość płytki x oraz przenikalność elektryczną próżni ε_{0}.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Wyprowadzenie C = (ε_{0}·S)/(d − x) z pojemności dwóch kondensatorów połączonych szeregowo.",
+    "odpowiedz": "C = (ε_{0}·S)/(d − x)",
+    "rozwiazanie": "Po włożeniu metalowej płytki między okładki kondensatora powstają dwa połączone szeregowo kondensatory o polu powierzchni każdej z okładek S i odległościach między okładkami równych y_{1} oraz y_{2} (patrz rysunek).\nPojemności tych kondensatorów są równe: C_{1} = ε_{0} S/y_{1}, C_{2} = ε_{0} S/y_{2} (znaczenie symboli zgodne z treścią zadania oraz rysunkiem). Korzystając ze wzoru na pojemność zastępczą układu dwóch kondensatorów połączonych szeregowo, otrzymuje się:\n1/C = 1/C_{1} + 1/C_{2} = y_{1}/(ε_{0}·S) + y_{2}/(ε_{0}·S) = (y_{1} + y_{2})/(ε_{0}·S) = (d − x)/(ε_{0}·S), czyli C = (ε_{0}·S)/(d − x).",
+    "wskazowka": "",
+    "rysunki": [
+      "z60_1.png",
+      "z60_1_2.png",
+      "z60_2_3.png"
+    ],
+    "poprawki": [
+      "polecenie: s. 60: odtworzono ułamki i indeksy",
+      "odpowiedz: odtworzono zapis odpowiedzi z PDF",
+      "rozwiazanie: odtworzono rozbite wzory i znaki według PDF"
+    ],
+    "uwagi": "Wymaga wzoru na pojemność kondensatora płaskiego; podany wzór na pojemność zastępczą nie wystarcza do rozwiązania. Wymagania wskazują jedynie część zgodną z PP 2024."
+  },
+  {
+    "id": "z61.1",
+    "decyzja": "pominąć",
+    "dzial": "elektrostatyka",
+    "temat": "Pojemność i energia kondensatorów",
+    "wymagania": "VII.10, II.20",
+    "typ": "otwarte",
+    "wstep": "Włożenie dielektryka (izolatora) między okładki kondensatora powoduje zwiększenie pojemności tego kondensatora w porównaniu z pojemnością przy braku wypełnienia\nprzestrzeni między okładkami. Współczynnik ε_{r} = C_{d}/C_{0} (C_{d} – pojemność kondensatora\nz dielektrykiem wypełniającym całą przestrzeń między okładkami, C_{0} – pojemność próżniowego kondensatora) nazywany jest względną przenikalnością elektryczną. Dwie jednakowe, równoległe do siebie metalowe płytki o polu powierzchni 100 cm² każda tworzyły kondensator płaski. Odległość między płytkami wynosiła 2 cm. Były one naładowane ładunkami o jednakowych wartościach 1 µC – jedna dodatnim, a druga ujemnym.\nKondensator nie był podłączony do źródła napięcia. Przestrzeń między okładkami wypełniona była powietrzem, którego względną przenikalność elektryczną można przyjąć za równą 1 i traktować ten kondensator tak samo, jakby między jego okładkami znajdowała się próżnia.\nPomiędzy płytki wsunięto szkło o grubości 2 cm oraz o powierzchni takiej samej i tak samo ukształtowanej jak płytki kondensatora. Cała przestrzeń między płytkami została wypełniona szkłem. Względna przenikalność elektryczna szkła była równa 7.",
+    "polecenie": "Korzystając ze wzorów na energie próżniowego i wypełnionego dielektrykiem naładowanego kondensatora, oblicz pracę potrzebną do wyjęcia szkła spomiędzy okładek tego kondensatora.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "W",
+        "wartosc": 0.097,
+        "jednostka": "J",
+        "tolerancja": 0.05
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "W = 0,097 J ≈ 0,1 J",
+    "rozwiazanie": "Z zasady zachowania energii wynika, że praca potrzebna do wyjęcia szkła spomiędzy okładek kondensatora jest równa różnicy pomiędzy energią próżniowego kondensatora, a energią kondensatora ze szkłem między jego okładkami.\nPojemność próżniowego kondensatora jest równa:\nC_{0} = (ε_{0}·S)/d [((C²/(N·m²))·m²)/m = C²/(N·m) = C²/J = C/(J/C) = C/V = F]\nC_{0} = (ε_{0}·S)/d = (8,85·10^{−12}·0,01)/0,02 = 4,425·10^{−12} F,\nnatomiast pojemność kondensatora wypełnionego szkłem wynosi:\nC_{d} = ε_{r}·C_{0} = 7·4,425·10^{−12} = 30,975·10^{−12} F,\ngdzie ε_{0} – przenikalność elektryczna próżni, S = 0,01 m² pole powierzchni okładek kondensatora, d = 0,02 m odległość między okładkami kondensatora, ε_{r} = 7 względna przenikalność elektryczna szkła.\nEnergia próżniowego kondensatora wynosi:\nW_{0} = (Q·U)/2 = Q²/(2C_{0}) [C²/F = C²/(C/V) = C²·V/C = C·V = C·J/C = J]\nW_{0} = (Q·U)/2 = Q²/(2C_{0}) = 0,113 J\n(Q = 10^{−6} C – wartość ładunku na każdej z okładek kondensatora),\nnatomiast energia wypełnionego szkłem kondensatora jest równa: W_{d} = Q²/(2C_{d}) = 0,016 J.\nWartość liczbowa pracy potrzebnej do wyjęcia szkła spomiędzy okładek tego kondensatora jest zatem równa: W = W_{0} − W_{d} = 0,097 J ≈ 0,1 J.",
+    "wskazowka": "",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: 'C\\nd\\nprzestrzeni między okładkami. Współczynnik ε = (Cd – pojemność kondensatora\\nr\\nC\\n0' → 'przestrzeni między okładkami. Współczynnik ε_{r} = C_{d}/C_{0} (C_{d} – pojemność kondensatora'",
+      "wstep: 'C – pojemność\\n0' → 'C_{0} – pojemność'",
+      "rozwiazanie: odtworzono rozbite wzory i znaki według PDF",
+      "wstep: przywrócono indeksy dolne lub wykładniki jednostek: cm2"
+    ],
+    "uwagi": "Wymaga ilościowych wzorów na pojemność i energię kondensatora z dielektrykiem, spoza PP 2024. Wymagania wskazują jedynie część zgodną z PP 2024."
+  },
+  {
+    "id": "z61.2",
+    "decyzja": "pominąć",
+    "dzial": "elektrostatyka",
+    "temat": "Pojemność i energia kondensatorów",
+    "wymagania": "VII.9, VII.10",
+    "typ": "P-F",
+    "wstep": "Włożenie dielektryka (izolatora) między okładki kondensatora powoduje zwiększenie pojemności tego kondensatora w porównaniu z pojemnością przy braku wypełnienia\nprzestrzeni między okładkami. Współczynnik ε_{r} = C_{d}/C_{0} (C_{d} – pojemność kondensatora\nz dielektrykiem wypełniającym całą przestrzeń między okładkami, C_{0} – pojemność próżniowego kondensatora) nazywany jest względną przenikalnością elektryczną. Dwie jednakowe, równoległe do siebie metalowe płytki o polu powierzchni 100 cm² każda tworzyły kondensator płaski. Odległość między płytkami wynosiła 2 cm. Były one naładowane ładunkami o jednakowych wartościach 1 µC – jedna dodatnim, a druga ujemnym.\nKondensator nie był podłączony do źródła napięcia. Przestrzeń między okładkami wypełniona była powietrzem, którego względną przenikalność elektryczną można przyjąć za równą 1 i traktować ten kondensator tak samo, jakby między jego okładkami znajdowała się próżnia.\nPomiędzy płytki wsunięto szkło o grubości 2 cm oraz o powierzchni takiej samej i tak samo ukształtowanej jak płytki kondensatora. Cała przestrzeń między płytkami została wypełniona szkłem. Względna przenikalność elektryczna szkła była równa 7.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Gdy w kondensatorze było szkło, to wartość napięcia pomiędzy jego okładkami była 7 razy większa, niż gdy kondensator nie był wypełniony szkłem."
+      ],
+      [
+        "2",
+        "Natężenie pola elektrostatycznego między okładkami kondensatora było takie samo, niezależnie od tego, czy znajdowało się tam szkło, czy też nie."
+      ],
+      [
+        "3",
+        "Gdyby okładki kondensatora były podłączone do źródła napięcia stałego, to natężenie pola elektrostatycznego między nimi byłoby takie samo, niezależnie od tego, czy znajdowałoby się tam szkło, czy też nie."
+      ]
+    ],
+    "poprawna": [
+      "F",
+      "F",
+      "P"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. F\n2. F\n3. P",
+    "rozwiazanie": "1. Z tekstu do zadania wynika, że po włożeniu szkła między okładki pojemność kondensatora wzrosła siedmiokrotnie (ε_{r} = C_{d}/C_{0}, więc C_{d} = ε_{r}·C_{0} = 7C_{0}, gdzie ε_{r} = 7 względna przenikalność elektryczna szkła, C_{0} pojemność próżniowego kondensatora, C_{d} pojemność kondensatora wypełnionego szkłem). Wiadomo również, że kondensator nie był podłączony do źródła napięcia, a więc wartość ładunku Q na każdej z jego okładek musiała być stała. Skoro pojemność kondensatora zwiększyła się 7-krotnie, a ładunki na okładkach nie zmieniły się, to znaczy, że wartość napięcia pomiędzy jego okładkami musiała zmaleć 7-krotnie,\nU_{d} = Q/C_{d} = Q/(7C_{0}) = U_{0}/7 (U_{0} – napięcie między okładkami próżniowego kondensatora, U_{d} – napięcie między okładkami kondensatora wypełnionego szkłem).\n2. Wartość natężenia pola elektrostatycznego między okładkami kondensatora E jest związana z napięciem U relacją: E = U/d, gdzie d – odległość między okładkami kondensatora. Skoro wartość napięcia między okładkami zmalała 7-krotnie, to wartość natężenia pola elektrostatycznego musiała zmaleć tyle samo razy.\n3. Gdyby okładki kondensatora były podłączone do źródła napięcia stałego, to napięcie między okładkami byłoby stałe, więc natężenie pola elektrostatycznego E = U/d między nimi byłoby takie samo, niezależnie od tego, czy znajdowałoby się tam szkło, czy też nie.",
+    "wskazowka": "",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: 'C\\nd\\nprzestrzeni między okładkami. Współczynnik ε = (Cd – pojemność kondensatora\\nr\\nC\\n0' → 'przestrzeni między okładkami. Współczynnik ε_{r} = C_{d}/C_{0} (C_{d} – pojemność kondensatora'",
+      "wstep: 'C – pojemność\\n0' → 'C_{0} – pojemność'",
+      "rozwiazanie: odtworzono rozbite wzory i znaki według PDF",
+      "warianty: wydzielono trzy zdania tabeli P/F",
+      "wstep: przywrócono indeksy dolne lub wykładniki jednostek: cm2"
+    ],
+    "uwagi": "Dwa pierwsze zdania wymagają ilościowej zależności pojemności, napięcia i przenikalności; trzecie jest zgodne z VII.9–10, ale zadanie oceniane jest jako całość. Wymagania wskazują jedynie część zgodną z PP 2024."
+  },
+  {
+    "id": "z62.1",
+    "decyzja": "włączyć",
+    "dzial": "magnetyzm",
+    "temat": "MG02",
+    "wymagania": "IX.2, VII.3, VII.7, I.5",
+    "typ": "rysunek",
+    "wstep": "Za czas narodzin spektrometrii mas należy przyjąć lata 1899–1913, w których fizycy zbudowali urządzenia pozwalające wyznaczyć masę, a właściwie stosunek masy do ładunku elektrycznego m/q. Pomysł, by poddać promienie kanalikowe (jak dawniej nazywano jony) działaniu pól elektrycznego i magnetycznego, należał do W. Wiena. W efekcie Wien stwierdził, że stosunek m/q zależny jest od rodzaju badanego gazu. J.J. Thomson, odkrywca elektronu, udoskonalił aparat Wiena, stosując niskie ciśnienie w części roboczej urządzenia. Kolejnym ulepszeniem był spektrometr F.W. Astona, za pomocą którego dokonał on odkrycia wielu izotopów, a w 1922 r. otrzymał za te prace Nagrodę Nobla w dziedzinie chemii. Spektrometria masowa rozwijała się, powstawały nowe urządzenia, a jednemu z nich, spektrometrowi Bainbridge’a poświęcimy więcej uwagi.\nW obszarze roboczym spektrometru na poruszające się w polu magnetycznym o indukcji B_{1} jony działa siła Lorentza, pełniąca rolę siły dośrodkowej. Powoduje ona zakrzywienie toru jonów, które po zatoczeniu półokręgu o promieniu R uderzają w detektor. Jak każdy spektrometr służy on do pomiaru mas jonów.\nF_{d} = F_{L} ⇒ (m·v²)/R = q·v·B_{1}·sin 90° ⇒ m = (q·B_{1}·R)/v\nWidać więc, że aby dokonać pomiaru masy jonu, musimy mieć pewność, że cząstka porusza się ze ściśle określoną prędkością o wartości v. Zapewnia to selektor prędkości. Spośród różnych jego typów najlepszy jest taki, w którym użyjemy statycznych, wzajemnie prostopadłych pól elektrycznego i magnetycznego. Naładowane elektrycznie płyty wytwarzają między sobą jednorodne pole elektryczne, w przestrzeni między nimi panuje również pole magnetyczne.\nJak widać na rysunku, przez selektor przejdą tylko te cząstki, na które będą działać równoważące się siły elektryczna F_{E} i magnetyczna F_{L}. Aby było to możliwe, należy odpowiednio dobrać wartości i zwroty natężenia pola E i indukcji pola magnetycznego B.\nF_{E} = F_{L} ⇒ q·E = q·v·B ⇒ E = v·B ⇒ v = E/B",
+    "polecenie": "Stosujemy następujące oznaczenia:\n⊙ – pole magnetyczne jest prostopadłe do płaszczyzny i zwrócone przed kartkę,\n⊗ – pole magnetyczne jest prostopadłe do płaszczyzny i zwrócone za kartkę.\nZaznacz na płytach selektora znak ładunków, jakim muszą być naładowane oraz zaznacz zwrot linii pola magnetycznego, aby jon ujemny pokonał obszar selektora bez zmiany kierunku prędkości.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Lewa płyta ujemna, prawa dodatnia; pole magnetyczne skierowane przed kartkę (⊙).",
+    "odpowiedz": "z62_1_4.png",
+    "rozwiazanie": "Ładunki jednoimienne odpychają się, a różnoimienne przyciągają, więc lewa płyta jest naładowana ujemnie a prawa dodatnio. Aby wyznaczyć zwrot siły Lorentza, należy skorzystać z reguły lewej dłoni.",
+    "wskazowka": "Należy ustalić zwroty siły elektrycznej oraz siły Lorentza dla jonu ujemnego na podstawie rysunku.",
+    "rysunki": [
+      "z62_1.png",
+      "z62_1_2.png",
+      "z62_1_3.png",
+      "z62_1_4.png"
+    ],
+    "poprawki": [
+      "wstep: s. 61–62: odtworzono m/q, B_{1}, R, v, wzory sił, masy i prędkości; usunięto etykiety rysunku z tekstu.",
+      "polecenie: s. 62–63: odtworzono symbole ⊙ i ⊗; usunięto etykiety rysunku",
+      "odpowiedz: odpowiedź graficzna, s. 369",
+      "typ: korekta typu: odpowiedź wymaga uzupełnienia rysunku lub wykresu"
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z62.2",
+    "decyzja": "włączyć",
+    "dzial": "magnetyzm",
+    "temat": "MG02",
+    "wymagania": "IX.2, VII.7, II.13",
+    "typ": "rysunek",
+    "wstep": "Za czas narodzin spektrometrii mas należy przyjąć lata 1899–1913, w których fizycy zbudowali urządzenia pozwalające wyznaczyć masę, a właściwie stosunek masy do ładunku elektrycznego m/q. Pomysł, by poddać promienie kanalikowe (jak dawniej nazywano jony) działaniu pól elektrycznego i magnetycznego, należał do W. Wiena. W efekcie Wien stwierdził, że stosunek m/q zależny jest od rodzaju badanego gazu. J.J. Thomson, odkrywca elektronu, udoskonalił aparat Wiena, stosując niskie ciśnienie w części roboczej urządzenia. Kolejnym ulepszeniem był spektrometr F.W. Astona, za pomocą którego dokonał on odkrycia wielu izotopów, a w 1922 r. otrzymał za te prace Nagrodę Nobla w dziedzinie chemii. Spektrometria masowa rozwijała się, powstawały nowe urządzenia, a jednemu z nich, spektrometrowi Bainbridge’a poświęcimy więcej uwagi.\nW obszarze roboczym spektrometru na poruszające się w polu magnetycznym o indukcji B_{1} jony działa siła Lorentza, pełniąca rolę siły dośrodkowej. Powoduje ona zakrzywienie toru jonów, które po zatoczeniu półokręgu o promieniu R uderzają w detektor. Jak każdy spektrometr służy on do pomiaru mas jonów.\nF_{d} = F_{L} ⇒ (m·v²)/R = q·v·B_{1}·sin 90° ⇒ m = (q·B_{1}·R)/v\nWidać więc, że aby dokonać pomiaru masy jonu, musimy mieć pewność, że cząstka porusza się ze ściśle określoną prędkością o wartości v. Zapewnia to selektor prędkości. Spośród różnych jego typów najlepszy jest taki, w którym użyjemy statycznych, wzajemnie prostopadłych pól elektrycznego i magnetycznego. Naładowane elektrycznie płyty wytwarzają między sobą jednorodne pole elektryczne, w przestrzeni między nimi panuje również pole magnetyczne.\nJak widać na rysunku, przez selektor przejdą tylko te cząstki, na które będą działać równoważące się siły elektryczna F_{E} i magnetyczna F_{L}. Aby było to możliwe, należy odpowiednio dobrać wartości i zwroty natężenia pola E i indukcji pola magnetycznego B.\nF_{E} = F_{L} ⇒ q·E = q·v·B ⇒ E = v·B ⇒ v = E/B",
+    "polecenie": "Do selektora prędkości wpadł jon, którego prędkość v_{1} jest większa od tej, która pozwala pokonać go na wprost.\nZaznacz na rysunku prawdopodobny tor jego ruchu. Uzasadnij odpowiedź.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Tor odchylony w lewo; wzrasta siła Lorentza, siła elektryczna się nie zmienia.",
+    "odpowiedz": "z62_2_4.png",
+    "rozwiazanie": "Jon o większej prędkości odchyli się w lewo, ponieważ wzrośnie wartość siły Lorentza\nF_{L} = q·v_{1}·B_{1}·sin 90° i nie będzie już równoważona przez siłę elektryczną.",
+    "wskazowka": "Porównaj, jak zwiększenie prędkości wpływa na obie siły działające na jon.",
+    "rysunki": [
+      "z62_1.png",
+      "z62_1_2.png",
+      "z62_2_3.png",
+      "z62_2_4.png"
+    ],
+    "poprawki": [
+      "wstep: s. 61–62: odtworzono m/q, B_{1}, R, v, wzory sił, masy i prędkości; usunięto etykiety rysunku z tekstu.",
+      "polecenie: '⟨uszkodzony znak ekstrakcji⟩' → 'v_{1}'",
+      "rozwiazanie: 'F\\\\ ⟨uszkodzony znak ekstrakcji⟩^ · ⟨uszkodzony znak ekstrakcji⟩· N⟨uszkodzony znak ekstrakcji⟩· sin 90°' → 'F_{L} = q·v_{1}·B_{1}·sin 90°'",
+      "odpowiedz: odpowiedź graficzna, s. 369",
+      "typ: korekta typu: odpowiedź wymaga uzupełnienia rysunku lub wykresu"
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z62.3",
+    "decyzja": "włączyć",
+    "dzial": "magnetyzm",
+    "temat": "MG02",
+    "wymagania": "IX.2, VII.7, II.13",
+    "typ": "rysunek",
+    "wstep": "Za czas narodzin spektrometrii mas należy przyjąć lata 1899–1913, w których fizycy zbudowali urządzenia pozwalające wyznaczyć masę, a właściwie stosunek masy do ładunku elektrycznego m/q. Pomysł, by poddać promienie kanalikowe (jak dawniej nazywano jony) działaniu pól elektrycznego i magnetycznego, należał do W. Wiena. W efekcie Wien stwierdził, że stosunek m/q zależny jest od rodzaju badanego gazu. J.J. Thomson, odkrywca elektronu, udoskonalił aparat Wiena, stosując niskie ciśnienie w części roboczej urządzenia. Kolejnym ulepszeniem był spektrometr F.W. Astona, za pomocą którego dokonał on odkrycia wielu izotopów, a w 1922 r. otrzymał za te prace Nagrodę Nobla w dziedzinie chemii. Spektrometria masowa rozwijała się, powstawały nowe urządzenia, a jednemu z nich, spektrometrowi Bainbridge’a poświęcimy więcej uwagi.\nW obszarze roboczym spektrometru na poruszające się w polu magnetycznym o indukcji B_{1} jony działa siła Lorentza, pełniąca rolę siły dośrodkowej. Powoduje ona zakrzywienie toru jonów, które po zatoczeniu półokręgu o promieniu R uderzają w detektor. Jak każdy spektrometr służy on do pomiaru mas jonów.\nF_{d} = F_{L} ⇒ (m·v²)/R = q·v·B_{1}·sin 90° ⇒ m = (q·B_{1}·R)/v\nWidać więc, że aby dokonać pomiaru masy jonu, musimy mieć pewność, że cząstka porusza się ze ściśle określoną prędkością o wartości v. Zapewnia to selektor prędkości. Spośród różnych jego typów najlepszy jest taki, w którym użyjemy statycznych, wzajemnie prostopadłych pól elektrycznego i magnetycznego. Naładowane elektrycznie płyty wytwarzają między sobą jednorodne pole elektryczne, w przestrzeni między nimi panuje również pole magnetyczne.\nJak widać na rysunku, przez selektor przejdą tylko te cząstki, na które będą działać równoważące się siły elektryczna F_{E} i magnetyczna F_{L}. Aby było to możliwe, należy odpowiednio dobrać wartości i zwroty natężenia pola E i indukcji pola magnetycznego B.\nF_{E} = F_{L} ⇒ q·E = q·v·B ⇒ E = v·B ⇒ v = E/B",
+    "polecenie": "Zaznacz na rysunku tor ruchu jonu o dwukrotnie większym ładunku 2q. Uzasadnij odpowiedź.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Tor prostoliniowy; obie siły rosną dwukrotnie i nadal się równoważą.",
+    "odpowiedz": "Jon o ładunku 2q pokona selektor bez zmiany kierunku, ponieważ siły równoważą się bez względu na wartość ładunku.\n2q·E = 2q·v·B ⇒ F_{E} = F_{L}\nlub\nJak wynika z analizy przedstawionej w treści artykułu:\nF_{E} = F_{L} ⇒ q·E = q·v·B ⇒ E = v·B ⇒ v = E/B.\nJon przejdzie przez selektor bez względu na posiadaną wartość ładunku.\nz62_3_4.png",
+    "rozwiazanie": "Należy zbadać, jaki wpływ na siły elektryczną i magnetyczną ma zwiększenie wartości ładunku jonu. Jeżeli siły przestaną się równoważyć, jon zostanie odchylony w tę stronę, w którą działa większa siła.\nSiła elektryczna wzrośnie dwukrotnie zgodnie ze wzorem: F_{E} = 2q·E.\nPodobnie dwukrotnie wzrośnie wartość siły magnetycznej zgodnie ze wzorem:\nF_{L} = 2q·v·B·sin 90°.\nSiły w dalszym ciągu równoważą się i jon przejdzie przez selektor.",
+    "wskazowka": "Sprawdź, jak obie siły zależą od wartości ładunku.",
+    "rysunki": [
+      "z62_1.png",
+      "z62_1_2.png",
+      "z62_3_3.png",
+      "z62_3_4.png"
+    ],
+    "poprawki": [
+      "wstep: s. 61–62: odtworzono m/q, B_{1}, R, v, wzory sił, masy i prędkości; usunięto etykiety rysunku z tekstu.",
+      "polecenie: 'cd.' → '2q.'",
+      "rozwiazanie: odtworzono rozbite wzory i znaki według PDF",
+      "odpowiedz: odtworzono zapis odpowiedzi z PDF",
+      "typ: korekta typu: odpowiedź wymaga uzupełnienia rysunku lub wykresu"
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z62.4",
+    "decyzja": "włączyć",
+    "dzial": "magnetyzm",
+    "temat": "MG02",
+    "wymagania": "IX.2, IX.4, II.7, II.8",
+    "typ": "zamknięte",
+    "wstep": "Za czas narodzin spektrometrii mas należy przyjąć lata 1899–1913, w których fizycy zbudowali urządzenia pozwalające wyznaczyć masę, a właściwie stosunek masy do ładunku elektrycznego m/q. Pomysł, by poddać promienie kanalikowe (jak dawniej nazywano jony) działaniu pól elektrycznego i magnetycznego, należał do W. Wiena. W efekcie Wien stwierdził, że stosunek m/q zależny jest od rodzaju badanego gazu. J.J. Thomson, odkrywca elektronu, udoskonalił aparat Wiena, stosując niskie ciśnienie w części roboczej urządzenia. Kolejnym ulepszeniem był spektrometr F.W. Astona, za pomocą którego dokonał on odkrycia wielu izotopów, a w 1922 r. otrzymał za te prace Nagrodę Nobla w dziedzinie chemii. Spektrometria masowa rozwijała się, powstawały nowe urządzenia, a jednemu z nich, spektrometrowi Bainbridge’a poświęcimy więcej uwagi.\nW obszarze roboczym spektrometru na poruszające się w polu magnetycznym o indukcji B_{1} jony działa siła Lorentza, pełniąca rolę siły dośrodkowej. Powoduje ona zakrzywienie toru jonów, które po zatoczeniu półokręgu o promieniu R uderzają w detektor. Jak każdy spektrometr służy on do pomiaru mas jonów.\nF_{d} = F_{L} ⇒ (m·v²)/R = q·v·B_{1}·sin 90° ⇒ m = (q·B_{1}·R)/v\nWidać więc, że aby dokonać pomiaru masy jonu, musimy mieć pewność, że cząstka porusza się ze ściśle określoną prędkością o wartości v. Zapewnia to selektor prędkości. Spośród różnych jego typów najlepszy jest taki, w którym użyjemy statycznych, wzajemnie prostopadłych pól elektrycznego i magnetycznego. Naładowane elektrycznie płyty wytwarzają między sobą jednorodne pole elektryczne, w przestrzeni między nimi panuje również pole magnetyczne.\nJak widać na rysunku, przez selektor przejdą tylko te cząstki, na które będą działać równoważące się siły elektryczna F_{E} i magnetyczna F_{L}. Aby było to możliwe, należy odpowiednio dobrać wartości i zwroty natężenia pola E i indukcji pola magnetycznego B.\nF_{E} = F_{L} ⇒ q·E = q·v·B ⇒ E = v·B ⇒ v = E/B",
+    "polecenie": "W wyniku awarii do części roboczej spektrometru jony wlatują tak, że wektor prędkości jonu tworzy kąt ostry z wektorem indukcji magnetycznej.\nSpośród niżej podanych wybierz tor, po którym będzie poruszała się cząstka w opisanej sytuacji. Odpowiedź uzasadnij.",
+    "warianty": [
+      [
+        "A",
+        "Linia prosta."
+      ],
+      [
+        "B",
+        "Linia spiralna."
+      ],
+      [
+        "C",
+        "Linia śrubowa."
+      ],
+      [
+        "D",
+        "Okrąg."
+      ]
+    ],
+    "poprawna": [
+      "C"
+    ],
+    "wartosci": [],
+    "kryteria": "Wybór C; ruch jednostajny prostoliniowy wzdłuż pola i jednostajny po okręgu w płaszczyźnie prostopadłej do pola.",
+    "odpowiedz": "C\nz62_4_4.png\nRozpatrzmy osobno ruch jonu wzdłuż linii pola magnetycznego i prostopadle do niego.\nZauważamy, że wzdłuż linii pola jon porusza się ruchem jednostajnym prostoliniowym z prędkością o wartości v_{x}, ponieważ nie działa na niego żadna siła w tym kierunku F_{L} = q·v_{x}·B·sin 0° = 0 N.\nProstopadle do linii pola jon porusza się z prędkością v_{y}, siła Lorentza spełnia rolę siły dośrodkowej, a jon porusza się ruchem jednostajnym po okręgu. Złożenie obu tych ruchów daje ruch jonu po linii śrubowej.",
+    "rozwiazanie": "Należy zauważyć, że wzdłuż linii pola jon porusza się ruchem jednostajnym prostoliniowym z prędkością o wartości v_{x}, ponieważ nie działa na niego żadna siła w tym kierunku F_{L} = q·v_{x}·B_{1}·sin 0° = 0 N. Prostopadle do linii pola jon porusza się z prędkością v_{y}, siła Lorentza spełnia rolę siły dośrodkowej, a jon porusza się ruchem jednostajnym po okręgu. Złożenie obu tych ruchów daje ruch jonu po linii śrubowej.",
+    "wskazowka": "Należy rozłożyć prędkość na składowe równoległą i prostopadłą do pola magnetycznego.",
+    "rysunki": [
+      "z62_1.png",
+      "z62_1_2.png",
+      "z62_4_3.png",
+      "z62_4_4.png",
+      "z62_4_5.png"
+    ],
+    "poprawki": [
+      "wstep: s. 61–62: odtworzono m/q, B_{1}, R, v, wzory sił, masy i prędkości; usunięto etykiety rysunku z tekstu.",
+      "odpowiedz: s. 370: przywrócono pominięte C i zapis składowych prędkości oraz siły",
+      "rozwiazanie: odtworzono rozbite wzory i znaki według PDF",
+      "warianty: odtworzono warianty z tabeli lub rozbitego składu PDF w postaci par [etykieta, tekst]",
+      "odpowiedz: dodano odsyłacz do rysunku odpowiedzi s. 370."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z63.1",
+    "decyzja": "włączyć",
+    "dzial": "magnetyzm",
+    "temat": "MG02",
+    "wymagania": "IX.2, VII.3, II.13, I.5",
+    "typ": "rysunek",
+    "wstep": "Gdy przewodnik, w którym płynie prąd elektryczny, umieścimy w polu magnetycznym, to wystąpi różnica potencjałów między jego brzegami (patrz rysunek). Zjawisko to w II połowie\nXIX w. odkrył Edwin H. Hall.\nPowstałe między brzegami przewodnika napięcie, nazywamy napięciem Halla. Wyraża się ono za pomocą wzoru:\nU_{H} = R_{H} (I·B)/d,\ngdzie: R_{H} – stała Halla zależna od rodzaju przewodnika, I – natężenie prądu płynącego przez przewodnik, B – wartość indukcji magnetycznej, d – grubość płytki (liczona w kierunku pola magnetycznego).\nZjawisko Halla można wykorzystać do zbudowania przyrządu do pomiaru wartości indukcji magnetycznej.",
+    "polecenie": "Podłączony do krawędzi taśmy woltomierz wskazuje napięcie. Oznacza to, że pomiędzy krawędziami K i M taśmy powstaje pole elektryczne.\nNarysuj na rysunku wektory sił działających na elektron przewodnictwa pochodzące od pola magnetycznego oraz od pola elektrycznego powstającego między krawędziami\nK i M.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Siła Lorentza skierowana ku M, siła elektryczna przeciwnie ku K; wektory jednakowej długości.",
+    "odpowiedz": "z63_1_2.png",
+    "rozwiazanie": "Elektrony przewodnictwa poddane działaniu siły Lorentza są odchylane w kierunku krawędzi M.\nWraz z upływającym czasem wzrasta różnica potencjałów pomiędzy krawędziami przewodnika.\nPojawia się więc siła wynikająca z tej różnicy potencjałów. Jest ona skierowana przeciwnie do siły Lorentza. Wyrównanie się tych dwóch sił prowadzi do stanu równowagi, w którym\nF_{L} = F_{e}.",
+    "wskazowka": "Należy ustalić zwrot siły Lorentza dla elektronów przewodnictwa i warunek równowagi sił.",
+    "rysunki": [
+      "z63_1.png",
+      "z63_1_2.png"
+    ],
+    "poprawki": [
+      "wstep: 'I ⋅ B\\nU = R ,\\nH H\\nd' → 'U_{H} = R_{H} (I·B)/d'",
+      "wstep: 'RH –' → 'R_{H} –'",
+      "odpowiedz: odpowiedź graficzna s. 370",
+      "rozwiazanie: 'FL = Fe' → 'F_{L} = F_{e}'",
+      "wstep: 'U_{H} = R_{H} (I·B)/d\\ngdzie' → 'U_{H} = R_{H} (I·B)/d,\\ngdzie'"
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z63.2",
+    "decyzja": "włączyć",
+    "dzial": "metody",
+    "temat": "W02",
+    "wymagania": "I.1, I.3, I.11, IX.2",
+    "typ": "otwarte",
+    "wstep": "Gdy przewodnik, w którym płynie prąd elektryczny, umieścimy w polu magnetycznym, to wystąpi różnica potencjałów między jego brzegami (patrz rysunek). Zjawisko to w II połowie\nXIX w. odkrył Edwin H. Hall.\nPowstałe między brzegami przewodnika napięcie, nazywamy napięciem Halla. Wyraża się ono za pomocą wzoru:\nU_{H} = R_{H} (I·B)/d,\ngdzie: R_{H} – stała Halla zależna od rodzaju przewodnika, I – natężenie prądu płynącego przez przewodnik, B – wartość indukcji magnetycznej, d – grubość płytki (liczona w kierunku pola magnetycznego).\nZjawisko Halla można wykorzystać do zbudowania przyrządu do pomiaru wartości indukcji magnetycznej.",
+    "polecenie": "Metalową taśmę o wymiarach poprzecznych: szerokość 0,1 cm, grubość 2 µm umieszczono\nw polu magnetycznym (patrz rysunek). Wzdłuż taśmy płynie prąd o natężeniu 2 A. Stała Halla dla przewodnika, z którego wykonano taśmę wynosi R_{H} = 7,44·10^{−11} m^{3}/C.\nOszacuj, jaka musi być czułość woltomierza wskazującego napięcie między brzegami taśmy, aby można było mierzyć wartość indukcji pola magnetycznego z dokładnością do 1 mT.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Napięcie Halla dla 1 mT wynosi 7,44·10^{−8} V; czułość powinna być rzędu 10^{−8} V lub lepsza.",
+    "odpowiedz": "Czułość woltomierza powinna być rzędu 10^{−8} V.",
+    "rozwiazanie": "Czułość woltomierza, czyli najmniejsze napięcie, które jest w stanie zmierzyć woltomierz, musi być mniejsza od napięcia występującego między krawędziami płytki. Napięcie między krawędziami płytki wyrażone jest wzorem:\nU_{H} = R_{H} (I·B)/d [m^{3}/C·(A·T)/m = (m²·A·(N/(A·m)))/C = (N·m)/C = J/C = V].\nWstawiając dane do tego wzoru, uzyskuje się:\nU_{H} = 7,44·10^{−11}·(2·1·10^{−3})/(2·10^{−6}) V = 7,44·10^{−8} V.\nCzułość woltomierza powinna być rzędu 10^{−8} V.",
+    "wskazowka": "Należy podstawić do podanego wzoru najmniejszą zmianę indukcji, jaką ma wykryć miernik.",
+    "rysunki": [
+      "z63_1.png"
+    ],
+    "poprawki": [
+      "wstep: 'I ⋅ B\\nU = R ,\\nH H\\nd' → 'U_{H} = R_{H} (I·B)/d'",
+      "wstep: 'RH –' → 'R_{H} –'",
+      "polecenie: 'Stała\\n3\\n−11 m\\nHalla dla przewodnika, z którego wykonano taśmę wynosi R = 7,44 ⋅10 .\\nH\\nC' → 'Stała Halla dla przewodnika, z którego wykonano taśmę wynosi R_{H} = 7,44·10^{−11} m^{3}/C.'",
+      "odpowiedz: odtworzono zapis odpowiedzi z PDF",
+      "rozwiazanie: odtworzono rozbite wzory i znaki według PDF",
+      "wstep: 'U_{H} = R_{H} (I·B)/d\\ngdzie' → 'U_{H} = R_{H} (I·B)/d,\\ngdzie'"
+    ],
+    "uwagi": "Zjawisko Halla nie jest odrębnym wymaganiem PP 2024, lecz wzór podano w tekście; zadanie wymaga szacowania i podstawienia danych. CKE oczekuje rzędu wielkości, nie jednej dokładnej wartości."
+  },
+  {
+    "id": "z63.3",
+    "decyzja": "włączyć",
+    "dzial": "magnetyzm",
+    "temat": "MG01",
+    "wymagania": "IX.1, IX.2, I.11",
+    "typ": "otwarte",
+    "wstep": "Gdy przewodnik, w którym płynie prąd elektryczny, umieścimy w polu magnetycznym, to wystąpi różnica potencjałów między jego brzegami (patrz rysunek). Zjawisko to w II połowie\nXIX w. odkrył Edwin H. Hall.\nPowstałe między brzegami przewodnika napięcie, nazywamy napięciem Halla. Wyraża się ono za pomocą wzoru:\nU_{H} = R_{H} (I·B)/d,\ngdzie: R_{H} – stała Halla zależna od rodzaju przewodnika, I – natężenie prądu płynącego przez przewodnik, B – wartość indukcji magnetycznej, d – grubość płytki (liczona w kierunku pola magnetycznego).\nZjawisko Halla można wykorzystać do zbudowania przyrządu do pomiaru wartości indukcji magnetycznej.",
+    "polecenie": "Grupa uczniów postanowiła zbadać zależność wartości indukcji magnetycznej pola magnetycznego powstającego wewnątrz zwojnicy od natężenia prądu płynącego przez jej zwoje. Zwojnica posiadała równomiernie rozłożone miedziane zwoje nawinięte na walec o długości 5 cm. Do wnętrza tej zwojnicy uczniowie wprowadzili czujnik pola magnetycznego wykorzystujący efekt Halla (patrz rysunek), połączony z konsolą pomiarową.\nPrzed podłączeniem zasilania do zwojnicy czujnik wskazał, że wartość indukcji pola magnetycznego wynosi 0,03 mT.\nZapisz, co jest źródłem pola magnetycznego wskazywanego przez czujnik przed podłączeniem zasilania do zwojnicy.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Wskazanie pola magnetycznego Ziemi.",
+    "odpowiedz": "Pole magnetyczne pochodzące od Ziemi.",
+    "rozwiazanie": "Polem magnetycznym, które jest zawsze obecne, jest pole magnetyczne pochodzące od Ziemi.",
+    "wskazowka": "Należy rozważyć źródło pola magnetycznego obecnego również przy wyłączonej zwojnicy.",
+    "rysunki": [
+      "z63_1.png",
+      "z63_3_2.png"
+    ],
+    "poprawki": [
+      "wstep: 'I ⋅ B\\nU = R ,\\nH H\\nd' → 'U_{H} = R_{H} (I·B)/d'",
+      "wstep: 'RH –' → 'R_{H} –'",
+      "wstep: 'U_{H} = R_{H} (I·B)/d\\ngdzie' → 'U_{H} = R_{H} (I·B)/d,\\ngdzie'"
+    ],
+    "uwagi": "Źródło przyjmuje, że wskazanie pochodzi od Ziemi; bez dodatkowej kontroli nie można wykluczyć lokalnych pól. Zachowano klucz CKE."
+  },
+  {
+    "id": "z63.4",
+    "decyzja": "włączyć",
+    "dzial": "magnetyzm",
+    "temat": "MG01",
+    "wymagania": "IX.6, I.6, I.9",
+    "typ": "rysunek",
+    "wstep": "Gdy przewodnik, w którym płynie prąd elektryczny, umieścimy w polu magnetycznym, to wystąpi różnica potencjałów między jego brzegami (patrz rysunek). Zjawisko to w II połowie\nXIX w. odkrył Edwin H. Hall.\nPowstałe między brzegami przewodnika napięcie, nazywamy napięciem Halla. Wyraża się ono za pomocą wzoru:\nU_{H} = R_{H} (I·B)/d,\ngdzie: R_{H} – stała Halla zależna od rodzaju przewodnika, I – natężenie prądu płynącego przez przewodnik, B – wartość indukcji magnetycznej, d – grubość płytki (liczona w kierunku pola magnetycznego).\nZjawisko Halla można wykorzystać do zbudowania przyrządu do pomiaru wartości indukcji magnetycznej.",
+    "polecenie": "Aby uniezależnić wskazania miernika od pól zewnętrznych, uczniowie go wyzerowali.\nNastępnie podłączyli zasilanie do zwojnicy i rozpoczęli pomiary. Zmieniając natężenie prądu płynącego przez zwojnicę, zapisywali wartości indukcji magnetycznej wewnątrz zwojnicy.\nWyniki pomiarów zamieścili w tabeli.\n| I (A) | 0 | 0,1 | 0,2 | 0,3 | 0,4 | 0,5 |\n| B (mT) | 0 | 0,72 | 1,34 | 2,16 | 2,84 | 3,56 |\nSporządź wykres zależności wartości indukcji magnetycznej wewnątrz zwojnicy od natężenia prądu płynącego przez jej uzwojenie. Na podstawie wykresu wyznacz liczbę zwojów tej zwojnicy",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "N",
+        "wartosc": 281,
+        "jednostka": "1",
+        "tolerancja": 0.05
+      }
+    ],
+    "kryteria": "Prawidłowo opisane i wyskalowane osie I oraz B, punkty tabeli, prosta najlepszego dopasowania, wyznaczenie N = (B·l)/(μ_{0}·I); wynik około 281 zwojów, zależny od dopasowania.",
+    "odpowiedz": "z63_4_2.png\nLiczba zwojów zwojnicy: 281.",
+    "rozwiazanie": "Należy wyskalować osie. Na osi poziomej będzie natężenie prądu, a na osi pionowej wartość indukcji magnetycznej pola.\nPunkty pomiarowe nanoszone na wykres muszą odpowiadać punktom z tabeli. Naniesione punkty należy połączyć prostą najlepszego dopasowania.\nOdczytanie danych pomiarowych z wykresu polega na wybraniu współrzędnych leżących na prostej najlepszego dopasowania. Powinno się wybierać punkty leżące w górnej połowie prostej.\nW podanym przykładzie rozwiązania wybrano: I = 0,34 A, B = 2,4 mT.\nPrzekształcenie wzoru na wartość pola magnetycznego w środku zwojnicy do postaci:\nN = (B·l)/(μ_{0}·I) [(T·m)/((N/A²)·A) = ((N/(A·m))·m)/(N/A) = 1].\nAby obliczyć liczbę zwojów, należy podstawić dane do otrzymanego wzoru:\nN = (2,4·10^{−3}·5·10^{−2})/(4π·10^{−7}·0,32) = 281\nObliczona liczba zwojów zależy od odczytanych z wykresu wartości.",
+    "wskazowka": "Należy dopasować prostą do punktów pomiarowych i wykorzystać jej nachylenie we wzorze na indukcję długiej zwojnicy.",
+    "rysunki": [
+      "z63_1.png",
+      "z63_4_2.png",
+      "z63_4_3.png"
+    ],
+    "poprawki": [
+      "wstep: 'I ⋅ B\\nU = R ,\\nH H\\nd' → 'U_{H} = R_{H} (I·B)/d'",
+      "wstep: 'RH –' → 'R_{H} –'",
+      "rozwiazanie: 'N\\n⋅ m\\nB ⋅ l T ⋅ m\\nA ⋅ m\\nN = [ = = 1] .\\nµ ⋅ I N N\\n0\\n⋅ A\\n2\\nA A' → 'N = (B·l)/(μ_{0}·I) [(T·m)/((N/A²)·A) = ((N/(A·m))·m)/(N/A) = 1].'",
+      "rozwiazanie: '−3 −2\\n2,4 ⋅10 ⋅ 5 ⋅10\\nN = = 281\\n−7\\n4π ⋅10 ⋅ 0,32' → 'N = (2,4·10^{−3}·5·10^{−2})/(4π·10^{−7}·0,32) = 281'",
+      "wstep: 'U_{H} = R_{H} (I·B)/d\\ngdzie' → 'U_{H} = R_{H} (I·B)/d,\\ngdzie'",
+      "odpowiedz: przywrócono odniesienie do wykresu odpowiedzi s. 371 z listy rysunków ekstrakcji."
+    ],
+    "uwagi": "Błąd źródła s. 248: w tekście I = 0,34 A, w podstawieniu 0,32 A. Wynik 281 odpowiada 0,34 A (przy 0,32 A byłoby ok. 298). Nie zmieniano oryginalnego podstawienia. Długość zwojnicy 5 cm podano w poprzednim podzadaniu z63.3; podczas prezentacji osobno trzeba zapewnić dostęp do jego opisu."
+  },
+  {
+    "id": "z64.1",
+    "decyzja": "włączyć",
+    "dzial": "magnetyzm",
+    "temat": "MG02",
+    "wymagania": "IX.2, VII.3, VII.7, II.13, I.5",
+    "typ": "rysunek",
+    "wstep": "W jednym ze swoich doświadczeń Thomson wyznaczył stosunek ładunku elektrycznego do masy elektronu. Uproszczony schemat wykorzystanej do tego aparatury przedstawiono na rysunku. Emitowane z katody elektrony przechodziły przez skrzyżowane, prostopadłe do siebie pola elektryczne i magnetyczne, a następnie padały na ekran, gdzie można było obserwować pozycję ich wiązki. Wartości pola elektrycznego E oraz indukcji magnetycznej B zostały tak dobrane, aby wiązka elektronów nie ulegała odchyleniu. Na tej podstawie\nwyznaczona została wartość prędkości elektronów v = E/B.\nW drugim pomiarze mierzone było odchylenie wiązki elektronów po przejściu przez pole elektryczne kondensatora. Znając prędkość elektronów (z pierwszego pomiaru) i wymiary geometryczne kondensatora, Thomson wyznaczył stosunek ładunku elektrycznego elektronu\ndo jego masy, otrzymując wynik e/m = 1,6·10^{11} C/kg. W innym doświadczeniu Thomson\nwyznaczył ładunek elektronu, używając tzw. komory Wilsona, w której znajdowała się para wodna. Źródłem elektronów był preparat radowy lub metalowa płytka umieszczona wewnątrz komory przy jej ściance, naświetlana promieniami ultrafioletowymi. W komorze panowały takie warunki, że wokół wpadających do niej ładunków elektrycznych tworzyły się kropelki wody. Dokonując odpowiednich pomiarów Thomson, wskazał liczbę kropelek oraz całkowity ładunek elektryczny zgromadzony po skropleniu całej pary wodnej. Zakładając, że każda kropelka posiadała ładunek jednego elektronu, wyznaczył na tej podstawie ładunek elektronu.\nOtrzymał wynik e = 1,03·10^{−19} C i na podstawie otrzymanego w opisanym wcześniej doświadczeniu stosunku e/m, określił masę elektronu na m = 6·10^{−31} kg.\nNa podstawie: B. Średniawa, W stulecie odkrycia elektronu: 1897–1997, „Foton”, 1998 nr 55, s. 11.",
+    "polecenie": "Thomson wyznaczył prędkość elektronów w swoim doświadczeniu, dobierając tak wartości pola elektrycznego E oraz indukcji magnetycznej B, aby elektrony, przemierzając obszar skrzyżowanych, prostopadłych do siebie, jednorodnych pól elektrycznego i magnetycznego, nie zmieniały kierunku ani wartości prędkości.\nNa zamieszczonym poniżej rysunku zaznacz wektory sił →{F_{el}} (elektrostatycznej) oraz →{F_{magn}} (Lorentza) działających na elektron w opisanej sytuacji. Zachowaj odpowiednie proporcje ich długości.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Siła elektrostatyczna w górę, siła Lorentza w dół; jednakowe długości obu wektorów.",
+    "odpowiedz": "z64_1_3.png",
+    "rozwiazanie": "Zastanów się, jaki jest kierunek i zwrot każdej z sił oraz jaka jest relacja między ich wartościami, skoro nie zmieniał się kierunek ani wartość prędkości elektronu.\nElektron ma ładunek ujemny, więc działająca na niego siła elektrostatyczna jest zwrócona przeciwnie niż wektory natężenia pola elektrycznego, a więc na rysunku siła ta jest zwrócona w górę. Zwrot działającej na elektron siły Lorentza można określić, stosując na przykład regułę lewej dłoni, ale należy pamiętać, że ładunek elektronu jest ujemny, więc zwrot działającej na niego siły jest przeciwny niż w przypadku poruszającego się w takiej samej sytuacji ładunku dodatniego. Na rysunku siła Lorentza jest zwrócona w dół. Aby elektron nie zmieniał kierunku ani wartości prędkości, obie siły muszą mieć jednakową wartość (na rysunku należy zaznaczyć wektory o jednakowej długości).",
+    "wskazowka": "Należy wyznaczyć zwroty obu sił dla elektronu i wykorzystać warunek niezmiennej prędkości.",
+    "rysunki": [
+      "z64_1.png",
+      "z64_1_2.png",
+      "z64_1_3.png"
+    ],
+    "poprawki": [
+      "wstep: 'E\\nwyznaczona została wartość prędkości elektronów v = .\\nB\\nwiązka' → 'wyznaczona została wartość prędkości elektronów v = E/B.'",
+      "wstep: 'e 11 C\\ndo jego masy, otrzymując wynik = 1,6 ⋅10 . W innym doświadczeniu Thomson\\nm kg' → 'do jego masy, otrzymując wynik e/m = 1,6·10^{11} C/kg. W innym doświadczeniu Thomson'",
+      "wstep: '−19\\nOtrzymał wynik e = 1,03 ⋅10 C i na podstawie otrzymanego w opisanym wcześniej\\ne\\n−31\\ndoświadczeniu stosunku , określił masę elektronu na m = 6 ⋅10 kg .\\nm' → 'Otrzymał wynik e = 1,03·10^{−19} C i na podstawie otrzymanego w opisanym wcześniej doświadczeniu stosunku e/m, określił masę elektronu na m = 6·10^{−31} kg.'",
+      "polecenie: '→\\nNa zamieszczonym poniżej rysunku zaznacz wektory sił F (elektrostatycznej) oraz\\nel\\n→\\nF magn (Lorentza)' → 'Na zamieszczonym poniżej rysunku zaznacz wektory sił →{F_{el}} (elektrostatycznej) oraz →{F_{magn}} (Lorentza)'",
+      "odpowiedz: odpowiedź graficzna s. 371",
+      "typ: korekta typu: odpowiedź wymaga uzupełnienia rysunku lub wykresu"
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z64.2",
+    "decyzja": "włączyć",
+    "dzial": "elektrostatyka",
+    "temat": "E3",
+    "wymagania": "VII.7, VII.3, II.4, II.7, II.13",
+    "typ": "otwarte",
+    "wstep": "W jednym ze swoich doświadczeń Thomson wyznaczył stosunek ładunku elektrycznego do masy elektronu. Uproszczony schemat wykorzystanej do tego aparatury przedstawiono na rysunku. Emitowane z katody elektrony przechodziły przez skrzyżowane, prostopadłe do siebie pola elektryczne i magnetyczne, a następnie padały na ekran, gdzie można było obserwować pozycję ich wiązki. Wartości pola elektrycznego E oraz indukcji magnetycznej B zostały tak dobrane, aby wiązka elektronów nie ulegała odchyleniu. Na tej podstawie\nwyznaczona została wartość prędkości elektronów v = E/B.\nW drugim pomiarze mierzone było odchylenie wiązki elektronów po przejściu przez pole elektryczne kondensatora. Znając prędkość elektronów (z pierwszego pomiaru) i wymiary geometryczne kondensatora, Thomson wyznaczył stosunek ładunku elektrycznego elektronu\ndo jego masy, otrzymując wynik e/m = 1,6·10^{11} C/kg. W innym doświadczeniu Thomson\nwyznaczył ładunek elektronu, używając tzw. komory Wilsona, w której znajdowała się para wodna. Źródłem elektronów był preparat radowy lub metalowa płytka umieszczona wewnątrz komory przy jej ściance, naświetlana promieniami ultrafioletowymi. W komorze panowały takie warunki, że wokół wpadających do niej ładunków elektrycznych tworzyły się kropelki wody. Dokonując odpowiednich pomiarów Thomson, wskazał liczbę kropelek oraz całkowity ładunek elektryczny zgromadzony po skropleniu całej pary wodnej. Zakładając, że każda kropelka posiadała ładunek jednego elektronu, wyznaczył na tej podstawie ładunek elektronu.\nOtrzymał wynik e = 1,03·10^{−19} C i na podstawie otrzymanego w opisanym wcześniej doświadczeniu stosunku e/m, określił masę elektronu na m = 6·10^{−31} kg.\nNa podstawie: B. Średniawa, W stulecie odkrycia elektronu: 1897–1997, „Foton”, 1998 nr 55, s. 11.",
+    "polecenie": "Elektrony, przy braku pola magnetycznego, były odchylane między okładkami kondensatora przez pole elektryczne. Wiązka elektronów, opuszczając obszar jednorodnego pola elektrycznego między okładkami kondensatora o długości l, była odchylona o wartość d (patrz rysunek).\nWyprowadź wyrażenie na wyznaczony w tym doświadczeniu iloraz e/m. Wyraź go przez następujące wielkości: wartość natężenia pola elektrycznego E, wartość indukcji pola magnetycznego B (użytego w pierwszym pomiarze), a także wielkości l oraz d.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "t = l·B/E; a = e·E/m; d = a·t²/2; e/m = (2E·d)/(B²·l²).",
+    "odpowiedz": "Czas, w którym elektron przemierza obszar między okładkami kondensatora, jest równy:\nt = l/v = l/(E/B) = (l·B)/E\n(składowa prędkości elektronu równoległa do okładek jest stała i wynosi v = E/B, co napisano w tekście do zadania).\nPrzyspieszenie elektronu w kierunku równoległym do linii pola elektrycznego jest równe:\na = (e·E)/m.\nOdchylenie wiązki elektronów d jest równe drodze w ruchu jednostajnie przyspieszonym z prędkością początkową równą zeru w czasie, w którym elektron przemierza obszar między okładkami: d = (a·t²)/2.\nPodstawiając do tego wzoru zapisane wcześniej wyrażenia na t oraz a, otrzymujemy:\nd = (((e·E)/m)·((l²·B²)/E²))/2 = (e·l²·B²)/(2m·E),\nco po przekształceniu przyjmuje postać: e/m = (2E·d)/(B²·l²).",
+    "rozwiazanie": "Zwróć uwagę, że podczas przejścia przez obszar między okładkami kondensatora składowa prędkości elektronu równoległa do okładek jest stała (w tym kierunku elektron porusza się ruchem jednostajnym), natomiast w kierunku prostopadłym do okładek, a równoległym do linii pola elektrycznego, elektron porusza się ruchem jednostajnie przyspieszonym.\nWielkość d jest równa drodze w ruchu jednostajnie przyspieszonym z prędkością początkową równą zeru w czasie, w którym elektron przemierza obszar między okładkami.\nCzas, w którym elektron przemierza obszar między okładkami kondensatora, jest równy:\nt = l/v = l/(E/B) = (l·B)/E\n(składowa prędkości elektronu równoległa do okładek jest stała i wynosi v = E/B, co napisano w tekście do zadania).\nPrzyspieszenie elektronu w kierunku równoległym do linii pola elektrycznego jest równe:\na = (e·E)/m.\nOdchylenie wiązki elektronów d jest równe drodze w ruchu jednostajnie przyspieszonym z prędkością początkową równą zeru w czasie, w którym elektron przemierza obszar między okładkami: d = (a·t²)/2.\nPodstawiając do tego wzoru zapisane wcześniej wyrażenia na t oraz a, otrzymujemy:\nd = (((e·E)/m)·((l²·B²)/E²))/2 = (e·l²·B²)/(2m·E),\nco po przekształceniu przyjmuje postać: e/m = (2E·d)/(B²·l²).",
+    "wskazowka": "Należy wyznaczyć czas przelotu z ruchu równoległego do okładek, a odchylenie z ruchu przyspieszonego w poprzek pola.",
+    "rysunki": [
+      "z64_1.png",
+      "z64_2_2.png"
+    ],
+    "poprawki": [
+      "wstep: 'E\\nwyznaczona została wartość prędkości elektronów v = .\\nB\\nwiązka' → 'wyznaczona została wartość prędkości elektronów v = E/B.'",
+      "wstep: 'e 11 C\\ndo jego masy, otrzymując wynik = 1,6 ⋅10 . W innym doświadczeniu Thomson\\nm kg' → 'do jego masy, otrzymując wynik e/m = 1,6·10^{11} C/kg. W innym doświadczeniu Thomson'",
+      "wstep: '−19\\nOtrzymał wynik e = 1,03 ⋅10 C i na podstawie otrzymanego w opisanym wcześniej\\ne\\n−31\\ndoświadczeniu stosunku , określił masę elektronu na m = 6 ⋅10 kg .\\nm' → 'Otrzymał wynik e = 1,03·10^{−19} C i na podstawie otrzymanego w opisanym wcześniej doświadczeniu stosunku e/m, określił masę elektronu na m = 6·10^{−31} kg.'",
+      "polecenie: 'e\\nWyprowadź wyrażenie na wyznaczony w tym doświadczeniu iloraz . Wyraź go\\nm' → 'Wyprowadź wyrażenie na wyznaczony w tym doświadczeniu iloraz e/m. Wyraź go'",
+      "odpowiedz: odtworzono zapis odpowiedzi z PDF",
+      "rozwiazanie: odtworzono rozbite wzory i znaki według PDF"
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z64.3",
+    "decyzja": "włączyć",
+    "dzial": "jadrowa",
+    "temat": "FJ02",
+    "wymagania": "XII.9, XI.6",
+    "typ": "otwarte",
+    "wstep": "W jednym ze swoich doświadczeń Thomson wyznaczył stosunek ładunku elektrycznego do masy elektronu. Uproszczony schemat wykorzystanej do tego aparatury przedstawiono na rysunku. Emitowane z katody elektrony przechodziły przez skrzyżowane, prostopadłe do siebie pola elektryczne i magnetyczne, a następnie padały na ekran, gdzie można było obserwować pozycję ich wiązki. Wartości pola elektrycznego E oraz indukcji magnetycznej B zostały tak dobrane, aby wiązka elektronów nie ulegała odchyleniu. Na tej podstawie\nwyznaczona została wartość prędkości elektronów v = E/B.\nW drugim pomiarze mierzone było odchylenie wiązki elektronów po przejściu przez pole elektryczne kondensatora. Znając prędkość elektronów (z pierwszego pomiaru) i wymiary geometryczne kondensatora, Thomson wyznaczył stosunek ładunku elektrycznego elektronu\ndo jego masy, otrzymując wynik e/m = 1,6·10^{11} C/kg. W innym doświadczeniu Thomson\nwyznaczył ładunek elektronu, używając tzw. komory Wilsona, w której znajdowała się para wodna. Źródłem elektronów był preparat radowy lub metalowa płytka umieszczona wewnątrz komory przy jej ściance, naświetlana promieniami ultrafioletowymi. W komorze panowały takie warunki, że wokół wpadających do niej ładunków elektrycznych tworzyły się kropelki wody. Dokonując odpowiednich pomiarów Thomson, wskazał liczbę kropelek oraz całkowity ładunek elektryczny zgromadzony po skropleniu całej pary wodnej. Zakładając, że każda kropelka posiadała ładunek jednego elektronu, wyznaczył na tej podstawie ładunek elektronu.\nOtrzymał wynik e = 1,03·10^{−19} C i na podstawie otrzymanego w opisanym wcześniej doświadczeniu stosunku e/m, określił masę elektronu na m = 6·10^{−31} kg.\nNa podstawie: B. Średniawa, W stulecie odkrycia elektronu: 1897–1997, „Foton”, 1998 nr 55, s. 11.",
+    "polecenie": "Uzupełnij zdanie, wstawiając w miejsca kropek odpowiednie słowa tak, aby uzyskać zdanie prawdziwe.\nW doświadczeniu Thomsona, mającym na celu wyznaczenie ładunku elektronu w komorze\nWilsona, elektrony mogły pojawiać się dzięki rozpadom ……………… (alfa/beta/gamma) radu lub efektowi ……………… (Dopplera/fotoelektrycznemu).",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Dwa uzupełnienia w kolejności: beta, fotoelektrycznemu.",
+    "odpowiedz": "beta, fotoelektrycznemu",
+    "rozwiazanie": "Spośród wymienionych rozpadów z emisją elektronów związany jest rozpad beta, a wybicie elektronów z metalowej płytki pod wpływem jej naświetlania promieniami ultrafioletowymi jest możliwe dzięki efektowi fotoelektrycznemu.",
+    "wskazowka": "Rozważ, który rodzaj rozpadu emituje elektrony i które zjawisko odpowiada za ich wybicie przez ultrafiolet.",
+    "rysunki": [
+      "z64_1.png"
+    ],
+    "poprawki": [
+      "wstep: 'E\\nwyznaczona została wartość prędkości elektronów v = .\\nB\\nwiązka' → 'wyznaczona została wartość prędkości elektronów v = E/B.'",
+      "wstep: 'e 11 C\\ndo jego masy, otrzymując wynik = 1,6 ⋅10 . W innym doświadczeniu Thomson\\nm kg' → 'do jego masy, otrzymując wynik e/m = 1,6·10^{11} C/kg. W innym doświadczeniu Thomson'",
+      "wstep: '−19\\nOtrzymał wynik e = 1,03 ⋅10 C i na podstawie otrzymanego w opisanym wcześniej\\ne\\n−31\\ndoświadczeniu stosunku , określił masę elektronu na m = 6 ⋅10 kg .\\nm' → 'Otrzymał wynik e = 1,03·10^{−19} C i na podstawie otrzymanego w opisanym wcześniej doświadczeniu stosunku e/m, określił masę elektronu na m = 6·10^{−31} kg.'",
+      "polecenie: przywrócono wykropkowane miejsca zgodnie z PDF"
+    ],
+    "uwagi": "Zadanie łączy fizykę jądrową (rozpad beta) oraz atomową (fotoefekt); jako temat główny wybrano FJ02."
+  },
+  {
+    "id": "z64.4",
+    "decyzja": "włączyć",
+    "dzial": "metody",
+    "temat": "W02",
+    "wymagania": "I.2, I.3, I.7",
+    "typ": "zamknięte",
+    "wstep": "W jednym ze swoich doświadczeń Thomson wyznaczył stosunek ładunku elektrycznego do masy elektronu. Uproszczony schemat wykorzystanej do tego aparatury przedstawiono na rysunku. Emitowane z katody elektrony przechodziły przez skrzyżowane, prostopadłe do siebie pola elektryczne i magnetyczne, a następnie padały na ekran, gdzie można było obserwować pozycję ich wiązki. Wartości pola elektrycznego E oraz indukcji magnetycznej B zostały tak dobrane, aby wiązka elektronów nie ulegała odchyleniu. Na tej podstawie\nwyznaczona została wartość prędkości elektronów v = E/B.\nW drugim pomiarze mierzone było odchylenie wiązki elektronów po przejściu przez pole elektryczne kondensatora. Znając prędkość elektronów (z pierwszego pomiaru) i wymiary geometryczne kondensatora, Thomson wyznaczył stosunek ładunku elektrycznego elektronu\ndo jego masy, otrzymując wynik e/m = 1,6·10^{11} C/kg. W innym doświadczeniu Thomson\nwyznaczył ładunek elektronu, używając tzw. komory Wilsona, w której znajdowała się para wodna. Źródłem elektronów był preparat radowy lub metalowa płytka umieszczona wewnątrz komory przy jej ściance, naświetlana promieniami ultrafioletowymi. W komorze panowały takie warunki, że wokół wpadających do niej ładunków elektrycznych tworzyły się kropelki wody. Dokonując odpowiednich pomiarów Thomson, wskazał liczbę kropelek oraz całkowity ładunek elektryczny zgromadzony po skropleniu całej pary wodnej. Zakładając, że każda kropelka posiadała ładunek jednego elektronu, wyznaczył na tej podstawie ładunek elektronu.\nOtrzymał wynik e = 1,03·10^{−19} C i na podstawie otrzymanego w opisanym wcześniej doświadczeniu stosunku e/m, określił masę elektronu na m = 6·10^{−31} kg.\nNa podstawie: B. Średniawa, W stulecie odkrycia elektronu: 1897–1997, „Foton”, 1998 nr 55, s. 11.",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nPorównując uzyskane przez Thomsona wartości e/m, e oraz m z obecnie znanymi, można stwierdzić, że spośród tych trzech wielkości Thomson",
+    "warianty": [
+      [
+        "A",
+        "najmniej dokładnie wyznaczył stosunek e/m."
+      ],
+      [
+        "B",
+        "najdokładniej wyznaczył stosunek e/m."
+      ],
+      [
+        "C",
+        "najdokładniej wyznaczył wartość e."
+      ],
+      [
+        "D",
+        "najdokładniej wyznaczył wartość m."
+      ]
+    ],
+    "poprawna": [
+      "B"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "B",
+    "rozwiazanie": "Przyjmij wartości tablicowe e, m oraz obliczony na ich podstawie stosunek e/m jako wartości obecnie znane. Następnie sprawdź różnice względne między podanymi w tekście do zadania wyznaczonymi przez Thomsona wartościami poszczególnych wielkości, a wartościami obecnie znanymi i na tej podstawie oceń, które dokończenie zdania jest poprawne.\nWartości tablicowe:\ne ≈ 1,60·10^{−19} C, m ≈ 9,11·10^{−31} kg, e/m ≈ 1,76·10^{11} C/kg.\nWartości wyznaczone przez Thomsona:\ne_{Th} = 1,03·10^{−19} C, m_{Th} = 6·10^{−31} kg, (e/m)_{Th} = 1,6·10^{11} C/kg.\nRóżnice względne:\n|e_{Th} − e|/e = |1,03 − 1,60|/1,60 ≈ 36%,\n|m_{Th} − m|/m = |6 − 9,11|/9,11 ≈ 34%,\n|(e/m)_{Th} − e/m|/(e/m) = |1,6 − 1,76|/1,76 ≈ 9%.\nWidać, że spośród wymienionych w treści zadania trzech wielkości Thomson najdokładniej wyznaczył stosunek e/m.",
+    "wskazowka": "Należy obliczyć względną różnicę każdego wyniku Thomsona względem odpowiadającej mu wartości tablicowej.",
+    "rysunki": [
+      "z64_1.png",
+      "z64_4_2.png"
+    ],
+    "poprawki": [
+      "wstep: 'E\\nwyznaczona została wartość prędkości elektronów v = .\\nB\\nwiązka' → 'wyznaczona została wartość prędkości elektronów v = E/B.'",
+      "wstep: 'e 11 C\\ndo jego masy, otrzymując wynik = 1,6 ⋅10 . W innym doświadczeniu Thomson\\nm kg' → 'do jego masy, otrzymując wynik e/m = 1,6·10^{11} C/kg. W innym doświadczeniu Thomson'",
+      "wstep: '−19\\nOtrzymał wynik e = 1,03 ⋅10 C i na podstawie otrzymanego w opisanym wcześniej\\ne\\n−31\\ndoświadczeniu stosunku , określił masę elektronu na m = 6 ⋅10 kg .\\nm' → 'Otrzymał wynik e = 1,03·10^{−19} C i na podstawie otrzymanego w opisanym wcześniej doświadczeniu stosunku e/m, określił masę elektronu na m = 6·10^{−31} kg.'",
+      "polecenie: 'e\\nPorównując uzyskane przez Thomsona wartości , e oraz m z obecnie znanymi, można\\nm\\nstwierdzić, że spośród tych trzech wielkości Thomson\\ne' → 'Porównując uzyskane przez Thomsona wartości e/m, e oraz m z obecnie znanymi, można stwierdzić, że spośród tych trzech wielkości Thomson'",
+      "rozwiazanie: odtworzono rozbite wzory i znaki według PDF",
+      "warianty: odtworzono warianty z tabeli lub rozbitego składu PDF w postaci par [etykieta, tekst]"
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z65.1",
+    "decyzja": "włączyć",
+    "dzial": "metody",
+    "temat": "W01",
+    "wymagania": "I.1, I.7, IX.2",
+    "typ": "otwarte",
+    "wstep": "Magnetary to szczególny typ gwiazd neutronowych, który charakteryzuje się najsilniejszym we Wszechświecie polem magnetycznym rzędu 10^{14}–10^{15} Gs (gausów). Pole magnetyczne\nZiemi to 1 Gs. Okres obrotu magnetarów waha się od 2 s do ok. 12 s, podczas gdy dla typowych pulsarów wynosi od milisekundy do kilku sekund. Jednak mają one typowe rozmiary gwiazd neutronowych, których promień wynosi 10–15 km, natomiast masy magnetarów wynoszą od 1,18 do 2 mas Słońca. To najbardziej gęste obiekty Wszechświata, gęstsze niż jądro atomowe. Magnetary czerpią swą energię z pól magnetycznych, podczas gdy zwykłe gwiazdy z przemian jądrowych w ich wnętrzach, a pulsary z ruchu obrotowego.\nNa podstawie: P. Berg, Magnetyczne monstra, „Wiedza i życie”, 2013 nr 11, s. 26–29.",
+    "polecenie": "1 gaus jest jednostką układu CGS i odpowiada wartości 10^{−4} T.\nOblicz wartość wektora indukcji pól magnetycznych magnetarów.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Obie granice zakresu: 10^{10} T i 10^{11} T.",
+    "odpowiedz": "10^{10} T − 10^{11} T",
+    "rozwiazanie": "1 gaus jest jednostką układu CGS i odpowiada wartości 10^{−4} T.\nNa podstawie tekstu wprowadzającego wiadomo, że magnetary charakteryzują się polem magnetycznym rzędu 10^{14}−10^{15} Gs.\nZamiana jednostek z gausów (Gs) na tesle (T) daje wynik od 10^{10} T do 10^{11} T.",
+    "wskazowka": "Należy przeliczyć osobno obie granice podanego zakresu indukcji, korzystając z relacji między gausami i teslami.",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: '1014–1015' → '10^{14}–10^{15}'",
+      "polecenie: '10-4' → '10^{−4}'",
+      "odpowiedz: odtworzono zapis odpowiedzi z PDF",
+      "rozwiazanie: '10-4' → '10^{−4}'",
+      "rozwiazanie: '1014 −1015' → '10^{14}−10^{15}'",
+      "rozwiazanie: '1010 T do 1011 T' → '10^{10} T do 10^{11} T'"
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z65.2",
+    "decyzja": "włączyć",
+    "dzial": "grawitacja",
+    "temat": "G1",
+    "wymagania": "IV.1, IV.2, I.2, I.7",
+    "typ": "otwarte",
+    "wstep": "Magnetary to szczególny typ gwiazd neutronowych, który charakteryzuje się najsilniejszym we Wszechświecie polem magnetycznym rzędu 10^{14}–10^{15} Gs (gausów). Pole magnetyczne\nZiemi to 1 Gs. Okres obrotu magnetarów waha się od 2 s do ok. 12 s, podczas gdy dla typowych pulsarów wynosi od milisekundy do kilku sekund. Jednak mają one typowe rozmiary gwiazd neutronowych, których promień wynosi 10–15 km, natomiast masy magnetarów wynoszą od 1,18 do 2 mas Słońca. To najbardziej gęste obiekty Wszechświata, gęstsze niż jądro atomowe. Magnetary czerpią swą energię z pól magnetycznych, podczas gdy zwykłe gwiazdy z przemian jądrowych w ich wnętrzach, a pulsary z ruchu obrotowego.\nNa podstawie: P. Berg, Magnetyczne monstra, „Wiedza i życie”, 2013 nr 11, s. 26–29.",
+    "polecenie": "Oblicz, przyjmując odpowiednie wartości promienia i masy oraz zakładając kulisty kształt magnetarów, maksymalną wartość natężenia pola grawitacyjnego na ich powierzchni.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "g",
+        "wartosc": 2668000000000.0,
+        "jednostka": "N/kg",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "g = 26,68·10^{11} N/kg",
+    "rozwiazanie": "Wartość natężenia pola grawitacyjnego magnetara (przy założeniu kulistego kształtu) należy obliczyć z zależności: g = (G·M)/R².\nNatężenie pola osiąga maksymalną wartość, gdy masa jest największa, natomiast promień najmniejszy.\nZ tekstu wstępnego wynika, że największa masa magnetara jest równa dwóm masom Słońca, natomiast najmniejszy promień wynosi 10 km.\nPo odczytaniu masy Słońca z tablic należy obliczyć masę magnetara: M = 2·M_{s} = 4·10^{30} kg.\nMaksymalna wartość natężenia:\ng = 26,68·10^{11} [(N·m²/kg²·kg)/m² = N/kg].",
+    "wskazowka": "Należy wybrać z tekstu masę i promień maksymalizujące iloraz masy przez kwadrat promienia.",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: '1014–1015' → '10^{14}–10^{15}'",
+      "odpowiedz: odtworzono zapis odpowiedzi z PDF",
+      "rozwiazanie: odtworzono rozbite wzory i znaki według PDF"
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z65.3",
+    "decyzja": "włączyć",
+    "dzial": "metody",
+    "temat": "W01",
+    "wymagania": "I.1, I.4, I.7",
+    "typ": "otwarte",
+    "wstep": "Magnetary to szczególny typ gwiazd neutronowych, który charakteryzuje się najsilniejszym we Wszechświecie polem magnetycznym rzędu 10^{14}–10^{15} Gs (gausów). Pole magnetyczne\nZiemi to 1 Gs. Okres obrotu magnetarów waha się od 2 s do ok. 12 s, podczas gdy dla typowych pulsarów wynosi od milisekundy do kilku sekund. Jednak mają one typowe rozmiary gwiazd neutronowych, których promień wynosi 10–15 km, natomiast masy magnetarów wynoszą od 1,18 do 2 mas Słońca. To najbardziej gęste obiekty Wszechświata, gęstsze niż jądro atomowe. Magnetary czerpią swą energię z pól magnetycznych, podczas gdy zwykłe gwiazdy z przemian jądrowych w ich wnętrzach, a pulsary z ruchu obrotowego.\nNa podstawie: P. Berg, Magnetyczne monstra, „Wiedza i życie”, 2013 nr 11, s. 26–29.",
+    "polecenie": "Średnia gęstość jąder atomowych wynosi 2,3·10^{17} kg/m^{3}.\nOblicz, ile razy gęstość materii tworzącej magnetary jest większa od gęstości materii jądra atomowego. W obliczeniach przyjmij kulisty kształt magnetarów oraz maksymalne wartości promienia i masy.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "ρ/ρ_{j}",
+        "wartosc": 1.23,
+        "jednostka": "1",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "ρ/ρ_{j} = 1,23",
+    "rozwiazanie": "Gęstość materii tworzącej magnetary należy obliczyć ze wzoru: ρ = M/V.\nPrzyjmując kulisty kształt jądra to objętość V = (4/3)π·R^{3}, maksymalne wartości promienia i masy zgodnie z tekstem wstępnym wynoszą odpowiednio R = 15 km i M = 4·10^{30} kg.\nWobec tego gęstość magnetarów wynosi: ρ = (3M)/(4·π·R^{3}) = 2,83·10^{17} kg/m^{3}.\nStosunek gęstości materii tworzącej magnetary i materii jądrowej jest równy ρ/ρ_{j} = 1,23.",
+    "wskazowka": "Należy obliczyć gęstość z masy i objętości kuli, a następnie porównać ją z podaną gęstością jądrową.",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: '1014–1015' → '10^{14}–10^{15}'",
+      "polecenie: 'kg\\nŚrednia gęstość jąder atomowych wynosi 2,3·1017 .\\n3\\nm' → 'Średnia gęstość jąder atomowych wynosi 2,3·10^{17} kg/m^{3}.'",
+      "odpowiedz: odtworzono zapis odpowiedzi z PDF",
+      "rozwiazanie: odtworzono rozbite wzory i znaki według PDF"
+    ],
+    "uwagi": "Gęstość jest pojęciem z wcześniejszego etapu edukacji; zadanie przede wszystkim dotyczy przetwarzania danych i obliczeń, nie fizyki jądrowej. Przypisano W01."
+  },
+  {
+    "id": "z65.4",
+    "decyzja": "włączyć",
+    "dzial": "metody",
+    "temat": "W01",
+    "wymagania": "II.8, I.7, I.17",
+    "typ": "P-F",
+    "wstep": "Magnetary to szczególny typ gwiazd neutronowych, który charakteryzuje się najsilniejszym we Wszechświecie polem magnetycznym rzędu 10^{14}–10^{15} Gs (gausów). Pole magnetyczne\nZiemi to 1 Gs. Okres obrotu magnetarów waha się od 2 s do ok. 12 s, podczas gdy dla typowych pulsarów wynosi od milisekundy do kilku sekund. Jednak mają one typowe rozmiary gwiazd neutronowych, których promień wynosi 10–15 km, natomiast masy magnetarów wynoszą od 1,18 do 2 mas Słońca. To najbardziej gęste obiekty Wszechświata, gęstsze niż jądro atomowe. Magnetary czerpią swą energię z pól magnetycznych, podczas gdy zwykłe gwiazdy z przemian jądrowych w ich wnętrzach, a pulsary z ruchu obrotowego.\nNa podstawie: P. Berg, Magnetyczne monstra, „Wiedza i życie”, 2013 nr 11, s. 26–29.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Częstotliwość obrotów magnetarów zmienia się w zakresie od 2 Hz do 1/12 Hz."
+      ],
+      [
+        "2",
+        "Magnetary, podobnie jak Słońce, tracą energię wskutek emisji zmiennego pola magnetycznego."
+      ],
+      [
+        "3",
+        "Magnetary charakteryzują się szybszą rotacją wokół własnej osi niż typowe pulsary."
+      ]
+    ],
+    "poprawna": [
+      "F",
+      "F",
+      "F"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. F\n2. F\n3. F",
+    "rozwiazanie": "1. Z tekstu wstępnego wynika, że okres obrotu magnetarów waha się od 2 s do ok. 12 s.\nCzęstotliwość jest odwrotnością okresu obrotu, stąd dla magnetarów zmienia się ona od 0,5 Hz do 1/12 Hz.\n2. Magnetary tracą energię wskutek emisji zmiennego pola magnetycznego, natomiast nie jest to charakterystyczne dla Słońca.\n3. Z tekstu wstępnego wynika, że magnetary charakteryzują się wolniejszą rotacją wokół własnej osi niż typowe pulsary. Okres obrotu magnetarów waha się od 2 s do ok. 12 s, podczas gdy dla typowych pulsarów wynosi od milisekundy do kilku sekund.",
+    "wskazowka": "Należy porównać częstotliwości obrotów, korzystając z okresów, oraz odszukać w tekście informacje o źródłach energii.",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: '1014–1015' → '10^{14}–10^{15}'",
+      "rozwiazanie: '⟨uszkodzony znak ekstrakcji⟩\\nod 0,5 Hz do ⟨uszkodzony znak ekstrakcji⟩/ Hz' → 'od 0,5 Hz do 1/12 Hz'",
+      "warianty: wydzielono trzy zdania tabeli P/F; odtworzono ułamek 1/12 z s. 68"
+    ],
+    "uwagi": "Twierdzenia o magnetarach oceniane na podstawie dołączonego tekstu, nie jako niezależne wymagania astrofizyki. Opis emisji i energii jest uproszczony."
+  },
+  {
+    "id": "z66.1",
+    "decyzja": "włączyć",
+    "dzial": "magnetyzm",
+    "temat": "MG01",
+    "wymagania": "IX.1, I.6",
+    "typ": "rysunek",
+    "wstep": "Lewitacją nazywamy stan, w którym ciało pozostaje w spoczynku, jednocześnie nie mając bezpośredniego kontaktu z żadnym innym ciałem. Osiągnięcie stanu statycznej lewitacji nie jest jednak możliwe. Każdy wie, że jednoimienne bieguny magnesów odpychają się. Wydaje się więc, że można by umieścić wystarczająco silne magnesy, jeden nad drugim tak, aby ten na górze unosił się swobodnie w powietrzu bez żadnego bezpośredniego wsparcia.\nDoświadczenie jednak pokazuje, że to się nigdy nie udaje: górny magnes obraca się i zostaje przyciągnięty przez dolny. W 1842 r. Samuel Earnshaw udowodnił zaskakujące twierdzenie:\nw pustej przestrzeni nie istnieje żadna statyczna (czyli niezmieniająca się w czasie) konfiguracja pól elektrycznych, magnetycznych i grawitacyjnych, dla której energia potencjalna miałaby lokalne minimum. Oznacza to, że, niezależnie od sposobu wzajemnego ustawienia ładunków elektrycznych, dipoli magnetycznych i mas w obszarach pomiędzy nimi, energia potencjalna pól nie ma lokalnego minimum, a więc żadne ciało nie będzie znajdowało się w stanie równowagi trwałej. Z punktu widzenia mechaniki Newtona i elektrodynamiki klasycznej statyczna lewitacja nie jest więc możliwa.\nW latach 90. XX w. pojawiła się w sprzedaży zabawka o nazwie lewitron. Zabawka składa się z dużego i silnego magnesu stałego wykonanego z materiałów ceramicznych stanowiącego podstawkę oraz małego bączka, także wykonanego z magnesu o symetrii osiowej. Masa bączka wynosi ok. 18 g. W zestawie jest też kilka plastikowych pierścieni o masach: 3, 1, 0,4, 0,2 i 0,1 g. Dodatkowo znajduje się w komplecie plastikowa płytka.\nZabawa polega na rozkręceniu bączka na płytce umieszczonej nad magnesem stałym. Następnie umiejętnie unosimy płytkę z kręcącym się bączkiem do momentu, aż zacznie on sam unosić się w polu grawitacyjnym, wirując nad magnesem.\nWtedy płytkę odsuwamy. W tym stanie lewitacji dynamicznej bączek pozostaje ok. 2–3 minut. Wprowadzenie bączka w stan dynamicznej lewitacji wymaga bardzo dokładnego ustawienia magnesu trwałego w poziomie oraz dobrania ciężaru bączka za pomocą dołączonych pierścieni. Ważne też jest, aby bączek wirował z odpowiednią prędkością kątową, ani za wolno, ani za szybko. Lewitron został wynaleziony i opatentowany przez Roya Harringa w 1983 r. w USA. Poprawne wyjaśnienie zasady działania lewitronu pojawiło się jednak dopiero w 1996 r.\nNa podstawie: https://www.physik.uni-augsburg.de/theo3/kbyczuk/lewitron.pdf [dostęp: 05.10.2014].",
+    "polecenie": "Naszkicuj kształt kilku linii pola magnetycznego wokół lewitronu. Zaznacz zwrot linii tego pola.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Kilka poprawnych linii pola magnesu, ze zwrotem na zewnątrz od N do S.",
+    "odpowiedz": "z66_1_3.png",
+    "rozwiazanie": "Lewitron to po prostu magnes sztabkowy. Plastikowy pierścień wokół magnesu ma niewielki wpływ na kształt linii pola magnetycznego.",
+    "wskazowka": "Należy potraktować bączek jako magnes trwały i przypomnieć sobie przebieg linii pola na zewnątrz magnesu.",
+    "rysunki": [
+      "z66_1.png",
+      "z66_1_2.png",
+      "z66_1_3.png"
+    ],
+    "poprawki": [
+      "odpowiedz: odpowiedź graficzna s. 372"
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z66.2",
+    "decyzja": "włączyć",
+    "dzial": "bryla",
+    "temat": "B1",
+    "wymagania": "III.1, III.3, II.20",
+    "typ": "zamknięte",
+    "wstep": "Lewitacją nazywamy stan, w którym ciało pozostaje w spoczynku, jednocześnie nie mając bezpośredniego kontaktu z żadnym innym ciałem. Osiągnięcie stanu statycznej lewitacji nie jest jednak możliwe. Każdy wie, że jednoimienne bieguny magnesów odpychają się. Wydaje się więc, że można by umieścić wystarczająco silne magnesy, jeden nad drugim tak, aby ten na górze unosił się swobodnie w powietrzu bez żadnego bezpośredniego wsparcia.\nDoświadczenie jednak pokazuje, że to się nigdy nie udaje: górny magnes obraca się i zostaje przyciągnięty przez dolny. W 1842 r. Samuel Earnshaw udowodnił zaskakujące twierdzenie:\nw pustej przestrzeni nie istnieje żadna statyczna (czyli niezmieniająca się w czasie) konfiguracja pól elektrycznych, magnetycznych i grawitacyjnych, dla której energia potencjalna miałaby lokalne minimum. Oznacza to, że, niezależnie od sposobu wzajemnego ustawienia ładunków elektrycznych, dipoli magnetycznych i mas w obszarach pomiędzy nimi, energia potencjalna pól nie ma lokalnego minimum, a więc żadne ciało nie będzie znajdowało się w stanie równowagi trwałej. Z punktu widzenia mechaniki Newtona i elektrodynamiki klasycznej statyczna lewitacja nie jest więc możliwa.\nW latach 90. XX w. pojawiła się w sprzedaży zabawka o nazwie lewitron. Zabawka składa się z dużego i silnego magnesu stałego wykonanego z materiałów ceramicznych stanowiącego podstawkę oraz małego bączka, także wykonanego z magnesu o symetrii osiowej. Masa bączka wynosi ok. 18 g. W zestawie jest też kilka plastikowych pierścieni o masach: 3, 1, 0,4, 0,2 i 0,1 g. Dodatkowo znajduje się w komplecie plastikowa płytka.\nZabawa polega na rozkręceniu bączka na płytce umieszczonej nad magnesem stałym. Następnie umiejętnie unosimy płytkę z kręcącym się bączkiem do momentu, aż zacznie on sam unosić się w polu grawitacyjnym, wirując nad magnesem.\nWtedy płytkę odsuwamy. W tym stanie lewitacji dynamicznej bączek pozostaje ok. 2–3 minut. Wprowadzenie bączka w stan dynamicznej lewitacji wymaga bardzo dokładnego ustawienia magnesu trwałego w poziomie oraz dobrania ciężaru bączka za pomocą dołączonych pierścieni. Ważne też jest, aby bączek wirował z odpowiednią prędkością kątową, ani za wolno, ani za szybko. Lewitron został wynaleziony i opatentowany przez Roya Harringa w 1983 r. w USA. Poprawne wyjaśnienie zasady działania lewitronu pojawiło się jednak dopiero w 1996 r.\nNa podstawie: https://www.physik.uni-augsburg.de/theo3/kbyczuk/lewitron.pdf [dostęp: 05.10.2014].",
+    "polecenie": "Na poniższych rysunkach przedstawiono mechaniczne przykłady trzech różnych stanów równowagi.\nZaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nPrzykładem równowagi trwałej jest",
+    "warianty": [
+      [
+        "1",
+        "układ A,"
+      ],
+      [
+        "2",
+        "układ B,"
+      ],
+      [
+        "3",
+        "układ C,"
+      ],
+      [
+        "A",
+        "ponieważ po wytrąceniu z położenia równowagi ciało wraca do stanu początkowego."
+      ],
+      [
+        "B",
+        "ponieważ po wytrąceniu z położenia równowagi ciało nie wraca do stanu początkowego."
+      ]
+    ],
+    "poprawna": [
+      "3",
+      "A"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "3. A",
+    "rozwiazanie": "Ze stanem równowagi trwałej mamy do czynienia wtedy, kiedy środek ciężkości jest położony w najniższym możliwym punkcie, a po wytrąceniu ciała z położenia równowagi powstaje moment sił ciężkości względem punktu podparcia lub zawieszenia powodujący jego powrót do położenia pierwotnego, w którym to położeniu energia potencjalna ma najmniejszą wartość.\nWyłącznie w sytuacji C układ wróci do położenia równowagi.",
+    "wskazowka": "Rozważ, czy niewielkie wychylenie podnosi środek masy i czy moment siły przywraca równowagę.",
+    "rysunki": [
+      "z66_1.png",
+      "z66_2_2.png",
+      "z66_2_3.png",
+      "z66_2_4.png"
+    ],
+    "poprawki": [
+      "warianty: odtworzono warianty z tabeli lub rozbitego składu PDF w postaci par [etykieta, tekst]",
+      "warianty: wspólny łącznik tabeli „ponieważ po wytrąceniu z położenia równowagi ciało” dołączono do każdego uzasadnienia."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z66.3",
+    "decyzja": "włączyć",
+    "dzial": "bryla",
+    "temat": "B2",
+    "wymagania": "III.3, III.4, III.6, III.7",
+    "typ": "otwarte",
+    "wstep": "Lewitacją nazywamy stan, w którym ciało pozostaje w spoczynku, jednocześnie nie mając bezpośredniego kontaktu z żadnym innym ciałem. Osiągnięcie stanu statycznej lewitacji nie jest jednak możliwe. Każdy wie, że jednoimienne bieguny magnesów odpychają się. Wydaje się więc, że można by umieścić wystarczająco silne magnesy, jeden nad drugim tak, aby ten na górze unosił się swobodnie w powietrzu bez żadnego bezpośredniego wsparcia.\nDoświadczenie jednak pokazuje, że to się nigdy nie udaje: górny magnes obraca się i zostaje przyciągnięty przez dolny. W 1842 r. Samuel Earnshaw udowodnił zaskakujące twierdzenie:\nw pustej przestrzeni nie istnieje żadna statyczna (czyli niezmieniająca się w czasie) konfiguracja pól elektrycznych, magnetycznych i grawitacyjnych, dla której energia potencjalna miałaby lokalne minimum. Oznacza to, że, niezależnie od sposobu wzajemnego ustawienia ładunków elektrycznych, dipoli magnetycznych i mas w obszarach pomiędzy nimi, energia potencjalna pól nie ma lokalnego minimum, a więc żadne ciało nie będzie znajdowało się w stanie równowagi trwałej. Z punktu widzenia mechaniki Newtona i elektrodynamiki klasycznej statyczna lewitacja nie jest więc możliwa.\nW latach 90. XX w. pojawiła się w sprzedaży zabawka o nazwie lewitron. Zabawka składa się z dużego i silnego magnesu stałego wykonanego z materiałów ceramicznych stanowiącego podstawkę oraz małego bączka, także wykonanego z magnesu o symetrii osiowej. Masa bączka wynosi ok. 18 g. W zestawie jest też kilka plastikowych pierścieni o masach: 3, 1, 0,4, 0,2 i 0,1 g. Dodatkowo znajduje się w komplecie plastikowa płytka.\nZabawa polega na rozkręceniu bączka na płytce umieszczonej nad magnesem stałym. Następnie umiejętnie unosimy płytkę z kręcącym się bączkiem do momentu, aż zacznie on sam unosić się w polu grawitacyjnym, wirując nad magnesem.\nWtedy płytkę odsuwamy. W tym stanie lewitacji dynamicznej bączek pozostaje ok. 2–3 minut. Wprowadzenie bączka w stan dynamicznej lewitacji wymaga bardzo dokładnego ustawienia magnesu trwałego w poziomie oraz dobrania ciężaru bączka za pomocą dołączonych pierścieni. Ważne też jest, aby bączek wirował z odpowiednią prędkością kątową, ani za wolno, ani za szybko. Lewitron został wynaleziony i opatentowany przez Roya Harringa w 1983 r. w USA. Poprawne wyjaśnienie zasady działania lewitronu pojawiło się jednak dopiero w 1996 r.\nNa podstawie: https://www.physik.uni-augsburg.de/theo3/kbyczuk/lewitron.pdf [dostęp: 05.10.2014].",
+    "polecenie": "Moment pędu jest wektorem. Na rysunku przedstawiono kierunek i zwrot wektora momentu pędu obracającego się lewitronu.\nKorzystając z zasady zachowania momentu pędu, wyjaśnij krótko, dlaczego obracający się lewitron utrzymuje przez ok. 2 minuty równowagę, a nieruchomy lewitron natychmiast odwraca się biegunem S ku dołowi.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Nieruchomy lewitron w równowadze nietrwałej; obrót wiąże się z momentem pędu, którego zmiana wymaga momentu sił.",
+    "odpowiedz": "Nieruchomy lewitron znajduje się w stanie równowagi nietrwałej.\nPodczas obracania się lewitronu stały pozostaje moment pędu, a jego zmiana wymaga działania momentu sił obracającego lewitron, więc przez jakiś czas może on lewitować w polu magnetycznym.",
+    "rozwiazanie": "Należy zwrócić uwagę na fakt, że nieruchomy lewitron znajduje się w stanie równowagi nietrwałej. Ze stanem równowagi nietrwałej mamy do czynienia wtedy, kiedy środek ciężkości znajduje się powyżej punktu podparcia, a przy odchyleniu ciała pojawia się moment sił ciężkości wychylających je w taki sposób, że przemieszcza się ono, zmniejszając swoją energię potencjalną, do momentu osiągnięcia równowagi trwałej (kiedy energia potencjalna osiąga najmniejszą wartość).\nNatomiast podczas obracania się lewitronu stały pozostaje moment pędu, a jego zmiana wymaga działania momentu sił obracającego lewitron, więc przez jakiś czas może on lewitować w polu magnetycznym.",
+    "wskazowka": "Należy porównać wpływ momentu sił na nieruchomy magnes oraz na obracający się bączek o niezerowym momencie pędu.",
+    "rysunki": [
+      "z66_1.png",
+      "z66_3_2.png"
+    ],
+    "poprawki": [],
+    "uwagi": "Źródłowe wyjaśnienie jest uproszczeniem: moment pędu nie musi być stały, jeśli działa zewnętrzny moment siły; nie opisuje precesji. Zachowano klucz CKE."
+  },
+  {
+    "id": "z66.4",
+    "decyzja": "włączyć",
+    "dzial": "magnetyzm",
+    "temat": "MG01",
+    "wymagania": "IX.1, IX.8, II.13, II.20",
+    "typ": "P-F",
+    "wstep": "Lewitacją nazywamy stan, w którym ciało pozostaje w spoczynku, jednocześnie nie mając bezpośredniego kontaktu z żadnym innym ciałem. Osiągnięcie stanu statycznej lewitacji nie jest jednak możliwe. Każdy wie, że jednoimienne bieguny magnesów odpychają się. Wydaje się więc, że można by umieścić wystarczająco silne magnesy, jeden nad drugim tak, aby ten na górze unosił się swobodnie w powietrzu bez żadnego bezpośredniego wsparcia.\nDoświadczenie jednak pokazuje, że to się nigdy nie udaje: górny magnes obraca się i zostaje przyciągnięty przez dolny. W 1842 r. Samuel Earnshaw udowodnił zaskakujące twierdzenie:\nw pustej przestrzeni nie istnieje żadna statyczna (czyli niezmieniająca się w czasie) konfiguracja pól elektrycznych, magnetycznych i grawitacyjnych, dla której energia potencjalna miałaby lokalne minimum. Oznacza to, że, niezależnie od sposobu wzajemnego ustawienia ładunków elektrycznych, dipoli magnetycznych i mas w obszarach pomiędzy nimi, energia potencjalna pól nie ma lokalnego minimum, a więc żadne ciało nie będzie znajdowało się w stanie równowagi trwałej. Z punktu widzenia mechaniki Newtona i elektrodynamiki klasycznej statyczna lewitacja nie jest więc możliwa.\nW latach 90. XX w. pojawiła się w sprzedaży zabawka o nazwie lewitron. Zabawka składa się z dużego i silnego magnesu stałego wykonanego z materiałów ceramicznych stanowiącego podstawkę oraz małego bączka, także wykonanego z magnesu o symetrii osiowej. Masa bączka wynosi ok. 18 g. W zestawie jest też kilka plastikowych pierścieni o masach: 3, 1, 0,4, 0,2 i 0,1 g. Dodatkowo znajduje się w komplecie plastikowa płytka.\nZabawa polega na rozkręceniu bączka na płytce umieszczonej nad magnesem stałym. Następnie umiejętnie unosimy płytkę z kręcącym się bączkiem do momentu, aż zacznie on sam unosić się w polu grawitacyjnym, wirując nad magnesem.\nWtedy płytkę odsuwamy. W tym stanie lewitacji dynamicznej bączek pozostaje ok. 2–3 minut. Wprowadzenie bączka w stan dynamicznej lewitacji wymaga bardzo dokładnego ustawienia magnesu trwałego w poziomie oraz dobrania ciężaru bączka za pomocą dołączonych pierścieni. Ważne też jest, aby bączek wirował z odpowiednią prędkością kątową, ani za wolno, ani za szybko. Lewitron został wynaleziony i opatentowany przez Roya Harringa w 1983 r. w USA. Poprawne wyjaśnienie zasady działania lewitronu pojawiło się jednak dopiero w 1996 r.\nNa podstawie: https://www.physik.uni-augsburg.de/theo3/kbyczuk/lewitron.pdf [dostęp: 05.10.2014].",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Działanie lewitronu jest niezgodne z zasadą zachowania energii."
+      ],
+      [
+        "2",
+        "Ciężar lewitronu jest równoważony przez siły pochodzące od pola magnetycznego."
+      ],
+      [
+        "3",
+        "Plastikowe pierścienie bączka w znacznym stopniu modyfikują pole magnetyczne magnesu stałego podstawki."
+      ]
+    ],
+    "poprawna": [
+      "F",
+      "P",
+      "F"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. F\n2. P\n3. F",
+    "rozwiazanie": "1. Zarówno nieruchomy lewitron, jak i obracający się, podlegają zasadzie zachowania energii mechanicznej.\n2. Zgodnie z I zasadą dynamiki obiekt może wisieć w polu grawitacyjnym, gdy siła ciężaru jest zrównoważona przez inną siłę.\n3. Plastik, jako diamagnetyk, ma niewielki wpływ na pole magnetyczne, w którym się znajduje.",
+    "wskazowka": "Należy rozważyć bilans sił, zachowanie energii i wpływ niemagnetycznych pierścieni na pole.",
+    "rysunki": [
+      "z66_1.png"
+    ],
+    "poprawki": [
+      "warianty: wydzielono trzy zdania tabeli P/F"
+    ],
+    "uwagi": "Diamagnetyzm nie jest wprost w PP 2024. Zdanie 3 oceniono jakościowo na podstawie rozróżnienia materiałów niemagnetycznych i ferromagnetyków; uzasadnienie CKE wykracza terminologicznie poza PP."
+  },
+  {
+    "id": "z67.1",
+    "decyzja": "włączyć",
+    "dzial": "elektrostatyka",
+    "temat": "E2",
+    "wymagania": "VII.1, VII.6",
+    "typ": "zamknięte",
+    "wstep": "„[…] Michael Faraday opisał w liście do Richarda Philipsa, […] prosty eksperyment z elektrostatyki znany z historii nauki jako Faraday’s ice pail experiment (eksperyment\nFaradaya z wiaderkiem lodu). Wiaderko Faraday’a to puste naczynie metalowe umieszczone na izolowanej podstawce, na którego wewnętrzną powierzchnię można wprowadzić ładunki elektryczne. Na drewnianym taborecie postaw ocynkowane wiaderko o średnicy ok.18 cm i wysokości ok. 25 cm. Połącz je drutem z elektroskopem. Listki elektroskopu nie rozchylą się, co oznacza, że na ścinkach naczynia nie ma ładunków elektrycznych. Wprowadź do środka „naładowaną elektrycznie” metalową kulkę zawieszoną na długiej, suchej jedwabnej nici. Powinna znaleźć się w połowie wysokości naczynia. […] Potrzebny w tym eksperymencie elektroskop listkowy można wykonać w prosty sposób. Średniej wielkości szklany słoik zamknij metalową zakrętką (niezadrukowaną). W środku pokrywki zrób mały otworek, przez który przeciągnij wygięty kawałek sztywnego drutu (spinacz biurowy).\nNa końcu zrób haczyk do zawieszenia listków z folii aluminiowej”.\nŹródło: H. Męczyńska, Generator Kelvina, „Wiedza i życie”, 2014 nr 4, s. 76–77.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nGdy wiadro, w którym znajduje się kulka, nie jest połączone z elektroskopem, to całkowity ładunek wiadra w porównaniu z całkowitym ładunkiem kulki jest",
+    "warianty": [
+      [
+        "1",
+        "mniejszy,"
+      ],
+      [
+        "2",
+        "większy,"
+      ],
+      [
+        "3",
+        "taki sam,"
+      ],
+      [
+        "A",
+        "ponieważ rozmiar wiadra jest znacznie większy niż kuli."
+      ],
+      [
+        "B",
+        "ponieważ układ kulka–wiadro jest izolowany elektrycznie."
+      ],
+      [
+        "C",
+        "ponieważ powietrze „utrudnia” przejście ładunków z kulki na wiadro."
+      ]
+    ],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "3. B",
+    "rozwiazanie": "Brak podłączenia z elektroskopem zapewnia izolację elektryczną (tzn. ładunki nie dopływają z zewnątrz i nie odpływają na zewnątrz), zatem całkowity ładunek wiadra w porównaniu z całkowitym ładunkiem kulki jest taki sam.",
+    "wskazowka": "Rozważ, czy wprowadzenie naładowanej kulki bez kontaktu elektrycznego zmienia całkowity ładunek wiadra.",
+    "rysunki": [],
+    "poprawki": [
+      "warianty: odtworzono warianty z tabeli lub rozbitego składu PDF w postaci par [etykieta, tekst]",
+      "warianty: wspólny łącznik tabeli „ponieważ” dołączono do każdego uzasadnienia."
+    ],
+    "uwagi": "BŁĄD MERYTORYCZNY KLUCZA CKE: izolowane, początkowo obojętne wiadro ma całkowity ładunek 0, jeśli naładowana kulka nie dotyka wiadra. Indukcja rozdziela ładunki; nie nadaje wiadru całkowitego ładunku kulki. Zachowano 3.B w polu odpowiedz jako klucz źródłowy; poprawna pozostaje pusta, ponieważ żadna para nie jest bezwarunkowo poprawna. Nie uruchamiać automatycznej oceny."
+  },
+  {
+    "id": "z67.2",
+    "decyzja": "włączyć",
+    "dzial": "elektrostatyka",
+    "temat": "E1",
+    "wymagania": "VII.3, VII.5",
+    "typ": "zamknięte",
+    "wstep": "„[…] Michael Faraday opisał w liście do Richarda Philipsa, […] prosty eksperyment z elektrostatyki znany z historii nauki jako Faraday’s ice pail experiment (eksperyment\nFaradaya z wiaderkiem lodu). Wiaderko Faraday’a to puste naczynie metalowe umieszczone na izolowanej podstawce, na którego wewnętrzną powierzchnię można wprowadzić ładunki elektryczne. Na drewnianym taborecie postaw ocynkowane wiaderko o średnicy ok.18 cm i wysokości ok. 25 cm. Połącz je drutem z elektroskopem. Listki elektroskopu nie rozchylą się, co oznacza, że na ścinkach naczynia nie ma ładunków elektrycznych. Wprowadź do środka „naładowaną elektrycznie” metalową kulkę zawieszoną na długiej, suchej jedwabnej nici. Powinna znaleźć się w połowie wysokości naczynia. […] Potrzebny w tym eksperymencie elektroskop listkowy można wykonać w prosty sposób. Średniej wielkości szklany słoik zamknij metalową zakrętką (niezadrukowaną). W środku pokrywki zrób mały otworek, przez który przeciągnij wygięty kawałek sztywnego drutu (spinacz biurowy).\nNa końcu zrób haczyk do zawieszenia listków z folii aluminiowej”.\nŹródło: H. Męczyńska, Generator Kelvina, „Wiedza i życie”, 2014 nr 4, s. 76–77.",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nJeżeli kulka była naelektryzowana ujemnie, to wybrane linie pola wokół niej poprawnie przedstawiono na rysunku",
+    "warianty": [
+      [
+        "A",
+        "z67_2.png"
+      ],
+      [
+        "B",
+        "z67_2_2.png"
+      ],
+      [
+        "C",
+        "z67_2_3.png"
+      ],
+      [
+        "D",
+        "z67_2_4.png"
+      ]
+    ],
+    "poprawna": [
+      "A"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "A",
+    "rozwiazanie": "Naładowana ujemnie kulka wytwarza pole centralne, dla którego linie sił pola są półprostymi\n„wchodzącymi” do kulki (linie sił pola elektrycznego zaczynają się na ładunkach dodatnich, a kończą na ładunkach ujemnych).",
+    "wskazowka": "Przypomnij sobie, jaki zwrot mają linie centralnego pola elektrycznego wytwarzanego przez ładunek ujemny.",
+    "rysunki": [
+      "z67_2.png",
+      "z67_2_2.png",
+      "z67_2_3.png",
+      "z67_2_4.png"
+    ],
+    "poprawki": [
+      "warianty: odtworzono graficzne warianty A–D według kolejności w PDF i nazw ekstrakcji"
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z67.3",
+    "decyzja": "włączyć",
+    "dzial": "elektrostatyka",
+    "temat": "E1",
+    "wymagania": "VII.2, VII.3, VII.5",
+    "typ": "zamknięte",
+    "wstep": "„[…] Michael Faraday opisał w liście do Richarda Philipsa, […] prosty eksperyment z elektrostatyki znany z historii nauki jako Faraday’s ice pail experiment (eksperyment\nFaradaya z wiaderkiem lodu). Wiaderko Faraday’a to puste naczynie metalowe umieszczone na izolowanej podstawce, na którego wewnętrzną powierzchnię można wprowadzić ładunki elektryczne. Na drewnianym taborecie postaw ocynkowane wiaderko o średnicy ok.18 cm i wysokości ok. 25 cm. Połącz je drutem z elektroskopem. Listki elektroskopu nie rozchylą się, co oznacza, że na ścinkach naczynia nie ma ładunków elektrycznych. Wprowadź do środka „naładowaną elektrycznie” metalową kulkę zawieszoną na długiej, suchej jedwabnej nici. Powinna znaleźć się w połowie wysokości naczynia. […] Potrzebny w tym eksperymencie elektroskop listkowy można wykonać w prosty sposób. Średniej wielkości szklany słoik zamknij metalową zakrętką (niezadrukowaną). W środku pokrywki zrób mały otworek, przez który przeciągnij wygięty kawałek sztywnego drutu (spinacz biurowy).\nNa końcu zrób haczyk do zawieszenia listków z folii aluminiowej”.\nŹródło: H. Męczyńska, Generator Kelvina, „Wiedza i życie”, 2014 nr 4, s. 76–77.",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nNatężenie pola elektrycznego kuli na jej powierzchni można obliczyć, korzystając z zależności k·Q k·Q r S>",
+    "warianty": [
+      [
+        "A",
+        "(k·Q)/r²."
+      ],
+      [
+        "B",
+        "(k·Q)/r."
+      ],
+      [
+        "C",
+        "r/(k·Q)."
+      ],
+      [
+        "D",
+        "r²/(k·Q)."
+      ]
+    ],
+    "poprawna": [
+      "A"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "A",
+    "rozwiazanie": "Natężenie pola elektrycznego można zdefiniować jako:\n(1) E = F/q.\nJeżeli za siłę do wzoru (1) podstawimy wzór Coulomba:\n(2) F = (kqQ)/r²,\notrzymamy zależność: E = (kQ)/r².",
+    "wskazowka": "Należy połączyć definicję natężenia pola elektrycznego z prawem Coulomba.",
+    "rysunki": [],
+    "poprawki": [
+      "rozwiazanie: odtworzono rozbite wzory i znaki według PDF",
+      "warianty: odtworzono warianty z tabeli lub rozbitego składu PDF w postaci par [etykieta, tekst]"
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z67.4",
+    "decyzja": "włączyć",
+    "dzial": "elektrostatyka",
+    "temat": "E2",
+    "wymagania": "VII.1, VII.6, VII.8",
+    "typ": "P-F",
+    "wstep": "„[…] Michael Faraday opisał w liście do Richarda Philipsa, […] prosty eksperyment z elektrostatyki znany z historii nauki jako Faraday’s ice pail experiment (eksperyment\nFaradaya z wiaderkiem lodu). Wiaderko Faraday’a to puste naczynie metalowe umieszczone na izolowanej podstawce, na którego wewnętrzną powierzchnię można wprowadzić ładunki elektryczne. Na drewnianym taborecie postaw ocynkowane wiaderko o średnicy ok.18 cm i wysokości ok. 25 cm. Połącz je drutem z elektroskopem. Listki elektroskopu nie rozchylą się, co oznacza, że na ścinkach naczynia nie ma ładunków elektrycznych. Wprowadź do środka „naładowaną elektrycznie” metalową kulkę zawieszoną na długiej, suchej jedwabnej nici. Powinna znaleźć się w połowie wysokości naczynia. […] Potrzebny w tym eksperymencie elektroskop listkowy można wykonać w prosty sposób. Średniej wielkości szklany słoik zamknij metalową zakrętką (niezadrukowaną). W środku pokrywki zrób mały otworek, przez który przeciągnij wygięty kawałek sztywnego drutu (spinacz biurowy).\nNa końcu zrób haczyk do zawieszenia listków z folii aluminiowej”.\nŹródło: H. Męczyńska, Generator Kelvina, „Wiedza i życie”, 2014 nr 4, s. 76–77.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Znając znak ładunku, jakim obdarzona jest naładowana kulka, można określić znak ładunków na listkach elektroskopu."
+      ],
+      [
+        "2",
+        "Sumaryczny ładunek elektroskopu, wiadra i naładowanej, włożonej do niego kuli jest równy zeru."
+      ],
+      [
+        "3",
+        "W opisanej w tekście sytuacji można zastosować zasadę zachowania ładunku elektrycznego."
+      ]
+    ],
+    "poprawna": [
+      "P",
+      "F",
+      "P"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. P\n2. P\n3. P",
+    "rozwiazanie": "Stosując zasadę zachowania ładunku elektrycznego wiemy, że całkowity ładunek nie ulega zmianie dla układu izolowanego elektrycznie.\n1. Zatem znając znak ładunku, jakim obdarzona jest naładowana kulka, można określić znak ładunków na listkach elektroskopu. Po wprowadzeniu kulki nastąpi elektryzowanie wiadra przez indukcję i przepływ ładunków z wiadra na listki elektroskopu.\n2. Elektryzowanie przez indukcję, polega na chwilowym przegrupowaniu się ładunków, natomiast sumaryczny ładunek wiadra i kuli pozostanie równy zeru.\n3. Przedstawiony w zadaniu układ jest izolowany elektrycznie.",
+    "wskazowka": "Należy prześledzić przemieszczanie się ładunków w przewodnikach i oddzielić ładunki indukowane od całkowitego ładunku układu.",
+    "rysunki": [],
+    "poprawki": [
+      "warianty: wydzielono trzy zdania tabeli P/F"
+    ],
+    "uwagi": "BŁĄD MERYTORYCZNY KLUCZA CKE: zdanie 2 jest fałszywe w opisanym układzie, jeśli wiadro i elektroskop były obojętne, a kulka ma niezerowy ładunek. Suma ładunków równa jest początkowemu ładunkowi kulki, nie zeru. Zachowano P,P,P w polu odpowiedz jako klucz źródłowy; poprawna zawiera fizycznie poprawny klucz P,F,P przy założeniu początkowej obojętności wiadra i elektroskopu. Przed publikacją wskazana decyzja redakcyjna."
+  },
+  {
+    "id": "z67.5",
+    "decyzja": "włączyć",
+    "dzial": "elektrostatyka",
+    "temat": "E2",
+    "wymagania": "VII.6, VII.8",
+    "typ": "zamknięte",
+    "wstep": "„[…] Michael Faraday opisał w liście do Richarda Philipsa, […] prosty eksperyment z elektrostatyki znany z historii nauki jako Faraday’s ice pail experiment (eksperyment\nFaradaya z wiaderkiem lodu). Wiaderko Faraday’a to puste naczynie metalowe umieszczone na izolowanej podstawce, na którego wewnętrzną powierzchnię można wprowadzić ładunki elektryczne. Na drewnianym taborecie postaw ocynkowane wiaderko o średnicy ok.18 cm i wysokości ok. 25 cm. Połącz je drutem z elektroskopem. Listki elektroskopu nie rozchylą się, co oznacza, że na ścinkach naczynia nie ma ładunków elektrycznych. Wprowadź do środka „naładowaną elektrycznie” metalową kulkę zawieszoną na długiej, suchej jedwabnej nici. Powinna znaleźć się w połowie wysokości naczynia. […] Potrzebny w tym eksperymencie elektroskop listkowy można wykonać w prosty sposób. Średniej wielkości szklany słoik zamknij metalową zakrętką (niezadrukowaną). W środku pokrywki zrób mały otworek, przez który przeciągnij wygięty kawałek sztywnego drutu (spinacz biurowy).\nNa końcu zrób haczyk do zawieszenia listków z folii aluminiowej”.\nŹródło: H. Męczyńska, Generator Kelvina, „Wiedza i życie”, 2014 nr 4, s. 76–77.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nPostawienie elektroskopu na podstawce z izolatora oraz połączenie przewodnikiem listków z obudową",
+    "warianty": [
+      [
+        "1",
+        "wpłynie na wskazania elektroskopu,"
+      ],
+      [
+        "2",
+        "nie wpłynie na wskazania elektroskopu,"
+      ],
+      [
+        "A",
+        "ponieważ napięcie między listkami a obudową będzie równe 0 V."
+      ],
+      [
+        "B",
+        "ponieważ napięcie między listkami a obudową będzie różne od 0 V."
+      ]
+    ],
+    "poprawna": [
+      "1",
+      "A"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. A",
+    "rozwiazanie": "Elektroskop jest urządzeniem wskazującym różnicę potencjałów między listkami a obudową.\nPołączenie przewodnikiem listków z obudową powoduje wyrównanie potencjałów między tymi punktami. Dodatkowo postawienie elektroskopu na izolowanej podstawie uniemożliwia przepływ ładunków do otoczenia.\nZatem takie połączenie wpłynie na wskazania elektroskopu, ponieważ napięcie między listkami a obudową będzie równe 0 V.",
+    "wskazowka": "Należy rozważyć różnicę potencjałów między dwoma punktami po połączeniu ich przewodnikiem.",
+    "rysunki": [],
+    "poprawki": [
+      "warianty: odtworzono warianty z tabeli lub rozbitego składu PDF w postaci par [etykieta, tekst]",
+      "warianty: wspólny łącznik tabeli „ponieważ” dołączono do każdego uzasadnienia."
+    ],
+    "uwagi": ""
+  }
+]

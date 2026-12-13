@@ -1,0 +1,1951 @@
+[
+  {
+    "id": "z167.1",
+    "zadanie": 167,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Wykres przedstawia widmo promieniowania rentgenowskiego uzyskane z lampy\nrentgenowskiej. Pikom na wykresie odpowiadają przejścia elektronów pomiędzy\nposzczególnymi poziomami energetycznymi, co zaznaczono również na widmie liniowym\natomu poniżej.\nwidmo promieniowania rentgenowskiego widmo liniowe\nŹródło: http://ilf.if.pw.edu.pl/experiment/rentgen/page/2 [dostęp: 03.12.2014].",
+    "polecenie": "Zaznacz na osi OX wykresu widmo promieniowania rentgenowskiego ten fragment\nwidma, który powstaje wyłącznie w wyniku hamowania elektronów w obszarze pola\nelektrycznego.\nWskazówki i rozwiązanie zadania\nW tekście wprowadzającym pojawia się stwierdzenie: pikom na wykresie odpowiadają\nprzejścia elektronów pomiędzy poszczególnymi poziomami energetycznymi, które wskazuje,\nże ten fragment nie dotyczy promieniowania hamowania.",
+    "warianty": [],
+    "odpowiedź": "Zaznaczenie fragmentu „bez pików”.\nStrzałkami oznaczono zakres odpowiadający promieniowaniu hamowania.",
+    "wskazówki": "",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe\n11.4) opisuje mechanizmy powstawania promieniowania rentgenowskiego.",
+    "strony": {
+      "wstęp": [
+        176
+      ],
+      "polecenie": [
+        176
+      ],
+      "odpowiedź": [
+        176
+      ],
+      "wymagania_2012": [
+        497
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z167_1.png",
+        "strona": 176,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z167_1_2.png",
+        "strona": 176,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z167_1_3.png",
+        "strona": 176,
+        "rola": "odpowiedź"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z167.2",
+    "zadanie": 167,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Wykres przedstawia widmo promieniowania rentgenowskiego uzyskane z lampy\nrentgenowskiej. Pikom na wykresie odpowiadają przejścia elektronów pomiędzy\nposzczególnymi poziomami energetycznymi, co zaznaczono również na widmie liniowym\natomu poniżej.\nwidmo promieniowania rentgenowskiego widmo liniowe\nŹródło: http://ilf.if.pw.edu.pl/experiment/rentgen/page/2 [dostęp: 03.12.2014].",
+    "polecenie": "Oblicz długość fali emitowanej przez atom w czasie przejścia Kα1.",
+    "warianty": [],
+    "odpowiedź": "λ = 1,545·10-10 m.",
+    "wskazówki": "",
+    "rozwiązanie": "Odczytujemy wartości energii dla przejścia Kα1 : E = 8047 eV i przeliczamy energię na dżule\nz proporcji prostej, stosując przelicznik: 1eV = 1,6·10-19 J.\nE = 12875,2·10-19 J\nhc\nPonadto stosujemy wzór na energię kwantu promieniowania: E =\nλ\nhc o·[znak do sprawdzenia]·—\n˜\ni obliczamy długość fali: λ= E = 1,545·10-10 m – [znak do sprawdzenia] m™.\no",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe 11.2) stosuje zależność między energią fotonu a częstotliwością i długością\nfali […].",
+    "strony": {
+      "wstęp": [
+        176
+      ],
+      "polecenie": [
+        177
+      ],
+      "odpowiedź": [
+        177
+      ],
+      "rozwiązanie": [
+        177
+      ],
+      "wymagania_2012": [
+        497
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z167_1.png",
+        "strona": 176,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z167_1_2.png",
+        "strona": 176,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 177 (rozwiązanie w treści).",
+      "Znaki wzoru do sprawdzenia, s. 177 (rozwiązanie w treści)."
+    ]
+  },
+  {
+    "id": "z167.3",
+    "zadanie": 167,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "Wykres przedstawia widmo promieniowania rentgenowskiego uzyskane z lampy\nrentgenowskiej. Pikom na wykresie odpowiadają przejścia elektronów pomiędzy\nposzczególnymi poziomami energetycznymi, co zaznaczono również na widmie liniowym\natomu poniżej.\nwidmo promieniowania rentgenowskiego widmo liniowe\nŹródło: http://ilf.if.pw.edu.pl/experiment/rentgen/page/2 [dostęp: 03.12.2014].",
+    "polecenie": "Uzupełnij zdanie, wstawiając w miejsca kropek odpowiednie słowa tak, aby uzyskać\nzdanie prawdziwe.\nPromieniowanie charakterystyczne wykorzystuje się do badania składu pierwiastkowego\nbadanego materiału w czasie analizy […]\n(widm atomowych / wyników z detektorów promieniowania / wyników ze spektrometru\nmasowego / wyników z selektora prędkości).",
+    "warianty": [],
+    "odpowiedź": "widm atomowych",
+    "wskazówki": "",
+    "rozwiązanie": "Widma atomowe zgodnie z wykresem załączonym do tekstu zadania, zawierają informację\no jednej z wielkości, np. energii lub długości fali. Dla każdego pierwiastka wartości te różnią\nsię (wynika to z budowy atomu – układu elektronów na powłokach i podpowłokach\nelektronowych), zatem analiza widm atomowych pozwala na identyfikowanie składu\npierwiastkowego badanego materiału.",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe\n11.4) opisuje mechanizmy powstawania promieniowania rentgenowskiego.",
+    "strony": {
+      "wstęp": [
+        176
+      ],
+      "polecenie": [
+        177
+      ],
+      "odpowiedź": [
+        412
+      ],
+      "rozwiązanie": [
+        177
+      ],
+      "wymagania_2012": [
+        497
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z167_1.png",
+        "strona": 176,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z167_1_2.png",
+        "strona": 176,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z168.1",
+    "zadanie": 168,
+    "podzadanie": 1,
+    "typ": "zamknięte",
+    "wstęp": "W fotokomórce katodę wykonano z lantanu, dla którego praca wyjścia jest równa 3,5 eV.\nNa powierzchnię katody w próżni padają kwanty promieniowania elektromagnetycznego\no energii 10 eV każdy. Załóżmy, że na powierzchnię metalu pada • fotonów.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nZ powierzchni lantanu zostanie wybitych maksymalnie",
+    "warianty": [
+      "| Stwierdzenie | | ponieważ | Uzasadnienie | |",
+      "| 1. | n elektronów, | | A | w zjawisku fotoelektrycznym zewnętrznym jeden foton wybija tylko 1 elektron. |",
+      "| 2. | 2n elektronów, | | B | energia padającego fotonu jest ponad 2 razy większa od pracy wyjścia. |"
+    ],
+    "odpowiedź": "1. A",
+    "wskazówki": "",
+    "rozwiązanie": "W zjawisku fotoelektrycznym zewnętrznym 1 foton może oddziaływać tylko z 1 elektronem.\nDlatego jeśli foton unosi energię większą lub równą pracy wyjścia, może wybić tylko\n1 elektron.",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\n11.2) stosuje zależność między energią fotonu a częstotliwością i długością\nfali do opisu zjawiska fotoelektrycznego zewnętrznego, wyjaśnia zasadę\nWymagania szczegółowe\ndziałania fotokomórki;\nP 2.6) opisuje efekt fotoelektryczny, wykorzystuje zasadę zachowania\nenergii do wyznaczenia energii i prędkości fotoelektronów.",
+    "strony": {
+      "wstęp": [
+        177
+      ],
+      "polecenie": [
+        177
+      ],
+      "odpowiedź": [
+        412
+      ],
+      "rozwiązanie": [
+        177
+      ],
+      "wymagania_2012": [
+        497
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z168.2",
+    "zadanie": 168,
+    "podzadanie": 2,
+    "typ": "zamknięte",
+    "wstęp": "W fotokomórce katodę wykonano z lantanu, dla którego praca wyjścia jest równa 3,5 eV.\nNa powierzchnię katody w próżni padają kwanty promieniowania elektromagnetycznego\no energii 10 eV każdy. Załóżmy, że na powierzchnię metalu pada • fotonów.",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nJeżeli na katodę wykonaną z lantanu będziemy kierować światło o krótszych niż poprzednio\ndługościach fal, to maksymalna prędkość wybitych elektronów",
+    "warianty": [
+      "A. będzie zawsze większa.",
+      "B. będzie zawsze mniejsza.",
+      "C. zmaleje lub nie ulegnie zmianie.",
+      "D. wzrośnie lub nie ulegnie zmianie."
+    ],
+    "odpowiedź": "A",
+    "wskazówki": "Wartość maksymalnej prędkość wybitego fotoelektronu można obliczyć, korzystając\nƒ·y\nze wzoru Einsteina–Millikana: :µ [znak do sprawdzenia] :Ï @ ô ] :Ï [znak do sprawdzenia] :µ U ô ] :Ï [znak do sprawdzenia] % U ô,\ngdy długość fali światła kierowanego na fotokatodę maleje, rośnie energia fotonu, a więc\ni energia kinetyczna fotoelektronu. Oznacza to, że stosowanie coraz krótszej fali światła\npowoduje wzrost wartości prędkości fotoelektronu.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe P 2.6) opisuje efekt fotoelektryczny, wykorzystuje zasadę zachowania\nenergii do wyznaczenia energii i prędkości fotoelektronów.",
+    "strony": {
+      "wstęp": [
+        177
+      ],
+      "polecenie": [
+        178
+      ],
+      "odpowiedź": [
+        412
+      ],
+      "wskazówki i rozwiązania zadań": [
+        334
+      ],
+      "wymagania_2012": [
+        497
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Znaki wzoru do sprawdzenia, s. 334 (omówienie)."
+    ]
+  },
+  {
+    "id": "z169.1",
+    "zadanie": 169,
+    "podzadanie": 1,
+    "typ": "zamknięte",
+    "wstęp": "Poniższe wykresy przedstawiają zależność natężenia prądu od napięcia przyłożonego\npomiędzy anodą i katodą, dwóch różnych fotokomórek próżniowych. Każdą z fotokomórek\noświetlano światłem emitowanym przez inny laser, przy czym oba lasery emitowały światło\no takiej samej długości.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nMetal, z którego wykonano fotokomórkę A, w porównaniu z metalem katody fotokomórki B,\ncharakteryzuje się",
+    "warianty": [
+      "| Stwierdzenie | | | Uzasadnienie | |",
+      "| 1. | mniejszą pracą wyjścia, | ponieważ | A | maksymalne natężenie prądu jest dla obu fotokomórek takie samo. |",
+      "| 2. | większą pracą wyjścia, | | B | w „środkowej części” oba wykresy są do siebie równoległe. |",
+      "| 3. | taką samą pracą wyjścia, | | C | napięcie hamujące dla metalu A jest większe niż dla metalu B. |"
+    ],
+    "odpowiedź": "1. C",
+    "wskazówki": "Można skorzystać z równania opisującego zjawisko fotoelektryczne zewnętrzne:\nh ⋅ f = W + E , zatem E = h ⋅ f − W .\nkmax kmax\nDla metalu o mniejszej pracy wyjścia elektrony wybite z jego powierzchni będą miały\nwiększą maksymalną energię kinetyczną.\nPonieważ E = U ⋅ e , to dla elektronów o większej energii napięcie hamujące będzie miało\nkmax h\nwiększa wartość. Z wykresu wynika, że napięcie hamujące dla metalu A jest większe\nniż dla metalu B.\nZatem metal, z którego wykonano katodę fotokomórki A, charakteryzuje się mniejszą pracą\nwyjścia w porównaniu z metalem katody fotokomórki B.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\n11.2) stosuje zależność między energią fotonu a częstotliwością i długością\nWymagania szczegółowe\nfali do opisu zjawiska fotoelektrycznego zewnętrznego, wyjaśnia zasadę\ndziałania fotokomórki.",
+    "strony": {
+      "wstęp": [
+        178
+      ],
+      "polecenie": [
+        178
+      ],
+      "odpowiedź": [
+        412
+      ],
+      "wskazówki i rozwiązania zadań": [
+        334,
+        335
+      ],
+      "wymagania_2012": [
+        497
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z169_1.png",
+        "strona": 178,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z169_1_2.png",
+        "strona": 335,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z169.2",
+    "zadanie": 169,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Poniższe wykresy przedstawiają zależność natężenia prądu od napięcia przyłożonego\npomiędzy anodą i katodą, dwóch różnych fotokomórek próżniowych. Każdą z fotokomórek\noświetlano światłem emitowanym przez inny laser, przy czym oba lasery emitowały światło\no takiej samej długości.",
+    "polecenie": "Uzasadnij prawdziwość poniższego stwierdzenia.\nOba lasery emitują światło o takiej samej mocy.",
+    "warianty": [],
+    "odpowiedź": "Liczba fotonów emitowanych w tym samym czasie przez oba lasery jest taka sama, ponieważ\nmaksymalne natężenie prądu płynącego przez obie fotokomórki jest takie samo, czyli\nwybijanych jest tyle samo elektronów.",
+    "wskazówki": "Z wykresów wynika, że maksymalne natężenie prądu płynącego przez obie fotokomórki jest\ntakie samo. Ponieważ w zjawisku fotoelektrycznym można przyjąć założenie, że 1 foton\nwybija 1 elektron, więc liczba elektronów wybitych przez padające fotony (w tym samym\nczasie) jest taka sama dla obu fotokomórek. Wynika stąd wniosek, że moc obu laserów jest\ntaka sama.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\n11.2) stosuje zależność między energią fotonu a częstotliwością i długością\nWymagania szczegółowe\nfali do opisu zjawiska fotoelektrycznego zewnętrznego, wyjaśnia zasadę\ndziałania fotokomórki.",
+    "strony": {
+      "wstęp": [
+        178
+      ],
+      "polecenie": [
+        178
+      ],
+      "odpowiedź": [
+        412
+      ],
+      "wskazówki i rozwiązania zadań": [
+        335
+      ],
+      "wymagania_2012": [
+        497
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z169_1.png",
+        "strona": 178,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z170.1",
+    "zadanie": 170,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Model atomu wodoru wg Bohra zakłada, że promień pierwszej orbity elektronu wynosi\n0,53·10-10 m, zaś energia elektronu w atomie wodoru w tym stanie wynosi –13,6 eV.",
+    "polecenie": "Oblicz długość fali de Broglie’a odpowiadającej elektronowi znajdującemu się\nna pierwszym wzbudzonym poziomie energetycznym w atomie wodoru.",
+    "warianty": [],
+    "odpowiedź": "λ = 6,6568·10-10 m",
+    "wskazówki": "h\nNależy skorzystać ze wzoru de Broglie’a: λ= , oraz I postulatu Bohra: m · r · ν = n · hπ , a\np 2\ntakże wzoru na pęd: p = m · ν.\nPonadto trzeba skorzystać z zależności określającej dowolną orbitę dla wybranego elektronu.\nn oznacza numer dozwolonej orbity – główna liczba kwantowa (w naszym przypadku n = 2)\nPierwszy wzbudzony poziom energetyczny: r = r0 · n2.\nPo podstawieniu: λh· r0 · n2 = n · hπ i przekształceniu λ = 2π · r0 · n, otrzymujemy:\n2\nλ = 6,6568·10-10 m.",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\nWymagania szczegółowe 11.5) określa długość fali de Broglie’a poruszających się cząstek;\n11.1) opisuje założenia kwantowego modelu światła.",
+    "strony": {
+      "wstęp": [
+        178
+      ],
+      "polecenie": [
+        178
+      ],
+      "odpowiedź": [
+        412
+      ],
+      "wskazówki i rozwiązania zadań": [
+        335
+      ],
+      "wymagania_2012": [
+        498
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 335 (omówienie)."
+    ]
+  },
+  {
+    "id": "z170.2",
+    "zadanie": 170,
+    "podzadanie": 2,
+    "typ": "zamknięte",
+    "wstęp": "Model atomu wodoru wg Bohra zakłada, że promień pierwszej orbity elektronu wynosi\n0,53·10-10 m, zaś energia elektronu w atomie wodoru w tym stanie wynosi –13,6 eV.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nAtom wodoru, w którym elektron znajduje się na pierwszej orbicie",
+    "warianty": [
+      "| Stwierdzenie | | ponieważ | Uzasadnienie | |",
+      "| | 1. może wypromieniować foton o energii 13,6 eV, | | A | energia atomu zamieniona zostaje na energię fotonu. |",
+      "| | 2. nie może wypromieniować fotonu, | | B | część energii atomu zostaje pochłonięta przez jądro w czasie przejścia elektronu. |",
+      "| | 3. może wypromieniować foton o energii mniejszej niż 13,6 eV, | | C | atom znajduje się w stanie podstawowym. |"
+    ],
+    "odpowiedź": "2. C",
+    "wskazówki": "Sytuacja, gdy elektron znajduje się na pierwszej dozwolonej orbicie, oznacza, że atom\nznajduje się w najniższym stanie energetycznym (zwanym podstawowym), zatem nie może\ndojść do wypromieniowania energii. Zgodnie z tzw. zasadą stacjonarności mówiącą,\nże: w stanie podstawowym elektrony poruszające się w atomie nie promieniują.",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne II. Analiza tekstów popularnonaukowych i ocena ich treści.\nUczeń:\nWymagania szczegółowe\nP 2.3) opisuje budowę atomu wodoru, stan podstawowy i stany wzbudzone.",
+    "strony": {
+      "wstęp": [
+        178
+      ],
+      "polecenie": [
+        179
+      ],
+      "odpowiedź": [
+        413
+      ],
+      "wskazówki i rozwiązania zadań": [
+        335
+      ],
+      "wymagania_2012": [
+        498
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z171.1",
+    "zadanie": 171,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Model atomu wodoru Bohra był pierwszym, który wprowadził stany stacjonarne. Według\nmodelu, elektron może znajdować się w atomie wodoru jedynie na orbitach dozwolonych,\nwówczas nie promieniuje energii. Energia atomu wodoru w przypadku, gdy elektron znajduje\nsię na pierwszej orbicie dozwolonej, wynosi E1 = −13,6 eV, natomiast energię, wyrażoną\nw elektronowoltach (eV), na dowolnej (n) orbicie można wyliczyć z zależności:\n13,6 eV\nE = − . Podczas przeskoku elektronu z orbity początkowej o energii Ep na orbitę\nn 2\nn\ndocelową o energii Ek (Ep > Ek) zostaje wyemitowany foton o energii: Ep − Ek = h·f .\nWartość prędkości liniowej, z jaką porusza się elektron na orbicie stacjonarnej, zależy\nod promienia tej orbity. Przyjmując, że v1 to wartość prędkości na orbicie pierwszej, wartość\nv\n1\nprędkości na dowolnej orbicie n można wyrazić jako v .\nn =\nn",
+    "polecenie": "Promień pierwszej orbity dozwolonej w atomie wodoru wynosi R = 5,3·10-11 m.\nOblicz częstotliwość ruchu elektronu wokół jądra w sytuacji, gdy znajduje się on\nna pierwszej orbicie.",
+    "warianty": [],
+    "odpowiedź": "f = 6,6·1015 Hz",
+    "wskazówki": "Należy zauważyć, że siła oddziaływania coulombowskiego pomiędzy jądrem a elektronem\n2 2\ne m ⋅ v\nF = k ⋅ pełni rolę siły dośrodkowej Fd = .\nd 2\nR R\n2 2\ne m ⋅ v\nPrzyrównując te wyrażenia, otrzymujemy k = .\n2\nR R\nWartość prędkości elektronu w ruchu wokół jądra można zapisać: v = 2⋅π⋅R⋅f.\nPo podstawieniu otrzymujemy zależność opisującą częstotliwość:\n[znak do sprawdzenia]\n[znak do sprawdzenia]\n1 1\nf [znak do sprawdzenia]\n= = Hz .\n2\ns s [znak do sprawdzenia]\n[znak do sprawdzenia]\n[znak do sprawdzenia]\nPo podstawieniu danych liczbowych otrzymujemy: f = 6,6·1015 Hz.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystywania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśnienia procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe 1.14) oblicza parametry ruchu jednostajnego po okręgu […];\n7.1) wykorzystuje prawo Coulomba […].",
+    "strony": {
+      "wstęp": [
+        179
+      ],
+      "polecenie": [
+        179
+      ],
+      "odpowiedź": [
+        413
+      ],
+      "wskazówki i rozwiązania zadań": [
+        335,
+        336
+      ],
+      "wymagania_2012": [
+        498
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z171_1.png",
+        "strona": 336,
+        "rola": "wskazówki i rozwiązania zadań"
+      },
+      {
+        "plik": "rysunki/z171_1_2.png",
+        "strona": 336,
+        "rola": "wskazówki i rozwiązania zadań"
+      },
+      {
+        "plik": "rysunki/z171_1_3.png",
+        "strona": 336,
+        "rola": "wskazówki i rozwiązania zadań"
+      },
+      {
+        "plik": "rysunki/z171_1_4.png",
+        "strona": 336,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 179 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 335 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 336 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 336 (omówienie)."
+    ]
+  },
+  {
+    "id": "z171.2",
+    "zadanie": 171,
+    "podzadanie": 2,
+    "typ": "P-F",
+    "wstęp": "Model atomu wodoru Bohra był pierwszym, który wprowadził stany stacjonarne. Według\nmodelu, elektron może znajdować się w atomie wodoru jedynie na orbitach dozwolonych,\nwówczas nie promieniuje energii. Energia atomu wodoru w przypadku, gdy elektron znajduje\nsię na pierwszej orbicie dozwolonej, wynosi E1 = −13,6 eV, natomiast energię, wyrażoną\nw elektronowoltach (eV), na dowolnej (n) orbicie można wyliczyć z zależności:\n13,6 eV\nE = − . Podczas przeskoku elektronu z orbity początkowej o energii Ep na orbitę\nn 2\nn\ndocelową o energii Ek (Ep > Ek) zostaje wyemitowany foton o energii: Ep − Ek = h·f .\nWartość prędkości liniowej, z jaką porusza się elektron na orbicie stacjonarnej, zależy\nod promienia tej orbity. Przyjmując, że v1 to wartość prędkości na orbicie pierwszej, wartość\nv\n1\nprędkości na dowolnej orbicie n można wyrazić jako v .\nn =\nn",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Przy przejściu elektronu z poziomu n = 2 na poziom n = 5 mamy do czynienia z emisją fotonu.",
+      "2. Wartość prędkości elektronu w atomie wodoru na poziomie n = 1 jest mniejsza niż wartość prędkości elektronu na poziomie n = 3.",
+      "3. Przy przejściu elektronu w atomie wodoru z orbity drugiej na trzecią energia kinetyczna elektronu wzrasta 4-krotnie."
+    ],
+    "odpowiedź": "1. F\n2. F\n3. F",
+    "wskazówki": "1. Przy przejściu elektronu z poziomu n = 2 na poziom n = 5 należy dostarczyć do układu\nenergii. Energia jest absorbowana.\n2. Wartość prędkości elektronu w atomie wodoru na orbicie n można opisać zależnością:\n1 v\nv = ⋅ , co oznacza, że prędkość elektronu na dalej położonej orbicie jest mniejsza od jego\nn 1\nn\nprędkości na orbicie położonej bliżej jądra.\n3. Przy przejściu elektronu w atomie wodoru z orbity drugiej na trzecią wartość prędkości\nelektronu maleje 32 raza, w związku z czym energia kinetyczna elektronu maleje 94 raza.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystywania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśnienia procesów i zjawisk w przyrodzie.\nUczeń:\n11.3) stosuje zasadę zachowania energii do wyznaczania częstotliwości\nWymagania szczegółowe\npromieniowania emitowanego i absorbowanego przez atomy;\nP 2.3) opisuje budowę atomu wodoru, stan podstawowy i stany wzbudzone.",
+    "strony": {
+      "wstęp": [
+        179
+      ],
+      "polecenie": [
+        179
+      ],
+      "odpowiedź": [
+        413
+      ],
+      "wskazówki i rozwiązania zadań": [
+        336
+      ],
+      "wymagania_2012": [
+        498
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 179 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 336 (omówienie)."
+    ]
+  },
+  {
+    "id": "z171.3",
+    "zadanie": 171,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "Model atomu wodoru Bohra był pierwszym, który wprowadził stany stacjonarne. Według\nmodelu, elektron może znajdować się w atomie wodoru jedynie na orbitach dozwolonych,\nwówczas nie promieniuje energii. Energia atomu wodoru w przypadku, gdy elektron znajduje\nsię na pierwszej orbicie dozwolonej, wynosi E1 = −13,6 eV, natomiast energię, wyrażoną\nw elektronowoltach (eV), na dowolnej (n) orbicie można wyliczyć z zależności:\n13,6 eV\nE = − . Podczas przeskoku elektronu z orbity początkowej o energii Ep na orbitę\nn 2\nn\ndocelową o energii Ek (Ep > Ek) zostaje wyemitowany foton o energii: Ep − Ek = h·f .\nWartość prędkości liniowej, z jaką porusza się elektron na orbicie stacjonarnej, zależy\nod promienia tej orbity. Przyjmując, że v1 to wartość prędkości na orbicie pierwszej, wartość\nv\n1\nprędkości na dowolnej orbicie n można wyrazić jako v .\nn =\nn",
+    "polecenie": "1 [znak do sprawdzenia] 1 1 [znak do sprawdzenia]\nDługość fali wybranej linii serii Balmera możemy obliczyć ze wzoru: = R ⋅ [znak do sprawdzenia] − [znak do sprawdzenia],\n2 2\nλ [znak do sprawdzenia] 2 n [znak do sprawdzenia]\ngdzie n oznacza numer orbity, na której początkowo znajdował się elektron (n > 2), a przez R\noznaczono stałą Rydberga.\nOblicz wartość stałej Rydberga, jeżeli wiadomo, że długość krótkofalowej granicy serii\nBalmera wynosi ok. 365 nm.",
+    "warianty": [],
+    "odpowiedź": "7 1\nR = 1,096⋅10\nm",
+    "wskazówki": "Krótkofalowa granica serii Balmera odpowiada sytuacji, w której elektron przeskakuje\nz najbardziej oddalonej orbity na orbitę 2. Przyjmując, że numer początkowej orbity\n1 R 4 4 7 1\nto n → ∞, otrzymujemy = , skąd: R = = ≈ 1,096 ⋅10 .\n−9\nλ 4 λ 365 ⋅10 m m",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystywania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśnienia procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe G 2.3) opisuje budowę atomu wodoru, stan podstawowy i stany wzbudzone;\nG 2.4) wyjaśnia pojęcie fotonu i jego energii.",
+    "strony": {
+      "wstęp": [
+        179
+      ],
+      "polecenie": [
+        179
+      ],
+      "odpowiedź": [
+        413
+      ],
+      "wskazówki i rozwiązania zadań": [
+        336
+      ],
+      "wymagania_2012": [
+        498
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 179 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 336 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 413 (odpowiedź).",
+      "Znaki wzoru do sprawdzenia, s. 179 (treść)."
+    ]
+  },
+  {
+    "id": "z172.1",
+    "zadanie": 172,
+    "podzadanie": 1,
+    "typ": "zamknięte",
+    "wstęp": "W elektrowni jądrowej dochodzi\ndo rozszczepienia jąder ciężkich\npierwiastków, w wyniku czego wydzielana\njest energia. Energia ta w typowych\nreaktorach powoduje wrzenie wody\ni wytworzenie pary wodnej pod wysokim\nciśnieniem. Para napędza turbiny,\na te z kolei generatory prądu dostarczające\nenergię elektryczną. Woda w reaktorze\npełni również rolę moderatora. W celu\nkontroli liczby reakcji rozszczepienia jąder\ndo wnętrza reaktora wprowadza się pręty\nregulacyjne, których zadaniem jest\nregulowanie mocy reaktora. Dokonuje się\ntego poprzez wsuwanie lub wysuwanie\nprętów regulacyjnych z wnętrza reaktora.\nUproszczoną budowę reaktora przedstawia rysunek.",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nCząstką powodującą rozszczepienie jąder atomowych w prętach paliwowych jest",
+    "warianty": [
+      "A. proton.",
+      "B. elektron.",
+      "C. neutron.",
+      "D. cząstka α."
+    ],
+    "odpowiedź": "C",
+    "wskazówki": "Rozszczepienie jąder atomowych zachodzi, gdy neutron wniknie do wnętrza jądra\natomowego, w wyniku czego jądro ulega rozszczepieniu.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe P 3.9) opisuje reakcję rozszczepienia uranu /H»U zachodzącą w wyniku\në/\npochłonięcia neutronu; podaje warunki zajścia reakcji łańcuchowej.",
+    "strony": {
+      "wstęp": [
+        180
+      ],
+      "polecenie": [
+        180
+      ],
+      "odpowiedź": [
+        413
+      ],
+      "wskazówki i rozwiązania zadań": [
+        336
+      ],
+      "wymagania_2012": [
+        498
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z172_1.png",
+        "strona": 180,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z172.2",
+    "zadanie": 172,
+    "podzadanie": 2,
+    "typ": "zamknięte",
+    "wstęp": "W elektrowni jądrowej dochodzi\ndo rozszczepienia jąder ciężkich\npierwiastków, w wyniku czego wydzielana\njest energia. Energia ta w typowych\nreaktorach powoduje wrzenie wody\ni wytworzenie pary wodnej pod wysokim\nciśnieniem. Para napędza turbiny,\na te z kolei generatory prądu dostarczające\nenergię elektryczną. Woda w reaktorze\npełni również rolę moderatora. W celu\nkontroli liczby reakcji rozszczepienia jąder\ndo wnętrza reaktora wprowadza się pręty\nregulacyjne, których zadaniem jest\nregulowanie mocy reaktora. Dokonuje się\ntego poprzez wsuwanie lub wysuwanie\nprętów regulacyjnych z wnętrza reaktora.\nUproszczoną budowę reaktora przedstawia rysunek.",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nZadaniem prętów regulacyjnych w reaktorze atomowym jest",
+    "warianty": [
+      "A. wytworzenie neutronów.",
+      "B. pochłonięcie neutronów.",
+      "C. spowolnienie neutronów.",
+      "D. przyspieszenie neutronów."
+    ],
+    "odpowiedź": "B",
+    "wskazówki": "W reakcji rozszczepienia jąder atomowych w reaktorze atomowym powstaje więcej\nneutronów „wtórnych” niż neutronów „pierwotnych” inicjujących reakcję. W celu kontroli\nmocy reaktora należy zatem kontrolować liczbę neutronów poprzez ich pochłanianie.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe\nP 3.10) opisuje działanie elektrowni atomowej […].",
+    "strony": {
+      "wstęp": [
+        180
+      ],
+      "polecenie": [
+        180
+      ],
+      "odpowiedź": [
+        413
+      ],
+      "wskazówki i rozwiązania zadań": [
+        336
+      ],
+      "wymagania_2012": [
+        498
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z172_1.png",
+        "strona": 180,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z173.1",
+    "zadanie": 173,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "W reakcji rozszczepienia jednego jądra uranu wydziela się ok. 200 MeV energii, a podczas\nsyntezy jednego jądra helu około 27 MeV.",
+    "polecenie": "Zapisz, która reakcja, rozszczepienia czy syntezy, jest wydajniejszym źródłem energii,\njeżeli porównamy energie wydzielone z jednostkowych mas dla obu tych paliw.",
+    "warianty": [],
+    "odpowiedź": "Bardziej wydajna jest reakcja syntezy.",
+    "wskazówki": "4 235\nJądra helu He są znacznie lżejsze od jąder uranu U .\n2 92\nPrzyjmując, że uzyskujemy energię z m = 1 kg czystego paliwa, można obliczyć stosunek\nenergii uzyskanej z tej samej masy paliwa podczas syntezy helu i podczas rozszczepienia\nm\n⋅ 27 MeV\nE\nHe 4\nuranu. Stosunek ten będzie równy ok. = m ≈ 8 .\nE\nU\n⋅ 200 MeV\n235\nRóżnice te wynikają z wartości energii wiązania na nukleon dla jąder ciężkich i lekkich.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nP 3.9) opisuje reakcję rozszczepienia uranu /Hë/»U zachodzącą w wyniku\npochłonięcia neutronu; podaje warunki zajścia reakcji łańcuchowej;\nWymagania szczegółowe P 3.10) opisuje działanie elektrowni atomowej oraz wymienia korzyści\ni zagrożenia płynące z energetyki jądrowej;\nP 3.11) opisuje reakcje termojądrowe zachodzące w gwiazdach oraz\nw bombie wodorowej.",
+    "strony": {
+      "polecenie": [
+        180
+      ],
+      "odpowiedź": [
+        413
+      ],
+      "wskazówki i rozwiązania zadań": [
+        336
+      ],
+      "wymagania_2012": [
+        499
+      ],
+      "wstęp": [
+        180
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 336 (omówienie)."
+    ]
+  },
+  {
+    "id": "z174.1",
+    "zadanie": 174,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Terapia hadronowa jest rodzajem radioterapii wykorzystującej do naświetlania komórek\nnowotworowych strumień rozpędzonych cząstek. Obecnie w procesie leczenia stosuje się\ngłównie protony. Strumień wysokoenergetycznych protonów otrzymuje się w cyklotronach.\nOd energii protonów zależy głębokość penetracji w głąb ciała pacjenta. Na przykład energia\nwiązki równa 60 MeV odpowiada głębokości penetracji tkanki ok. 30 mm, czyli\nporównywalnej ze średnicą oka. Do celów medycznych przeznaczono zbudowany w 1992 r.\nw IFJ PAN w Krakowie cyklotron AIC-144 o przedstawionych parametrach.\nPole magnetyczne: 0,85 T ÷ 1,8 T.\nMaksymalne napięcie przyspieszające: 65 kV.\nMoc generatora: 120 kW.\nMaksymalna energia protonów: 60 MeV.\nW lutym 2011 r. w IFJ PAN w Krakowie zakończyła się u dwojga pacjentów ostatnia sesja\nnapromieniania złośliwego nowotworu, zlokalizowanego wewnątrz gałki ocznej. Podczas\nsesji protony niszczą DNA wszystkich komórek guza. Przeprowadzona sesja napromieniania\nczerniaka oka (zwanego melanomą) jest pierwszym tego typu zabiegiem nie tylko w Polsce,\nale i w Europie Środkowej.\nNa podstawie: M. Nowina-Konopka, Terapia hadronowa w Krakowie, „Foton”, 2013 nr 123;\nhttp://www.ifj.edu.pl/str/dc/cyklotron.html [dostęp: 23.01.2015].",
+    "polecenie": "Dlaczego cyklotronu AIC-144 nie wykorzystuje się do leczenia nowotworów innych\nnarządów niż oko?",
+    "warianty": [],
+    "odpowiedź": "Energia protonów (60 MeV) jest zbyt mała, aby wiązka protonów mogła wejść w tkankę\nna większą głębokość niż 3 cm.",
+    "wskazówki": "Zasięg wiązki protonów zależy od ich energii. Energia protonów wytwarzanych w cyklotronie\n(60 MeV) jest zbyt mała, aby wiązka protonów mogła wejść w tkankę na większą głębokość\nniż 3 cm, gdzie znajdują się inne narządy.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne do wyjaśniania procesów i zjawisk w przyrodzie.\nII. Analiza tekstów popularnonaukowych i ocena ich treści.\nUczeń:\nP 3.7) wyjaśnia wpływ promieniowania jądrowego na materię oraz\nWymagania szczegółowe na organizmy;\n12.8) przedstawia własnymi słowami główne tezy poznanego artykułu\npopularno-naukowego z dziedziny fizyki lub astronomii.",
+    "strony": {
+      "wstęp": [
+        180,
+        181
+      ],
+      "polecenie": [
+        181
+      ],
+      "odpowiedź": [
+        413
+      ],
+      "wskazówki i rozwiązania zadań": [
+        336
+      ],
+      "wymagania_2012": [
+        499
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z174_1.png",
+        "strona": 181,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z174.2",
+    "zadanie": 174,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Terapia hadronowa jest rodzajem radioterapii wykorzystującej do naświetlania komórek\nnowotworowych strumień rozpędzonych cząstek. Obecnie w procesie leczenia stosuje się\ngłównie protony. Strumień wysokoenergetycznych protonów otrzymuje się w cyklotronach.\nOd energii protonów zależy głębokość penetracji w głąb ciała pacjenta. Na przykład energia\nwiązki równa 60 MeV odpowiada głębokości penetracji tkanki ok. 30 mm, czyli\nporównywalnej ze średnicą oka. Do celów medycznych przeznaczono zbudowany w 1992 r.\nw IFJ PAN w Krakowie cyklotron AIC-144 o przedstawionych parametrach.\nPole magnetyczne: 0,85 T ÷ 1,8 T.\nMaksymalne napięcie przyspieszające: 65 kV.\nMoc generatora: 120 kW.\nMaksymalna energia protonów: 60 MeV.\nW lutym 2011 r. w IFJ PAN w Krakowie zakończyła się u dwojga pacjentów ostatnia sesja\nnapromieniania złośliwego nowotworu, zlokalizowanego wewnątrz gałki ocznej. Podczas\nsesji protony niszczą DNA wszystkich komórek guza. Przeprowadzona sesja napromieniania\nczerniaka oka (zwanego melanomą) jest pierwszym tego typu zabiegiem nie tylko w Polsce,\nale i w Europie Środkowej.\nNa podstawie: M. Nowina-Konopka, Terapia hadronowa w Krakowie, „Foton”, 2013 nr 123;\nhttp://www.ifj.edu.pl/str/dc/cyklotron.html [dostęp: 23.01.2015].",
+    "polecenie": "Jakie parametry konstrukcyjne cyklotronu należałoby koniecznie zmienić, aby uzyskać\nprotony o większej energii?\nWpisz znak X w odpowiedniej kolumnie tabeli oraz zapisz uzasadnienie, powołując się\nna odpowiedni wzór.\n| Parametry konstrukcyjne | |\n| średnica duantów | |\n| natężenie prądu w wiązce | |\n| indukcja pola magnetycznego | |\n| napięcie przyspieszające | |\n| moc generatora | |",
+    "warianty": [],
+    "odpowiedź": "Średnica duantów, indukcja pola magnetycznego.\n2 2 2\nq ⋅ B ⋅ R q ⋅ B ⋅ R\nWzory: v = lub E = .\nm 2 ⋅ m",
+    "wskazówki": "m ⋅\nPromień cyklotronu R = v określa maksymalną prędkość, jaką może osiągnąć proton.\nq ⋅ B\nW przybliżeniu nierelatywistycznym energia kinetyczna protonu w cyklotronie zależy od jego\n2 2 2 2\nm ⋅ v q ⋅ B ⋅ R\nprędkości i wyraża się wzorem: E = = .\n2 2 ⋅ m\nAby zwiększyć energię protonu, można zwiększyć promień (średnicę) duantów cyklotronu\nlub indukcję pola magnetycznego lub obie te wielkości jednocześnie.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe 9.3) analizuje ruch cząstki naładowanej w stałym jednorodnym polu\nmagnetycznym.",
+    "strony": {
+      "wstęp": [
+        180,
+        181
+      ],
+      "polecenie": [
+        181
+      ],
+      "odpowiedź": [
+        413
+      ],
+      "wskazówki i rozwiązania zadań": [
+        337
+      ],
+      "wymagania_2012": [
+        499
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z174_1.png",
+        "strona": 181,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 337 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 413 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z175.1",
+    "zadanie": 175,
+    "podzadanie": 1,
+    "typ": "P-F",
+    "wstęp": "Energię uwalnianą w trakcie rozszczepienia jądra atomowego możemy wykorzystać m.in.\nw elektrowni jądrowej lub w celach militarnych – podczas wybuchu bomby jądrowej.\nW pierwszym przypadku kontrolujemy przebieg reakcji rozszczepienia, możemy zmieniać\nmoc, z jaką pracuje reaktor. W drugim reakcja odbywa się bez jakiejkolwiek kontroli.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Reakcja łańcuchowa zachodzi tylko podczas wybuchu bomby jądrowej.",
+      "2. Moderator to substancja, która ma na celu spowalnianie neutronów w reaktorze.",
+      "3. Wielkość masy krytycznej nie zależy od użytego materiału rozszczepialnego.",
+      "4. Decydujący wpływ na wielkość masy, przy której zachodzi reakcja łańcuchowa, ma kształt bryły materiału rozszczepialnego."
+    ],
+    "odpowiedź": "1. F\n2. P\n3. F\n4. P",
+    "wskazówki": "1. Reakcja łańcuchowa zachodzi nie tylko podczas wybuchu bomby jądrowej, lecz także\nw reaktorze jądrowym.\n2. Moderator to substancja, która ma na celu spowalnianie neutronów w reaktorze.\n3. Wielkość masy krytycznej nie zależy od użytego materiału rozszczepialnego – masa\nkrytyczna jest charakterystyczna dla materiału rozszczepialnego, zależy więc od jego rodzaju.\n4. Decydujący wpływ na wielkość masy, przy której zachodzi reakcja łańcuchowa ma kształt\nbryły materiału rozszczepialnego – aby doszło do reakcji łańcuchowej neutrony wtórne muszą\nwywoływać kolejne reakcje rozszczepienia. Materiał o kształcie cienkiej płyty,\npowodowałby, że duża część neutronów wtórnych opuszczałaby próbkę, nie wywołując\nrozszczepienia.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nP 3.9) opisuje reakcję rozszczepienia uranu /Hë/»U zachodzącą w wyniku\nWymagania szczegółowe pochłonięcia neutronu; podaje warunki zajścia reakcji łańcuchowej;\nP 3.10) opisuje działanie elektrowni atomowej oraz wymienia korzyści\ni zagrożenia płynące z energetyki jądrowej.",
+    "strony": {
+      "polecenie": [
+        181
+      ],
+      "odpowiedź": [
+        413
+      ],
+      "wskazówki i rozwiązania zadań": [
+        337
+      ],
+      "wymagania_2012": [
+        499
+      ],
+      "wstęp": [
+        181
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z176.1",
+    "zadanie": 176,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Do badania ogólnej ilości wody w organizmie i jej rozmieszczenia stosuje się najcięższy\nizotop wodoru (tryt 3T). Jest to izotop beta minus promieniotwórczy, dla którego okres\npołowicznego zaniku wynosi 12,33 lat. Otrzymuje się go w reaktorach jądrowych lub\ncyklotronach. W związkach, w których występuje wodór (np. w wodzie), można zamienić\nizotop wodoru 1H, na np. 3T.",
+    "polecenie": "Zapisz schemat rozpadu promieniotwórczego izotopu trytu. Uwzględnij liczby masowe\ni atomowe.",
+    "warianty": [],
+    "odpowiedź": "H H\n{ [znak do sprawdzenia] &B @ [znak do sprawdzenia]B @ '(³\n[znak do sprawdzenia] / [znak do sprawdzenia]",
+    "wskazówki": "Zapisując schemat rozpadu, należy pamiętać o zasadzie zachowania liczby nukleonów\nH H\ni zasadzie zachowania ładunku. W tym przypadku: { [znak do sprawdzenia] &B @ [znak do sprawdzenia]B @ '(³\n[znak do sprawdzenia] / [znak do sprawdzenia]\nZapis antyneutrina nie jest obowiązkowy.",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne II. Analiza tekstów popularnonaukowych i ocena ich treści.\nUczeń:\nWymagania szczegółowe P 3.3) wymienia właściwości promieniowania jądrowego α, β, γ; opisuje\nrozpady alfa, beta (wiadomości o neutrinach nie są wymagane) […].",
+    "strony": {
+      "wstęp": [
+        181
+      ],
+      "polecenie": [
+        182
+      ],
+      "odpowiedź": [
+        413
+      ],
+      "wskazówki i rozwiązania zadań": [
+        337
+      ],
+      "wymagania_2012": [
+        499
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Znaki wzoru do sprawdzenia, s. 337 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 413 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z176.2",
+    "zadanie": 176,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Do badania ogólnej ilości wody w organizmie i jej rozmieszczenia stosuje się najcięższy\nizotop wodoru (tryt 3T). Jest to izotop beta minus promieniotwórczy, dla którego okres\npołowicznego zaniku wynosi 12,33 lat. Otrzymuje się go w reaktorach jądrowych lub\ncyklotronach. W związkach, w których występuje wodór (np. w wodzie), można zamienić\nizotop wodoru 1H, na np. 3T.",
+    "polecenie": "Badano człowieka o masie 60 kg. Średnia ilość wody w organizmie stanowi 65 % jego masy.\n1‰ to znakowane izotopem trytu cząsteczki wody.\nOszacuj liczbę znakowanych cząsteczek wody w organizmie tego człowieka.",
+    "warianty": [],
+    "odpowiedź": "ok. 1024 cząsteczek",
+    "wskazówki": "Rozpoczynamy od obliczenia masy molowej wody, dodając wartości mas molowych\nposzczególnych pierwiastków składających się na cząsteczkę wody, w której wodór został\nG\nzastąpiony trytem H{: µ= 22\n[znak do sprawdzenia]\n1s•.\nNastępnie należy obliczyć masę wody w organizmie, mnożąc masę człowieka przez procent\nwody w organizmie: mw = 60·0,65 = 39 kg.\nUwzględniając zawartość znakowanej wody, obliczamy jej masę:\nM = 60·0,65·0,001= 0,039 kg = 39 g.\nKorzystając ze stałej Avogadro, można obliczyć (z proporcji prostej) liczbę cząstek:\n39·6,02·1023\n≈1024 cząsteczek.\n22",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nWymagania ogólne\nIV. Budowa prostych modeli fizycznych i matematycznych do opisu\nzjawisk.\nUczeń:\nP 3.1) posługuje się pojęciami pierwiastek, jądro atomowe, izotop, proton,\nWymagania szczegółowe\nneutron, elektron; podaje skład jądra atomowego na podstawie liczby\nmasowej i atomowej.",
+    "strony": {
+      "wstęp": [
+        181
+      ],
+      "polecenie": [
+        182
+      ],
+      "odpowiedź": [
+        413
+      ],
+      "wskazówki i rozwiązania zadań": [
+        337
+      ],
+      "wymagania_2012": [
+        499
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 337 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 337 (omówienie)."
+    ]
+  },
+  {
+    "id": "z176.3",
+    "zadanie": 176,
+    "podzadanie": 3,
+    "typ": "rysunek",
+    "wstęp": "Do badania ogólnej ilości wody w organizmie i jej rozmieszczenia stosuje się najcięższy\nizotop wodoru (tryt 3T). Jest to izotop beta minus promieniotwórczy, dla którego okres\npołowicznego zaniku wynosi 12,33 lat. Otrzymuje się go w reaktorach jądrowych lub\ncyklotronach. W związkach, w których występuje wodór (np. w wodzie), można zamienić\nizotop wodoru 1H, na np. 3T.",
+    "polecenie": "W zamkniętej szczelnie fiolce znajduje się 1 ml wody znakowanej izotopem trytu.\nPoczątkowa ilość rozpadów trytu w ciągu sekundy wynosiła 109 Bq.\nSporządź wykres przedstawiający zależność aktywności w funkcji czasu dla pięciu\nczasów połowicznego zaniku.",
+    "warianty": [],
+    "odpowiedź": "A·109, Bq\nt, lata",
+    "wskazówki": "Aktywność próbki to liczba rozpadów w ciągu jednej sekundy. Po każdym kolejnym czasie\npołowicznego zaniku aktywność próbki maleje o połowę. Należy wyskalować osie wykresu\nodpowiednio do wartości. Osie należy opisać, podając symbol wielkości fizycznej i jej\njednostkę. Po zaznaczeniu punktów należy narysować linię (krzywą najlepszego\ndopasowania), która przechodzi przez punkty. Nie należy rysować linii łamanej złożonej\nz odcinków. Wykres musi być sporządzony dla przedziału czasu <0; 61,65> lat.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nP 3.4) opisuje rozpad izotopu promieniotwórczego, posługując się pojęciem\nWymagania szczegółowe\nczasu połowicznego rozpadu; rysuje wykres zależności liczby jąder, które\nuległy rozpadowi od czasu.",
+    "strony": {
+      "wstęp": [
+        181
+      ],
+      "polecenie": [
+        182
+      ],
+      "odpowiedź": [
+        414
+      ],
+      "wskazówki i rozwiązania zadań": [
+        337
+      ],
+      "wymagania_2012": [
+        500
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z176_3.png",
+        "strona": 414,
+        "rola": "odpowiedź"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z176.4",
+    "zadanie": 176,
+    "podzadanie": 4,
+    "typ": "otwarte",
+    "wstęp": "Do badania ogólnej ilości wody w organizmie i jej rozmieszczenia stosuje się najcięższy\nizotop wodoru (tryt 3T). Jest to izotop beta minus promieniotwórczy, dla którego okres\npołowicznego zaniku wynosi 12,33 lat. Otrzymuje się go w reaktorach jądrowych lub\ncyklotronach. W związkach, w których występuje wodór (np. w wodzie), można zamienić\nizotop wodoru 1H, na np. 3T.",
+    "polecenie": "Produkcja trytu odbywa się między innymi przez zderzenia jąder izotopu litu 6Li\nz neutronami, w wyniku której powstaje między innymi tryt.\nZapisz równanie reakcji otrzymywania trytu.",
+    "warianty": [],
+    "odpowiedź": "[znak do sprawdzenia] H [znak do sprawdzenia]\n)â @ [znak do sprawdzenia]• [znak do sprawdzenia] { @ &B\nH [znak do sprawdzenia] [znak do sprawdzenia] /",
+    "wskazówki": "Zapisując równanie reakcji, należy pamiętać o zasadzie zachowania liczby nukleonów\ni zasadzie zachowania ładunku w reakcjach jądrowych. W tym przypadku:\n[znak do sprawdzenia] H [znak do sprawdzenia]\n)â @ •\nH [znak do sprawdzenia] [znak do sprawdzenia] /",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne II. Analiza tekstów popularnonaukowych i ocena ich treści.\nUczeń:\nWymagania szczegółowe P 3.5) opisuje reakcje jądrowe, stosując zasadę zachowania liczby\nnukleonów i zasadę zachowania ładunku oraz zasadę zachowania energii.",
+    "strony": {
+      "wstęp": [
+        181
+      ],
+      "polecenie": [
+        182
+      ],
+      "odpowiedź": [
+        414
+      ],
+      "wskazówki i rozwiązania zadań": [
+        337,
+        338
+      ],
+      "wymagania_2012": [
+        500
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Znaki wzoru do sprawdzenia, s. 338 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 414 (odpowiedź)."
+    ]
+  },
+  {
+    "id": "z177.1",
+    "zadanie": 177,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Dawka pochłonięta (D) jest miarą energii przekazanej przez promieniowanie jednostce masy.\nJednostką dawki pochłoniętej jest Gy (grej). Miarę działania promieniowania na organizmy\nżywe wyznacza wartość dawki równoważnej, mierzonej w siwertach (Sv), zdefiniowanej jako\nH = D·wR, gdzie wR oznacza wagowy współczynnik promieniowania. W poniższej tabeli\nprzedstawiono wartości wR dla różnego rodzaju promieniowania i różnego zakresu\nenergetycznego tego promieniowania.\n| Rodzaj i zakres energii promieniowania | wR |\n| fotony, elektrony i miony wszystkich energii | 1 |\n| neutrony <10 keV lub >20 MeV; protony >2 MeV | 5 |\n| neutrony 10–100 keV lub >2–20 MeV | 10 |\n| neutrony 100 keV–2 MeV, cząstki alfa, ciężkie jony, fragmenty rozszczepienia dla wszystkich energii | 20 |\nAby uwzględnić różnice w reakcji tkanek\nna promieniowanie i ich odmienność w pochłanianiu\nróżnych rodzajów promieniowania, wprowadzono\nczynniki wagowe wT i pojęcie dawki efektywnej,\nktóra ponadto musi uwzględniać dawkę\nrównoważną. Jeśli całe ciało zostaje\nnapromieniowane dawką jednostkową, czynniki\nwT mówią, jaki ułamek całości dawki stał się\nudziałem poszczególnej tkanki. Na rysunku\npokazano wartości współczynników\n(mnożonych przez 100) dla poszczególnych\norganów ciała ludzkiego. W obliczaniu dawki efektywnej (mierzonej w siwertach (Sv)) dla\njednego narządu i jednego rodzaju promieniowania posługujemy się wzorem E = D · wR · wT .\nŹródło: http://dydaktyka.fizyka.umk.pl/PDF/MSC/Materialy/Liceum-IV/czlowiek/dawki [dostęp: 03.12.2014].",
+    "polecenie": "Oblicz wartość dawki równoważnej (równoważnika dawki) pochłoniętej przez pacjenta,\nw czasie prześwietlenia promieniami rentgena kości ręki. Wartość dawki pochłoniętej\nprzez organizm w czasie prześwietlenia wynosiła 10-3 mGy.",
+    "warianty": [],
+    "odpowiedź": "H = 10-3mSv",
+    "wskazówki": "Wybór współczynnika wR zależy od rodzaju promieniowania. W tym przypadku mamy\ndo czynienia z promieniami rentgena, czyli falą elektromagnetyczną.\nOdczytujemy z tabeli wartość współczynnika wR = 1.\nObliczamy wartości dawki równoważnej (równoważnika dawki) H=D·wR = 10-3mSv.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe P 3.7) wyjaśnia wpływ promieniowania jądrowego na materię oraz\nna organizmy.",
+    "strony": {
+      "wstęp": [
+        182
+      ],
+      "polecenie": [
+        183
+      ],
+      "odpowiedź": [
+        414
+      ],
+      "wskazówki i rozwiązania zadań": [
+        338
+      ],
+      "wymagania_2012": [
+        500
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z177_1.png",
+        "strona": 182,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z177.2",
+    "zadanie": 177,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Dawka pochłonięta (D) jest miarą energii przekazanej przez promieniowanie jednostce masy.\nJednostką dawki pochłoniętej jest Gy (grej). Miarę działania promieniowania na organizmy\nżywe wyznacza wartość dawki równoważnej, mierzonej w siwertach (Sv), zdefiniowanej jako\nH = D·wR, gdzie wR oznacza wagowy współczynnik promieniowania. W poniższej tabeli\nprzedstawiono wartości wR dla różnego rodzaju promieniowania i różnego zakresu\nenergetycznego tego promieniowania.\n| Rodzaj i zakres energii promieniowania | wR |\n| fotony, elektrony i miony wszystkich energii | 1 |\n| neutrony <10 keV lub >20 MeV; protony >2 MeV | 5 |\n| neutrony 10–100 keV lub >2–20 MeV | 10 |\n| neutrony 100 keV–2 MeV, cząstki alfa, ciężkie jony, fragmenty rozszczepienia dla wszystkich energii | 20 |\nAby uwzględnić różnice w reakcji tkanek\nna promieniowanie i ich odmienność w pochłanianiu\nróżnych rodzajów promieniowania, wprowadzono\nczynniki wagowe wT i pojęcie dawki efektywnej,\nktóra ponadto musi uwzględniać dawkę\nrównoważną. Jeśli całe ciało zostaje\nnapromieniowane dawką jednostkową, czynniki\nwT mówią, jaki ułamek całości dawki stał się\nudziałem poszczególnej tkanki. Na rysunku\npokazano wartości współczynników\n(mnożonych przez 100) dla poszczególnych\norganów ciała ludzkiego. W obliczaniu dawki efektywnej (mierzonej w siwertach (Sv)) dla\njednego narządu i jednego rodzaju promieniowania posługujemy się wzorem E = D · wR · wT .\nŹródło: http://dydaktyka.fizyka.umk.pl/PDF/MSC/Materialy/Liceum-IV/czlowiek/dawki [dostęp: 03.12.2014].",
+    "polecenie": "Oblicz wartość dawki efektywnej w przypadku zastosowania promieniowania gamma\nw czasie badania płuc pacjenta. Wartość dawki pochłoniętej wynosiła 2,5 mGy.",
+    "warianty": [],
+    "odpowiedź": "E = 0,3 mSv",
+    "wskazówki": "Należy odszukać na rysunku odpowiednie wartości współczynników wR, wT dla płuc. Ponadto\npamiętaj o podzieleniu wT odczytanego z rysunku przez 100.\nWartości współczynników wynoszą odpowiednio: wR = 1 i wT = 0,12.\nObliczamy wartość dawki efektywnej stosując wzór:\nE = D·wR·wT = 2,5·1·0,12 = 0,3 mSv.",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne II. Analiza tekstów popularnonaukowych i ocena ich treści.\nUczeń:\nWymagania szczegółowe P 3.7) wyjaśnia wpływ promieniowania jądrowego na materię oraz\nna organizmy.",
+    "strony": {
+      "wstęp": [
+        182
+      ],
+      "polecenie": [
+        183
+      ],
+      "odpowiedź": [
+        414
+      ],
+      "wskazówki i rozwiązania zadań": [
+        338
+      ],
+      "wymagania_2012": [
+        500
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z177_1.png",
+        "strona": 182,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z177.3",
+    "zadanie": 177,
+    "podzadanie": 3,
+    "typ": "P-F",
+    "wstęp": "Dawka pochłonięta (D) jest miarą energii przekazanej przez promieniowanie jednostce masy.\nJednostką dawki pochłoniętej jest Gy (grej). Miarę działania promieniowania na organizmy\nżywe wyznacza wartość dawki równoważnej, mierzonej w siwertach (Sv), zdefiniowanej jako\nH = D·wR, gdzie wR oznacza wagowy współczynnik promieniowania. W poniższej tabeli\nprzedstawiono wartości wR dla różnego rodzaju promieniowania i różnego zakresu\nenergetycznego tego promieniowania.\n| Rodzaj i zakres energii promieniowania | wR |\n| fotony, elektrony i miony wszystkich energii | 1 |\n| neutrony <10 keV lub >20 MeV; protony >2 MeV | 5 |\n| neutrony 10–100 keV lub >2–20 MeV | 10 |\n| neutrony 100 keV–2 MeV, cząstki alfa, ciężkie jony, fragmenty rozszczepienia dla wszystkich energii | 20 |\nAby uwzględnić różnice w reakcji tkanek\nna promieniowanie i ich odmienność w pochłanianiu\nróżnych rodzajów promieniowania, wprowadzono\nczynniki wagowe wT i pojęcie dawki efektywnej,\nktóra ponadto musi uwzględniać dawkę\nrównoważną. Jeśli całe ciało zostaje\nnapromieniowane dawką jednostkową, czynniki\nwT mówią, jaki ułamek całości dawki stał się\nudziałem poszczególnej tkanki. Na rysunku\npokazano wartości współczynników\n(mnożonych przez 100) dla poszczególnych\norganów ciała ludzkiego. W obliczaniu dawki efektywnej (mierzonej w siwertach (Sv)) dla\njednego narządu i jednego rodzaju promieniowania posługujemy się wzorem E = D · wR · wT .\nŹródło: http://dydaktyka.fizyka.umk.pl/PDF/MSC/Materialy/Liceum-IV/czlowiek/dawki [dostęp: 03.12.2014].",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Najmniej wrażliwa na promieniowanie jest skóra człowieka.",
+      "2. Zmiana promieniowania alfa na beta minus o tej samej energii, dla tego samego organu spowoduje 20-krotny wzrost dawki pochłoniętej przez ten organ."
+    ],
+    "odpowiedź": "1. P\n2. F",
+    "wskazówki": "1. Odszukaj na rysunku odpowiednie wartości współczynnika wT dla skóry, podziel go przez\n100 oraz porównaj z wartościami dla innych organów ciała człowieka.\n2. Wybierz odpowiednią wartość współczynnika wR po zmianie promieniowania alfa na beta\nminus.",
+    "rozwiązanie": "",
+    "wymagania_2012": "II. Analiza tekstów popularnonaukowych i ocena ich treści.\nWymagania ogólne III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\ntabel, wykresów, schematów i rysunków.\nUczeń:\n11.4) opisuje mechanizmy powstawania promieniowania rentgenowskiego;\nWymagania szczegółowe P 3.3) wymienia właściwości promieniowania jądrowego α, β, γ […];\nP 3.7) wyjaśnia wpływ promieniowania jądrowego na materię oraz\nna organizmy.",
+    "strony": {
+      "wstęp": [
+        182
+      ],
+      "polecenie": [
+        183
+      ],
+      "odpowiedź": [
+        414
+      ],
+      "wskazówki i rozwiązania zadań": [
+        338
+      ],
+      "wymagania_2012": [
+        500
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z177_1.png",
+        "strona": 182,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z178.1",
+    "zadanie": 178,
+    "podzadanie": 1,
+    "typ": "P-F",
+    "wstęp": "Zgodnie z hipotezą de Broglie’a każda poruszająca się cząstka materialna reprezentowana jest\nƒ\nprzez falę o długości š [znak do sprawdzenia] ›, gdzie 3 – stała Plancka, a œ to pęd cząstki. Hipotezę tę\npotwierdzili Germer i Davisson w doświadczeniu, w którym obserwowali dyfrakcję\nelektronów na kryształach niklu. W efekcie uzyskali typowy obraz towarzyszący dyfrakcji\ni będącej jej skutkiem interferencji elektronów, znany już wcześniej z obserwacji fal\nelektromagnetycznych.\nDo chwili obecnej zaobserwowano dyfrakcję tylko dla obiektów mikroskopowych. Dla ciał\no dużych rozmiarach nie udało się jej zaobserwować.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Rolę siatki dyfrakcyjnej w tym doświadczeniu pełniły monokryształy niklu.",
+      "2. Dla ciał o dużych rozmiarach nie udało się zaobserwować dyfrakcji, ponieważ nie mają one właściwości falowych.",
+      "3. Nie istnieje żaden użyteczny sposób wykorzystania falowych właściwości cząstek."
+    ],
+    "odpowiedź": "1. P\n2. F\n3. F",
+    "wskazówki": "1. Skoro elektrony po przejściu przez kryształy uległy dyfrakcji, a w jej następstwie\ninterferencji, to kryształy pełniły rolę siatki dyfrakcyjnej.\nƒ\n2. Długość fali de Broglie’a można obliczyć ze wzoru podanego w treści zadania š [znak do sprawdzenia] ›.\nLicznik tego ułamka jest liczbą bardzo małą, a mianownik dla ciał o dużych rozmiarach liczbą\ndużą. Ich iloraz jest liczbą bardzo małą, a to oznacza, że fala de Broglie’a związana z ciałami\nmakroskopowymi jest niezwykle krótka – czyli nie możemy obserwować jej dyfrakcji, gdyż\nnie mamy obiektu o tak małych rozmiarach, by dyfrakcję tej fali zaobserwować.\n3. Urządzeniem które wykorzystuje falowe właściwości cząstek jest mikroskop elektronowy.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nWymagania szczegółowe 10.4) wyznacza długość fali świetlnej przy użyciu siatki dyfrakcyjnej;\n11.5) określa długość fali de Broglie’a poruszających się cząstek.",
+    "strony": {
+      "polecenie": [
+        183
+      ],
+      "odpowiedź": [
+        414
+      ],
+      "wskazówki i rozwiązania zadań": [
+        338
+      ],
+      "wymagania_2012": [
+        500
+      ],
+      "wstęp": [
+        183
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 338 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 183 (treść).",
+      "Znaki wzoru do sprawdzenia, s. 338 (omówienie)."
+    ]
+  },
+  {
+    "id": "z179.1",
+    "zadanie": 179,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "",
+    "polecenie": "Uzupełnij zdania, które opisują jedną z metod obrazowania w medycynie.\nPierwszą zastosowaną w medycynie metodą diagnostyki obrazowej są prześwietlenia. W tym\ncelu stosuje się promieniowanie […] . Jego źródłem jest\n[…] . Promieniowania tego można użyć do obrazowania wnętrza\nludzkiego ciała, gdyż jest ono w różny sposób pochłaniane przez różne substancje.\nIm większa jest liczba […] pierwiastka, w tym większym stopniu jest ono\npochłaniane. Dlatego dobrze widać na zdjęciu kości i metalowe implanty.",
+    "warianty": [],
+    "odpowiedź": "rentgenowskie, lampa rentgenowska, atomowa",
+    "wskazówki": "W zadaniu należy wkorzystać wiedzę o zastosowaniu fal eletromagnetycznych. W tym celu\nnależy przypomnieć sobie widmo fal elektromagnetycznych oraz zastosowania\nposzczególnych sładników tego widma.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\n10.1) opisuje widmo fal elektromagnetycznych i podaje źródła fal\nWymagania szczegółowe\nw poszczególnych zakresach z omówieniem ich zastosowań;\n11.4) opisuje mechanizmy powstawania promieniowania rentgenowskiego.",
+    "strony": {
+      "polecenie": [
+        183
+      ],
+      "odpowiedź": [
+        414
+      ],
+      "wskazówki i rozwiązania zadań": [
+        338
+      ],
+      "wymagania_2012": [
+        500
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z180.1",
+    "zadanie": 180,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Jednym ze sposobów wykrywania promieniowania jonizującego jest użycie do tego celu\nscyntylatora (substancji, która emituje światło pod wpływem promieniowania jonizującego).\nGdy cząstka promieniowania jonizującego wpada do scyntylatora, to może spowodować\njonizację lub wzbudzenie jego atomów lub cząsteczek, które powracając do stanu\npodstawowego, mogą emitować światło. Błyski światła rejestrowane są najczęściej\nprzy pomocy fotopowielaczy, w których fotony powodują wybicie elektronów z fotokatody.\nTe z kolei są powielane, dając na wyjściu impuls prądowy. Impuls ten może być rejestrowany\ni interpretowany za pomocą odpowiedniego układu elektronicznego. Poniżej pokazano to\nna uproszczonym schemacie.\nmpuls\nprądowy\nDetektory scyntylacyjne mogą zarówno rejestrować cząstki, jak i mierzyć ich energie\n(wielkość impulsu świetlnego powinna być proporcjonalna do energii straconej\nw scyntylatorze przez cząstkę). Istnieje bardzo dużo substancji będących scyntylatorami.\nMogą one występować w różnych stanach skupienia i mogą być zarówno organiczne,\njak i nieorganiczne. Przykładami scyntylatorów są siarczek cynku, jodek sodu, antracen.",
+    "polecenie": "Wyjaśnij, dlaczego scyntylator i dalsza część układu powinny być osłaniane\nprzed światłem z zewnątrz.",
+    "warianty": [],
+    "odpowiedź": "Osłanianie jest potrzebne, aby do fotopowielacza docierały jedynie fotony powstające\nw scyntylatorze pod wpływem promieniowania jonizującego.",
+    "wskazówki": "Osłanianie jest potrzebne, aby do fotopowielacza docierały jedynie fotony powstające\nw scyntylatorze pod wpływem promieniowania jonizującego.",
+    "rozwiązanie": "",
+    "wymagania_2012": "P IV. Posługiwanie się informacjami pochodzącymi z analizy przeczytanych\nWymagania ogólne\ntekstów (w tym popularno-naukowych).\nUczeń:\nWymagania szczegółowe\nP 3.6) opisuje wybrany sposób wykrywania promieniowania jonizującego.",
+    "strony": {
+      "wstęp": [
+        183,
+        184
+      ],
+      "polecenie": [
+        184
+      ],
+      "odpowiedź": [
+        414
+      ],
+      "wskazówki i rozwiązania zadań": [
+        338
+      ],
+      "wymagania_2012": [
+        501
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z180_1.png",
+        "strona": 184,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z180.2",
+    "zadanie": 180,
+    "podzadanie": 2,
+    "typ": "zamknięte",
+    "wstęp": "Jednym ze sposobów wykrywania promieniowania jonizującego jest użycie do tego celu\nscyntylatora (substancji, która emituje światło pod wpływem promieniowania jonizującego).\nGdy cząstka promieniowania jonizującego wpada do scyntylatora, to może spowodować\njonizację lub wzbudzenie jego atomów lub cząsteczek, które powracając do stanu\npodstawowego, mogą emitować światło. Błyski światła rejestrowane są najczęściej\nprzy pomocy fotopowielaczy, w których fotony powodują wybicie elektronów z fotokatody.\nTe z kolei są powielane, dając na wyjściu impuls prądowy. Impuls ten może być rejestrowany\ni interpretowany za pomocą odpowiedniego układu elektronicznego. Poniżej pokazano to\nna uproszczonym schemacie.\nmpuls\nprądowy\nDetektory scyntylacyjne mogą zarówno rejestrować cząstki, jak i mierzyć ich energie\n(wielkość impulsu świetlnego powinna być proporcjonalna do energii straconej\nw scyntylatorze przez cząstkę). Istnieje bardzo dużo substancji będących scyntylatorami.\nMogą one występować w różnych stanach skupienia i mogą być zarówno organiczne,\njak i nieorganiczne. Przykładami scyntylatorów są siarczek cynku, jodek sodu, antracen.",
+    "polecenie": "Zaznacz błędne dokończenie zdania.\nDo detekcji promieniowania najlepiej nadaje się scyntylator,",
+    "warianty": [
+      "A. w którym cząstki promieniowania jonizującego tracą jak najmniej energii.",
+      "B. który jest możliwie najbardziej przezroczysty dla wytwarzanego w nim światła.",
+      "C. w którym cząstki promieniowania jonizującego wytwarzają jak najwięcej światła.",
+      "D. w którym błyski świetlne powstałe w wyniku przejścia cząstki promieniowania\njonizującego zanikają jak najszybciej."
+    ],
+    "odpowiedź": "A",
+    "wskazówki": "A. Im mniej energii traci cząstka w scyntylatorze, tym mniej światła w nim powstaje\ni mniejszy sygnał jest rejestrowany, a zatem scyntylator gorzej nadaje się do detekcji\npromieniowania.\nB. Im bardziej przezroczysty jest scyntylator dla wytwarzanego w nim światła, tym mniej\nfotonów jest traconych, a zatem rejestrowany sygnał jest większy i scyntylator lepiej nadaje\nsię do detekcji promieniowania.\nC. Im więcej światła wytwarzają cząstki promieniowania jonizującego w scyntylatorze,\ntym większy sygnał jest rejestrowany i scyntylator lepiej nadaje się do detekcji\npromieniowania.\nD. Im krótsze (szybciej zanikające) błyski świetlne, tym lepiej oddzielone są od siebie\nsygnały od poszczególnych cząstek promieniowania jonizującego, a scyntylator lepiej nadaje\nsię do detekcji promieniowania.",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne II. Analiza tekstów popularnonaukowych i ocena ich treści.\nUczeń:\nP 3.6) opisuje wybrany sposób wykrywania promieniowania jonizującego;\nWymagania szczegółowe\n12.8) przedstawia własnymi słowami główne tezy poznanego artykułu\npopularno-naukowego z dziedziny fizyki lub astronomii.",
+    "strony": {
+      "wstęp": [
+        183,
+        184
+      ],
+      "polecenie": [
+        184
+      ],
+      "odpowiedź": [
+        414
+      ],
+      "wskazówki i rozwiązania zadań": [
+        338,
+        339
+      ],
+      "wymagania_2012": [
+        501
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z180_1.png",
+        "strona": 184,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z181.1",
+    "zadanie": 181,
+    "podzadanie": 1,
+    "typ": "zamknięte",
+    "wstęp": "Zjawiska, w których kosztem energii światła zachodzą zmiany natężenia prądu\nw obwodzie elektrycznym, nazywamy zjawiskami fotoelektrycznymi. Spośród\nnich najwcześniej odkrytym jest zjawisko fotoelektryczne zewnętrzne zachodzące\nna powierzchni metali.\nZjawisko fotoelektryczne zewnętrzne wykorzystane zostało w konstrukcji\nfotokomórek próżniowych. Fotokomórka taka zbudowana jest z bańki szklanej,\nz której odpompowano powietrze. Wewnątrz bańki znajdują się 2 elektrody\nmetalowe, światłoczuła katoda oraz anoda. Katoda ma dużą powierzchnię, natomiast anoda\nmoże mieć postać cienkiego pręcika lub pętli z drutu, przy czym powinna być jak\nnajmniejsza, aby nie zasłaniała fotokatody (fotografia). Natężenie prądu płynącego przez\nfotokomórkę po dołączeniu do źródła napięcia oraz jej oświetleniu jest rzędu mikroamperów.\nJedną z charakterystycznych wielkości dla metalu katody jest tzw. czułość kwantowa. Określa\nona, jaki procent kwantów promieniowania padających na powierzchnię ciała wywołuje\nzjawisko fotoelektryczne. Metale mają czułość kwantową rzędu 0,5‰. Pozostała część\nenergii padającego światła zostaje zaabsorbowana przez katodę, nie powodując zajścia\nzjawiska fotoelektrycznego. Napięcie pomiędzy anodą i katodą fotokomórki zawiera się\nw granicach 70 V do 250 V. Charakterystykę prądowo-napięciową fotokomórki przedstawia\nponiższy wykres, gdzie Unas. jest tak zwanym napięciem nasycenia.\nZmiana mocy promieniowania świetlnego padającego na powierzchnię katody powoduje\nzmianę natężenia prądu płynącego przez fotokomórkę. Poniższy wykres przedstawia tę\nzależność dla fotokomórki oświetlanej światłem zielonym, emitowanym przez laser\npółprzewodnikowy, dla napięcia pomiędzy anodą i katodą równego napięciu nasycenia.\nZmiana mocy promieniowania emitowanego przez laser, wynikała ze zmiany natężenia prądu\npłynącego przez laser. Laser emitował falę o długości 532 nm.\nNa podstawie http://www.if.pwr.wroc.pl/lpf/opisy/cw091.pdf [dostęp: 28.10.2014].\nI, µA",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nKąt nachylenia prostej na wykresie ulegnie zmianie, gdy zmieni się",
+    "warianty": [
+      "A. napięcie pomiędzy anodą i katodą i zwiększymy je powyżej napięcia nasycenia.",
+      "B. moc promieniowania świetlnego padającego na katodę.",
+      "C. długość fali promieniowania świetlnego.",
+      "D. czas oświetlania katody fotokomórki."
+    ],
+    "odpowiedź": "C",
+    "wskazówki": "A. Z wykresu przedstawiającego zależność natężenia prądu od napięcia wynika,\nże zwiększenie napięcia powyżej Unas. nie powoduje dalszego wzrostu natężenia prądu.\nB. Z wykresu zależności I(P) wynika, że natężenie prądu jest wprost proporcjonalne do mocy\npromieniowania świetlnego padającego na fotokomórkę, zatem kąt nachylenie prostej nie\nulegnie zmianie.\nC. Zmiana długości fali spowoduje zmianę energii fotonów, a zatem przy takiej samej mocy\nlasera zmieni się ich ilość. Zmiana ilości padających fotonów spowoduje zmianę natężenia\nprądu, a tym samym zmianę kąta nachylenia prostej.\nD. Światło „niesie ze sobą” określoną ilość fotonów w jednostce czasu, zatem w pewnym\nczasie zostaje wybita pewna ilość elektronów, które docierając do anody, dają stałe natężenie\nprądu niezależne od czasu oświetlania katody.",
+    "rozwiązanie": "",
+    "wymagania_2012": "III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\nWymagania ogólne\ntabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe\n2.6) opisuje efekt fotoelektryczny […].",
+    "strony": {
+      "wstęp": [
+        184,
+        185
+      ],
+      "polecenie": [
+        185
+      ],
+      "odpowiedź": [
+        414
+      ],
+      "wskazówki i rozwiązania zadań": [
+        339
+      ],
+      "wymagania_2012": [
+        501
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z181_1.png",
+        "strona": 185,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z181_1_2.png",
+        "strona": 185,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z181.2",
+    "zadanie": 181,
+    "podzadanie": 2,
+    "typ": "P-F",
+    "wstęp": "Zjawiska, w których kosztem energii światła zachodzą zmiany natężenia prądu\nw obwodzie elektrycznym, nazywamy zjawiskami fotoelektrycznymi. Spośród\nnich najwcześniej odkrytym jest zjawisko fotoelektryczne zewnętrzne zachodzące\nna powierzchni metali.\nZjawisko fotoelektryczne zewnętrzne wykorzystane zostało w konstrukcji\nfotokomórek próżniowych. Fotokomórka taka zbudowana jest z bańki szklanej,\nz której odpompowano powietrze. Wewnątrz bańki znajdują się 2 elektrody\nmetalowe, światłoczuła katoda oraz anoda. Katoda ma dużą powierzchnię, natomiast anoda\nmoże mieć postać cienkiego pręcika lub pętli z drutu, przy czym powinna być jak\nnajmniejsza, aby nie zasłaniała fotokatody (fotografia). Natężenie prądu płynącego przez\nfotokomórkę po dołączeniu do źródła napięcia oraz jej oświetleniu jest rzędu mikroamperów.\nJedną z charakterystycznych wielkości dla metalu katody jest tzw. czułość kwantowa. Określa\nona, jaki procent kwantów promieniowania padających na powierzchnię ciała wywołuje\nzjawisko fotoelektryczne. Metale mają czułość kwantową rzędu 0,5‰. Pozostała część\nenergii padającego światła zostaje zaabsorbowana przez katodę, nie powodując zajścia\nzjawiska fotoelektrycznego. Napięcie pomiędzy anodą i katodą fotokomórki zawiera się\nw granicach 70 V do 250 V. Charakterystykę prądowo-napięciową fotokomórki przedstawia\nponiższy wykres, gdzie Unas. jest tak zwanym napięciem nasycenia.\nZmiana mocy promieniowania świetlnego padającego na powierzchnię katody powoduje\nzmianę natężenia prądu płynącego przez fotokomórkę. Poniższy wykres przedstawia tę\nzależność dla fotokomórki oświetlanej światłem zielonym, emitowanym przez laser\npółprzewodnikowy, dla napięcia pomiędzy anodą i katodą równego napięciu nasycenia.\nZmiana mocy promieniowania emitowanego przez laser, wynikała ze zmiany natężenia prądu\npłynącego przez laser. Laser emitował falę o długości 532 nm.\nNa podstawie http://www.if.pwr.wroc.pl/lpf/opisy/cw091.pdf [dostęp: 28.10.2014].\nI, µA",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie.",
+    "warianty": [
+      "1. Natężenie prądu płynącego przez fotokomórkę nie zależy od odległości lasera od fotokomórki.",
+      "2. Prędkość fotonu nie zmienia się podczas przejścia z powietrza do wnętrza fotokomórki.",
+      "3. Wszystkie fotony padające na katodę fotokomórki powodują wybicie elektronów."
+    ],
+    "odpowiedź": "1. P\n2. F\n3. F",
+    "wskazówki": "1. Natężenie prądu płynącego przez fotokomórkę po oświetleniu katody fotokomórki\nwskaźnikiem laserowym będzie niezależne od odległości wskaźnika od fotokomórki,\nponieważ wiązka światła laserowego jest praktycznie równoległa i niezależnie od odległości\nlasera od fotokomórki, (jeżeli pominiemy pochłanianie w powietrzu) moc promieniowania\npadającego na fotokatodę jest stała.\n2. Prędkość fotonu podczas przejścia z powietrza do wnętrza fotokomórki (czyli z powietrza\ndo próżni) zwiększa się, (choć w niewielkim stopniu), ponieważ światło, a więc fotony\nrozchodzą się z największą prędkością w próżni.\n3. Z treści zadania wynika, że jedynie niewielka część fotonów padających na powierzchnię\nmetalowej katody powoduje wybicie elektronów.",
+    "rozwiązanie": "",
+    "wymagania_2012": "P IV. Posługiwanie się informacjami pochodzącymi z analizy przeczytanych\nWymagania ogólne\ntekstów […]\nUczeń:\nWymagania szczegółowe P 2.4) wyjaśnia pojęcie fotonu […];\n11.1) opisuje założenia kwantowego modelu światła.",
+    "strony": {
+      "wstęp": [
+        184,
+        185
+      ],
+      "polecenie": [
+        185
+      ],
+      "odpowiedź": [
+        414
+      ],
+      "wskazówki i rozwiązania zadań": [
+        339
+      ],
+      "wymagania_2012": [
+        501
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z181_1.png",
+        "strona": 185,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z181_1_2.png",
+        "strona": 185,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z181.3",
+    "zadanie": 181,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "Zjawiska, w których kosztem energii światła zachodzą zmiany natężenia prądu\nw obwodzie elektrycznym, nazywamy zjawiskami fotoelektrycznymi. Spośród\nnich najwcześniej odkrytym jest zjawisko fotoelektryczne zewnętrzne zachodzące\nna powierzchni metali.\nZjawisko fotoelektryczne zewnętrzne wykorzystane zostało w konstrukcji\nfotokomórek próżniowych. Fotokomórka taka zbudowana jest z bańki szklanej,\nz której odpompowano powietrze. Wewnątrz bańki znajdują się 2 elektrody\nmetalowe, światłoczuła katoda oraz anoda. Katoda ma dużą powierzchnię, natomiast anoda\nmoże mieć postać cienkiego pręcika lub pętli z drutu, przy czym powinna być jak\nnajmniejsza, aby nie zasłaniała fotokatody (fotografia). Natężenie prądu płynącego przez\nfotokomórkę po dołączeniu do źródła napięcia oraz jej oświetleniu jest rzędu mikroamperów.\nJedną z charakterystycznych wielkości dla metalu katody jest tzw. czułość kwantowa. Określa\nona, jaki procent kwantów promieniowania padających na powierzchnię ciała wywołuje\nzjawisko fotoelektryczne. Metale mają czułość kwantową rzędu 0,5‰. Pozostała część\nenergii padającego światła zostaje zaabsorbowana przez katodę, nie powodując zajścia\nzjawiska fotoelektrycznego. Napięcie pomiędzy anodą i katodą fotokomórki zawiera się\nw granicach 70 V do 250 V. Charakterystykę prądowo-napięciową fotokomórki przedstawia\nponiższy wykres, gdzie Unas. jest tak zwanym napięciem nasycenia.\nZmiana mocy promieniowania świetlnego padającego na powierzchnię katody powoduje\nzmianę natężenia prądu płynącego przez fotokomórkę. Poniższy wykres przedstawia tę\nzależność dla fotokomórki oświetlanej światłem zielonym, emitowanym przez laser\npółprzewodnikowy, dla napięcia pomiędzy anodą i katodą równego napięciu nasycenia.\nZmiana mocy promieniowania emitowanego przez laser, wynikała ze zmiany natężenia prądu\npłynącego przez laser. Laser emitował falę o długości 532 nm.\nNa podstawie http://www.if.pwr.wroc.pl/lpf/opisy/cw091.pdf [dostęp: 28.10.2014].\nI, µA",
+    "polecenie": "Wyjaśnij, dlaczego natężenie prądu płynącego przez fotokomórkę jest wprost\nproporcjonalne do mocy promieniowania światła padającego na powierzchnię\nfotokatody.",
+    "warianty": [],
+    "odpowiedź": "Zwiększenie mocy promieniowania spowoduje emisję w tym samym czasie większej ilości\nfotonów. Fotony te wybiją więcej elektronów, powodując wzrost natężenia prądu.",
+    "wskazówki": "Światło emitowane przez laser składa się z pewnej liczby (n) fotonów, z których każdy ma\ntaką samą i ściśle określoną energię.\nWzrost mocy promieniowania lasera powoduje wzrost liczby (n) fotonów wyemitowanych\nw tym samym czasie, zatem ta większa liczba fotonów spowoduje wybicie większej ilości\nelektronów, a tym samym wzrost natężenia prądu.",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne P I. Wykorzystanie wielkości fizycznych do opisu poznanych zjawisk […].\nUczeń:\nWymagania szczegółowe P 2.4) wyjaśnia pojęcie fotonu i jego energii;\n11.1) opisuje założenia kwantowego modelu światła.",
+    "strony": {
+      "wstęp": [
+        184,
+        185
+      ],
+      "polecenie": [
+        186
+      ],
+      "odpowiedź": [
+        414
+      ],
+      "wskazówki i rozwiązania zadań": [
+        339
+      ],
+      "wymagania_2012": [
+        501
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z181_1.png",
+        "strona": 185,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z181_1_2.png",
+        "strona": 185,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z181.4",
+    "zadanie": 181,
+    "podzadanie": 4,
+    "typ": "otwarte",
+    "wstęp": "Zjawiska, w których kosztem energii światła zachodzą zmiany natężenia prądu\nw obwodzie elektrycznym, nazywamy zjawiskami fotoelektrycznymi. Spośród\nnich najwcześniej odkrytym jest zjawisko fotoelektryczne zewnętrzne zachodzące\nna powierzchni metali.\nZjawisko fotoelektryczne zewnętrzne wykorzystane zostało w konstrukcji\nfotokomórek próżniowych. Fotokomórka taka zbudowana jest z bańki szklanej,\nz której odpompowano powietrze. Wewnątrz bańki znajdują się 2 elektrody\nmetalowe, światłoczuła katoda oraz anoda. Katoda ma dużą powierzchnię, natomiast anoda\nmoże mieć postać cienkiego pręcika lub pętli z drutu, przy czym powinna być jak\nnajmniejsza, aby nie zasłaniała fotokatody (fotografia). Natężenie prądu płynącego przez\nfotokomórkę po dołączeniu do źródła napięcia oraz jej oświetleniu jest rzędu mikroamperów.\nJedną z charakterystycznych wielkości dla metalu katody jest tzw. czułość kwantowa. Określa\nona, jaki procent kwantów promieniowania padających na powierzchnię ciała wywołuje\nzjawisko fotoelektryczne. Metale mają czułość kwantową rzędu 0,5‰. Pozostała część\nenergii padającego światła zostaje zaabsorbowana przez katodę, nie powodując zajścia\nzjawiska fotoelektrycznego. Napięcie pomiędzy anodą i katodą fotokomórki zawiera się\nw granicach 70 V do 250 V. Charakterystykę prądowo-napięciową fotokomórki przedstawia\nponiższy wykres, gdzie Unas. jest tak zwanym napięciem nasycenia.\nZmiana mocy promieniowania świetlnego padającego na powierzchnię katody powoduje\nzmianę natężenia prądu płynącego przez fotokomórkę. Poniższy wykres przedstawia tę\nzależność dla fotokomórki oświetlanej światłem zielonym, emitowanym przez laser\npółprzewodnikowy, dla napięcia pomiędzy anodą i katodą równego napięciu nasycenia.\nZmiana mocy promieniowania emitowanego przez laser, wynikała ze zmiany natężenia prądu\npłynącego przez laser. Laser emitował falę o długości 532 nm.\nNa podstawie http://www.if.pwr.wroc.pl/lpf/opisy/cw091.pdf [dostęp: 28.10.2014].\nI, µA",
+    "polecenie": "Oszacuj moc promieniowania świetlnego padającego na powierzchnię fotokatody, które\nemituje laser, gdy przez fotokomórkę płynie prąd o natężeniu 15 µA.",
+    "warianty": [],
+    "odpowiedź": "P ≈ 0,07 W",
+    "wskazówki": "Natężenie prądu płynącego przez fotokomórkę jest równe:\n∆Q\n(1) I = ,\n∆t\ngdzie ∆Q jest ładunkiem wszystkich elektronów poruszających się od katody do anody\npowstałych w wyniku zajścia zjawiska fotoelektrycznego.\nŁadunek ten należy przedstawić, jako:\n(2) ∆Q = n ⋅ e ,\ngdzie n jest liczbą wybitych elektronów, a e ładunkiem pojedynczego elektronu.\nPonieważ czułość kwantowa wynosi ok. 0,5‰, zatem jedynie 1 na 2000 padających fotonów\nspowoduje wybicie elektronu. Zatem liczba (N) fotonów padających na fotokomórkę będzie\nrówna:\n(3) N = 2000 ⋅ n .\nWstawiając zależność (1) do (2) i do (3), otrzymamy:\n= 2000 ⋅ I ⋅ ∆t\n(4) N .\ne\nPonieważ moc światła emitowanego przez laser jest stosunkiem energii wszystkich (N)\nh ⋅ c\nwyemitowanych fotonów, każdy o energii ( E = ), do czasu ich wyemitowania, czyli:\nλ\n[znak do sprawdzenia] m C [znak do sprawdzenia]\nA ⋅ J ⋅ s ⋅ ⋅ J\n2000 ⋅ I ⋅ h ⋅ c [znak do sprawdzenia] J [znak do sprawdzenia]\ns s\nP = = = = W\n[znak do sprawdzenia] [znak do sprawdzenia]\ne ⋅ λ C ⋅ m C s\n[znak do sprawdzenia] [znak do sprawdzenia]\n[znak do sprawdzenia] [znak do sprawdzenia]\n−6 −34 8\n2000⋅15⋅10 ⋅ 6,63⋅10 ⋅ 3 ⋅10\nP = ≈ 0,07W .\n−19 −9\n1,6 ⋅10 ⋅ 532⋅10",
+    "rozwiązanie": "",
+    "wymagania_2012": "P I. Wykorzystanie wielkości fizycznych do opisu poznanych zjawisk lub\nWymagania ogólne\nrozwiązania prostych zadań obliczeniowych.\nUczeń:\n12.3) przeprowadza złożone obliczenia liczbowe, posługując się\nWymagania szczegółowe\nkalkulatorem;\n11.1) opisuje założenia kwantowego modelu światła.",
+    "strony": {
+      "wstęp": [
+        184,
+        185
+      ],
+      "polecenie": [
+        186
+      ],
+      "odpowiedź": [
+        415
+      ],
+      "wskazówki i rozwiązania zadań": [
+        339,
+        340
+      ],
+      "wymagania_2012": [
+        501
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z181_1.png",
+        "strona": 185,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z181_1_2.png",
+        "strona": 185,
+        "rola": "wstęp"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 339 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 340 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 340 (omówienie)."
+    ]
+  },
+  {
+    "id": "z182.1",
+    "zadanie": 182,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Wszystko zaczęło się od odkrycia W.K. Roentgena z 1895 r. Wtedy świat dowiedział się\no promieniach „X”, a kilka miesięcy później A.H. Becquerel doniósł o bardzo przenikliwych\n„promieniach radowych”. Opinia o zjawisku promieniowania jonizującego zmieniała się\ngwałtownie od zachwytu nad jego możliwościami, do panicznego strachu\nprzed wywoływanymi przez nie skutkami.\nNa samym początku badacze zachwycili się zdjęciem dłoni pani Roentgen, na którym po raz\npierwszy zobaczyli strukturę kości, ale już po pół roku w prasie lekarskiej ukazała się\npublikacja o uszkodzeniach popromiennych u ludzi. W 1898 r. G.F. Atkinson zauważył\npozytywny wpływ małych dawek promieniowania na rośliny, ale w 1901 r. Becquerel odkrył\nu siebie oparzenia spowodowane radem z fiolki, którą nosił przez kilka dni w kieszeni. I znów\nrok następny przynosi odkrycie – promieniowanie emitowane przez rad leczy nowotwory.\nJakie są więc skutki pochłanianego przez organizmy żywe promieniowania?\n1. Hipoteza liniowa zakłada, że te same skutki, np. nowotwory, po wielkich dawkach\npromieniowania występują również po dawkach małych, a tylko częstość ich występowania\njest mniejsza. W hipotezie liniowej dokonuje się ekstrapolacji z rejonu wielkich dawek – skąd\nmamy godne zaufania dane do nieznanego obszaru małych dawek. Zgodnie z hipotezą\nliniową zależność między skutkiem a dawką ma postać linii prostej i nawet najmniejsza\ndawka zawsze przynosi szkodę. Hipoteza ta zakłada, że nie istnieje żaden próg, poniżej\nktórego przestają występować skutki obserwowane po wielkich dawkach promieniowania.\nUważa się przy tym, że skutki popromienne są wyłącznie szkodliwe.\nWedług tej hipotezy dawka 350 mSv, odpowiada wzrostowi zgonów nowotworowych\no 1,75%. Nikt jednak nigdy nie zaobserwował wzrostu liczby nowotworów po takich\ndawkach, otrzymanych w ciągu 70 lat życia. Ani w Norwegii, gdzie średnia naturalna dawka\nżyciowa wynosi 365 mSv, ani w Finlandii, gdzie dawka ta sięga 525 mSv, czy w stanie\nKerala w Indiach, gdzie wynosi 2000 mSv. Mieszkańcy tych rejonów świata nie wykazują\nzwiększonej zachorowalności na nowotwory i inne dolegliwości.\n2. Hipoteza progowa – to zmodyfikowana hipoteza liniowa. Zakłada, że negatywne skutki\nwystępują zawsze, ale tylko powyżej pewnego poziomu dawki promieniowania. Powyżej\nprogu wzrost skutków negatywnych jest liniowy.\n3. Hipoteza hormezy radiacyjnej – zakłada, że występują skutki pożyteczne dla organizmu\npo małych dawkach czynnika, który jednocześnie jest szkodliwy w dużych dawkach.\nZjawisko to jest od dawna znane w farmakologii i nikogo nie dziwi, że na przykład witaminy,\nnieodzowne do życia w małych dawkach, są truciznami w dużych dawkach. Nie znamy\njeszcze mechanizmów działania hormezy radiacyjnej, ale wielu badaczy skłania się\ndo przypuszczenia, że głównym jej mechanizmem jest stymulacja małymi dawkami procesów\nnaprawy DNA w komórkach, co w efekcie zmniejsza szansę powstania nowotworów oraz\nstymulacja układu odpornościowego. Należało tego oczekiwać, gdyż organizmy żywe\nrozwinęły się w warunkach stałej ekspozycji na promieniowanie jonizujące, które\nwe wczesnych okresach geologicznych było wyższe niż obecnie. Ciekawy efekt\nzaobserwowano po przebadaniu ok. 700 tys. pracowników stoczni amerykańskich. 108 tys.\nz nich, zatrudnionych było w stoczniach budujących jednostki o napędzie nuklearnym.\nCi ostatni otrzymali dawki ok. 5 mSv. Śmiertelność z powodu wszystkich przyczyn była\nwśród robotników narażonych na promieniowanie ok. 24% mniejsza niż u stoczniowców\nnienapromienionych zawodowo, natomiast śmiertelność z powodu białaczek była w grupie\nsilniej napromienionych o 58% niższa.\nNa podstawie: Z. Jaworowski, Dobroczynne promieniowanie, „Wiedza i życie”, 1997 nr 3, s. 20–29.",
+    "polecenie": "Autor artykułu wyraźnie opowiada się za hipotezą hormezy radiacyjnej.\nZapisz przykład przytoczony w tekście potwierdzający tę hipotezę oraz przykład\npodważający hipotezę liniową.",
+    "warianty": [],
+    "odpowiedź": "Informacja potwierdzająca hipotezę hormezy – Śmiertelność z powodu wszystkich przyczyn\nbyła wśród robotników narażonych na promieniowanie około 24% mniejsza niż\nu stoczniowców nienapromienionych zawodowo.\nInformacja podważająca hipotezę liniową – Według tej hipotezy dawka 350 mSv, odpowiada\nwzrostowi zgonów nowotworowych o 1,75%, nie zaobserwowano jednak wzrostu liczby\nnowotworów po takich dawkach, ani w Norwegii ani w innych krajach, gdzie średnia\nnaturalna dawka życiowa jest jeszcze większa.",
+    "wskazówki": "Hormeza to zjawisko polegające na znacznym zmniejszeniu skutków, pomimo wzrostu\ndawki. Należy więc odszukać w tekście informację, która opisuje taki efekt.",
+    "rozwiązanie": "",
+    "wymagania_2012": "P IV. Posługiwanie się informacjami pochodzącymi z analizy przeczytanych\nWymagania ogólne tekstów (w tym popularno-naukowych).\nII. Analiza tekstów popularnonaukowych i ocena ich treści.\nUczeń:\nWymagania szczegółowe P 3.7) wyjaśnia wpływ promieniowania jądrowego na materię oraz\nna organizmy.",
+    "strony": {
+      "wstęp": [
+        186,
+        187
+      ],
+      "polecenie": [
+        187
+      ],
+      "odpowiedź": [
+        415
+      ],
+      "wskazówki i rozwiązania zadań": [
+        340
+      ],
+      "wymagania_2012": [
+        501
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z182.2",
+    "zadanie": 182,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Wszystko zaczęło się od odkrycia W.K. Roentgena z 1895 r. Wtedy świat dowiedział się\no promieniach „X”, a kilka miesięcy później A.H. Becquerel doniósł o bardzo przenikliwych\n„promieniach radowych”. Opinia o zjawisku promieniowania jonizującego zmieniała się\ngwałtownie od zachwytu nad jego możliwościami, do panicznego strachu\nprzed wywoływanymi przez nie skutkami.\nNa samym początku badacze zachwycili się zdjęciem dłoni pani Roentgen, na którym po raz\npierwszy zobaczyli strukturę kości, ale już po pół roku w prasie lekarskiej ukazała się\npublikacja o uszkodzeniach popromiennych u ludzi. W 1898 r. G.F. Atkinson zauważył\npozytywny wpływ małych dawek promieniowania na rośliny, ale w 1901 r. Becquerel odkrył\nu siebie oparzenia spowodowane radem z fiolki, którą nosił przez kilka dni w kieszeni. I znów\nrok następny przynosi odkrycie – promieniowanie emitowane przez rad leczy nowotwory.\nJakie są więc skutki pochłanianego przez organizmy żywe promieniowania?\n1. Hipoteza liniowa zakłada, że te same skutki, np. nowotwory, po wielkich dawkach\npromieniowania występują również po dawkach małych, a tylko częstość ich występowania\njest mniejsza. W hipotezie liniowej dokonuje się ekstrapolacji z rejonu wielkich dawek – skąd\nmamy godne zaufania dane do nieznanego obszaru małych dawek. Zgodnie z hipotezą\nliniową zależność między skutkiem a dawką ma postać linii prostej i nawet najmniejsza\ndawka zawsze przynosi szkodę. Hipoteza ta zakłada, że nie istnieje żaden próg, poniżej\nktórego przestają występować skutki obserwowane po wielkich dawkach promieniowania.\nUważa się przy tym, że skutki popromienne są wyłącznie szkodliwe.\nWedług tej hipotezy dawka 350 mSv, odpowiada wzrostowi zgonów nowotworowych\no 1,75%. Nikt jednak nigdy nie zaobserwował wzrostu liczby nowotworów po takich\ndawkach, otrzymanych w ciągu 70 lat życia. Ani w Norwegii, gdzie średnia naturalna dawka\nżyciowa wynosi 365 mSv, ani w Finlandii, gdzie dawka ta sięga 525 mSv, czy w stanie\nKerala w Indiach, gdzie wynosi 2000 mSv. Mieszkańcy tych rejonów świata nie wykazują\nzwiększonej zachorowalności na nowotwory i inne dolegliwości.\n2. Hipoteza progowa – to zmodyfikowana hipoteza liniowa. Zakłada, że negatywne skutki\nwystępują zawsze, ale tylko powyżej pewnego poziomu dawki promieniowania. Powyżej\nprogu wzrost skutków negatywnych jest liniowy.\n3. Hipoteza hormezy radiacyjnej – zakłada, że występują skutki pożyteczne dla organizmu\npo małych dawkach czynnika, który jednocześnie jest szkodliwy w dużych dawkach.\nZjawisko to jest od dawna znane w farmakologii i nikogo nie dziwi, że na przykład witaminy,\nnieodzowne do życia w małych dawkach, są truciznami w dużych dawkach. Nie znamy\njeszcze mechanizmów działania hormezy radiacyjnej, ale wielu badaczy skłania się\ndo przypuszczenia, że głównym jej mechanizmem jest stymulacja małymi dawkami procesów\nnaprawy DNA w komórkach, co w efekcie zmniejsza szansę powstania nowotworów oraz\nstymulacja układu odpornościowego. Należało tego oczekiwać, gdyż organizmy żywe\nrozwinęły się w warunkach stałej ekspozycji na promieniowanie jonizujące, które\nwe wczesnych okresach geologicznych było wyższe niż obecnie. Ciekawy efekt\nzaobserwowano po przebadaniu ok. 700 tys. pracowników stoczni amerykańskich. 108 tys.\nz nich, zatrudnionych było w stoczniach budujących jednostki o napędzie nuklearnym.\nCi ostatni otrzymali dawki ok. 5 mSv. Śmiertelność z powodu wszystkich przyczyn była\nwśród robotników narażonych na promieniowanie ok. 24% mniejsza niż u stoczniowców\nnienapromienionych zawodowo, natomiast śmiertelność z powodu białaczek była w grupie\nsilniej napromienionych o 58% niższa.\nNa podstawie: Z. Jaworowski, Dobroczynne promieniowanie, „Wiedza i życie”, 1997 nr 3, s. 20–29.",
+    "polecenie": "W tabeli przedstawiono liczbę zgonów na raka piersi wśród 31710 kanadyjskich kobiet\nchorych na gruźlicę i napromienionych w czasie prześwietleń rentgenowskich.\n| Lp. | Dawka (mGy) | Zgony na 103 osobolat |\n| 1. | 0–90 | 578,6 |\n| 2. | 100–190 | 421,8 |\n| 3. | 200–290 | 560,7 |\n| 4. | 300–390 | 650,7 |\n| 5. | 400–490 | 610,0 |\n| 6. | 700–790 | 1362 |\n| 7. | 1000–2900 | 1382 |\n| 8. | 3000–5900 | 2334 |\n| 9. | 6000–10 000 | 8000 |\n| 10. | > 10 000 | 20620 |\nNa podstawie: Z. Jaworowski, Dobroczynne promieniowanie, „Wiedza i życie”, 1997 nr 3, s. 20–29.\nZapisz, w którym wierszu tabeli widać efekt hormezy. Uzasadnij odpowiedź.",
+    "warianty": [],
+    "odpowiedź": "Jest to wiersz 2. i 5., ponieważ pomimo wzrostu dawki liczba zgonów zmalała.",
+    "wskazówki": "Hormeza to zjawisko polegające na znacznym zmniejszeniu skutków małych dawek\npromieniowania, pomimo wzrostu dawki. Należy więc odszukać w tabeli wiersze, które\nzawierają taką informację.\nJest to wiersz 2. i 5., ponieważ pomimo wzrostu dawki liczba zgonów zmalała.",
+    "rozwiązanie": "",
+    "wymagania_2012": "P IV. Posługiwanie się informacjami pochodzącymi z analizy przeczytanych\ntekstów (w tym popularno-naukowych).\nWymagania ogólne II. Analiza tekstów popularnonaukowych i ocena ich treści.\nIII. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\ntabel, wykresów, schematów i rysunków.\nUczeń:\nWymagania szczegółowe P 3.7) wyjaśnia wpływ promieniowania jądrowego na materię oraz\nna organizmy.",
+    "strony": {
+      "wstęp": [
+        186,
+        187
+      ],
+      "polecenie": [
+        187
+      ],
+      "odpowiedź": [
+        415
+      ],
+      "wskazówki i rozwiązania zadań": [
+        340
+      ],
+      "wymagania_2012": [
+        502
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z182.3",
+    "zadanie": 182,
+    "podzadanie": 3,
+    "typ": "zamknięte",
+    "wstęp": "Wszystko zaczęło się od odkrycia W.K. Roentgena z 1895 r. Wtedy świat dowiedział się\no promieniach „X”, a kilka miesięcy później A.H. Becquerel doniósł o bardzo przenikliwych\n„promieniach radowych”. Opinia o zjawisku promieniowania jonizującego zmieniała się\ngwałtownie od zachwytu nad jego możliwościami, do panicznego strachu\nprzed wywoływanymi przez nie skutkami.\nNa samym początku badacze zachwycili się zdjęciem dłoni pani Roentgen, na którym po raz\npierwszy zobaczyli strukturę kości, ale już po pół roku w prasie lekarskiej ukazała się\npublikacja o uszkodzeniach popromiennych u ludzi. W 1898 r. G.F. Atkinson zauważył\npozytywny wpływ małych dawek promieniowania na rośliny, ale w 1901 r. Becquerel odkrył\nu siebie oparzenia spowodowane radem z fiolki, którą nosił przez kilka dni w kieszeni. I znów\nrok następny przynosi odkrycie – promieniowanie emitowane przez rad leczy nowotwory.\nJakie są więc skutki pochłanianego przez organizmy żywe promieniowania?\n1. Hipoteza liniowa zakłada, że te same skutki, np. nowotwory, po wielkich dawkach\npromieniowania występują również po dawkach małych, a tylko częstość ich występowania\njest mniejsza. W hipotezie liniowej dokonuje się ekstrapolacji z rejonu wielkich dawek – skąd\nmamy godne zaufania dane do nieznanego obszaru małych dawek. Zgodnie z hipotezą\nliniową zależność między skutkiem a dawką ma postać linii prostej i nawet najmniejsza\ndawka zawsze przynosi szkodę. Hipoteza ta zakłada, że nie istnieje żaden próg, poniżej\nktórego przestają występować skutki obserwowane po wielkich dawkach promieniowania.\nUważa się przy tym, że skutki popromienne są wyłącznie szkodliwe.\nWedług tej hipotezy dawka 350 mSv, odpowiada wzrostowi zgonów nowotworowych\no 1,75%. Nikt jednak nigdy nie zaobserwował wzrostu liczby nowotworów po takich\ndawkach, otrzymanych w ciągu 70 lat życia. Ani w Norwegii, gdzie średnia naturalna dawka\nżyciowa wynosi 365 mSv, ani w Finlandii, gdzie dawka ta sięga 525 mSv, czy w stanie\nKerala w Indiach, gdzie wynosi 2000 mSv. Mieszkańcy tych rejonów świata nie wykazują\nzwiększonej zachorowalności na nowotwory i inne dolegliwości.\n2. Hipoteza progowa – to zmodyfikowana hipoteza liniowa. Zakłada, że negatywne skutki\nwystępują zawsze, ale tylko powyżej pewnego poziomu dawki promieniowania. Powyżej\nprogu wzrost skutków negatywnych jest liniowy.\n3. Hipoteza hormezy radiacyjnej – zakłada, że występują skutki pożyteczne dla organizmu\npo małych dawkach czynnika, który jednocześnie jest szkodliwy w dużych dawkach.\nZjawisko to jest od dawna znane w farmakologii i nikogo nie dziwi, że na przykład witaminy,\nnieodzowne do życia w małych dawkach, są truciznami w dużych dawkach. Nie znamy\njeszcze mechanizmów działania hormezy radiacyjnej, ale wielu badaczy skłania się\ndo przypuszczenia, że głównym jej mechanizmem jest stymulacja małymi dawkami procesów\nnaprawy DNA w komórkach, co w efekcie zmniejsza szansę powstania nowotworów oraz\nstymulacja układu odpornościowego. Należało tego oczekiwać, gdyż organizmy żywe\nrozwinęły się w warunkach stałej ekspozycji na promieniowanie jonizujące, które\nwe wczesnych okresach geologicznych było wyższe niż obecnie. Ciekawy efekt\nzaobserwowano po przebadaniu ok. 700 tys. pracowników stoczni amerykańskich. 108 tys.\nz nich, zatrudnionych było w stoczniach budujących jednostki o napędzie nuklearnym.\nCi ostatni otrzymali dawki ok. 5 mSv. Śmiertelność z powodu wszystkich przyczyn była\nwśród robotników narażonych na promieniowanie ok. 24% mniejsza niż u stoczniowców\nnienapromienionych zawodowo, natomiast śmiertelność z powodu białaczek była w grupie\nsilniej napromienionych o 58% niższa.\nNa podstawie: Z. Jaworowski, Dobroczynne promieniowanie, „Wiedza i życie”, 1997 nr 3, s. 20–29.",
+    "polecenie": "Na wykresie poniżej przedstawiono zależność skutku wywołanego pochłoniętym\npromieniowaniem od dawki dla omawianych w artykule hipotez.\nnegatywny\nskutek\nnapromieniowania\npozytywny\nskutek\nnapromieniowania\nZaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nZjawisko hormezy radiacyjnej ilustruje",
+    "warianty": [
+      "| Stwierdzenie | | ponieważ w obszarze ilustrującym wpływ małych dawek | Uzasadnienie | |",
+      "| 1. | linia X, | | A | nie ma skutków pozytywnych. |",
+      "| 2. | linia Y, | | | |",
+      "| | | | B | występują skutki pozytywne. |",
+      "| 3. | linia Z, | | | |"
+    ],
+    "odpowiedź": "3. B",
+    "wskazówki": "Hormeza radiacyjna to zjawisko polegające na znacznym zmniejszeniu skutków małych\ndawek promieniowania, pomimo wzrostu dawki oraz na występowaniu pozytywnych\nskutków, gdy organizm otrzyma małą dawkę promieniowania. Tylko linia Z ilustruje\nwystępowanie pozytywnych skutków w obszarze małych dawek pochłoniętego\npromieniowania.",
+    "rozwiązanie": "",
+    "wymagania_2012": "P IV. Posługiwanie się informacjami pochodzącymi z analizy przeczytanych\ntekstów (w tym popularno-naukowych).\nWymagania ogólne II. Analiza tekstów popularnonaukowych i ocena ich treści.\nIII. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\ntabel, wykresów, schematów i rysunków.\nUczeń:\nP 3.7) wyjaśnia wpływ promieniowania jądrowego na materię oraz\nWymagania szczegółowe na organizmy;\n12.8) przedstawia własnymi słowami główne tezy poznanego artykułu\npopularno-naukowego z dziedziny fizyki […].",
+    "strony": {
+      "wstęp": [
+        186,
+        187
+      ],
+      "polecenie": [
+        187,
+        188
+      ],
+      "odpowiedź": [
+        415
+      ],
+      "wskazówki i rozwiązania zadań": [
+        340
+      ],
+      "wymagania_2012": [
+        502
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z182_3.png",
+        "strona": 187,
+        "rola": "polecenie"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z183.1",
+    "zadanie": 183,
+    "podzadanie": 1,
+    "typ": "rysunek",
+    "wstęp": "Fuzja jądrowa jest źródłem energii Słońca i innych gwiazd. Jądra lekkich atomów łączą się\nze sobą i w efekcie uwalniają energię. Olbrzymie ciśnienie grawitacyjne w jądrze Słońca\numożliwia występowanie tego zjawiska w temperaturze rzędu 10 mln stopni Celsjusza. Gaz\npodgrzany do takiej temperatury staje się plazmą, w której elektrony są całkowicie oddzielone\nod jądra atomowego (jonu). Plazma jest czwartym stanem skupienia materii, wykazującym\nszczególne własności fizyczne. Badania w dziedzinie fizyki plazmy skupiają się na poznaniu\ntych szczególnych właściwości. Chociaż na Ziemi materia występuje wyjątkowo rzadko\nw stanie plazmy, to jednak ponad 99% Wszechświata jest właśnie w tym stanie.\nPonieważ na Ziemi jesteśmy w stanie wytworzyć jedynie znacznie niższe ciśnienia (ok.\n100 mld razy mniejsze niż te, które występują we wnętrzu Słońca), więc temperatura\npotrzebna do tego, aby zachodziła fuzja lekkich jąder, przekracza 100 mln stopni Celsjusza.\nDo osiągnięcia tak wielkiej temperatury konieczne jest zminimalizowanie strat energii\npoprzez utrzymywanie gorącej plazmy z dala od ścian komory reaktora. Można to osiągnąć\npoprzez umieszczenie plazmy w toroidalnej „pułapce” utworzonej z silnego pola\nmagnetycznego, które zapobiega ucieczce elektrycznie naładowanych cząstek plazmy.\nW reaktorach fuzji jądrowej pierwszej generacji łączyć się będą ze sobą 2 izotopy wodoru:\ndeuter (D) i tryt (T). Fuzja jąder innych pierwiastków wymaga jeszcze wyższych temperatur.\nDeuter jest nieradioaktywnym izotopem występującym w wodzie morskiej (średnio 35 g\ndeuteru w każdym metrze sześciennym wody). Tryt nie występuje w sposób naturalny\nna Ziemi, ale może być produkowany z litu (lekkiego, łatwo dostępnego metalu), wewnątrz\nreaktora fuzji jądrowej. W wyniku reakcji łączenia jąder deuteru z jądrami trytu powstają\ncząstki alfa (czyli zjonizowany hel) i neutrony o dużej energii.\nOcenia się, że roczne potrzeby milionowego miasta będzie w stanie zaspokoić elektrownia\nsyntezy jądrowej, do której raz na rok przyjedzie mała furgonetka z zapasem paliwa.\nReaktor fuzji działa podobnie jak palnik gazowy – paliwo dostarczane do reaktora jest w nim\nspalane. W komorze, w której zachodzi spalanie, jest w danej chwili niewielka ilość paliwa\nok. 1 g w objętości tysiąca metrów sześciennych. Jeśli zasilanie komory paliwem zostanie\nwstrzymane, to reakcja trwa jeszcze tylko kilka sekund. Awaria któregokolwiek z urządzeń\nreaktora powoduje schłodzenie plazmy i niemal natychmiastowe zatrzymanie reakcji.\nSurowce pierwotne potrzebne do fuzji, czyli deuter i lit (a także hel produkowany w wyniku\nreakcji) nie są substancjami radioaktywnymi. Radioaktywny tryt, występujący tu jako paliwo\npośrednie, rozpada się stosunkowo bardzo szybko […].\nNa podstawie: http://www.efda.org/wpcms/wp-content/uploads/2011/11/fusion_research_polish.pdf\n[dostęp: 17.06.2015].",
+    "polecenie": "Narysuj, jak w polu magnetycznym będzie poruszać się jądro trytu, którego wektor\nprędkości tworzy kąt ostry z linią pola magnetycznego.",
+    "warianty": [],
+    "odpowiedź": "Zobacz rysunek odpowiedzi.",
+    "wskazówki": "Należy zauważyć, że w tej sytuacji prędkość cząstki można rozłożyć na składowe równoległą\nv1 i prostopadłą v2 do linii pola magnetycznego. Ruch cząstki jest złożeniem dwóch\nniezależnych ruchów – ruchu jednostajnego z prędkością v1 wzdłuż linii pola i ruchu\npo okręgu z prędkością v2 w płaszczyźnie prostopadłej do linii pola. Tor ruchu jest więc linią\nśrubową zakreślaną wokół linii pola (patrz rysunek).",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne II. Analiza tekstów popularnonaukowych i ocena ich treści.\nUczeń:\nWymagania szczegółowe 9.3) analizuje ruch cząstki naładowanej w stałym jednorodnym polu\nmagnetycznym.",
+    "strony": {
+      "wstęp": [
+        188
+      ],
+      "polecenie": [
+        188,
+        189
+      ],
+      "odpowiedź": [
+        415
+      ],
+      "wskazówki i rozwiązania zadań": [
+        340
+      ],
+      "wymagania_2012": [
+        502
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z183_1.png",
+        "strona": 189,
+        "rola": "polecenie"
+      },
+      {
+        "plik": "rysunki/z183_1_2.png",
+        "strona": 415,
+        "rola": "odpowiedź"
+      },
+      {
+        "plik": "rysunki/z183_1_3.png",
+        "strona": 340,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z183.2",
+    "zadanie": 183,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Fuzja jądrowa jest źródłem energii Słońca i innych gwiazd. Jądra lekkich atomów łączą się\nze sobą i w efekcie uwalniają energię. Olbrzymie ciśnienie grawitacyjne w jądrze Słońca\numożliwia występowanie tego zjawiska w temperaturze rzędu 10 mln stopni Celsjusza. Gaz\npodgrzany do takiej temperatury staje się plazmą, w której elektrony są całkowicie oddzielone\nod jądra atomowego (jonu). Plazma jest czwartym stanem skupienia materii, wykazującym\nszczególne własności fizyczne. Badania w dziedzinie fizyki plazmy skupiają się na poznaniu\ntych szczególnych właściwości. Chociaż na Ziemi materia występuje wyjątkowo rzadko\nw stanie plazmy, to jednak ponad 99% Wszechświata jest właśnie w tym stanie.\nPonieważ na Ziemi jesteśmy w stanie wytworzyć jedynie znacznie niższe ciśnienia (ok.\n100 mld razy mniejsze niż te, które występują we wnętrzu Słońca), więc temperatura\npotrzebna do tego, aby zachodziła fuzja lekkich jąder, przekracza 100 mln stopni Celsjusza.\nDo osiągnięcia tak wielkiej temperatury konieczne jest zminimalizowanie strat energii\npoprzez utrzymywanie gorącej plazmy z dala od ścian komory reaktora. Można to osiągnąć\npoprzez umieszczenie plazmy w toroidalnej „pułapce” utworzonej z silnego pola\nmagnetycznego, które zapobiega ucieczce elektrycznie naładowanych cząstek plazmy.\nW reaktorach fuzji jądrowej pierwszej generacji łączyć się będą ze sobą 2 izotopy wodoru:\ndeuter (D) i tryt (T). Fuzja jąder innych pierwiastków wymaga jeszcze wyższych temperatur.\nDeuter jest nieradioaktywnym izotopem występującym w wodzie morskiej (średnio 35 g\ndeuteru w każdym metrze sześciennym wody). Tryt nie występuje w sposób naturalny\nna Ziemi, ale może być produkowany z litu (lekkiego, łatwo dostępnego metalu), wewnątrz\nreaktora fuzji jądrowej. W wyniku reakcji łączenia jąder deuteru z jądrami trytu powstają\ncząstki alfa (czyli zjonizowany hel) i neutrony o dużej energii.\nOcenia się, że roczne potrzeby milionowego miasta będzie w stanie zaspokoić elektrownia\nsyntezy jądrowej, do której raz na rok przyjedzie mała furgonetka z zapasem paliwa.\nReaktor fuzji działa podobnie jak palnik gazowy – paliwo dostarczane do reaktora jest w nim\nspalane. W komorze, w której zachodzi spalanie, jest w danej chwili niewielka ilość paliwa\nok. 1 g w objętości tysiąca metrów sześciennych. Jeśli zasilanie komory paliwem zostanie\nwstrzymane, to reakcja trwa jeszcze tylko kilka sekund. Awaria któregokolwiek z urządzeń\nreaktora powoduje schłodzenie plazmy i niemal natychmiastowe zatrzymanie reakcji.\nSurowce pierwotne potrzebne do fuzji, czyli deuter i lit (a także hel produkowany w wyniku\nreakcji) nie są substancjami radioaktywnymi. Radioaktywny tryt, występujący tu jako paliwo\npośrednie, rozpada się stosunkowo bardzo szybko […].\nNa podstawie: http://www.efda.org/wpcms/wp-content/uploads/2011/11/fusion_research_polish.pdf\n[dostęp: 17.06.2015].",
+    "polecenie": "Zapisz dwa różne argumenty przemawiające na korzyść wykorzystania reakcji fuzji\ndo produkcji energii.",
+    "warianty": [],
+    "odpowiedź": "Dwa spośród niżej wymienionych:\n– bardzo wydajne źródło energii,\n– dostępność paliwa,\n– małe zużycie paliwa,\n– mała ilość odpadów,\n– duże bezpieczeństwo,\n– brak możliwości wybuchu.",
+    "wskazówki": "Na podstawie artykułu można podać następujące argumenty za wykorzystaniem reakcji fuzji\ndo produkcji energii:\n– bardzo wydajne źródło energii,\n– dostępność paliwa,\n– małe zużycie paliwa,\n– mała ilość odpadów,\n– duże bezpieczeństwo,\n– brak możliwości wybuchu.",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne II. Analiza tekstów popularnonaukowych i ocena ich treści.\nUczeń:\nP 3.8) podaje przykłady zastosowania zjawiska promieniotwórczości\ni energii jądrowej;\nP 3.10) opisuje działanie elektrowni atomowej oraz wymienia korzyści\nWymagania szczegółowe\ni zagrożenia płynące z energetyki jądrowej;\nP 3.11) opisuje reakcje termojądrowe […];\n12.8) przedstawia własnymi słowami główne tezy poznanego artykułu\npopularno-naukowego z dziedziny fizyki lub astronomii.",
+    "strony": {
+      "wstęp": [
+        188
+      ],
+      "polecenie": [
+        189
+      ],
+      "odpowiedź": [
+        415
+      ],
+      "wskazówki i rozwiązania zadań": [
+        340,
+        341
+      ],
+      "wymagania_2012": [
+        502
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z183.3",
+    "zadanie": 183,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "Fuzja jądrowa jest źródłem energii Słońca i innych gwiazd. Jądra lekkich atomów łączą się\nze sobą i w efekcie uwalniają energię. Olbrzymie ciśnienie grawitacyjne w jądrze Słońca\numożliwia występowanie tego zjawiska w temperaturze rzędu 10 mln stopni Celsjusza. Gaz\npodgrzany do takiej temperatury staje się plazmą, w której elektrony są całkowicie oddzielone\nod jądra atomowego (jonu). Plazma jest czwartym stanem skupienia materii, wykazującym\nszczególne własności fizyczne. Badania w dziedzinie fizyki plazmy skupiają się na poznaniu\ntych szczególnych właściwości. Chociaż na Ziemi materia występuje wyjątkowo rzadko\nw stanie plazmy, to jednak ponad 99% Wszechświata jest właśnie w tym stanie.\nPonieważ na Ziemi jesteśmy w stanie wytworzyć jedynie znacznie niższe ciśnienia (ok.\n100 mld razy mniejsze niż te, które występują we wnętrzu Słońca), więc temperatura\npotrzebna do tego, aby zachodziła fuzja lekkich jąder, przekracza 100 mln stopni Celsjusza.\nDo osiągnięcia tak wielkiej temperatury konieczne jest zminimalizowanie strat energii\npoprzez utrzymywanie gorącej plazmy z dala od ścian komory reaktora. Można to osiągnąć\npoprzez umieszczenie plazmy w toroidalnej „pułapce” utworzonej z silnego pola\nmagnetycznego, które zapobiega ucieczce elektrycznie naładowanych cząstek plazmy.\nW reaktorach fuzji jądrowej pierwszej generacji łączyć się będą ze sobą 2 izotopy wodoru:\ndeuter (D) i tryt (T). Fuzja jąder innych pierwiastków wymaga jeszcze wyższych temperatur.\nDeuter jest nieradioaktywnym izotopem występującym w wodzie morskiej (średnio 35 g\ndeuteru w każdym metrze sześciennym wody). Tryt nie występuje w sposób naturalny\nna Ziemi, ale może być produkowany z litu (lekkiego, łatwo dostępnego metalu), wewnątrz\nreaktora fuzji jądrowej. W wyniku reakcji łączenia jąder deuteru z jądrami trytu powstają\ncząstki alfa (czyli zjonizowany hel) i neutrony o dużej energii.\nOcenia się, że roczne potrzeby milionowego miasta będzie w stanie zaspokoić elektrownia\nsyntezy jądrowej, do której raz na rok przyjedzie mała furgonetka z zapasem paliwa.\nReaktor fuzji działa podobnie jak palnik gazowy – paliwo dostarczane do reaktora jest w nim\nspalane. W komorze, w której zachodzi spalanie, jest w danej chwili niewielka ilość paliwa\nok. 1 g w objętości tysiąca metrów sześciennych. Jeśli zasilanie komory paliwem zostanie\nwstrzymane, to reakcja trwa jeszcze tylko kilka sekund. Awaria któregokolwiek z urządzeń\nreaktora powoduje schłodzenie plazmy i niemal natychmiastowe zatrzymanie reakcji.\nSurowce pierwotne potrzebne do fuzji, czyli deuter i lit (a także hel produkowany w wyniku\nreakcji) nie są substancjami radioaktywnymi. Radioaktywny tryt, występujący tu jako paliwo\npośrednie, rozpada się stosunkowo bardzo szybko […].\nNa podstawie: http://www.efda.org/wpcms/wp-content/uploads/2011/11/fusion_research_polish.pdf\n[dostęp: 17.06.2015].",
+    "polecenie": "Zapisz reakcję syntezy (fuzji) jąder deuteru i trytu, uwzględniając liczby atomowe\ni masowe wszystkich jąder i cząstek biorących udział w tej reakcji.",
+    "warianty": [],
+    "odpowiedź": "2 3 4 1 2 3 4 1\nNp. H + H → He + n lub D + T → He + n\n1 1 2 0 1 1 2 0",
+    "wskazówki": "Deuter i tryt to izotopy wodoru zawierające odpowiednio: 1 proton i 1 neutron oraz 1 proton\ni 2 neutrony. Jądro helu (cząstka alfa) zawiera 2 protony i 2 neutrony. Liczba atomowa\nokreśla ładunek cząstki (dla protonu jest równa 1, a dla neutronu 0), a liczba masowa jest\nrówna sumie liczb protonów i neutronów. W reakcji jądrowej obowiązuje prawo zachowania\nładunku, co oznacza, że suma liczb atomowych przed i po reakcji jest taka sama. Suma liczb\nmasowych także jest zachowana.\n2 3 4 1 2 3 4 1\nReakcję można zapisać np.: H + H → He + n lub D + T → He + n\n1 1 2 0 1 1 2 0\nSymbol D oznacza deuter, a symbol T tryt.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nP 3.1) posługuje się pojęciami pierwiastek, jądro atomowe, izotop, proton,\nneutron, elektron; podaje skład jądra atomowego na podstawie liczby\nWymagania szczegółowe\nmasowej i atomowej;\nP 3.11) opisuje reakcje termojądrowe zachodzące w bombie wodorowej\noraz w gwiazdach.",
+    "strony": {
+      "wstęp": [
+        188
+      ],
+      "polecenie": [
+        189
+      ],
+      "odpowiedź": [
+        415
+      ],
+      "wskazówki i rozwiązania zadań": [
+        341
+      ],
+      "wymagania_2012": [
+        502
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z183.4",
+    "zadanie": 183,
+    "podzadanie": 4,
+    "typ": "P-F",
+    "wstęp": "Fuzja jądrowa jest źródłem energii Słońca i innych gwiazd. Jądra lekkich atomów łączą się\nze sobą i w efekcie uwalniają energię. Olbrzymie ciśnienie grawitacyjne w jądrze Słońca\numożliwia występowanie tego zjawiska w temperaturze rzędu 10 mln stopni Celsjusza. Gaz\npodgrzany do takiej temperatury staje się plazmą, w której elektrony są całkowicie oddzielone\nod jądra atomowego (jonu). Plazma jest czwartym stanem skupienia materii, wykazującym\nszczególne własności fizyczne. Badania w dziedzinie fizyki plazmy skupiają się na poznaniu\ntych szczególnych właściwości. Chociaż na Ziemi materia występuje wyjątkowo rzadko\nw stanie plazmy, to jednak ponad 99% Wszechświata jest właśnie w tym stanie.\nPonieważ na Ziemi jesteśmy w stanie wytworzyć jedynie znacznie niższe ciśnienia (ok.\n100 mld razy mniejsze niż te, które występują we wnętrzu Słońca), więc temperatura\npotrzebna do tego, aby zachodziła fuzja lekkich jąder, przekracza 100 mln stopni Celsjusza.\nDo osiągnięcia tak wielkiej temperatury konieczne jest zminimalizowanie strat energii\npoprzez utrzymywanie gorącej plazmy z dala od ścian komory reaktora. Można to osiągnąć\npoprzez umieszczenie plazmy w toroidalnej „pułapce” utworzonej z silnego pola\nmagnetycznego, które zapobiega ucieczce elektrycznie naładowanych cząstek plazmy.\nW reaktorach fuzji jądrowej pierwszej generacji łączyć się będą ze sobą 2 izotopy wodoru:\ndeuter (D) i tryt (T). Fuzja jąder innych pierwiastków wymaga jeszcze wyższych temperatur.\nDeuter jest nieradioaktywnym izotopem występującym w wodzie morskiej (średnio 35 g\ndeuteru w każdym metrze sześciennym wody). Tryt nie występuje w sposób naturalny\nna Ziemi, ale może być produkowany z litu (lekkiego, łatwo dostępnego metalu), wewnątrz\nreaktora fuzji jądrowej. W wyniku reakcji łączenia jąder deuteru z jądrami trytu powstają\ncząstki alfa (czyli zjonizowany hel) i neutrony o dużej energii.\nOcenia się, że roczne potrzeby milionowego miasta będzie w stanie zaspokoić elektrownia\nsyntezy jądrowej, do której raz na rok przyjedzie mała furgonetka z zapasem paliwa.\nReaktor fuzji działa podobnie jak palnik gazowy – paliwo dostarczane do reaktora jest w nim\nspalane. W komorze, w której zachodzi spalanie, jest w danej chwili niewielka ilość paliwa\nok. 1 g w objętości tysiąca metrów sześciennych. Jeśli zasilanie komory paliwem zostanie\nwstrzymane, to reakcja trwa jeszcze tylko kilka sekund. Awaria któregokolwiek z urządzeń\nreaktora powoduje schłodzenie plazmy i niemal natychmiastowe zatrzymanie reakcji.\nSurowce pierwotne potrzebne do fuzji, czyli deuter i lit (a także hel produkowany w wyniku\nreakcji) nie są substancjami radioaktywnymi. Radioaktywny tryt, występujący tu jako paliwo\npośrednie, rozpada się stosunkowo bardzo szybko […].\nNa podstawie: http://www.efda.org/wpcms/wp-content/uploads/2011/11/fusion_research_polish.pdf\n[dostęp: 17.06.2015].",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Do utrzymania plazmy w reaktorze wykorzystuje się pole magnetyczne.",
+      "2. Fuzja może zachodzić tylko wtedy, gdy temperatura plazmy jest wysoka.",
+      "3. Cała energia wytwarzana na skutek fuzji może być zamieniona na użyteczną energię elektryczną."
+    ],
+    "odpowiedź": "1. P\n2. P\n3. F",
+    "wskazówki": "1. W reaktorze znajdują się cząstki naładowane, które poruszają się wzdłuż linii odpowiednio\nukształtowanego pola magnetycznego.\n2. Do fuzji dojdzie, jeżeli deuter i tryt zbliżą się do siebie bardzo blisko. Aby do tego doszło,\njądra muszą mieć bardzo duże energie kinetyczne, gdyż jako cząstki naładowane dodatnio\nodpychają się elektrostatycznie. Energia kinetyczna cząstki jest proporcjonalna\ndo temperatury, dlatego wysoka temperatura umożliwia łączenie się jąder.\n3. W reaktorze nie następuje bezpośrednia zamiana w energię elektryczną energii uzyskanej\nna skutek fuzji. Uzyskana energia jest np. najpierw zamieniana na ciepło potrzebne\ndo wytworzenia pary napędzającej turbiny generatora prądu. Na każdym etapie przemian\nenergii dochodzi do częściowego rozpraszania, czyli strat energii.",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne II. Analiza tekstów popularnonaukowych i ocena ich treści.\nUczeń:\nWymagania szczegółowe 12.8) przedstawia własnymi słowami główne tezy poznanego artykułu\npopularno-naukowego z dziedziny fizyki lub astronomii.",
+    "strony": {
+      "wstęp": [
+        188
+      ],
+      "polecenie": [
+        189
+      ],
+      "odpowiedź": [
+        415
+      ],
+      "wskazówki i rozwiązania zadań": [
+        341
+      ],
+      "wymagania_2012": [
+        503
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z183.5",
+    "zadanie": 183,
+    "podzadanie": 5,
+    "typ": "zamknięte",
+    "wstęp": "Fuzja jądrowa jest źródłem energii Słońca i innych gwiazd. Jądra lekkich atomów łączą się\nze sobą i w efekcie uwalniają energię. Olbrzymie ciśnienie grawitacyjne w jądrze Słońca\numożliwia występowanie tego zjawiska w temperaturze rzędu 10 mln stopni Celsjusza. Gaz\npodgrzany do takiej temperatury staje się plazmą, w której elektrony są całkowicie oddzielone\nod jądra atomowego (jonu). Plazma jest czwartym stanem skupienia materii, wykazującym\nszczególne własności fizyczne. Badania w dziedzinie fizyki plazmy skupiają się na poznaniu\ntych szczególnych właściwości. Chociaż na Ziemi materia występuje wyjątkowo rzadko\nw stanie plazmy, to jednak ponad 99% Wszechświata jest właśnie w tym stanie.\nPonieważ na Ziemi jesteśmy w stanie wytworzyć jedynie znacznie niższe ciśnienia (ok.\n100 mld razy mniejsze niż te, które występują we wnętrzu Słońca), więc temperatura\npotrzebna do tego, aby zachodziła fuzja lekkich jąder, przekracza 100 mln stopni Celsjusza.\nDo osiągnięcia tak wielkiej temperatury konieczne jest zminimalizowanie strat energii\npoprzez utrzymywanie gorącej plazmy z dala od ścian komory reaktora. Można to osiągnąć\npoprzez umieszczenie plazmy w toroidalnej „pułapce” utworzonej z silnego pola\nmagnetycznego, które zapobiega ucieczce elektrycznie naładowanych cząstek plazmy.\nW reaktorach fuzji jądrowej pierwszej generacji łączyć się będą ze sobą 2 izotopy wodoru:\ndeuter (D) i tryt (T). Fuzja jąder innych pierwiastków wymaga jeszcze wyższych temperatur.\nDeuter jest nieradioaktywnym izotopem występującym w wodzie morskiej (średnio 35 g\ndeuteru w każdym metrze sześciennym wody). Tryt nie występuje w sposób naturalny\nna Ziemi, ale może być produkowany z litu (lekkiego, łatwo dostępnego metalu), wewnątrz\nreaktora fuzji jądrowej. W wyniku reakcji łączenia jąder deuteru z jądrami trytu powstają\ncząstki alfa (czyli zjonizowany hel) i neutrony o dużej energii.\nOcenia się, że roczne potrzeby milionowego miasta będzie w stanie zaspokoić elektrownia\nsyntezy jądrowej, do której raz na rok przyjedzie mała furgonetka z zapasem paliwa.\nReaktor fuzji działa podobnie jak palnik gazowy – paliwo dostarczane do reaktora jest w nim\nspalane. W komorze, w której zachodzi spalanie, jest w danej chwili niewielka ilość paliwa\nok. 1 g w objętości tysiąca metrów sześciennych. Jeśli zasilanie komory paliwem zostanie\nwstrzymane, to reakcja trwa jeszcze tylko kilka sekund. Awaria któregokolwiek z urządzeń\nreaktora powoduje schłodzenie plazmy i niemal natychmiastowe zatrzymanie reakcji.\nSurowce pierwotne potrzebne do fuzji, czyli deuter i lit (a także hel produkowany w wyniku\nreakcji) nie są substancjami radioaktywnymi. Radioaktywny tryt, występujący tu jako paliwo\npośrednie, rozpada się stosunkowo bardzo szybko […].\nNa podstawie: http://www.efda.org/wpcms/wp-content/uploads/2011/11/fusion_research_polish.pdf\n[dostęp: 17.06.2015].",
+    "polecenie": "Zaznacz właściwą odpowiedź oraz jej poprawne uzasadnienie.\nFuzja jąder cięższych niż jądra izotopów wodoru musi zachodzić w temperaturze",
+    "warianty": [
+      "| Odpowiedź | | ponieważ mają one | Uzasadnienie | |",
+      "| 1. | wyższej niż dla izotopów wodoru, | | A | większą masę i energię kinetyczną. |",
+      "| | | | B | większy ładunek elektryczny. |",
+      "| 2. | niższej niż dla izotopów wodoru, | | | |",
+      "| | | | C | mniejszą energię wiązania jednego nukleonu. |"
+    ],
+    "odpowiedź": "1. B",
+    "wskazówki": "Jądra cięższe od jąder izotopów wodoru posiadają większy ładunek elektryczny i odpychająca\nsiła elektrostatyczna jest większa niż dla izotopów wodoru. Zbliżenie się cięższych jąder\nna tak małą odległość, aby doszło do fuzji jest możliwe dopiero wtedy, gdy temperatura\nplazmy jest jeszcze większa niż w przypadku izotopów wodoru.",
+    "rozwiązanie": "",
+    "wymagania_2012": "I. Znajomość i umiejętność wykorzystania pojęć i praw fizyki\nWymagania ogólne\ndo wyjaśniania procesów i zjawisk w przyrodzie.\nUczeń:\nG 4.2) opisuje jakościowo oddziaływanie ładunków jednoimiennych\ni różnoimiennych;\nWymagania szczegółowe\nP 3.11) opisuje reakcje termojądrowe […];\n5.4) opisuje związek pomiędzy temperaturą w skali Kelwina a średnią\nenergią kinetyczną cząsteczek.",
+    "strony": {
+      "wstęp": [
+        188
+      ],
+      "polecenie": [
+        189
+      ],
+      "odpowiedź": [
+        415
+      ],
+      "wskazówki i rozwiązania zadań": [
+        341
+      ],
+      "wymagania_2012": [
+        503
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z184.1",
+    "zadanie": 184,
+    "podzadanie": 1,
+    "typ": "otwarte",
+    "wstęp": "Istnieją dwie koncepcje wykorzystania Księżyca w energetyce. Jedna zakłada pozyskiwanie\n3\nhelu-3 ( He), którego na naszym naturalnym satelicie jest pod dostatkiem, i który w reakcji\n2\nz deuterem wyzwala bardzo dużo energii, a druga dotyczy zamontowania na Księżycu ogniw\nsłonecznych. Japońska firma Shimizu Corporation zaproponowała plany budowy pasa ogniw\nsłonecznych rozciągającego się na długości prawie 11 tys. km wzdłuż równika Srebrnego\nGlobu. Zakładana szerokość pierścienia to od 40 do 400 km. Zdaniem ekspertów z Shimizu\nCorporation taka elektrownia pozwoliłaby wygenerować aż 13 tys. terawatów* energii – dla\nporównania reaktor jądrowy w Suffolk (Wielka Brytania) wytwarza nieco ponad 1 tys.\nmegawatów energii. Japończycy opracowali też system przesyłu energii z Księżyca na Ziemię\nza pomocą lasera lub mikrofal. Wielu naukowców uważa, że plan Japończyków jest skazany\nna porażkę ze względu na gigantyczne koszty całej inwestycji oraz fakt, że ogniwa słoneczne\nbardzo szybko zostałyby zniszczone przez uderzające w Księżyc asteroidy. Japończycy nie\nzrażają się tym jednak i początek budowy elektrowni słonecznej na Księżycu zapowiedzieli\nna 2035 r. Natomiast Rosjanie i Chińczycy, którzy myślą o wykorzystaniu naszego\nnaturalnego satelity jako źródła wspomnianego wcześniej helu-3, chcą rozpocząć swoje misje\nksiężycowe już w 2018 r.\n* tera – przedrostek o symbolu T oznaczający mnożnik 1012.\nNa podstawie: http://odkrywcy.pl/kat,1038065,title,Elektrownia-sloneczna-na\nKsiezycu,wid,16242318,wiadomosc.html [dostęp: 15.10.2014].",
+    "polecenie": "Zapisz poniżej ten fragment tekstu, w którym nazwa wielkości fizycznej nie jest zgodna\nz jednostką, w której ją podano.",
+    "warianty": [],
+    "odpowiedź": "13 tys. terawatów energii lub 1 tys. megawatów energii",
+    "wskazówki": "Fragmenty tekstu, w których nazwa wielkości fizycznej nie jest zgodna z jednostką, w której\nją podano to 13 tys. terawatów energii i 1 tys. megawatów energii (wystarczy przytoczyć\njeden spośród wymienionych fragmentów). Terawaty są jednostkami mocy, a nie energii,\ni tak powinno być napisane w tekście.",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne II. Analiza tekstów popularnonaukowych i ocena ich treści.\nUczeń:\n12.1) przedstawia jednostki wielkości fizycznych wymienionych\nWymagania szczegółowe\nw podstawie programowej, opisuje ich związki z jednostkami\npodstawowymi.",
+    "strony": {
+      "wstęp": [
+        189
+      ],
+      "polecenie": [
+        190
+      ],
+      "odpowiedź": [
+        415
+      ],
+      "wskazówki i rozwiązania zadań": [
+        341
+      ],
+      "wymagania_2012": [
+        503
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z184.2",
+    "zadanie": 184,
+    "podzadanie": 2,
+    "typ": "otwarte",
+    "wstęp": "Istnieją dwie koncepcje wykorzystania Księżyca w energetyce. Jedna zakłada pozyskiwanie\n3\nhelu-3 ( He), którego na naszym naturalnym satelicie jest pod dostatkiem, i który w reakcji\n2\nz deuterem wyzwala bardzo dużo energii, a druga dotyczy zamontowania na Księżycu ogniw\nsłonecznych. Japońska firma Shimizu Corporation zaproponowała plany budowy pasa ogniw\nsłonecznych rozciągającego się na długości prawie 11 tys. km wzdłuż równika Srebrnego\nGlobu. Zakładana szerokość pierścienia to od 40 do 400 km. Zdaniem ekspertów z Shimizu\nCorporation taka elektrownia pozwoliłaby wygenerować aż 13 tys. terawatów* energii – dla\nporównania reaktor jądrowy w Suffolk (Wielka Brytania) wytwarza nieco ponad 1 tys.\nmegawatów energii. Japończycy opracowali też system przesyłu energii z Księżyca na Ziemię\nza pomocą lasera lub mikrofal. Wielu naukowców uważa, że plan Japończyków jest skazany\nna porażkę ze względu na gigantyczne koszty całej inwestycji oraz fakt, że ogniwa słoneczne\nbardzo szybko zostałyby zniszczone przez uderzające w Księżyc asteroidy. Japończycy nie\nzrażają się tym jednak i początek budowy elektrowni słonecznej na Księżycu zapowiedzieli\nna 2035 r. Natomiast Rosjanie i Chińczycy, którzy myślą o wykorzystaniu naszego\nnaturalnego satelity jako źródła wspomnianego wcześniej helu-3, chcą rozpocząć swoje misje\nksiężycowe już w 2018 r.\n* tera – przedrostek o symbolu T oznaczający mnożnik 1012.\nNa podstawie: http://odkrywcy.pl/kat,1038065,title,Elektrownia-sloneczna-na\nKsiezycu,wid,16242318,wiadomosc.html [dostęp: 15.10.2014].",
+    "polecenie": "26\nMoc promieniowania Słońca wynosi około 4 ⋅10 W. Przyjmijmy, że odległość Księżyca\nod Słońca wynosi 150 000 000 km, a długość równika Księżyca jest równa ok. 11 000 km.\nZałóżmy, że szerokość pierścienia pokrytego ogniwami słonecznymi wynosiłaby 400 km.\nNajwięcej energii można by uzyskać, gdyby promienie słoneczne padały równolegle\ndo płaszczyzny równika pokrytego ogniwami słonecznymi, a płaszczyzna wszystkich ogniw\nbyłaby prostopadła do płaszczyzny równika. Opisaną sytuację przedstawiono na rysunku\nperspektywicznym.\nA. Wykaż, że przy podanych wyżej uproszczonych i najbardziej korzystnych ze względu\nna ilość uzyskiwanej energii założeniach, moc promieniowania słonecznego\n15\npadającego na ogniwa słoneczne wynosiłaby ok. 2 ⋅10 W.\nB. Biorąc pod uwagę, że przy podanych założeniach, moc promieniowania słonecznego\n15\npadającego na ogniwa słoneczne wynosiłaby ok. 2 ⋅10 W, zweryfikuj realność podanych\nw tekście 13 tys. terawatów uzyskiwanych za pomocą ogniw słonecznych na Księżycu.",
+    "warianty": [],
+    "odpowiedź": "l\n⋅ d\nπ 15\nA. P = ⋅ P ≈ 2 ⋅10 W,\n2 sl\n4πr\ngdzie l ≈ 11 000 km – długość równika księżycowego, d = 400 km – szerokość pierścienia\npokrytego ogniwami słonecznymi, r ≈ 150 000 000 km – odległość Księżyca od Słońca,\n26\nP ≈ 4 ⋅10 W – moc promieniowania słonecznego.\nsl\n15 15\nB. 2 ⋅10 W < 13 000 TW = 13⋅10 W, więc 13 tys. terawatów nierealne.",
+    "wskazówki": "A. W celu obliczenia mocy promieniowania słonecznego padającego na ogniwa słoneczne\ntrzeba obliczyć, jaka część promieniowania emitowanego przez Słońce padałaby\nprzy przyjętych założeniach na ogniwa słoneczne. W tym celu oblicz pole powierzchni\nprostopadłej do kierunku rozchodzenia się promieni słonecznych, na której znajdują się\nwyeksponowane ogniwa słoneczne oraz pole powierzchni sfery wokół Słońca o promieniu\nrównym odległości Księżyca od Słońca.\nNa rysunku została pokazana opisana w zadaniu sytuacja, tym razem w przekroju\npoprzecznym. Ponieważ odległość od Słońca jest duża, więc możemy przyjąć, że w pobliżu\nKsiężyca promienie słoneczne są do siebie równoległe. Czarna obwódka na rysunku to pas\nogniw słonecznych w przekroju poprzecznym. Jego szerokość (prostopadła do płaszczyzny\nrysunku) jest równa d = 400 km. Jeżeli długość równika księżycowego oznaczymy\nl\nprzez l ≈ 11 000 km, to średnica Księżyca wynosi , co pokazano na rysunku.\nπ\nwiązka\npromieni\nsłonecznych\nPole powierzchni prostopadłej do kierunku rozchodzenia się promieni słonecznych, na której\nznajdują się wyeksponowane ogniwa słoneczne wynosi:\nl\nS = π⋅ d .\nPole powierzchni sfery wokół Słońca o promieniu równym odległości Księżyca od Słońca\nr ≈ 150 000 000 km jest równe:\n2\nS = 4πr .\ncalk\nMoc promieniowania słonecznego padającego na ogniwa słoneczne jest równa:\nS\nP = ⋅ P ,\nsl\nS\ncalk\n26\ngdzie P ≈ 4 ⋅10 W – moc promieniowania słonecznego.\nsl\nPodstawiając do wzoru na moc promieniowania słonecznego padającego na ogniwa słoneczne\nodpowiednie wyrażenia i wartości liczbowe, otrzymujemy:\nl\n⋅ d\nS [znak do sprawdzenia] km ⋅ km [znak do sprawdzenia]\nπ\nP = ⋅ P = ⋅ P ⋅ W = W\nsl 2 sl [znak do sprawdzenia] 2 [znak do sprawdzenia]\nS 4πr km\ncalk\n4\nl 1,1⋅10 2\n⋅ d ⋅ 4 ⋅10\n5\nS 3,14 26 14 ⋅10 26 15\nπ\nP = ⋅ P = ⋅ P ≈ ⋅ 4 ⋅10 ≈ ⋅ 4 ⋅10 ≈ 2 ⋅10 W.\nsl 2 sl 2 16\n8\nS 4πr 28 ⋅10\ncalk 4 ⋅ 3,14 ⋅ (1,5 ⋅10 )\nB. Moc promieniowania słonecznego padającego na ogniwa słoneczne przy podanych\n15 15\nzałożeniach wynosząca około 2 ⋅10 W byłaby mniejsza niż 13 000 TW = 13⋅10 W ,\nwięc podane w tekście 13 tys. terawatów jest nierealne.",
+    "rozwiązanie": "",
+    "wymagania_2012": "II. Analiza tekstów popularnonaukowych i ocena ich treści.\nWymagania ogólne III. Wykorzystanie i przetwarzanie informacji zapisanych w postaci tekstu,\ntabel, wykresów, schematów i rysunków.\nUczeń:\n12.3) przeprowadza złożone obliczenia liczbowe, posługując się\nWymagania szczegółowe kalkulatorem;\n12.8) przedstawia własnymi słowami główne tezy poznanego artykułu\npopularno-naukowego z dziedziny fizyki lub astronomii.",
+    "strony": {
+      "wstęp": [
+        189
+      ],
+      "polecenie": [
+        190
+      ],
+      "odpowiedź": [
+        416
+      ],
+      "wskazówki i rozwiązania zadań": [
+        341,
+        342
+      ],
+      "wymagania_2012": [
+        503
+      ]
+    },
+    "rysunki": [
+      {
+        "plik": "rysunki/z184_2.png",
+        "strona": 190,
+        "rola": "polecenie"
+      },
+      {
+        "plik": "rysunki/z184_2_2.png",
+        "strona": 190,
+        "rola": "polecenie"
+      },
+      {
+        "plik": "rysunki/z184_2_3.png",
+        "strona": 342,
+        "rola": "wskazówki i rozwiązania zadań"
+      }
+    ],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 342 (omówienie).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 416 (odpowiedź).",
+      "Znaki wzoru do sprawdzenia, s. 342 (omówienie)."
+    ]
+  },
+  {
+    "id": "z184.3",
+    "zadanie": 184,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "Istnieją dwie koncepcje wykorzystania Księżyca w energetyce. Jedna zakłada pozyskiwanie\n3\nhelu-3 ( He), którego na naszym naturalnym satelicie jest pod dostatkiem, i który w reakcji\n2\nz deuterem wyzwala bardzo dużo energii, a druga dotyczy zamontowania na Księżycu ogniw\nsłonecznych. Japońska firma Shimizu Corporation zaproponowała plany budowy pasa ogniw\nsłonecznych rozciągającego się na długości prawie 11 tys. km wzdłuż równika Srebrnego\nGlobu. Zakładana szerokość pierścienia to od 40 do 400 km. Zdaniem ekspertów z Shimizu\nCorporation taka elektrownia pozwoliłaby wygenerować aż 13 tys. terawatów* energii – dla\nporównania reaktor jądrowy w Suffolk (Wielka Brytania) wytwarza nieco ponad 1 tys.\nmegawatów energii. Japończycy opracowali też system przesyłu energii z Księżyca na Ziemię\nza pomocą lasera lub mikrofal. Wielu naukowców uważa, że plan Japończyków jest skazany\nna porażkę ze względu na gigantyczne koszty całej inwestycji oraz fakt, że ogniwa słoneczne\nbardzo szybko zostałyby zniszczone przez uderzające w Księżyc asteroidy. Japończycy nie\nzrażają się tym jednak i początek budowy elektrowni słonecznej na Księżycu zapowiedzieli\nna 2035 r. Natomiast Rosjanie i Chińczycy, którzy myślą o wykorzystaniu naszego\nnaturalnego satelity jako źródła wspomnianego wcześniej helu-3, chcą rozpocząć swoje misje\nksiężycowe już w 2018 r.\n* tera – przedrostek o symbolu T oznaczający mnożnik 1012.\nNa podstawie: http://odkrywcy.pl/kat,1038065,title,Elektrownia-sloneczna-na\nKsiezycu,wid,16242318,wiadomosc.html [dostęp: 15.10.2014].",
+    "polecenie": "3 2\nZapisz równanie reakcji jąder He z jądrami deuteru H (uwzględniając liczby\n2 1\natomowe oraz masowe), w wyniku której powstają dwa trwałe produkty i różne\nod izotopów przed reakcją. W reakcji tej jest zachowana całkowita liczba protonów\ni całkowita liczba neutronów, a w skład każdego z produktów wchodzi, co najmniej\njeden nukleon.",
+    "warianty": [],
+    "odpowiedź": "3 2 4 1\nHe + H → He + p\n2 1 2 1\n4 4 1 1\n(dozwolone użycie symbolu D dla deuteru, α zamiast He, H zamiast p )\n2 2 1 1",
+    "wskazówki": "3 2\nJądra He zawierają 2 protony i 1 neutron, a jądra H 1 proton i 1 neutron. Sumarycznie są\n2 1\nwięc 3 protony i 2 neutrony, a ich liczby są zachowane i w skład każdego z produktów\nwchodzi co najmniej 1 nukleon, jak napisano w treści zadania. Kombinatorycznie możliwe są\nnastępujące podziały 3 protonów i 2 neutronów między 2 produkty reakcji:\nppp nn\n3 2\nppn ( He) pn ( H )\n2 1\npnn pp\n4\nppnn ( He) p\n2\npppn n\nSpośród powyższych możliwości jedyny zestaw trwałych produktów i różnych od izotopów\n4\nprzed reakcją to: He + p. Tak więc poprawne równanie reakcji wraz z liczbami atomowymi\n2\n3 2 4 1\ni masowymi jest następujące: He + H → He + p .\n2 1 2 1",
+    "rozwiązanie": "",
+    "wymagania_2012": "P I. Wykorzystanie wielkości fizycznych do opisu poznanych zjawisk lub\nWymagania ogólne\nrozwiązania prostych zadań obliczeniowych.\nUczeń:\nP 3.1) posługuje się pojęciami pierwiastek, jądro atomowe, izotop, proton,\nneutron, elektron; podaje skład jądra atomowego na podstawie liczby\nWymagania szczegółowe\nmasowej i atomowej;\nP 3.5) opisuje reakcje jądrowe, stosując zasadę zachowania liczby\nnukleonów i zasadę zachowania ładunku […].",
+    "strony": {
+      "wstęp": [
+        189
+      ],
+      "polecenie": [
+        190
+      ],
+      "odpowiedź": [
+        416
+      ],
+      "wskazówki i rozwiązania zadań": [
+        342,
+        343
+      ],
+      "wymagania_2012": [
+        503
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z184.4",
+    "zadanie": 184,
+    "podzadanie": 4,
+    "typ": "zamknięte",
+    "wstęp": "Istnieją dwie koncepcje wykorzystania Księżyca w energetyce. Jedna zakłada pozyskiwanie\n3\nhelu-3 ( He), którego na naszym naturalnym satelicie jest pod dostatkiem, i który w reakcji\n2\nz deuterem wyzwala bardzo dużo energii, a druga dotyczy zamontowania na Księżycu ogniw\nsłonecznych. Japońska firma Shimizu Corporation zaproponowała plany budowy pasa ogniw\nsłonecznych rozciągającego się na długości prawie 11 tys. km wzdłuż równika Srebrnego\nGlobu. Zakładana szerokość pierścienia to od 40 do 400 km. Zdaniem ekspertów z Shimizu\nCorporation taka elektrownia pozwoliłaby wygenerować aż 13 tys. terawatów* energii – dla\nporównania reaktor jądrowy w Suffolk (Wielka Brytania) wytwarza nieco ponad 1 tys.\nmegawatów energii. Japończycy opracowali też system przesyłu energii z Księżyca na Ziemię\nza pomocą lasera lub mikrofal. Wielu naukowców uważa, że plan Japończyków jest skazany\nna porażkę ze względu na gigantyczne koszty całej inwestycji oraz fakt, że ogniwa słoneczne\nbardzo szybko zostałyby zniszczone przez uderzające w Księżyc asteroidy. Japończycy nie\nzrażają się tym jednak i początek budowy elektrowni słonecznej na Księżycu zapowiedzieli\nna 2035 r. Natomiast Rosjanie i Chińczycy, którzy myślą o wykorzystaniu naszego\nnaturalnego satelity jako źródła wspomnianego wcześniej helu-3, chcą rozpocząć swoje misje\nksiężycowe już w 2018 r.\n* tera – przedrostek o symbolu T oznaczający mnożnik 1012.\nNa podstawie: http://odkrywcy.pl/kat,1038065,title,Elektrownia-sloneczna-na\nKsiezycu,wid,16242318,wiadomosc.html [dostęp: 15.10.2014].",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\n3 2\nŁączna masa spoczynkowa jądra He i jądra deuteru H jest\n2 1",
+    "warianty": [
+      "| Stwierdzenie | | łączna masa spoczynkowa produktów ich reakcji, o czym świadczy fakt, że | Uzasadnienie | |",
+      "| 1. | mniejsza niż | | A | do zainicjowania tej reakcji potrzebna jest dodatkowa energia. |",
+      "| 2. | taka sama jak | | B | liczba nukleonów i całkowity ładunek muszą być zachowane. |",
+      "| 3. | większa niż | | C | w wyniku tej reakcji wyzwalana jest duża ilość energii. |"
+    ],
+    "odpowiedź": "3. C",
+    "wskazówki": "3 2\nJak napisano w tekście w reakcji jąder He z jądrami deuteru H wydzielana jest duża ilość\n2 1\nenergii. Ponieważ zachodzi równoważność masy i energii, więc wydzielenie energii musi\nwiązać się ze zmniejszeniem masy (łączna masa spoczynkowa jąder przed reakcją jest\nwiększa niż łączna masa spoczynkowa produktów reakcji).",
+    "rozwiązanie": "",
+    "wymagania_2012": "P IV. Posługiwanie się informacjami pochodzącymi z analizy\nWymagania ogólne\nprzeczytanych tekstów (w tym popularno-naukowych).\nUczeń:\nWymagania szczegółowe P 3.2) posługuje się pojęciami: energii spoczynkowej, deficytu masy\ni energii wiązania […].",
+    "strony": {
+      "wstęp": [
+        189
+      ],
+      "polecenie": [
+        191
+      ],
+      "odpowiedź": [
+        416
+      ],
+      "wskazówki i rozwiązania zadań": [
+        343
+      ],
+      "wymagania_2012": [
+        503
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z185.1",
+    "zadanie": 185,
+    "podzadanie": 1,
+    "typ": "P-F",
+    "wstęp": "IceCube odnalazł pierwsze neutrina z dalekiego kosmosu.\nPrzenikają nas i Ziemię jak duchy i niełatwo je pochwycić. Jednak gdy je złapiemy, dostarczą\nnam informacji o obiektach dalekiego kosmosu. Do niedawna kosmiczne neutrina udało się\nzarejestrować tylko raz – po wybuchu supernowej 1987A. I choć w detektorach odnaleziono\nzaledwie 24 takie cząstki, pozagalaktyczna astronomia neutronowa opierała się wyłącznie\nna ich pomiarach. Zmieniło się to dzięki działającemu od niedawna antarktycznemu\ndetektorowi IceCube. Spośród zarejestrowanych przezeń niezwykle energetycznych neutrin,\npochodzenia 28 nie da się wytłumaczyć procesami zachodzącymi w bezpośrednim otoczeniu\nZiemi. Wśród nich były też Bern i Ernie – 2 neutrina, których energia przekraczała 1 PeV,\na więc była porównywalna z energią piłeczki pingpongowej poruszającej się w tempie\nkilkudziesięciu centymetrów na sekundę. Badacze nie wiedzą, skąd dokładnie przybyły\nte wysokoenergetyczne cząstki, podejrzewają jednak, że powstały w procesach zachodzących\nw pobliżu supermasywnych czarnych dziur.\nŹródło: Tajemniczy posłańcy, „Wiedza i życie”, 2014 nr 1, s. 14.\nTabela przedrostków fizycznych:\n| Przedrostek | tera | peta | exa | zetta |\n| Skrót | T | P | E | Z |\n| Mnożnik | 1012 | 1015 | 1018 | 1021 |\nNa podstawie: http://www.fizykon.org/jednostki/jednostki przedrostki.htm [dostęp: 05.10.2014].",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      "1. Odkryte przez naukowców neutrina Bern i Ernie mogły pochodzić ze Słońca.",
+      "2. Energia kinetyczna wspomnianej w tekście piłeczki pingpongowej wynosi ok. 1,6·10–4 J.",
+      "3. Zakładając, że masa spoczynkowa neutrin jest bliska zeru, można wywnioskować, że neutrina poruszały się z prędkością bliską prędkości światła."
+    ],
+    "odpowiedź": "1. F\n2. P\n3. P",
+    "wskazówki": "1. Należy przeanalizować ostatnie zdanie tekstu wprowadzającego: Badacze nie wiedzą, skąd\ndokładnie przybyły te wysokoenergetyczne cząstki, podejrzewają jednak, że powstały\nw procesach zachodzących w pobliżu supermasywnych czarnych dziur.\n2. Należy skorzystać z przeliczenia jednostek: 1PeV = 1015·1,6·10-19 J = 1,6·10-4 J.\n3. W sytuacji, gdy mamy do czynienia z cząstką o masie spoczynkowej mo różnej od zera,\nrelatywistyczny wzór opisujący zależność masy m od prędkości v masę to:\n1P\n[znak do sprawdzenia] [znak do sprawdzenia] ,\n}[znak do sprawdzenia]*>\n+>\nzaś relatywistyczny wzór opisujący energię całkowitą cząstki można przedstawić jako:\nE = mc2.\nJak widać, jeżeli masa spoczynkowa cząstki jest bliska zeru, to tylko w sytuacji, gdy porusza\nsię z prędkością bliską prędkości światła, jej energia będzie duża.",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne II. Analiza tekstów popularnonaukowych i ocena ich treści.\nUczeń:\n3.2) oblicza wartość energii kinetycznej;\n12.1) przedstawia jednostki wielkości fizycznych wymienionych\nWymagania szczegółowe w podstawie programowej, opisuje ich związki z jednostkami\npodstawowymi;\n12.8) przedstawia własnymi słowami główne tezy poznanego artykułu\npopularno-naukowego z dziedziny fizyki […].",
+    "strony": {
+      "wstęp": [
+        191
+      ],
+      "polecenie": [
+        191
+      ],
+      "odpowiedź": [
+        416
+      ],
+      "wskazówki i rozwiązania zadań": [
+        343
+      ],
+      "wymagania_2012": [
+        504
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 343 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 343 (omówienie)."
+    ]
+  },
+  {
+    "id": "z185.2",
+    "zadanie": 185,
+    "podzadanie": 2,
+    "typ": "zamknięte",
+    "wstęp": "IceCube odnalazł pierwsze neutrina z dalekiego kosmosu.\nPrzenikają nas i Ziemię jak duchy i niełatwo je pochwycić. Jednak gdy je złapiemy, dostarczą\nnam informacji o obiektach dalekiego kosmosu. Do niedawna kosmiczne neutrina udało się\nzarejestrować tylko raz – po wybuchu supernowej 1987A. I choć w detektorach odnaleziono\nzaledwie 24 takie cząstki, pozagalaktyczna astronomia neutronowa opierała się wyłącznie\nna ich pomiarach. Zmieniło się to dzięki działającemu od niedawna antarktycznemu\ndetektorowi IceCube. Spośród zarejestrowanych przezeń niezwykle energetycznych neutrin,\npochodzenia 28 nie da się wytłumaczyć procesami zachodzącymi w bezpośrednim otoczeniu\nZiemi. Wśród nich były też Bern i Ernie – 2 neutrina, których energia przekraczała 1 PeV,\na więc była porównywalna z energią piłeczki pingpongowej poruszającej się w tempie\nkilkudziesięciu centymetrów na sekundę. Badacze nie wiedzą, skąd dokładnie przybyły\nte wysokoenergetyczne cząstki, podejrzewają jednak, że powstały w procesach zachodzących\nw pobliżu supermasywnych czarnych dziur.\nŹródło: Tajemniczy posłańcy, „Wiedza i życie”, 2014 nr 1, s. 14.\nTabela przedrostków fizycznych:\n| Przedrostek | tera | peta | exa | zetta |\n| Skrót | T | P | E | Z |\n| Mnożnik | 1012 | 1015 | 1018 | 1021 |\nNa podstawie: http://www.fizykon.org/jednostki/jednostki przedrostki.htm [dostęp: 05.10.2014].",
+    "polecenie": "Zaznacz poprawne dokończenie zdania.\nDługość fali de Broglie’a skojarzonej z poruszającą się piłeczką pingpongową o masie m\ni energii kinetycznej E można obliczyć z zależności\nƒ /·b·1 [znak do sprawdzenia]",
+    "warianty": [
+      "A.",
+      "B. √2 · [znak do sprawdzenia] · : · 3",
+      "C. }",
+      "D. }\n√/·1·b ƒ /·b·1·ƒ"
+    ],
+    "odpowiedź": "A",
+    "wskazówki": "Długość fali de Brogile’a można wyznaczyć korzystając z zależności:\nƒ\n(1) š [znak do sprawdzenia] ›\nWzór opisujący energię kinetyczną poruszającej się cząstki o masie m i pędzie p:\n›>\n(2) : [znak do sprawdzenia]\n/1\nƒ\nPo przekształceniu (2) i podstawieniu do (1) otrzymujemy š [znak do sprawdzenia]\n√/b1.",
+    "rozwiązanie": "",
+    "wymagania_2012": "IV. Budowa prostych modeli fizycznych i matematycznych do opisu\nWymagania ogólne\nzjawisk.\nUczeń:\nWymagania szczegółowe\n11.5) określa długość fali de Broglie’a poruszających się cząstek.",
+    "strony": {
+      "wstęp": [
+        191
+      ],
+      "polecenie": [
+        191
+      ],
+      "odpowiedź": [
+        416
+      ],
+      "wskazówki i rozwiązania zadań": [
+        343
+      ],
+      "wymagania_2012": [
+        504
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": [
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 191 (treść).",
+      "Ułamek lub zapis wielowierszowy do sprawdzenia, s. 343 (omówienie).",
+      "Znaki wzoru do sprawdzenia, s. 191 (treść).",
+      "Znaki wzoru do sprawdzenia, s. 343 (omówienie)."
+    ]
+  },
+  {
+    "id": "z185.3",
+    "zadanie": 185,
+    "podzadanie": 3,
+    "typ": "otwarte",
+    "wstęp": "IceCube odnalazł pierwsze neutrina z dalekiego kosmosu.\nPrzenikają nas i Ziemię jak duchy i niełatwo je pochwycić. Jednak gdy je złapiemy, dostarczą\nnam informacji o obiektach dalekiego kosmosu. Do niedawna kosmiczne neutrina udało się\nzarejestrować tylko raz – po wybuchu supernowej 1987A. I choć w detektorach odnaleziono\nzaledwie 24 takie cząstki, pozagalaktyczna astronomia neutronowa opierała się wyłącznie\nna ich pomiarach. Zmieniło się to dzięki działającemu od niedawna antarktycznemu\ndetektorowi IceCube. Spośród zarejestrowanych przezeń niezwykle energetycznych neutrin,\npochodzenia 28 nie da się wytłumaczyć procesami zachodzącymi w bezpośrednim otoczeniu\nZiemi. Wśród nich były też Bern i Ernie – 2 neutrina, których energia przekraczała 1 PeV,\na więc była porównywalna z energią piłeczki pingpongowej poruszającej się w tempie\nkilkudziesięciu centymetrów na sekundę. Badacze nie wiedzą, skąd dokładnie przybyły\nte wysokoenergetyczne cząstki, podejrzewają jednak, że powstały w procesach zachodzących\nw pobliżu supermasywnych czarnych dziur.\nŹródło: Tajemniczy posłańcy, „Wiedza i życie”, 2014 nr 1, s. 14.\nTabela przedrostków fizycznych:\n| Przedrostek | tera | peta | exa | zetta |\n| Skrót | T | P | E | Z |\n| Mnożnik | 1012 | 1015 | 1018 | 1021 |\nNa podstawie: http://www.fizykon.org/jednostki/jednostki przedrostki.htm [dostęp: 05.10.2014].",
+    "polecenie": "Znajdź w przedstawionym tekście błąd i zapisz poniżej poprawne zdanie.",
+    "warianty": [],
+    "odpowiedź": "Użyto słowa neutronowa zamiast neutrinowa. Poprawne zdanie: I choć w detektorach\nodnaleziono zaledwie 24 takie cząstki, pozagalaktyczna astronomia neutrinowa opierała się\nwyłącznie na ich pomiarach.",
+    "wskazówki": "W tekście mowa jest o neutrinach a nie neutronach. W zdaniu: I choć w detektorach\nodnaleziono zaledwie 24 takie cząstki, pozagalaktyczna astronomia neutronowa opierała się\nwyłącznie na ich pomiarach. Zmieniło się to dzięki działającemu od niedawna\nantarktycznemu detektorowi IceCube, pojawia się astronomia neutronowa zamiast astronomia\nneutrinowa.",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne II. Analiza tekstów popularnonaukowych i ocena ich treści.\nUczeń:\nWymagania szczegółowe 12.8) przedstawia własnymi słowami główne tezy poznanego artykułu\npopularno-naukowego z dziedziny fizyki […].",
+    "strony": {
+      "wstęp": [
+        191
+      ],
+      "polecenie": [
+        192
+      ],
+      "odpowiedź": [
+        416
+      ],
+      "wskazówki i rozwiązania zadań": [
+        343
+      ],
+      "wymagania_2012": [
+        504
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  },
+  {
+    "id": "z185.4",
+    "zadanie": 185,
+    "podzadanie": 4,
+    "typ": "zamknięte",
+    "wstęp": "IceCube odnalazł pierwsze neutrina z dalekiego kosmosu.\nPrzenikają nas i Ziemię jak duchy i niełatwo je pochwycić. Jednak gdy je złapiemy, dostarczą\nnam informacji o obiektach dalekiego kosmosu. Do niedawna kosmiczne neutrina udało się\nzarejestrować tylko raz – po wybuchu supernowej 1987A. I choć w detektorach odnaleziono\nzaledwie 24 takie cząstki, pozagalaktyczna astronomia neutronowa opierała się wyłącznie\nna ich pomiarach. Zmieniło się to dzięki działającemu od niedawna antarktycznemu\ndetektorowi IceCube. Spośród zarejestrowanych przezeń niezwykle energetycznych neutrin,\npochodzenia 28 nie da się wytłumaczyć procesami zachodzącymi w bezpośrednim otoczeniu\nZiemi. Wśród nich były też Bern i Ernie – 2 neutrina, których energia przekraczała 1 PeV,\na więc była porównywalna z energią piłeczki pingpongowej poruszającej się w tempie\nkilkudziesięciu centymetrów na sekundę. Badacze nie wiedzą, skąd dokładnie przybyły\nte wysokoenergetyczne cząstki, podejrzewają jednak, że powstały w procesach zachodzących\nw pobliżu supermasywnych czarnych dziur.\nŹródło: Tajemniczy posłańcy, „Wiedza i życie”, 2014 nr 1, s. 14.\nTabela przedrostków fizycznych:\n| Przedrostek | tera | peta | exa | zetta |\n| Skrót | T | P | E | Z |\n| Mnożnik | 1012 | 1015 | 1018 | 1021 |\nNa podstawie: http://www.fizykon.org/jednostki/jednostki przedrostki.htm [dostęp: 05.10.2014].",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie.\nZdecydowana większość neutrin z materią",
+    "warianty": [
+      "| Stwierdzenie | | | Uzasadnienie | |",
+      "| | 1. nie oddziałuje wcale, | ponieważ | A | są pochłaniane w górnych warstwach atmosfery. |",
+      "| | 2. oddziałuje słabo, | | B | docierają do powierzchni Ziemi i pochłaniane są przez litosferę. |",
+      "| | 3. oddziałuje silnie, | | C | przenikają bez przeszkód atmosferę i litosferę. |"
+    ],
+    "odpowiedź": "2. C",
+    "wskazówki": "Neutrina to cząstki bardzo słabo oddziaływujące z materią, stąd bez przeszkód przenikają\nprzez atmosferę i docierają do Ziemi. W tekście mówi o tym zdanie: Przenikają nas i Ziemię\njak duchy i niełatwo je pochwycić.",
+    "rozwiązanie": "",
+    "wymagania_2012": "Wymagania ogólne II. Analiza tekstów popularnonaukowych i ocena ich treści.\nUczeń:\n11.1) opisuje założenia kwantowego modelu światła;\nWymagania szczegółowe\n12.8) przedstawia własnymi słowami główne tezy poznanego artykułu\npopularno-naukowego z dziedziny fizyki […].",
+    "strony": {
+      "wstęp": [
+        191
+      ],
+      "polecenie": [
+        192
+      ],
+      "odpowiedź": [
+        416
+      ],
+      "wskazówki i rozwiązania zadań": [
+        343
+      ],
+      "wymagania_2012": [
+        504
+      ]
+    },
+    "rysunki": [],
+    "uwagi_ekstrakcji": []
+  }
+]

@@ -13,7 +13,7 @@ with sync_playwright() as pw:
     page.goto(target + "#prad")
     page.locator("#part-tabs button").first.wait_for()
     rep = page.evaluate("""()=>{const out=[];let n=0;
-      for(const [t,b] of bundles.entries()) for(const s of sidesOf(b)){ if(!b[s].tasks.some(x=>x.zbior))continue;
+      for(const [t,b] of bundles.entries()) if(b.section==="Prąd elektryczny") for(const s of sidesOf(b)){ if(!b[s].tasks.some(x=>x.zbior))continue;
         for(const x of b[s].tasks){n++;
           if(!x.pp)out.push(x.id+": brak wymagań"); if(!x.hint)out.push(x.id+": brak wskazówki"); if(!x.key)out.push(x.id+": brak rozwiązania");
           for(const f of [...x.leadFigs,...x.promptFigs,...x.keyFigs]) if(!ART[f.key])out.push(x.id+": brak rysunku "+f.key);

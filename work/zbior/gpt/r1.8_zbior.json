@@ -1,0 +1,816 @@
+[
+  {
+    "id": "z186.1",
+    "decyzja": "pominąć",
+    "dzial": "grawitacja",
+    "temat": "Odległości astronomiczne i paralaksa",
+    "wymagania": "",
+    "typ": "otwarte",
+    "wstep": "Aby wyznaczyć odległość do ciała niebieskiego, możemy posłużyć się metodą paralaksy. Odległość ta wyznaczona jest tym dokładniej, im dokładniej zmierzony zostanie kąt paralaksy. Jego miara zależy m.in. od bazy obserwacji – jest to odległość między punktami z których prowadzimy obserwacje.",
+    "polecenie": "Uzupełnij zdania. Do wyznaczania odległości bliskich ciał niebieskich, np. planet Układu Słonecznego, stosujemy metodę paralaksy […] . Aby wyznaczyć odległość do bliskich gwiazd naszej galaktyki, stosujemy metodę paralaksy […] , w której maksymalną bazą obserwacji jest […] Ziemi.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "geocentrycznej; heliocentrycznej; średnica orbity Ziemi.",
+    "odpowiedz": "geocentrycznej, heliocentrycznej, średnica orbity",
+    "rozwiazanie": "Ponieważ odległości do ciał niebieskich Układu Słonecznego są stosunkowe małe do wyznaczenia kąta paralaksy wystarczy mniejsza baza obserwacji, a więc możemy dokonać pomiaru z 2 punktów Ziemi – czyli posłużyć się metodą paralaksy geocentrycznej. Nawet bliskie gwiazdy znajdują się bardzo daleko od Ziemi, dlatego należy posłużyć się metodą paralaksy heliocentrycznej, w której bazą obserwacji jest średnica orbity Ziemi.",
+    "wskazowka": "",
+    "rysunki": [],
+    "poprawki": [],
+    "uwagi": "Metoda paralaksy geocentrycznej i heliocentrycznej nie jest wymieniona w PP 2024, a wstęp nie podaje definicji obu metod."
+  },
+  {
+    "id": "z187.1",
+    "decyzja": "włączyć",
+    "dzial": "metody",
+    "temat": "W02",
+    "wymagania": "I.7, II.13, IV.1, X.6",
+    "typ": "P-F",
+    "wstep": "Fobos, większy z dwóch księżyców Marsa, od dawna przyciąga uwagę naukowców. Jego pochodzenie do dziś pozostaje jednak zagadką. Od powierzchni Czerwonej Planety dzieli Fobosa zaledwie 6000 km. Odległość ta jest ponad 60 razy mniejsza od dystansu między Księżycem a Ziemią. Widok z powierzchni Fobosa musi być szczególnie spektakularny: tarcza Marsa zajmuje aż jedną czwartą nieboskłonu. Księżyc porusza się tak szybko, że obserwator na Marsie widziałby jego wschód po zachodniej stronie horyzontu, a już po 4 godzinach mógłby podziwiać zachód po stronie wschodniej. Fobos jest nieregularną bryłą o rozmiarach 27 × 22 × 18 km i małej gęstości (1,9 g/cm^{3}). Mała masa powoduje, że grawitacja na powierzchni jest kilka tysięcy razy słabsza niż na Ziemi. W rezultacie prędkość ucieczki z Fobosa wynosi ok. 11 m/s. Manewry lądowania i startu z powierzchni tego księżyca są więc stosunkowo łatwe do przeprowadzenia. Niska grawitacja satelity i bliskość Marsa powodują, że Fobos jest niezwykle atrakcyjnym celem dla zautomatyzowanych misji kosmicznych. Powierzchnia Fobosa należy do najciemniejszych w Układzie Słonecznym, co jest spowodowane obecnością m.in. chondrytów węglistych. Pobranie próbki gruntu będzie wtedy możliwe za pomocą instrumentu CHOMIK zbudowanego w Centrum Badań Kosmicznych PAN w Warszawie. Pod względem składu chemicznego Fobos przypomina słabo poznane obiekty z obrzeży Układu Słonecznego, tworzące za orbitą Neptuna pas Kuipera. Fobos może więc być pierwotnym obiektem przechwyconym przez Marsa. Kształt orbity księżyca i symulacje komputerowe wskazują jednak, że wychwyt i ukołowienie orbity wymagałyby udziału trzeciego ciała niebieskiego. Warunek ten czyni hipotezę o przechwyceniu znacznie mniej prawdopodobną. Według konkurencyjnej hipotezy Fobos uformował się w pobliżu Marsa z materii kosmicznej. Innym źródłem tej materii mógł być sam Mars, a dokładniej odłamki wyrzucone z Czerwonej Planety podczas zderzenia z jakimś dużym obiektem. W obu przypadkach Fobos należałby do drugiej generacji ciał Układu Słonecznego. Pomiary przeprowadzone przez instrument CHOMIK oraz analiza pobranej za jego pomocą próbki pozwolą ustalić, jakiego typu związki zachodzą między Fobosem a Marsem, pomogą także rozwikłać zagadkę pochodzenia księżyca. Na podstawie http://press.cbk.waw.pl/11/CBK111109/CBK111109d%20-%20CHOMIK%20-%20Fobos%20-%20zagadkowy%20ksi%C4%99%C5%BCyc%20Marsa.pdf;\nhttp://press.cbk.waw.pl/11/CBK111109/CBK111109e%20-%20CHOMIK%20-%20Przebieg%20misji%20Fobos-Grunt.pdf [dostęp: 03.10.2014].",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Z powierzchni Fobosa można obserwować całkowite zaćmienie Słońca przez Marsa."
+      ],
+      [
+        "2",
+        "Zbyt duża siła nacisku podczas pobierania próbek gruntu z powierzchni Fobosa mogłaby spowodować oderwanie się sondy od tego księżyca."
+      ],
+      [
+        "3",
+        "Obserwowany z powierzchni Ziemi Fobos jest dobrze widoczny dlatego, że bardzo silnie odbija promieniowanie słoneczne."
+      ]
+    ],
+    "poprawna": [
+      "P",
+      "P",
+      "F"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. P\n2. P\n3. F",
+    "rozwiazanie": "1. Z tekstu wynika, że Fobos krąży na tyle blisko Marsa, że jest on w stanie zasłonić tarczę Słońca.\n2. Z tekstu można odczytać, że siła grawitacji na powierzchni Fobosa jest kilka tysięcy razy słabsza niż na Ziemi.\n3. W tekście zawarta jest informacja, że powierzchnia Fobosa należy do najciemniejszych w Układzie Słonecznym, a poza tym jest to mały obiekt znajdujący się daleko od Ziemi.",
+    "wskazowka": "Wyszukaj w tekście informacje o rozmiarze tarczy Marsa, grawitacji i jasności powierzchni Fobosa.",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: s. 193–194: usunięto oderwany znak p; odtworzono 1,9 g/cm^{3}, 11 m/s oraz połączono adresy URL."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z187.2",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M3",
+    "wymagania": "I.7, II.1, II.8",
+    "typ": "zamknięte",
+    "wstep": "Fobos, większy z dwóch księżyców Marsa, od dawna przyciąga uwagę naukowców. Jego pochodzenie do dziś pozostaje jednak zagadką. Od powierzchni Czerwonej Planety dzieli Fobosa zaledwie 6000 km. Odległość ta jest ponad 60 razy mniejsza od dystansu między Księżycem a Ziemią. Widok z powierzchni Fobosa musi być szczególnie spektakularny: tarcza Marsa zajmuje aż jedną czwartą nieboskłonu. Księżyc porusza się tak szybko, że obserwator na Marsie widziałby jego wschód po zachodniej stronie horyzontu, a już po 4 godzinach mógłby podziwiać zachód po stronie wschodniej. Fobos jest nieregularną bryłą o rozmiarach 27 × 22 × 18 km i małej gęstości (1,9 g/cm^{3}). Mała masa powoduje, że grawitacja na powierzchni jest kilka tysięcy razy słabsza niż na Ziemi. W rezultacie prędkość ucieczki z Fobosa wynosi ok. 11 m/s. Manewry lądowania i startu z powierzchni tego księżyca są więc stosunkowo łatwe do przeprowadzenia. Niska grawitacja satelity i bliskość Marsa powodują, że Fobos jest niezwykle atrakcyjnym celem dla zautomatyzowanych misji kosmicznych. Powierzchnia Fobosa należy do najciemniejszych w Układzie Słonecznym, co jest spowodowane obecnością m.in. chondrytów węglistych. Pobranie próbki gruntu będzie wtedy możliwe za pomocą instrumentu CHOMIK zbudowanego w Centrum Badań Kosmicznych PAN w Warszawie. Pod względem składu chemicznego Fobos przypomina słabo poznane obiekty z obrzeży Układu Słonecznego, tworzące za orbitą Neptuna pas Kuipera. Fobos może więc być pierwotnym obiektem przechwyconym przez Marsa. Kształt orbity księżyca i symulacje komputerowe wskazują jednak, że wychwyt i ukołowienie orbity wymagałyby udziału trzeciego ciała niebieskiego. Warunek ten czyni hipotezę o przechwyceniu znacznie mniej prawdopodobną. Według konkurencyjnej hipotezy Fobos uformował się w pobliżu Marsa z materii kosmicznej. Innym źródłem tej materii mógł być sam Mars, a dokładniej odłamki wyrzucone z Czerwonej Planety podczas zderzenia z jakimś dużym obiektem. W obu przypadkach Fobos należałby do drugiej generacji ciał Układu Słonecznego. Pomiary przeprowadzone przez instrument CHOMIK oraz analiza pobranej za jego pomocą próbki pozwolą ustalić, jakiego typu związki zachodzą między Fobosem a Marsem, pomogą także rozwikłać zagadkę pochodzenia księżyca. Na podstawie http://press.cbk.waw.pl/11/CBK111109/CBK111109d%20-%20CHOMIK%20-%20Fobos%20-%20zagadkowy%20ksi%C4%99%C5%BCyc%20Marsa.pdf;\nhttp://press.cbk.waw.pl/11/CBK111109/CBK111109e%20-%20CHOMIK%20-%20Przebieg%20misji%20Fobos-Grunt.pdf [dostęp: 03.10.2014].",
+    "polecenie": "Okres obrotu Marsa wokół własnej osi wynosi ok. 24 godzin 37 minut. Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie. Fobos krąży wokół Marsa w kierunku […] ponieważ […]",
+    "warianty": [
+      [
+        "1",
+        "zgodnym z kierunkiem obrotu Marsa,"
+      ],
+      [
+        "2",
+        "przeciwnym do kierunku obrotu Marsa,"
+      ],
+      [
+        "A",
+        "wschodzi na zachodzie, a zachodzi na wschodzie."
+      ],
+      [
+        "B",
+        "czas między wschodem a zachodem wynosi ok. 4 godziny."
+      ],
+      [
+        "C",
+        "wschodzi na wschodzie, a zachodzi na zachodzie."
+      ]
+    ],
+    "poprawna": [
+      "1",
+      "A"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. A",
+    "rozwiazanie": "W tekście można znaleźć informację, że obserwator na Marsie widziałby jego wschód po zachodniej stronie horyzontu, a już po 4 godzinach mógłby podziwiać zachód po stronie wschodniej. Oznacza to, że Fobos krąży wokół Marsa w kierunku zgodnym z kierunkiem obrotu Marsa.",
+    "wskazowka": "Porównaj ruch obrotowy Marsa z pozornym ruchem Fobosa w układzie związanym z powierzchnią planety.",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: s. 193–194: usunięto oderwany znak p; odtworzono 1,9 g/cm^{3}, 11 m/s oraz połączono adresy URL.",
+      "warianty: odtworzono dwie grupy odpowiedzi z tabeli; łącznik „ponieważ” zachowano w poleceniu."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z187.3",
+    "decyzja": "włączyć",
+    "dzial": "grawitacja",
+    "temat": "G1",
+    "wymagania": "IV.4, II.8, II.9",
+    "typ": "otwarte",
+    "wstep": "Fobos, większy z dwóch księżyców Marsa, od dawna przyciąga uwagę naukowców. Jego pochodzenie do dziś pozostaje jednak zagadką. Od powierzchni Czerwonej Planety dzieli Fobosa zaledwie 6000 km. Odległość ta jest ponad 60 razy mniejsza od dystansu między Księżycem a Ziemią. Widok z powierzchni Fobosa musi być szczególnie spektakularny: tarcza Marsa zajmuje aż jedną czwartą nieboskłonu. Księżyc porusza się tak szybko, że obserwator na Marsie widziałby jego wschód po zachodniej stronie horyzontu, a już po 4 godzinach mógłby podziwiać zachód po stronie wschodniej. Fobos jest nieregularną bryłą o rozmiarach 27 × 22 × 18 km i małej gęstości (1,9 g/cm^{3}). Mała masa powoduje, że grawitacja na powierzchni jest kilka tysięcy razy słabsza niż na Ziemi. W rezultacie prędkość ucieczki z Fobosa wynosi ok. 11 m/s. Manewry lądowania i startu z powierzchni tego księżyca są więc stosunkowo łatwe do przeprowadzenia. Niska grawitacja satelity i bliskość Marsa powodują, że Fobos jest niezwykle atrakcyjnym celem dla zautomatyzowanych misji kosmicznych. Powierzchnia Fobosa należy do najciemniejszych w Układzie Słonecznym, co jest spowodowane obecnością m.in. chondrytów węglistych. Pobranie próbki gruntu będzie wtedy możliwe za pomocą instrumentu CHOMIK zbudowanego w Centrum Badań Kosmicznych PAN w Warszawie. Pod względem składu chemicznego Fobos przypomina słabo poznane obiekty z obrzeży Układu Słonecznego, tworzące za orbitą Neptuna pas Kuipera. Fobos może więc być pierwotnym obiektem przechwyconym przez Marsa. Kształt orbity księżyca i symulacje komputerowe wskazują jednak, że wychwyt i ukołowienie orbity wymagałyby udziału trzeciego ciała niebieskiego. Warunek ten czyni hipotezę o przechwyceniu znacznie mniej prawdopodobną. Według konkurencyjnej hipotezy Fobos uformował się w pobliżu Marsa z materii kosmicznej. Innym źródłem tej materii mógł być sam Mars, a dokładniej odłamki wyrzucone z Czerwonej Planety podczas zderzenia z jakimś dużym obiektem. W obu przypadkach Fobos należałby do drugiej generacji ciał Układu Słonecznego. Pomiary przeprowadzone przez instrument CHOMIK oraz analiza pobranej za jego pomocą próbki pozwolą ustalić, jakiego typu związki zachodzą między Fobosem a Marsem, pomogą także rozwikłać zagadkę pochodzenia księżyca. Na podstawie http://press.cbk.waw.pl/11/CBK111109/CBK111109d%20-%20CHOMIK%20-%20Fobos%20-%20zagadkowy%20ksi%C4%99%C5%BCyc%20Marsa.pdf;\nhttp://press.cbk.waw.pl/11/CBK111109/CBK111109e%20-%20CHOMIK%20-%20Przebieg%20misji%20Fobos-Grunt.pdf [dostęp: 03.10.2014].",
+    "polecenie": "W tabeli zestawiono promienie orbit oraz czasu obiegu księżyców Fobos i Deimos wokół Marsa.\n| Księżyc | Promień orbity | Czas obiegu |\n| Fobos | 9400 km | 7 h 39 min |\n| Deimos | 23500 km | 30 h 17 min |\nŹródło: Tablice matematyczne, fizyczne, chemiczne, astronomiczne, Bielsko-Biała 2001, s. 392. Ustal i uzasadnij, który z tych księżyców porusza się z większą prędkością liniową wokół Marsa.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Wskazanie Fobosa i uzasadnienie na podstawie v = √(GM/r) albo porównania 2πr/T.",
+    "odpowiedz": "Wartość prędkości liniowej księżyców można obliczyć ze wzoru na prędkość satelity na orbicie kołowej: v = √((G·M)/r).\nZe wzoru tego wynika, że im większy jest promień orbity, tym mniejsza jest wartość prędkości satelity. Zatem prędkość liniowa Deimosa ma mniejszą wartość niż prędkość liniowa Fobosa.",
+    "rozwiazanie": "Wartość prędkości liniowej księżyców można obliczyć ze wzoru na prędkość satelity na orbicie kołowej: v = √((G·M)/r).\nZe wzoru tego wynika, że im większy jest promień orbity, tym mniejsza jest wartość prędkości satelity. Zatem prędkość liniowa Deimosa ma mniejszą wartość niż prędkość liniowa Fobosa.",
+    "wskazowka": "Porównaj promienie orbit, korzystając z zależności prędkości orbitalnej od promienia.",
+    "rysunki": [
+      "z187_3.png",
+      "z187_3_2.png"
+    ],
+    "poprawki": [
+      "wstep: s. 193–194: usunięto oderwany znak p; odtworzono 1,9 g/cm^{3}, 11 m/s oraz połączono adresy URL.",
+      "odpowiedz: s. 195/416: odtworzono wzór na prędkość orbitalną.",
+      "rozwiazanie: s. 195/416: odtworzono wzór na prędkość orbitalną."
+    ],
+    "uwagi": "Nazwy PNG według ekstrakcji; odpowiednie ilustracje są w PDF, osobnych plików PNG nie załączono."
+  },
+  {
+    "id": "z187.4",
+    "decyzja": "włączyć",
+    "dzial": "grawitacja",
+    "temat": "G1",
+    "wymagania": "IV.1, IV.4, II.8, II.9",
+    "typ": "otwarte",
+    "wstep": "Fobos, większy z dwóch księżyców Marsa, od dawna przyciąga uwagę naukowców. Jego pochodzenie do dziś pozostaje jednak zagadką. Od powierzchni Czerwonej Planety dzieli Fobosa zaledwie 6000 km. Odległość ta jest ponad 60 razy mniejsza od dystansu między Księżycem a Ziemią. Widok z powierzchni Fobosa musi być szczególnie spektakularny: tarcza Marsa zajmuje aż jedną czwartą nieboskłonu. Księżyc porusza się tak szybko, że obserwator na Marsie widziałby jego wschód po zachodniej stronie horyzontu, a już po 4 godzinach mógłby podziwiać zachód po stronie wschodniej. Fobos jest nieregularną bryłą o rozmiarach 27 × 22 × 18 km i małej gęstości (1,9 g/cm^{3}). Mała masa powoduje, że grawitacja na powierzchni jest kilka tysięcy razy słabsza niż na Ziemi. W rezultacie prędkość ucieczki z Fobosa wynosi ok. 11 m/s. Manewry lądowania i startu z powierzchni tego księżyca są więc stosunkowo łatwe do przeprowadzenia. Niska grawitacja satelity i bliskość Marsa powodują, że Fobos jest niezwykle atrakcyjnym celem dla zautomatyzowanych misji kosmicznych. Powierzchnia Fobosa należy do najciemniejszych w Układzie Słonecznym, co jest spowodowane obecnością m.in. chondrytów węglistych. Pobranie próbki gruntu będzie wtedy możliwe za pomocą instrumentu CHOMIK zbudowanego w Centrum Badań Kosmicznych PAN w Warszawie. Pod względem składu chemicznego Fobos przypomina słabo poznane obiekty z obrzeży Układu Słonecznego, tworzące za orbitą Neptuna pas Kuipera. Fobos może więc być pierwotnym obiektem przechwyconym przez Marsa. Kształt orbity księżyca i symulacje komputerowe wskazują jednak, że wychwyt i ukołowienie orbity wymagałyby udziału trzeciego ciała niebieskiego. Warunek ten czyni hipotezę o przechwyceniu znacznie mniej prawdopodobną. Według konkurencyjnej hipotezy Fobos uformował się w pobliżu Marsa z materii kosmicznej. Innym źródłem tej materii mógł być sam Mars, a dokładniej odłamki wyrzucone z Czerwonej Planety podczas zderzenia z jakimś dużym obiektem. W obu przypadkach Fobos należałby do drugiej generacji ciał Układu Słonecznego. Pomiary przeprowadzone przez instrument CHOMIK oraz analiza pobranej za jego pomocą próbki pozwolą ustalić, jakiego typu związki zachodzą między Fobosem a Marsem, pomogą także rozwikłać zagadkę pochodzenia księżyca. Na podstawie http://press.cbk.waw.pl/11/CBK111109/CBK111109d%20-%20CHOMIK%20-%20Fobos%20-%20zagadkowy%20ksi%C4%99%C5%BCyc%20Marsa.pdf;\nhttp://press.cbk.waw.pl/11/CBK111109/CBK111109e%20-%20CHOMIK%20-%20Przebieg%20misji%20Fobos-Grunt.pdf [dostęp: 03.10.2014].",
+    "polecenie": "Fobos okrąża Marsa w czasie 7 godz. 39 min. Promień Marsa wynosi 3400 km. Na podstawie powyższych oraz zawartych w tekście informacji oblicz masę Marsa.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "M",
+        "wartosc": 6.48e+23,
+        "jednostka": "kg",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "Obliczona masa Marsa wynosi M = 6,48·10^{23} kg.",
+    "rozwiazanie": "Należy zauważyć, że siłą dośrodkową powodującą ruch Fobosa wokół Marsa jest siła grawitacji. W wyniku przyrównania wzorów na te siły otrzyma się:\nF_{g} = F_{d}\nG·(M·m_{F})/r² = (m_{F}·v²)/r\nNależy wstawić wzoru na wartość prędkości liniowej w ruchu po okręgu v = (2·π·r)/T do otrzymanego wcześniej równania:\nG·M/r = (4·π²·r²)/T².\nPo przekształceniu powyższego wyrażenia otrzyma się wzór, z którego będzie można obliczyć masę Marsa:\nM = (4·π²·r^{3})/(G·T²) [m^{3}/((N·m²/kg²)·s²) = (m·kg²)/((kg·m/s²)·s²) = kg].\nPo podstawieniu danych do wzoru na masę:\nM = (4·π²·(9,4·10^{6})^{3})/(6,67·10^{−11}·(27540)²) kg = 6,48·10^{23} kg.",
+    "wskazowka": "Przyrównaj siłę grawitacji do siły dośrodkowej i wyraź prędkość przez promień orbity i okres.",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: s. 193–194: usunięto oderwany znak p; odtworzono 1,9 g/cm^{3}, 11 m/s oraz połączono adresy URL.",
+      "odpowiedz: s. 416: przywrócono wykładnik 23.",
+      "rozwiazanie: s. 343–344: odtworzono równania sił, v, M, analizę jednostek i podstawienie; zachowano oryginalną literówkę „wzoru”."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z188.1",
+    "decyzja": "włączyć",
+    "dzial": "mechanika",
+    "temat": "M3",
+    "wymagania": "I.3, I.7, II.1, II.8",
+    "typ": "otwarte",
+    "wstep": "",
+    "polecenie": "Monika ustawiła aparat fotograficzny w taki sposób, żeby w jego obiektywie znalazły się okolice Gwiazdy Polarnej. Po otwarciu migawki aparat pozostawał przez pewien czas nieruchomo. Na rysunku przedstawiono ślady, który pozostawiły niektóre gwiazdy na kliszy fotograficznej.\nA. Wyjaśnij, dlaczego uzyskano ślady gwiazd w postaci części okręgów.\nB. Korzystając z rysunku, oszacuj czas otwarcia migawki aparatu Moniki.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "A: obrót Ziemi wokół osi przebiegającej w pobliżu Gwiazdy Polarnej; B: łuk około 1/4 okręgu, około 6 godzin.",
+    "odpowiedz": "A. Ziemia krąży wokół Słońca, a jednocześnie obraca się wokół własnej osi. Gwiazda Polarna znajduje się w pobliżu punktu, przez który przechodzi oś obrotu Ziemi. Stąd gwiazdy zakreślają współśrodkowe okręgi wokół tego punktu.\nB. Gwiazdy zakreśliły około 1/4 długości okręgu – czas otwarcia migawki aparatu to ok. 1/4 doby, czyli t = 6 h.",
+    "rozwiazanie": "A. Ziemia krąży wokół Słońca, a jednocześnie obraca się wokół własnej osi. Gwiazda Polarna znajduje się w pobliżu punktu, przez który przechodzi oś obrotu Ziemi. Stąd gwiazdy zakreślają współśrodkowe okręgi wokół tego punktu.\nB. Gwiazdy zakreśliły około 1/4 długości okręgu – czas otwarcia migawki aparatu to ok. 1/4 doby, czyli t = 6 h.",
+    "wskazowka": "Powiąż kąt zakreślony przez ślad gwiazdy z okresem obrotu Ziemi.",
+    "rysunki": [
+      "z188_1.png"
+    ],
+    "poprawki": [],
+    "uwagi": "Wymaga rysunku z188_1.png (obecny na s. 195 PDF). Nazwy PNG według ekstrakcji; odpowiednie ilustracje są w PDF, osobnych plików PNG nie załączono."
+  },
+  {
+    "id": "z189.1",
+    "decyzja": "włączyć",
+    "dzial": "grawitacja",
+    "temat": "G1",
+    "wymagania": "I.5, II.12, IV.1, IV.9",
+    "typ": "zamknięte",
+    "wstep": "",
+    "polecenie": "Zaznacz poprawne dokończenie zdania. Człowiek stoi na biegunie ziemskim. Wpływ sił grawitacji działających na człowieka, pochodzących od Słońca i Księżyca jest najmniejszy, gdy Księżyc znajduje się w",
+    "warianty": [
+      [
+        "A",
+        "pierwszej kwadrze."
+      ],
+      [
+        "B",
+        "drugiej kwadrze."
+      ],
+      [
+        "C",
+        "nowiu."
+      ],
+      [
+        "D",
+        "pełni."
+      ]
+    ],
+    "poprawna": [
+      "D"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "D",
+    "rozwiazanie": "W zasadzie można rozważyć jedynie 2 położenia, w których Księżyc znajduje się w pełni lub w nowiu. Możemy tu posłużyć się pomocniczymi rysunkami. Na człowieka stojącego na Ziemi zawsze działają siły grawitacji Księżyca i Słońca. Gdy Księżyc znajduje się w nowiu, obie te siły są skierowane w prawo (patrz rysunek). Siły te mają takie same kierunki i zwroty, zatem ich suma w tym położeniu Księżyca, ma największą wartość i ich wypadkowa, działająca na człowieka jest największa. Gdy Księżyc znajduje się w pełni, czyli po przeciwnej stronie (patrz rysunek), to siły grawitacji pochodzące od Księżyca i Słońca mają przeciwne zwroty, czyli ich wypadkowa będzie różnicą i będzie najmniejsza. Zatem w tym położeniu Księżyca wpływ obu sił będzie najmniejszy.",
+    "wskazowka": "Porównaj zwroty sił przyciągania przez Słońce i Księżyc w kolejnych fazach.",
+    "rysunki": [
+      "z189_1.png",
+      "z189_1_2.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: s. 345: przywrócono końcowe „najmniejszy”, usunięto wtrącony podpis rysunku „ku Słońcu”."
+    ],
+    "uwagi": "Rozwiązanie CKE idealizuje położenia ciał jako współliniowe; fazy Księżyca nie są osobnym wymaganiem PP 2024, potraktowano je jako element budowy Układu Słonecznego. Nazwy PNG według ekstrakcji; odpowiednie ilustracje są w PDF, osobnych plików PNG nie załączono."
+  },
+  {
+    "id": "z190.1",
+    "decyzja": "włączyć",
+    "dzial": "grawitacja",
+    "temat": "Odległości astronomiczne i paralaksa",
+    "wymagania": "I.7, I.19, IV.9",
+    "typ": "zamknięte",
+    "wstep": "Do pomiaru odległości bliskich gwiazd od Ziemi można wykorzystać fakt, że w odstępie pół roku Ziemia przemieszcza się o odległość średnicy swojej orbity wokół Słońca (czyli ok. 300 mln km) w stosunku do miejsca startowego. W 1838 r. stwierdzono, że paralaksa heliocentryczna (kąt, pod jakim z danego obiektu widać byłoby promień orbity ziemskiej) najbliższej gwiazdy (oprócz Słońca) jest kątem mniejszym niż sekunda łuku (1″ = (1/3600)°). Gwiazdy okazały się znacznie bardziej odległe niż wcześniej przypuszczano. Odległość, dla której paralaksa heliocentryczna położenia Ziemi widzianej prostopadle do płaszczyzny jej orbity wynosi 1″, to tzw. parsek oznaczany symbolem pc. Wynosi on ponad 200 000 j.a., czyli ok. 3·10^{16} m albo 3,26 roku świetlnego. Z powierzchni Ziemi zmierzone zostały paralaksy do 0,01 s łuku, czyli odległości gwiazd do 100 pc. Satelita Hipparcos (High Precision Parallax Collecting Satellite), dzięki temu że pomiary prowadzone były spoza ziemskiej atmosfery, mógł mierzyć paralaksy do 0,001 s łuku, czyli odległości do 1 kpc.\nNa podstawie: http://www.deltami.edu.pl/temat/astronomia/2011/02/02/Jak_mierzymy_odleglosci_kosmiczne [dostęp: 25.02.2015].",
+    "polecenie": "Zaznacz poprawne dokończenie zdania. Jeżeli paralaksa heliocentryczna pewnej bliskiej gwiazdy (znajdującej się w kierunku prostopadłym do płaszczyzny orbity Ziemi wokół Słońca) wynosi δ, to w odstępie pół roku różnica kątowa między obserwowanymi z Ziemi położeniami tej gwiazdy na tle odległych gwiazd wynosi",
+    "warianty": [
+      [
+        "A",
+        "δ/2."
+      ],
+      [
+        "B",
+        "δ."
+      ],
+      [
+        "C",
+        "2δ."
+      ],
+      [
+        "D",
+        "4δ."
+      ]
+    ],
+    "poprawna": [
+      "C"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "C",
+    "rozwiazanie": "W ciągu pół roku Ziemia przemieszcza się o odległość średnicy swojej orbity wokół Słońca w stosunku do miejsca startowego. Różnica kątowa między obserwowanymi z Ziemi w odstępie pół roku położeniami gwiazdy, o której mowa w treści zadania na tle odległych gwiazd jest więc równa kątowi, pod jakim z danej gwiazdy widać byłoby średnicę orbity ziemskiej. Paralaksa heliocentryczna δ to kąt, pod jakim z danego obiektu widać byłoby promień orbity ziemskiej. Średnica jest 2 razy większa od promienia, więc z tego obiektu średnicę orbity ziemskiej widać byłoby pod kątem 2δ i tyle też wynosi różnica kątowa między obserwowanymi z Ziemi w odstępie pół roku położeniami gwiazdy, o której mowa w treści zadania na tle odległych gwiazd. Pokazano to na uproszczonym rysunku.",
+    "wskazowka": "Porównaj kąt odpowiadający promieniowi orbity Ziemi z kątem odpowiadającym jej średnicy.",
+    "rysunki": [
+      "z190_1.png"
+    ],
+    "poprawki": [
+      "wstep: s. 195–196: odtworzono 1″ = (1/3600)°, 3·10^{16} m, usunięto rozbite znaki.",
+      "warianty A: s. 196, rozbity ułamek δ/2 zamiast δ2."
+    ],
+    "uwagi": "Paralaksa nie jest wymaganiem wprost, ale definicja i dane znajdują się w tekście. Nazwy PNG według ekstrakcji; odpowiednie ilustracje są w PDF, osobnych plików PNG nie załączono."
+  },
+  {
+    "id": "z190.2",
+    "decyzja": "włączyć",
+    "dzial": "grawitacja",
+    "temat": "Odległości astronomiczne i paralaksa",
+    "wymagania": "I.7, IV.9, X.6",
+    "typ": "P-F",
+    "wstep": "Do pomiaru odległości bliskich gwiazd od Ziemi można wykorzystać fakt, że w odstępie pół roku Ziemia przemieszcza się o odległość średnicy swojej orbity wokół Słońca (czyli ok. 300 mln km) w stosunku do miejsca startowego. W 1838 r. stwierdzono, że paralaksa heliocentryczna (kąt, pod jakim z danego obiektu widać byłoby promień orbity ziemskiej) najbliższej gwiazdy (oprócz Słońca) jest kątem mniejszym niż sekunda łuku (1″ = (1/3600)°). Gwiazdy okazały się znacznie bardziej odległe niż wcześniej przypuszczano. Odległość, dla której paralaksa heliocentryczna położenia Ziemi widzianej prostopadle do płaszczyzny jej orbity wynosi 1″, to tzw. parsek oznaczany symbolem pc. Wynosi on ponad 200 000 j.a., czyli ok. 3·10^{16} m albo 3,26 roku świetlnego. Z powierzchni Ziemi zmierzone zostały paralaksy do 0,01 s łuku, czyli odległości gwiazd do 100 pc. Satelita Hipparcos (High Precision Parallax Collecting Satellite), dzięki temu że pomiary prowadzone były spoza ziemskiej atmosfery, mógł mierzyć paralaksy do 0,001 s łuku, czyli odległości do 1 kpc.\nNa podstawie: http://www.deltami.edu.pl/temat/astronomia/2011/02/02/Jak_mierzymy_odleglosci_kosmiczne [dostęp: 25.02.2015].",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Spoza ziemskiej atmosfery można mierzyć mniejsze paralaksy niż z powierzchni Ziemi, ponieważ atmosfera może nieznacznie zaburzać kierunek rozchodzenia się promieni świetlnych."
+      ],
+      [
+        "2",
+        "Z przeprowadzonego w 1838 r. pomiaru, o którym mowa w tekście, wynikało, że najbliższa gwiazda (oprócz Słońca) znajduje się w odległości większej niż 3 lata świetlne od Ziemi."
+      ],
+      [
+        "3",
+        "Najdokładniej można wyznaczyć odległość wybranej bliskiej gwiazdy, mierząc różnicę kątową między jej położeniami na tle odległych gwiazd w odstępie roku."
+      ]
+    ],
+    "poprawna": [
+      "P",
+      "P",
+      "F"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. P\n2. P\n3. F",
+    "rozwiazanie": "1. Prędkość rozchodzenia się światła w ziemskiej atmosferze jest nieco inna (mniejsza) niż poza nią, więc zgodnie z prawem załamania promienie świetlne mogą po wejściu do atmosfery w niewielkim stopniu zmieniać kierunek. Poza atmosferą kierunek biegu promieni nie jest tak zaburzony, więc można tam mierzyć mniejsze paralaksy.\n2. W tekście do zadania napisano: w 1838 r. stwierdzono, że paralaksa heliocentryczna najbliższej gwiazdy (oprócz Słońca) jest kątem mniejszym niż sekunda łuku 1’’. Podano również, co to jest parsek, oraz że wynosi on 3,26 roku świetlnego. Skoro zmierzona paralaksa heliocentryczna była mniejsza niż sekunda łuku, to wynikało stąd, że odległość musiała być większa niż 3,26 roku świetlnego, a więc tym bardziej większa niż 3 lata świetlne.\n3. O ile w odstępie pół roku Ziemia przemieszcza się o odległość średnicy orbity Ziemi wokół Słońca (czyli ok. 300 mln km) w stosunku do miejsca startowego, to w odstępie roku wraca do położenia startowego względem Słońca. Pomiar różnicy kątowej między położeniami danego obiektu na tle odległych gwiazd w odstępie roku nie ma zatem sensu.",
+    "wskazowka": "Zestaw każde zdanie z informacjami o kącie paralaksy i zmianie położenia Ziemi.",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: s. 195–196: odtworzono 1″ = (1/3600)°, 3·10^{16} m, usunięto rozbite znaki."
+    ],
+    "uwagi": "Paralaksa zdefiniowana we wstępie; ocena pierwszego zdania wykorzystuje prawo załamania."
+  },
+  {
+    "id": "z190.3",
+    "decyzja": "włączyć",
+    "dzial": "grawitacja",
+    "temat": "Odległości astronomiczne i paralaksa",
+    "wymagania": "I.3, I.7, I.19, IV.9",
+    "typ": "otwarte",
+    "wstep": "Do pomiaru odległości bliskich gwiazd od Ziemi można wykorzystać fakt, że w odstępie pół roku Ziemia przemieszcza się o odległość średnicy swojej orbity wokół Słońca (czyli ok. 300 mln km) w stosunku do miejsca startowego. W 1838 r. stwierdzono, że paralaksa heliocentryczna (kąt, pod jakim z danego obiektu widać byłoby promień orbity ziemskiej) najbliższej gwiazdy (oprócz Słońca) jest kątem mniejszym niż sekunda łuku (1″ = (1/3600)°). Gwiazdy okazały się znacznie bardziej odległe niż wcześniej przypuszczano. Odległość, dla której paralaksa heliocentryczna położenia Ziemi widzianej prostopadle do płaszczyzny jej orbity wynosi 1″, to tzw. parsek oznaczany symbolem pc. Wynosi on ponad 200 000 j.a., czyli ok. 3·10^{16} m albo 3,26 roku świetlnego. Z powierzchni Ziemi zmierzone zostały paralaksy do 0,01 s łuku, czyli odległości gwiazd do 100 pc. Satelita Hipparcos (High Precision Parallax Collecting Satellite), dzięki temu że pomiary prowadzone były spoza ziemskiej atmosfery, mógł mierzyć paralaksy do 0,001 s łuku, czyli odległości do 1 kpc.\nNa podstawie: http://www.deltami.edu.pl/temat/astronomia/2011/02/02/Jak_mierzymy_odleglosci_kosmiczne [dostęp: 25.02.2015].",
+    "polecenie": "Na podstawie informacji w tekście wykaż, że 1 pc ≈ 3·10^{16} m.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Wykorzystanie promienia orbity Ziemi, przeliczenie 1″ na stopnie i wyznaczenie 1 pc ≈ 3·10^{16} m.",
+    "odpowiedz": "r = (360°/α)·(l/(2π)) ≈ 3·10^{16} m,\ngdzie l = 150 000 000 km (promień orbity ziemskiej), α = 1″ = (1/3600)° (kąt, pod jakim z kierunku prostopadłego do płaszczyzny orbity Ziemi wokół Słońca z odległości 1 pc widać byłoby promień orbity ziemskiej), r = 1 pc.",
+    "rozwiazanie": "Rozważmy przedstawiony na poniższym rysunku okrąg o promieniu r. Jego środek znajduje się w punkcie O. Na okręgu wybieramy punkty A i B takie, że kąt α między odcinkami AO oraz BO jest bardzo mały. Można wtedy przyjąć, że długość odcinka AB jest równa oznaczonej na rysunku symbolem l długości łuku między tymi punktami.\nW tej sytuacji stosunek długości łuku AB do długości całego okręgu jest równy stosunkowi kąta α do pełnego kąta, co można zapisać następująco: l/(2πr) = α/360°.\nW tekście do zadania napisano, że 1 pc to odległość, dla której paralaksa heliocentryczna położenia Ziemi widzianej prostopadle do płaszczyzny jej orbity wynosi 1″, a więc pod kątem 1″ z kierunku prostopadłego do płaszczyzny orbity Ziemi wokół Słońca z odległości 1 pc widać byłoby promień orbity ziemskiej.\nPrzyjmując zatem, że l = 150 000 000 km (promień orbity ziemskiej równy połowie podanej w tekście do zadania średnicy tej orbity), α = 1″ = (1/3600)°, można obliczyć równą 1 pc odległość: r = (360°/α)·(l/(2π))\nr = (360°/α)·(l/(2π)) ≈ (360°/((1/3600)°))·(150 000 000/(2·3,14)) ≈ 3,1·10^{13} km ≈ 3·10^{16} m.",
+    "wskazowka": "Zastosuj proporcję długości krótkiego łuku okręgu do jego obwodu.",
+    "rysunki": [
+      "z190_3.png"
+    ],
+    "poprawki": [
+      "wstep: s. 195–196: odtworzono 1″ = (1/3600)°, 3·10^{16} m, usunięto rozbite znaki.",
+      "polecenie: s. 196: przywrócono wykładnik 16.",
+      "odpowiedz: s. 417: odtworzono ułamki, sekundę łuku i wykładnik 16.",
+      "rozwiazanie: s. 346: odtworzono proporcję łuku, ułamki, wykładniki i znaki kąta."
+    ],
+    "uwagi": "Wynik podany w poleceniu; zadanie wymaga wykazania zależności, nie samej wartości. Paralaksa zdefiniowana we wstępie. Nazwy PNG według ekstrakcji; odpowiednie ilustracje są w PDF, osobnych plików PNG nie załączono."
+  },
+  {
+    "id": "z191.1",
+    "decyzja": "włączyć",
+    "dzial": "grawitacja",
+    "temat": "Odległości astronomiczne i paralaksa",
+    "wymagania": "I.3, I.7, I.19, IV.9",
+    "typ": "otwarte",
+    "wstep": "Podczas trzech kolejnych pełni Księżyca od lipca 2014 r. obserwowano na niebie efektowne zjawisko, które nazywamy Superksiężycem. Księżyc wydawał się wtedy wyjątkowo duży, ponieważ zbliżył się do Ziemi na najmniejszą odległość ok. 356 tys. km.\nPerygeum, średnica kątowa* tarczy 0,56°\nApogeum, średnica kątowa* tarczy 0,49°\n* średnica kątowa obiektu – kąt pomiędzy skrajnymi promieniami światła tworzącymi obraz tego obiektu, dobiegającymi do punktu, w którym znajduje się obserwator.\nŹródło: http://www.nasa.gov/centers/langley/images/content/528691main_Super_Moon.jpg [dostęp: 02.11.2014].",
+    "polecenie": "Oblicz odległość Księżyca od Ziemi, gdy jest on w apogeum.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "r",
+        "wartosc": 407000,
+        "jednostka": "km",
+        "tolerancja": 0.02
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "407 tys. km",
+    "rozwiazanie": "Średnica kątowa obiektu (kąt widzenia), to kąt pomiędzy skrajnymi promieniami światła tworzącymi obraz obiektu. Gdy obiekt znajduje się dalej od obserwatora, to jego średnica kątowa jest mniejsza (patrz rysunek).\nŚrednicę kątową możemy wyrazić wzorem α = D/r (rad), gdzie D jest średnicą obiektu, a r jest odległością obiektu od obserwatora. Kąt wyrażony w stopniach przelicza się na radiany według wzoru: α(rad) = (α(°)/180°)·π(rad).\nStosunek średnic kątowych obiektu jest równy stosunkowi odległości obiektu od obserwatora\nα_{1}/α_{2} = (D/r_{1})/(D/r_{2}) = r_{2}/r_{1}, skąd można obliczyć odległość: r_{2} = r_{1}·(α_{1}/α_{2}) = 356000 km·(0,56/0,49) ≈ 407000 km.",
+    "wskazowka": "Przyjmij, że średnica Księżyca jest stała, i porównaj jego średnice kątowe w obu położeniach.",
+    "rysunki": [
+      "z191_1.png",
+      "z191_1_2.png"
+    ],
+    "poprawki": [
+      "wstep: s. 196: przywrócono podpisy Perygeum i Apogeum oraz rozdzielono wartości średnic kątowych.",
+      "rozwiazanie: s. 346–347: odtworzono α = D/r, przeliczenie na radiany, indeksy i ułamki."
+    ],
+    "uwagi": "Na s. 197 CKE błędnie oznaczyła zadanie jako 194.1; zachowano ID ekstrakcji 191.1. Wzór na średnicę kątową stosuje przybliżenie małych kątów. Nazwy PNG według ekstrakcji; odpowiednie ilustracje są w PDF, osobnych plików PNG nie załączono."
+  },
+  {
+    "id": "z191.2",
+    "decyzja": "włączyć",
+    "dzial": "grawitacja",
+    "temat": "Fazy i zaćmienia Księżyca",
+    "wymagania": "I.6, I.7, IV.9",
+    "typ": "otwarte",
+    "wstep": "Podczas trzech kolejnych pełni Księżyca od lipca 2014 r. obserwowano na niebie efektowne zjawisko, które nazywamy Superksiężycem. Księżyc wydawał się wtedy wyjątkowo duży, ponieważ zbliżył się do Ziemi na najmniejszą odległość ok. 356 tys. km.\nPerygeum, średnica kątowa* tarczy 0,56°\nApogeum, średnica kątowa* tarczy 0,49°\n* średnica kątowa obiektu – kąt pomiędzy skrajnymi promieniami światła tworzącymi obraz tego obiektu, dobiegającymi do punktu, w którym znajduje się obserwator.\nŹródło: http://www.nasa.gov/centers/langley/images/content/528691main_Super_Moon.jpg [dostęp: 02.11.2014].",
+    "polecenie": "Zaznacz na rysunku położenie Księżyca w opisanej sytuacji i uzupełnij zdanie pod rysunkiem. Podczas zjawiska Superksiężyca może dojść do całkowitego zaćmienia […] , jeżeli […] .",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Zaznaczenie Księżyca po przeciwnej stronie Ziemi niż Słońce; zaćmienie Księżyca, jeśli trzy ciała znajdują się na jednej linii.",
+    "odpowiedz": "Księżyca; Słońce, Ziemia i Księżyc będą znajdować się na jednej linii",
+    "rozwiazanie": "W opisanej sytuacji Księżyc znajduje się najbliżej Ziemi i jest w pełni (patrz rysunek). W tej sytuacji może dojść do całkowitego zaćmienia Księżyca, jeżeli Słońce, Ziemia i Księżyc będą znajdować się na jednej linii. Księżyc znajdzie się wtedy w cieniu Ziemi i jego powierzchnia nie będzie oświetlona.",
+    "wskazowka": "Rozważ wzajemne położenie Słońca, Ziemi i Księżyca podczas pełni.",
+    "rysunki": [
+      "z191_1.png",
+      "z191_2_2.png",
+      "z191_2_3.png",
+      "z191_2_4.png",
+      "z191_2_5.png",
+      "z191_2_6.png"
+    ],
+    "poprawki": [
+      "wstep: s. 196: przywrócono podpisy Perygeum i Apogeum oraz rozdzielono wartości średnic kątowych.",
+      "polecenie: s. 197/417/347: usunięto podpisy osadzone w rysunku, zachowano odwołania do plików rysunków.",
+      "odpowiedz: s. 197/417/347: usunięto podpisy osadzone w rysunku, zachowano odwołania do plików rysunków.",
+      "rozwiazanie: s. 197/417/347: usunięto podpisy osadzone w rysunku, zachowano odwołania do plików rysunków."
+    ],
+    "uwagi": "Fazy i zaćmienia nie są wymaganiem wprost w PP 2024; zadanie oparte na geometrii oświetlenia i informacji o pełni, zakwalifikowane warunkowo. Rysunek obecny w PDF. Nazwy PNG według ekstrakcji; odpowiednie ilustracje są w PDF, osobnych plików PNG nie załączono."
+  },
+  {
+    "id": "z191.3",
+    "decyzja": "pominąć",
+    "dzial": "grawitacja",
+    "temat": "Ruch obrotowy i orbitalny Księżyca",
+    "wymagania": "II.8, IV.9",
+    "typ": "zamknięte",
+    "wstep": "Podczas trzech kolejnych pełni Księżyca od lipca 2014 r. obserwowano na niebie efektowne zjawisko, które nazywamy Superksiężycem. Księżyc wydawał się wtedy wyjątkowo duży, ponieważ zbliżył się do Ziemi na najmniejszą odległość ok. 356 tys. km.\nPerygeum, średnica kątowa* tarczy 0,56°\nApogeum, średnica kątowa* tarczy 0,49°\n* średnica kątowa obiektu – kąt pomiędzy skrajnymi promieniami światła tworzącymi obraz tego obiektu, dobiegającymi do punktu, w którym znajduje się obserwator.\nŹródło: http://www.nasa.gov/centers/langley/images/content/528691main_Super_Moon.jpg [dostęp: 02.11.2014].",
+    "polecenie": "Zaznacz poprawne dokończenie zdania oraz jego uzasadnienie. Podczas kolejnych zjawisk Superksiężyca widoczny jest […] ponieważ […]",
+    "warianty": [
+      [
+        "1",
+        "zawsze ten sam fragment powierzchni Księżyca,"
+      ],
+      [
+        "2",
+        "fragment powierzchni Księżyca zależny od fazy w jakiej Księżyc się znajduje,"
+      ],
+      [
+        "A",
+        "Księżyc nie obraca się wokół własnej osi."
+      ],
+      [
+        "B",
+        "okres obrotu Księżyca wokół własnej osi jest taki sam jak jego okres obiegu wokół Ziemi."
+      ],
+      [
+        "C",
+        "oś obrotu Księżyca leży w płaszczyźnie jego orbity wokół Ziemi."
+      ]
+    ],
+    "poprawna": [
+      "1",
+      "B"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. B",
+    "rozwiazanie": "Zjawisko Superksiężyca występuje, gdy Księżyc jest w pełni. Księżyc jest zwrócony do Ziemi zawsze tą samą stroną, ponieważ okres obrotu Księżyca wokół własnej osi jest taki sam, jak jego okres obiegu wokół Ziemi (27,32 doby).",
+    "wskazowka": "",
+    "rysunki": [
+      "z191_1.png"
+    ],
+    "poprawki": [
+      "wstep: s. 196: przywrócono podpisy Perygeum i Apogeum oraz rozdzielono wartości średnic kątowych.",
+      "warianty: odtworzono dwie grupy odpowiedzi z tabeli; łącznik „ponieważ” zachowano w poleceniu."
+    ],
+    "uwagi": "Zadanie wymaga wcześniejszej znajomości synchronicznego obrotu Księżyca, niepodanego we wstępie i niewymienionego wprost w PP 2024. Nazwy PNG według ekstrakcji; odpowiednie ilustracje są w PDF, osobnych plików PNG nie załączono."
+  },
+  {
+    "id": "z192.1",
+    "decyzja": "włączyć",
+    "dzial": "grawitacja",
+    "temat": "G1",
+    "wymagania": "IV.1, IV.4, IV.5, II.8, II.9",
+    "typ": "otwarte",
+    "wstep": "W przypadku kolonizacji Marsa na coraz większych jego obszarach pojawiłaby się potrzeba rozwoju łączności na tej planecie. Jedną z możliwości byłoby zastosowanie do tego celu satelitów pozostających w spoczynku względem powierzchni Marsa (analogicznych do satelitów geostacjonarnych). W poniższej tabeli podano informacje o masie, promieniu i okresie obrotu Marsa wokół własnej osi.\n| Masa | 6,4·10^{23} kg |\n| Promień | 3400 km |\n| Okres obrotu wokół własnej osi | 24 h 37 min |",
+    "polecenie": "Wykaż, wykonując obliczenia, że promień orbity, na której krążący satelita mógłby pozostawać w spoczynku względem powierzchni Marsa wynosi ok. 20 400 km.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Wyprowadzenie r³ = GMT²/(4π²), podstawienie okresu i masy oraz wykazanie zgodności z 20 400 km.",
+    "odpowiedz": "r^{3} = (G·M·T²)/(4π²),\nGdzie: r = 20 400 km = 2,04·10^{7} m – promień orbity satelity, który mógłby pozostawać w spoczynku względem powierzchni Marsa, G = 6,67·10^{−11} (N·m²)/kg² – stała grawitacji, M = 6,4·10^{23} kg – masa Marsa, T = 24 h 37 min ≈ 8,86·10^{4} s – okres obiegu wokół Marsa satelity pozostającego w spoczynku względem powierzchni Marsa równy okresowi obrotu Marsa wokół własnej osi.\nr^{3} ≈ 8,5·10^{21} m^{3}\n(G·M·T²)/(4π²) ≈ 8,5·10^{21} m^{3}",
+    "rozwiazanie": "Wartość siły przyciągania grawitacyjnego między Marsem o masie M = 6,4·10^{23} kg a satelitą o masie m krążącym wokół niego po orbicie o promieniu r wynosi:\nF_{g} = G·(M·m)/r², gdzie G = 6,67·10^{−11} (N·m²)/kg² jest stałą grawitacji.\nSiła przyciągania grawitacyjnego między Marsem i jego satelitą pełni rolę siły dośrodkowej (jej wartość oznaczmy przez F_{d}) w ruchu satelity po orbicie o promieniu r.\nF_{g} = F_{d} = (m·v²)/r = (m·(2πr/T)²)/r = (4π²r·m)/T²,\ngdzie v – wartość prędkości liniowej satelity w ruchu po orbicie wokół Marsa,\nT = 24 h 37 min ≈ 8,86·10^{4} s – okres obiegu wokół Marsa satelity pozostającego w spoczynku względem powierzchni Marsa równy okresowi obrotu Marsa wokół własnej osi.\nPorównując wyrażenia na wartość siły grawitacji i wartość siły dośrodkowej:\nG·(M·m)/r² = (4π²r·m)/T²,\notrzymuje się następującą zależność:\nr^{3} = (G·M·T²)/(4π²) [(N·m²)/kg²·kg·s² = (kg·(m/s²)·m²)/kg·s² = (kg·m^{3})/(kg·s²)·s² = m^{3}]\nPodstawiając dane liczbowe można sprawdzić, że lewa i prawa strona powyższej równości są sobie równe.\nr^{3} = (20 400 km)^{3} = (2,04·10^{7} m)^{3} ≈ 8,5·10^{21} m^{3}\n(G·M·T²)/(4π²) = (6,67·10^{−11}·6,4·10^{23}·(8,86·10^{4})²)/(4·3,14²) ≈ 85·10^{20} = 8,5·10^{21} m^{3}",
+    "wskazowka": "Przyjmij, że okres orbitalny satelity jest równy okresowi obrotu Marsa, i przyrównaj siły.",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: s. 197: wykładnik 23 w tabeli.",
+      "odpowiedz: s. 417–418: odtworzono wzór, potęgi, jednostkę G i końcowe porównanie.",
+      "rozwiazanie: s. 347–348: odtworzono równania sił, potęgi, ułamki, sprawdzenie jednostek i podstawienie."
+    ],
+    "uwagi": "Wynik podany w poleceniu; ocenie podlega wykazanie zależności."
+  },
+  {
+    "id": "z193.1",
+    "decyzja": "włączyć",
+    "dzial": "grawitacja",
+    "temat": "G2",
+    "wymagania": "IV.5, IV.9",
+    "typ": "zamknięte",
+    "wstep": "W dniu 12 listopada 2014 r. po raz pierwszy w historii lotów kosmicznych doszło do lądowania sondy na komecie. Po 10 latach lotu sonda Rosetta zbliżyła się do komety i weszła na orbitę wokół niej, a lądownik wysłany z sondy osiadł na powierzchni jądra komety 67P/Churyumov–Gerasimenko. Kometa krąży wokół Słońca po wydłużonej eliptycznej orbicie, której półosie mają długości ok. 3,46 j.a. i 2,66 j.a.\nNa podstawie: http://pl.wikipedia.org/wiki/67P/Czuriumow-Gierasimienko [dostęp: 03.12.2014]. Kształt komety jest bardzo nieregularny (patrz zdjęcie). Maksymalna „średnica” to ok. 4 km. Masa komety wynosi 10 mld t.\nŹródło: http://rosetta.jpl.nasa.gov/gallery/images/comet-67p/churyumov-gerasimenko [dostęp: 13.11.2014].",
+    "polecenie": "Zaznacz poprawne stwierdzenie oraz właściwe dokończenie zdania. Okres obiegu komety wokół Słońca najprościej można obliczyć, stosując […] i wynosi on około […]",
+    "warianty": [
+      [
+        "1",
+        "I prawo Keplera"
+      ],
+      [
+        "2",
+        "II prawo Keplera"
+      ],
+      [
+        "3",
+        "III prawo Keplera"
+      ],
+      [
+        "A",
+        "2,3 lat."
+      ],
+      [
+        "B",
+        "6,4 lat."
+      ],
+      [
+        "C",
+        "12,0 lat."
+      ]
+    ],
+    "poprawna": [
+      "3",
+      "B"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "3. B",
+    "rozwiazanie": "Kometa obiega Słońce, dlatego należy zastosować III prawo Keplera dla komety, i np. dla Ziemi, której okres obiegu wynosi 1 rok, a średnia odległość od Słońca jest równa 1 j.a.\nDo wzoru T²/r^{3} = T_{Z}²/r_{Z}^{3} podstawiamy długość wielkiej półosi elipsy będącej orbitą komety:\nT²/(3,46 j.a.)^{3} = (1 rok)²/(1 j.a.)^{3}, skąd otrzymujemy T ≈ 6,4 lat.",
+    "wskazowka": "Porównaj okres i wielką półoś orbity komety z odpowiednimi wielkościami dla Ziemi.",
+    "rysunki": [
+      "z193_1.png"
+    ],
+    "poprawki": [
+      "warianty: odtworzono dwie grupy odpowiedzi z tabeli; łącznik „i wynosi on około” zachowano w poleceniu.",
+      "rozwiazanie: s. 348: odtworzono III prawo Keplera, indeksy i podstawienie."
+    ],
+    "uwagi": "Nazwy PNG według ekstrakcji; odpowiednie ilustracje są w PDF, osobnych plików PNG nie załączono."
+  },
+  {
+    "id": "z193.2",
+    "decyzja": "włączyć",
+    "dzial": "grawitacja",
+    "temat": "G2",
+    "wymagania": "I.6, I.19, IV.3",
+    "typ": "otwarte",
+    "wstep": "W dniu 12 listopada 2014 r. po raz pierwszy w historii lotów kosmicznych doszło do lądowania sondy na komecie. Po 10 latach lotu sonda Rosetta zbliżyła się do komety i weszła na orbitę wokół niej, a lądownik wysłany z sondy osiadł na powierzchni jądra komety 67P/Churyumov–Gerasimenko. Kometa krąży wokół Słońca po wydłużonej eliptycznej orbicie, której półosie mają długości ok. 3,46 j.a. i 2,66 j.a.\nNa podstawie: http://pl.wikipedia.org/wiki/67P/Czuriumow-Gierasimienko [dostęp: 03.12.2014]. Kształt komety jest bardzo nieregularny (patrz zdjęcie). Maksymalna „średnica” to ok. 4 km. Masa komety wynosi 10 mld t.\nŹródło: http://rosetta.jpl.nasa.gov/gallery/images/comet-67p/churyumov-gerasimenko [dostęp: 13.11.2014].",
+    "polecenie": "Dla każdego punktu elipsy suma jego odległości od dwóch ognisk jest równa 2·a. Mimośród elipsy określony jest jako e = c/a gdzie: a – wielka półoś elipsy, c – odległość ogniska od środka elipsy. Mimośród elipsy może przyjmować wartości 0 < e < 1. Im większy mimośród, tym bardziej wydłużona elipsa.\nOblicz mimośród orbity komety, zaznacz na rysunku położenie Słońca i zapisz, czy stwierdzenie, że kometa krąży po „wydłużonej eliptycznej orbicie” jest uzasadnione.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Obliczenie c ≈ 2,21 j.a. i e ≈ 0,64; zaznaczenie Słońca w jednym z ognisk; uzasadnienie wydłużenia elipsy.",
+    "odpowiedz": "e = 0,64 Stwierdzenie, że elipsa jest wydłużona jest uzasadnione. Położenie Słońca można także zaznaczyć w drugim ognisku elipsy.",
+    "rozwiazanie": "Korzystając z rysunku, należy zauważyć, że odcinki o długościach a, b, c tworzą trójkąt prostokątny.\nKorzystając z twierdzenia Pitagorasa a² = b² + c², należy obliczyć odległość c.\nc = √(a² − b²) = √(3,46² − 2,66²) ≈ 2,21 j.a. i zaznaczyć położenie Słońca.\nKorzystając ze wzoru e = c/a, należy obliczyć mimośród e = (2,21 j.a.)/(3,46 j.a.) ≈ 0,64\nStwierdzenie: kometa krąży po wydłużonej eliptycznej orbicie, jest uzasadnione, ponieważ wartość mimośrodu orbity komety jest duża.",
+    "wskazowka": "Wykorzystaj trójkąt prostokątny utworzony przez półosie elipsy i odległość ogniska od środka.",
+    "rysunki": [
+      "z193_1.png",
+      "z193_2_2.png",
+      "z193_2_3.png",
+      "z193_2_4.png"
+    ],
+    "poprawki": [
+      "polecenie: s. 198: odtworzono e = c/a.",
+      "rozwiazanie: s. 348–349: odtworzono twierdzenie Pitagorasa, pierwiastki, ułamki i wzór na e."
+    ],
+    "uwagi": "Mimośród podany w poleceniu, obliczenie wymaga geometrii; położenie Słońca w ognisku nie jest literalnym wymaganiem IV.3, ale stanowi element modelu orbity eliptycznej. Nazwy PNG według ekstrakcji; odpowiednie ilustracje są w PDF, osobnych plików PNG nie załączono."
+  },
+  {
+    "id": "z193.3",
+    "decyzja": "włączyć",
+    "dzial": "grawitacja",
+    "temat": "G1",
+    "wymagania": "IV.1, IV.4, I.19",
+    "typ": "P-F",
+    "wstep": "W dniu 12 listopada 2014 r. po raz pierwszy w historii lotów kosmicznych doszło do lądowania sondy na komecie. Po 10 latach lotu sonda Rosetta zbliżyła się do komety i weszła na orbitę wokół niej, a lądownik wysłany z sondy osiadł na powierzchni jądra komety 67P/Churyumov–Gerasimenko. Kometa krąży wokół Słońca po wydłużonej eliptycznej orbicie, której półosie mają długości ok. 3,46 j.a. i 2,66 j.a.\nNa podstawie: http://pl.wikipedia.org/wiki/67P/Czuriumow-Gierasimienko [dostęp: 03.12.2014]. Kształt komety jest bardzo nieregularny (patrz zdjęcie). Maksymalna „średnica” to ok. 4 km. Masa komety wynosi 10 mld t.\nŹródło: http://rosetta.jpl.nasa.gov/gallery/images/comet-67p/churyumov-gerasimenko [dostęp: 13.11.2014].",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Sonda krąży po orbicie wokół komety z prędkością większą od pierwszej prędkości kosmicznej dla komety."
+      ],
+      [
+        "2",
+        "Sonda o innej masie poruszałaby się na tej orbicie z inną prędkością."
+      ],
+      [
+        "3",
+        "Nieregularny kształt komety ma wpływ na to, że prędkość orbitalna sondy ulega niewielkim zmianom."
+      ]
+    ],
+    "poprawna": [
+      "F",
+      "F",
+      "P"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. F\n2. F\n3. P",
+    "rozwiazanie": "1. Pierwsza prędkość kosmiczna, to prędkość satelity krążącego tuż przy powierzchni obieganego ciała niebieskiego. Jeżeli sonda krąży wokół komety na pewnej wysokości nad jej powierzchnią, to jej prędkość jest mniejsza od pierwszej prędkości kosmicznej dla komety, co wynika ze wzoru v = √((G·M)/(R+h)) < v_{I} = √((G·M)/R).\n2. Prędkość orbitalna v = √((G·M)/r) nie zależy od masy sondy, lecz od masy okrążanego ciała niebieskiego.\n3. Wzór v = √((G·M)/r) dotyczy ściśle sytuacji, gdy satelita krąży wokół obiektu o symetrii sferycznej. Warunek ten nie jest dokładnie spełniony dla komety, której kształt przedstawiono na zdjęciach.",
+    "wskazowka": "Sprawdź, od czego zależy prędkość na orbicie kołowej i jakie założenie dotyczy kształtu centralnego ciała.",
+    "rysunki": [
+      "z193_1.png",
+      "z193_3_2.png",
+      "z193_3_3.png",
+      "z193_3_4.png",
+      "z193_3_5.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: s. 349: odtworzono cztery pierwiastki i indeks I."
+    ],
+    "uwagi": "CKE zakłada orbitę kołową i przybliżenie sferyczne; bez tego pierwsze zdanie nie jest ogólnie prawdziwe dla wszystkich orbit eliptycznych. Nazwy PNG według ekstrakcji; odpowiednie ilustracje są w PDF, osobnych plików PNG nie załączono."
+  },
+  {
+    "id": "z193.4",
+    "decyzja": "włączyć",
+    "dzial": "grawitacja",
+    "temat": "G1",
+    "wymagania": "I.3, I.19, IV.2",
+    "typ": "otwarte",
+    "wstep": "W dniu 12 listopada 2014 r. po raz pierwszy w historii lotów kosmicznych doszło do lądowania sondy na komecie. Po 10 latach lotu sonda Rosetta zbliżyła się do komety i weszła na orbitę wokół niej, a lądownik wysłany z sondy osiadł na powierzchni jądra komety 67P/Churyumov–Gerasimenko. Kometa krąży wokół Słońca po wydłużonej eliptycznej orbicie, której półosie mają długości ok. 3,46 j.a. i 2,66 j.a.\nNa podstawie: http://pl.wikipedia.org/wiki/67P/Czuriumow-Gierasimienko [dostęp: 03.12.2014]. Kształt komety jest bardzo nieregularny (patrz zdjęcie). Maksymalna „średnica” to ok. 4 km. Masa komety wynosi 10 mld t.\nŹródło: http://rosetta.jpl.nasa.gov/gallery/images/comet-67p/churyumov-gerasimenko [dostęp: 13.11.2014].",
+    "polecenie": "Oszacuj rząd wielkości przyspieszenia grawitacyjnego na powierzchni komety. Zapisz przyjęte założenie upraszczające.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Założenie kształtu kuli i promienia około 2 km; zastosowanie g = GM/R² i rząd wielkości 10^{−4} m/s².",
+    "odpowiedz": "g ≈ 10^{−4} m/s²",
+    "rozwiazanie": "Należy przyjąć założenie upraszczające, np.:\n– przybliżenie do kształtu kuli,\n– promień komety ok. 2 km (może być także inna zbliżona do 2 km wartość ustalona na podstawie zdjęć).\nPrzyjmując powyższe założenia, należy zastosować wzór g = (G·M)/R² i obliczyć (oszacować) wartość przyspieszenia grawitacyjnego na powierzchni komety.\ng = (G·M)/R² [((N·m²/kg²)·kg)/m² = N/kg = (kg·(m/s²))/kg = m/s²]\ng = (G·M)/R² = (6,67·10^{−11}·10·10^{12})/2000² ≈ 1,7·10^{−4} m/s²\nPrzyspieszenie grawitacyjne na powierzchni jest rzędu 10^{−4} m/s²",
+    "wskazowka": "Przybliż kształt komety kulą i użyj związku między masą, promieniem i przyspieszeniem grawitacyjnym.",
+    "rysunki": [
+      "z193_1.png"
+    ],
+    "poprawki": [
+      "odpowiedz: s. 418: odtworzono wykładnik −4 i jednostkę.",
+      "rozwiazanie: s. 349: odtworzono równanie g, analizę jednostek, podstawienie i potęgi."
+    ],
+    "uwagi": "Nazwy PNG według ekstrakcji; odpowiednie ilustracje są w PDF, osobnych plików PNG nie załączono."
+  },
+  {
+    "id": "z193.5",
+    "decyzja": "włączyć",
+    "dzial": "grawitacja",
+    "temat": "G1",
+    "wymagania": "IV.7, II.4, II.20",
+    "typ": "otwarte",
+    "wstep": "W dniu 12 listopada 2014 r. po raz pierwszy w historii lotów kosmicznych doszło do lądowania sondy na komecie. Po 10 latach lotu sonda Rosetta zbliżyła się do komety i weszła na orbitę wokół niej, a lądownik wysłany z sondy osiadł na powierzchni jądra komety 67P/Churyumov–Gerasimenko. Kometa krąży wokół Słońca po wydłużonej eliptycznej orbicie, której półosie mają długości ok. 3,46 j.a. i 2,66 j.a.\nNa podstawie: http://pl.wikipedia.org/wiki/67P/Czuriumow-Gierasimienko [dostęp: 03.12.2014]. Kształt komety jest bardzo nieregularny (patrz zdjęcie). Maksymalna „średnica” to ok. 4 km. Masa komety wynosi 10 mld t.\nŹródło: http://rosetta.jpl.nasa.gov/gallery/images/comet-67p/churyumov-gerasimenko [dostęp: 13.11.2014].",
+    "polecenie": "Wartość pierwszej prędkości kosmicznej dla komety 67P/Churyumov–Gerasimenko wynosi ok. 0,6 m/s. Gdy na Ziemi podskoczymy z miejsca, to bez większego wysiłku wznosimy się o 20 cm. Sprawdź, wykonując obliczenia, czy gdyby na tej komecie było możliwe wykonanie takiego samego podskoku, w który włożylibyśmy taki sam wysiłek, to powrócilibyśmy na powierzchnię komety.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Wyznaczenie v_{II} ≈ 0,85 m/s i v ≈ 2 m/s; porównanie i wniosek o braku powrotu.",
+    "odpowiedz": "Po takim podskoku nie można powrócić na powierzchnię komety, ponieważ v > v_{II}.",
+    "rozwiazanie": "Gdy ciału znajdującemu się na powierzchni komety zostanie nadana prędkość równa lub większa od drugiej prędkości kosmicznej, to ciało nie powróci już na powierzchnię komety. Drugą prędkość kosmiczną można obliczyć znając pierwszą prędkość kosmiczną, korzystając ze związku v_{II} = √((2·G·M)/R) = √2·v_{I} = √2·0,6 m/s ≈ 0,85 m/s.\nPodskok na wysokość 20 cm na Ziemi wymaga uzyskania prędkości początkowej o wartości v = √(2·g·h) = √(2·10 m/s²·0,2 m) = 2 m/s (zakładamy brak oporów powietrza).\nZ obliczeń wynika, że v > v_{II}, a to oznacza, że osoba wykonująca taki skok na powierzchni komety nie powróci już na powierzchnię tej komety.",
+    "wskazowka": "Porównaj prędkość początkową skoku na Ziemi z drugą prędkością kosmiczną komety.",
+    "rysunki": [
+      "z193_1.png",
+      "z193_5_2.png",
+      "z193_5_3.png"
+    ],
+    "poprawki": [
+      "odpowiedz: s. 418: odtworzono indeks II.",
+      "rozwiazanie: s. 349: odtworzono pierwiastki, indeksy, wynik 2 m/s i nierówność."
+    ],
+    "uwagi": "Założenie CKE: taki sam wysiłek oznacza tę samą prędkość początkową. Nazwy PNG według ekstrakcji; odpowiednie ilustracje są w PDF, osobnych plików PNG nie załączono."
+  },
+  {
+    "id": "z194.1",
+    "decyzja": "włączyć",
+    "dzial": "metody",
+    "temat": "W01",
+    "wymagania": "I.1, IV.9",
+    "typ": "zamknięte",
+    "wstep": "Gdy 21 stycznia 2014 r. uczniowie Steve’a Fosseya skierowali niewielki teleskop ku galaktyce M82-Cygaro, nie spodziewali się niczego ekscytującego. To był zwykły kurs korzystania ze sprzętu obserwacyjnego. A jednak na tle odległej o 12 mln lat świetlnych od Ziemi galaktyki odnaleźli jasny punkt, którego nigdy wcześniej nie obserwowano […]. Była to SN2014J, obecnie najbliższa najjaśniejsza supernowa widoczna w świetle widzialnym i zapewne najbliższa supernowa typu SNIa, jaką dzisiejsze eksperymenty będą miały szansę zaobserwować. Ten niezwykły typ wybuchającej gwiazdy powstaje podczas detonacji białego karła, który wysysając materię z sąsiedniej gwiazdy lub podczas zderzenia 2 białych karłów, przekroczył masę krytyczną. Ze względu na bardzo przewidywaną jasność, supernowe typu la służą do wyznaczania odległości do najdalszych kosmicznych obiektów. Do obserwacji nowego obiektu dołączyli liczni amatorzy, jest on bowiem widoczny nawet w niewielkich teleskopach.\nNa podstawie: Niezwykła supernowa, „Wiedza i życie”, 2014 nr 3, s. 10.",
+    "polecenie": "Zaznacz poprawne dokończenie zdania. Galaktyka, na tle której zaobserwowano wybuch supernowej SN2014J, jest odległa od Ziemi o około",
+    "warianty": [
+      [
+        "A",
+        "7,6·10^{11} AU."
+      ],
+      [
+        "B",
+        "7,6·10^{9} AU."
+      ],
+      [
+        "C",
+        "7,6·10^{7} AU."
+      ],
+      [
+        "D",
+        "7,6·10^{3} AU."
+      ]
+    ],
+    "poprawna": [
+      "A"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "A",
+    "rozwiazanie": "W tekście możesz znaleźć informację, iż odległość galaktyki od Ziemi wynosi 12 mln lat świetlnych. Zatem zadanie polega na wyrażeniu lat świetlnych w jednostkach astronomicznych.\nRok świetlny jest odległością przebywaną w próżni przez światło w ciągu 1 roku z prędkością 3·10^{8} m/s.\n1 rok świetlny = 3·10^{8}·365·24·3600 = 94608·10^{11} m.\nObliczamy odległość galaktyki od Ziemi w metrach:\n12 mln lat świetlnych = 12·94608·10^{11} = 1,135·10^{23} m\n1 jednostka astronomiczna jest to średnia odległość Ziemi od Słońca.\n1 jednostka astronomiczna (1 AU) = 150 mln km = 15·10^{10} m\nAby obliczyć odległość w jednostkach astronomicznych, należy skorzystać z proporcji prostej:\n1 AU – 15·10^{10} m\nx AU – 1,135·10^{23} m\nx = (1,135·10^{23})/(15·10^{10}) = 7,6·10^{11} AU",
+    "wskazowka": "Przelicz lata świetlne i jednostkę astronomiczną na tę samą jednostkę długości.",
+    "rysunki": [],
+    "poprawki": [
+      "warianty: odtworzono wykładniki potęg dziesięciu według PDF.",
+      "rozwiazanie: s. 350: odtworzono potęgi i ułamek; zachowano brak mnożnika 10^{6} w pośrednim zapisie źródłowym."
+    ],
+    "uwagi": "W źródłowym rozwiązaniu brakuje czynnika 10^{6} w pośrednim rachunku dla 12 mln lat świetlnych; wynik i klucz są poprawne. Nie zmieniono oryginału."
+  },
+  {
+    "id": "z194.2",
+    "decyzja": "pominąć",
+    "dzial": "jadrowa",
+    "temat": "FJ04",
+    "wymagania": "I.7, IV.9, XII.17, XII.18",
+    "typ": "P-F",
+    "wstep": "Gdy 21 stycznia 2014 r. uczniowie Steve’a Fosseya skierowali niewielki teleskop ku galaktyce M82-Cygaro, nie spodziewali się niczego ekscytującego. To był zwykły kurs korzystania ze sprzętu obserwacyjnego. A jednak na tle odległej o 12 mln lat świetlnych od Ziemi galaktyki odnaleźli jasny punkt, którego nigdy wcześniej nie obserwowano […]. Była to SN2014J, obecnie najbliższa najjaśniejsza supernowa widoczna w świetle widzialnym i zapewne najbliższa supernowa typu SNIa, jaką dzisiejsze eksperymenty będą miały szansę zaobserwować. Ten niezwykły typ wybuchającej gwiazdy powstaje podczas detonacji białego karła, który wysysając materię z sąsiedniej gwiazdy lub podczas zderzenia 2 białych karłów, przekroczył masę krytyczną. Ze względu na bardzo przewidywaną jasność, supernowe typu la służą do wyznaczania odległości do najdalszych kosmicznych obiektów. Do obserwacji nowego obiektu dołączyli liczni amatorzy, jest on bowiem widoczny nawet w niewielkich teleskopach.\nNa podstawie: Niezwykła supernowa, „Wiedza i życie”, 2014 nr 3, s. 10.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Tuż przed wybuchem supernowej SN2014J dominującym procesem zachodzącym w jej wnętrzu była nukleosynteza wodoru w hel."
+      ],
+      [
+        "2",
+        "Aby obserwować supernową SN2014J, musi być użyty teleskop Hubble’a."
+      ],
+      [
+        "3",
+        "Do wyznaczania odległości do najdalszych obiektów we Wszechświecie służy metoda paralaksy geocentrycznej."
+      ],
+      [
+        "4",
+        "Supernowa SN2014J jest przykładem gwiazdy błądzącej."
+      ]
+    ],
+    "poprawna": [
+      "F",
+      "F",
+      "F",
+      "F"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. F\n2. F\n3. F\n4. F",
+    "rozwiazanie": "1. Nukleosynteza dotyczy gwiazd ciągu głównego (gwiazd młodych), a białe karły są zwykle jednym z końcowych etapów życia gwiazdy o masie porównywalnej z masą Słońca. W tekście fragment: Ten niezwykły typ wybuchającej gwiazdy powstaje podczas detonacji białego karła wskazuje na białe karły.\n2. Po analizie fragmentu tekstu: Do obserwacji nowego obiektu dołączyli liczni amatorzy, jest on bowiem widoczny nawet w niewielkich teleskopach, stwierdzamy, że do obserwacji wystarczy niewielki, amatorski teleskop. Teleskop Hubble’a jest kosmicznym teleskopem umieszczonym na orbicie okołoziemskiej.\n3. Należy zauważyć, że metoda paralaksy geocentrycznej w istocie polega na wyznaczaniu odległości do bliskich ciał niebieskich, np. planet, ponieważ dla dalszych obiektów niemożliwe jest wyznaczenie kąta paralaksy geocentrycznej.\n4. W starożytności oprócz tzw. gwiazd stałych, które na firmamencie niebieskim tworzyły niezmieniające się konstelacje (gwiazdozbiory), wyróżniano również tzw. gwiazdy błądzące, przemieszczające się w różny sposób względem gwiazd stałych. Oprócz Merkurego, Wenus, Marsa, Jowisza i Saturna zaliczano do gwiazd błądzących również Słońce i Księżyc. Obecnie wiadomo, że gwiazdy stałe to gwiazdy w dzisiejszym tego słowa znaczeniu. Księżyc jest naturalnym satelitą Ziemi, który zmienia położenie względem gwiazd, ponieważ krąży wokół Ziemi. Pozostałe gwiazdy błądzące nazywamy dzisiaj planetami (od greckiego słowa planao, czyli błądzę), łącznie z później odkrytymi: Uranem i Neptunem.",
+    "wskazowka": "",
+    "rysunki": [],
+    "poprawki": [],
+    "uwagi": "Zdania 3 i 4 wymagają wiadomości o metodzie paralaksy geocentrycznej i historycznym pojęciu gwiazd błądzących, niewymienionych wprost w PP 2024 i nieobjaśnionych w tekście. Ewolucja gwiazd i supernowe są w XII.18 (wymaganie fakultatywne, nieegzaminowane), a przemiana wodoru w hel w XII.17; nie są powodem pominięcia całego zadania. Zachowano oryginalne rozwiązanie CKE, w tym uproszczenie dotyczące nukleosyntezy."
+  },
+  {
+    "id": "z195.1",
+    "decyzja": "włączyć",
+    "dzial": "grawitacja",
+    "temat": "G2",
+    "wymagania": "IV.5",
+    "typ": "otwarte",
+    "wstep": "Astronomowie, korzystający z wyników obserwacji satelity Kepler, odkryli pierwszą pozasłoneczną, prawdopodobnie skalistą planetę, której rozmiary są zbliżone do Ziemi. Krąży ona wokół gwiazdy Kepler-186, czerwonego karła. Odległość tego układu od Ziemi wynosi ok. 500 lat świetlnych. Średnica planety jest o 10 % większa niż Ziemi, a średnica orbity jest 3 razy mniejsza od średnicy orbity Ziemi.\nNa podstawie: http://www.rmf24.pl/nauka/news-nowa-planeta-jak-ziemia-moze-nawet-gotowa-do-zamieszkania,nId,1411442, [dostęp: 17.06.2015].",
+    "polecenie": "Zakładając, że gwiazda Kepler-186 ma masę porównywalną z masą Słońca, oblicz okres obiegu nowej planety wokół gwiazdy Kepler-186. Wynik podaj w latach ziemskich.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "T_{P}",
+        "wartosc": 0.19,
+        "jednostka": "rok ziemski",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "T_{P} = 0,19 roku ziemskiego",
+    "rozwiazanie": "Korzystając z III prawa Keplera, ponieważ M_{Keplera 186} ≈ M_{Sł.} możemy zapisać: T_{z}²/a_{Z}^{3} = T_{P}²/a_{P}^{3}.\nPo podstawieniu otrzymujemy:\nT_{z}²/a_{Z}^{3} = T_{P}²/((1/27)·a_{Z}^{3})\nT_{p}² = (1/27)·T_{Z}²\nT_{P} = 0,19 roku ziemskiego.",
+    "wskazowka": "Zastosuj III prawo Keplera do obu układów, przyjmując podane założenie o masach gwiazd.",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: s. 200: połączono złamany adres URL.",
+      "odpowiedz: s. 419: przywrócono indeks P.",
+      "rozwiazanie: s. 350: odtworzono indeksy, potęgi i ułamki."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z195.2",
+    "decyzja": "włączyć",
+    "dzial": "metody",
+    "temat": "W01",
+    "wymagania": "I.1, IV.9",
+    "typ": "zamknięte",
+    "wstep": "Astronomowie, korzystający z wyników obserwacji satelity Kepler, odkryli pierwszą pozasłoneczną, prawdopodobnie skalistą planetę, której rozmiary są zbliżone do Ziemi. Krąży ona wokół gwiazdy Kepler-186, czerwonego karła. Odległość tego układu od Ziemi wynosi ok. 500 lat świetlnych. Średnica planety jest o 10 % większa niż Ziemi, a średnica orbity jest 3 razy mniejsza od średnicy orbity Ziemi.\nNa podstawie: http://www.rmf24.pl/nauka/news-nowa-planeta-jak-ziemia-moze-nawet-gotowa-do-zamieszkania,nId,1411442, [dostęp: 17.06.2015].",
+    "polecenie": "Zaznacz poprawne dokończenie zdania. Odległość Ziemi od gwiazdy Kepler-186 wynosi około",
+    "warianty": [
+      [
+        "A",
+        "5·10^{10} km."
+      ],
+      [
+        "B",
+        "5·10^{12} km."
+      ],
+      [
+        "C",
+        "5·10^{15} km."
+      ],
+      [
+        "D",
+        "5·10^{18} km."
+      ]
+    ],
+    "poprawna": [
+      "C"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "C",
+    "rozwiazanie": "W tekście znajdujemy informację, że układ znajduje się w odległości ok. 500 lat świetlnych od Ziemi. Przeliczamy jednostki pamiętając, że 1 rok świetlny to odległość, jaką światło pokonuje w czasie 1 roku ziemskiego: 1 rok świetlny = 9,46·10^{15} m, zatem 500 lat świetlnych to 500· 9,46·10^{15} m = 4730·10^{15} m = 4,73·10^{15} km ≈ 5·10^{15} km.",
+    "wskazowka": "Przelicz jeden rok świetlny na kilometry, a następnie uwzględnij podaną odległość.",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: s. 200: połączono złamany adres URL.",
+      "warianty: odtworzono wykładniki potęg dziesięciu według PDF.",
+      "rozwiazanie: s. 351: przywrócono wykładniki potęg dziesięciu."
+    ],
+    "uwagi": ""
+  }
+]

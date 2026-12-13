@@ -558,6 +558,12 @@ def main():
         (args.wyjscie / "prad_do_GPT.md").write_text(
             eksport_md(podzadania, "Prąd elektryczny – zadania 143–166"), encoding="utf-8"
         )
+    elif podzadania:
+        pierwsze, ostatnie = podzadania[0]["zadanie"], podzadania[-1]["zadanie"]
+        nazwa = f"r{args.rozdzial}" if args.rozdzial else f"z{pierwsze}-{ostatnie}"
+        (args.wyjscie / f"{nazwa}_do_GPT.md").write_text(
+            eksport_md(podzadania, f"Zbiór CKE 2015 – zadania {pierwsze}–{ostatnie}"), encoding="utf-8"
+        )
     print(f"Zadania: {len({z['zadanie'] for z in podzadania})}, podzadania: {len(podzadania)}, "
           f"pliki PNG: {len({r['plik'] for z in podzadania for r in z['rysunki']})}.")
 

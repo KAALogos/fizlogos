@@ -172,7 +172,7 @@ with sync_playwright() as pw:
       [intros.length, bundles.length, allKeys.length,
        allKeys.filter(key => key.includes('-own-')).length]
     """)
-    assert counts == [39, 41, 282 + 57, 117], counts  # +2 tematy i 57 podzadań ze zbioru CKE 2015 (Prąd)
+    assert counts == [39, 42, 282 + 57 + 152, 117], counts  # zbiór CKE 2015: Prąd 57 (+P4, P5), Partia 1 152 (+FJ05)
 
     theory_figures = {
         "W01": "Ten sam ruch przedstawiony",
@@ -343,8 +343,10 @@ with sync_playwright() as pw:
         assert answer.count() >= 1
         answer.first.locator("summary").click()
         assert answer.first.locator("p").is_visible()
-        intro.get_by_role("button", name="Dalej: Zadania CKE" if code in CKE else "Dalej: Zadania fizLOGOS").click()
-        assert page.locator(f'.panel[data-side="{"cke" if code in CKE else "own"}"]').is_visible()
+        zbior = page.evaluate("topic => !!bundles[topic].cke?.book", topic)  # krok zbioru CKE 2015 jako pierwsza strona
+        nxt = "Dalej: Zadania CKE" if code in CKE else "Dalej: Zbiór CKE 2015" if zbior else "Dalej: Zadania fizLOGOS"
+        intro.get_by_role("button", name=nxt).click()
+        assert page.locator(f'.panel[data-side="{"cke" if code in CKE or zbior else "own"}"]').is_visible()
         page.locator("#part-tabs [data-part='theory']").click()
         if code in CKE:
             verify_panel(page, "cke", CKE[code])
@@ -358,8 +360,8 @@ with sync_playwright() as pw:
     page.reload()
     assert page.locator("#section-title").inner_text() == "Fizyka jądrowa"
     assert page.locator('#part-tabs [data-part="own"][aria-pressed="true"]').is_visible()
-    assert page.locator("#progress").inner_text() == "15 / 15 oddanych"
-    assert page.locator("#next-step").is_hidden()
+    assert page.locator("#progress").inner_text() == "15 / 40 oddanych"  # dział: 15 zadań kursu + 25 ze zbioru CKE 2015
+    assert page.locator("#next-step").is_visible()  # zostały zadania ze zbioru, więc jest dalszy krok
 
     mobile = browser.new_page(viewport={"width": 390, "height": 830}, offline=True)
     mobile.goto(URI + "#fale-optyka")

@@ -93,6 +93,7 @@ const stepName = (topic,step,short=false) => {
   if(step==="theory")return "Teoria";
   if(step==="own")return short?"fizLOGOS":"Zadania fizLOGOS";
   const many=sidesOf(bundles[topic]).filter(side=>side!=="own").length>1, label=bundles[topic][step].step??bundles[topic][step].source;
+  if(!many&&bundles[topic][step].book)return short?"Zbiór":"Zbiór CKE 2015";
   return many?(short?label:`CKE · ${label}`):(short?"CKE":"Zadania CKE");
 };
 const stepsOf = topic => state.exam||!intros[topic]?sidesOf(bundles[topic]):["theory",...sidesOf(bundles[topic])];
@@ -398,7 +399,7 @@ function renderIntro(){
   box.hidden=!intro||partOf(state.topic)!=="theory";
   if(box.hidden){box.replaceChildren();return;}
   const firstSide=sidesOf(bundles[state.topic])[0];
-  const label=firstSide==="own"?"Zadania fizLOGOS":"Zadania CKE";
+  const label=firstSide==="own"?"Zadania fizLOGOS":bundles[state.topic][firstSide].book?"Zbiór CKE 2015":"Zadania CKE";
   box.innerHTML=`<div class="intro-box"><div class="intro-body">${intro.html}</div>
     <div class="intro-next"><button type="button" class="check" data-go="${state.topic}:${firstSide}">Dalej: ${label} <span aria-hidden="true">→</span></button></div></div>`;
   bindDualFigures(box);

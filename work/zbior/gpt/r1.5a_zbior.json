@@ -1,0 +1,1317 @@
+[
+  {
+    "id": "z101.1",
+    "decyzja": "włączyć",
+    "dzial": "drgania",
+    "temat": "D2",
+    "wymagania": "V.5, I.3, I.7",
+    "typ": "otwarte",
+    "wstep": "",
+    "polecenie": "Ciężarek zawieszony jak na rysunku może wykonywać niezależne drgania w kierunku osi x i osi y. Linia, po której się porusza, nosi nazwę krzywej Lissajous. Korzystając z rysunku i linijki, oszacuj stosunek okresów drgań T_{X}/T_{Y}.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "T_{X}/T_{Y}",
+        "wartosc": 0.5,
+        "jednostka": "",
+        "tolerancja": 0.15
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "T_{X}/T_{Y} ≈ 1/2",
+    "rozwiazanie": "W kierunku osi y drga wahadło o długości rzeczywistej 100 cm, a w kierunku osi x drga wahadło krótsze – pionowa krótka nitka. Za pomocą linijki należy zmierzyć na rysunku długości wahadeł i zapisać relację między nimi l_{X}/l_{Y} ≈ 1/4. Stosunek okresów jest równy: T_{X}/T_{Y} = (2π√(l_{X}/g))/(2π√(l_{Y}/g)) = √(l_{X}/l_{Y}) ≈ √(1/4) ≈ 1/2.",
+    "wskazowka": "Porównanie długości obu wahadeł pozwala wykorzystać zależność okresu od długości.",
+    "rysunki": [
+      "z101_1.png",
+      "z101_1_2.png"
+    ],
+    "poprawki": [
+      "polecenie: przywrócono ułamek T_{X}/T_{Y}.",
+      "odpowiedz: odtworzono ułamek.",
+      "rozwiazanie: odtworzono długości i pełny łańcuch równości z s. 102."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z102.1",
+    "decyzja": "włączyć",
+    "dzial": "fale-optyka",
+    "temat": "FO04",
+    "wymagania": "X.16, I.6",
+    "typ": "rysunek",
+    "wstep": "Na rysunku przedstawiono położenie świecącego przedmiotu AB oraz położenie jednej części rzeczywistego obrazu A’ uzyskanego przy pomocy soczewki skupiającej. Pozioma linia to główna oś optyczna układu.",
+    "polecenie": "Wyznacz konstrukcyjnie położenie soczewki, obu jej ognisk oraz skonstruuj obraz przedmiotu AB.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Położenie soczewki, obu ognisk i obrazu A’B’ wyznaczone konstrukcyjnie.",
+    "odpowiedz": "",
+    "rozwiazanie": "1. Etap – wyznaczenie położenia soczewki. (Poprowadzenie promienia pokazanego na rysunku linią ciągłą i narysowanie soczewki prostopadle do osi głównej w punkcie przecięcia promienia i osi).\n2. Etap – wyznaczenie ogniska F_{2} (po wyznaczeniu położenia soczewki). (Poprowadzenie promienia pokazanego na rysunku linią ciągłą).\n3. Etap – wyznaczenie ogniska F_{1} po wyznaczeniu położenia soczewki. (Poprowadzenie promienia pokazanego na rysunku linią ciągłą).\n4. Etap – konstrukcja obrazu A’B’. (Poprowadzenie dwóch promieni pokazanych na rysunku liniami ciągłymi pozwalającymi wyznaczyć punkt B’ obrazu).",
+    "wskazowka": "Promień przechodzący przez środek optyczny cienkiej soczewki nie zmienia kierunku.",
+    "rysunki": [
+      "z102_1.png",
+      "z102_1_2.png",
+      "z102_1_3.png",
+      "z102_1_4.png",
+      "z102_1_5.png",
+      "z102_1_6.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: zapis indeksów dolnych zgodnie z konwencją portalu.",
+      "odpowiedz: źródło zawiera wyłącznie rysunek odpowiedzi; wskazano plik w rysunki."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z103.1",
+    "decyzja": "włączyć",
+    "dzial": "drgania",
+    "temat": "D1",
+    "wymagania": "V.2, V.4, II.17",
+    "typ": "zamknięte",
+    "wstep": "Na sprężynie o współczynniku sprężystości k zawieszono ciężarek o masie m (rysunek 1), i pobudzono go do drgań w kierunku pionowym. Na wykresie obok rysunku przedstawiono zależność amplitudy drgań tego ciężarka od czasu. Następnie do ciężarka przymocowano wycięty z bardzo lekkiego, ale sztywnego tworzywa krążek, umocowano tak, jak na rysunku 2 i wprawiono go w drgania w kierunku pionowym.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie. Drgania układu z krążkiem poprawnie przedstawiono na wykresie [1–4], ponieważ są to drgania [A–B], czyli w miarę upływu czasu amplituda ich drgań [I–III]",
+    "warianty": [
+      [
+        "1",
+        ""
+      ],
+      [
+        "2",
+        ""
+      ],
+      [
+        "3",
+        ""
+      ],
+      [
+        "4",
+        ""
+      ],
+      [
+        "A",
+        "tłumione,"
+      ],
+      [
+        "B",
+        "nietłumione,"
+      ],
+      [
+        "I",
+        "nie zmienia się."
+      ],
+      [
+        "II",
+        "rośnie."
+      ],
+      [
+        "III",
+        "maleje."
+      ]
+    ],
+    "poprawna": [
+      "3",
+      "A",
+      "III"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "3. A III",
+    "rozwiazanie": "Zawieszenie krążka znacznie zwiększa opór powietrza podczas ruchu wahadła – są to więc drgania tłumione, czyli ich amplituda maleje z czasem.",
+    "wskazowka": "Zwiększenie oporu ośrodka wpływa na energię mechaniczną układu.",
+    "rysunki": [
+      "z103_1.png",
+      "z103_1_2.png",
+      "z103_1_3.png",
+      "z103_1_4.png"
+    ],
+    "poprawki": [
+      "warianty/polecenie: odtworzono wspólne człony tabeli i grupy odpowiedzi.",
+      "wstep: uszkodzony znak zawieszono ciężarek o masie uszkodzony znak → k zawieszono ciężarek o masie m"
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z103.2",
+    "decyzja": "włączyć",
+    "dzial": "drgania",
+    "temat": "D2",
+    "wymagania": "V.1, V.5",
+    "typ": "zamknięte",
+    "wstep": "Na sprężynie o współczynniku sprężystości k zawieszono ciężarek o masie m (rysunek 1), i pobudzono go do drgań w kierunku pionowym. Na wykresie obok rysunku przedstawiono zależność amplitudy drgań tego ciężarka od czasu. Następnie do ciężarka przymocowano wycięty z bardzo lekkiego, ale sztywnego tworzywa krążek, umocowano tak, jak na rysunku 2 i wprawiono go w drgania w kierunku pionowym.",
+    "polecenie": "Następnie usunięto krążek i zmierzono okres drgań tego układu. Do końca pierwszej sprężyny przyłączono drugą, taką samą, ponownie obciążono je masą m (patrz rysunek) i zmierzono okres drgań. Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie. Okres drgań ciężarka zawieszonego na dwóch sprężynach [1–3], ponieważ układ dwóch sprężyn [A–C]",
+    "warianty": [
+      [
+        "1",
+        "zwiększył się,"
+      ],
+      [
+        "2",
+        "nie zmienił się,"
+      ],
+      [
+        "3",
+        "zmniejszył się,"
+      ],
+      [
+        "A",
+        "ma większy współczynnik sprężystości niż pojedyncza sprężyna."
+      ],
+      [
+        "B",
+        "ma taki sam współczynnik sprężystości jak pojedyncza sprężyna."
+      ],
+      [
+        "C",
+        "ma mniejszy współczynnik sprężystości niż pojedyncza sprężyna."
+      ]
+    ],
+    "poprawna": [
+      "1",
+      "C"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. C",
+    "rozwiazanie": "Należy ustalić, jak zmieni się współczynnik sprężystości dwóch sprężyn połączonych szeregowo w stosunku do pojedynczej. Można nazwać tę nową sprężynę „zastępczą” Ponieważ wydłużeniu ulegają obie połączone sprężyny, przyrost długości sprężyny zastępczej musi być równy sumie przyrostów długości obu sprężyn składowych, Δx = Δx_{1} + Δx_{2}. Wydłużenie to powoduje taka sama siła, równa ciężarowi obciążnika F_{c} = mg, a więc zgodnie ze wzorem F_{s} = k · Δx, współczynnik k sprężyny zastępczej jest mniejszy niż pojedynczej. Zgodnie ze wzorem na okres drgań wahadła sprężynowego: T = 2 · π · √(m/k), zmniejszenie k spowoduje wzrost okresu drgań T. Można również obliczyć współczynnik k dla nowej sprężyny, korzystając ze zbieżności wzorów – „zastępczy współczynnik połączonych szeregowo sprężyn obliczamy tak samo, jak zastępczą pojemność kondensatorów połączonych szeregowo”: 1/k_{z} = 1/k_{1} + 1/k_{2} = 1/k + 1/k = 2/k ⇒ k_{z} = k/2.",
+    "wskazowka": "Porównanie wydłużenia jednej sprężyny i układu pod działaniem tej samej siły pozwala ustalić ich sztywność.",
+    "rysunki": [
+      "z103_1.png",
+      "z103_1_2.png",
+      "z103_1_3.png",
+      "z103_1_4.png",
+      "z103_2_5.png",
+      "z103_2_6.png"
+    ],
+    "poprawki": [
+      "warianty/polecenie: odtworzono wspólne człony tabeli i grupy odpowiedzi.",
+      "wstep: uszkodzony znak zawieszono ciężarek o masie uszkodzony znak → k zawieszono ciężarek o masie m",
+      "polecenie: masą uszkodzony znak → masą m",
+      "rozwiazanie: odtworzono Δx, F_{c}, F_{s} i wzór okresu z s. 105–106.",
+      "rozwiazanie: odtworzono wzór sprężyn szeregowych z s. 106."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z103.3",
+    "decyzja": "włączyć",
+    "dzial": "drgania",
+    "temat": "D2",
+    "wymagania": "V.1, V.5, II.12",
+    "typ": "zamknięte",
+    "wstep": "Na sprężynie o współczynniku sprężystości k zawieszono ciężarek o masie m (rysunek 1), i pobudzono go do drgań w kierunku pionowym. Na wykresie obok rysunku przedstawiono zależność amplitudy drgań tego ciężarka od czasu. Następnie do ciężarka przymocowano wycięty z bardzo lekkiego, ale sztywnego tworzywa krążek, umocowano tak, jak na rysunku 2 i wprawiono go w drgania w kierunku pionowym.",
+    "polecenie": "Z tych samych sprężyn i ciężarka zbudowano następny układ drgający, przedstawiony na rysunku poniżej. Klocek porusza się po stole na poduszce powietrznej tak, że możemy pominąć tarcie podczas jego ruchu. Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie. Ciężarek umocowany między dwoma sprężynami będzie drgał z [1–3] częstotliwością niż układ sprężyn z poprzedniej części zadania, ponieważ [A–B]",
+    "warianty": [
+      [
+        "1",
+        "mniejszą"
+      ],
+      [
+        "2",
+        "taką samą"
+      ],
+      [
+        "3",
+        "większą"
+      ],
+      [
+        "A",
+        "użyto tych samych sprężyn i ciężarka."
+      ],
+      [
+        "B",
+        "siła wprawiająca go w ruch jest inna."
+      ]
+    ],
+    "poprawna": [
+      "3",
+      "B"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "3. B",
+    "rozwiazanie": "Należy zaznaczyć siły wprawiające klocek w ruch. Siły działające ze strony obu sprężyn mają tę samą wartość, gdyż zmiana długości obu jest taka sama. Ponieważ jedna z nich jest rozciągnięta a druga ściśnięta, to zwroty obu sił są również takie same. Tak więc ich wypadkowa jest większa, niż gdy sprężyny były połączone jedna za drugą. Oznacza to, że ten układ sprężyn ma większą stałą k niż poprzednio: F = 2 · F_{1} = 2 · k · x = k_{1} · x ⇒ k_{1} = 2k, czyli zgodnie ze wzorem: f = (1)/(2 · π) √(k_{1}/m) częstotliwość drgań wzrośnie.",
+    "wskazowka": "Po wychyleniu klocka należy rozważyć zwroty obu sił sprężystości.",
+    "rysunki": [
+      "z103_1.png",
+      "z103_1_2.png",
+      "z103_1_3.png",
+      "z103_1_4.png",
+      "z103_3_5.png",
+      "z103_3_6.png"
+    ],
+    "poprawki": [
+      "warianty/polecenie: odtworzono wspólne człony tabeli i grupy odpowiedzi.",
+      "wstep: uszkodzony znak zawieszono ciężarek o masie uszkodzony znak → k zawieszono ciężarek o masie m",
+      "rozwiazanie: odtworzono wzory siły i częstotliwości (s. 278)."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z104.1",
+    "decyzja": "włączyć",
+    "dzial": "drgania",
+    "temat": "D2",
+    "wymagania": "V.1, V.5",
+    "typ": "otwarte",
+    "wstep": "W szkole uczniowie mieli do dyspozycji dwie identyczne lekkie sprężyny, każda o współczynniku sprężystości k = 1,8 N/m. Obserwowali drgania ciężarka zawieszonego najpierw na pojedynczej sprężynie, a następnie na dwóch sprężynach połączonych szeregowo (rysunek). Za każdym razem mierzyli okres drgań ciężarka.",
+    "polecenie": "Pod działaniem tej samej siły każda ze sprężyn wydłuża się o x, natomiast układ sprężyn możemy zastąpić jedną o pewnym współczynniku sprężystości k_{2}. Oblicz współczynnik sprężystości k_{2} oraz wyprowadź wzór pozwalający obliczyć okres drgań ciężarka zawieszonego na dwóch sprężynach połączonych tak, jak na rysunku, których masy możemy zaniedbać.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Obliczenie k_{2} = 0,9 N/m oraz wyprowadzenie T = 2π√(2m/k).",
+    "odpowiedz": "k_{2} = 0,9 N/m\nT = 2π√(m/k_{2}) = 2π√(2m/k)",
+    "rozwiazanie": "Pod działaniem siły F pojedyncza sprężyna wydłuża się o x, co można zapisać F = − k⋅x, gdzie k to współczynnik sprężystości. Dla układu dwóch sprężyn połączonych jak na rysunku zależność należy zapisać F = − k_{2}⋅2x, gdzie k_{2} jest współczynnikiem sprężystości zastępczej sprężyny, natomiast każda ze sprężyn wydłuża się o x. Z powyższych zależności otrzymujemy k = 2⋅k_{2}, z czego wynika, że k_{2} = 0,9 N/m. Okres drgań ciężarka zawieszonego na dwóch sprężynach połączonych szeregowo możemy m obliczyć ze wzoru: T = 2π√(m/k_{2}) = 2π√(2m/k).",
+    "wskazowka": "Wydłużenie układu jest sumą wydłużeń obu sprężyn obciążonych tą samą siłą.",
+    "rysunki": [
+      "z104_1.png",
+      "z104_1_2.png",
+      "z104_1_3.png"
+    ],
+    "poprawki": [
+      "wstep: k = 1,8 N . Obserwowali drgania ciężarka m → k = 1,8 N/m. Obserwowali drgania ciężarka",
+      "odpowiedz: odtworzono obie równości i jednostkę z s. 384.",
+      "rozwiazanie: k2 = 0,9 N . m → k_{2} = 0,9 N/m.",
+      "rozwiazanie: odtworzono pełny wzór okresu.",
+      "polecenie: zapis indeksów dolnych zgodnie z konwencją portalu.",
+      "rozwiazanie: zapis indeksów dolnych zgodnie z konwencją portalu.",
+      "odpowiedz: przywrócono rozdzielenie wyników na dwa wiersze."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z104.2",
+    "decyzja": "włączyć",
+    "dzial": "drgania",
+    "temat": "D1",
+    "wymagania": "V.1, V.2",
+    "typ": "zamknięte",
+    "wstep": "W szkole uczniowie mieli do dyspozycji dwie identyczne lekkie sprężyny, każda o współczynniku sprężystości k = 1,8 N/m. Obserwowali drgania ciężarka zawieszonego najpierw na pojedynczej sprężynie, a następnie na dwóch sprężynach połączonych szeregowo (rysunek). Za każdym razem mierzyli okres drgań ciężarka.",
+    "polecenie": "Zaznacz właściwe stwierdzenie oraz jego poprawne uzasadnienie. Jeżeli pominiemy opory ruchu to można powiedzieć, że ruch ciężarka zawieszonego na dwóch sprężynach [1–2] ruchem harmonicznym, gdyż drgania [A–B]",
+    "warianty": [
+      [
+        "1",
+        "jest"
+      ],
+      [
+        "2",
+        "nie jest"
+      ],
+      [
+        "A",
+        "są zmienne okresowo w czasie, a siła jest wprost proporcjonalna do wychylenia."
+      ],
+      [
+        "B",
+        "nie są zmienne okresowo w czasie, a siła jest wprost proporcjonalna do wychylenia."
+      ]
+    ],
+    "poprawna": [
+      "1",
+      "A"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. A",
+    "rozwiazanie": "Drgania ciężarka zawieszonego na sprężynie są drganiami harmonicznymi, jeżeli pominiemy opory ruchu (drgania nie będą gasnące i amplituda będzie stała w czasie). Drgania te będą zmienne okresowo, natomiast siła F jest proporcjonalna do wychylenia: F = − k⋅x.",
+    "wskazowka": "Warunkiem ruchu harmonicznego jest proporcjonalność siły zwrotnej do wychylenia.",
+    "rysunki": [
+      "z104_1.png"
+    ],
+    "poprawki": [
+      "warianty/polecenie: odtworzono wspólne człony tabeli i grupy odpowiedzi.",
+      "wstep: k = 1,8 N . Obserwowali drgania ciężarka m → k = 1,8 N/m. Obserwowali drgania ciężarka"
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z104.3",
+    "decyzja": "włączyć",
+    "dzial": "drgania",
+    "temat": "D3",
+    "wymagania": "V.6",
+    "typ": "zamknięte",
+    "wstep": "W szkole uczniowie mieli do dyspozycji dwie identyczne lekkie sprężyny, każda o współczynniku sprężystości k = 1,8 N/m. Obserwowali drgania ciężarka zawieszonego najpierw na pojedynczej sprężynie, a następnie na dwóch sprężynach połączonych szeregowo (rysunek). Za każdym razem mierzyli okres drgań ciężarka.",
+    "polecenie": "Zaznacz poprawne dokończenie zdania. Całkowita energia mechaniczna ciężarka użytego w doświadczeniach drgającego na dwóch sprężynach połączonych szeregowo zależy od",
+    "warianty": [
+      [
+        "A",
+        "częstotliwości drgań."
+      ],
+      [
+        "B",
+        "amplitudy drgań."
+      ],
+      [
+        "C",
+        "masy ciężarka."
+      ],
+      [
+        "D",
+        "okresu drgań."
+      ]
+    ],
+    "poprawna": [
+      "B"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "B",
+    "rozwiazanie": "Całkowitą energię mechaniczną określa zależność E = (1/2)k ⋅ A², gdzie A oznacza amplitudę drgań, natomiast k współczynnik sprężystości. W związku z tym spośród wymienionych wielkości fizycznych, energia ta zależy jedynie od amplitudy drgań.",
+    "wskazowka": "W skrajnym położeniu cała energia mechaniczna układu ma postać energii potencjalnej sprężystości.",
+    "rysunki": [
+      "z104_1.png"
+    ],
+    "poprawki": [
+      "wstep: k = 1,8 N . Obserwowali drgania ciężarka m → k = 1,8 N/m. Obserwowali drgania ciężarka",
+      "rozwiazanie: 1 2 Całkowitą energię mechaniczną określa zależność E = k ⋅ A , gdzie A oznacza amplitudę 2 → Całkowitą energię mechaniczną określa zależność E = (1/2)k ⋅ A², gdzie A oznacza amplitudę"
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z105.1",
+    "decyzja": "włączyć",
+    "dzial": "drgania",
+    "temat": "D1",
+    "wymagania": "V.3, V.4, I.19",
+    "typ": "otwarte",
+    "wstep": "Linia, którą kreśli punkt wykonujący niezależne drgania harmoniczne wzdłuż prostopadłych osi x i y, nazywana jest krzywą Lissajous. Krzywą można przedstawić w postaci równań x(t) = A ⋅ sin(ω_{1} ⋅ t) oraz y(t) = A ⋅ sin(ω_{2} ⋅ t + ϕ). W zależności od częstości drgań ω_{1} i ω_{2} oraz przesunięcia fazowego ϕ między nimi otrzymujemy różne krzywe (patrz rysunek). Gdy drgania mają ten sam okres i amplitudę, a są przesunięte w fazie o 90°, opisujemy je wzorami x = A ⋅ sin(ω ⋅ t) oraz y = A ⋅ cos(ω ⋅ t).",
+    "polecenie": "Wykaż, że w tej sytuacji krzywa Lissajous ma kształt okręgu o równaniu x² + y² = A².",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Poprawne podstawienie do jedynki trygonometrycznej i otrzymanie x² + y² = A².",
+    "odpowiedz": "Należy wyznaczyć sin(ω ⋅ t) = x/A i cos(ω ⋅ t) = y/A i podstawić do jedynki trygonometrycznej sin²(ω ⋅ t) + cos²(ω ⋅ t) = x²/A² + y²/A² = 1, co prowadzi do równania okręgu x² + y² = A².",
+    "rozwiazanie": "Należy wyznaczyć sin(ω ⋅ t) = x/A i cos(ω ⋅ t) = y/A i podstawić do jedynki trygonometrycznej: sin²(ω ⋅ t) + cos²(ω ⋅ t) = x²/A² + y²/A² = 1, co prowadzi do równania okręgu x² + y² = A², lub wykazać, że współrzędne x i y punktu spełniają podane równanie okręgu: x² + y² = (A ⋅ sin(ω ⋅ t))² + (A ⋅ sin(ω ⋅ t))² = A² ⋅ (sin²(ω ⋅ t) + cos²(ω ⋅ t)) = A².",
+    "wskazowka": "Po podzieleniu równań współrzędnych przez amplitudę można zastosować tożsamość trygonometryczną.",
+    "rysunki": [
+      "z105_1.png"
+    ],
+    "poprawki": [
+      "wstep: przywrócono indeksy, t i kolejność wierszy.",
+      "polecenie: x + y = A . → x² + y² = A².",
+      "odpowiedz: odtworzono jedynkę trygonometryczną i ułamki.",
+      "rozwiazanie: odtworzono obie metody z s. 278; zachowano literówkę źródłową w drugiej metodzie."
+    ],
+    "uwagi": "Błąd źródła CKE s. 278: drugi składnik w metodzie alternatywnej powinien zawierać cos, nie sin; zachowano zapis źródłowy."
+  },
+  {
+    "id": "z106.1",
+    "decyzja": "włączyć",
+    "dzial": "drgania",
+    "temat": "D2",
+    "wymagania": "V.5, II.18",
+    "typ": "otwarte",
+    "wstep": "",
+    "polecenie": "W windzie umieszczono punktualnie działający zegar wahadłowy. Winda przemieściła się w górę. Przez pierwszą połowę czasu ruch windy był jednostajnie przyspieszony, a przez drugą połowę czasu jednostajnie opóźniony. Wartość przyspieszenia w pierwszej połowie czasu była równa wartości opóźnienia w drugiej połowie czasu. Ustal, wykonując obliczenia, czy zegar wahadłowy podczas opisanego przemieszczenia windy spóźnił się, przyspieszył, czy też odmierzył dokładnie tyle czasu, ile upłynęło. W obliczeniach można traktować wahadło zegara jako matematyczne i przyjąć założenie jego małych wychyleń.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Porównanie liczby drgań w czasie ruchu i spoczynku oraz wniosek, że zegar się spóźnił.",
+    "odpowiedz": "Zegar spóźnił się.",
+    "rozwiazanie": "W celu rozwiązania zadania porównaj liczbę okresów drgań spoczywającego wahadła w danym czasie t z liczbą okresów wahadła poruszającego się w górę przez czas t/2 z przyspieszeniem o wartości a oraz przez czas t/2 z opóźnieniem o wartości a. Dla wahadła matematycznego o długości l przy małych wychyleniach z położenia równowagi okres drgań podczas spoczynku wynosi T = 2π√(l/g), gdzie g jest wartością przyspieszenia ziemskiego. Okres drgań tego wahadła podczas ruchu w górę z przyspieszeniem o wartości a wynosi T_{1} = 2π√(l/(g + a)), natomiast podczas ruchu w górę z opóźnieniem o wartości a jest równy T_{2} = 2π√(l/(g − a)). Czas ruchu windy można oznaczyć przez t. Liczba okresów drgań spoczywającego wahadła w czasie t wynosi: n = t/T = t/(2π√(l/g)) = (t · √g)/(2π · √l) = 2w · √g, gdzie w = t/(4π · √l) jest pomocniczą wielkością używaną w celu uproszczenia rachunków. Liczba okresów drgań wahadła poruszającego się w górę z przyspieszeniem o wartości a w czasie t/2 jest równa: n_{1} = (t/2)/T_{1} = (t/2)/(2π√(l/(g + a))) = (t · √(g + a))/(4π · √l) = w · √(g + a), natomiast liczba okresów drgań wahadła poruszającego się w górę z opóźnieniem o wartości a w czasie t/2 wynosi: n_{2} = (t/2)/T_{2} = (t/2)/(2π√(l/(g − a))) = (t · √(g − a))/(4π · √l) = w · √(g − a). Sprawdzając relację między n oraz n_{1} + n_{2} (porównując lewą i prawą stronę):\n| L = n | P = n_{1} + n_{2} |\n| L = 2w · √g | P = w · √(g + a) + w · √(g − a) |\nw > 0, więc można przez nie podzielić obie strony:\n| L = 2√g | P = √(g + a) + √(g − a) |\nObie strony są dodatnie, więc można je podnieść do kwadratu:\n| L = 4g | P = (g + a) + (g − a) + 2 · √(g + a) · √(g − a) |\n| L = 4g | P = 2g + 2 · √(g² − a²) |\nObie strony można podzielić przez 2:\n| L = 2g | P = g + √(g² − a²) |\nOd obu stron można odjąć g:\n| L = g | P = √(g² − a²) |\nWidać stąd, że L > P, a zatem n > n_{1} + n_{2}.\nZ powyższych rachunków wynika, że liczba drgań wahadła zegara poruszającego się w windzie była mniejsza niż liczba drgań tego wahadła w takim samym czasie podczas spoczynku, co oznacza, że zegar poruszający się w opisany sposób w windzie odmierzył mniej czasu, czyli spóźnił się.",
+    "wskazowka": "W obu fazach ruchu windy należy oddzielnie obliczyć okres z efektywnym przyspieszeniem grawitacyjnym.",
+    "rysunki": [
+      "z106_1.png",
+      "z106_1_2.png",
+      "z106_1_3.png",
+      "z106_1_4.png",
+      "z106_1_5.png",
+      "z106_1_6.png",
+      "z106_1_7.png",
+      "z106_1_8.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: przepisano pełne wzory, pierwiastki, ułamki i indeksy z s. 278–279.",
+      "rozwiazanie: rozdzielono rachunki stron L i P na wiersze tabeli zgodnie z konwencją portalu."
+    ],
+    "uwagi": "Rozwiązanie zakłada 0 < a < g oraz pomija efekty fazowe przy zmianie przyspieszenia."
+  },
+  {
+    "id": "z107.1",
+    "decyzja": "włączyć",
+    "dzial": "fale-optyka",
+    "temat": "FO01",
+    "wymagania": "I.7, I.19, I.1",
+    "typ": "otwarte",
+    "wstep": "Częstotliwość podstawowa drgań struny określona jest równaniem f = (1)/(2 · l) √(F/μ), gdzie: l – jest długością struny, F – siłą naciągu struny, µ – gęstością liniową – masą struny o długości 1 metra μ = m/l. Jedna z gitar posiada strunę wykonaną ze stali, a druga z nylonu, przy czym obie struny o tej samej długości nastrojone są na taką samą częstotliwość. Struna stalowa w porównaniu z nylonową ma 7-krotnie większą gęstość i 2-krotnie mniejsze pole przekroju poprzecznego.",
+    "polecenie": "Oblicz stosunek siły naciągu struny stalowej do siły naciągu struny nylonowej.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "F_{1}/F_{2}",
+        "wartosc": 3.5,
+        "jednostka": "",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "F_{1}/F_{2} = 3,5",
+    "rozwiazanie": "Należy zauważyć, że struny w obu gitarach nastrojone są na tę samą częstotliwość i jednocześnie mają tę samą długość. Zatem po porównaniu równań opisujących drgania obu strun otrzymamy: F_{1}/μ_{1} = F_{2}/μ_{2}. Analizując podane w treści pojęcie gęstości liniowej struny, można dojść do wniosku, że jest to masa pewnej długości struny do tejże długości. Ponieważ masa pewnej długości struny jest równa iloczynowi objętości i gęstości, a z kolei objętość struny jest iloczynem jej długości i pola przekroju poprzecznego, można zapisać że: μ = m/l = (V ⋅ d)/l = (S ⋅ l ⋅ d)/l = S ⋅ d, czyli wyrazić gęstość liniową poprzez pole przekroju i gęstość. Wstawiając powyższą zależność do równania: F_{1}/μ_{1} = F_{2}/μ_{2}, otrzymamy równanie, F_{1}/(S_{1} ⋅ d_{1}) = F_{2}/(S_{2} ⋅ d_{2}) i po dokonaniu przekształceń oraz wstawieniu zależności między gęstościami i polami przekroju: F_{1}/F_{2} = ((1/2) ⋅ S_{2} ⋅ 7 ⋅ d_{2})/(S_{2} ⋅ d_{2}) = 3,5.",
+    "wskazowka": "Gęstość liniową można zapisać jako iloczyn gęstości materiału i pola przekroju struny.",
+    "rysunki": [
+      "z107_1.png"
+    ],
+    "poprawki": [
+      "wstep: równaniem f  → równaniem f = (1)/(2 · l) √(F/μ), ",
+      "wstep: m o długości 1 metra µ= . l → o długości 1 metra μ = m/l.",
+      "odpowiedz: s. 384: kolejność cyfr 3,5, nie 5,3.",
+      "rozwiazanie: odtworzono pierwsze równanie.",
+      "rozwiazanie: odtworzono wzór gęstości liniowej.",
+      "rozwiazanie: odtworzono podstawienia i końcowy ułamek z s. 280."
+    ],
+    "uwagi": "Wzór na częstotliwość podstawową struny podano we wstępie; zadanie wymaga przekształcenia wzoru i związku gęstości z masą i objętością."
+  },
+  {
+    "id": "z107.2",
+    "decyzja": "pominąć",
+    "dzial": "fale-optyka",
+    "temat": "FO03",
+    "wymagania": "X.9",
+    "typ": "otwarte",
+    "wstep": "Częstotliwość podstawowa drgań struny określona jest równaniem f = (1)/(2 · l) √(F/μ), gdzie: l – jest długością struny, F – siłą naciągu struny, µ – gęstością liniową – masą struny o długości 1 metra μ = m/l. Jedna z gitar posiada strunę wykonaną ze stali, a druga z nylonu, przy czym obie struny o tej samej długości nastrojone są na taką samą częstotliwość. Struna stalowa w porównaniu z nylonową ma 7-krotnie większą gęstość i 2-krotnie mniejsze pole przekroju poprzecznego.",
+    "polecenie": "Wyjaśnij, dlaczego zmiana siły naciągu struny nie zmieni długości fali powstającej w strunie.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Wyjaśnienie, że między zamocowanymi końcami mieści się połowa długości fali podstawowej.",
+    "odpowiedz": "Zapisanie uzasadnienia, np.: dla częstotliwości podstawowej drgań struny, między jej końcami zawsze mieści się połowa długości fali.",
+    "rozwiazanie": "W strunie zamocowanej z obu końców tak, jak w gitarze, przy powstaniu fali stojącej o częstotliwości podstawowej, zawsze w miejscach zamocowania struny powstają węzły fali stojącej, a na środku jej długości strzałka fali stojącej (rysunek poniżej). Długość struny jest zatem równa połowie długości fali stojącej, czyli zmiana siły naciągu struny nie spowoduje zmiany długości fali.",
+    "wskazowka": "",
+    "rysunki": [
+      "z107_1.png",
+      "z107_2_2.png"
+    ],
+    "poprawki": [
+      "wstep: równaniem f  → równaniem f = (1)/(2 · l) √(F/μ), ",
+      "wstep: m o długości 1 metra µ= . l → o długości 1 metra μ = m/l."
+    ],
+    "uwagi": "Wymaga znajomości warunków powstawania fali stojącej na strunie, niewymienionych wprost w PP 2024."
+  },
+  {
+    "id": "z108.1",
+    "decyzja": "włączyć",
+    "dzial": "magnetyzm",
+    "temat": "MG02",
+    "wymagania": "IX.2, II.20, X.13",
+    "typ": "P-F",
+    "wstep": "Większość współcześnie stosowanych głośników to głośniki dynamiczne. Budowę takiego głośnika przedstawiono na rysunku. Zmienny prąd elektryczny przepływa przez cewkę znajdującą się w stałym polu magnetycznym wytworzonym przez magnes. Prąd ten powoduje drgania cewki połączonej z membraną, a ta emituje fale akustyczne, stając się źródłem fali akustycznej. Membrana i cewka zamocowane są na elastycznych zawieszeniach, tak zwanych resorach. Źródło: http://majsterkuj.blogspot.com/2012/02/regeneracja-gosnikow.html [dostęp: 24.02.2015].",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "W wytwarzaniu dźwięku przez głośnik wykorzystane jest zjawisko indukcji elektromagnetycznej."
+      ],
+      [
+        "2",
+        "Energia fali akustycznej wytworzonej przez głośnik jest równa energii elektrycznej dostarczonej do głośnika."
+      ],
+      [
+        "3",
+        "Fala wytworzona w wyniku drgań membrany i biegnąca w powietrzu jest falą podłużną."
+      ]
+    ],
+    "poprawna": [
+      "F",
+      "F",
+      "P"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. F\n2. F\n3. P",
+    "rozwiazanie": "1. Membrana w głośniku jest poruszana przez cewkę dzięki występowaniu siły elektrodynamicznej działającej na cewkę znajdującą się w polu magnetycznym.\n2. Każda przemiana energii jest związana z jej stratami. W głośniku prąd płynący przez cewkę powoduje wydzielenie w niej ciepła będącego energią straconą.\n3. Każda fala akustyczna rozchodząca się w powietrzu jest falą podłużną.",
+    "wskazowka": "Warto rozróżnić oddziaływanie pola na przewodnik, bilans energii i kierunek drgań powietrza.",
+    "rysunki": [
+      "z108_1.png"
+    ],
+    "poprawki": [],
+    "uwagi": "Stwierdzenie CKE „Każda przemiana energii jest związana z jej stratami” jest nadmiernym uogólnieniem; w realnym głośniku występuje rozpraszanie energii, m.in. ogrzewanie cewki."
+  },
+  {
+    "id": "z108.2",
+    "decyzja": "pominąć",
+    "dzial": "fale-optyka",
+    "temat": "FO03",
+    "wymagania": "X.9, I.7",
+    "typ": "otwarte",
+    "wstep": "Większość współcześnie stosowanych głośników to głośniki dynamiczne. Budowę takiego głośnika przedstawiono na rysunku. Zmienny prąd elektryczny przepływa przez cewkę znajdującą się w stałym polu magnetycznym wytworzonym przez magnes. Prąd ten powoduje drgania cewki połączonej z membraną, a ta emituje fale akustyczne, stając się źródłem fali akustycznej. Membrana i cewka zamocowane są na elastycznych zawieszeniach, tak zwanych resorach. Źródło: http://majsterkuj.blogspot.com/2012/02/regeneracja-gosnikow.html [dostęp: 24.02.2015].",
+    "polecenie": "Głośnik umieszczono przy wylocie przeźroczystej, zamkniętej na jednym z końców plastikowej rury o długości 0,8 m. Wewnątrz rury znajdowały się bardzo małe kulki ze styropianu. Zmieniając częstotliwość dźwięku emitowanego przez głośnik, okazało się, że dla pewnej częstotliwości kulki zaczęły drgać układając się tak, jak przedstawiono na rysunku. Oblicz częstotliwość dźwięku emitowanego przez głośnik. Przyjmij, że dźwięk rozchodzi się z prędkością 340 m/s.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "f",
+        "wartosc": 318.75,
+        "jednostka": "Hz",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "f = 318,75 Hz",
+    "rozwiazanie": "We wnętrzu rury powstaje fala stojąca, która przy zamkniętym końcu rury tworzy węzeł, a przy jej wylocie strzałkę fali stojącej. Odległość pomiędzy węzłem i najbliższą jej strzałką fali stojącej jest równa 1/4 długości fali, zatem długość rury l = (3/4)λ. Długość fali określa równanie λ = v/f, zatem: f = (3 ⋅ v)/(4 ⋅ l). Po wstawieniu wartości i dokonaniu obliczeń: f = (3 ⋅ 340 m/s)/(4 ⋅ 0,8 m) = 318,75 Hz.",
+    "wskazowka": "",
+    "rysunki": [
+      "z108_1.png",
+      "z108_2_2.png"
+    ],
+    "poprawki": [
+      "polecenie: m . się z prędkością 340 s → się z prędkością 340 m/s.",
+      "rozwiazanie: odtworzono długość rury, wzór f i podstawienie z s. 280–281."
+    ],
+    "uwagi": "Wymaga warunków brzegowych fali stojącej w rurze jednostronnie zamkniętej, niewymienionych w PP 2024."
+  },
+  {
+    "id": "z108.3",
+    "decyzja": "włączyć",
+    "dzial": "drgania",
+    "temat": "Rezonans mechaniczny",
+    "wymagania": "V.7, I.7",
+    "typ": "otwarte",
+    "wstep": "Większość współcześnie stosowanych głośników to głośniki dynamiczne. Budowę takiego głośnika przedstawiono na rysunku. Zmienny prąd elektryczny przepływa przez cewkę znajdującą się w stałym polu magnetycznym wytworzonym przez magnes. Prąd ten powoduje drgania cewki połączonej z membraną, a ta emituje fale akustyczne, stając się źródłem fali akustycznej. Membrana i cewka zamocowane są na elastycznych zawieszeniach, tak zwanych resorach. Źródło: http://majsterkuj.blogspot.com/2012/02/regeneracja-gosnikow.html [dostęp: 24.02.2015].",
+    "polecenie": "Poniższy wykres przedstawia zmianę ciśnienia akustycznego wytwarzanego przez drgającą membranę, w zależności od częstotliwości napięcia doprowadzanego do cewki głośnika. Można przyjąć, że ciśnienie akustyczne jest proporcjonalne do amplitudy drgań membrany głośnika. Na podstawie: http://www.eis.com.pl/pl/modules.php ?name=Sections&sop=printpage&artid=174 [dostęp: 17.06.2015]. Zapisz, jakie zjawisko powoduje, że amplituda drgań membrany osiąga maksymalną wartość dla częstotliwości 100 Hz.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Wskazanie rezonansu.",
+    "odpowiedz": "Zjawisko rezonansu.",
+    "rozwiazanie": "Membrana z cewką zawieszona jest na sprężystych elementach (zawieszeniu górnym i resorze), stanowi zatem układ drgający. Każdy układ drgający posiada pewną charakterystyczną dla niego częstotliwość drgań własnych. Gdy częstotliwość drgań pobudzających jest zgodna z częstotliwością drgań własnych, dochodzi do wzmocnienia amplitudy drgań – rezonansu. Z tego właśnie powodu amplituda drgań membrany osiąga maksymalną wartość dla częstotliwości 100 Hz.",
+    "wskazowka": "Maksimum amplitudy występuje w pobliżu częstotliwości własnej układu.",
+    "rysunki": [
+      "z108_1.png",
+      "z108_3_2.png"
+    ],
+    "poprawki": [
+      "polecenie:  30 50 100 200 500 1000 → "
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z109.1",
+    "decyzja": "pominąć",
+    "dzial": "fale-optyka",
+    "temat": "FO01",
+    "wymagania": "X.12",
+    "typ": "otwarte",
+    "wstep": "Po pobycie we Francji turysta opowiadał o swojej fascynacji superszybkimi pociągami TGV*. Oto jego relacja: Często w porze, gdy pociąg przejeżdżał niedaleko miejscowości, w której przebywałem, stawałem na wiadukcie nad torami i obserwowałem przejeżdżający pociąg. Wiedziałem, że maszynista włącza wtedy syrenę, i że emituje ona dźwięk o częstotliwości 4 kHz. Na spacery zabierałem mojego psa, choć zaczynał wyć, gdy ją słyszał. Pewnego razu pociąg jechał tak szybko, że mimo włączonej syreny (mój pies zaczął wyć) nie słyszałem jej. Domyśliłem się, że przyczyną jest zjawisko Dopplera. * TGV – francuski szybkobieżny pociąg, osiągający w regularnej eksploatacji prędkości do 320 km/h.",
+    "polecenie": "Oceń szczegółowo całość opisanej relacji turysty oraz ustal jej wiarygodność. Wykonaj odpowiednie obliczenia, przyjmując, że człowiek może słyszeć dźwięki o częstotliwości od 20 Hz do 16 kHz. Przyjmij, że wartość prędkość dźwięku w powietrzu jest równa 340 m/s.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Wykazanie obliczeniami, że przy maksymalnej prędkości TGV częstotliwości pozostają w zakresie słyszalności.",
+    "odpowiedz": "Relacja jest nieprawdziwa. I sposób: Obliczenie częstotliwości odbieranych przez obserwatora przy zbliżaniu i oddalaniu f_{z} = 5,42 [kHz], f_{od} = 3,17 [kHz]. Syrena pociągu była cały czas słyszalna dla obserwatora. II sposób: Obliczenie wartości prędkości, z jaką musiałby poruszać się pociąg, by odbierana częstotliwość była poza zakresem słyszalności v_{p} = 255 m/s.",
+    "rozwiazanie": "Należy zbadać, jakie częstotliwości odbiera obserwator, gdy pociąg się do niego zbliża i gdy się oddala. Na tej podstawie oraz na podstawie podanego w treści zakresu częstotliwości słyszanych przez człowieka można ocenić prawdziwość relacji. Gdy pociąg się zbliża obserwator odbiera częstotliwość: f_{z} = f · v/(v − v_{max}) = 4 · 340/(340 − 88,9) = 5,42 [kHz · ((m/s) − (m/s))/(m/s) = kHz · (m/s)/(m/s) = kHz]. Gdy się oddala: f_{z} = f · v/(v + v_{max}) = 4 · 340/(340 + 88,9) = 3,17 [kHz · ((m/s) − (m/s))/(m/s) = kHz · (m/s)/(m/s) = kHz]. Odpowiedź: Relacja jest nieprawdziwa. Syrena pociągu była cały czas słyszalna dla obserwatora. II sposób Można obliczyć, z jaką prędkością powinien poruszać się pociąg, by odbierana częstotliwość przekroczyła zakres słyszalności. f_{max} = f · v/(v − v_{p}) ⇒ f_{max} · (v − v_{p}) = f · v ⇒ f_{max} · v − f_{max} · v_{p} = f · v f_{max} · v − f · v = f_{max} · v_{p} ⇒ · v_{p} = (v(f_{max} − f))/(f_{max}) v_{p} = (f_{max} · v)/f − v = (16000 · 340)/4000 − 340 = 255 m/s = 918 km/h Odpowiedź: Relacja jest nieprawdziwa, z tak wielką prędkością nie porusza się żaden pociąg.",
+    "wskazowka": "",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: ;1 do 320 ƒ . → do 320 km/h.",
+      "polecenie: przywrócono prędkość dźwięku.",
+      "odpowiedz: odtworzono symbole, wartości i jednostki.",
+      "rozwiazanie: odtworzono wzory z s. 281, włącznie z błędnym mianownikiem w ostatnim wierszu źródła."
+    ],
+    "uwagi": "Wymaga ilościowego efektu Dopplera poza zakresem X.12: prędkość źródła nie jest znacznie mniejsza od prędkości fali, a drugi sposób wymaga aż 0,75 prędkości dźwięku. CKE s. 281 zawiera błędny mianownik f zamiast f_{max} w końcowym podstawieniu i błędny zapis jednostek; zachowano źródło, wynik 255 m/s jest zgodny z poprawnym wzorem."
+  },
+  {
+    "id": "z110.1",
+    "decyzja": "włączyć",
+    "dzial": "fale-optyka",
+    "temat": "FO01",
+    "wymagania": "X.1, II.4, I.19",
+    "typ": "otwarte",
+    "wstep": "Po powierzchni jeziora płynęły w tym samym kierunku 2 motorówki w odległości 20 m od siebie (patrz rysunek). Wartości prędkości motorówek były takie same i równe 10 m/s. Prędkość fal wzbudzanych przez płynące motorówki, rozchodzących się po powierzchni wody wynosi 2 m/s. Silniki motorówek emitowały dźwięki o częstotliwości 100 Hz każdy. W pewnej chwili motorówki minęły wędkarza siedzącego w łódce w połowie odległości między torami motorówek.",
+    "polecenie": "Oblicz, w jakiej odległości od wędkarza znajdowały się motorówki w chwili, gdy wzbudzane przez nie fale rozchodzące się po powierzchni wody dotarły do niego.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "x",
+        "wartosc": 50.0,
+        "jednostka": "m",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "x = 50 m",
+    "rozwiazanie": "Motorówka porusza się z prędkością o wartości v = 10 m/s. Droga, jaką pokonała ona w czasie t, równa będzie v·t w kierunku równoległym do osi łódki wędkarza. Jednocześnie prędkość fal wzbudzanych przez płynące motorówki, rozchodzących się po powierzchni wody wynosi v_{1} = 2 m/s i drogę pokonaną przez falę możemy obliczyć ze wzoru v_{1}·t. Szukana przez nas odległość oznaczona została na poniższym rysunku przez x. Z porównania pola trójkąta liczonego:\n1. wysokość wynosi d a podstawa v·t oraz\n2. wysokość wynosi x i podstawie v_{1}·t otrzymujemy: (v·t·d)/2 = (v_{1}·t·x)/2. Po podstawieniu danych i skróceniu obliczamy x: x = (v·d)/v_{1} = (10·10)/2 = 50\nx = 50 m.",
+    "wskazowka": "Geometria stycznej do czoła fali pozwala powiązać odległości z prędkościami.",
+    "rysunki": [
+      "z110_1.png"
+    ],
+    "poprawki": [
+      "wstep: m od siebie (patrz rysunek). Wartości prędkości motorówek były takie same i równe 10 s . → od siebie (patrz rysunek). Wartości prędkości motorówek były takie same i równe 10 m/s.",
+      "wstep: m wody wynosi 2 s . → wody wynosi 2 m/s.",
+      "wstep:  v v → ",
+      "rozwiazanie: m Motorówka porusza się z prędkością o wartości v =10 s . → Motorówka porusza się z prędkością o wartości v = 10 m/s.",
+      "rozwiazanie: m v1 =2 s → v_{1} = 2 m/s",
+      "rozwiazanie: odtworzono równanie pól i podstawienie.",
+      "rozwiazanie: zapis indeksów dolnych zgodnie z konwencją portalu.",
+      "rozwiazanie: przywrócono nowy wiersz przed wynikiem z jednostką."
+    ],
+    "uwagi": "Prędkość źródła większa od prędkości fal; włączono jako zadanie geometryczne o rozchodzeniu fal, a nie ilościowy efekt Dopplera. Rysunek pomocniczy rozwiązania na s. 282 nie ma odrębnej nazwy PNG w ekstrakcji; nie nadano fikcyjnej nazwy."
+  },
+  {
+    "id": "z110.2",
+    "decyzja": "włączyć",
+    "dzial": "fale-optyka",
+    "temat": "FO01",
+    "wymagania": "X.12, X.1",
+    "typ": "P-F",
+    "wstep": "Po powierzchni jeziora płynęły w tym samym kierunku 2 motorówki w odległości 20 m od siebie (patrz rysunek). Wartości prędkości motorówek były takie same i równe 10 m/s. Prędkość fal wzbudzanych przez płynące motorówki, rozchodzących się po powierzchni wody wynosi 2 m/s. Silniki motorówek emitowały dźwięki o częstotliwości 100 Hz każdy. W pewnej chwili motorówki minęły wędkarza siedzącego w łódce w połowie odległości między torami motorówek.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Dokładnie w chwili mijania wędkarza przez jedną z motorówek częstotliwość dźwięku odbieranego przez niego wynosiła 100 Hz. Uwzględnij fakt, że dźwięk dociera do wędkarza z opóźnieniem."
+      ],
+      [
+        "2",
+        "Prędkość dźwięku w wodzie ma większą wartość niż prędkość dźwięku w powietrzu."
+      ]
+    ],
+    "poprawna": [
+      "F",
+      "P"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. F\n2. P",
+    "rozwiazanie": "1. W momencie, gdy motorówka mija wędkarza, porusza się tak, że wektor jej prędkości jest równoległy do toru jej ruchu. Jednocześnie fala dźwiękowa emitowana jest izotropowo (w każdą stronę). Najkrótsza odległość między motorówką, a wędkarzem jest w tym momencie prostopadła do toru ruchu motorówki. Obserwator w tym momencie słyszy dźwięk, który był wysłany nieco wcześniej. Wówczas prędkość motorówki ma niezerową składową w kierunku obserwatora (motorówka mija wędkarza, a dźwięk dociera do niego z opóźnieniem). Z efektu Dopplera wiadomo, że w sytuacji, gdy źródło zbliża się do obserwatora częstotliwość odbieranego dźwięku jest wyższa niż nadawanego, zatem różna od 100 Hz.\n2. Woda jest ośrodkiem gęstszym niż powietrze, zatem prędkość rozchodzenia się fali dźwiękowej, która jest falą mechaniczną wzrasta.",
+    "wskazowka": "Należy uwzględnić położenie źródła w chwili emisji dźwięku, a nie w chwili jego odbioru.",
+    "rysunki": [
+      "z110_1.png"
+    ],
+    "poprawki": [
+      "wstep: m od siebie (patrz rysunek). Wartości prędkości motorówek były takie same i równe 10 s . → od siebie (patrz rysunek). Wartości prędkości motorówek były takie same i równe 10 m/s.",
+      "wstep: m wody wynosi 2 s . → wody wynosi 2 m/s.",
+      "wstep:  v v → ",
+      "rysunki: przypisano wspólny rysunek z zadania 110 (z110_1.png), obecny w ekstrakcji z110.1."
+    ],
+    "uwagi": "Uzasadnienie CKE zdania 2 jest nadmiernym uproszczeniem: prędkość dźwięku zależy także od sprężystości ośrodka, nie tylko od gęstości."
+  },
+  {
+    "id": "z111.1",
+    "decyzja": "pominąć",
+    "dzial": "fale-optyka",
+    "temat": "Zwierciadła kuliste",
+    "wymagania": "X.6",
+    "typ": "otwarte",
+    "wstep": "W pracowni fizycznej znajdowały się 2 identyczne zwierciadła kuliste wklęsłe o takich samych promieniach krzywizny R. Uczniowie postanowili zbudować z nich model kuli. Połowa tej kuli miała odbijać światło, natomiast druga połowa miała być ekranem. Wewnętrzną powierzchnię jednego ze zwierciadeł pomalowali białą, matową farbą tworzącą ekran, na którym mogli obserwować obrazy tworzone przez zwierciadło odbijające światło. Oba zwierciadła ustawili względem siebie tak, że ich środki krzywizn znajdowały się w tym samym punkcie. Wzdłuż osi optycznej obu zwierciadeł przemieszczali małą świecącą żarówkę, której włókno stanowiło świecący przedmiot (rysunek). Uczniowie, przemieszczając żarówkę wzdłuż osi optycznej zwierciadeł, stwierdzili, że jedynie w jednym położeniu żarówki mogą obserwować jej ostry, powiększony obraz na powierzchni matowego zwierciadła.",
+    "polecenie": "Wyjaśnij, dlaczego uczniowie mogli zaobserwować na powierzchni matowego zwierciadła jedynie powiększony, ostry obraz obiektu.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Wyjaśnienie, w jakim zakresie odległości powstaje rzeczywisty powiększony obraz i dlaczego obraz pomniejszony nie powstaje na ekranie.",
+    "odpowiedz": "Aby w opisanej sytuacji na ekranie powstał obraz powiększony, przedmiot musi znajdować się w odległości R/2 < x < R. Dla odległości x z przedziału od R do 2R powstanie obraz pomniejszony.",
+    "rozwiazanie": "Ponieważ w opisanej sytuacji na ekranie musi powstać obraz rzeczywisty, zatem odległość przedmiotu od zwierciadła x, musi być większa od ogniskowej zwierciadła, czyli R/2, a mniejsza od R (dla x mniejszego od R/2 powstanie obraz pozorny niemożliwy do obserwacji na ekranie). Dla x z przedziału od R/2 do R powstanie obraz rzeczywisty powiększony w odległości większej od 2R, natomiast dla x z przedziału R do 2R powstanie oraz pomniejszony pomiędzy ogniskiem i środkiem krzywizny zwierciadła niemożliwy do obserwacji w opisanej sytuacji. Sytuację tę przedstawia graficzna interpretacja równania zwierciadła (wykres ogranicza się jedynie do części dotyczącej obrazów rzeczywistych).",
+    "wskazowka": "",
+    "rysunki": [
+      "z111_1.png",
+      "z111_1_2.png"
+    ],
+    "poprawki": [
+      "wstep:  zwierciadło odbijające → ",
+      "odpowiedz: R2 < x < R → R/2 < x < R",
+      "rozwiazanie: odtworzono ułamki i usunięto etykiety wykresu z tekstu."
+    ],
+    "uwagi": "Obrazy w zwierciadłach kulistych nie są wymagane w PP 2024. W rozwiązaniu CKE błędnie podano, że dla całego przedziału R/2 < x < R zachodzi y > 2R; rzeczywiście y > R, a y = 2R tylko dla x = 2R/3. Zachowano tekst źródłowy."
+  },
+  {
+    "id": "z111.2",
+    "decyzja": "pominąć",
+    "dzial": "fale-optyka",
+    "temat": "Zwierciadła kuliste",
+    "wymagania": "X.6",
+    "typ": "otwarte",
+    "wstep": "W pracowni fizycznej znajdowały się 2 identyczne zwierciadła kuliste wklęsłe o takich samych promieniach krzywizny R. Uczniowie postanowili zbudować z nich model kuli. Połowa tej kuli miała odbijać światło, natomiast druga połowa miała być ekranem. Wewnętrzną powierzchnię jednego ze zwierciadeł pomalowali białą, matową farbą tworzącą ekran, na którym mogli obserwować obrazy tworzone przez zwierciadło odbijające światło. Oba zwierciadła ustawili względem siebie tak, że ich środki krzywizn znajdowały się w tym samym punkcie. Wzdłuż osi optycznej obu zwierciadeł przemieszczali małą świecącą żarówkę, której włókno stanowiło świecący przedmiot (rysunek). Uczniowie, przemieszczając żarówkę wzdłuż osi optycznej zwierciadeł, stwierdzili, że jedynie w jednym położeniu żarówki mogą obserwować jej ostry, powiększony obraz na powierzchni matowego zwierciadła.",
+    "polecenie": "Wykaż, że powiększenie ostrego obrazu obiektu obserwowanego na powierzchni matowego zwierciadła jest równe 3.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Wyznaczenie x = 2R/3 z równania zwierciadła oraz obliczenie powiększenia p = 3.",
+    "odpowiedz": "Ekran znajduje się w odległości 2·R od zwierciadła, zatem y = 2·R. Ponieważ f = R/2, zatem 2/R = 1/x + 1/(2 ⋅ R). Czyli x = (2 ⋅ R)/3. Powiększenie p = y/x = (2 ⋅ R)/((2 ⋅ R)/3) = 3.",
+    "rozwiazanie": "Ekran znajduje się w odległości 2·R od zwierciadła, zatem y = 2·R. Ponieważ f = R/2, zatem 2/R = 1/x + 1/(2 ⋅ R). Czyli x = (2 ⋅ R)/3. Powiększenie p = y/x = (2 ⋅ R)/((2 ⋅ R)/3) = 3.",
+    "wskazowka": "",
+    "rysunki": [
+      "z111_1.png"
+    ],
+    "poprawki": [
+      "wstep:  zwierciadło odbijające → ",
+      "odpowiedz: odtworzono równanie zwierciadła i powiększenie.",
+      "rozwiazanie: odtworzono równanie zwierciadła i powiększenie."
+    ],
+    "uwagi": "Równanie zwierciadła kulistego i powiększenie obrazu w zwierciadle poza PP 2024."
+  },
+  {
+    "id": "z112.1",
+    "decyzja": "pominąć",
+    "dzial": "fale-optyka",
+    "temat": "Zwierciadła kuliste",
+    "wymagania": "X.6",
+    "typ": "otwarte",
+    "wstep": "",
+    "polecenie": "Uzupełnij zdanie, wpisując w wykropkowane miejsca odpowiednie słowa wybrane z nawiasu. (płaskim, wklęsłym, wypukłym, powiększonym, równym przedmiotowi, pomniejszonym, prostym, odwróconym) Boczne lusterko w samochodzie ma zapewnić kierowcy jak największe pole widzenia. Dlatego jest zwierciadłem ………… , gdyż obraz, jaki w nim uzyskujemy, jest zawsze obrazem ………… i ………… .",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Wypukłym, prostym, pomniejszonym (dwie ostatnie cechy w dowolnej kolejności).",
+    "odpowiedz": "wypukłym, prostym, pomniejszonym",
+    "rozwiazanie": "Należy zwrócić uwagę, na najważniejszą cechę lusterka bocznego, o której mówi treść zadania – ma zapewnić jak największe pole widzenia. Obraz ten powinien być zawsze obrazem prostym. Tę własność ma zwierciadło wypukłe. Obraz otrzymywany w takim zwierciadle jest zawsze pomniejszony i prosty. Można też skorzystać z wykresu y(x) zależności odległości obrazu od zwierciadła y od odległości przedmiotu x i potrzebne cechy odczytać z tego wykresu.",
+    "wskazowka": "",
+    "rysunki": [],
+    "poprawki": [
+      "rozwiazanie: odtworzono oznaczenia wykresu.",
+      "polecenie: przywrócono wykropkowane miejsca na odpowiedzi z PDF."
+    ],
+    "uwagi": "Cechy obrazów w zwierciadle wypukłym nie są wymagane w PP 2024."
+  },
+  {
+    "id": "z113.1",
+    "decyzja": "włączyć",
+    "dzial": "fale-optyka",
+    "temat": "FO02",
+    "wymagania": "X.6, I.6",
+    "typ": "rysunek",
+    "wstep": "Rozważmy pokazane na rysunku 2 stykające się ze sobą zwierciadła płaskie, których płaszczyzny są do siebie prostopadłe. Ich odbijające powierzchnie są prostopadłe do płaszczyzny rysunku i znajdują się po wewnętrznej stronie tworzonego przez nie narożnika. Jeżeli do wnętrza takiego narożnika wpadnie promień światła biegnący w płaszczyźnie rysunku i odbije się od obu zwierciadeł, to można wykazać, że promień odbity będzie zawsze równoległy do padającego.",
+    "polecenie": "Na poniższym rysunku narysuj dalszy bieg promienia światła padającego na układ zwierciadeł w opisanej sytuacji. Analizując wartości kątów padania oraz odbicia, udowodnij, że promień wychodzący będzie równoległy do wchodzącego.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Poprawny bieg promienia i dowód równoległości za pomocą sumy kątów.",
+    "odpowiedz": "Suma kątów wewnętrznych przy zmianach kierunku promienia jest równa: α + α + (90°– α) + (90°– α) = 180°, czyli promień wychodzący będzie równoległy do wchodzącego.",
+    "rozwiazanie": "Podczas odbić od obu zwierciadeł musi być spełnione prawo odbicia (kąt padania promienia światła na dane zwierciadło równy jest kątowi odbicia, a także promień padający, prosta prostopadła do powierzchni odbijającej oraz promień odbity leżą we wspólnej płaszczyźnie). Dalszy bieg promienia światła z zaznaczonymi kątami padania i odbicia oraz innymi kątami został pokazany na rysunku. Jak widać z rysunku, podczas odbicia od pierwszego zwierciadła kąt padania i kąt odbicia są równe α, natomiast podczas odbicia od drugiego zwierciadła kąt padania i kąt odbicia są równe 90° – α. Suma kątów wewnętrznych przy zmianach kierunku promienia jest równa α + α + (90°– α) + (90°– α) = 180°, czyli promień wychodzący będzie równoległy do wchodzącego i będzie biegł w przeciwną stronę.",
+    "wskazowka": "Przy każdym odbiciu kąt względem normalnej pozostaje taki sam po obu stronach normalnej.",
+    "rysunki": [
+      "z113_1.png",
+      "z113_1_2.png",
+      "z113_1_3.png",
+      "z113_1_4.png"
+    ],
+    "poprawki": [],
+    "uwagi": ""
+  },
+  {
+    "id": "z113.2",
+    "decyzja": "włączyć",
+    "dzial": "fale-optyka",
+    "temat": "FO02",
+    "wymagania": "X.6, I.6",
+    "typ": "rysunek",
+    "wstep": "Rozważmy pokazane na rysunku 2 stykające się ze sobą zwierciadła płaskie, których płaszczyzny są do siebie prostopadłe. Ich odbijające powierzchnie są prostopadłe do płaszczyzny rysunku i znajdują się po wewnętrznej stronie tworzonego przez nie narożnika. Jeżeli do wnętrza takiego narożnika wpadnie promień światła biegnący w płaszczyźnie rysunku i odbije się od obu zwierciadeł, to można wykazać, że promień odbity będzie zawsze równoległy do padającego.",
+    "polecenie": "Opisana wcześniej sytuacja była szczególna. Płaszczyzna padania światła na pierwsze zwierciadło była prostopadła do płaszczyzn obu zwierciadeł. Po odbiciu od obu zwierciadeł promień wychodzący był równoległy do wchodzącego. W ogólnym przypadku trzeba zastosować układ trzech zwierciadeł tworzących narożnik prostopadłościanu, których powierzchnie odbijające znajdują się po wewnętrznej stronie tego narożnika. Jeżeli do wnętrza takiego narożnika wpadnie promień światła i odbije się od wszystkich zwierciadeł, to promień odbity będzie równoległy do padającego (patrz rysunek). Narysuj na dowolnym z poniższych rysunków przykładową sytuację, w której promień światła pada na opisany wcześniej układ trzech zwierciadeł i zostaje odbity z powrotem w kierunku, z którego padł (promień wychodzący z układu równoległy do przychodzącego), ale nie odbijając się od wszystkich trzech zwierciadeł.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Rysunek jednego odbicia prostopadłego lub dwóch odbić w płaszczyźnie prostopadłej do obu zwierciadeł.",
+    "odpowiedz": "Sytuacje spełniające warunki polecenia są następujące:\n– promień pada na jedno ze zwierciadeł prostopadle do jego płaszczyzny i odbija się,\n– promień odbija się od dwóch zwierciadeł w taki sposób, że płaszczyzna padania promienia jest prostopadła do płaszczyzn obu tych zwierciadeł. Kilka przykładowych rysunków spełniających warunki polecenia znajduje się poniżej.",
+    "rozwiazanie": "W pewnych szczególnych przypadkach promień światła może po odbiciu od jednego albo dwóch zwierciadeł zostać odbity w kierunku, z którego padł, ale muszą być spełnione odpowiednie warunki. Jeżeli promień padnie na jedno ze zwierciadeł prostopadle do jego płaszczyzny, to odbije się od niego i pobiegnie w przeciwną stronę tą samą drogą, co promień padający. Inną możliwością jest odbicie od dwóch zwierciadeł w taki sposób, że płaszczyzna padania promienia jest prostopadła do płaszczyzn obu tych zwierciadeł.",
+    "wskazowka": "W szczególnym przypadku wystarczy przeanalizować promień padający prostopadle do jednej płaszczyzny.",
+    "rysunki": [
+      "z113_1.png",
+      "z113_2_2.png",
+      "z113_2_3.png",
+      "z113_2_4.png",
+      "z113_2_5.png",
+      "z113_2_6.png",
+      "z113_2_7.png",
+      "z113_2_8.png"
+    ],
+    "poprawki": [
+      "polecenie: usunięto podpis rysunku omyłkowo włączony do tekstu; rysunek jest wskazany w polu rysunki.",
+      "odpowiedz: usunięto podpis rysunku omyłkowo włączony do tekstu; rysunek jest wskazany w polu rysunki.",
+      "typ: rysunek — polecenie wymaga konstrukcji graficznej."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z113.3",
+    "decyzja": "włączyć",
+    "dzial": "fale-optyka",
+    "temat": "FO02",
+    "wymagania": "X.6, I.14, X.5",
+    "typ": "P-F",
+    "wstep": "Rozważmy pokazane na rysunku 2 stykające się ze sobą zwierciadła płaskie, których płaszczyzny są do siebie prostopadłe. Ich odbijające powierzchnie są prostopadłe do płaszczyzny rysunku i znajdują się po wewnętrznej stronie tworzonego przez nie narożnika. Jeżeli do wnętrza takiego narożnika wpadnie promień światła biegnący w płaszczyźnie rysunku i odbije się od obu zwierciadeł, to można wykazać, że promień odbity będzie zawsze równoległy do padającego.",
+    "polecenie": "Opisane wcześniej układy odbijające światło z powrotem w kierunku miejsca, z którego padło, nazywane są retroreflektorami. Niekiedy ich budowa jest bardziej skomplikowana – mogą być w nich wykorzystywane także np. soczewki czy też pryzmaty. Retroreflektory znalazły szerokie zastosowanie między innymi w elementach odblaskowych stosowanych w pojazdach, przy drogach czy też przez pieszych. Dzięki retroreflektorom umieszczonym na Księżycu możliwe są precyzyjne pomiary odległości do niego przy użyciu kierowanej tam wiązki laserowej na podstawie pomiaru czasu przejścia światła w obie strony. Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Dokładność wyznaczenia odległości do Księżyca opisaną metodą jest tym lepsza, im lepsza jest dokładność pomiaru czasu przelotu impulsów laserowych w obie strony."
+      ],
+      [
+        "2",
+        "Każdy promień światła, który padnie na dowolny retroreflektor, musi po wyjściu z niego być równoległy do promienia wchodzącego."
+      ],
+      [
+        "3",
+        "Fosforyzujące przedmioty, które świecą w całkowitej ciemności, pokryte są warstwą wielu bardzo małych retroreflektorów."
+      ]
+    ],
+    "poprawna": [
+      "P",
+      "F",
+      "F"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. P\n2. F\n3. F",
+    "rozwiazanie": "1. Jeżeli impuls laserowy przemierza podwójną odległość do retroreflektora na Księżycu (droga tam i z powrotem) w czasie t, to odległość do tego retroreflektora wynosi d = (c ⋅ t)/2, gdzie c jest prędkością światła. Jak widać, wyznaczana odległość jest proporcjonalna do czasu przelotu impulsów laserowych w obie strony, więc im mniejsza niepewność pomiaru czasu ∆t, tym mniejsza niepewność wyznaczenia odległości ∆d.\n2. Wykorzystując opisany wcześniej retroreflektor zbudowany ze zwierciadeł płaskich, można znaleźć przykład pokazujący, że wychodzący promień nie musi być równoległy do promienia wchodzącego. Może się tak zdarzyć na przykład, gdy promień padnie na jedno zwierciadło pod pewnym kątem (nie prostopadle do płaszczyzny tego zwierciadła) i po odbiciu od niego nie padnie na żadne inne zwierciadło. Przykłady takiej sytuacji przedstawiono na poniższym rysunku trójwymiarowo i w przekroju poprzecznym.\n3. Retroreflektory odbijają padające na nie światło, więc nie mogą świecić w całkowitej ciemności. Przedmioty, o których mowa w bieżącym zdaniu są widoczne przy zupełnym braku światła dzięki wcześniejszemu naświetleniu i opierają się na zupełnie innym zjawisku.",
+    "wskazowka": "Warto rozważyć drogę impulsu światła w obie strony i różnicę między odbiciem a własną emisją.",
+    "rysunki": [
+      "z113_1.png",
+      "z113_3_2.png",
+      "z113_3_3.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: c ⋅ t (droga tam i z powrotem) w czasie t, to odległość do tego retroreflektora wynosi d = , 2 → (droga tam i z powrotem) w czasie t, to odległość do tego retroreflektora wynosi d = (c ⋅ t)/2,",
+      "rozwiazanie: usunięto podpis rysunku omyłkowo włączony do tekstu; rysunek jest wskazany w polu rysunki."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z114.1",
+    "decyzja": "włączyć",
+    "dzial": "fale-optyka",
+    "temat": "FO02",
+    "wymagania": "X.6",
+    "typ": "otwarte",
+    "wstep": "Podczas nurkowania w akwenie wodnym można po skierowaniu wzroku w stronę powierzchni wody zaobserwować okrąg (tzw. okna Snella), w tym którym widać obiekty znajdujące się powyżej powierzchni wody. Efekt ten powstaje w wyniku załamania światła. Przykładowy widok nurka na tle okna Snella przedstawia fotografia. Źródło: http://deskarati.com/page/19/?tpref=eco [dostęp: 09.10.2014].",
+    "polecenie": "Wykaż, że jeśli współczynnik załamania wody jest równy 1,33, to kąt pomiędzy pionem i krawędzią okna Snella wynosi około 49°.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Zastosowanie sin α = 1/n i wykazanie, że α ≈ 49°.",
+    "odpowiedz": "α≈ 49°",
+    "rozwiazanie": "Powstanie okna Snella związane jest ze zjawiskiem załamania światła przy jego przejściu z wody do powietrza i związanym z nim zjawiskiem całkowitego wewnętrznego odbicia. Dla opisanej sytuacji można wykonać pomocniczy rysunek, na którym R jest promieniem okna Snella, x głębokością, na jakiej znajduje się nurek a α_{gr} granicznym kątem padania światła, dla którego kąt załamania β = 90°. Warunek graniczny dla zajścia całkowitego wewnętrznego odbicia opisany jest równaniem sin α_{gr} = 1/n. Zatem po wstawieniu za n do powyższego równania podanej w treści wartości współczynnika załamania wody można obliczyć (korzystając z tablic matematycznych lub kalkulatora) kąt padania światłaα≈ 49° .",
+    "wskazowka": "Krawędź okna odpowiada granicznej sytuacji załamania.",
+    "rysunki": [
+      "z114_1.png",
+      "z114_1_2.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: o światła, dla którego kąt załamania β = 90 . → światła, dla którego kąt załamania β = 90°.",
+      "rozwiazanie: 1 sin α . gr = n → sin α_{gr} = 1/n.",
+      "rozwiazanie: zapis indeksów dolnych zgodnie z konwencją portalu."
+    ],
+    "uwagi": "We wstępie zachowano niezręczność redakcyjną źródła „tzw. okna Snella), w tym którym”."
+  },
+  {
+    "id": "z114.2",
+    "decyzja": "włączyć",
+    "dzial": "fale-optyka",
+    "temat": "FO02",
+    "wymagania": "X.6",
+    "typ": "P-F",
+    "wstep": "Podczas nurkowania w akwenie wodnym można po skierowaniu wzroku w stronę powierzchni wody zaobserwować okrąg (tzw. okna Snella), w tym którym widać obiekty znajdujące się powyżej powierzchni wody. Efekt ten powstaje w wyniku załamania światła. Przykładowy widok nurka na tle okna Snella przedstawia fotografia. Źródło: http://deskarati.com/page/19/?tpref=eco [dostęp: 09.10.2014].",
+    "polecenie": "Nurek leży na dnie zbiornika i patrzy do góry. Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Obserwowana przez nurka średnica okna Snella zależy od głębokości, na jakiej znajduje się nurek."
+      ],
+      [
+        "2",
+        "Światło słoneczne wnika do wody jedynie w obszarze okna Snella."
+      ],
+      [
+        "3",
+        "Jeśli akwen wodny ma małą głębokość, to poza obszarem okna Snella nurek będzie widział obraz dna zbiornika."
+      ]
+    ],
+    "poprawna": [
+      "P",
+      "F",
+      "P"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. P\n2. F\n3. P",
+    "rozwiazanie": "1. Kąt α_{gr}, dla którego zachodzi zjawisko całkowitego wewnętrznego odbicia, jest w opisanej sytuacji wielkością stałą. Zatem wraz ze zmianą głębokości x, na jakiej znajduje się nurek, zmieni się również promień R okna Snella.\n2. Ponieważ przy przejściu światła słonecznego z powietrza do wody światło przechodzi z ośrodka o mniejszym współczynniku załamania do ośrodka o większym współczynniku załamania, to kąt załamania jest zawsze mniejszy od kąta padania. Zatem światło wnika do wody niezależnie od wartości kąta padania.\n3. Przy dużej głębokości akwenu wodnego światło odbite od powierzchni wody i kierujące się w głąb akwenu wodnego ulegnie rozproszeniu i pochłonięciu w wodzie. Natomiast w akwenach o małej głębokości dotrze ono do dna akwenu, umożliwiając jego obserwację.",
+    "wskazowka": "Warto rozróżnić kierunek przejścia światła z powietrza do wody i z wody do powietrza.",
+    "rysunki": [
+      "z114_1.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: zapis indeksów dolnych zgodnie z konwencją portalu."
+    ],
+    "uwagi": "We wstępie zachowano niezręczność redakcyjną źródła „tzw. okna Snella), w tym którym”."
+  },
+  {
+    "id": "z115.1",
+    "decyzja": "włączyć",
+    "dzial": "fale-optyka",
+    "temat": "FO02",
+    "wymagania": "X.6, X.4",
+    "typ": "P-F",
+    "wstep": "W szklanym naczyniu znajduje się przeźroczysta ciecz o nieznanym bezwzględnym współczynniku załamania n. Monochromatyczną wiązkę światła laserowego o barwie zielonej skierowano pionowo w dół. Wewnątrz naczynia umieszczono małe lusterko odbijające promień światła, uzyskując bieg promienia przedstawiony na rysunku.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Lusterko odbijające promień światła lasera zostało skręcone w lewo w stosunku do poziomu o kąt β."
+      ],
+      [
+        "2",
+        "Możliwe jest takie ustawienie lusterka w cieczy, by po odbiciu promień lasera był równoległy do promienia padającego."
+      ],
+      [
+        "3",
+        "Zastąpienie światła lasera wiązką światła białego spowoduje rozszczepienia promienia światła na granicy ośrodków (w punkcie A)."
+      ]
+    ],
+    "poprawna": [
+      "F",
+      "P",
+      "P"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. F\n2. P\n3. P",
+    "rozwiazanie": "1. Jeżeli na rysunku ilustrującym bieg promienia dorysujemy normalną do powierzchni lusterka (linia przerywana) to widać, że lusterko powinno być skręcone o kąt 0,5β, a nie o kąt β. Można to także zauważyć, analizując, o jaki kąt skręcono normalną padania.\n2. Jeżeli lusterko będzie ustawione poziomo, to możliwe jest, by promień odbity lasera był równoległy do promienia padającego.\n3. Zastąpienie jednobarwnej wiązki światła lasera wiązką światła białego może spowodować rozszczepienia promienia światła na granicy ośrodków, ponieważ różne barwy będą się załamywać pod różnymi kątami na granicy ciecz–powietrze. Możliwa jest więc np. taka sytuacja, że po skierowaniu wiązki światła białego podczas rozszczepienia na granicy ciecz– powietrze promień światła o barwie zielonej, oznaczony przez (z), będzie „ślizgał się” po powierzchni granicznej, promień o barwie czerwonej (cz) przejdzie do powietrza, a dla promienia o barwie niebieskiej (n) wystąpi całkowite wewnętrzne odbicie w cieczy.",
+    "wskazowka": "Kąty odbicia należy mierzyć względem normalnej do lusterka, a nie względem jego powierzchni.",
+    "rysunki": [
+      "z115_1.png",
+      "z115_1_2.png"
+    ],
+    "poprawki": [],
+    "uwagi": ""
+  },
+  {
+    "id": "z115.2",
+    "decyzja": "włączyć",
+    "dzial": "fale-optyka",
+    "temat": "FO02",
+    "wymagania": "X.6, X.18e",
+    "typ": "otwarte",
+    "wstep": "W szklanym naczyniu znajduje się przeźroczysta ciecz o nieznanym bezwzględnym współczynniku załamania n. Monochromatyczną wiązkę światła laserowego o barwie zielonej skierowano pionowo w dół. Wewnątrz naczynia umieszczono małe lusterko odbijające promień światła, uzyskując bieg promienia przedstawiony na rysunku.",
+    "polecenie": "Napisz, w jaki sposób można wyznaczyć bezwzględny współczynnik załamania światła dla tej cieczy, korzystając z zaznaczonego na rysunku kąta β. Zapisz wzór pozwalający obliczyć wartość tego współczynnika.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Rozpoznanie kąta granicznego β i wyprowadzenie n = 1/sin β.",
+    "odpowiedz": "n = 1/sin β",
+    "rozwiazanie": "Sytuacja przedstawiona na rysunku dotyczy zjawiska całkowitego wewnętrznego odbicia. Kąt padania promienia na powierzchnię graniczną (cieczy i powietrza) jest równy β (kąty naprzemianległe wewnętrzne). Kąt załamania jest w przypadku biegu promienia przedstawionego na rysunku (ślizgającego się wzdłuż powierzchni cieczy) równy 90º. Prawo załamania można więc zapisać: n_{p}/n = (sin β)/(sin 90°), gdzie przez n_{p} oznaczono bezwzględny współczynnik załamania powietrza, a przez n bezwzględny współczynnik załamania cieczy. Ponieważ współczynnik załamania powietrza jest równy n_{p} = 1, wzór przyjmie postać: 1/n = sin β, zatem n = 1/sin β. Współczynnik załamania cieczy można więc obliczyć ze wzoru n = 1/sin β.",
+    "wskazowka": "Promień biegnący po powierzchni cieczy odpowiada kątowi załamania 90°.",
+    "rysunki": [
+      "z115_1.png",
+      "z115_2_2.png"
+    ],
+    "poprawki": [
+      "odpowiedz: odtworzono ułamek.",
+      "rozwiazanie: odtworzono prawo załamania i przekształcenia z s. 285."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z115.3",
+    "decyzja": "włączyć",
+    "dzial": "fale-optyka",
+    "temat": "FO02",
+    "wymagania": "X.6, I.6",
+    "typ": "rysunek",
+    "wstep": "W szklanym naczyniu znajduje się przeźroczysta ciecz o nieznanym bezwzględnym współczynniku załamania n. Monochromatyczną wiązkę światła laserowego o barwie zielonej skierowano pionowo w dół. Wewnątrz naczynia umieszczono małe lusterko odbijające promień światła, uzyskując bieg promienia przedstawiony na rysunku.",
+    "polecenie": "Poprzedni eksperyment powtórzono dwukrotnie, wlewając kolejno do naczynia dwie inne przeźroczyste ciecze o różnych bezwzględnych współczynnikach załamania n_{1} oraz n_{2}. W obu sytuacjach monochromatyczną wiązkę światła laserowego skierowano pionowo w dół, a wewnątrz naczyń ponownie umieszczano małe lusterko odbijające promienie światła, uzyskując biegi promieni przedstawiony na rysunkach. Uzupełnij oba rysunki o dalszy bieg promieni, uwzględniając relacje między bezwzględnymi współczynnikami załamania podanymi na rysunkach.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Dla n_{2} < n promień wychodzi do powietrza, dla n_{1} > n zachodzi całkowite wewnętrzne odbicie; poprawne tory.",
+    "odpowiedz": "",
+    "rozwiazanie": "Jeżeli promień pada na granicę dwóch ośrodków od strony ośrodka optycznie gęstszego to załamuje się od normalnej padania (kąt załamania jest większy od kąta padania) i spełniony jest wtedy warunek n_{2} < n. Jeżeli bezwzględny współczynnik załamania cieczy zostanie odpowiednio dobrany (dostatecznie duży), to kąt padania staje się kątem granicznym, taka sytuacja zachodzi dla bezwzględnego współczynnika załamania cieczy równego n. Jeżeli bezwzględny współczynnik załamania cieczy będzie jeszcze większy (n_{1} > n), to nastąpi całkowite wewnętrzne odbicie.",
+    "wskazowka": "Porównanie kątów granicznych dla obu cieczy pozwoli ustalić, czy promień wyjdzie z cieczy.",
+    "rysunki": [
+      "z115_1.png",
+      "z115_3_2.png",
+      "z115_3_3.png",
+      "z115_3_4.png",
+      "z115_3_5.png"
+    ],
+    "poprawki": [
+      "polecenie: zapis indeksów dolnych zgodnie z konwencją portalu.",
+      "rozwiazanie: zapis indeksów dolnych zgodnie z konwencją portalu.",
+      "odpowiedz: źródło zawiera wyłącznie rysunek odpowiedzi; wskazano plik w rysunki.",
+      "typ: rysunek — polecenie wymaga konstrukcji graficznej."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z115.4",
+    "decyzja": "włączyć",
+    "dzial": "fale-optyka",
+    "temat": "FO02",
+    "wymagania": "X.6",
+    "typ": "otwarte",
+    "wstep": "W szklanym naczyniu znajduje się przeźroczysta ciecz o nieznanym bezwzględnym współczynniku załamania n. Monochromatyczną wiązkę światła laserowego o barwie zielonej skierowano pionowo w dół. Wewnątrz naczynia umieszczono małe lusterko odbijające promień światła, uzyskując bieg promienia przedstawiony na rysunku.",
+    "polecenie": "Oblicz i zapisz, jaki warunek musiałby spełniać bezwzględny współczynnik załamania materiału, z którego należałoby wykonać naczynie, aby na jego bocznej ścianie nastąpiło całkowite wewnętrzne odbicie. Przyjmij, że kąt β jest równy 40°, a bezwzględny współczynnik załamania cieczy jest równy n = 1,61.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Zastosowanie prawa załamania dla granicy ciecz–materiał i uzyskanie warunku n ≤ 1,23.",
+    "odpowiedz": "Wewnętrzne odbicie na bocznej ściance naczynia zajdzie dla bezwzględnego współczynnika załamania materiału naczynia spełniającego warunek n ≤ 1,23.",
+    "rozwiazanie": "Kąt padania promienia na powierzchnię graniczną (cieczy i powietrza) jest równy β (kąty naprzemianległe wewnętrzne). Kąt padania na powierzchnię boczną naczynia jest równy 90° – β, a kąt załamania dla sytuacji granicznej jest równy 90°. Załamanie na granicy ciecz – szkło opisuje więc wzór: n_{nacz}/n = (sin (90° − β))/(sin 90°). Po przekształceniach otrzymamy: n_{nacz}/n = cos β i dalej n_{nacz} = n ⋅ cos β. Z tablic odczytujemy cos 40° = 07660 oraz podstawiamy wartości liczbowe do wzoru n_{nacz} = n ⋅ cos β i obliczamy współczynnik załamania n = 1,61·0,7660 = 1,23. Wewnętrzne odbicie na bocznej ściance naczynia zajdzie dla bezwzględnego współczynnika załamania materiału naczynia spełniającego warunek n ≤ 1,23.",
+    "wskazowka": "Kąt padania na boczną ścianę jest dopełnieniem β do 90°.",
+    "rysunki": [
+      "z115_1.png",
+      "z115_4_2.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: odtworzono wzory kąta granicznego z s. 286."
+    ],
+    "uwagi": "CKE przyjmuje granicę n ≤ 1,23; ściśle całkowite odbicie występuje dla kąta większego od granicznego, równość wyznacza przypadek graniczny. W źródle również literówka 07660 zamiast 0,7660; zachowano zapis źródłowy."
+  },
+  {
+    "id": "z116.1",
+    "decyzja": "włączyć",
+    "dzial": "fale-optyka",
+    "temat": "FO04",
+    "wymagania": "X.16, I.6",
+    "typ": "rysunek",
+    "wstep": "Na rysunku przedstawiono położenie świecącego przedmiotu AB oraz jego pozornego obrazu A’B’ uzyskanego przy pomocy soczewki skupiającej. Pozioma linia to główna oś optyczna układu.",
+    "polecenie": "Narysuj konstrukcję powstawania obrazu oraz zaznacz na rysunku położenie soczewki oraz ogniska.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Poprawne położenie soczewki i ogniska oraz konstrukcja obrazu pozornego.",
+    "odpowiedz": "",
+    "rozwiazanie": "1. Etap – wyznaczenie położenia soczewki. (Poprowadzenie promienia pokazanego na rysunku linią ciągłą i narysowanie soczewki prostopadle do osi głównej w punkcie przecięcia promienia i osi).\n2. Etap – wyznaczenie ogniska soczewki F_{2}. (Poprowadzenie promienia wychodzącego z punktu B świecącego przedmiotu pokazanego na rysunku linią ciągłą, narysowanie przedłużenia promienia załamanego do punktu B’ pokazanego na rysunku linią kropkowaną,narysowanie przedłużenia do przecięcia z główną osią optyczną w celu wyznaczenia ogniska F_{2}).",
+    "wskazowka": "Promień łączący wierzchołki przedmiotu i obrazu pozwala wyznaczyć środek soczewki.",
+    "rysunki": [
+      "z116_1.png",
+      "z116_1_2.png",
+      "z116_1_3.png",
+      "z116_1_4.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: zapis indeksów dolnych zgodnie z konwencją portalu.",
+      "odpowiedz: źródło zawiera wyłącznie rysunek odpowiedzi; wskazano plik w rysunki."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z117.1",
+    "decyzja": "włączyć",
+    "dzial": "fale-optyka",
+    "temat": "FO04",
+    "wymagania": "X.16, X.5, I.6",
+    "typ": "otwarte",
+    "wstep": "",
+    "polecenie": "W szkolnej pracowni fizycznej znajdowało się źródło światła, które wytwarzało jednorodną wiązkę światła o przekroju kołowym. Do przeprowadzenia doświadczeń należało zwiększyć średnicę tej wiązki światła. W pracowni znajdowały się 2 soczewki skupiające o ogniskowych 16 cm i 8 cm i jednakowych średnicach. Postanowiono ich użyć do tego celu, ustawiając na wspólnej osi optycznej wraz ze źródłem światła. Ustal i napisz, w jakich odległościach od siebie należy ustawić źródło światła i obie soczewki, by uzyskać oczekiwany efekt. Odpowiedź uzasadnij, wykonując odpowiedni rysunek biegu promieni.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Soczewki w odległości 24 cm, najpierw 8 cm, potem 16 cm, poprawny rysunek; źródło przed pierwszą soczewką.",
+    "odpowiedz": "Soczewki należy ustawić na osi optycznej w odległości równej sumie obu ogniskowych, czyli 24 cm, przy czym istotne jest, by światło przechodziło najpierw przez soczewkę o krótszej ogniskowej, a dopiero potem przez soczewkę o dłuższej ogniskowej. Tylko taka kolejność pozwoli na zwiększenie średnicy wiązki światła (patrz rysunek).",
+    "rozwiazanie": "Soczewki należy ustawić w odległości równej sumie obu ogniskowych, czyli 24 cm. Świecący punkt powstający w ognisku F_{2} po skupieniu wiązki I będzie wtórnym źródłem światła umieszczonym w ognisku kolejnej soczewki skupiającej. Po przejściu wiązki światła I otrzymamy kołową wiązkę światła II o większej średnicy. Istotne jest, by światło przechodziło najpierw przez soczewkę o krótszej ogniskowej, a dopiero potem przez soczewkę o dłuższej ogniskowej. Tylko taka kolejność pozwoli na zwiększenie średnicy wiązki światła (patrz rysunek).",
+    "wskazowka": "Równoległa wiązka skupia się w ognisku, które może stać się źródłem dla drugiej soczewki.",
+    "rysunki": [
+      "z117_1.png",
+      "z117_1_2.png"
+    ],
+    "poprawki": [
+      "rozwiazanie: zapis indeksów dolnych zgodnie z konwencją portalu."
+    ],
+    "uwagi": "CKE nie określa odległości źródła od pierwszej soczewki; w modelu wiązki równoległej nie jest ona wyznaczona."
+  },
+  {
+    "id": "z118.1",
+    "decyzja": "włączyć",
+    "dzial": "fale-optyka",
+    "temat": "FO03",
+    "wymagania": "X.14, X.4",
+    "typ": "otwarte",
+    "wstep": "",
+    "polecenie": "Jeden z uczniów wykonał tzw. czarną skrzynkę. Była to okrągła puszka wykonana z nieprzeźroczystego materiału, która na bocznej powierzchni miała wykonane 2 wąskie szczeliny prostopadłe do podstaw puszki. Uczeń powiedział, że w środku puszki zamocował pewien pojedynczy przyrząd optyczny, którym mógł być szklany pryzmat, zwierciadło, polaryzator, cienkościenna soczewka lub siatka dyfrakcyjna. Po oświetleniu jednej ze szczelin światłem białym i wyjściu światła przez drugą szczelinę okazało się, że światło wychodzące uległo odchyleniu od pierwotnego kierunku i tworzyło widmo światła białego, które uczniowie zaobserwowali na ekranie (patrz rysunek). Na podstawie opisu i przedstawionego rysunku ustal i uzasadnij, jaki przyrząd optyczny znajdował się wewnątrz „tajemniczej puszki”.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "Wskazanie siatki dyfrakcyjnej i uzasadnienie większego odchylenia czerwieni niż światła niebieskiego.",
+    "odpowiedz": "Siatka dyfrakcyjna. Siatka dyfrakcyjna w widmach kolejnych rzędów silniej odchyla światło o barwie czerwonej w porównaniu ze światłem o barwie niebieskiej.",
+    "rozwiazanie": "Wśród wymienionych przyrządów optycznych jedynie siatka dyfrakcyjna i pryzmat rozszczepiają światło białe, przy czym dla siatki dyfrakcyjnej światło o barwie czerwonej jest silniej odchylone od pierwotnego kierunku niż światło fioletowe. Natomiast dla pryzmatu światło o barwie fioletowej ulega silniejszemu odchyleniu niż światło o barwie czerwonej. Zatem przyrządem jest siatka dyfrakcyjna.",
+    "wskazowka": "Kolejność barw w widmie utworzonym przez pryzmat i siatkę dyfrakcyjną jest różna.",
+    "rysunki": [
+      "z118_1.png"
+    ],
+    "poprawki": [],
+    "uwagi": ""
+  },
+  {
+    "id": "z119.1",
+    "decyzja": "włączyć",
+    "dzial": "fale-optyka",
+    "temat": "FO02",
+    "wymagania": "X.13, X.18a, I.7",
+    "typ": "P-F",
+    "wstep": "Jednym ze zjawisk charakterystycznych dla ruchu falowego jest zjawisko polaryzacji. Polega ono na uzyskaniu fali elektromagnetycznej, w której wektor natężenia pola elektrycznego →{E} drga w jednym kierunku. Jednym z przyrządów pozwalających spolaryzować światło są folie polaryzacyjne. Aby sprawdzić, czy fala została spolaryzowana, zastosowano przedstawiony na rysunku zestaw przyrządów. Umieszczając za polaryzatorem drugi taki sam przyrząd (analizator), możemy badać kierunek polaryzacji światła po przejściu przez pierwszy polaryzator. Jeżeli wyróżnione kierunki polaryzatora i analizatora są do siebie równoległe, natężenie światła przed i za analizatorem będzie takie same. Gdy wyróżnione kierunki obu przyrządów będą prostopadłe, za analizatorem natężenie światła zmaleje do zera. Natężenie światła spolaryzowanego po przejściu przez drugi polaryzator zależy od kąta α, jaki tworzą oba kierunki polaryzacji i opisane jest prawem Malusa I = I_{0} · cos² α. Wykres tej zależności przedstawiono poniżej.",
+    "polecenie": "Oceń poprawność poniższych zdań. Wpisz znak X w odpowiedniej kolumnie tabeli.",
+    "warianty": [
+      [
+        "1",
+        "Światło widzialne ulega polaryzacji, jest więc falą poprzeczną."
+      ],
+      [
+        "2",
+        "Zjawisko polaryzacji wykorzystano przy budowie ekranów LCD stosowanych w kalkulatorach."
+      ],
+      [
+        "3",
+        "Ustawiamy polaryzator i analizator tak, że ich wyróżnione kierunki są do siebie równoległe. Jeżeli obrócimy analizator o kąt α = 315° względem wyróżnionego kierunku polaryzatora, to natężenie światła za analizatorem będzie 2-krotnie mniejsze niż przed nim."
+      ]
+    ],
+    "poprawna": [
+      "P",
+      "P",
+      "P"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "1. P\n2. P\n3. P",
+    "rozwiazanie": "1. Światło widzialne ulega polaryzacji, jest więc falą poprzeczną – polaryzacji ulegają tylko fale poprzeczne. Skoro światło ulega temu zjawisku, jest falą poprzeczną.\n2. Zjawisko polaryzacji wykorzystano przy budowie ekranów LCD (liquid crystal display). Ciekłe kryształy mają bardzo interesującą właściwość – skręcają płaszczyznę polaryzacji światła a po przyłożeniu do nich napięcia skręcenie płaszczyzny polaryzacji nie występuje. Wyświetlacz ciekłokrystaliczny składa się z dwóch polaryzatorów, których kierunki polaryzacji są do siebie prostopadłe. Między nimi umieszczony jest ciekły kryształ (każdy kryształ to jeden piksel na wyświetlaczu). Gdy do kryształu nie przyłożymy napięcia, skręca on płaszczyznę polaryzacji i światło przechodzi przez układ. Po przyłożeniu napięcia skręcenie płaszczyzny polaryzacji nie wystąpi i światło nie przejdzie. Na ekranie widzimy jasne i ciemne piksele, z których powstaje obraz.\n3. Ustawiamy polaryzator i analizator tak, że ich wyróżnione kierunki są do siebie równoległe. Jeżeli obrócimy analizator o kąt α = 315° względem wyróżnionego kierunku polaryzatora to natężenie światła za analizatorem będzie 2-krotnie mniejsze niż przed nim. Należy skorzystać z wykresu ilustrującego prawo Malusa zamieszczonego w treści zadania i odczytać natężenie światła dla kąta α = 315°.",
+    "wskazowka": "Wykres prawa Malusa pozwala porównać natężenie przy różnych kątach między osiami polaryzatorów.",
+    "rysunki": [
+      "z119_1.png",
+      "z119_1_2.png",
+      "z119_1_3.png",
+      "z119_1_4.png"
+    ],
+    "poprawki": [
+      "wstep: :WX → →{E}",
+      "wstep: + uszkodzony znak+uszkodzony znak· cos/uszkodzony znak → I = I_{0} · cos² α",
+      "wariant 3: odtworzono α = 315°.",
+      "rozwiazanie: uszkodzony znak315° → α = 315°",
+      "rozwiazanie:  polaryzatory światło → "
+    ],
+    "uwagi": "Prawo Malusa podano w treści, dlatego nie wymaga znajomości spoza PP; zdanie o LCD dotyczy zastosowania polaryzacji."
+  },
+  {
+    "id": "z120.1",
+    "decyzja": "włączyć",
+    "dzial": "fale-optyka",
+    "temat": "FO03",
+    "wymagania": "X.14, I.7",
+    "typ": "otwarte",
+    "wstep": "Na siatkę dyfrakcyjną pada prostopadle wąska wiązka światła monochromatycznego. Na ekranie ustawionym w stałej odległości od siatki dyfrakcyjnej powstaje widmo. Wykres przestawia zależność sinusa kąta ugięcia widma pierwszego i drugiego rzędu wiązki monochromatycznego światła od długości fali światła padającego na siatkę.",
+    "polecenie": "Oblicz odległość między sąsiednimi szczelinami w tej siatce dyfrakcyjnej.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "d",
+        "wartosc": 5e-06,
+        "jednostka": "m",
+        "tolerancja": 0.05
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "d = 5·10^{-6} m",
+    "rozwiazanie": "Stałą siatki dyfrakcyjnej można obliczyć z zależności n·λ = d·sinα, gdzie d to stała siatki, n – rząd widma, natomiast λ długość fali światła padającego na siatkę dyfrakcyjną. Po przekształceniu otrzymamy d = (n ⋅ λ)/(sin α). Z wykresu należy wybrać jeden punkt, odczytać jego współrzędne i odpowiadający mu rząd widma, np. n = 1, λ=750 nm i sin α = 0,15. Po podstawieniu wybranych danych stała siatki: d = (1 ⋅ 750 ⋅ 10^{-9} m)/(0,15) = 5 ⋅ 10^{-6} m.",
+    "wskazowka": "Do równania siatki można podstawić współrzędne punktu odczytanego z wykresu dla znanego rzędu widma.",
+    "rysunki": [
+      "z120_1.png"
+    ],
+    "poprawki": [
+      "wstep:  sinα λ (nm) → ",
+      "odpowiedz: 10-6 → 10^{-6}",
+      "rozwiazanie: n ⋅ λ Po przekształceniu otrzymamy d = . sinα → Po przekształceniu otrzymamy d = (n ⋅ λ)/(sin α).",
+      "rozwiazanie: odtworzono podstawienie i potęgi."
+    ],
+    "uwagi": ""
+  },
+  {
+    "id": "z120.2",
+    "decyzja": "włączyć",
+    "dzial": "fale-optyka",
+    "temat": "FO03",
+    "wymagania": "X.14, I.7",
+    "typ": "zamknięte",
+    "wstep": "Na siatkę dyfrakcyjną pada prostopadle wąska wiązka światła monochromatycznego. Na ekranie ustawionym w stałej odległości od siatki dyfrakcyjnej powstaje widmo. Wykres przestawia zależność sinusa kąta ugięcia widma pierwszego i drugiego rzędu wiązki monochromatycznego światła od długości fali światła padającego na siatkę.",
+    "polecenie": "Zaznacz poprawne dokończenie zdania. Światło o długości fali 370 nm po przejściu przez siatkę dyfrakcyjną utworzyło na ekranie prążek drugiego rzędu w tym samym miejscu, w którym powstaje prążek pierwszego rzędu, gdy na siatkę dyfrakcyjną pada światło o długości",
+    "warianty": [
+      [
+        "A",
+        "450 nm."
+      ],
+      [
+        "B",
+        "550 nm."
+      ],
+      [
+        "C",
+        "650 nm."
+      ],
+      [
+        "D",
+        "750 nm."
+      ]
+    ],
+    "poprawna": [
+      "D"
+    ],
+    "wartosci": [],
+    "kryteria": "",
+    "odpowiedz": "D",
+    "rozwiazanie": "Z wykresu należy odczytać sinus kąta ugięcia widma II rzędu dla długości fali 370 nm, sin α = 0,15. Tej samej wartości sin α odpowiada długość fali 750 nm dla widma pierwszego rzędu.",
+    "wskazowka": "Prążki w tym samym miejscu odpowiadają tej samej wartości sinusa kąta ugięcia.",
+    "rysunki": [
+      "z120_1.png"
+    ],
+    "poprawki": [
+      "wstep:  sinα λ (nm) → "
+    ],
+    "uwagi": "Odpowiedź D według wykresu i CKE; dokładnie z równania siatki wynika 740 nm, którego nie ma w wariantach."
+  },
+  {
+    "id": "z121.1",
+    "decyzja": "włączyć",
+    "dzial": "fale-optyka",
+    "temat": "FO03",
+    "wymagania": "X.8, I.7, I.1",
+    "typ": "otwarte",
+    "wstep": "Dwa ciała obserwowane na niebie położone blisko siebie mogą być widziane jako jeden punkt. Dlatego podczas obserwacji ważna jest odległość kątowa tych ciał, a w teleskopach mamy do czynienia ze zjawiskiem dyfrakcji na brzegu soczewki skupiającej. W celu rozróżnienia ciał stosuje się najczęściej kryterium rozdzielczości Rayleigha, które mówi, że odległość kątowa jest tak dobrana, iż maksimum obrazu dyfrakcyjnego jednego źródła światła wypada w miejscu pierwszego minimum źródła drugiego. Według tego kryterium 2 ciała są rozróżnialne, gdy odległość kątowa tych ciał wyrażona w radianach jest równa ϕ = 1,22 ⋅ λ/d, gdzie d – średnica soczewki skupiającej.",
+    "polecenie": "Soczewka skupiająca ma promień 3 cm i zdolność skupiającą 5 D. Długość fali światła używanego podczas obserwacji wynosi 560 nm. Oblicz minimalną odległość kątową pomiędzy ciałami pozwalającą na ich rozróżnienie.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [
+      {
+        "symbol": "ϕ",
+        "wartosc": 1.14e-05,
+        "jednostka": "rad",
+        "tolerancja": 0.03
+      }
+    ],
+    "kryteria": "",
+    "odpowiedz": "ϕ = 1,14·10^{-5} rad",
+    "rozwiazanie": "Na podstawie tekstu wstępnego minimalną odległość kątową pomiędzy ciałami, aby były rozróżnialne, należy obliczyć z zależności ϕ = 1,22 ⋅ λ/d. Pamiętając o zamianie jednostek oraz uwzględniając, że średnica soczewki wynosi d = 6 cm, wielkość ϕ = 1,14·10^{-5} rad.",
+    "wskazowka": "We wzorze Rayleigha występuje średnica soczewki, nie jej promień.",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: λ ϕ= 1,22 ⋅ , gdzie d – średnica soczewki skupiającej. d → ϕ = 1,22 ⋅ λ/d, gdzie d – średnica soczewki skupiającej.",
+      "odpowiedz: 10-5 → 10^{-5}",
+      "rozwiazanie: λ rozróżnialne, należy obliczyć z zależności ϕ= 1,22 ⋅ . Pamiętając o zamianie jednostek oraz d → rozróżnialne, należy obliczyć z zależności ϕ = 1,22 ⋅ λ/d. Pamiętając o zamianie jednostek oraz",
+      "rozwiazanie: 10-5 → 10^{-5}"
+    ],
+    "uwagi": "Kryterium Rayleigha wykracza poza wymagania pamięciowe, lecz wzór i opis podano w treści."
+  },
+  {
+    "id": "z121.2",
+    "decyzja": "włączyć",
+    "dzial": "fale-optyka",
+    "temat": "FO03",
+    "wymagania": "X.8, I.7, X.4",
+    "typ": "otwarte",
+    "wstep": "Dwa ciała obserwowane na niebie położone blisko siebie mogą być widziane jako jeden punkt. Dlatego podczas obserwacji ważna jest odległość kątowa tych ciał, a w teleskopach mamy do czynienia ze zjawiskiem dyfrakcji na brzegu soczewki skupiającej. W celu rozróżnienia ciał stosuje się najczęściej kryterium rozdzielczości Rayleigha, które mówi, że odległość kątowa jest tak dobrana, iż maksimum obrazu dyfrakcyjnego jednego źródła światła wypada w miejscu pierwszego minimum źródła drugiego. Według tego kryterium 2 ciała są rozróżnialne, gdy odległość kątowa tych ciał wyrażona w radianach jest równa ϕ = 1,22 ⋅ λ/d, gdzie d – średnica soczewki skupiającej.",
+    "polecenie": "Uzupełnij zdanie, wstawiając w miejsca kropek odpowiednie słowa tak, aby uzyskać zdanie prawdziwe. Jeżeli chcemy zobaczyć jak najwięcej szczegółów musimy dążyć do zmniejszenia kąta ϕ. W związku z tym przy użyciu soczewki o określonej średnicy należy używać światła o ………… (mniejszej/większej) długości fali. Dlatego użycie światła o barwie ………… (żółtej/niebieskiej) pozwala na dokładniejsze obserwacje.",
+    "warianty": [],
+    "poprawna": [],
+    "wartosci": [],
+    "kryteria": "mniejszej, niebieskiej",
+    "odpowiedz": "mniejszej, niebieskiej",
+    "rozwiazanie": "Minimalną odległość kątową pomiędzy ciałami należy obliczyć ze wzoru ϕ = 1,22 ⋅ λ/d. Aby można było zobaczyć jak najwięcej szczegółów, należy dążyć do zmniejszenia kąta ϕ. W związku z tym przy użyciu soczewki o określonej średnicy (mianownik ułamka jest stały) należy używać światła o mniejszej długości fali. Im mniejsza długość fali λ, tym ułamek λ/d jest mniejszy. Światło o barwie niebieskiej ma mniejszą długość fali niż światło o barwie żółtej, więc użycie światła o barwie niebieskiej pozwala na dokładniejsze obserwacje.",
+    "wskazowka": "Przy ustalonej średnicy soczewki rozdzielczość zależy od długości fali.",
+    "rysunki": [],
+    "poprawki": [
+      "wstep: λ ϕ= 1,22 ⋅ , gdzie d – średnica soczewki skupiającej. d → ϕ = 1,22 ⋅ λ/d, gdzie d – średnica soczewki skupiającej.",
+      "rozwiazanie: λ Minimalną odległość kątową pomiędzy ciałami należy obliczyć ze wzoru ϕ= 1,22 ⋅ . d → Minimalną odległość kątową pomiędzy ciałami należy obliczyć ze wzoru ϕ = 1,22 ⋅ λ/d.",
+      "rozwiazanie: λ Im mniejsza długość fali λ, tym ułamek d jest mniejszy. → Im mniejsza długość fali λ, tym ułamek λ/d jest mniejszy.",
+      "polecenie: przywrócono wykropkowane miejsca na odpowiedzi z PDF."
+    ],
+    "uwagi": "Kryterium Rayleigha wykracza poza wymagania pamięciowe, lecz wzór i opis podano w treści."
+  }
+]

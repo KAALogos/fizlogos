@@ -1,0 +1,130 @@
+{
+  "pakiety": [
+    {
+      "gpt": "work/zbior/gpt/prad_zbior.json",
+      "ekstrakcja": "work/zbior"
+    },
+    {
+      "gpt": "work/zbior/gpt/r1.3_zbior.json",
+      "ekstrakcja": "work/zbior/r1.3"
+    },
+    {
+      "gpt": "work/zbior/gpt/r1.5a_zbior.json",
+      "ekstrakcja": "work/zbior/r1.5a"
+    },
+    {
+      "gpt": "work/zbior/gpt/r1.5b_zbior.json",
+      "ekstrakcja": "work/zbior/r1.5b"
+    },
+    {
+      "gpt": "work/zbior/gpt/r1.7_zbior.json",
+      "ekstrakcja": "work/zbior/r1.7"
+    },
+    {
+      "gpt": "work/zbior/gpt/r1.8_zbior.json",
+      "ekstrakcja": "work/zbior/r1.8"
+    }
+  ],
+  "naglowki_tabel": {
+    "z136.2": [
+      "Ustawienie szczelin względem siebie",
+      "Stosunek liczby rys/mm tych siatek"
+    ]
+  },
+  "pomin_rysunki": [
+    "z129_1_2.png",
+    "z174_1.png",
+    "z124_1_2.png"
+  ],
+  "dzialy": {
+    "prad": {
+      "plik": "src/tasks_pr_zbior.js",
+      "istniejace": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "nowe": {
+        "Zależność oporu od temperatury": "P4",
+        "Opór właściwy i zależność oporu od wymiarów": "P4",
+        "Pomiary elektryczne i niepewność": "P5"
+      },
+      "tematy": {
+        "P4": {
+          "title": "Opór przewodnika",
+          "icon": "R = ρl/S",
+          "tag": "Opór właściwy, wymiary i temperatura"
+        },
+        "P5": {
+          "title": "Pomiary elektryczne",
+          "icon": "ΔR",
+          "tag": "Mierniki, charakterystyki i niepewność"
+        }
+      }
+    },
+    "metody": {
+      "plik": "src/tasks_metody_zbior.js",
+      "istniejace": [
+        "W01",
+        "W02"
+      ],
+      "nowe": {
+        "Analiza tekstów źródłowych": "W02"
+      },
+      "przypisania": {
+        "z166.3": "W02"
+      }
+    },
+    "magnetyzm": {
+      "plik": "src/tasks_mag_zbior.js",
+      "istniejace": [
+        "MG01",
+        "MG02",
+        "MG03"
+      ],
+      "przypisania": {
+        "z157.2": "MG03",
+        "z157.3": "MG03",
+        "z166.1": "MG03"
+      }
+    },
+    "fale-optyka": {
+      "plik": "src/tasks_fo_zbior.js",
+      "istniejace": [
+        "FO01",
+        "FO02",
+        "FO03",
+        "FO04"
+      ],
+      "przypisania": {
+        "z165.2": "FO01"
+      }
+    },
+    "atomowa": {
+      "plik": "src/tasks_fa_zbior.js",
+      "istniejace": [
+        "FA01",
+        "FA02"
+      ]
+    },
+    "jadrowa": {
+      "plik": "src/tasks_fj_zbior.js",
+      "istniejace": [
+        "FJ01",
+        "FJ02",
+        "FJ03",
+        "FJ04"
+      ],
+      "nowe": {
+        "Promieniowanie jonizujące i jego zastosowania": "FJ05"
+      },
+      "tematy": {
+        "FJ05": {
+          "title": "Promieniowanie jonizujące",
+          "icon": "Sv",
+          "tag": "Przenikliwość, dawki i zastosowania"
+        }
+      }
+    }
+  }
+}
