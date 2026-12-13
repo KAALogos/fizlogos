@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 550" role="img" font-size="15" font-family="Georgia,serif" fill="#171614"><defs><marker id="fo01-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L9.5 5L0 9.2L2.2 5z" fill="context-stroke"/></marker><pattern id="fo01-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#A89F90" stroke-width="1"/></pattern><radialGradient id="fo01-sphere-grad" cx="35%" cy="32%" r="68%"><stop offset="0%" stop-color="#FCFBF8"/><stop offset="55%" stop-color="#EAE3D5"/><stop offset="100%" stop-color="#CFC6B4"/></radialGradient></defs><title>Efekt Dopplera dla punktowego źródła dźwięku</title>
+<svg data-dual-style="quanta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 550" role="img" font-size="15" font-family="Georgia,serif" fill="#171614"><defs><marker id="fo01-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L9.5 5L0 9.2L2.2 5z" fill="context-stroke"/></marker><pattern id="fo01-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#A89F90" stroke-width="1"/></pattern><radialGradient id="fo01-sphere-grad" cx="35%" cy="32%" r="68%"><stop offset="0%" stop-color="#FCFBF8"/><stop offset="55%" stop-color="#EAE3D5"/><stop offset="100%" stop-color="#CFC6B4"/></radialGradient></defs><title>Efekt Dopplera dla punktowego źródła dźwięku</title>
 <rect width="610" height="550" fill="#FCFBF8"/>
 <rect x="12" y="12" width="586" height="258" rx="4" fill="#FCFBF8" stroke="#DDD6C9" stroke-width="1"/>
 <text x="28.0" y="40.0" text-anchor="start" font-size="21.6" fill="#171614" font-weight="bold">A. Źródło nieruchome</text>
 <line x1="92.0" y1="151.0" x2="552.0" y2="151.0" stroke="#DDD6C9" stroke-width="1.2" stroke-dasharray="5 4"/>
-<circle cx="322" cy="151" r="81" fill="none" stroke="#1B4D6E" stroke-width="2.4"/>
-<circle cx="322" cy="151" r="54" fill="none" stroke="#1B4D6E" stroke-width="2.4"/>
-<circle cx="322" cy="151" r="27" fill="none" stroke="#1B4D6E" stroke-width="2.4"/>
-<circle cx="322" cy="151" r="5" fill="#B83B24"/>
-<text x="328.0" y="166.0" text-anchor="start" font-size="15.6" fill="#B83B24" font-weight="bold">S</text>
+<circle class="q-construct" cx="322" cy="151" r="81" fill="none" stroke="#1B4D6E" stroke-width="2.4"/>
+<circle class="q-construct" cx="322" cy="151" r="54" fill="none" stroke="#1B4D6E" stroke-width="2.4"/>
+<circle class="q-construct" cx="322" cy="151" r="27" fill="none" stroke="#1B4D6E" stroke-width="2.4"/>
+<circle class="q-solid" cx="322" cy="151" r="5" fill="#B83B24"/>
+<text class="q-accent-text" x="328.0" y="166.0" text-anchor="start" font-size="15.6" fill="#B83B24" font-weight="bold">S</text>
 <line x1="268.0" y1="155.0" x2="268.0" y2="238.0" stroke="#C9C0B1" stroke-width="1" stroke-dasharray="4 4"/>
 <line x1="268.0" y1="234.0" x2="268.0" y2="242.0" stroke="#171614" stroke-width="1.5"/>
 <line x1="241.0" y1="155.0" x2="241.0" y2="238.0" stroke="#C9C0B1" stroke-width="1" stroke-dasharray="4 4"/>
@@ -23,16 +23,16 @@
 <rect x="12" y="280" width="586" height="258" rx="4" fill="#FCFBF8" stroke="#DDD6C9" stroke-width="1"/>
 <text x="28.0" y="308.0" text-anchor="start" font-size="21.6" fill="#171614" font-weight="bold">B. Źródło porusza się w prawo</text>
 <line x1="92.0" y1="419.0" x2="552.0" y2="419.0" stroke="#DDD6C9" stroke-width="1.2" stroke-dasharray="5 4"/>
-<circle cx="295" cy="419" r="81" fill="none" stroke="#1B4D6E" stroke-width="2.4"/>
-<circle cx="295" cy="419" r="2.3" fill="#1B4D6E"/>
-<circle cx="304" cy="419" r="54" fill="none" stroke="#1B4D6E" stroke-width="2.4"/>
-<circle cx="304" cy="419" r="2.3" fill="#1B4D6E"/>
-<circle cx="313" cy="419" r="27" fill="none" stroke="#1B4D6E" stroke-width="2.4"/>
-<circle cx="313" cy="419" r="2.3" fill="#1B4D6E"/>
-<circle cx="322" cy="419" r="5" fill="#B83B24"/>
-<text x="328.0" y="434.0" text-anchor="start" font-size="15.6" fill="#B83B24" font-weight="bold">S</text>
-<line x1="416.0" y1="419.0" x2="494.0" y2="419.0" stroke="#B83B24" stroke-width="2.4" marker-end="url(#fo01-arrow)"/>
-<text x="455.0" y="408.0" text-anchor="middle" font-size="15.6" fill="#B83B24" font-style="italic">prędkość vₛ</text>
+<circle class="q-construct" cx="295" cy="419" r="81" fill="none" stroke="#1B4D6E" stroke-width="2.4"/>
+<circle class="q-accent-text" cx="295" cy="419" r="2.3" fill="#1B4D6E"/>
+<circle class="q-construct" cx="304" cy="419" r="54" fill="none" stroke="#1B4D6E" stroke-width="2.4"/>
+<circle class="q-accent-text" cx="304" cy="419" r="2.3" fill="#1B4D6E"/>
+<circle class="q-construct" cx="313" cy="419" r="27" fill="none" stroke="#1B4D6E" stroke-width="2.4"/>
+<circle class="q-accent-text" cx="313" cy="419" r="2.3" fill="#1B4D6E"/>
+<circle class="q-solid" cx="322" cy="419" r="5" fill="#B83B24"/>
+<text class="q-accent-text" x="328.0" y="434.0" text-anchor="start" font-size="15.6" fill="#B83B24" font-weight="bold">S</text>
+<line class="q-accent" x1="416.0" y1="419.0" x2="494.0" y2="419.0" stroke="#B83B24" stroke-width="2.4" marker-end="url(#fo01-arrow)"/>
+<text class="q-accent-text" x="455.0" y="408.0" text-anchor="middle" font-size="15.6" fill="#B83B24" font-style="italic">prędkość vₛ</text>
 <line x1="250.0" y1="423.0" x2="250.0" y2="506.0" stroke="#C9C0B1" stroke-width="1" stroke-dasharray="4 4"/>
 <line x1="250.0" y1="502.0" x2="250.0" y2="510.0" stroke="#171614" stroke-width="1.5"/>
 <line x1="214.0" y1="423.0" x2="214.0" y2="506.0" stroke="#C9C0B1" stroke-width="1" stroke-dasharray="4 4"/>

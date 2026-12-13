@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 552" role="img" font-size="15" font-family="Georgia,serif" fill="#171614"><defs><marker id="fo04-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L9.5 5L0 9.2L2.2 5z" fill="context-stroke"/></marker><pattern id="fo04-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#A89F90" stroke-width="1"/></pattern><radialGradient id="fo04-sphere-grad" cx="35%" cy="32%" r="68%"><stop offset="0%" stop-color="#FCFBF8"/><stop offset="55%" stop-color="#EAE3D5"/><stop offset="100%" stop-color="#CFC6B4"/></radialGradient></defs><title>Soczewka skupiająca. Obraz rzeczywisty i pozorny</title>
+<svg data-dual-style="quanta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 552" role="img" font-size="15" font-family="Georgia,serif" fill="#171614"><defs><marker id="fo04-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L9.5 5L0 9.2L2.2 5z" fill="context-stroke"/></marker><pattern id="fo04-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#A89F90" stroke-width="1"/></pattern><radialGradient id="fo04-sphere-grad" cx="35%" cy="32%" r="68%"><stop offset="0%" stop-color="#FCFBF8"/><stop offset="55%" stop-color="#EAE3D5"/><stop offset="100%" stop-color="#CFC6B4"/></radialGradient><pattern id="drg-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#171614" stroke-width="1.1" stroke-opacity="0.32"/></pattern></defs><title>Soczewka skupiająca. Obraz rzeczywisty i pozorny</title>
 <rect width="610" height="552" fill="#FCFBF8"/>
 <g data-fo04-panel="real">
 <rect x="12" y="12" width="586" height="246" rx="4" fill="#FCFBF8" stroke="#DDD6C9" stroke-width="1"/>
@@ -41,15 +41,15 @@
 <text x="254.0" y="81.0" text-anchor="start" font-size="14.4" fill="#171614">h [cm]</text>
 <path d="M240 73V235 M233 84l7 -11 7 11 M233 224l7 11 7 -11" fill="none" stroke="#171614" stroke-width="2"/>
 <text x="232.0" y="170.0" text-anchor="end" font-size="15.6" fill="#171614" font-style="italic">O</text>
-<rect x="528.0" y="76" width="5" height="151" rx="0" fill="#EFEAE0" stroke="#171614" stroke-width="1"/>
+<rect class="q-drg-hatch" x="528.0" y="76" width="5" height="151" rx="0" fill="#EFEAE0" stroke="#171614" stroke-width="1"/>
 <text x="541.0" y="94.0" text-anchor="start" font-size="14.4" fill="#171614">ekran</text>
-<line x1="96.0" y1="151.0" x2="96.0" y2="119.0" stroke="#B83B24" stroke-width="2.4" marker-end="url(#fo04-arrow)"/>
-<line x1="528.0" y1="151.0" x2="528.0" y2="215.0" stroke="#B83B24" stroke-width="2.4" marker-end="url(#fo04-arrow)"/>
-<g data-fo04-ray="central"><line x1="96.0" y1="119.0" x2="528.0" y2="215.0" stroke="#1B4D6E" stroke-width="2.7"/></g>
-<g data-fo04-ray="parallel"><line x1="96.0" y1="119.0" x2="240.0" y2="119.0" stroke="#1B4D6E" stroke-width="2.7"/><line x1="240.0" y1="119.0" x2="528.0" y2="215.0" stroke="#1B4D6E" stroke-width="2.7"/></g>
-<line x1="208.0" y1="119.0" x2="224.0" y2="119.0" stroke="#1B4D6E" stroke-width="2" marker-end="url(#fo04-arrow)"/>
-<line x1="280.0" y1="159.9" x2="296.0" y2="163.4" stroke="#1B4D6E" stroke-width="2" marker-end="url(#fo04-arrow)"/>
-<line x1="280.0" y1="132.3" x2="296.0" y2="137.7" stroke="#1B4D6E" stroke-width="2" marker-end="url(#fo04-arrow)"/>
+<line class="q-accent" x1="96.0" y1="151.0" x2="96.0" y2="119.0" stroke="#B83B24" stroke-width="2.4" marker-end="url(#fo04-arrow)"/>
+<line class="q-accent" x1="528.0" y1="151.0" x2="528.0" y2="215.0" stroke="#B83B24" stroke-width="2.4" marker-end="url(#fo04-arrow)"/>
+<g data-fo04-ray="central"><line class="q-construct" x1="96.0" y1="119.0" x2="528.0" y2="215.0" stroke="#1B4D6E" stroke-width="2.7"/></g>
+<g data-fo04-ray="parallel"><line class="q-construct" x1="96.0" y1="119.0" x2="240.0" y2="119.0" stroke="#1B4D6E" stroke-width="2.7"/><line class="q-construct" x1="240.0" y1="119.0" x2="528.0" y2="215.0" stroke="#1B4D6E" stroke-width="2.7"/></g>
+<line class="q-construct" x1="208.0" y1="119.0" x2="224.0" y2="119.0" stroke="#1B4D6E" stroke-width="2" marker-end="url(#fo04-arrow)"/>
+<line class="q-construct" x1="280.0" y1="159.9" x2="296.0" y2="163.4" stroke="#1B4D6E" stroke-width="2" marker-end="url(#fo04-arrow)"/>
+<line class="q-construct" x1="280.0" y1="132.3" x2="296.0" y2="137.7" stroke="#1B4D6E" stroke-width="2" marker-end="url(#fo04-arrow)"/>
 <circle cx="144" cy="151" r="3" fill="#171614"/>
 <text x="137.0" y="141.0" text-anchor="end" font-size="16.8" fill="#171614" font-style="italic">F₁</text>
 <circle cx="336" cy="151" r="3" fill="#171614"/>
@@ -96,23 +96,23 @@
 <text x="254.0" y="335.0" text-anchor="start" font-size="14.4" fill="#171614">h [cm]</text>
 <path d="M240 327V489 M233 338l7 -11 7 11 M233 478l7 11 7 -11" fill="none" stroke="#171614" stroke-width="2"/>
 <text x="232.0" y="424.0" text-anchor="end" font-size="15.6" fill="#171614" font-style="italic">O</text>
-<line x1="144.0" y1="341.0" x2="192.0" y2="373.0" stroke="#1B4D6E" stroke-width="2" stroke-dasharray="6 4"/>
-<line x1="144.0" y1="341.0" x2="240.0" y2="373.0" stroke="#1B4D6E" stroke-width="2" stroke-dasharray="6 4"/>
-<line x1="192.0" y1="405.0" x2="192.0" y2="373.0" stroke="#B83B24" stroke-width="2.4" marker-end="url(#fo04-arrow)"/>
-<line x1="144.0" y1="405.0" x2="144.0" y2="341.0" stroke="#B83B24" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#fo04-arrow)"/>
-<g data-fo04-ray="central"><line x1="192.0" y1="373.0" x2="360.0" y2="485.0" stroke="#1B4D6E" stroke-width="2.7"/></g>
-<g data-fo04-ray="parallel"><line x1="192.0" y1="373.0" x2="240.0" y2="373.0" stroke="#1B4D6E" stroke-width="2.7"/><line x1="240.0" y1="373.0" x2="456.0" y2="445.0" stroke="#1B4D6E" stroke-width="2.7"/></g>
-<line x1="208.0" y1="373.0" x2="224.0" y2="373.0" stroke="#1B4D6E" stroke-width="2" marker-end="url(#fo04-arrow)"/>
-<line x1="280.0" y1="431.7" x2="296.0" y2="442.3" stroke="#1B4D6E" stroke-width="2" marker-end="url(#fo04-arrow)"/>
-<line x1="280.0" y1="386.3" x2="296.0" y2="391.7" stroke="#1B4D6E" stroke-width="2" marker-end="url(#fo04-arrow)"/>
+<line class="q-construct" x1="144.0" y1="341.0" x2="192.0" y2="373.0" stroke="#1B4D6E" stroke-width="2" stroke-dasharray="6 4"/>
+<line class="q-construct" x1="144.0" y1="341.0" x2="240.0" y2="373.0" stroke="#1B4D6E" stroke-width="2" stroke-dasharray="6 4"/>
+<line class="q-accent" x1="192.0" y1="405.0" x2="192.0" y2="373.0" stroke="#B83B24" stroke-width="2.4" marker-end="url(#fo04-arrow)"/>
+<line class="q-accent" x1="144.0" y1="405.0" x2="144.0" y2="341.0" stroke="#B83B24" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#fo04-arrow)"/>
+<g data-fo04-ray="central"><line class="q-construct" x1="192.0" y1="373.0" x2="360.0" y2="485.0" stroke="#1B4D6E" stroke-width="2.7"/></g>
+<g data-fo04-ray="parallel"><line class="q-construct" x1="192.0" y1="373.0" x2="240.0" y2="373.0" stroke="#1B4D6E" stroke-width="2.7"/><line class="q-construct" x1="240.0" y1="373.0" x2="456.0" y2="445.0" stroke="#1B4D6E" stroke-width="2.7"/></g>
+<line class="q-construct" x1="208.0" y1="373.0" x2="224.0" y2="373.0" stroke="#1B4D6E" stroke-width="2" marker-end="url(#fo04-arrow)"/>
+<line class="q-construct" x1="280.0" y1="431.7" x2="296.0" y2="442.3" stroke="#1B4D6E" stroke-width="2" marker-end="url(#fo04-arrow)"/>
+<line class="q-construct" x1="280.0" y1="386.3" x2="296.0" y2="391.7" stroke="#1B4D6E" stroke-width="2" marker-end="url(#fo04-arrow)"/>
 <circle cx="144" cy="405" r="3" fill="#171614"/>
 <text x="137.0" y="395.0" text-anchor="end" font-size="16.8" fill="#171614" font-style="italic">F₁</text>
 <circle cx="336" cy="405" r="3" fill="#171614"/>
 <text x="329.0" y="395.0" text-anchor="end" font-size="16.8" fill="#171614" font-style="italic">F₂</text>
 </g>
-<line x1="22.0" y1="532.0" x2="54.0" y2="532.0" stroke="#1B4D6E" stroke-width="2.6"/>
+<line class="q-construct" x1="22.0" y1="532.0" x2="54.0" y2="532.0" stroke="#1B4D6E" stroke-width="2.6"/>
 <text x="61.0" y="537.0" text-anchor="start" font-size="15.6" fill="#171614">promień</text>
-<line x1="156.0" y1="532.0" x2="188.0" y2="532.0" stroke="#1B4D6E" stroke-width="2" stroke-dasharray="6 4"/>
+<line class="q-construct" x1="156.0" y1="532.0" x2="188.0" y2="532.0" stroke="#1B4D6E" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="195.0" y="537.0" text-anchor="start" font-size="15.6" fill="#171614">przedłużenie</text>
-<line x1="355.0" y1="532.0" x2="383.0" y2="532.0" stroke="#B83B24" stroke-width="2.4" marker-end="url(#fo04-arrow)"/>
+<line class="q-accent" x1="355.0" y1="532.0" x2="383.0" y2="532.0" stroke="#B83B24" stroke-width="2.4" marker-end="url(#fo04-arrow)"/>
 <text x="391.0" y="537.0" text-anchor="start" font-size="15.6" fill="#171614">przedmiot lub obraz</text></svg>

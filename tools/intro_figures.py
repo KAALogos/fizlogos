@@ -435,11 +435,30 @@ def f_second_law():
     return svg(710, 305, "".join(b))
 
 
-def course_figure_svg(code, height, title, body):
+def qline(x1, y1, x2, y2, c=INK, w=1.6, arrow=False, dash="", cls="q-construct"):
+    return line(x1, y1, x2, y2, c, w, arrow, dash).replace("<line ", f'<line class="{cls}" ', 1)
+
+
+def qtext(x, y, s, anchor="middle", size=15, c=INK, italic=False, weight="", cls="q-construct-text"):
+    return text(x, y, s, anchor, size, c, italic, weight).replace("<text ", f'<text class="{cls}" ', 1)
+
+
+def qrect(x, y, w, h, fill="none", c=INK, sw=1.6, rx=0, dash="", cls="q-fill"):
+    return rect(x, y, w, h, fill, c, sw, rx, dash).replace("<rect ", f'<rect class="{cls}" ', 1)
+
+
+def course_figure_svg(code, height, title, body, dual=False, hatches=False):
     content = [f"<title>{title}</title>", f'<rect width="610" height="{height}" fill="{PAPER}"/>', *body]
-    return re.sub(r'(?<=id=")[\w-]+|(?<=url\(#)[\w-]+',
-                  lambda match: f"{code}-{'arrow' if match[0] == 'ar' else match[0]}",
-                  svg(610, height, "\n".join(content)))
+    out = re.sub(r'(?<=id=")[\w-]+|(?<=url\(#)[\w-]+',
+                 lambda match: f"{code}-{'arrow' if match[0] == 'ar' else match[0]}",
+                 svg(610, height, "\n".join(content)))
+    if dual and 'data-dual-style="' not in out:
+        out = out.replace("<svg ", '<svg data-dual-style="quanta" ', 1)
+    if hatches:
+        pat = ('<pattern id="drg-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+               '<line x1="0" y1="0" x2="0" y2="7" stroke="#171614" stroke-width="1.1" stroke-opacity="0.32"/></pattern>')
+        out = out.replace("</defs>", pat + "</defs>", 1)
+    return out
 
 
 def f_motion_data():
@@ -451,10 +470,10 @@ def f_motion_data():
             axis.draw([1, 3, 5, 7, 9], [0, 4, 8, 12, 16], "", "x [m]"),
             text(568, 253, "t [s]", "end", 12)]
     points = [axis.p(t, x) for t, x in zip(times, positions)]
-    body += [line(*points[0], *points[2], ACC, 2.8),
-             line(*points[2], *points[-1], HEAT, 2.8),
-             text(195, 115, "+3 m/s", size=13, c=ACC, weight="bold"),
-             text(435, 104, "−2 m/s", size=13, c=HEAT, weight="bold")]
+    body += [qline(*points[0], *points[2], ACC, 2.8, cls="q-accent"),
+             qline(*points[2], *points[-1], HEAT, 2.8, cls="q-dash"),
+             qtext(195, 115, "+3 m/s", size=13, c=ACC, weight="bold", cls="q-accent-text"),
+             qtext(435, 104, "−2 m/s", size=13, c=HEAT, weight="bold", cls="q-construct-text")]
     for x, y in points:
         body.append(f'<circle cx="{x}" cy="{y}" r="4" fill="{PAPER}" stroke="{INK}" stroke-width="1.5"/>')
 
@@ -473,11 +492,11 @@ def f_motion_data():
     body += [line(70, 548, 555, 548, INK, 1.5, arrow=True),
              text(570, 572, "x [m]", "end", 12)]
     start, turn, end = [axis.p(value, 0)[0] for value in (positions[0], positions[2], positions[-1])]
-    body += [line(start, 497, turn, 497, ACC, 2.8, arrow=True),
-             line(turn, 525, end, 525, HEAT, 2.8, arrow=True)]
+    body += [qline(start, 497, turn, 497, ACC, 2.8, arrow=True, cls="q-accent"),
+             qline(turn, 525, end, 525, HEAT, 2.8, arrow=True, cls="q-dash")]
     for x, label in ((start, "2"), (end, "6"), (turn, "14")):
         body += [line(x, 541, x, 554, INK, 1.3), text(x, 572, label, size=13)]
-    return course_figure_svg("w01", 599, "Dane tego samego ruchu na wykresie, w tabeli i na osi", body)
+    return course_figure_svg("w01", 599, "Dane tego samego ruchu na wykresie, w tabeli i na osi", body, dual=True)
 
 
 def f_spring_measurements():
@@ -487,21 +506,21 @@ def f_spring_measurements():
             line(116, 72, 116, 216, INK, 3),
             line(86, 216, 145, 216, INK, 3),
             line(265, 72, 265, 84, INK, 1.7),
-            rect(331, 84, 27, 128, FILL, INK, 1.2)]
+            qrect(331, 84, 27, 128, FILL, INK, 1.2, cls="q-fill")]
     spring = ["265,84", "265,92"]
     for turn in range(13):
         x = 252 if turn % 2 == 0 else 278
         spring.append(f"{x},{95 + turn * 6}")
     spring += ["265,176", "265,185"]
-    body += [f'<polyline points="{" ".join(spring)}" fill="none" stroke="{ACC}" stroke-width="2.4"/>',
-             rect(243, 185, 44, 28, "#E4EDF2", INK, 1.4, 2),
-             line(287, 185, 355, 185, HEAT, 1.7),
+    body += [f'<polyline class="q-accent" points="{" ".join(spring)}" fill="none" stroke="{ACC}" stroke-width="2.4"/>',
+             qrect(243, 185, 44, 28, "#E4EDF2", INK, 1.4, 2, cls="q-fill"),
+             qline(287, 185, 355, 185, HEAT, 1.7, cls="q-accent"),
              line(252, 131, 355, 131, METAL, 1.3, dash="5 4")]
     for index in range(13):
         y = 86 + index * 9
         body.append(line(332, y, 343 if index % 3 == 0 else 338, y, INK, 1))
     body += [text(370, 135, "odczyt bez obciążenia", "start", 12),
-             text(370, 189, "odczyt z obciążeniem", "start", 12, HEAT),
+             qtext(370, 189, "odczyt z obciążeniem", "start", 12, HEAT, cls="q-accent-text"),
              text(184, 203, "obciążnik", size=12),
              line(224, 199, 240, 199, INK, 1.4, arrow=True),
              text(304, 235, "Wydłużenie to różnica dwóch odczytów.", size=12)]
@@ -510,24 +529,24 @@ def f_spring_measurements():
     body += [rect(12, 262, 586, 333, PAPER, GRID, 1, 4),
              text(28, 290, "B. Wyniki i model proporcjonalny", "start", 18, weight="bold"),
              axis.draw([0, 0.5, 1, 1.5, 2], [0, 1, 2, 3, 4], "", "Δl [cm]"),
-             line(*axis.p(0, 0), *axis.p(2.15, 4.3), ACC, 2.2),
+             qline(*axis.p(0, 0), *axis.p(2.15, 4.3), ACC, 2.2, cls="q-construct"),
              text(562, 542, "F [N]", "end", 12)]
     uncertainty = 0.10
     for force, extension in ((0.5, 1.04), (1.0, 1.93), (1.5, 3.06), (2.0, 4.02)):
         x, y = axis.p(force, extension)
         _, low = axis.p(force, extension - uncertainty)
         _, high = axis.p(force, extension + uncertainty)
-        body += [line(x, low, x, high, HEAT, 1.9),
-                 line(x - 5, low, x + 5, low, HEAT, 1.6),
-                 line(x - 5, high, x + 5, high, HEAT, 1.6),
-                 f'<circle cx="{x}" cy="{y}" r="3" fill="{HEAT}"/>']
-    body += [line(36, 567, 53, 567, ACC, 2.2),
+        body += [qline(x, low, x, high, HEAT, 1.9, cls="q-accent"),
+                 qline(x - 5, low, x + 5, low, HEAT, 1.6, cls="q-accent"),
+                 qline(x - 5, high, x + 5, high, HEAT, 1.6, cls="q-accent"),
+                 f'<circle class="q-accent-text" cx="{x}" cy="{y}" r="3" fill="{HEAT}"/>']
+    body += [qline(36, 567, 53, 567, ACC, 2.2, cls="q-construct"),
              text(60, 571, "model 2,00 cm/N", "start", 12),
-             line(339, 559, 339, 574, HEAT, 1.8),
-             line(335, 559, 343, 559, HEAT, 1.4),
-             line(335, 574, 343, 574, HEAT, 1.4),
+             qline(339, 559, 339, 574, HEAT, 1.8, cls="q-accent"),
+             qline(335, 559, 343, 559, HEAT, 1.4, cls="q-accent"),
+             qline(335, 574, 343, 574, HEAT, 1.4, cls="q-accent"),
              text(350, 571, "niepewność ±0,10 cm", "start", 12)]
-    return course_figure_svg("w02", 607, "Pomiar wydłużenia i porównanie z modelem sprężyny", body)
+    return course_figure_svg("w02", 607, "Pomiar wydłużenia i porównanie z modelem sprężyny", body, dual=True)
 
 
 def f_doppler():
@@ -543,15 +562,15 @@ def f_doppler():
                  line(92, center_y, 552, center_y, GRID, 1.2, dash="5 4")]
         for age in (3, 2, 1):
             emission_x = center_x - age * drift
-            body += [f'<circle cx="{emission_x}" cy="{center_y}" r="{age * wave_step}"'
+            body += [f'<circle class="q-construct" cx="{emission_x}" cy="{center_y}" r="{age * wave_step}"'
                      f' fill="none" stroke="{ACC}" stroke-width="2.4"/>']
             if drift:
-                body.append(f'<circle cx="{emission_x}" cy="{center_y}" r="2.3" fill="{ACC}"/>')
-        body += [f'<circle cx="{center_x}" cy="{center_y}" r="5" fill="{HEAT}"/>',
-                 text(center_x + 6, center_y + 15, "S", "start", 13, HEAT, weight="bold")]
+                body.append(f'<circle class="q-accent-text" cx="{emission_x}" cy="{center_y}" r="2.3" fill="{ACC}"/>')
+        body += [f'<circle class="q-solid" cx="{center_x}" cy="{center_y}" r="5" fill="{HEAT}"/>',
+                 qtext(center_x + 6, center_y + 15, "S", "start", 13, HEAT, weight="bold", cls="q-accent-text")]
         if drift:
-            body += [line(416, center_y, 494, center_y, HEAT, 2.4, arrow=True),
-                     text(455, center_y - 11, "prędkość vₛ", size=13, c=HEAT, italic=True)]
+            body += [qline(416, center_y, 494, center_y, HEAT, 2.4, arrow=True, cls="q-accent"),
+                     qtext(455, center_y - 11, "prędkość vₛ", size=13, c=HEAT, italic=True, cls="q-accent-text")]
 
         for sign, step, label in (
             (-1, wave_step + drift, "λ za źródłem" if drift else "λ₀"),
@@ -564,7 +583,7 @@ def f_doppler():
                 body.append(line(x, top + 222, x, top + 230, INK, 1.5))
             body += [line(start, top + 226, end, top + 226, INK, 1.8),
                      text((start + end) / 2, top + 247, label, size=13)]
-    return course_figure_svg("fo01", 550, "Efekt Dopplera dla punktowego źródła dźwięku", body)
+    return course_figure_svg("fo01", 550, "Efekt Dopplera dla punktowego źródła dźwięku", body, dual=True)
 
 
 def f_refraction():
@@ -579,33 +598,33 @@ def f_refraction():
         y = 137
         beta = math.asin(min(1, n_glass * math.sin(angle) / n_air))
         dx, dy = 62 * math.sin(angle), 62 * math.cos(angle)
-        body += [rect(x - 126, y, 252, 67, FILL, "none"),
+        body += [qrect(x - 126, y, 252, 67, FILL, "none", 0.8, cls="q-drg-hatch"),
                  line(x - 126, y, x + 126, y, INK, 1.5),
                  line(x, y - 64, x, y + 67, METAL, 1.4, dash="5 3"),
                  text(x - 120, y - 8, "powietrze", "start", 12),
                  text(x - 120, y + 57, "szkło", "start", 12),
-                 line(x - dx, y + dy, x, y, ACC, 2.6, arrow=True),
-                 line(x, y, x + dx, y + dy, ACC, 2.6, arrow=True),
-                 line(x, y, x + 78 * math.sin(beta), y - 78 * math.cos(beta), HEAT, 2.6, arrow=True),
-                 text(x - 36, y + 25, "α", size=13, c=ACC, italic=True),
+                 qline(x - dx, y + dy, x, y, ACC, 2.6, arrow=True, cls="q-construct"),
+                 qline(x, y, x + dx, y + dy, ACC, 2.6, arrow=True, cls="q-construct"),
+                 qline(x, y, x + 78 * math.sin(beta), y - 78 * math.cos(beta), HEAT, 2.6, arrow=True, cls="q-accent"),
+                 qtext(x - 36, y + 25, "α", size=13, c=ACC, italic=True, cls="q-construct-text"),
                  text(x, 230, label, size=13)]
         if angle < critical:
-            body.append(text(x + 54, y - 25, "β ≈ 48,6°", "start", 12, HEAT))
+            body.append(qtext(x + 54, y - 25, "β ≈ 48,6°", "start", 12, HEAT, cls="q-accent-text"))
         else:
-            body.append(text(x + 35, y - 13, "β = 90°", "start", 12, HEAT))
+            body.append(qtext(x + 35, y - 13, "β = 90°", "start", 12, HEAT, cls="q-accent-text"))
 
     left, right, center_y, core_height, run = 56, 548, 369, 34, 160
     upper, lower = center_y - core_height / 2, center_y + core_height / 2
     body += [rect(12, 262, 586, 204, PAPER, GRID, 1, 4),
              text(28, 290, "B. Światłowód", "start", 18, weight="bold"),
-             rect(left, 327, right - left, 84, FILL, INK, 1.2),
-             rect(left, upper, right - left, core_height, "#E4EDF2", INK, 1.2),
+             qrect(left, 327, right - left, 84, FILL, INK, 1.2, cls="q-drg-hatch"),
+             qrect(left, upper, right - left, core_height, "#E4EDF2", INK, 1.2, cls="q-badge"),
              text(left, 319, "Płaszcz n = 1,44", "start", 13),
              text(right, 319, "Rdzeń n = 1,48", "end", 13)]
     ray = [(left, center_y), (left + run / 2, upper), (left + 1.5 * run, lower),
            (left + 2.5 * run, upper), (right, upper + (right - left - 2.5 * run) * core_height / run)]
     for start, end in zip(ray, ray[1:]):
-        body.append(line(*start, *end, ACC, 2.6, arrow=True))
+        body.append(qline(*start, *end, ACC, 2.6, arrow=True, cls="q-accent"))
     body += [line(ray[2][0], lower - 32, ray[2][0], lower + 20, INK, 1, dash="4 4"),
              text(302, 443, "Kąt padania ≈ 78° > kąt graniczny ≈ 76,6°", size=13)]
 
@@ -613,19 +632,19 @@ def f_refraction():
              text(28, 507, "C. Dwa polaryzatory", "start", 18, weight="bold")]
     for y, crossed in ((545, False), (608, True)):
         for x, horizontal in ((196, False), (350, crossed)):
-            body.append(rect(x - 22, y - 20, 44, 40, FILL, INK, 1.3, 2))
-            body.append(line(x - 15, y, x + 15, y, ACC, 2.7) if horizontal
-                        else line(x, y - 15, x, y + 15, ACC, 2.7))
-        body += [line(82, y, 165, y, ACC, 2.4, arrow=True),
-                 line(222, y, 319, y, ACC, 2.4, arrow=True),
+            body.append(qrect(x - 22, y - 20, 44, 40, FILL, INK, 1.3, 2, cls="q-fill"))
+            body.append(qline(x - 15, y, x + 15, y, ACC, 2.7, cls="q-accent") if horizontal
+                        else qline(x, y - 15, x, y + 15, ACC, 2.7, cls="q-accent"))
+        body += [qline(82, y, 165, y, ACC, 2.4, arrow=True, cls="q-accent"),
+                 qline(222, y, 319, y, ACC, 2.4, arrow=True, cls="q-accent"),
                  text(263, y - 8, "I₁", size=13),
                  text(378, y - 12, "90°" if crossed else "0°", "start", 12)]
         if crossed:
             body.append(text(497, y + 5, "I = 0", size=14, weight="bold"))
         else:
-            body += [line(380, y, 448, y, ACC, 2.4, arrow=True),
+            body += [qline(380, y, 448, y, ACC, 2.4, arrow=True, cls="q-accent"),
                      text(497, y + 5, "I = I₁", size=14, weight="bold")]
-    return course_figure_svg("fo02", 660, "Załamanie, światłowód i polaryzacja", body)
+    return course_figure_svg("fo02", 660, "Załamanie, światłowód i polaryzacja", body, dual=True, hatches=True)
 
 
 def f_interference():
@@ -638,10 +657,10 @@ def f_interference():
             line(56, center_y, 566, center_y, METAL, 1.1, dash="5 4")]
     for start, end in ((71, 127), (139, 217), (229, 285)):
         body.append(line(113, start, 113, end, INK, 3))
-    body += [line(113, 133, screen, center_y - pitch, ACC, 2.6),
-             line(113, 223, screen, center_y - pitch, HEAT, 2.6),
-             text(197, 138, "r₁", size=13, c=ACC, weight="bold"),
-             text(197, 207, "r₂", size=13, c=HEAT, weight="bold"),
+    body += [qline(113, 133, screen, center_y - pitch, ACC, 2.6, cls="q-accent"),
+             qline(113, 223, screen, center_y - pitch, HEAT, 2.6, cls="q-dash"),
+             qtext(197, 138, "r₁", size=13, c=ACC, weight="bold", cls="q-accent-text"),
+             qtext(197, 207, "r₂", size=13, c=HEAT, weight="bold", cls="q-construct-text"),
              text(316, center_y - pitch - 7, "P", "start", 13, weight="bold"),
              text(143, 321, "Δr = r₂ − r₁", size=13),
              text(444, 321, "I / Iₘₐₓ", size=13)]
@@ -652,7 +671,7 @@ def f_interference():
         y = center_y - u * pitch
         intensity = math.cos(math.pi * u) ** 2
         curve.append(f"{profile_origin + intensity * profile_width:.1f},{y:.1f}")
-        stops.append(f'<stop offset="{(4 - u) / 8:.5f}" stop-color="{ACC}"'
+        stops.append(f'<stop class="q-stop-ink" offset="{(4 - u) / 8:.5f}" stop-color="{ACC}"'
                      f' stop-opacity="{1 - intensity:.3f}"/>')
     body += ['<defs><linearGradient id="screen-light" x2="0%" y2="100%">'
              + "".join(reversed(stops)) + "</linearGradient></defs>",
@@ -663,25 +682,25 @@ def f_interference():
              text(profile_origin, 313, "0", size=12),
              text(profile_origin + profile_width, 313, "1", size=12),
              text(353, center_y + 5, "m = 0", "end", 12),
-             f'<polyline points="{" ".join(curve)}" fill="none" stroke="{ACC}" stroke-width="2.5"/>',
+             f'<polyline class="q-accent" points="{" ".join(curve)}" fill="none" stroke="{ACC}" stroke-width="2.5"/>',
              text(303, 336, "Idealizacja wąskich szczelin. Geometria po lewej poza skalą.", size=11)]
 
     body += [rect(12, 356, 586, 260, PAPER, GRID, 1, 4),
              text(28, 385, "B. Siatka dyfrakcyjna", "start", 18, weight="bold"),
              text(28, 409, "Przykład: λ/d = 0,40, padanie prostopadłe", "start", 13),
-             line(54, 512, 157, 512, ACC, 2.6, arrow=True),
+             qline(54, 512, 157, 512, ACC, 2.6, arrow=True, cls="q-accent"),
              line(164, 435, 164, 589, INK, 2.4, dash="6 3")]
     # The origin sits in the grating plane, with the positive order above the axis.
     for order in (-2, -1, 0, 1, 2):
         angle = math.asin(0.4 * order)
         dx = 95 * math.cos(angle)
         dy = 95 * math.sin(angle)
-        body += [line(164, 512, 164 + dx, 512 - dy, ACC, 2.4, arrow=True),
+        body += [qline(164, 512, 164 + dx, 512 - dy, ACC, 2.4, arrow=True, cls="q-accent"),
                  text(177 + dx, 517 - dy, f"m = {order:+d}" if order else "m = 0", "start", 13)]
     body += [text(390, 487, "d sin θ = mλ", "start", 15),
              text(390, 514, "|mλ/d| ≤ 1", "start", 14),
              text(390, 545, "Rząd 3 jest niemożliwy", "start", 12)]
-    return course_figure_svg("fo03", 628, "Interferencja i rzędy siatki dyfrakcyjnej", body)
+    return course_figure_svg("fo03", 628, "Interferencja i rzędy siatki dyfrakcyjnej", body, dual=True)
 
 
 def f_lens_images():
@@ -698,7 +717,9 @@ def f_lens_images():
         def point(s, h):
             return origin_x + scale * s, origin_y - scale * h
 
-        def segment(start, end, color, width=2, arrow=False, dash=""):
+        def segment(start, end, color, width=2, arrow=False, dash="", cls=""):
+            if cls:
+                return qline(*point(*start), *point(*end), color, width, arrow, dash, cls=cls)
             return line(*point(*start), *point(*end), color, width, arrow, dash)
 
         image_s = focal_length * distance / (distance - focal_length)
@@ -734,39 +755,39 @@ def f_lens_images():
 
         if is_real:
             screen_x = point(image_s, 0)[0]
-            body += [rect(screen_x, top + 64, 5, 151, FILL, INK, 1),
+            body += [qrect(screen_x, top + 64, 5, 151, FILL, INK, 1, cls="q-drg-hatch"),
                      text(screen_x + 13, top + 82, "ekran", "start", 12)]
             central_end = refracted_end = (image_s, image_h)
         else:
-            body += [segment((image_s, image_h), tip, ACC, 2, dash="6 4"),
-                     segment((image_s, image_h), (0, object_height), ACC, 2, dash="6 4")]
+            body += [segment((image_s, image_h), tip, ACC, 2, dash="6 4", cls="q-construct"),
+                     segment((image_s, image_h), (0, object_height), ACC, 2, dash="6 4", cls="q-construct")]
             central_end = (15, -object_height * 15 / distance)
             refracted_end = (27, object_height * (1 - 27 / focal_length))
 
-        body += [segment((-distance, 0), tip, HEAT, 2.4, arrow=True),
+        body += [segment((-distance, 0), tip, HEAT, 2.4, arrow=True, cls="q-accent"),
                  segment((image_s, 0), (image_s, image_h), HEAT, 2.4,
-                         arrow=True, dash="" if is_real else "5 3"),
-                 '<g data-fo04-ray="central">' + segment(tip, central_end, ACC, 2.7) + '</g>',
-                 '<g data-fo04-ray="parallel">' + segment(tip, (0, object_height), ACC, 2.7)
-                 + segment((0, object_height), refracted_end, ACC, 2.7) + '</g>',
-                 segment((-4, object_height), (-2, object_height), ACC, 2, arrow=True),
+                         arrow=True, dash="" if is_real else "5 3", cls="q-accent"),
+                 '<g data-fo04-ray="central">' + segment(tip, central_end, ACC, 2.7, cls="q-construct") + '</g>',
+                 '<g data-fo04-ray="parallel">' + segment(tip, (0, object_height), ACC, 2.7, cls="q-construct")
+                 + segment((0, object_height), refracted_end, ACC, 2.7, cls="q-construct") + '</g>',
+                 segment((-4, object_height), (-2, object_height), ACC, 2, arrow=True, cls="q-construct"),
                  segment((5, -object_height * 5 / distance), (7, -object_height * 7 / distance),
-                         ACC, 2, arrow=True),
+                         ACC, 2, arrow=True, cls="q-construct"),
                  segment((5, object_height * (1 - 5 / focal_length)),
-                         (7, object_height * (1 - 7 / focal_length)), ACC, 2, arrow=True)]
+                         (7, object_height * (1 - 7 / focal_length)), ACC, 2, arrow=True, cls="q-construct")]
         for s, label in ((-focal_length, "F₁"), (focal_length, "F₂")):
             x, y = point(s, 0)
             body += [f'<circle cx="{x}" cy="{y}" r="3" fill="{INK}"/>',
                      text(x - 7, y - 10, label, "end", 14, italic=True)]
         body.append("</g>")
 
-    body += [line(22, 532, 54, 532, ACC, 2.6),
+    body += [qline(22, 532, 54, 532, ACC, 2.6, cls="q-construct"),
              text(61, 537, "promień", "start", 13),
-             line(156, 532, 188, 532, ACC, 2, dash="6 4"),
+             qline(156, 532, 188, 532, ACC, 2, dash="6 4", cls="q-construct"),
              text(195, 537, "przedłużenie", "start", 13),
-             line(355, 532, 383, 532, HEAT, 2.4, arrow=True),
+             qline(355, 532, 383, 532, HEAT, 2.4, arrow=True, cls="q-accent"),
              text(391, 537, "przedmiot lub obraz", "start", 13)]
-    return course_figure_svg("fo04", 552, "Soczewka skupiająca. Obraz rzeczywisty i pozorny", body)
+    return course_figure_svg("fo04", 552, "Soczewka skupiająca. Obraz rzeczywisty i pozorny", body, dual=True, hatches=True)
 
 
 def f_hydrogen_spectrum():
@@ -792,14 +813,14 @@ def f_hydrogen_spectrum():
     _, final_y = axis.p(0, energies[2])
     for n, x, color, _ in transitions:
         _, y = axis.p(0, energies[n])
-        body.append(line(x, y + 2, x, final_y - 2, color, 3, arrow=True))
+        body.append(qline(x, y + 2, x, final_y - 2, color, 3, arrow=True, cls="q-accent"))
     body.append(text(125, 311, "Zakres osi od −4 eV. Stan podstawowy ma E = −13,6 eV.", "start", 11))
 
     left, right, base = 62, 544, 470
     axis = Axes(left, base, right - left, 60, (400, 700), (0, 1))
     body += [rect(12, 334, 586, 188, PAPER, GRID, 1, 4),
              text(28, 362, "B. Trzy linie serii Balmera", "start", 18, weight="bold"),
-             rect(left, 415, right - left, 38, "#171923", "none", 0, 2),
+             qrect(left, 415, right - left, 38, "#171923", "none", 1.2, 2, cls="q-badge"),
              line(left, base, right + 13, base, INK, 1.5, arrow=True),
              text(566, 507, "λ [nm]", "end", 12)]
     for tick in range(400, 701, 50):
@@ -808,23 +829,23 @@ def f_hydrogen_spectrum():
     for n, _, color, spectrum_color in transitions:
         wavelength = 1240 / (energies[n] - energies[2])
         x, _ = axis.p(wavelength, 0)
-        body += [line(x, 415, x, 453, spectrum_color, 4),
-                 text(x, 390, f"{n} → 2", size=13, c=color, weight="bold"),
-                 text(x, 407, f"{wavelength:.0f} nm", size=11, c=color)]
-    return course_figure_svg("fa01", 534, "Wodór. Poziomy energetyczne i widmo Balmera", body)
+        body += [qline(x, 415, x, 453, spectrum_color, 4, cls="q-accent"),
+                 qtext(x, 390, f"{n} → 2", size=13, c=color, weight="bold", cls="q-accent-text"),
+                 qtext(x, 407, f"{wavelength:.0f} nm", size=11, c=color, cls="q-accent-text")]
+    return course_figure_svg("fa01", 534, "Wodór. Poziomy energetyczne i widmo Balmera", body, dual=True)
 
 
 def f_photoelectric():
     body = [rect(12, 12, 586, 199, PAPER, GRID, 1, 4),
             text(28, 40, "A. Emisja w fotokomórce", "start", 18, weight="bold"),
-            rect(172, 65, 346, 91, "#E4EDF2", INK, 1.4, 36),
+            qrect(172, 65, 346, 91, "#E4EDF2", INK, 1.4, 36, cls="q-fill"),
             text(344, 83, "próżnia", size=11),
             line(238, 95, 238, 143, INK, 4),
             line(465, 95, 465, 143, INK, 4),
-            line(60, 75, 235, 109, HEAT, 2.8, arrow=True),
-            text(119, 68, "foton hf", size=13, c=HEAT, italic=True),
-            line(242, 119, 445, 119, ACC, 2.8, arrow=True),
-            text(352, 109, "elektron", size=13, c=ACC),
+            qline(60, 75, 235, 109, HEAT, 2.8, arrow=True, cls="q-dash"),
+            qtext(119, 68, "foton hf", size=13, c=HEAT, italic=True, cls="q-accent-text"),
+            qline(242, 119, 445, 119, ACC, 2.8, arrow=True, cls="q-accent"),
+            qtext(352, 109, "elektron", size=13, c=ACC, cls="q-construct-text"),
             line(238, 143, 238, 166, INK, 1.3),
             line(465, 143, 465, 166, INK, 1.3),
             text(238, 187, "oświetlona katoda", size=13),
@@ -840,14 +861,14 @@ def f_photoelectric():
     threshold = work / h
     x0, y0 = axis.p(threshold, 0)
     x1, y1 = axis.p(10, h * 10 - work)
-    body += [line(x0, y0, x1, y1, ACC, 2.8),
-             f'<circle cx="{x0:.1f}" cy="{y0:.1f}" r="3.8" fill="{ACC}"/>',
-             text(x0, 458, f"próg ≈ {fmt(round(threshold, 2))}", size=12, c=ACC),
-             text(167, 368, "Brak emisji", size=12, c=HEAT)]
+    body += [qline(x0, y0, x1, y1, ACC, 2.8, cls="q-accent"),
+             f'<circle class="q-solid" cx="{x0:.1f}" cy="{y0:.1f}" r="3.8" fill="{ACC}"/>',
+             qtext(x0, 458, f"próg ≈ {fmt(round(threshold, 2))}", size=12, c=ACC, cls="q-construct-text"),
+             qtext(167, 368, "Brak emisji", size=12, c=HEAT, cls="q-accent-text")]
 
     body += [rect(12, 489, 586, 220, PAPER, GRID, 1, 4),
              text(28, 517, "C. Pojedyncze trafienia elektronów", "start", 18, weight="bold"),
-             rect(55, 539, 500, 94, "#E4EDF2", METAL, 1.2),
+             qrect(55, 539, 500, 94, "#E4EDF2", METAL, 1.2, cls="q-fill"),
              text(55, 691, "Gęstość trafień rośnie w położeniach maksimów interferencji.", "start", 12)]
     rng = random.Random(72)
     count = 0
@@ -855,13 +876,13 @@ def f_photoelectric():
         x = rng.random()
         if rng.random() <= math.cos(5 * math.pi * x) ** 2:
             y = rng.uniform(543, 629)
-            body.append(f'<circle cx="{58 + x * 494:.2f}" cy="{y:.2f}" r="1.25" fill="{ACC}"/>')
+            body.append(f'<circle class="q-accent-text" cx="{58 + x * 494:.2f}" cy="{y:.2f}" r="1.25" fill="{ACC}"/>')
             count += 1
     for maximum in range(6):
         x = 58 + maximum * 494 / 5
-        body.append(line(x, 636, x, 650, ACC, 1.6))
-    body.append(text(305, 668, "położenia maksimów modelu", size=11, c=ACC))
-    return course_figure_svg("fa02", 721, "Fotoefekt zewnętrzny i interferencja elektronów", body)
+        body.append(qline(x, 636, x, 650, ACC, 1.6, cls="q-construct"))
+    body.append(qtext(305, 668, "położenia maksimów modelu", size=11, c=ACC, cls="q-construct-text"))
+    return course_figure_svg("fa02", 721, "Fotoefekt zewnętrzny i interferencja elektronów", body, dual=True)
 
 
 def f_light_clock():

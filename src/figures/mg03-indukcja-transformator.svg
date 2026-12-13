@@ -1,102 +1,102 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="670" viewBox="0 0 1000 670" role="img" data-magnetism-figure=""><title id="mg03-title">Indukcja i transformator</title><desc id="mg03-desc">Magnes z N po prawej stronie zbliża się do cewki od lewej, zatrzymuje się lub oddala. Normalna cewki wskazuje w prawo, dodatni obieg przeciwny do wskazówek zegara patrząc od prawej. Zbliżanie zwiększa dodatni strumień i daje ujemną SEM, oddalanie przeciwnie. Obok transformator z rdzeniem i dwoma uzwojeniami.</desc><defs>
-<marker id="mg03-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#1B4D6E"/></marker>
-<marker id="mg03-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#235C46"/></marker>
-<marker id="mg03-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#B83B24"/></marker>
+<svg data-dual-style="quanta" xmlns="http://www.w3.org/2000/svg" width="1000" height="670" viewBox="0 0 1000 670" role="img" data-magnetism-figure=""><title id="mg03-title">Indukcja i transformator</title><desc id="mg03-desc">Magnes z N po prawej stronie zbliża się do cewki od lewej, zatrzymuje się lub oddala. Normalna cewki wskazuje w prawo, dodatni obieg przeciwny do wskazówek zegara patrząc od prawej. Zbliżanie zwiększa dodatni strumień i daje ujemną SEM, oddalanie przeciwnie. Obok transformator z rdzeniem i dwoma uzwojeniami.</desc><defs>
+<marker id="mg03-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="q-accent-text" d="M0 0L10 5 0 10Z" fill="#1B4D6E"/></marker>
+<marker id="mg03-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="q-accent-text" d="M0 0L10 5 0 10Z" fill="#235C46"/></marker>
+<marker id="mg03-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="q-accent-text" d="M0 0L10 5 0 10Z" fill="#B83B24"/></marker>
 <marker id="mg03-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#171614"/></marker>
-<marker id="mg03-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#9A671F"/></marker>
-</defs>
+<marker id="mg03-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="q-accent-text" d="M0 0L10 5 0 10Z" fill="#9A671F"/></marker>
+<pattern id="drg-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#171614" stroke-width="1.1" stroke-opacity="0.32"/></pattern></defs>
 <rect width="1000" height="670" fill="#F6F3EC"/>
 <g font-family="DejaVu Sans, sans-serif" fill="#171614">
-<text x="30" y="34" font-size="15" fill="#235C46" text-anchor="start" font-weight="700">fizLOGOS  /  IX. MAGNETYZM  /  MG03</text>
+<text class="q-accent-text" x="30" y="34" font-size="15" fill="#235C46" text-anchor="start" font-weight="700">fizLOGOS  /  IX. MAGNETYZM  /  MG03</text>
 <text x="30" y="72" font-size="30" fill="#171614" text-anchor="start" font-weight="700">Indukcja i transformator</text>
 <path d="M30 90L970 90" fill="none" stroke="#DDD6C9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="30" y="110" width="560" height="490" rx="3" fill="#FCFBF8" stroke="#DDD6C9" stroke-width="1"/>
-<text x="45" y="137" font-size="16" fill="#235C46" text-anchor="start" font-weight="700">A</text>
+<text class="q-accent-text" x="45" y="137" font-size="16" fill="#235C46" text-anchor="start" font-weight="700">A</text>
 <text x="73" y="137" font-size="19" fill="#171614" text-anchor="start" font-weight="700">Magnes i cewka</text>
 <rect x="605" y="110" width="365" height="490" rx="3" fill="#FCFBF8" stroke="#DDD6C9" stroke-width="1"/>
-<text x="620" y="137" font-size="16" fill="#235C46" text-anchor="start" font-weight="700">B</text>
+<text class="q-accent-text" x="620" y="137" font-size="16" fill="#235C46" text-anchor="start" font-weight="700">B</text>
 <text x="648" y="137" font-size="19" fill="#171614" text-anchor="start" font-weight="700">Transformator</text>
-<text x="48" y="164" font-size="16" fill="#1B4D6E" text-anchor="start" font-weight="400">Normalna n →  •  dodatni obieg: ↺ od prawej</text>
-<rect x="67" y="220" width="63.0" height="36" rx="0" fill="#D9E5EB" stroke="#171614" stroke-width="1.5"/>
-<rect x="130.0" y="220" width="63.0" height="36" rx="0" fill="#EFD8D0" stroke="#171614" stroke-width="1.5"/>
-<text x="98.5" y="245.0" font-size="21" fill="#1B4D6E" text-anchor="middle" font-weight="700">S</text>
-<text x="161.5" y="245.0" font-size="21" fill="#B83B24" text-anchor="middle" font-weight="700">N</text>
+<text class="q-accent-text" x="48" y="164" font-size="16" fill="#1B4D6E" text-anchor="start" font-weight="400">Normalna n →  •  dodatni obieg: ↺ od prawej</text>
+<rect class="q-fill" x="67" y="220" width="63.0" height="36" rx="0" fill="#D9E5EB" stroke="#171614" stroke-width="1.5"/>
+<rect class="q-drg-hatch" x="130.0" y="220" width="63.0" height="36" rx="0" fill="#EFD8D0" stroke="#171614" stroke-width="1.5"/>
+<text class="q-accent-text" x="98.5" y="245.0" font-size="21" fill="#1B4D6E" text-anchor="middle" font-weight="700">S</text>
+<text class="q-accent-text" x="161.5" y="245.0" font-size="21" fill="#B83B24" text-anchor="middle" font-weight="700">N</text>
 <path d="M48 239L347 239" fill="none" stroke="#DDD6C9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
 <path d="M98 201L162 201" fill="none" stroke="#171614" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg03-i)"/>
 <text x="130" y="193" font-size="16" fill="#171614" text-anchor="middle" font-weight="400">v</text>
-<ellipse cx="274" cy="239" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
-<ellipse cx="287" cy="239" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
-<ellipse cx="300" cy="239" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
-<ellipse cx="313" cy="239" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
-<path d="M221 239L260 239" fill="none" stroke="#1B4D6E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg03-b)"/>
-<text x="238" y="228" font-size="15" fill="#1B4D6E" text-anchor="middle" font-weight="400">B</text>
+<ellipse class="q-accent" cx="274" cy="239" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
+<ellipse class="q-accent" cx="287" cy="239" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
+<ellipse class="q-accent" cx="300" cy="239" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
+<ellipse class="q-accent" cx="313" cy="239" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
+<path class="q-accent" d="M221 239L260 239" fill="none" stroke="#1B4D6E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg03-b)"/>
+<text class="q-accent-text" x="238" y="228" font-size="15" fill="#1B4D6E" text-anchor="middle" font-weight="400">B</text>
 <path d="M274 270 V285 H294 M318 285 H326 V239 H323" fill="none" stroke="#171614" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <ellipse cx="306" cy="285" rx="12" ry="12" stroke="#171614" fill="#FCFBF8" stroke-width="1.5"/>
 <text x="306" y="290" font-size="13" fill="#171614" text-anchor="middle" font-weight="700">A</text>
 <text x="354" y="230" font-size="15" fill="#171614" text-anchor="start" font-weight="700">Zbliżanie: Φ rośnie</text>
-<text x="354" y="254" font-size="16" fill="#B83B24" text-anchor="start" font-weight="700">SEM &lt; 0; I ↻</text>
+<text class="q-accent-text" x="354" y="254" font-size="16" fill="#B83B24" text-anchor="start" font-weight="700">SEM &lt; 0; I ↻</text>
 <path d="M46 297L574 297" fill="none" stroke="#DDD6C9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="99" y="352" width="63.0" height="36" rx="0" fill="#D9E5EB" stroke="#171614" stroke-width="1.5"/>
-<rect x="162.0" y="352" width="63.0" height="36" rx="0" fill="#EFD8D0" stroke="#171614" stroke-width="1.5"/>
-<text x="130.5" y="377.0" font-size="21" fill="#1B4D6E" text-anchor="middle" font-weight="700">S</text>
-<text x="193.5" y="377.0" font-size="21" fill="#B83B24" text-anchor="middle" font-weight="700">N</text>
+<rect class="q-fill" x="99" y="352" width="63.0" height="36" rx="0" fill="#D9E5EB" stroke="#171614" stroke-width="1.5"/>
+<rect class="q-drg-hatch" x="162.0" y="352" width="63.0" height="36" rx="0" fill="#EFD8D0" stroke="#171614" stroke-width="1.5"/>
+<text class="q-accent-text" x="130.5" y="377.0" font-size="21" fill="#1B4D6E" text-anchor="middle" font-weight="700">S</text>
+<text class="q-accent-text" x="193.5" y="377.0" font-size="21" fill="#B83B24" text-anchor="middle" font-weight="700">N</text>
 <path d="M48 371L347 371" fill="none" stroke="#DDD6C9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
 <text x="162" y="335" font-size="15" fill="#171614" text-anchor="middle" font-weight="400">v = 0</text>
-<ellipse cx="274" cy="371" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
-<ellipse cx="287" cy="371" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
-<ellipse cx="300" cy="371" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
-<ellipse cx="313" cy="371" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
-<path d="M221 371L260 371" fill="none" stroke="#1B4D6E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg03-b)"/>
-<text x="238" y="360" font-size="15" fill="#1B4D6E" text-anchor="middle" font-weight="400">B</text>
+<ellipse class="q-accent" cx="274" cy="371" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
+<ellipse class="q-accent" cx="287" cy="371" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
+<ellipse class="q-accent" cx="300" cy="371" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
+<ellipse class="q-accent" cx="313" cy="371" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
+<path class="q-accent" d="M221 371L260 371" fill="none" stroke="#1B4D6E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg03-b)"/>
+<text class="q-accent-text" x="238" y="360" font-size="15" fill="#1B4D6E" text-anchor="middle" font-weight="400">B</text>
 <path d="M274 402 V417 H294 M318 417 H326 V371 H323" fill="none" stroke="#171614" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <ellipse cx="306" cy="417" rx="12" ry="12" stroke="#171614" fill="#FCFBF8" stroke-width="1.5"/>
 <text x="306" y="422" font-size="13" fill="#171614" text-anchor="middle" font-weight="700">A</text>
 <text x="354" y="362" font-size="15" fill="#171614" text-anchor="start" font-weight="700">Postój: Φ = const</text>
 <text x="354" y="386" font-size="16" fill="#171614" text-anchor="start" font-weight="700">SEM = 0; I = 0</text>
 <path d="M46 429L574 429" fill="none" stroke="#DDD6C9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="67" y="484" width="63.0" height="36" rx="0" fill="#D9E5EB" stroke="#171614" stroke-width="1.5"/>
-<rect x="130.0" y="484" width="63.0" height="36" rx="0" fill="#EFD8D0" stroke="#171614" stroke-width="1.5"/>
-<text x="98.5" y="509.0" font-size="21" fill="#1B4D6E" text-anchor="middle" font-weight="700">S</text>
-<text x="161.5" y="509.0" font-size="21" fill="#B83B24" text-anchor="middle" font-weight="700">N</text>
+<rect class="q-fill" x="67" y="484" width="63.0" height="36" rx="0" fill="#D9E5EB" stroke="#171614" stroke-width="1.5"/>
+<rect class="q-drg-hatch" x="130.0" y="484" width="63.0" height="36" rx="0" fill="#EFD8D0" stroke="#171614" stroke-width="1.5"/>
+<text class="q-accent-text" x="98.5" y="509.0" font-size="21" fill="#1B4D6E" text-anchor="middle" font-weight="700">S</text>
+<text class="q-accent-text" x="161.5" y="509.0" font-size="21" fill="#B83B24" text-anchor="middle" font-weight="700">N</text>
 <path d="M48 503L347 503" fill="none" stroke="#DDD6C9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
 <path d="M162 465L98 465" fill="none" stroke="#171614" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg03-i)"/>
 <text x="130" y="457" font-size="16" fill="#171614" text-anchor="middle" font-weight="400">v</text>
-<ellipse cx="274" cy="503" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
-<ellipse cx="287" cy="503" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
-<ellipse cx="300" cy="503" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
-<ellipse cx="313" cy="503" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
-<path d="M221 503L260 503" fill="none" stroke="#1B4D6E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg03-b)"/>
-<text x="238" y="492" font-size="15" fill="#1B4D6E" text-anchor="middle" font-weight="400">B</text>
+<ellipse class="q-accent" cx="274" cy="503" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
+<ellipse class="q-accent" cx="287" cy="503" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
+<ellipse class="q-accent" cx="300" cy="503" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
+<ellipse class="q-accent" cx="313" cy="503" rx="10" ry="31" stroke="#9A671F" fill="none" stroke-width="2.4"/>
+<path class="q-accent" d="M221 503L260 503" fill="none" stroke="#1B4D6E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg03-b)"/>
+<text class="q-accent-text" x="238" y="492" font-size="15" fill="#1B4D6E" text-anchor="middle" font-weight="400">B</text>
 <path d="M274 534 V549 H294 M318 549 H326 V503 H323" fill="none" stroke="#171614" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <ellipse cx="306" cy="549" rx="12" ry="12" stroke="#171614" fill="#FCFBF8" stroke-width="1.5"/>
 <text x="306" y="554" font-size="13" fill="#171614" text-anchor="middle" font-weight="700">A</text>
 <text x="354" y="494" font-size="15" fill="#171614" text-anchor="start" font-weight="700">Oddalanie: Φ maleje</text>
-<text x="354" y="518" font-size="16" fill="#B83B24" text-anchor="start" font-weight="700">SEM &gt; 0; I ↺</text>
+<text class="q-accent-text" x="354" y="518" font-size="16" fill="#B83B24" text-anchor="start" font-weight="700">SEM &gt; 0; I ↺</text>
 <text x="48" y="583" font-size="15" fill="#171614" text-anchor="start" font-weight="400">I: widok od strony grotu n (od prawej).</text>
-<path d="M680 206 H895 V464 H680 Z M727 253 V417 H848 V253 Z" fill-rule="evenodd" fill="#D9D5CB" stroke="#171614" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M668 275 Q695 265 738 275 Q695 285 668 275" fill="none" stroke="#9A671F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M668 292 Q695 282 738 292 Q695 302 668 292" fill="none" stroke="#9A671F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M668 309 Q695 299 738 309 Q695 319 668 309" fill="none" stroke="#9A671F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M668 326 Q695 316 738 326 Q695 336 668 326" fill="none" stroke="#9A671F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M668 343 Q695 333 738 343 Q695 353 668 343" fill="none" stroke="#9A671F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M668 360 Q695 350 738 360 Q695 370 668 360" fill="none" stroke="#9A671F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M668 377 Q695 367 738 377 Q695 387 668 377" fill="none" stroke="#9A671F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M668 394 Q695 384 738 394 Q695 404 668 394" fill="none" stroke="#9A671F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M838 275 Q866 264 907 275 Q866 286 838 275" fill="none" stroke="#235C46" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M838 301 Q866 290 907 301 Q866 312 838 301" fill="none" stroke="#235C46" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M838 327 Q866 316 907 327 Q866 338 838 327" fill="none" stroke="#235C46" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M838 353 Q866 342 907 353 Q866 364 838 353" fill="none" stroke="#235C46" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M838 379 Q866 368 907 379 Q866 390 838 379" fill="none" stroke="#235C46" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M668 275 H640 V320 M668 394 H640 V360" fill="none" stroke="#9A671F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="q-drg-hatch" d="M680 206 H895 V464 H680 Z M727 253 V417 H848 V253 Z" fill-rule="evenodd" fill="#D9D5CB" stroke="#171614" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="q-accent" d="M668 275 Q695 265 738 275 Q695 285 668 275" fill="none" stroke="#9A671F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="q-accent" d="M668 292 Q695 282 738 292 Q695 302 668 292" fill="none" stroke="#9A671F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="q-accent" d="M668 309 Q695 299 738 309 Q695 319 668 309" fill="none" stroke="#9A671F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="q-accent" d="M668 326 Q695 316 738 326 Q695 336 668 326" fill="none" stroke="#9A671F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="q-accent" d="M668 343 Q695 333 738 343 Q695 353 668 343" fill="none" stroke="#9A671F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="q-accent" d="M668 360 Q695 350 738 360 Q695 370 668 360" fill="none" stroke="#9A671F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="q-accent" d="M668 377 Q695 367 738 377 Q695 387 668 377" fill="none" stroke="#9A671F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="q-accent" d="M668 394 Q695 384 738 394 Q695 404 668 394" fill="none" stroke="#9A671F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="q-accent" d="M838 275 Q866 264 907 275 Q866 286 838 275" fill="none" stroke="#235C46" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="q-accent" d="M838 301 Q866 290 907 301 Q866 312 838 301" fill="none" stroke="#235C46" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="q-accent" d="M838 327 Q866 316 907 327 Q866 338 838 327" fill="none" stroke="#235C46" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="q-accent" d="M838 353 Q866 342 907 353 Q866 364 838 353" fill="none" stroke="#235C46" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="q-accent" d="M838 379 Q866 368 907 379 Q866 390 838 379" fill="none" stroke="#235C46" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="q-accent" d="M668 275 H640 V320 M668 394 H640 V360" fill="none" stroke="#9A671F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <ellipse cx="640" cy="340" rx="20" ry="20" stroke="#171614" fill="#FCFBF8" stroke-width="1.6"/>
 <path d="M628 340 Q634 328 640 340 T652 340" fill="none" stroke="#171614" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M907 275 H931 V316 M907 379 H931 V362" fill="none" stroke="#235C46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="q-accent" d="M907 275 H931 V316 M907 379 H931 V362" fill="none" stroke="#235C46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="921" y="316" width="20" height="46" rx="0" fill="#FCFBF8" stroke="#171614" stroke-width="1.7"/>
-<path d="M761 230 H872 V256" fill="none" stroke="#1B4D6E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg03-b)"/>
-<path d="M872 415 V440 H769" fill="none" stroke="#1B4D6E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg03-b)"/>
-<text x="788" y="220" font-size="17" fill="#1B4D6E" text-anchor="middle" font-weight="400">Φ(t)</text>
-<text x="704" y="490" font-size="17" fill="#9A671F" text-anchor="middle" font-weight="700">N₁, U₁</text>
-<text x="871" y="490" font-size="17" fill="#235C46" text-anchor="middle" font-weight="700">N₂, U₂</text>
+<path class="q-accent" d="M761 230 H872 V256" fill="none" stroke="#1B4D6E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg03-b)"/>
+<path class="q-accent" d="M872 415 V440 H769" fill="none" stroke="#1B4D6E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mg03-b)"/>
+<text class="q-accent-text" x="788" y="220" font-size="17" fill="#1B4D6E" text-anchor="middle" font-weight="400">Φ(t)</text>
+<text class="q-accent-text" x="704" y="490" font-size="17" fill="#9A671F" text-anchor="middle" font-weight="700">N₁, U₁</text>
+<text class="q-accent-text" x="871" y="490" font-size="17" fill="#235C46" text-anchor="middle" font-weight="700">N₂, U₂</text>
 <text x="788" y="187" font-size="15" fill="#171614" text-anchor="middle" font-weight="400">Rdzeń ferromagnetyczny</text>
 <text x="788" y="534" font-size="20" fill="#171614" text-anchor="middle" font-weight="700">U₂ / U₁ = N₂ / N₁</text>
 <text x="788" y="562" font-size="15" fill="#171614" text-anchor="middle" font-weight="400">Model idealny, prąd przemienny</text>

@@ -2368,6 +2368,7 @@ details[open] > summary.f-row .f-name::before { content: "▾ "; }
 .intro-figure[data-fig-style="feynman"] .q-ghost-faint { fill: none !important; stroke: #171614 !important; stroke-opacity: 0.32 !important; }
 .intro-figure[data-fig-style="feynman"] .q-dash { stroke: #171614 !important; stroke-dasharray: 7 4 !important; }
 .intro-figure[data-fig-style="feynman"] .q-dash-dot { stroke: #171614 !important; stroke-dasharray: 9 3 2 3 !important; }
+.intro-figure[data-fig-style="feynman"] stop.q-stop-ink { stop-color: #171614 !important; }
 .intro-figure[data-fig-style="feynman"] .q-star-fill { fill: #FCFBF8 !important; stroke: #171614 !important; stroke-width: 1.5 !important; }
 .intro-figure[data-fig-style="feynman"] .q-star-ring { stroke: #171614 !important; }
 .intro-figure[data-fig-style="feynman"] .q-soft-glow { opacity: 0 !important; }
