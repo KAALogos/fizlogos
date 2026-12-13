@@ -79,15 +79,40 @@ def scatter(rnd, x0, y0, w, h, cols, rows, jitter=0.3):
     return pts
 
 
+def qline(x1, y1, x2, y2, c=INK, w=1.6, arrow=False, dash="", cls="q-construct"):
+    return line(x1, y1, x2, y2, c, w, arrow, dash).replace("<line ", f'<line class="{cls}" ', 1)
+
+
+def qtext(x, y, s, anchor="middle", size=15, c=INK, italic=False, weight="", cls="q-construct-text"):
+    return text(x, y, s, anchor, size, c, italic, weight).replace("<text ", f'<text class="{cls}" ', 1)
+
+
+def qrect(x, y, w, h, fill="none", c=INK, sw=1.6, rx=0, dash="", cls="q-fill"):
+    return rect(x, y, w, h, fill, c, sw, rx, dash).replace("<rect ", f'<rect class="{cls}" ', 1)
+
+
+def dual_svg(w, h, body, hatches=False):
+    out = svg(w, h, body).replace("<svg ", '<svg data-dual-style="quanta" ', 1)
+    if hatches:
+        pat = (
+            '<pattern id="drg-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+            '<line x1="0" y1="0" x2="0" y2="7" stroke="#171614" stroke-width="1.1" stroke-opacity="0.32"/></pattern>'
+            '<pattern id="hatch-alt" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">'
+            '<line x1="0" y1="0" x2="0" y2="7" stroke="#171614" stroke-width="1.1" stroke-opacity="0.38"/></pattern>'
+        )
+        out = out.replace("</defs>", pat + "</defs>", 1)
+    return out
+
+
 def cylinder(x, y, w, h, piston_y, prev_y=None, n=12, seed=1, label=None):
     out = [f'<path d="M{x} {y}V{y + h}H{x + w}V{y}" fill="none" stroke="{INK}" stroke-width="2.2"/>',
            rect(x + 2, piston_y, w - 4, 12, "url(#hatch)", INK, 1.4)]
     if prev_y is not None:
-        out.append(line(x + 2, prev_y + 6, x + w - 2, prev_y + 6, ACC, 1.6, dash="6 4"))
+        out.append(qline(x + 2, prev_y + 6, x + w - 2, prev_y + 6, ACC, 1.6, dash="6 4", cls="q-construct"))
     rnd = random.Random(seed)
     top = max(piston_y, prev_y or 0) + 22
     for cx, cy in scatter(rnd, x + 8, top, w - 16, y + h - top - 8, 4, 3):
-        out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3.2" fill="{HEAT}"/>')
+        out.append(f'<circle class="q-accent-text" cx="{cx:.1f}" cy="{cy:.1f}" r="3.2" fill="{HEAT}"/>')
     if label:
         out.append(text(x + w / 2, y + h + 22, label, size=14))
     return "".join(out)
@@ -96,30 +121,33 @@ def cylinder(x, y, w, h, piston_y, prev_y=None, n=12, seed=1, label=None):
 def f_cylinders():
     b = []
     b.append(cylinder(60, 40, 110, 170, 110, prev_y=70, seed=2, label="A: tłok w dół"))
-    b.append(line(115, 84, 115, 104, ACC, 2, arrow=True))
-    b.append(line(205, 140, 178, 140, GREEN, 2.4, arrow=True))
-    b.append(text(212, 136, "energia", "start", 13, GREEN))
-    b.append(text(212, 152, "do gazu", "start", 13, GREEN))
+    b.append(qline(115, 84, 115, 104, ACC, 2, arrow=True, cls="q-construct"))
+    b.append(qline(205, 140, 178, 140, GREEN, 2.4, arrow=True, cls="q-accent"))
+    b.append(qtext(212, 136, "energia", "start", 13, GREEN, cls="q-accent-text"))
+    b.append(qtext(212, 152, "do gazu", "start", 13, GREEN, cls="q-accent-text"))
     b.append(cylinder(330, 40, 110, 170, 70, prev_y=110, seed=3, label="B: tłok w górę"))
-    b.append(line(385, 104, 385, 84, ACC, 2, arrow=True))
-    b.append(line(446, 140, 474, 140, GREEN, 2.4, arrow=True))
-    b.append(text(480, 136, "energia", "start", 13, GREEN))
-    b.append(text(480, 152, "od gazu", "start", 13, GREEN))
-    return svg(560, 240, "".join(b))
+    b.append(qline(385, 104, 385, 84, ACC, 2, arrow=True, cls="q-construct"))
+    b.append(qline(446, 140, 474, 140, GREEN, 2.4, arrow=True, cls="q-accent"))
+    b.append(qtext(480, 136, "energia", "start", 13, GREEN, cls="q-accent-text"))
+    b.append(qtext(480, 152, "od gazu", "start", 13, GREEN, cls="q-accent-text"))
+    return dual_svg(560, 240, "".join(b))
 
 
 def f_piston_area():
     x, y, w = 150, 30, 150
     b = [f'<path d="M{x} {y}V230H{x + w}V{y}" fill="none" stroke="{INK}" stroke-width="2.2"/>',
-         rect(x + 2, 140, w - 4, 12, "#EAE4D8", INK, 1.2, dash="5 4"),
-         f'<rect x="{x + 2}" y="76" width="{w - 4}" height="64" fill="{FILL}" stroke="none"/>',
+         qrect(x + 2, 140, w - 4, 12, "#EAE4D8", INK, 1.2, dash="5 4", cls="q-fill"),
+         f'<rect class="q-drg-hatch" x="{x + 2}" y="76" width="{w - 4}" height="64" fill="{FILL}" stroke="none" stroke-width="0.8"/>',
          rect(x + 2, 64, w - 4, 12, "url(#hatch)", INK, 1.4),
-         line(x + w + 22, 76, x + w + 22, 140, ACC, 1.4), line(x + w + 15, 76, x + w + 29, 76, ACC, 1.4),
-         line(x + w + 15, 140, x + w + 29, 140, ACC, 1.4), text(x + w + 34, 113, "h", "start", 16, ACC, True),
+         qline(x + w + 22, 76, x + w + 22, 140, ACC, 1.4, cls="q-construct"),
+         qline(x + w + 15, 76, x + w + 29, 76, ACC, 1.4, cls="q-construct"),
+         qline(x + w + 15, 140, x + w + 29, 140, ACC, 1.4, cls="q-construct"),
+         qtext(x + w + 34, 113, "h", "start", 16, ACC, True, cls="q-construct-text"),
          text(x + w / 2, 114, "ΔV = S·h", size=15),
-         line(x + w / 2, 58, x + w / 2, 18, GREEN, 2.4, arrow=True), text(x + w / 2 + 10, 28, "F = p·S", "start", 15, GREEN),
+         qline(x + w / 2, 58, x + w / 2, 18, GREEN, 2.4, arrow=True, cls="q-accent"),
+         qtext(x + w / 2 + 10, 28, "F = p·S", "start", 15, GREEN, cls="q-accent-text"),
          text(x - 10, 72, "S", "end", 16, italic=True), line(x - 6, 70, x + 8, 70, INK, 1)]
-    return svg(460, 250, "".join(b))
+    return dual_svg(460, 250, "".join(b), hatches=True)
 
 
 def f_pv_curve():
@@ -129,7 +157,7 @@ def f_pv_curve():
         v0 = 2 + i * 0.25
         x0, y0 = a.p(v0, 0)
         x1, y1 = a.p(v0 + 0.25, 300 / (v0 + 0.125))
-        b.append(f'<rect x="{x0:.1f}" y="{y1:.1f}" width="{x1 - x0:.1f}" height="{y0 - y1:.1f}" fill="{FILL}" stroke="{ACC}" stroke-width=".8"/>')
+        b.append(f'<rect class="q-drg-hatch" x="{x0:.1f}" y="{y1:.1f}" width="{x1 - x0:.1f}" height="{y0 - y1:.1f}" fill="{FILL}" stroke="{ACC}" stroke-width=".8"/>')
     pts = " ".join("%.1f,%.1f" % a.p(v, 300 / v) for v in [1.6 + k * 0.05 for k in range(65)])
     b.append(f'<polyline points="{pts}" fill="none" stroke="{INK}" stroke-width="2.4"/>')
     for v in (2, 4):
@@ -139,16 +167,16 @@ def f_pv_curve():
           text(a.p(4, 75)[0] + 10, a.p(4, 75)[1] - 6, "Y", "start", 15, weight="bold")]
     x1, y1 = a.p(3.35, 300 / 3.35)
     x2, y2 = a.p(2.75, 300 / 2.75)
-    b.append(line(x1 + 6, y1 - 10, x2 + 6, y2 - 10, ACC, 2.2, arrow=True))
-    return svg(480, 280, "".join(b))
+    b.append(qline(x1 + 6, y1 - 10, x2 + 6, y2 - 10, ACC, 2.2, arrow=True, cls="q-accent"))
+    return dual_svg(480, 280, "".join(b), hatches=True)
 
 
 def f_energy_box(w_label, q_label, inside):
-    b = [rect(190, 60, 140, 90, "#F6F2E9", INK, 2, 10), text(260, 98, "GAZ", size=17, weight="bold"),
+    b = [qrect(190, 60, 140, 90, "#F6F2E9", INK, 2, 10, cls="q-fill"), text(260, 98, "GAZ", size=17, weight="bold"),
          text(260, 124, inside, size=15),
-         line(60, 105, 186, 105, GREEN, 3, arrow=True), text(118, 94, w_label, size=15, c=GREEN),
-         line(334, 105, 460, 105, ACC, 3, arrow=True), text(400, 94, q_label, size=15, c=ACC)]
-    return svg(520, 200, "".join(b))
+         qline(60, 105, 186, 105, GREEN, 3, arrow=True, cls="q-accent"), qtext(118, 94, w_label, size=15, c=GREEN, cls="q-accent-text"),
+         qline(334, 105, 460, 105, ACC, 3, arrow=True, cls="q-construct"), qtext(400, 94, q_label, size=15, c=ACC, cls="q-construct-text")]
+    return dual_svg(520, 200, "".join(b))
 
 
 def f_temperature():
@@ -158,72 +186,76 @@ def f_temperature():
     b.append(f'<polyline points="{" ".join("%.1f,%.1f" % a.p(*q) for q in pts)}" fill="none" stroke="{INK}" stroke-width="2.4"/>')
     for t, T in pts:
         x, y = a.p(t, T)
-        b += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="{ACC}"/>', text(x + (10 if t == 0 else -10 if t == 90 else 0), y + (22 if t == 0 else -12), f"{T} K", "start" if t == 0 else "end" if t == 90 else "middle", 14, ACC)]
-    return svg(480, 262, "".join(b))
+        b += [f'<circle class="q-solid" cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="{ACC}"/>',
+              qtext(x + (10 if t == 0 else -10 if t == 90 else 0), y + (22 if t == 0 else -12), f"{T} K", "start" if t == 0 else "end" if t == 90 else "middle", 14, ACC, cls="q-accent-text")]
+    return dual_svg(480, 262, "".join(b))
 
 
 def f_cycle():
     a = Axes(70, 250, 360, 205, (0, 5), (0, 200))
     b = [a.draw(range(0, 6), range(0, 201, 40), "V [dm³]", "p [kPa]")]
     K, M, N, P = a.p(2, 160), a.p(3.5, 160), a.p(3.5, 100), a.p(2, 100)
-    b.append(f'<polygon points="{K[0]},{K[1]} {M[0]},{M[1]} {N[0]},{N[1]} {P[0]},{P[1]}" fill="{FILL}" stroke="{INK}" stroke-width="2.4"/>')
+    b.append(f'<polygon class="q-drg-hatch" points="{K[0]},{K[1]} {M[0]},{M[1]} {N[0]},{N[1]} {P[0]},{P[1]}" fill="{FILL}" stroke="{INK}" stroke-width="2.4"/>')
     for (p1, p2) in ((K, M), (M, N), (N, P), (P, K)):
         mx, my = (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2
         dx, dy = (p2[0] - p1[0]), (p2[1] - p1[1])
         L = math.hypot(dx, dy)
-        b.append(line(mx - dx / L * 9, my - dy / L * 9, mx + dx / L * 9, my + dy / L * 9, ACC, 3, arrow=True))
+        b.append(qline(mx - dx / L * 9, my - dy / L * 9, mx + dx / L * 9, my + dy / L * 9, ACC, 3, arrow=True, cls="q-accent"))
     for name, p_, dx, dy in (("K", K, -8, -8), ("M", M, 8, -8), ("N", N, 8, 18), ("P", P, -8, 18)):
         b.append(text(p_[0] + dx, p_[1] + dy, name, "end" if dx < 0 else "start", 15, weight="bold"))
-    return svg(460, 280, "".join(b))
+    return dual_svg(460, 280, "".join(b), hatches=True)
 
 
 def f_molecules():
     b = []
     for i, (T, scale, seed) in enumerate((("T_1 = 280 K", 14, 4), ("T_2 = 340 K", 26, 5))):
         x0 = 40 + i * 260
-        b.append(rect(x0, 30, 200, 150, "#F6F2E9", INK, 2.4, 4))
+        b.append(qrect(x0, 30, 200, 150, "#F6F2E9", INK, 2.4, 4, cls="q-fill"))
         rnd = random.Random(seed)
         for cx, cy in scatter(rnd, x0 + 15, 45, 170, 120, 4, 3, 0.2):
             ang = rnd.random() * 2 * math.pi
             L = scale * (0.75 + rnd.random() * 0.5)
-            b += [f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="4" fill="{ACC}"/>',
-                  line(cx, cy, cx + L * math.cos(ang), cy + L * math.sin(ang), GREEN, 1.6, arrow=True)]
+            b += [f'<circle class="q-accent-text" cx="{cx:.1f}" cy="{cy:.1f}" r="4" fill="{ACC}"/>',
+                  qline(cx, cy, cx + L * math.cos(ang), cy + L * math.sin(ang), GREEN, 1.6, arrow=True, cls="q-accent")]
         b.append(text(x0 + 100, 205, T, size=15))
     b.append(text(270, 232, "V = const, n = const", size=14))
-    return svg(540, 245, "".join(b))
+    return dual_svg(540, 245, "".join(b))
 
 
 def f_isochores():
     a = Axes(70, 250, 360, 205, (0, 500), (0, 250))
     b = [a.draw(range(0, 501, 100), range(0, 251, 50), "T [K]", "p [kPa]")]
-    for slope, name in ((0.5, "V_1"), (0.3, "V_2")):
+    for slope, name, cls_l, cls_t in ((0.5, "V_1", "q-accent", "q-accent-text"), (0.3, "V_2", "q-construct", "q-construct-text")):
         p0, p1, p2 = a.p(0, 0), a.p(200, 200 * slope), a.p(450, 450 * slope)
-        b += [line(*p0, *p1, ACC, 2, dash="6 4"), line(*p1, *p2, ACC, 2.6),
-              text(p2[0] + 8, p2[1] + 5, name, "start", 16, ACC, True)]
-    return svg(470, 280, "".join(b))
+        b += [qline(*p0, *p1, ACC, 2, dash="6 4", cls=cls_l), qline(*p1, *p2, ACC, 2.6, cls=cls_l),
+              qtext(p2[0] + 8, p2[1] + 5, name, "start", 16, ACC, True, cls=cls_t)]
+    return dual_svg(470, 280, "".join(b))
 
 
 def f_cp_split():
     x, w = 70, 140
     b = [f'<path d="M{x} 30V210H{x + w}V30" fill="none" stroke="{INK}" stroke-width="2.2"/>',
-         rect(x + 2, 70, w - 4, 12, "url(#hatch)", INK, 1.4), rect(x + 45, 48, 50, 22, "#9E9587", INK, 1.2),
+         rect(x + 2, 70, w - 4, 12, "url(#hatch)", INK, 1.4), qrect(x + 45, 48, 50, 22, "#9E9587", INK, 1.2, cls="q-drg-hatch"),
          text(x + w / 2, 150, "ΔU", size=17, italic=True),
-         line(x + w / 2, 250, x + w / 2, 214, ACC, 2.6, arrow=True), text(x + w / 2 + 10, 246, "Q", "start", 16, ACC, True),
-         line(x + w + 10, 90, x + w + 10, 50, GREEN, 2.6, arrow=True), text(x + w + 18, 62, "W_g", "start", 16, GREEN, True),
-         text(420, 70, "Q", size=18, c=ACC, italic=True),
+         qline(x + w / 2, 250, x + w / 2, 214, ACC, 2.6, arrow=True, cls="q-construct"),
+         qtext(x + w / 2 + 10, 246, "Q", "start", 16, ACC, True, cls="q-construct-text"),
+         qline(x + w + 10, 90, x + w + 10, 50, GREEN, 2.6, arrow=True, cls="q-accent"),
+         qtext(x + w + 18, 62, "W_g", "start", 16, GREEN, True, cls="q-accent-text"),
+         qtext(420, 70, "Q", size=18, c=ACC, italic=True, cls="q-construct-text"),
          line(410, 80, 360, 140, INK, 1.6, arrow=True), line(430, 80, 480, 140, INK, 1.6, arrow=True),
-         text(355, 162, "ΔU", size=17, italic=True), text(485, 162, "W_g", size=17, c=GREEN, italic=True),
+         text(355, 162, "ΔU", size=17, italic=True),
+         qtext(485, 162, "W_g", size=17, c=GREEN, italic=True, cls="q-accent-text"),
          text(420, 196, "Q = ΔU + W_g", size=15)]
-    return svg(540, 262, "".join(b))
+    return dual_svg(540, 262, "".join(b), hatches=True)
 
 
 def f_two_bodies():
     b = [rect(30, 30, 460, 150, "none", INK, 1.6, 12, "8 5"),
-         rect(70, 65, 140, 80, "#F8E3DC", INK, 1.8, 8), text(140, 100, "A", size=17, weight="bold"), text(140, 124, "65°C", size=15),
-         rect(310, 65, 140, 80, "#DCE8F0", INK, 1.8, 8), text(380, 100, "B", size=17, weight="bold"), text(380, 124, "18°C", size=15),
-         line(216, 105, 304, 105, ACC, 3, arrow=True), text(260, 94, "Q", size=16, c=ACC, italic=True),
+         qrect(70, 65, 140, 80, "#F8E3DC", INK, 1.8, 8, cls="q-drg-hatch"), text(140, 100, "A", size=17, weight="bold"), text(140, 124, "65°C", size=15),
+         qrect(310, 65, 140, 80, "#DCE8F0", INK, 1.8, 8, cls="q-fill"), text(380, 100, "B", size=17, weight="bold"), text(380, 124, "18°C", size=15),
+         qline(216, 105, 304, 105, ACC, 3, arrow=True, cls="q-accent"), qtext(260, 94, "Q", size=16, c=ACC, italic=True, cls="q-accent-text"),
          text(140, 168, "Q_1 &lt; 0", size=15), text(380, 168, "Q_2 &gt; 0", size=15)]
-    return svg(520, 205, "".join(b))
+    return dual_svg(520, 205, "".join(b), hatches=True)
 
 
 def f_phases():
@@ -231,7 +263,7 @@ def f_phases():
     rnd = random.Random(7)
     for i, title in enumerate(("ciało stałe", "ciało stałe i ciecz", "ciecz")):
         x0 = 20 + i * 190
-        b.append(rect(x0, 30, 140, 120, "#F6F2E9", INK, 1.8, 6))
+        b.append(qrect(x0, 30, 140, 120, "#F6F2E9", INK, 1.8, 6, cls="q-fill"))
         for r in range(5):
             for c in range(6):
                 cx, cy = x0 + 22 + c * 19.5, 50 + r * 20
@@ -239,43 +271,47 @@ def f_phases():
                 if not lattice:
                     cx += (rnd.random() - 0.5) * 9 + (6 if i == 1 else 0)
                     cy += (rnd.random() - 0.5) * 12
-                b.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="6" fill="{ACC}" fill-opacity=".8"/>')
+                b.append(f'<circle class="q-star-fill" cx="{cx:.1f}" cy="{cy:.1f}" r="6" fill="{ACC}" fill-opacity=".8"/>')
         b += [text(x0 + 70, 172, title, size=14), text(x0 + 70, 194, "T = T_top", size=14, italic=True)]
         if i < 2:
-            b.append(line(x0 + 146, 90, x0 + 184, 90, GREEN, 2.6, arrow=True))
-    b.append(text(285, 222, "dopływ energii", size=13, c=GREEN))
-    return svg(570, 232, "".join(b))
+            b.append(qline(x0 + 146, 90, x0 + 184, 90, GREEN, 2.6, arrow=True, cls="q-accent"))
+    b.append(qtext(285, 222, "dopływ energii", size=13, c=GREEN, cls="q-accent-text"))
+    return dual_svg(570, 232, "".join(b))
 
 
 def f_heater():
-    b = [rect(20, 85, 120, 56, "#F6EAD4", INK, 1.8, 8), text(80, 118, "GRZAŁKA", size=14, weight="bold"),
+    b = [qrect(20, 85, 120, 56, "#F6EAD4", INK, 1.8, 8, cls="q-fill"), text(80, 118, "GRZAŁKA", size=14, weight="bold"),
          line(140, 113, 220, 113, INK, 3), text(180, 103, "E", size=16, italic=True),
-         f'<path d="M220 113C255 113 255 60 290 60" fill="none" stroke="{GREEN}" stroke-width="3" marker-end="url(#ar)"/>',
-         f'<path d="M220 113C255 113 255 166 290 166" fill="none" stroke="{HEAT}" stroke-width="3" marker-end="url(#ar)"/>',
-         rect(295, 34, 160, 52, "#DCECE4", INK, 1.8, 8), text(375, 58, "PRÓBKA", size=14, weight="bold"), text(375, 78, "Q_pob", size=14, c=GREEN, italic=True),
-         rect(295, 140, 250, 52, "#F6F2E9", INK, 1.8, 8), text(420, 164, "NACZYNIE I OTOCZENIE", size=13, weight="bold"), text(420, 184, "E_strat", size=14, c=HEAT, italic=True)]
-    return svg(560, 210, "".join(b))
+         f'<path class="q-accent" d="M220 113C255 113 255 60 290 60" fill="none" stroke="{GREEN}" stroke-width="3" marker-end="url(#ar)"/>',
+         f'<path class="q-dash" d="M220 113C255 113 255 166 290 166" fill="none" stroke="{HEAT}" stroke-width="3" marker-end="url(#ar)"/>',
+         qrect(295, 34, 160, 52, "#DCECE4", INK, 1.8, 8, cls="q-fill"), text(375, 58, "PRÓBKA", size=14, weight="bold"),
+         qtext(375, 78, "Q_pob", size=14, c=GREEN, italic=True, cls="q-accent-text"),
+         qrect(295, 140, 250, 52, "#F6F2E9", INK, 1.8, 8, cls="q-fill"), text(420, 164, "NACZYNIE I OTOCZENIE", size=13, weight="bold"),
+         qtext(420, 184, "E_strat", size=14, c=HEAT, italic=True, cls="q-construct-text")]
+    return dual_svg(560, 210, "".join(b))
 
 
 def f_pv_point():
     a = Axes(70, 210, 330, 165, (0, 5), (0, 200))
     b = [a.draw(range(0, 6), range(0, 201, 50), "V [dm³]", "p [kPa]")]
     x, y = a.p(3, 120)
-    b += [line(x, y, x, a.y0, ACC, 1.2, dash="4 3"), line(a.x0, y, x, y, ACC, 1.2, dash="4 3"),
-          f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="{ACC}"/>', text(x + 10, y - 8, "stan gazu", "start", 14, ACC)]
-    return svg(440, 240, "".join(b))
+    b += [qline(x, y, x, a.y0, ACC, 1.2, dash="4 3", cls="q-construct"),
+          qline(a.x0, y, x, y, ACC, 1.2, dash="4 3", cls="q-construct"),
+          f'<circle class="q-solid" cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="{ACC}"/>',
+          qtext(x + 10, y - 8, "stan gazu", "start", 14, ACC, cls="q-accent-text")]
+    return dual_svg(440, 240, "".join(b))
 
 
 def f_first_law():
-    b = [rect(160, 50, 160, 90, "#F6F2E9", INK, 2, 10, "8 5"), text(240, 90, "GAZ", size=17, weight="bold"), text(240, 116, "ΔU", size=16, italic=True),
-         line(40, 95, 156, 95, ACC, 3, arrow=True), text(95, 84, "Q", size=16, c=ACC, italic=True),
-         line(240, 200, 240, 144, GREEN, 3, arrow=True), text(250, 186, "W", "start", 16, GREEN, True),
+    b = [qrect(160, 50, 160, 90, "#F6F2E9", INK, 2, 10, "8 5", cls="q-fill"), text(240, 90, "GAZ", size=17, weight="bold"), text(240, 116, "ΔU", size=16, italic=True),
+         qline(40, 95, 156, 95, ACC, 3, arrow=True, cls="q-construct"), qtext(95, 84, "Q", size=16, c=ACC, italic=True, cls="q-construct-text"),
+         qline(240, 200, 240, 144, GREEN, 3, arrow=True, cls="q-accent"), qtext(250, 186, "W", "start", 16, GREEN, True, cls="q-accent-text"),
          text(240, 230, "ΔU = Q + W,  W = −W_g", size=15)]
-    return svg(480, 245, "".join(b))
+    return dual_svg(480, 245, "".join(b))
 
 
 
-def band(x1, y1, x2, y2, w, c, head=None):
+def band(x1, y1, x2, y2, w, c, head=None, cls="q-drg-hatch"):
     """Szeroka strzałka pozioma lub pionowa o grubości w."""
     head = head or max(12, w * 0.9)
     L = math.hypot(x2 - x1, y2 - y1); ux, uy = (x2 - x1) / L, (y2 - y1) / L; nx, ny = -uy, ux
@@ -283,11 +319,11 @@ def band(x1, y1, x2, y2, w, c, head=None):
     hw, hh = w / 2, w / 2 + max(6, w * 0.45)
     pts = [(x1 + nx * hw, y1 + ny * hw), (bx + nx * hw, by + ny * hw), (bx + nx * hh, by + ny * hh), (x2, y2),
            (bx - nx * hh, by - ny * hh), (bx - nx * hw, by - ny * hw), (x1 - nx * hw, y1 - ny * hw)]
-    return f'<polygon points="{" ".join("%.1f,%.1f" % q for q in pts)}" fill="{c}" fill-opacity=".85"/>'
+    return f'<polygon class="{cls}" points="{" ".join("%.1f,%.1f" % q for q in pts)}" fill="{c}" fill-opacity=".85" stroke="none" stroke-width="1.3"/>'
 
 
 def box(x, y, w, h, title, sub="", fill="#F6F2E9", size=13):
-    out = [rect(x, y, w, h, fill, INK, 1.8, 8), text(x + w / 2, y + h / 2 + (-4 if sub else 5), title, size=size, weight="bold")]
+    out = [qrect(x, y, w, h, fill, INK, 1.8, 8, cls="q-fill"), text(x + w / 2, y + h / 2 + (-4 if sub else 5), title, size=size, weight="bold")]
     if sub:
         out.append(text(x + w / 2, y + h / 2 + 16, sub, size=size, italic=True))
     return "".join(out)
@@ -300,12 +336,12 @@ def f_adiabatic():
     b = [cylinder(60, 40, 110, 170, 70, seed=5, label="stan 1: T_1"),
          line(195, 125, 285, 125, INK, 1.8, arrow=True), text(240, 114, "sprężanie", size=13),
          cylinder(310, 40, 110, 170, 115, prev_y=70, seed=6, label="stan 2: T_2 &gt; T_1"),
-         line(365, 58, 365, 108, GREEN, 2.6, arrow=True), text(436, 78, "W &gt; 0", "start", 14, GREEN),
-         text(48, 140, "Q = 0", "end", 14, ACC), text(432, 160, "Q = 0", "start", 14, ACC),
+         qline(365, 58, 365, 108, GREEN, 2.6, arrow=True, cls="q-accent"), qtext(436, 78, "W &gt; 0", "start", 14, GREEN, cls="q-accent-text"),
+         qtext(48, 140, "Q = 0", "end", 14, ACC, cls="q-construct-text"), qtext(432, 160, "Q = 0", "start", 14, ACC, cls="q-construct-text"),
          text(240, 262, "ΔU = W &gt; 0", size=15)]
     for x in (60, 170, 310, 420):
         b.append(line(x, 40, x, 210, "#9E9587", 6))
-    return svg(500, 275, "".join(b))
+    return dual_svg(500, 275, "".join(b))
 
 
 def f_adiabat_isotherm():
@@ -314,34 +350,37 @@ def f_adiabat_isotherm():
     k = 5 / 3
     iso = " ".join("%.1f,%.1f" % a.p(v, 4 / v) for v in [1 + i * 0.05 for i in range(51)])
     adi = " ".join("%.1f,%.1f" % a.p(v, 4 / v ** k) for v in [1 + i * 0.05 for i in range(51)])
-    b += [f'<polyline points="{iso}" fill="none" stroke="{GREEN}" stroke-width="2.4"/>',
-          f'<polyline points="{adi}" fill="none" stroke="{ACC}" stroke-width="2.4"/>']
+    b += [f'<polyline class="q-dash" points="{iso}" fill="none" stroke="{GREEN}" stroke-width="2.4"/>',
+          f'<polyline class="q-accent" points="{adi}" fill="none" stroke="{ACC}" stroke-width="2.4"/>']
     K = a.p(1, 4); b += [f'<circle cx="{K[0]:.1f}" cy="{K[1]:.1f}" r="5" fill="{INK}"/>', text(K[0] + 10, K[1] - 6, "K", "start", 15, weight="bold")]
     x4, yi = a.p(3.5, 4 / 3.5); _, ya = a.p(3.5, 4 / 3.5 ** k)
-    b += [line(x4, yi, x4, a.y0, INK, 1.1, dash="4 3"), f'<circle cx="{x4:.1f}" cy="{yi:.1f}" r="4" fill="{GREEN}"/>',
-          f'<circle cx="{x4:.1f}" cy="{ya:.1f}" r="4" fill="{ACC}"/>',
-          text(x4 + 10, yi - 4, "izoterma", "start", 14, GREEN), text(x4 + 10, ya + 4, "adiabata", "start", 14, ACC),
-          text(a.p(2.1, 4 / 2.1)[0] + 6, a.p(2.1, 4 / 2.1)[1] - 8, "p·V = const", "start", 13, GREEN),
-          text(a.p(1.75, 4 / 1.75 ** k)[0] - 8, a.p(1.75, 4 / 1.75 ** k)[1] + 26, "p·Vᵏ = const", "end", 13, ACC)]
+    b += [line(x4, yi, x4, a.y0, INK, 1.1, dash="4 3"),
+          f'<circle class="q-star-fill" cx="{x4:.1f}" cy="{yi:.1f}" r="4" fill="{GREEN}" stroke="{INK}" stroke-width="1.2"/>',
+          f'<circle class="q-solid" cx="{x4:.1f}" cy="{ya:.1f}" r="4" fill="{ACC}"/>',
+          qtext(x4 + 10, yi - 4, "izoterma", "start", 14, GREEN, cls="q-construct-text"),
+          qtext(x4 + 10, ya + 4, "adiabata", "start", 14, ACC, cls="q-accent-text"),
+          qtext(a.p(2.1, 4 / 2.1)[0] + 6, a.p(2.1, 4 / 2.1)[1] - 8, "p·V = const", "start", 13, GREEN, cls="q-construct-text"),
+          qtext(a.p(1.75, 4 / 1.75 ** k)[0] - 8, a.p(1.75, 4 / 1.75 ** k)[1] + 26, "p·Vᵏ = const", "end", 13, ACC, cls="q-accent-text")]
     for f in (lambda v: 4 / v, lambda v: 4 / v ** k):
         x1, y1 = a.p(2.6, f(2.6)); x2, y2 = a.p(2.9, f(2.9))
         b.append(line(x1, y1, x2, y2, INK, 2, arrow=True))
-    return svg(540, 280, "".join(b))
+    return dual_svg(540, 280, "".join(b))
 
 
 def f_engine():
     b = [box(150, 20, 180, 52, "GRZEJNIK", "T_gor", HOT), box(150, 150, 180, 56, "CZYNNIK ROBOCZY"), box(150, 284, 180, 52, "CHŁODNICA", "T_zim", COLD),
-         band(240, 74, 240, 148, 30, HEAT), text(266, 116, "Q_pob", "start", 15, HEAT, True),
-         band(240, 208, 240, 282, 18, ACC), text(260, 250, "Q_odd", "start", 15, ACC, True),
-         band(332, 178, 420, 178, 12, GREEN), text(426, 172, "W_{g,cykl}", "start", 15, GREEN, True),
+         band(240, 74, 240, 148, 30, HEAT, cls="q-drg-hatch"), qtext(266, 116, "Q_pob", "start", 15, HEAT, True, cls="q-accent-text"),
+         band(240, 208, 240, 282, 18, ACC, cls="q-hatch-alt"), qtext(260, 250, "Q_odd", "start", 15, ACC, True, cls="q-construct-text"),
+         band(332, 178, 420, 178, 12, GREEN, cls="q-badge"), qtext(426, 172, "W_{g,cykl}", "start", 15, GREEN, True, cls="q-accent-text"),
          text(240, 362, "W_{g,cykl} = Q_pob − Q_odd", size=15)]
     # mała pętla p(V)
     x0, y0 = 480, 345
     b += [line(x0, y0, x0 + 110, y0, INK, 1.2, arrow=True), line(x0, y0, x0, y0 - 100, INK, 1.2, arrow=True),
           text(x0 + 110, y0 + 18, "V", "end", 13), text(x0 - 6, y0 - 92, "p", "end", 13),
-          f'<path d="M{x0 + 20} {y0 - 30}C{x0 + 20} {y0 - 90} {x0 + 95} {y0 - 90} {x0 + 95} {y0 - 50}C{x0 + 95} {y0 - 15} {x0 + 20} {y0 - 10} {x0 + 20} {y0 - 30}Z" fill="{FILL}" stroke="{INK}" stroke-width="1.8"/>',
-          line(x0 + 50, y0 - 79, x0 + 66, y0 - 79, ACC, 2.4, arrow=True), line(x0 + 70, y0 - 19, x0 + 54, y0 - 17, ACC, 2.4, arrow=True)]
-    return svg(610, 385, "".join(b))
+          f'<path class="q-drg-hatch" d="M{x0 + 20} {y0 - 30}C{x0 + 20} {y0 - 90} {x0 + 95} {y0 - 90} {x0 + 95} {y0 - 50}C{x0 + 95} {y0 - 15} {x0 + 20} {y0 - 10} {x0 + 20} {y0 - 30}Z" fill="{FILL}" stroke="{INK}" stroke-width="1.8"/>',
+          qline(x0 + 50, y0 - 79, x0 + 66, y0 - 79, ACC, 2.4, arrow=True, cls="q-accent"),
+          qline(x0 + 70, y0 - 19, x0 + 54, y0 - 17, ACC, 2.4, arrow=True, cls="q-accent")]
+    return dual_svg(610, 385, "".join(b), hatches=True)
 
 
 def f_efficiency():
@@ -350,12 +389,14 @@ def f_efficiency():
         y = 40 + i * 80
         W = 420 * w / 100
         b += [text(20, y + 24, label, "start", 14),
-              rect(110, y, W, 36, "#DCECE4", INK, 1.4), text(110 + W / 2, y + 24, f"{w}%", size=14, c=GREEN, weight="bold"),
-              rect(110 + W, y, 420 - W, 36, "#E1ECF3", INK, 1.4), text(110 + W + (420 - W) / 2, y + 24, f"{100 - w}%", size=14, c=ACC, weight="bold")]
+              qrect(110, y, W, 36, "#DCECE4", INK, 1.4, cls="q-drg-hatch"),
+              qtext(110 + W / 2, y + 24, f"{w}%", size=14, c=GREEN, weight="bold", cls="q-accent-text"),
+              qrect(110 + W, y, 420 - W, 36, "#E1ECF3", INK, 1.4, cls="q-fill"),
+              qtext(110 + W + (420 - W) / 2, y + 24, f"{100 - w}%", size=14, c=ACC, weight="bold", cls="q-construct-text")]
     b += [line(110, 20, 530, 20, INK, 1.2), line(110, 14, 110, 26, INK, 1.2), line(530, 14, 530, 26, INK, 1.2), text(320, 14, "Q_pob = 100%", size=13),
-          rect(120, 214, 18, 14, "#DCECE4", INK, 1), text(146, 226, "praca użyteczna", "start", 13),
-          rect(320, 214, 18, 14, "#E1ECF3", INK, 1), text(346, 226, "ciepło oddane", "start", 13)]
-    return svg(560, 245, "".join(b))
+          qrect(120, 214, 18, 14, "#DCECE4", INK, 1, cls="q-drg-hatch"), text(146, 226, "praca użyteczna", "start", 13),
+          qrect(320, 214, 18, 14, "#E1ECF3", INK, 1, cls="q-fill"), text(346, 226, "ciepło oddane", "start", 13)]
+    return dual_svg(560, 245, "".join(b), hatches=True)
 
 
 def f_heats():
@@ -364,14 +405,16 @@ def f_heats():
         x = 100 + i * 125
         b += [line(x, 114, x, 126, INK, 1.4), text(x, 148 if kind != "out" else 98, name, size=15, weight="bold")]
         if kind == "in":
-            b += [line(x, 40, x, 110, HEAT, 3, arrow=True), text(x + 8, 60, "Q &gt; 0", "start", 13, HEAT)]
+            b += [qline(x, 40, x, 110, HEAT, 3, arrow=True, cls="q-accent"),
+                  qtext(x + 8, 60, "Q &gt; 0", "start", 13, HEAT, cls="q-accent-text")]
         elif kind == "out":
-            b += [line(x, 130, x, 200, ACC, 3, arrow=True), text(x + 10, 192, "Q &lt; 0", "start", 13, ACC)]
+            b += [qline(x, 130, x, 200, ACC, 3, arrow=True, cls="q-dash"),
+                  qtext(x + 10, 192, "Q &lt; 0", "start", 13, ACC, cls="q-construct-text")]
         else:
             b.append(text(x, 92, "Q = 0", size=13))
     b += [text(300, 232, "Q_pob = Q(I) + Q(III)", size=14), text(300, 256, "Q_odd = |Q(II)|", size=14),
           text(300, 280, "Q_netto = Q_pob − Q_odd", size=14)]
-    return svg(600, 295, "".join(b))
+    return dual_svg(600, 295, "".join(b))
 
 
 def f_reversed():
@@ -381,24 +424,32 @@ def f_reversed():
         b += [text(20, y0 + 16, title, "start", 14, weight="bold"),
               box(20, y0 + 60, 140, 54, cold, csub, COLD), box(200, y0 + 60, 140, 54, "CZYNNIK"),
               box(380, y0 + 60, 140, 54, hot, "", HOT, 11.5),
-              line(162, y0 + 87, 197, y0 + 87, ACC, 3, arrow=True), line(342, y0 + 87, 377, y0 + 87, HEAT, 3, arrow=True),
-              text(180, y0 + 78, "Q", "middle", 13, ACC, True), text(360, y0 + 78, "Q", "middle", 13, HEAT, True),
-              line(270, y0 + 12, 270, y0 + 56, GREEN, 3, arrow=True), text(278, y0 + 32, "W", "start", 15, GREEN, True)]
+              qline(162, y0 + 87, 197, y0 + 87, ACC, 3, arrow=True, cls="q-construct"),
+              qline(342, y0 + 87, 377, y0 + 87, HEAT, 3, arrow=True, cls="q-accent"),
+              qtext(180, y0 + 78, "Q", "middle", 13, ACC, True, cls="q-construct-text"),
+              qtext(360, y0 + 78, "Q", "middle", 13, HEAT, True, cls="q-accent-text"),
+              qline(270, y0 + 12, 270, y0 + 56, GREEN, 3, arrow=True, cls="q-construct"),
+              qtext(278, y0 + 32, "W", "start", 15, GREEN, True, cls="q-construct-text")]
         gx = 90 if goal_cold else 450
-        b += [line(gx, y0 + 118, gx, y0 + 134, ACC, 1.4), text(gx, y0 + 152, "efekt użyteczny", size=13, c=ACC, weight="bold")]
-    return svg(540, 360, "".join(b))
+        b += [qline(gx, y0 + 118, gx, y0 + 134, ACC, 1.4, cls="q-accent"),
+              qtext(gx, y0 + 152, "efekt użyteczny", size=13, c=ACC, weight="bold", cls="q-accent-text")]
+    return dual_svg(540, 360, "".join(b))
 
 def f_cop():
     b = []
     for i, (q, label) in enumerate(((300, "pompa 1"), (180, "pompa 2"))):
         y = 30 + i * 70
         b += [text(20, y + 24, label, "start", 14),
-              rect(100, y, 100, 36, "#DCECE4", INK, 1.4), text(150, y + 24, "W", size=14, c=GREEN, italic=True, weight="bold"),
-              rect(200, y, q, 36, "#E1ECF3", INK, 1.4), text(200 + q / 2, y + 24, "Q_pob", size=14, c=ACC, italic=True, weight="bold"),
-              line(100, y + 46, 200 + q, y + 46, HEAT, 1.4), line(100, y + 41, 100, y + 51, HEAT, 1.4), line(200 + q, y + 41, 200 + q, y + 51, HEAT, 1.4),
-              text(150 + q / 2 + 50, y + 63, "Q_odd", size=13, c=HEAT, italic=True)]
+              qrect(100, y, 100, 36, "#DCECE4", INK, 1.4, cls="q-drg-hatch"),
+              qtext(150, y + 24, "W", size=14, c=GREEN, italic=True, weight="bold", cls="q-accent-text"),
+              qrect(200, y, q, 36, "#E1ECF3", INK, 1.4, cls="q-fill"),
+              qtext(200 + q / 2, y + 24, "Q_pob", size=14, c=ACC, italic=True, weight="bold", cls="q-construct-text"),
+              qline(100, y + 46, 200 + q, y + 46, HEAT, 1.4, cls="q-accent"),
+              qline(100, y + 41, 100, y + 51, HEAT, 1.4, cls="q-accent"),
+              qline(200 + q, y + 41, 200 + q, y + 51, HEAT, 1.4, cls="q-accent"),
+              qtext(150 + q / 2 + 50, y + 63, "Q_odd", size=13, c=HEAT, italic=True, cls="q-accent-text")]
     b += [text(320, 186, "praca dostarczona W  +  ciepło pobrane Q_pob  =  ciepło oddane Q_odd", size=13)]
-    return svg(640, 200, "".join(b))
+    return dual_svg(640, 200, "".join(b), hatches=True)
 
 
 def f_cop_limit():
@@ -406,13 +457,14 @@ def f_cop_limit():
     b = [a.draw(range(250, 311, 10), range(0, 36, 5), "T_1 [K]", "EPC_max")]
     xs = [250 + i * 0.25 for i in range(241)]
     pts = [a.p(x, 320 / (320 - x)) for x in xs]
-    area = f'<polygon points="{a.x0:.1f},{a.y0:.1f} {" ".join("%.1f,%.1f" % q for q in pts)} {pts[-1][0]:.1f},{a.y0:.1f}" fill="{FILL}" fill-opacity=".7"/>'
-    b += [area, f'<polyline points="{" ".join("%.1f,%.1f" % q for q in pts)}" fill="none" stroke="{ACC}" stroke-width="2.4"/>']
+    area = f'<polygon class="q-drg-hatch" points="{a.x0:.1f},{a.y0:.1f} {" ".join("%.1f,%.1f" % q for q in pts)} {pts[-1][0]:.1f},{a.y0:.1f}" fill="{FILL}" fill-opacity=".7" stroke="none" stroke-width="1"/>'
+    b += [area, f'<polyline class="q-accent" points="{" ".join("%.1f,%.1f" % q for q in pts)}" fill="none" stroke="{ACC}" stroke-width="2.4"/>']
     for x, y in ((256, 5), (280, 8), (300, 16), (310, 32)):
         X, Y = a.p(x, y)
         b += [f'<circle cx="{X:.1f}" cy="{Y:.1f}" r="4.5" fill="{INK}"/>', text(X + 8, Y + 20, f"({x} K; {y})", "start", 13) if x == 256 else text(X - 8, Y - 8, f"({x} K; {y})", "end", 13)]
-    b += [text(a.p(293, 4)[0], a.p(293, 4)[1], "EPC ≤ EPC_max", size=14, c=ACC), text(a.p(252, 30)[0], a.p(252, 30)[1], "T_2 = 320 K", "start", 14)]
-    return svg(520, 280, "".join(b))
+    b += [qtext(a.p(293, 4)[0], a.p(293, 4)[1], "EPC ≤ EPC_max", size=14, c=ACC, cls="q-accent-text"),
+          text(a.p(252, 30)[0], a.p(252, 30)[1], "T_2 = 320 K", "start", 14)]
+    return dual_svg(520, 280, "".join(b), hatches=True)
 
 
 def f_second_law():
@@ -425,26 +477,17 @@ def f_second_law():
         b += [text(20, y + 32, caption, "start", 13), box(250, y, 120, 54, *a, size=12)]
         if mid:
             b += [box(410, y, 120, 54, *mid, size=12), box(570, y, 120, 54, *c, size=12),
-                  line(372, y + 27, 408, y + 27, col, 3, arrow=True), line(532, y + 27, 568, y + 27, HEAT, 3, arrow=True),
-                  line(470, y - 22, 470, y - 2, GREEN, 3, arrow=True), text(478, y - 8, "W", "start", 14, GREEN, True)]
+                  qline(372, y + 27, 408, y + 27, col, 3, arrow=True, cls="q-construct"),
+                  qline(532, y + 27, 568, y + 27, HEAT, 3, arrow=True, cls="q-accent"),
+                  qline(470, y - 22, 470, y - 2, GREEN, 3, arrow=True, cls="q-construct"),
+                  qtext(478, y - 8, "W", "start", 14, GREEN, True, cls="q-construct-text")]
         else:
-            b += [box(490, y, 120, 54, *c, size=12), line(372, y + 27, 488, y + 27, col, 3, arrow=True),
-                  text(430, y + 18, "Q", size=14, c=col, italic=True)]
+            b += [box(490, y, 120, 54, *c, size=12), qline(372, y + 27, 488, y + 27, col, 3, arrow=True, cls="q-accent"),
+                  qtext(430, y + 18, "Q", size=14, c=col, italic=True, cls="q-accent-text")]
             if crossed:
-                b += [line(414, y + 12, 446, y + 42, HEAT, 3), line(446, y + 12, 414, y + 42, HEAT, 3)]
-    return svg(710, 305, "".join(b))
-
-
-def qline(x1, y1, x2, y2, c=INK, w=1.6, arrow=False, dash="", cls="q-construct"):
-    return line(x1, y1, x2, y2, c, w, arrow, dash).replace("<line ", f'<line class="{cls}" ', 1)
-
-
-def qtext(x, y, s, anchor="middle", size=15, c=INK, italic=False, weight="", cls="q-construct-text"):
-    return text(x, y, s, anchor, size, c, italic, weight).replace("<text ", f'<text class="{cls}" ', 1)
-
-
-def qrect(x, y, w, h, fill="none", c=INK, sw=1.6, rx=0, dash="", cls="q-fill"):
-    return rect(x, y, w, h, fill, c, sw, rx, dash).replace("<rect ", f'<rect class="{cls}" ', 1)
+                b += [qline(414, y + 12, 446, y + 42, HEAT, 3, cls="q-accent"),
+                      qline(446, y + 12, 414, y + 42, HEAT, 3, cls="q-accent")]
+    return dual_svg(710, 305, "".join(b))
 
 
 def course_figure_svg(code, height, title, body, dual=False, hatches=False):
@@ -1586,15 +1629,17 @@ def f_nuclear_energy():
 
 def f_reversibility():
     b = [cylinder(60, 40, 110, 170, 100, seed=8, label="bez tarcia, powoli"),
-         line(115, 92, 115, 70, ACC, 2, arrow=True), line(115, 120, 115, 142, ACC, 2, arrow=True),
-         text(115, 262, "idealizacja procesu odwracalnego", size=13, c=ACC),
+         qline(115, 92, 115, 70, ACC, 2, arrow=True, cls="q-construct"),
+         qline(115, 120, 115, 142, ACC, 2, arrow=True, cls="q-construct"),
+         qtext(115, 262, "idealizacja procesu odwracalnego", size=13, c=ACC, cls="q-construct-text"),
          cylinder(330, 40, 110, 170, 100, seed=9, label="z tarciem"),
-         text(385, 262, "proces nieodwracalny", size=13, c=HEAT)]
+         qtext(385, 262, "proces nieodwracalny", size=13, c=HEAT, cls="q-accent-text")]
     for y in (96, 104, 112):
-        b += [line(318, y, 330, y + 4, HEAT, 1.6), line(440, y + 4, 452, y, HEAT, 1.6)]
-    b += [line(322, 128, 302, 140, HEAT, 2, arrow=True), line(448, 128, 468, 140, HEAT, 2, arrow=True),
-          text(296, 160, "energia", "end", 12, HEAT), text(474, 160, "do ścianek", "start", 12, HEAT)]
-    return svg(570, 280, "".join(b))
+        b += [qline(318, y, 330, y + 4, HEAT, 1.6, cls="q-accent"), qline(440, y + 4, 452, y, HEAT, 1.6, cls="q-accent")]
+    b += [qline(322, 128, 302, 140, HEAT, 2, arrow=True, cls="q-accent"), qline(448, 128, 468, 140, HEAT, 2, arrow=True, cls="q-accent"),
+          qtext(296, 160, "energia", "end", 12, HEAT, cls="q-accent-text"),
+          qtext(474, 160, "do ścianek", "start", 12, HEAT, cls="q-accent-text")]
+    return dual_svg(570, 280, "".join(b))
 
 FIGURES = {
     "w01-ruch-z-danych": (f_motion_data, "Wykres, tabela oraz tor tego samego ruchu."),
