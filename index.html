@@ -2318,27 +2318,15 @@ details[open] > summary.f-row .f-name::before { content: "▾ "; }
 }
 .f-note { margin: 16px 0 4px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
 
-/* Przełącznik stylu planszy (Quanta | Feynman) oraz styl symulacji Ciechanowskiego */
-.fig-style-bar {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  max-width: 540px;
-  margin-bottom: 6px;
-}
-.fig-style-label {
-  font-size: 11.5px;
-  color: var(--muted);
-}
-.fig-style-switch, .sim-mode-switch {
+/* Styl symulacji Ciechanowskiego + przełącznik Animacja / Statyczna */
+.sim-mode-switch {
   display: inline-flex;
   border: 1px solid var(--border-strong);
   border-radius: 999px;
   padding: 2px;
   background: var(--bg);
 }
-.fig-style-switch button, .sim-mode-switch button {
+.sim-mode-switch button {
   border: 0;
   background: transparent;
   color: var(--muted);
@@ -2348,24 +2336,10 @@ details[open] > summary.f-row .f-name::before { content: "▾ "; }
   border-radius: 999px;
   line-height: 1.25;
 }
-.fig-style-switch button[aria-pressed="true"],
 .sim-mode-switch button[aria-pressed="true"] {
   background: var(--ink);
   color: var(--bg);
 }
-
-.intro-figure[data-fig-style="feynman"] .q-fill { fill: none !important; }
-.intro-figure[data-fig-style="feynman"] .q-shadow { opacity: 0 !important; }
-.intro-figure[data-fig-style="feynman"] .q-accent,
-.intro-figure[data-fig-style="feynman"] .q-construct { stroke: #171614 !important; }
-.intro-figure[data-fig-style="feynman"] rect.q-construct { fill: #171614 !important; }
-.intro-figure[data-fig-style="feynman"] rect.q-ghost { fill: none !important; stroke: #171614 !important; }
-.intro-figure[data-fig-style="feynman"] .q-accent-text,
-.intro-figure[data-fig-style="feynman"] .q-construct-text { fill: #171614 !important; }
-.intro-figure[data-fig-style="feynman"] .q-badge { fill: #FCFBF8 !important; stroke: #171614 !important; }
-.intro-figure[data-fig-style="feynman"] .q-badge-text { fill: #171614 !important; }
-.intro-figure[data-fig-style="feynman"] .q-bar-rest { fill: none !important; stroke: #171614 !important; }
-.intro-figure[data-fig-style="feynman"] .q-bar-kin { fill: url(#fj01-hatch) !important; stroke: #171614 !important; }
 
 .sim-ciechanowski .sim-pane {
   border: 0;
@@ -6499,7 +6473,7 @@ const intros = [
  },
  {
   "title": "Szczególna teoria względności i bilans energii",
-  "html": "<h4>Czas własny, długość własna i prędkości</h4><p>Prawa fizyki mają tę samą postać w układach inercjalnych, a prędkość światła w próżni jest taka sama dla każdego obserwatora inercjalnego. Dla v względnie do obserwatora γ = 1/√(1 − v²/c²). Czas własny Δτ mierzy zegar obecny przy obu zdarzeniach. W układzie, w którym ten zegar się porusza, odstęp czasu wynosi Δt = γΔτ. Długość własna L₀ jest mierzona w układzie spoczynkowym obiektu. W ruchu wzdłuż jego długości obserwator mierzy równocześnie oba końce i otrzymuje L = L₀/γ. Równoczesność zdarzeń w różnych miejscach zależy od układu odniesienia.</p><p>Przy złożeniu prędkości wzdłuż jednej osi u = (u' + v)/(1 + u'v/c²). Dla małych prędkości odtwarza zwykłe dodawanie. Dla u' = c wynik wynosi c. <strong>Przykład.</strong> Dla v = 0,8c mamy γ = 5/3. Pokładowy odstęp 6,0 μs odpowiada 10,0 μs w układzie obserwatora, wobec którego zegar się porusza.</p><figure class=\"intro-figure\"><svg aria-label=\"Zegar świetlny dla v = 0,8c (γ = 5/3) oraz bilans energii elektronu. W części (a) w układzie zegara impuls przebywa pionowo drogę 2h w czasie własnym Δτ = 2h/c (przykład: 6,0 μs). W części (b) w układzie obserwatora zegar porusza się w prawo, więc między tymi samymi trzema zdarzeniami światło biegnie ukośnie drogą (10/3)h w czasie Δt = γΔτ = (5/3)Δτ (przykład: 10,0 μs). W części (c) wyizolowany trójkąt prostokątny o bokach h, (4/3)h i (5/3)h oraz pasek bilansu energii elektronu: spoczynkowa E₀ = 511 keV, kinetyczna Ek ≈ 341 keV i całkowita E ≈ 852 keV.\" data-dual-style=\"quanta\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 610 596\" role=\"img\" font-size=\"15\" font-family=\"Georgia,serif\" fill=\"#171614\"><defs><marker id=\"fj01-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0.8L9.5 5L0 9.2L2.2 5z\" fill=\"context-stroke\"/></marker><pattern id=\"fj01-hatch\" width=\"7\" height=\"7\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"7\" stroke=\"#A89F90\" stroke-width=\"1\"/></pattern><radialGradient id=\"fj01-sphere-grad\" cx=\"35%\" cy=\"32%\" r=\"68%\"><stop offset=\"0%\" stop-color=\"#FCFBF8\"/><stop offset=\"55%\" stop-color=\"#EAE3D5\"/><stop offset=\"100%\" stop-color=\"#CFC6B4\"/></radialGradient></defs><title>Zegar świetlny dla v = 0,8c i bilans energii elektronu</title>\n<rect width=\"610\" height=\"596\" fill=\"#FCFBF8\"/>\n<text class=\"q-construct-text\" x=\"20.0\" y=\"32.0\" text-anchor=\"start\" font-size=\"13.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#244F7A\" font-weight=\"bold\">(a) Układ zegara (v = 0)</text>\n<ellipse class=\"q-shadow\" cx=\"148.0\" cy=\"171.0\" rx=\"32.0\" ry=\"4\" fill=\"#E9E4DA\"/>\n<rect class=\"q-fill\" x=\"125.0\" y=\"74.0\" width=\"46\" height=\"84\" fill=\"#EDF3F8\" stroke=\"none\"/>\n<line class=\"q-construct\" x1=\"125.0\" y1=\"74.0\" x2=\"125.0\" y2=\"158.0\" stroke=\"#244F7A\" stroke-width=\"1.0\"/>\n<line class=\"q-construct\" x1=\"171.0\" y1=\"74.0\" x2=\"171.0\" y2=\"158.0\" stroke=\"#244F7A\" stroke-width=\"1.0\"/>\n<rect class=\"q-construct\" x=\"121.0\" y=\"69.0\" width=\"54\" height=\"5\" rx=\"1\" fill=\"#244F7A\" stroke=\"#244F7A\" stroke-width=\"1.2\"/>\n<rect class=\"q-construct\" x=\"121.0\" y=\"158.0\" width=\"54\" height=\"5\" rx=\"1\" fill=\"#244F7A\" stroke=\"#244F7A\" stroke-width=\"1.2\"/>\n<line class=\"q-muted\" x1=\"88\" y1=\"74\" x2=\"88\" y2=\"158\" stroke=\"#6A645B\" stroke-width=\"1.2\"/>\n<line class=\"q-muted\" x1=\"83\" y1=\"74\" x2=\"93\" y2=\"74\" stroke=\"#6A645B\" stroke-width=\"1.2\"/>\n<line class=\"q-muted\" x1=\"83\" y1=\"158\" x2=\"93\" y2=\"158\" stroke=\"#6A645B\" stroke-width=\"1.2\"/>\n<text x=\"74.0\" y=\"121.0\" text-anchor=\"end\" font-size=\"16.2\" fill=\"#6A645B\" font-style=\"italic\">h</text>\n<line class=\"q-accent\" x1=\"140\" y1=\"152\" x2=\"140\" y2=\"82\" stroke=\"#C45123\" stroke-width=\"2.4\" marker-end=\"url(#fj01-arrow)\"/>\n<line class=\"q-accent\" x1=\"156\" y1=\"80\" x2=\"156\" y2=\"150\" stroke=\"#C45123\" stroke-width=\"2.4\" marker-end=\"url(#fj01-arrow)\"/>\n<circle class=\"q-badge\" cx=\"138.0\" cy=\"158.0\" r=\"7.5\" fill=\"#244F7A\" stroke=\"#FCFBF8\" stroke-width=\"1.4\"/><text class=\"q-badge-text\" x=\"138.0\" y=\"161.6\" text-anchor=\"middle\" font-size=\"11.2\" font-family=\"Segoe UI,system-ui,sans-serif\" font-weight=\"bold\" fill=\"#FCFBF8\">1</text>\n<circle class=\"q-badge\" cx=\"148.0\" cy=\"74.0\" r=\"7.5\" fill=\"#244F7A\" stroke=\"#FCFBF8\" stroke-width=\"1.4\"/><text class=\"q-badge-text\" x=\"148.0\" y=\"77.6\" text-anchor=\"middle\" font-size=\"11.2\" font-family=\"Segoe UI,system-ui,sans-serif\" font-weight=\"bold\" fill=\"#FCFBF8\">2</text>\n<circle class=\"q-badge\" cx=\"158.0\" cy=\"158.0\" r=\"7.5\" fill=\"#244F7A\" stroke=\"#FCFBF8\" stroke-width=\"1.4\"/><text class=\"q-badge-text\" x=\"158.0\" y=\"161.6\" text-anchor=\"middle\" font-size=\"11.2\" font-family=\"Segoe UI,system-ui,sans-serif\" font-weight=\"bold\" fill=\"#FCFBF8\">3</text>\n<text x=\"276.0\" y=\"94.0\" text-anchor=\"start\" font-size=\"13\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#6A645B\">Droga impulsu:</text>\n<text x=\"416.0\" y=\"94.0\" text-anchor=\"start\" font-size=\"13.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#171614\" font-weight=\"bold\">2h</text>\n<text x=\"276.0\" y=\"122.0\" text-anchor=\"start\" font-size=\"13\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#6A645B\">Czas własny:</text>\n<text x=\"416.0\" y=\"122.0\" text-anchor=\"start\" font-size=\"13.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#171614\" font-weight=\"bold\">Δτ = 2h / c</text>\n<text x=\"276.0\" y=\"150.0\" text-anchor=\"start\" font-size=\"13\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#6A645B\">Przykład z lekcji:</text>\n<text class=\"q-construct-text\" x=\"416.0\" y=\"150.0\" text-anchor=\"start\" font-size=\"13.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#244F7A\" font-weight=\"bold\">6,0 μs</text>\n<line x1=\"20.0\" y1=\"196.0\" x2=\"590.0\" y2=\"196.0\" stroke=\"#DDD6C9\" stroke-width=\"1\"/>\n<text class=\"q-accent-text\" x=\"20.0\" y=\"226.0\" text-anchor=\"start\" font-size=\"13.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#C45123\" font-weight=\"bold\">(b) Układ obserwatora (v = 0,8c)</text>\n<line class=\"q-ghost\" x1=\"171.0\" y1=\"276.0\" x2=\"171.0\" y2=\"360.0\" stroke=\"#244F7A\" stroke-width=\"1.0\" stroke-dasharray=\"5 3\" opacity=\"0.62\"/>\n<line class=\"q-ghost\" x1=\"215.0\" y1=\"276.0\" x2=\"215.0\" y2=\"360.0\" stroke=\"#244F7A\" stroke-width=\"1.0\" stroke-dasharray=\"5 3\" opacity=\"0.62\"/>\n<rect class=\"q-ghost\" x=\"167.0\" y=\"271.0\" width=\"52\" height=\"5\" rx=\"1\" fill=\"none\" stroke=\"#244F7A\" stroke-width=\"1.2\" stroke-dasharray=\"5 3\" opacity=\"0.62\"/>\n<rect class=\"q-ghost\" x=\"167.0\" y=\"360.0\" width=\"52\" height=\"5\" rx=\"1\" fill=\"none\" stroke=\"#244F7A\" stroke-width=\"1.2\" stroke-dasharray=\"5 3\" opacity=\"0.62\"/>\n<ellipse class=\"q-shadow\" cx=\"305.0\" cy=\"373.0\" rx=\"31.0\" ry=\"4\" fill=\"#E9E4DA\"/>\n<rect class=\"q-fill\" x=\"283.0\" y=\"276.0\" width=\"44\" height=\"84\" fill=\"#EDF3F8\" stroke=\"none\"/>\n<line class=\"q-construct\" x1=\"283.0\" y1=\"276.0\" x2=\"283.0\" y2=\"360.0\" stroke=\"#244F7A\" stroke-width=\"1.0\"/>\n<line class=\"q-construct\" x1=\"327.0\" y1=\"276.0\" x2=\"327.0\" y2=\"360.0\" stroke=\"#244F7A\" stroke-width=\"1.0\"/>\n<rect class=\"q-construct\" x=\"279.0\" y=\"271.0\" width=\"52\" height=\"5\" rx=\"1\" fill=\"#244F7A\" stroke=\"#244F7A\" stroke-width=\"1.2\"/>\n<rect class=\"q-construct\" x=\"279.0\" y=\"360.0\" width=\"52\" height=\"5\" rx=\"1\" fill=\"#244F7A\" stroke=\"#244F7A\" stroke-width=\"1.2\"/>\n<line class=\"q-ghost\" x1=\"395.0\" y1=\"276.0\" x2=\"395.0\" y2=\"360.0\" stroke=\"#244F7A\" stroke-width=\"1.0\" stroke-dasharray=\"5 3\" opacity=\"0.62\"/>\n<line class=\"q-ghost\" x1=\"439.0\" y1=\"276.0\" x2=\"439.0\" y2=\"360.0\" stroke=\"#244F7A\" stroke-width=\"1.0\" stroke-dasharray=\"5 3\" opacity=\"0.62\"/>\n<rect class=\"q-ghost\" x=\"391.0\" y=\"271.0\" width=\"52\" height=\"5\" rx=\"1\" fill=\"none\" stroke=\"#244F7A\" stroke-width=\"1.2\" stroke-dasharray=\"5 3\" opacity=\"0.62\"/>\n<rect class=\"q-ghost\" x=\"391.0\" y=\"360.0\" width=\"52\" height=\"5\" rx=\"1\" fill=\"none\" stroke=\"#244F7A\" stroke-width=\"1.2\" stroke-dasharray=\"5 3\" opacity=\"0.62\"/>\n<text x=\"193.0\" y=\"254.0\" text-anchor=\"middle\" font-size=\"12\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#6A645B\">t = 0</text>\n<text x=\"305.0\" y=\"254.0\" text-anchor=\"middle\" font-size=\"12.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#171614\" font-weight=\"bold\">t = Δt / 2</text>\n<text x=\"417.0\" y=\"254.0\" text-anchor=\"middle\" font-size=\"12\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#6A645B\">t = Δt</text>\n<line class=\"q-muted\" x1=\"305\" y1=\"276\" x2=\"305\" y2=\"360\" stroke=\"#6A645B\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/>\n<polyline class=\"q-muted\" points=\"296,360 296,351 305,351\" fill=\"none\" stroke=\"#6A645B\" stroke-width=\"1.1\"/>\n<text x=\"316.0\" y=\"323.0\" text-anchor=\"start\" font-size=\"15.6\" fill=\"#6A645B\" font-style=\"italic\">h</text>\n<line class=\"q-accent\" x1=\"193\" y1=\"360\" x2=\"305\" y2=\"276\" stroke=\"#C45123\" stroke-width=\"2.5\"/>\n<line class=\"q-accent\" x1=\"305\" y1=\"276\" x2=\"417\" y2=\"360\" stroke=\"#C45123\" stroke-width=\"2.5\"/>\n<line class=\"q-accent\" x1=\"242.3\" y1=\"323.0\" x2=\"255.7\" y2=\"313.0\" stroke=\"#C45123\" stroke-width=\"2.5\" marker-end=\"url(#fj01-arrow)\"/>\n<line class=\"q-accent\" x1=\"354.3\" y1=\"313.0\" x2=\"367.7\" y2=\"323.0\" stroke=\"#C45123\" stroke-width=\"2.5\" marker-end=\"url(#fj01-arrow)\"/>\n<g transform=\"rotate(-36.9 235.0 302.0)\"><text class=\"q-accent-text\" x=\"235.0\" y=\"302.0\" text-anchor=\"middle\" font-size=\"12.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#C45123\" font-weight=\"bold\">c·Δt / 2</text></g>\n<circle class=\"q-badge\" cx=\"193.0\" cy=\"360.0\" r=\"7.5\" fill=\"#244F7A\" stroke=\"#FCFBF8\" stroke-width=\"1.4\"/><text class=\"q-badge-text\" x=\"193.0\" y=\"363.6\" text-anchor=\"middle\" font-size=\"11.2\" font-family=\"Segoe UI,system-ui,sans-serif\" font-weight=\"bold\" fill=\"#FCFBF8\">1</text>\n<circle class=\"q-badge\" cx=\"305.0\" cy=\"276.0\" r=\"7.5\" fill=\"#244F7A\" stroke=\"#FCFBF8\" stroke-width=\"1.4\"/><text class=\"q-badge-text\" x=\"305.0\" y=\"279.6\" text-anchor=\"middle\" font-size=\"11.2\" font-family=\"Segoe UI,system-ui,sans-serif\" font-weight=\"bold\" fill=\"#FCFBF8\">2</text>\n<circle class=\"q-badge\" cx=\"417.0\" cy=\"360.0\" r=\"7.5\" fill=\"#244F7A\" stroke=\"#FCFBF8\" stroke-width=\"1.4\"/><text class=\"q-badge-text\" x=\"417.0\" y=\"363.6\" text-anchor=\"middle\" font-size=\"11.2\" font-family=\"Segoe UI,system-ui,sans-serif\" font-weight=\"bold\" fill=\"#FCFBF8\">3</text>\n<line class=\"q-construct\" x1=\"193\" y1=\"386\" x2=\"305\" y2=\"386\" stroke=\"#244F7A\" stroke-width=\"1.4\" marker-end=\"url(#fj01-arrow)\"/>\n<line class=\"q-construct\" x1=\"193\" y1=\"381\" x2=\"193\" y2=\"391\" stroke=\"#244F7A\" stroke-width=\"1.3\"/>\n<text class=\"q-construct-text\" x=\"249.0\" y=\"405.0\" text-anchor=\"middle\" font-size=\"12.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#244F7A\" font-weight=\"bold\">v·Δt / 2</text>\n<line class=\"q-accent\" x1=\"329\" y1=\"386\" x2=\"411\" y2=\"386\" stroke=\"#C45123\" stroke-width=\"1.8\" marker-end=\"url(#fj01-arrow)\"/>\n<text class=\"q-accent-text\" x=\"370.0\" y=\"405.0\" text-anchor=\"middle\" font-size=\"12.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#C45123\" font-weight=\"bold\">v = 0,8c</text>\n<line x1=\"20.0\" y1=\"428.0\" x2=\"590.0\" y2=\"428.0\" stroke=\"#DDD6C9\" stroke-width=\"1\"/>\n<text class=\"q-construct-text\" x=\"20.0\" y=\"456.0\" text-anchor=\"start\" font-size=\"13.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#244F7A\" font-weight=\"bold\">(c) Trójkąt prędkości i dróg</text>\n<ellipse class=\"q-shadow\" cx=\"112.0\" cy=\"558.0\" rx=\"56\" ry=\"3.5\" fill=\"#E9E4DA\"/>\n<polygon class=\"q-fill\" points=\"56,550 168,550 168,466\" fill=\"#FAE7DF\" stroke=\"none\"/>\n<line class=\"q-construct\" x1=\"56\" y1=\"550\" x2=\"168\" y2=\"550\" stroke=\"#244F7A\" stroke-width=\"1.6\"/>\n<line class=\"q-muted\" x1=\"168\" y1=\"550\" x2=\"168\" y2=\"466\" stroke=\"#6A645B\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n<line class=\"q-accent\" x1=\"56\" y1=\"550\" x2=\"168\" y2=\"466\" stroke=\"#C45123\" stroke-width=\"2.4\"/>\n<polyline class=\"q-muted\" points=\"159,550 159,541 168,541\" fill=\"none\" stroke=\"#6A645B\" stroke-width=\"1.1\"/>\n<text x=\"178.0\" y=\"512.0\" text-anchor=\"start\" font-size=\"12.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#6A645B\">h</text>\n<text class=\"q-construct-text\" x=\"112.0\" y=\"571.0\" text-anchor=\"middle\" font-size=\"12\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#244F7A\" font-weight=\"bold\">(4/3)h</text>\n<g transform=\"rotate(-36.9 100.0 502.0)\"><text class=\"q-accent-text\" x=\"100.0\" y=\"502.0\" text-anchor=\"middle\" font-size=\"12\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#C45123\" font-weight=\"bold\">(5/3)h</text></g>\n<text x=\"214.0\" y=\"502.0\" text-anchor=\"start\" font-size=\"12.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#171614\" font-weight=\"bold\">Δt = γΔτ</text>\n<text x=\"214.0\" y=\"523.0\" text-anchor=\"start\" font-size=\"12\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#6A645B\">Δt = (5/3)Δτ</text>\n<text class=\"q-accent-text\" x=\"214.0\" y=\"544.0\" text-anchor=\"start\" font-size=\"13\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#C45123\" font-weight=\"bold\">→ 10,0 μs</text>\n<line x1=\"302.0\" y1=\"444.0\" x2=\"302.0\" y2=\"578.0\" stroke=\"#DDD6C9\" stroke-width=\"1\"/>\n<text class=\"q-construct-text\" x=\"326.0\" y=\"456.0\" text-anchor=\"start\" font-size=\"13.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#244F7A\" font-weight=\"bold\">Bilans energii elektronu</text>\n<path class=\"q-muted\" d=\"M326 495V490H582V495\" fill=\"none\" stroke=\"#6A645B\" stroke-width=\"1.1\"/>\n<text x=\"454.0\" y=\"484.0\" text-anchor=\"middle\" font-size=\"12\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#171614\" font-weight=\"bold\">E = γmc² ≈ 852 keV</text>\n<rect class=\"q-bar-rest\" x=\"326\" y=\"502\" width=\"153.6\" height=\"34\" fill=\"#EDF3F8\" stroke=\"#244F7A\" stroke-width=\"1.4\"/>\n<rect class=\"q-bar-kin\" x=\"479.6\" y=\"502\" width=\"102.4\" height=\"34\" fill=\"#FAE7DF\" stroke=\"#C45123\" stroke-width=\"1.4\"/>\n<text class=\"q-construct-text\" x=\"402.8\" y=\"523.0\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#244F7A\" font-weight=\"bold\">E₀ = 511 keV</text>\n<text class=\"q-accent-text\" x=\"530.8\" y=\"523.0\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#C45123\" font-weight=\"bold\">E<tspan baseline-shift=\"sub\" font-size=\"72%\">k</tspan> ≈ 341 keV</text>\n<text x=\"326.0\" y=\"554.0\" text-anchor=\"middle\" font-size=\"11\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#6A645B\">0</text>\n<text x=\"479.6\" y=\"554.0\" text-anchor=\"middle\" font-size=\"11\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#6A645B\">511</text>\n<text x=\"582.0\" y=\"554.0\" text-anchor=\"end\" font-size=\"11\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#6A645B\">852 keV</text></svg></figure><h4>Energia spoczynkowa, tworzenie i anihilacja par</h4><p>Cząstka o masie spoczynkowej m ma energię E₀ = mc². Gdy porusza się z prędkością v, energia całkowita to E = γmc², pęd p = γmv i E² = (pc)² + (mc²)². Energia kinetyczna wynosi E − mc². Prędkość c wyznacza granicę przekazywania energii i informacji. Dla cząstki z masą, przy v zbliżającym się do c, γ i potrzebna energia rosną bez ograniczenia.</p><p>Pojedynczy foton w próżni nie może sam przekształcić się w parę elektron–pozyton, gdyż nie da się jednocześnie zachować energii i pędu. Pole jądra umożliwia przejęcie pędu przez jądro. Na same energie spoczynkowe pary potrzeba 2m<sub>ec</sub>² = 1,022 MeV. W rzeczywistym bilansie trzeba uwzględnić też odrzut. Ładunki elektronu i pozytonu sumują się do zera, zgodnie z zerowym ładunkiem fotonu.</p><p>Przy anihilacji elektronu i pozytonu początkowo w spoczynku dwa fotony mogą polecieć w przeciwne strony. Energia każdego wynosi 511 keV. W przypadku ruchu pary obserwowane energie i kierunki mogą być inne, zgodnie z zachowaniem czteropędu.</p><div class=\"intro-question\"><p>Pręt o długości własnej 15 m porusza się wzdłuż osi z prędkością 0,8c. Jaką długość mierzy obserwator w spoczynku względem toru?</p><details><summary>Odpowiedź</summary><p>15 m/(5/3) = 9 m. Oba końce trzeba odczytać jednocześnie w układzie obserwatora.</p></details></div>"
+  "html": "<h4>Czas własny, długość własna i prędkości</h4><p>Prawa fizyki mają tę samą postać w układach inercjalnych, a prędkość światła w próżni jest taka sama dla każdego obserwatora inercjalnego. Dla v względnie do obserwatora γ = 1/√(1 − v²/c²). Czas własny Δτ mierzy zegar obecny przy obu zdarzeniach. W układzie, w którym ten zegar się porusza, odstęp czasu wynosi Δt = γΔτ. Długość własna L₀ jest mierzona w układzie spoczynkowym obiektu. W ruchu wzdłuż jego długości obserwator mierzy równocześnie oba końce i otrzymuje L = L₀/γ. Równoczesność zdarzeń w różnych miejscach zależy od układu odniesienia.</p><p>Przy złożeniu prędkości wzdłuż jednej osi u = (u' + v)/(1 + u'v/c²). Dla małych prędkości odtwarza zwykłe dodawanie. Dla u' = c wynik wynosi c. <strong>Przykład.</strong> Dla v = 0,8c mamy γ = 5/3. Pokładowy odstęp 6,0 μs odpowiada 10,0 μs w układzie obserwatora, wobec którego zegar się porusza.</p><figure class=\"intro-figure\"><svg aria-label=\"Zegar świetlny dla v = 0,8c (γ = 5/3) oraz bilans energii elektronu. W części (a) w układzie zegara impuls przebywa pionowo drogę 2h w czasie własnym Δτ = 2h/c (przykład: 6,0 μs). W części (b) w układzie obserwatora zegar porusza się w prawo, więc między tymi samymi trzema zdarzeniami światło biegnie ukośnie drogą (10/3)h w czasie Δt = γΔτ = (5/3)Δτ (przykład: 10,0 μs). W części (c) wyizolowany trójkąt prostokątny o bokach h, (4/3)h i (5/3)h oraz pasek bilansu energii elektronu: spoczynkowa E₀ = 511 keV, kinetyczna Ek ≈ 341 keV i całkowita E ≈ 852 keV.\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 610 596\" role=\"img\" font-size=\"15\" font-family=\"Georgia,serif\" fill=\"#171614\"><defs><marker id=\"fj01-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0.8L9.5 5L0 9.2L2.2 5z\" fill=\"context-stroke\"/></marker><pattern id=\"fj01-hatch\" width=\"7\" height=\"7\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"7\" stroke=\"#A89F90\" stroke-width=\"1\"/></pattern><radialGradient id=\"fj01-sphere-grad\" cx=\"35%\" cy=\"32%\" r=\"68%\"><stop offset=\"0%\" stop-color=\"#FCFBF8\"/><stop offset=\"55%\" stop-color=\"#EAE3D5\"/><stop offset=\"100%\" stop-color=\"#CFC6B4\"/></radialGradient></defs><title>Zegar świetlny dla v = 0,8c i bilans energii elektronu</title>\n<rect width=\"610\" height=\"596\" fill=\"#FCFBF8\"/>\n<text class=\"q-construct-text\" x=\"20.0\" y=\"32.0\" text-anchor=\"start\" font-size=\"13.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#244F7A\" font-weight=\"bold\">(a) Układ zegara (v = 0)</text>\n<ellipse class=\"q-shadow\" cx=\"148.0\" cy=\"171.0\" rx=\"32.0\" ry=\"4\" fill=\"#E9E4DA\"/>\n<rect class=\"q-fill\" x=\"125.0\" y=\"74.0\" width=\"46\" height=\"84\" fill=\"#EDF3F8\" stroke=\"none\"/>\n<line class=\"q-construct\" x1=\"125.0\" y1=\"74.0\" x2=\"125.0\" y2=\"158.0\" stroke=\"#244F7A\" stroke-width=\"1.0\"/>\n<line class=\"q-construct\" x1=\"171.0\" y1=\"74.0\" x2=\"171.0\" y2=\"158.0\" stroke=\"#244F7A\" stroke-width=\"1.0\"/>\n<rect class=\"q-construct\" x=\"121.0\" y=\"69.0\" width=\"54\" height=\"5\" rx=\"1\" fill=\"#244F7A\" stroke=\"#244F7A\" stroke-width=\"1.2\"/>\n<rect class=\"q-construct\" x=\"121.0\" y=\"158.0\" width=\"54\" height=\"5\" rx=\"1\" fill=\"#244F7A\" stroke=\"#244F7A\" stroke-width=\"1.2\"/>\n<line class=\"q-muted\" x1=\"88\" y1=\"74\" x2=\"88\" y2=\"158\" stroke=\"#6A645B\" stroke-width=\"1.2\"/>\n<line class=\"q-muted\" x1=\"83\" y1=\"74\" x2=\"93\" y2=\"74\" stroke=\"#6A645B\" stroke-width=\"1.2\"/>\n<line class=\"q-muted\" x1=\"83\" y1=\"158\" x2=\"93\" y2=\"158\" stroke=\"#6A645B\" stroke-width=\"1.2\"/>\n<text x=\"74.0\" y=\"121.0\" text-anchor=\"end\" font-size=\"16.2\" fill=\"#6A645B\" font-style=\"italic\">h</text>\n<line class=\"q-accent\" x1=\"140\" y1=\"152\" x2=\"140\" y2=\"82\" stroke=\"#C45123\" stroke-width=\"2.4\" marker-end=\"url(#fj01-arrow)\"/>\n<line class=\"q-accent\" x1=\"156\" y1=\"80\" x2=\"156\" y2=\"150\" stroke=\"#C45123\" stroke-width=\"2.4\" marker-end=\"url(#fj01-arrow)\"/>\n<circle class=\"q-badge\" cx=\"138.0\" cy=\"158.0\" r=\"7.5\" fill=\"#244F7A\" stroke=\"#FCFBF8\" stroke-width=\"1.4\"/><text class=\"q-badge-text\" x=\"138.0\" y=\"161.6\" text-anchor=\"middle\" font-size=\"11.2\" font-family=\"Segoe UI,system-ui,sans-serif\" font-weight=\"bold\" fill=\"#FCFBF8\">1</text>\n<circle class=\"q-badge\" cx=\"148.0\" cy=\"74.0\" r=\"7.5\" fill=\"#244F7A\" stroke=\"#FCFBF8\" stroke-width=\"1.4\"/><text class=\"q-badge-text\" x=\"148.0\" y=\"77.6\" text-anchor=\"middle\" font-size=\"11.2\" font-family=\"Segoe UI,system-ui,sans-serif\" font-weight=\"bold\" fill=\"#FCFBF8\">2</text>\n<circle class=\"q-badge\" cx=\"158.0\" cy=\"158.0\" r=\"7.5\" fill=\"#244F7A\" stroke=\"#FCFBF8\" stroke-width=\"1.4\"/><text class=\"q-badge-text\" x=\"158.0\" y=\"161.6\" text-anchor=\"middle\" font-size=\"11.2\" font-family=\"Segoe UI,system-ui,sans-serif\" font-weight=\"bold\" fill=\"#FCFBF8\">3</text>\n<text x=\"276.0\" y=\"94.0\" text-anchor=\"start\" font-size=\"13\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#6A645B\">Droga impulsu:</text>\n<text x=\"416.0\" y=\"94.0\" text-anchor=\"start\" font-size=\"13.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#171614\" font-weight=\"bold\">2h</text>\n<text x=\"276.0\" y=\"122.0\" text-anchor=\"start\" font-size=\"13\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#6A645B\">Czas własny:</text>\n<text x=\"416.0\" y=\"122.0\" text-anchor=\"start\" font-size=\"13.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#171614\" font-weight=\"bold\">Δτ = 2h / c</text>\n<text x=\"276.0\" y=\"150.0\" text-anchor=\"start\" font-size=\"13\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#6A645B\">Przykład z lekcji:</text>\n<text class=\"q-construct-text\" x=\"416.0\" y=\"150.0\" text-anchor=\"start\" font-size=\"13.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#244F7A\" font-weight=\"bold\">6,0 μs</text>\n<line x1=\"20.0\" y1=\"196.0\" x2=\"590.0\" y2=\"196.0\" stroke=\"#DDD6C9\" stroke-width=\"1\"/>\n<text class=\"q-accent-text\" x=\"20.0\" y=\"226.0\" text-anchor=\"start\" font-size=\"13.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#C45123\" font-weight=\"bold\">(b) Układ obserwatora (v = 0,8c)</text>\n<line class=\"q-ghost\" x1=\"171.0\" y1=\"276.0\" x2=\"171.0\" y2=\"360.0\" stroke=\"#244F7A\" stroke-width=\"1.0\" stroke-dasharray=\"5 3\" opacity=\"0.62\"/>\n<line class=\"q-ghost\" x1=\"215.0\" y1=\"276.0\" x2=\"215.0\" y2=\"360.0\" stroke=\"#244F7A\" stroke-width=\"1.0\" stroke-dasharray=\"5 3\" opacity=\"0.62\"/>\n<rect class=\"q-ghost\" x=\"167.0\" y=\"271.0\" width=\"52\" height=\"5\" rx=\"1\" fill=\"none\" stroke=\"#244F7A\" stroke-width=\"1.2\" stroke-dasharray=\"5 3\" opacity=\"0.62\"/>\n<rect class=\"q-ghost\" x=\"167.0\" y=\"360.0\" width=\"52\" height=\"5\" rx=\"1\" fill=\"none\" stroke=\"#244F7A\" stroke-width=\"1.2\" stroke-dasharray=\"5 3\" opacity=\"0.62\"/>\n<ellipse class=\"q-shadow\" cx=\"305.0\" cy=\"373.0\" rx=\"31.0\" ry=\"4\" fill=\"#E9E4DA\"/>\n<rect class=\"q-fill\" x=\"283.0\" y=\"276.0\" width=\"44\" height=\"84\" fill=\"#EDF3F8\" stroke=\"none\"/>\n<line class=\"q-construct\" x1=\"283.0\" y1=\"276.0\" x2=\"283.0\" y2=\"360.0\" stroke=\"#244F7A\" stroke-width=\"1.0\"/>\n<line class=\"q-construct\" x1=\"327.0\" y1=\"276.0\" x2=\"327.0\" y2=\"360.0\" stroke=\"#244F7A\" stroke-width=\"1.0\"/>\n<rect class=\"q-construct\" x=\"279.0\" y=\"271.0\" width=\"52\" height=\"5\" rx=\"1\" fill=\"#244F7A\" stroke=\"#244F7A\" stroke-width=\"1.2\"/>\n<rect class=\"q-construct\" x=\"279.0\" y=\"360.0\" width=\"52\" height=\"5\" rx=\"1\" fill=\"#244F7A\" stroke=\"#244F7A\" stroke-width=\"1.2\"/>\n<line class=\"q-ghost\" x1=\"395.0\" y1=\"276.0\" x2=\"395.0\" y2=\"360.0\" stroke=\"#244F7A\" stroke-width=\"1.0\" stroke-dasharray=\"5 3\" opacity=\"0.62\"/>\n<line class=\"q-ghost\" x1=\"439.0\" y1=\"276.0\" x2=\"439.0\" y2=\"360.0\" stroke=\"#244F7A\" stroke-width=\"1.0\" stroke-dasharray=\"5 3\" opacity=\"0.62\"/>\n<rect class=\"q-ghost\" x=\"391.0\" y=\"271.0\" width=\"52\" height=\"5\" rx=\"1\" fill=\"none\" stroke=\"#244F7A\" stroke-width=\"1.2\" stroke-dasharray=\"5 3\" opacity=\"0.62\"/>\n<rect class=\"q-ghost\" x=\"391.0\" y=\"360.0\" width=\"52\" height=\"5\" rx=\"1\" fill=\"none\" stroke=\"#244F7A\" stroke-width=\"1.2\" stroke-dasharray=\"5 3\" opacity=\"0.62\"/>\n<text x=\"193.0\" y=\"254.0\" text-anchor=\"middle\" font-size=\"12\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#6A645B\">t = 0</text>\n<text x=\"305.0\" y=\"254.0\" text-anchor=\"middle\" font-size=\"12.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#171614\" font-weight=\"bold\">t = Δt / 2</text>\n<text x=\"417.0\" y=\"254.0\" text-anchor=\"middle\" font-size=\"12\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#6A645B\">t = Δt</text>\n<line class=\"q-muted\" x1=\"305\" y1=\"276\" x2=\"305\" y2=\"360\" stroke=\"#6A645B\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/>\n<polyline class=\"q-muted\" points=\"296,360 296,351 305,351\" fill=\"none\" stroke=\"#6A645B\" stroke-width=\"1.1\"/>\n<text x=\"316.0\" y=\"323.0\" text-anchor=\"start\" font-size=\"15.6\" fill=\"#6A645B\" font-style=\"italic\">h</text>\n<line class=\"q-accent\" x1=\"193\" y1=\"360\" x2=\"305\" y2=\"276\" stroke=\"#C45123\" stroke-width=\"2.5\"/>\n<line class=\"q-accent\" x1=\"305\" y1=\"276\" x2=\"417\" y2=\"360\" stroke=\"#C45123\" stroke-width=\"2.5\"/>\n<line class=\"q-accent\" x1=\"242.3\" y1=\"323.0\" x2=\"255.7\" y2=\"313.0\" stroke=\"#C45123\" stroke-width=\"2.5\" marker-end=\"url(#fj01-arrow)\"/>\n<line class=\"q-accent\" x1=\"354.3\" y1=\"313.0\" x2=\"367.7\" y2=\"323.0\" stroke=\"#C45123\" stroke-width=\"2.5\" marker-end=\"url(#fj01-arrow)\"/>\n<g transform=\"rotate(-36.9 231.0 298.0)\"><text class=\"q-accent-text\" x=\"231.0\" y=\"298.0\" text-anchor=\"middle\" font-size=\"12.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#C45123\" font-weight=\"bold\">c·Δt / 2</text></g>\n<circle class=\"q-badge\" cx=\"193.0\" cy=\"360.0\" r=\"7.5\" fill=\"#244F7A\" stroke=\"#FCFBF8\" stroke-width=\"1.4\"/><text class=\"q-badge-text\" x=\"193.0\" y=\"363.6\" text-anchor=\"middle\" font-size=\"11.2\" font-family=\"Segoe UI,system-ui,sans-serif\" font-weight=\"bold\" fill=\"#FCFBF8\">1</text>\n<circle class=\"q-badge\" cx=\"305.0\" cy=\"276.0\" r=\"7.5\" fill=\"#244F7A\" stroke=\"#FCFBF8\" stroke-width=\"1.4\"/><text class=\"q-badge-text\" x=\"305.0\" y=\"279.6\" text-anchor=\"middle\" font-size=\"11.2\" font-family=\"Segoe UI,system-ui,sans-serif\" font-weight=\"bold\" fill=\"#FCFBF8\">2</text>\n<circle class=\"q-badge\" cx=\"417.0\" cy=\"360.0\" r=\"7.5\" fill=\"#244F7A\" stroke=\"#FCFBF8\" stroke-width=\"1.4\"/><text class=\"q-badge-text\" x=\"417.0\" y=\"363.6\" text-anchor=\"middle\" font-size=\"11.2\" font-family=\"Segoe UI,system-ui,sans-serif\" font-weight=\"bold\" fill=\"#FCFBF8\">3</text>\n<line class=\"q-construct\" x1=\"193\" y1=\"386\" x2=\"305\" y2=\"386\" stroke=\"#244F7A\" stroke-width=\"1.4\" marker-end=\"url(#fj01-arrow)\"/>\n<line class=\"q-construct\" x1=\"193\" y1=\"381\" x2=\"193\" y2=\"391\" stroke=\"#244F7A\" stroke-width=\"1.3\"/>\n<text class=\"q-construct-text\" x=\"249.0\" y=\"405.0\" text-anchor=\"middle\" font-size=\"12.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#244F7A\" font-weight=\"bold\">v·Δt / 2</text>\n<line class=\"q-accent\" x1=\"329\" y1=\"386\" x2=\"411\" y2=\"386\" stroke=\"#C45123\" stroke-width=\"1.8\" marker-end=\"url(#fj01-arrow)\"/>\n<text class=\"q-accent-text\" x=\"370.0\" y=\"405.0\" text-anchor=\"middle\" font-size=\"12.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#C45123\" font-weight=\"bold\">v = 0,8c</text>\n<line x1=\"20.0\" y1=\"428.0\" x2=\"590.0\" y2=\"428.0\" stroke=\"#DDD6C9\" stroke-width=\"1\"/>\n<text class=\"q-construct-text\" x=\"20.0\" y=\"456.0\" text-anchor=\"start\" font-size=\"13.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#244F7A\" font-weight=\"bold\">(c) Trójkąt prędkości i dróg</text>\n<ellipse class=\"q-shadow\" cx=\"112.0\" cy=\"558.0\" rx=\"56\" ry=\"3.5\" fill=\"#E9E4DA\"/>\n<polygon class=\"q-fill\" points=\"56,550 168,550 168,466\" fill=\"#FAE7DF\" stroke=\"none\"/>\n<line class=\"q-construct\" x1=\"56\" y1=\"550\" x2=\"168\" y2=\"550\" stroke=\"#244F7A\" stroke-width=\"1.6\"/>\n<line class=\"q-muted\" x1=\"168\" y1=\"550\" x2=\"168\" y2=\"466\" stroke=\"#6A645B\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n<line class=\"q-accent\" x1=\"56\" y1=\"550\" x2=\"168\" y2=\"466\" stroke=\"#C45123\" stroke-width=\"2.4\"/>\n<polyline class=\"q-muted\" points=\"159,550 159,541 168,541\" fill=\"none\" stroke=\"#6A645B\" stroke-width=\"1.1\"/>\n<text x=\"178.0\" y=\"512.0\" text-anchor=\"start\" font-size=\"12.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#6A645B\">h</text>\n<text class=\"q-construct-text\" x=\"112.0\" y=\"571.0\" text-anchor=\"middle\" font-size=\"12\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#244F7A\" font-weight=\"bold\">(4/3)h</text>\n<g transform=\"rotate(-36.9 100.0 502.0)\"><text class=\"q-accent-text\" x=\"100.0\" y=\"502.0\" text-anchor=\"middle\" font-size=\"12\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#C45123\" font-weight=\"bold\">(5/3)h</text></g>\n<text x=\"214.0\" y=\"502.0\" text-anchor=\"start\" font-size=\"12.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#171614\" font-weight=\"bold\">Δt = γΔτ</text>\n<text x=\"214.0\" y=\"523.0\" text-anchor=\"start\" font-size=\"12\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#6A645B\">Δt = (5/3)Δτ</text>\n<text class=\"q-accent-text\" x=\"214.0\" y=\"544.0\" text-anchor=\"start\" font-size=\"13\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#C45123\" font-weight=\"bold\">→ 10,0 μs</text>\n<line x1=\"302.0\" y1=\"444.0\" x2=\"302.0\" y2=\"578.0\" stroke=\"#DDD6C9\" stroke-width=\"1\"/>\n<text class=\"q-construct-text\" x=\"326.0\" y=\"456.0\" text-anchor=\"start\" font-size=\"13.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#244F7A\" font-weight=\"bold\">Bilans energii elektronu</text>\n<path class=\"q-muted\" d=\"M326 495V490H582V495\" fill=\"none\" stroke=\"#6A645B\" stroke-width=\"1.1\"/>\n<text x=\"454.0\" y=\"484.0\" text-anchor=\"middle\" font-size=\"12\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#171614\" font-weight=\"bold\">E = γmc² ≈ 852 keV</text>\n<rect class=\"q-bar-rest\" x=\"326\" y=\"502\" width=\"153.6\" height=\"34\" fill=\"#EDF3F8\" stroke=\"#244F7A\" stroke-width=\"1.4\"/>\n<rect class=\"q-bar-kin\" x=\"479.6\" y=\"502\" width=\"102.4\" height=\"34\" fill=\"#FAE7DF\" stroke=\"#C45123\" stroke-width=\"1.4\"/>\n<text class=\"q-construct-text\" x=\"402.8\" y=\"523.0\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#244F7A\" font-weight=\"bold\">E₀ = 511 keV</text>\n<text class=\"q-accent-text\" x=\"530.8\" y=\"523.0\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#C45123\" font-weight=\"bold\">E<tspan baseline-shift=\"sub\" font-size=\"72%\">k</tspan> ≈ 341 keV</text>\n<text x=\"326.0\" y=\"554.0\" text-anchor=\"middle\" font-size=\"11\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#6A645B\">0</text>\n<text x=\"479.6\" y=\"554.0\" text-anchor=\"middle\" font-size=\"11\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#6A645B\">511</text>\n<text x=\"582.0\" y=\"554.0\" text-anchor=\"end\" font-size=\"11\" font-family=\"Segoe UI,system-ui,sans-serif\" fill=\"#6A645B\">852 keV</text></svg></figure><h4>Energia spoczynkowa, tworzenie i anihilacja par</h4><p>Cząstka o masie spoczynkowej m ma energię E₀ = mc². Gdy porusza się z prędkością v, energia całkowita to E = γmc², pęd p = γmv i E² = (pc)² + (mc²)². Energia kinetyczna wynosi E − mc². Prędkość c wyznacza granicę przekazywania energii i informacji. Dla cząstki z masą, przy v zbliżającym się do c, γ i potrzebna energia rosną bez ograniczenia.</p><p>Pojedynczy foton w próżni nie może sam przekształcić się w parę elektron–pozyton, gdyż nie da się jednocześnie zachować energii i pędu. Pole jądra umożliwia przejęcie pędu przez jądro. Na same energie spoczynkowe pary potrzeba 2m<sub>ec</sub>² = 1,022 MeV. W rzeczywistym bilansie trzeba uwzględnić też odrzut. Ładunki elektronu i pozytonu sumują się do zera, zgodnie z zerowym ładunkiem fotonu.</p><p>Przy anihilacji elektronu i pozytonu początkowo w spoczynku dwa fotony mogą polecieć w przeciwne strony. Energia każdego wynosi 511 keV. W przypadku ruchu pary obserwowane energie i kierunki mogą być inne, zgodnie z zachowaniem czteropędu.</p><div class=\"intro-question\"><p>Pręt o długości własnej 15 m porusza się wzdłuż osi z prędkością 0,8c. Jaką długość mierzy obserwator w spoczynku względem toru?</p><details><summary>Odpowiedź</summary><p>15 m/(5/3) = 9 m. Oba końce trzeba odczytać jednocześnie w układzie obserwatora.</p></details></div>"
  },
  {
   "title": "Nuklidy, rozpady i energia wiązania",
@@ -6864,18 +6838,23 @@ function simPalette() {
 }
 
 function fitCanvas(canvas, cssHeight) {
+  if (cssHeight) {
+    const target = `${cssHeight}px`;
+    if (canvas.style.height !== target) canvas.style.height = target;
+  }
   const rect = canvas.getBoundingClientRect();
   if (!rect.width) return null;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const targetH = cssHeight || rect.height || 220;
+  const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 3);
   const w = Math.round(rect.width * dpr);
-  const h = Math.round((cssHeight || rect.height || 220) * dpr);
+  const h = Math.round(targetH * dpr);
   if (canvas.width !== w || canvas.height !== h) {
     canvas.width = w;
     canvas.height = h;
   }
   const ctx = canvas.getContext("2d");
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  return { ctx, w: rect.width, h: cssHeight || rect.height || 220 };
+  ctx.setTransform(w / rect.width, 0, 0, h / targetH, 0, 0);
+  return { ctx, w: rect.width, h: targetH };
 }
 
 function drawArrow(ctx, x1, y1, x2, y2, color, lw = 2.2, dash = null) {
@@ -8508,20 +8487,26 @@ function mountLightClockSim(root) {
     ctx.fillStyle = accent;
     ctx.fill();
 
-    ctx.font = "600 12px Segoe UI, system-ui, sans-serif";
+    ctx.font = "600 13px Segoe UI, system-ui, sans-serif";
     ctx.fillStyle = isDark ? "#E6EDF3" : p.ink;
     ctx.textAlign = "left";
-    ctx.fillText(label, cx + r + 10, cy + 4);
+    ctx.fillText(label, cx + r + 11, cy + 4.5);
     ctx.restore();
   }
 
   function drawClockBody(ctx, cx, yTop, yBot, halfW, ghost, p, isDark) {
     ctx.save();
-    if (ghost) ctx.globalAlpha = 0.45;
-    ctx.fillStyle = isDark ? "rgba(255,255,255,0.04)" : "rgba(27,77,110,0.045)";
+    if (ghost) ctx.globalAlpha = 0.48;
+    if (!ghost && !isDark) {
+      ctx.fillStyle = "#E9E4DA";
+      ctx.beginPath();
+      ctx.ellipse(cx, yBot + 12, halfW + 4, 3.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = isDark ? "rgba(255,255,255,0.04)" : "rgba(27,77,110,0.055)";
     ctx.fillRect(cx - halfW + 4, yTop, halfW * 2 - 8, yBot - yTop);
-    ctx.strokeStyle = isDark ? "rgba(255,255,255,0.18)" : "rgba(23,22,20,0.18)";
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = isDark ? "rgba(255,255,255,0.22)" : "rgba(23,22,20,0.24)";
+    ctx.lineWidth = 1.1;
     if (ghost) ctx.setLineDash([4, 3]);
     ctx.beginPath();
     ctx.moveTo(cx - halfW + 4, yTop);
@@ -8531,26 +8516,23 @@ function mountLightClockSim(root) {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    ctx.fillStyle = ghost ? (isDark ? "#6E7681" : p.subtle) : (isDark ? "#D0D7DE" : p.cke);
+    ctx.fillStyle = ghost ? (isDark ? "#6E7681" : p.subtle) : (isDark ? "#D0D7DE" : "#1D3B58");
     ctx.fillRect(cx - halfW, yTop - 5, halfW * 2, 5);
     ctx.fillRect(cx - halfW, yBot, halfW * 2, 5);
     ctx.restore();
   }
 
-  function drawPhoton(ctx, x, y, color) {
+  function drawPhoton(ctx, x, y, color, isDark) {
     ctx.save();
-    const grad = ctx.createRadialGradient(x, y, 1, x, y, 12);
-    grad.addColorStop(0, color);
-    grad.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = grad;
     ctx.beginPath();
-    ctx.arc(x, y, 12, 0, Math.PI * 2);
+    ctx.arc(x, y, 8, 0, Math.PI * 2);
+    ctx.fillStyle = isDark ? "rgba(240,113,82,0.28)" : "rgba(184,59,36,0.18)";
     ctx.fill();
     ctx.beginPath();
     ctx.arc(x, y, 4.2, 0, Math.PI * 2);
     ctx.fillStyle = "#FFFFFF";
     ctx.fill();
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2.2;
     ctx.strokeStyle = color;
     ctx.stroke();
     ctx.restore();
@@ -8652,24 +8634,26 @@ function mountLightClockSim(root) {
 
     // Static or animated trail inside left clock
     ctx.strokeStyle = heatCol;
-    ctx.lineWidth = 2.2;
+    ctx.lineWidth = 2.8;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
     ctx.beginPath();
     if (leftProgress <= 0.5) {
       ctx.moveTo(cxL - 4, yLBot);
       ctx.lineTo(cxL - 4, yPhotonL);
       ctx.stroke();
-      if (viewMode === "anim") drawPhoton(ctx, cxL - 4, yPhotonL, heatCol);
+      if (viewMode === "anim") drawPhoton(ctx, cxL - 4, yPhotonL, heatCol, isDark);
     } else {
       ctx.moveTo(cxL - 4, yLBot);
       ctx.lineTo(cxL - 4, yLTop);
       ctx.moveTo(cxL + 4, yLTop);
       ctx.lineTo(cxL + 4, yPhotonL);
       ctx.stroke();
-      if (viewMode === "anim") drawPhoton(ctx, cxL + 4, yPhotonL, heatCol);
+      if (viewMode === "anim") drawPhoton(ctx, cxL + 4, yPhotonL, heatCol, isDark);
     }
 
-    const dialLX = mobile ? w * 0.62 : cxL - 28;
-    drawWatchDial(ctx, dialLX, leftZone.dialY, mobile ? 19 : 22, tauDone, blueCol, `${fmtPl(tauDone, 1)} μs`, p, isDark);
+    const dialLX = mobile ? w * 0.62 : cxL - 32;
+    drawWatchDial(ctx, dialLX, leftZone.dialY, mobile ? 20 : 25, tauDone, blueCol, `${fmtPl(tauDone, 1)} μs`, p, isDark);
 
     // Right moving clock
     const drift = useH * beta * gamma;
@@ -8746,7 +8730,9 @@ function mountLightClockSim(root) {
 
       // Trail of light path up to current instant
       ctx.strokeStyle = heatCol;
-      ctx.lineWidth = 2.6;
+      ctx.lineWidth = 2.8;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
       ctx.beginPath();
       ctx.moveTo(x1, yRBot);
       if (phase <= 0.5) {
@@ -8771,15 +8757,15 @@ function mountLightClockSim(root) {
       ctx.stroke();
       ctx.restore();
 
-      drawPhoton(ctx, xNow, yPhotonR, heatCol);
+      drawPhoton(ctx, xNow, yPhotonR, heatCol, isDark);
 
       if (drift > 14) {
-        drawArrow(ctx, x1, yRBot + 18, xNow, yRBot + 18, blueCol, 1.4);
+        drawArrow(ctx, x1, yRBot + 18, xNow, yRBot + 18, blueCol, 1.5);
       }
     }
 
-    const dialRX = centerR - 32;
-    drawWatchDial(ctx, dialRX, rightZone.dialY, mobile ? 19 : 22, tObs, heatCol, `${fmtPl(tObs, 1)} μs`, p, isDark);
+    const dialRX = centerR - 36;
+    drawWatchDial(ctx, dialRX, rightZone.dialY, mobile ? 20 : 25, tObs, heatCol, `${fmtPl(tObs, 1)} μs`, p, isDark);
   }
 
   function step(ts) {
@@ -9293,32 +9279,6 @@ function goSection(name){
   goTo(t,partOf(t),{scroll:false});
 }
 $("sections").addEventListener("click",event=>{if(event.target.closest("[data-open-sections]")){setToc(true);$("toc").scrollTop=0;}});
-const FIG_STYLE_KEY="fizlogos.figstyle.v1";
-function readFigStyle(){try{const v=localStorage.getItem(FIG_STYLE_KEY);return v==="feynman"?"feynman":"quanta";}catch{return"quanta";}}
-function bindDualFigures(box){
-  const active=readFigStyle();
-  box.querySelectorAll("svg[data-dual-style]").forEach(svg=>{
-    const fig=svg.closest("figure");
-    if(!fig)return;
-    fig.dataset.figStyle=active;
-    if(fig.querySelector(".fig-style-bar"))return;
-    const bar=document.createElement("div");
-    bar.className="fig-style-bar";
-    bar.innerHTML=`<span class="fig-style-label">Styl planszy</span><div class="fig-style-switch" role="group" aria-label="Styl planszy"><button type="button" data-fig-style-pick="quanta" aria-pressed="${active==="quanta"}">Quanta</button><button type="button" data-fig-style-pick="feynman" aria-pressed="${active==="feynman"}">Feynman</button></div>`;
-    bar.addEventListener("click",e=>{
-      const btn=e.target.closest("[data-fig-style-pick]");
-      if(!btn)return;
-      const next=btn.dataset.figStylePick;
-      try{localStorage.setItem(FIG_STYLE_KEY,next);}catch{/* plik lokalny */}
-      box.querySelectorAll("figure[data-fig-style]").forEach(f=>{
-        f.dataset.figStyle=next;
-        f.querySelectorAll("[data-fig-style-pick]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.figStylePick===next)));
-      });
-    });
-    fig.insertBefore(bar,svg);
-  });
-}
-
 function renderIntro(){
   const box=$("topic-intro"), intro=intros[state.topic];
   box.hidden=!intro||partOf(state.topic)!=="theory";
@@ -9327,7 +9287,6 @@ function renderIntro(){
   const label=firstSide==="own"?"Zadania fizLOGOS":"Zadania CKE";
   box.innerHTML=`<div class="intro-box"><div class="intro-body">${intro.html}</div>
     <div class="intro-next"><button type="button" class="check" data-go="${state.topic}:${firstSide}">Dalej: ${label} <span aria-hidden="true">→</span></button></div></div>`;
-  bindDualFigures(box);
 }
 
 function renderScienceLesson(){

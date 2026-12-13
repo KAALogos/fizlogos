@@ -218,13 +218,6 @@ with sync_playwright() as pw:
             page.locator("#mode").click()
             assert lab.is_visible()
         if code == "FJ01":
-            fig_wrap = intro.locator("figure.intro-figure").first
-            assert fig_wrap.get_attribute("data-fig-style") == "quanta"
-            fig_wrap.get_by_role("button", name="Feynman").click()
-            assert fig_wrap.get_attribute("data-fig-style") == "feynman"
-            fig_wrap.get_by_role("button", name="Quanta").click()
-            assert fig_wrap.get_attribute("data-fig-style") == "quanta"
-
             lab = page.locator("#sim-lab")
             assert lab.get_by_role("img", name="Symulacja zegara świetlnego", exact=False).is_visible()
             assert lab.locator('[data-result="ratio"]').inner_text() == "1,67"

@@ -367,32 +367,6 @@ function goSection(name){
   goTo(t,partOf(t),{scroll:false});
 }
 $("sections").addEventListener("click",event=>{if(event.target.closest("[data-open-sections]")){setToc(true);$("toc").scrollTop=0;}});
-const FIG_STYLE_KEY="fizlogos.figstyle.v1";
-function readFigStyle(){try{const v=localStorage.getItem(FIG_STYLE_KEY);return v==="feynman"?"feynman":"quanta";}catch{return"quanta";}}
-function bindDualFigures(box){
-  const active=readFigStyle();
-  box.querySelectorAll("svg[data-dual-style]").forEach(svg=>{
-    const fig=svg.closest("figure");
-    if(!fig)return;
-    fig.dataset.figStyle=active;
-    if(fig.querySelector(".fig-style-bar"))return;
-    const bar=document.createElement("div");
-    bar.className="fig-style-bar";
-    bar.innerHTML=`<span class="fig-style-label">Styl planszy</span><div class="fig-style-switch" role="group" aria-label="Styl planszy"><button type="button" data-fig-style-pick="quanta" aria-pressed="${active==="quanta"}">Quanta</button><button type="button" data-fig-style-pick="feynman" aria-pressed="${active==="feynman"}">Feynman</button></div>`;
-    bar.addEventListener("click",e=>{
-      const btn=e.target.closest("[data-fig-style-pick]");
-      if(!btn)return;
-      const next=btn.dataset.figStylePick;
-      try{localStorage.setItem(FIG_STYLE_KEY,next);}catch{/* plik lokalny */}
-      box.querySelectorAll("figure[data-fig-style]").forEach(f=>{
-        f.dataset.figStyle=next;
-        f.querySelectorAll("[data-fig-style-pick]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.figStylePick===next)));
-      });
-    });
-    fig.insertBefore(bar,svg);
-  });
-}
-
 function renderIntro(){
   const box=$("topic-intro"), intro=intros[state.topic];
   box.hidden=!intro||partOf(state.topic)!=="theory";
@@ -401,7 +375,6 @@ function renderIntro(){
   const label=firstSide==="own"?"Zadania fizLOGOS":"Zadania CKE";
   box.innerHTML=`<div class="intro-box"><div class="intro-body">${intro.html}</div>
     <div class="intro-next"><button type="button" class="check" data-go="${state.topic}:${firstSide}">Dalej: ${label} <span aria-hidden="true">→</span></button></div></div>`;
-  bindDualFigures(box);
 }
 
 function renderScienceLesson(){

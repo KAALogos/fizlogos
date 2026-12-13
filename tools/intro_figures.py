@@ -957,8 +957,8 @@ def f_light_clock():
         f'<line class="q-accent" x1="{x2}" y1="{y2_top}" x2="{x3}" y2="{y2_bot}" stroke="{quanta_orange}" stroke-width="2.5"/>',
         f'<line class="q-accent" x1="{x1 + (x2 - x1) * 0.44:.1f}" y1="{y2_bot + (y2_top - y2_bot) * 0.44:.1f}" x2="{x1 + (x2 - x1) * 0.56:.1f}" y2="{y2_bot + (y2_top - y2_bot) * 0.56:.1f}" stroke="{quanta_orange}" stroke-width="2.5" marker-end="url(#ar)"/>',
         f'<line class="q-accent" x1="{x2 + (x3 - x2) * 0.44:.1f}" y1="{y2_top + (y2_bot - y2_top) * 0.44:.1f}" x2="{x2 + (x3 - x2) * 0.56:.1f}" y2="{y2_top + (y2_bot - y2_top) * 0.56:.1f}" stroke="{quanta_orange}" stroke-width="2.5" marker-end="url(#ar)"/>',
-        f'<g transform="rotate(-36.9 {x1 + 42:.1f} {y2_bot - 58:.1f})">'
-        + label_sans(x1 + 42, y2_bot - 58, "c·Δt / 2", "middle", 12.5, quanta_orange, "bold", "q-accent-text")
+        f'<g transform="rotate(-36.9 {x1 + 38:.1f} {y2_bot - 62:.1f})">'
+        + label_sans(x1 + 38, y2_bot - 62, "c·Δt / 2", "middle", 12.5, quanta_orange, "bold", "q-accent-text")
         + "</g>",
         badge(x1, y2_bot, "1"),
         badge(x2, y2_top, "2"),
@@ -1006,8 +1006,7 @@ def f_light_clock():
         label_sans(bar_x + rest_w, bar_y + bar_h + 18, "511", "middle", 11, muted),
         label_sans(bar_x + bar_w, bar_y + bar_h + 18, "852 keV", "end", 11, muted),
     ]
-    svg_text = course_figure_svg("fj01", 596, "Zegar świetlny dla v = 0,8c i bilans energii elektronu", body)
-    return svg_text.replace("<svg ", '<svg data-dual-style="quanta" ', 1)
+    return course_figure_svg("fj01", 596, "Zegar świetlny dla v = 0,8c i bilans energii elektronu", body)
 
 
 def f_reversibility():

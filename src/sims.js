@@ -41,18 +41,23 @@ function simPalette() {
 }
 
 function fitCanvas(canvas, cssHeight) {
+  if (cssHeight) {
+    const target = `${cssHeight}px`;
+    if (canvas.style.height !== target) canvas.style.height = target;
+  }
   const rect = canvas.getBoundingClientRect();
   if (!rect.width) return null;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const targetH = cssHeight || rect.height || 220;
+  const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 3);
   const w = Math.round(rect.width * dpr);
-  const h = Math.round((cssHeight || rect.height || 220) * dpr);
+  const h = Math.round(targetH * dpr);
   if (canvas.width !== w || canvas.height !== h) {
     canvas.width = w;
     canvas.height = h;
   }
   const ctx = canvas.getContext("2d");
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  return { ctx, w: rect.width, h: cssHeight || rect.height || 220 };
+  ctx.setTransform(w / rect.width, 0, 0, h / targetH, 0, 0);
+  return { ctx, w: rect.width, h: targetH };
 }
 
 function drawArrow(ctx, x1, y1, x2, y2, color, lw = 2.2, dash = null) {
@@ -1685,20 +1690,26 @@ function mountLightClockSim(root) {
     ctx.fillStyle = accent;
     ctx.fill();
 
-    ctx.font = "600 12px Segoe UI, system-ui, sans-serif";
+    ctx.font = "600 13px Segoe UI, system-ui, sans-serif";
     ctx.fillStyle = isDark ? "#E6EDF3" : p.ink;
     ctx.textAlign = "left";
-    ctx.fillText(label, cx + r + 10, cy + 4);
+    ctx.fillText(label, cx + r + 11, cy + 4.5);
     ctx.restore();
   }
 
   function drawClockBody(ctx, cx, yTop, yBot, halfW, ghost, p, isDark) {
     ctx.save();
-    if (ghost) ctx.globalAlpha = 0.45;
-    ctx.fillStyle = isDark ? "rgba(255,255,255,0.04)" : "rgba(27,77,110,0.045)";
+    if (ghost) ctx.globalAlpha = 0.48;
+    if (!ghost && !isDark) {
+      ctx.fillStyle = "#E9E4DA";
+      ctx.beginPath();
+      ctx.ellipse(cx, yBot + 12, halfW + 4, 3.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = isDark ? "rgba(255,255,255,0.04)" : "rgba(27,77,110,0.055)";
     ctx.fillRect(cx - halfW + 4, yTop, halfW * 2 - 8, yBot - yTop);
-    ctx.strokeStyle = isDark ? "rgba(255,255,255,0.18)" : "rgba(23,22,20,0.18)";
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = isDark ? "rgba(255,255,255,0.22)" : "rgba(23,22,20,0.24)";
+    ctx.lineWidth = 1.1;
     if (ghost) ctx.setLineDash([4, 3]);
     ctx.beginPath();
     ctx.moveTo(cx - halfW + 4, yTop);
@@ -1708,26 +1719,23 @@ function mountLightClockSim(root) {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    ctx.fillStyle = ghost ? (isDark ? "#6E7681" : p.subtle) : (isDark ? "#D0D7DE" : p.cke);
+    ctx.fillStyle = ghost ? (isDark ? "#6E7681" : p.subtle) : (isDark ? "#D0D7DE" : "#1D3B58");
     ctx.fillRect(cx - halfW, yTop - 5, halfW * 2, 5);
     ctx.fillRect(cx - halfW, yBot, halfW * 2, 5);
     ctx.restore();
   }
 
-  function drawPhoton(ctx, x, y, color) {
+  function drawPhoton(ctx, x, y, color, isDark) {
     ctx.save();
-    const grad = ctx.createRadialGradient(x, y, 1, x, y, 12);
-    grad.addColorStop(0, color);
-    grad.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = grad;
     ctx.beginPath();
-    ctx.arc(x, y, 12, 0, Math.PI * 2);
+    ctx.arc(x, y, 8, 0, Math.PI * 2);
+    ctx.fillStyle = isDark ? "rgba(240,113,82,0.28)" : "rgba(184,59,36,0.18)";
     ctx.fill();
     ctx.beginPath();
     ctx.arc(x, y, 4.2, 0, Math.PI * 2);
     ctx.fillStyle = "#FFFFFF";
     ctx.fill();
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2.2;
     ctx.strokeStyle = color;
     ctx.stroke();
     ctx.restore();
@@ -1829,24 +1837,26 @@ function mountLightClockSim(root) {
 
     // Static or animated trail inside left clock
     ctx.strokeStyle = heatCol;
-    ctx.lineWidth = 2.2;
+    ctx.lineWidth = 2.8;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
     ctx.beginPath();
     if (leftProgress <= 0.5) {
       ctx.moveTo(cxL - 4, yLBot);
       ctx.lineTo(cxL - 4, yPhotonL);
       ctx.stroke();
-      if (viewMode === "anim") drawPhoton(ctx, cxL - 4, yPhotonL, heatCol);
+      if (viewMode === "anim") drawPhoton(ctx, cxL - 4, yPhotonL, heatCol, isDark);
     } else {
       ctx.moveTo(cxL - 4, yLBot);
       ctx.lineTo(cxL - 4, yLTop);
       ctx.moveTo(cxL + 4, yLTop);
       ctx.lineTo(cxL + 4, yPhotonL);
       ctx.stroke();
-      if (viewMode === "anim") drawPhoton(ctx, cxL + 4, yPhotonL, heatCol);
+      if (viewMode === "anim") drawPhoton(ctx, cxL + 4, yPhotonL, heatCol, isDark);
     }
 
-    const dialLX = mobile ? w * 0.62 : cxL - 28;
-    drawWatchDial(ctx, dialLX, leftZone.dialY, mobile ? 19 : 22, tauDone, blueCol, `${fmtPl(tauDone, 1)} μs`, p, isDark);
+    const dialLX = mobile ? w * 0.62 : cxL - 32;
+    drawWatchDial(ctx, dialLX, leftZone.dialY, mobile ? 20 : 25, tauDone, blueCol, `${fmtPl(tauDone, 1)} μs`, p, isDark);
 
     // Right moving clock
     const drift = useH * beta * gamma;
@@ -1923,7 +1933,9 @@ function mountLightClockSim(root) {
 
       // Trail of light path up to current instant
       ctx.strokeStyle = heatCol;
-      ctx.lineWidth = 2.6;
+      ctx.lineWidth = 2.8;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
       ctx.beginPath();
       ctx.moveTo(x1, yRBot);
       if (phase <= 0.5) {
@@ -1948,15 +1960,15 @@ function mountLightClockSim(root) {
       ctx.stroke();
       ctx.restore();
 
-      drawPhoton(ctx, xNow, yPhotonR, heatCol);
+      drawPhoton(ctx, xNow, yPhotonR, heatCol, isDark);
 
       if (drift > 14) {
-        drawArrow(ctx, x1, yRBot + 18, xNow, yRBot + 18, blueCol, 1.4);
+        drawArrow(ctx, x1, yRBot + 18, xNow, yRBot + 18, blueCol, 1.5);
       }
     }
 
-    const dialRX = centerR - 32;
-    drawWatchDial(ctx, dialRX, rightZone.dialY, mobile ? 19 : 22, tObs, heatCol, `${fmtPl(tObs, 1)} μs`, p, isDark);
+    const dialRX = centerR - 36;
+    drawWatchDial(ctx, dialRX, rightZone.dialY, mobile ? 20 : 25, tObs, heatCol, `${fmtPl(tObs, 1)} μs`, p, isDark);
   }
 
   function step(ts) {
