@@ -436,6 +436,7 @@ function updateProgress(){
   $("progress").textContent=`${n} / ${keys.length} oddanych`;
   const fill=$("progress-fill");
   if(fill)fill.style.width=`${keys.length?(n/keys.length)*100:0}%`;
+  if(typeof refreshTrainerBadge==="function")refreshTrainerBadge();
 }
 
 const blocksHtml = (list,cls) => (list||[]).map(b=>b.t==="table"?`<div class="intro-table"><table>${b.rows.map((r,i)=>`<tr>${r.map(c=>i?`<td>${rich(c)}</td>`:`<th>${rich(c)}</th>`).join("")}</tr>`).join("")}</table></div>`:`<p class="${cls}">${rich(b.x)}</p>`).join("");

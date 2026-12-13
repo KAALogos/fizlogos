@@ -16,7 +16,7 @@ def build(output):
     }
     replacements = {
         "__STYLE__": "\n".join((SOURCE / name).read_text("utf8") for name in (
-            "style.css", "modules/mg-sims.css",
+            "style.css", "modules/mg-sims.css", "modules/trainer.css",
         )),
         "__TASKS__": "\n".join((SOURCE / name).read_text("utf8") for name in (
             "tasks.js", "tasks_mech.js", "tasks_bryla.js", "tasks_graw.js",
@@ -28,7 +28,9 @@ def build(output):
         "__SIMS__": "\n".join((SOURCE / name).read_text("utf8") for name in (
             "modules/mg-physics.js", "modules/mg-sims.js", "modules/course-sims.js", "sims.js",
         )),
-        "__APP__": (SOURCE / "app.js").read_text("utf8"),
+        "__APP__": "\n".join((SOURCE / name).read_text("utf8") for name in (
+            "app.js", "modules/trainer.js",
+        )),
         "__IMAGES__": json.dumps(assets),
     }
     html = (SOURCE / "layout.html").read_text("utf8")
