@@ -1332,8 +1332,89 @@ def f_nuclear_energy():
             out.append(f'<circle class="{cls}" cx="{cx + dx:.1f}" cy="{cy + dy:.1f}" r="3.6" fill="{f}" stroke="{c}" stroke-width="1.0"/>')
         return out
 
+    # Definicje tonalnych gradientów (Quanta editorial; w trybie Feynmana ukrywane klasą q-soft-glow)
+    defs = (
+        '<defs>'
+        '<radialGradient id="q-sun-halo" cx="50%" cy="50%" r="50%">'
+        '<stop offset="0%" stop-color="#FFF5CF" stop-opacity="0.95"/>'
+        '<stop offset="55%" stop-color="#F2BF4A" stop-opacity="0.34"/>'
+        '<stop offset="100%" stop-color="#F2BF4A" stop-opacity="0"/>'
+        '</radialGradient>'
+        '<radialGradient id="q-sun-body" cx="36%" cy="34%" r="68%">'
+        '<stop offset="0%" stop-color="#FFFCE6"/>'
+        '<stop offset="45%" stop-color="#F5C347"/>'
+        '<stop offset="85%" stop-color="#D47B17"/>'
+        '<stop offset="100%" stop-color="#AD5B10"/>'
+        '</radialGradient>'
+        '<radialGradient id="q-giant-halo" cx="50%" cy="50%" r="50%">'
+        '<stop offset="0%" stop-color="#FBDCC8" stop-opacity="0.8"/>'
+        '<stop offset="60%" stop-color="#DC6839" stop-opacity="0.28"/>'
+        '<stop offset="100%" stop-color="#DC6839" stop-opacity="0"/>'
+        '</radialGradient>'
+        '<radialGradient id="q-giant-body" cx="36%" cy="32%" r="70%">'
+        '<stop offset="0%" stop-color="#FCE4D2"/>'
+        '<stop offset="40%" stop-color="#E77643"/>'
+        '<stop offset="82%" stop-color="#BC441C"/>'
+        '<stop offset="100%" stop-color="#872910"/>'
+        '</radialGradient>'
+        '<radialGradient id="q-nebula-a" cx="50%" cy="50%" r="50%">'
+        '<stop offset="0%" stop-color="#DCEBF7" stop-opacity="0"/>'
+        '<stop offset="38%" stop-color="#89B4DC" stop-opacity="0.20"/>'
+        '<stop offset="72%" stop-color="#487AA9" stop-opacity="0.52"/>'
+        '<stop offset="88%" stop-color="#244F7A" stop-opacity="0.32"/>'
+        '<stop offset="100%" stop-color="#244F7A" stop-opacity="0"/>'
+        '</radialGradient>'
+        '<radialGradient id="q-nebula-b" cx="50%" cy="50%" r="50%">'
+        '<stop offset="45%" stop-color="#F4C7A9" stop-opacity="0"/>'
+        '<stop offset="76%" stop-color="#D9784F" stop-opacity="0.34"/>'
+        '<stop offset="92%" stop-color="#C45123" stop-opacity="0.14"/>'
+        '<stop offset="100%" stop-color="#C45123" stop-opacity="0"/>'
+        '</radialGradient>'
+        '<radialGradient id="q-blue-halo" cx="50%" cy="50%" r="50%">'
+        '<stop offset="0%" stop-color="#E5F1FB" stop-opacity="0.9"/>'
+        '<stop offset="58%" stop-color="#5B8EC0" stop-opacity="0.30"/>'
+        '<stop offset="100%" stop-color="#5B8EC0" stop-opacity="0"/>'
+        '</radialGradient>'
+        '<radialGradient id="q-blue-body" cx="36%" cy="34%" r="68%">'
+        '<stop offset="0%" stop-color="#F3F8FD"/>'
+        '<stop offset="42%" stop-color="#6B9DCE"/>'
+        '<stop offset="85%" stop-color="#2A5888"/>'
+        '<stop offset="100%" stop-color="#193A5B"/>'
+        '</radialGradient>'
+        '<radialGradient id="q-sn-core" cx="50%" cy="50%" r="50%">'
+        '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>'
+        '<stop offset="28%" stop-color="#FFE8B0" stop-opacity="0.88"/>'
+        '<stop offset="62%" stop-color="#E06834" stop-opacity="0.42"/>'
+        '<stop offset="100%" stop-color="#C45123" stop-opacity="0"/>'
+        '</radialGradient>'
+        '<linearGradient id="q-jet-top" x1="0" y1="1" x2="0" y2="0">'
+        '<stop offset="0%" stop-color="#3E73A8" stop-opacity="0.58"/>'
+        '<stop offset="65%" stop-color="#7EAEDB" stop-opacity="0.18"/>'
+        '<stop offset="100%" stop-color="#7EAEDB" stop-opacity="0"/>'
+        '</linearGradient>'
+        '<linearGradient id="q-jet-bot" x1="0" y1="0" x2="0" y2="1">'
+        '<stop offset="0%" stop-color="#3E73A8" stop-opacity="0.58"/>'
+        '<stop offset="65%" stop-color="#7EAEDB" stop-opacity="0.18"/>'
+        '<stop offset="100%" stop-color="#7EAEDB" stop-opacity="0"/>'
+        '</linearGradient>'
+        '<radialGradient id="q-bh-halo" cx="50%" cy="50%" r="50%">'
+        '<stop offset="35%" stop-color="#FFE196" stop-opacity="0.65"/>'
+        '<stop offset="68%" stop-color="#D97224" stop-opacity="0.28"/>'
+        '<stop offset="100%" stop-color="#D97224" stop-opacity="0"/>'
+        '</radialGradient>'
+        '<linearGradient id="q-bh-disk" x1="0%" y1="50%" x2="100%" y2="50%">'
+        '<stop offset="0%" stop-color="#A63F18" stop-opacity="0.85"/>'
+        '<stop offset="25%" stop-color="#E38A35" stop-opacity="0.95"/>'
+        '<stop offset="50%" stop-color="#FFF3C6" stop-opacity="1"/>'
+        '<stop offset="75%" stop-color="#E38A35" stop-opacity="0.95"/>'
+        '<stop offset="100%" stop-color="#A63F18" stop-opacity="0.85"/>'
+        '</linearGradient>'
+        '</defs>'
+    )
+
     # Strefa (a): Rozszczepienie U-235
     body = [
+        defs,
         label_sans(20, 30, "(a) Rozszczepienie ciężkiego jądra", "start", 13.5, quanta_blue, "bold", "q-construct-text"),
         f'<circle class="q-construct q-solid" cx="56" cy="108" r="4.5" fill="{quanta_blue}"/>',
         label_sans(56, 94, "n", "middle", 12, quanta_blue, "bold", "q-construct-text"),
@@ -1390,32 +1471,43 @@ def f_nuclear_energy():
         line(20, 388, 590, 388, GRID, 1),
     ]
 
-    # Strefa (c): Dwie ścieżki ewolucji gwiazd (czysta płaska grafika Quanta)
-    sun_rays = "".join(
-        f'<line class="q-star-ring" x1="{104 + 21 * math.cos(a):.1f}" y1="{482 + 21 * math.sin(a):.1f}" '
-        f'x2="{104 + 26 * math.cos(a):.1f}" y2="{482 + 26 * math.sin(a):.1f}" stroke="{quanta_gold}" stroke-width="1.4" stroke-linecap="round"/>'
-        for a in [k * 2 * math.pi / 12 for k in range(12)]
-    )
-    burst = "".join(
-        f'<line class="q-accent" x1="{262 + 10 * math.cos(a):.1f}" y1="{626 + 10 * math.sin(a):.1f}" '
-        f'x2="{262 + (26 if k % 2 == 0 else 18) * math.cos(a):.1f}" y2="{626 + (26 if k % 2 == 0 else 18) * math.sin(a):.1f}" '
-        f'stroke="{quanta_orange}" stroke-width="1.7" stroke-linecap="round"/>'
-        for k, a in enumerate(i * 2 * math.pi / 14 for i in range(14))
+    # Strefa (c): Dwie ścieżki ewolucji gwiazd (tonalna grafika Quanta + czysta forma pod tryb Feynmana)
+    sn_rays = "".join(
+        f'<line class="q-accent" x1="{262 + 7.5 * math.cos(a):.1f}" y1="{628 + 7.5 * math.sin(a):.1f}" '
+        f'x2="{262 + r * math.cos(a):.1f}" y2="{628 + r * math.sin(a):.1f}" '
+        f'stroke="{quanta_orange}" stroke-width="{w}" stroke-linecap="round" opacity="{op}"/>'
+        for a, r, w, op in [
+            (0.18, 25, 1.3, 0.78), (0.76, 19, 1.0, 0.55), (1.32, 27, 1.4, 0.82),
+            (1.94, 20, 1.0, 0.55), (2.52, 26, 1.3, 0.78), (3.12, 18, 1.0, 0.50),
+            (3.72, 27, 1.4, 0.82), (4.35, 20, 1.0, 0.55), (4.94, 25, 1.3, 0.76),
+            (5.58, 21, 1.0, 0.58),
+        ]
     )
     body += [
-        label_sans(20, 414, "(c) Dwie ścieżki ewolucji gwiazd", "start", 13.5, quanta_blue, "bold", "q-construct-text"),
-        label_sans(20, 438, "1. MASA PODOBNA DO SŁOŃCA", "start", 11, quanta_blue, "bold", "q-construct-text"),
-        sun_rays,
-        f'<circle class="q-star-fill" cx="104" cy="482" r="15" fill="{quanta_gold}" stroke="{INK}" stroke-width="1"/>',
-        f'<line class="q-construct" x1="146" y1="482" x2="216" y2="482" stroke="{quanta_blue}" stroke-width="1.7" marker-end="url(#ar)"/>',
-        f'<circle class="q-fill" cx="272" cy="482" r="33" fill="{quanta_warm}" stroke="none"/>',
-        f'<circle class="q-star-fill" cx="272" cy="482" r="26" fill="{quanta_orange}" opacity="0.88" stroke="{INK}" stroke-width="1"/>',
-        f'<line class="q-construct" x1="322" y1="482" x2="404" y2="482" stroke="{quanta_blue}" stroke-width="1.7" marker-end="url(#ar)"/>',
-        label_sans(363, 466, "odrzucenie warstw", "middle", 11, muted),
-        f'<circle class="q-star-ring" cx="456" cy="482" r="28" fill="none" stroke="{quanta_blue}" stroke-width="1.2" stroke-dasharray="5 3" opacity="0.75"/>',
-        f'<circle class="q-fill" cx="456" cy="482" r="19" fill="{quanta_fill}" stroke="none"/>',
-        f'<circle class="q-star-ring" cx="456" cy="482" r="19" fill="none" stroke="{quanta_blue}" stroke-width="1.2"/>',
-        f'<circle cx="456" cy="482" r="4.8" fill="{PAPER}" stroke="{INK}" stroke-width="1.4"/>',
+        label_sans(20, 412, "(c) Dwie ścieżki ewolucji gwiazd", "start", 13.5, quanta_blue, "bold", "q-construct-text"),
+        label_sans(20, 436, "1. MASA PODOBNA DO SŁOŃCA", "start", 11, quanta_blue, "bold", "q-construct-text"),
+
+        # 1a. Gwiazda jak Słońce (miękkie halo + gradientowa kula bez czarnej obwódki)
+        '<circle class="q-soft-glow" cx="104" cy="482" r="28" fill="url(#q-sun-halo)"/>',
+        f'<circle class="q-star-fill" cx="104" cy="482" r="15.5" fill="url(#q-sun-body)" stroke="none"/>',
+
+        f'<line class="q-construct" x1="146" y1="482" x2="212" y2="482" stroke="{quanta_blue}" stroke-width="1.35" marker-end="url(#ar)"/>',
+
+        # 1b. Czerwony olbrzym (rozległa ciepła atmosfera + gradient)
+        '<circle class="q-soft-glow" cx="272" cy="482" r="38" fill="url(#q-giant-halo)"/>',
+        '<circle class="q-star-fill" cx="272" cy="482" r="24.5" fill="url(#q-giant-body)" stroke="none"/>',
+
+        f'<line class="q-construct" x1="322" y1="482" x2="400" y2="482" stroke="{quanta_blue}" stroke-width="1.35" marker-end="url(#ar)"/>',
+        label_sans(361, 466, "odrzucenie warstw", "middle", 10.8, muted),
+
+        # 1c. Mgławica planetarna (warstwowa półprzezroczysta otoczka + subtelny kontur w trybie Feynmana + biały karzeł)
+        '<circle class="q-soft-glow" cx="456" cy="482" r="35" fill="url(#q-nebula-b)"/>',
+        '<circle class="q-soft-glow" cx="456" cy="482" r="28" fill="url(#q-nebula-a)"/>',
+        f'<ellipse class="q-star-ring" cx="456" cy="482" rx="22" ry="17" transform="rotate(-18 456 482)" fill="none" stroke="{quanta_blue}" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.45"/>',
+        f'<ellipse class="q-star-ring" cx="456" cy="482" rx="16" ry="21" transform="rotate(24 456 482)" fill="none" stroke="{quanta_orange}" stroke-width="0.8" opacity="0.28"/>',
+        '<circle class="q-soft-glow" cx="456" cy="482" r="9.5" fill="#FFFFFF" opacity="0.65"/>',
+        f'<circle class="q-star-fill" cx="456" cy="482" r="4.4" fill="#FFFFFF" stroke="{quanta_blue}" stroke-width="0.9"/>',
+
         label_sans(104, 534, "Gwiazda jak Słońce", "middle", 11.8, INK),
         label_sans(272, 534, "Czerwony olbrzym", "middle", 11.8, INK),
         label_sans(456, 534, "Mgławica planetarna", "middle", 11.8, INK),
@@ -1423,36 +1515,51 @@ def f_nuclear_energy():
 
         line(20, 566, 590, 566, "#E6E1D6", 1),
         label_sans(20, 588, "2. MASYWNA GWIAZDA", "start", 11, quanta_orange, "bold", "q-accent-text"),
-        f'<circle class="q-fill" cx="104" cy="626" r="25" fill="{quanta_fill}" stroke="none"/>',
-        f'<circle class="q-star-fill" cx="104" cy="626" r="18" fill="{quanta_blue}" stroke="{INK}" stroke-width="1"/>',
-        f'<line class="q-accent" x1="146" y1="626" x2="216" y2="626" stroke="{quanta_orange}" stroke-width="1.7" marker-end="url(#ar)"/>',
-        f'<circle class="q-star-ring" cx="262" cy="626" r="27" fill="none" stroke="{quanta_orange}" stroke-width="1.1" stroke-dasharray="4 3" opacity="0.65"/>',
-        burst,
-        f'<circle cx="262" cy="626" r="6.5" fill="{PAPER}" stroke="{quanta_orange}" stroke-width="1.8" class="q-accent"/>',
-        f'<path class="q-accent" d="M306 618 Q344 590 384 590" fill="none" stroke="{quanta_orange}" stroke-width="1.7" marker-end="url(#ar)"/>',
-        f'<path class="q-accent" d="M306 634 Q344 662 384 662" fill="none" stroke="{quanta_orange}" stroke-width="1.7" marker-end="url(#ar)"/>',
 
-        # Gwiazda neutronowa (dipol + oś)
+        # 2a. Masywny błękitny nadolbrzym
+        '<circle class="q-soft-glow" cx="104" cy="628" r="31" fill="url(#q-blue-halo)"/>',
+        '<circle class="q-star-fill" cx="104" cy="628" r="18.5" fill="url(#q-blue-body)" stroke="none"/>',
+
+        f'<line class="q-accent" x1="146" y1="628" x2="212" y2="628" stroke="{quanta_orange}" stroke-width="1.35" marker-end="url(#ar)"/>',
+
+        # 2b. Zapadnięcie jądra / supernowa (poświata + falista fala uderzeniowa + asymetryczne promienie)
+        '<circle class="q-soft-glow" cx="262" cy="628" r="32" fill="url(#q-sn-core)"/>',
+        f'<path class="q-accent" d="M236 628 C236 610, 248 601, 262 601 C277 601, 289 612, 288 628 C287 643, 276 655, 262 654 C246 653, 236 643, 236 628 Z" fill="none" stroke="{quanta_orange}" stroke-width="1.05" stroke-dasharray="5 3" opacity="0.58"/>',
+        f'<path class="q-accent" d="M245 628 C245 617, 253 610, 262 610 C272 610, 279 618, 279 628 C279 637, 272 645, 262 645 C252 645, 245 637, 245 628 Z" fill="none" stroke="{quanta_orange}" stroke-width="0.9" opacity="0.42"/>',
+        sn_rays,
+        f'<circle class="q-star-fill" cx="262" cy="628" r="5.2" fill="#FFFDF6" stroke="{quanta_orange}" stroke-width="1.3"/>',
+
+        f'<path class="q-accent" d="M304 619 Q342 590 382 590" fill="none" stroke="{quanta_orange}" stroke-width="1.35" marker-end="url(#ar)"/>',
+        f'<path class="q-accent" d="M304 637 Q342 666 382 666" fill="none" stroke="{quanta_orange}" stroke-width="1.35" marker-end="url(#ar)"/>',
+
+        # 2c1. Gwiazda neutronowa (pulsar: zwężające się stożki wiązek + gładkie linie pola dipolowego)
         f'<g transform="rotate(24 418 590)">'
-        f'<ellipse class="q-star-ring" cx="408" cy="590" rx="10" ry="16" fill="none" stroke="{quanta_blue}" stroke-width="1.1" opacity="0.7"/>'
-        f'<ellipse class="q-star-ring" cx="428" cy="590" rx="10" ry="16" fill="none" stroke="{quanta_blue}" stroke-width="1.1" opacity="0.7"/>'
-        f'<line class="q-star-ring" x1="418" y1="564" x2="418" y2="616" stroke="{quanta_blue}" stroke-width="1.6"/>'
-        f'<circle class="q-solid" cx="418" cy="590" r="4.5" fill="{quanta_blue}" stroke="{INK}" stroke-width="1"/>'
+        f'<polygon class="q-soft-glow" points="418,590 409,557 427,557" fill="url(#q-jet-top)"/>'
+        f'<polygon class="q-soft-glow" points="418,590 409,623 427,623" fill="url(#q-jet-bot)"/>'
+        f'<path class="q-star-ring" d="M418 585 C393 566, 393 614, 418 595" fill="none" stroke="{quanta_blue}" stroke-width="1.05" opacity="0.72"/>'
+        f'<path class="q-star-ring" d="M418 585 C443 566, 443 614, 418 595" fill="none" stroke="{quanta_blue}" stroke-width="1.05" opacity="0.72"/>'
+        f'<path class="q-star-ring" d="M418 586 C401 575, 401 605, 418 594" fill="none" stroke="{quanta_blue}" stroke-width="0.8" opacity="0.45"/>'
+        f'<path class="q-star-ring" d="M418 586 C435 575, 435 605, 418 594" fill="none" stroke="{quanta_blue}" stroke-width="0.8" opacity="0.45"/>'
+        f'<line class="q-star-ring" x1="418" y1="560" x2="418" y2="620" stroke="{quanta_blue}" stroke-width="1.25" opacity="0.85"/>'
+        f'<circle class="q-star-fill" cx="418" cy="590" r="4.6" fill="url(#q-blue-body)" stroke="none"/>'
         f'</g>',
 
-        # Czarna dziura (horyzont + soczewkowany dysk akrecyjny)
-        f'<circle class="q-star-ring" cx="418" cy="662" r="17" fill="none" stroke="{quanta_gold}" stroke-width="2.4" opacity="0.85"/>',
-        f'<ellipse class="q-star-ring" cx="418" cy="662" rx="30" ry="7.5" transform="rotate(-14 418 662)" fill="none" stroke="{quanta_gold}" stroke-width="2.8" opacity="0.9"/>',
-        f'<circle cx="418" cy="662" r="12.5" fill="{INK}"/>',
-        f'<path class="q-star-ring" d="M389 669 A30 7.5 -14 0 0 447 655" fill="none" stroke="{quanta_gold}" stroke-width="3.2"/>',
+        # 2c2. Czarna dziura (poświata + tylny łuk soczewkowany + horyzont zdarzeń + przedni dysk akrecyjny)
+        '<circle class="q-soft-glow" cx="418" cy="666" r="24" fill="url(#q-bh-halo)"/>',
+        f'<path class="q-star-ring" d="M402 664 A16 14 0 0 1 434 664" fill="none" stroke="{quanta_gold}" stroke-width="2.2" opacity="0.78"/>',
+        f'<ellipse class="q-star-ring" cx="418" cy="666" rx="31" ry="7.2" transform="rotate(-14 418 666)" fill="none" stroke="url(#q-bh-disk)" stroke-width="3.0" opacity="0.88"/>',
+        f'<circle cx="418" cy="666" r="11.2" fill="{INK}"/>',
+        f'<circle class="q-soft-glow" cx="418" cy="666" r="11.8" fill="none" stroke="#FFE7AE" stroke-width="0.9" opacity="0.78"/>',
+        f'<path class="q-star-ring" d="M388 673.5 A31 7.2 -14 0 0 448 658.5" fill="none" stroke="url(#q-bh-disk)" stroke-width="3.4"/>',
+        f'<path class="q-soft-glow" d="M393 672.2 A26 5.6 -14 0 0 443 659.8" fill="none" stroke="#FFF4CE" stroke-width="0.95" opacity="0.82"/>',
 
         label_sans(104, 678, "Masywna gwiazda", "middle", 11.8, INK),
         label_sans(262, 676, "Zapadnięcie jądra", "middle", 11.8, INK, "bold"),
         label_sans(262, 692, "(możliwa supernowa)", "middle", 11, quanta_orange, "", "q-accent-text"),
         label_sans(462, 594, "Gwiazda neutronowa", "start", 12, INK, "bold"),
-        label_sans(462, 666, "Czarna dziura", "start", 12, INK, "bold"),
+        label_sans(462, 670, "Czarna dziura", "start", 12, INK, "bold"),
     ]
-    svg_text = course_figure_svg("fj04", 706, "Rozszczepienie, synteza i dwie ścieżki ewolucji gwiazd", body)
+    svg_text = course_figure_svg("fj04", 710, "Rozszczepienie, synteza i dwie ścieżki ewolucji gwiazd", body)
     return svg_text.replace("<svg ", '<svg data-dual-style="quanta" ', 1)
 
 

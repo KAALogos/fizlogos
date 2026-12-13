@@ -2364,6 +2364,7 @@ details[open] > summary.f-row .f-name::before { content: "▾ "; }
 .intro-figure[data-fig-style="feynman"] .q-bar-kin { fill: url(#fj01-hatch) !important; stroke: #171614 !important; }
 .intro-figure[data-fig-style="feynman"] .q-star-fill { fill: #FCFBF8 !important; stroke: #171614 !important; stroke-width: 1.5 !important; }
 .intro-figure[data-fig-style="feynman"] .q-star-ring { stroke: #171614 !important; }
+.intro-figure[data-fig-style="feynman"] .q-soft-glow { opacity: 0 !important; }
 
 .sim-ciechanowski .sim-pane {
   border: 0;
