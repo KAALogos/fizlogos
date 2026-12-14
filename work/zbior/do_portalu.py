@@ -17,6 +17,7 @@ assets = ROOT / "src/assets"
 UWAGI = {}  # id -> widoczna „Uwaga fizLOGOS” przy błędzie w kluczu CKE (z konfiguracji)
 RYSUNKI_PAKIETU = {}  # katalog ekstrakcji -> {nazwa pliku: rekord rysunku}
 POMIN = set()  # wycinki zbędne: tabela lub wzór przepisane w tekście (z konfiguracji)
+WARIANTY_OBRAZKOWE = {}  # id -> pytanie do wariantów obrazkowych (z konfiguracji)
 NAGLOWKI_TABEL = {}  # id -> nagłówki kolumn tabeli wariantów (z konfiguracji)
 
 
@@ -126,7 +127,11 @@ def task(r, ext, katalog):
                      explanations=[""] * len(r["poprawna"]))
             return t
         if len(rows) == len(r["poprawna"]) and all(any(l == c for l, _ in row) for row, c in zip(rows, r["poprawna"])):
-            t.update(options=[", ".join(f"{l} – {x}" if x else l for l, x in row) for row in rows],
+            if len(rows) == 1 and len(t["promptFigs"]) == len(rows[0]) and (r["id"] in WARIANTY_OBRAZKOWE or any(".png" in x.lower() for _, x in rows[0])):
+                t.update(options=[WARIANTY_OBRAZKOWE.get(r["id"], "Wybierz właściwy rysunek")], choiceFigs=True,
+                         rowChoices=[[l for l, _ in rows[0]]], correct=r["poprawna"], explanations=[""])
+                return t
+            t.update(options=[", ".join(f"{l} – {x.rstrip(',')}" if x.rstrip(",") else l for l, x in row) for row in rows],
                      rowChoices=[[l for l, _ in row] for row in rows], correct=r["poprawna"], explanations=[""] * len(rows))
             return t
         sys.exit(f"{r['id']}: warianty nie pasują do odpowiedzi {r['poprawna']}")
@@ -172,6 +177,7 @@ def main(konfig_path):
     K = json.loads(Path(konfig_path).read_text("utf8"))
     NAGLOWKI_TABEL.update(K.get("naglowki_tabel", {}))
     POMIN.update(K.get("pomin_rysunki", []))
+    WARIANTY_OBRAZKOWE.update(K.get("warianty_obrazkowe", {}))
     UWAGI.update(K.get("uwagi_fizlogos", {}))
     KRYTERIA = K.get("kryteria_fizlogos", {})  # id -> kryteria bez komentarzy roboczych
     rekordy = []  # (rekord GPT, rekord ekstrakcji, katalog ekstrakcji)

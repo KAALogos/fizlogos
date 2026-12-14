@@ -207,7 +207,7 @@ var refreshTrainerBadge = (() => {
     const leadHtml = task.zbior ? blocksHtml(task.lead, "intro") : (pack.intro ? `<p class="intro">${rich(pack.intro)}</p>` : "");
     const leadFigs = task.zbior ? figList(task.leadFigs) : (pack.img ? diagram(pack.img, pack.alt) : "");
     const promptHtml = task.promptBlocks ? blocksHtml(task.promptBlocks, "prompt") : `<p class="prompt">${rich(task.prompt)}</p>`;
-    const promptFigs = task.zbior ? figList(task.promptFigs) : "";
+    const promptFigs = task.zbior && !isChoiceFigTask(task) ? figList(task.promptFigs) : "";
     const extraFig = task.extra ? diagram(task.extra, task.extraAlt || "Rysunek do podzadania.", "task-extra") : "";
     let inputsHtml = "";
     if (task.correct) {
@@ -628,6 +628,7 @@ var refreshTrainerBadge = (() => {
     if (tr.tab === "graph" && typeof mountGraphLab === "function") {
       mountGraphLab(dlg.querySelector("#graph-lab-root"));
     }
+    if (typeof fitFigGrids === "function") fitFigGrids(dlg);
     refreshBadge();
   }
 
@@ -758,7 +759,7 @@ var refreshTrainerBadge = (() => {
         const key = zoomBtn.dataset.zoom;
         const z = $("zoom"), img = z.querySelector("img");
         img.src = ART[key];
-        img.alt = zoomBtn.querySelector("img")?.alt || "";
+        img.alt = zoomBtn.querySelector("img")?.alt || zoomBtn.dataset.alt || "";
         z.showModal();
         return;
       }

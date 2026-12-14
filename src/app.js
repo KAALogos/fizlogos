@@ -440,16 +440,71 @@ function updateProgress(){
 }
 
 const blocksHtml = (list,cls) => (list||[]).map(b=>b.t==="table"?`<div class="intro-table"><table>${b.rows.map((r,i)=>`<tr>${r.map(c=>i||b.head===false?`<td>${rich(c)}</td>`:`<th>${rich(c)}</th>`).join("")}</tr>`).join("")}</table></div>`:`<p class="${cls}">${rich(b.x)}</p>`).join("");
-const figList = list => (list||[]).map(f=>diagram(f.key,f.alt)).join("");
+const figList = list => {
+  const arr=list||[];
+  if(!arr.length)return "";
+  if(arr.length===1)return diagram(arr[0].key,arr[0].alt);
+  return `<div class="fig-grid" data-count="${arr.length}">${arr.map(f=>diagram(f.key,f.alt)).join("")}</div>`;
+};
+function fitFigGrids(root){
+  if(!root)return;
+  root.querySelectorAll(".fig-grid .diagram img").forEach(img=>{
+    const mark=()=>{
+      const w=img.naturalWidth,h=img.naturalHeight;
+      if(!w||!h)return;
+      const ratio=w/h;
+      img.closest(".diagram")?.classList.toggle("is-wide",ratio>=2.1||(w>=640&&ratio>=1.05));
+    };
+    if(img.complete&&img.naturalWidth)mark();
+    else img.addEventListener("load",mark,{once:true});
+  });
+}
+function isChoiceFigTask(task){
+  if(!task?.correct||task.correct.length!==1||!Array.isArray(task.promptFigs)||task.promptFigs.length<2)return false;
+  const choices=task.rowChoices?.[0]||task.choices||[];
+  if(choices.length!==task.promptFigs.length)return false;
+  return Boolean(task.choiceFigs||/\.png\b/i.test(task.options?.[0]||""));
+}
+function parseLabeledOptions(line,choices){
+  if(!line||!Array.isArray(choices)||choices.length<2||/\.png\b/i.test(line))return null;
+  const escRe=s=>String(s).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  const pattern=choices.map((ch,idx)=>`${idx?"\\s*,\\s*":"^"}${escRe(ch)}\\s*[–—-]\\s*(.+?)`).join("")+"$";
+  const m=String(line).trim().match(new RegExp(pattern));
+  if(!m)return null;
+  return choices.map((ch,idx)=>({ch,text:m[idx+1].trim().replace(/,$/,"")}));
+}
 function diagram(key,alt,extra=""){
   return `<button class="diagram ${extra}" type="button" data-zoom="${key}" aria-label="Powiększ wykres">
     <img alt="${esc(plain(alt))}" src="${ART[key]}"><span class="zoom-icon" aria-hidden="true">+</span></button>`;
 }
 
 function choicesMarkup(task,answer,side){
-  return `<div class="choice-list">${task.options.map((line,i)=>{const choices=task.rowChoices?.[i]||task.choices||["P","F"];return `<fieldset class="choice-row"><legend>${rich(line)}</legend>
+  if(isChoiceFigTask(task)){
+    const choices=task.rowChoices?.[0]||task.choices;
+    const legend=task.options?.[0]&&!/\.png\b/i.test(task.options[0])?task.options[0]:"Wybierz właściwy rysunek";
+    return `<div class="choice-list"><fieldset class="choice-row choice-row-figs"><legend class="choice-fig-legend">${rich(legend)}</legend><div class="choice-fig-grid">${choices.map((ch,j)=>{
+      const fig=task.promptFigs[j];
+      const altTxt=`Wariant ${ch}: ${plain(fig.alt)}`;
+      return `<div class="choice-fig-card">
+        <label class="choice-fig-option"><input type="radio" name="${side}-0" value="${ch}" data-value="0" ${answer.values[0]===ch?"checked":""} aria-label="${ch}">
+          <span class="choice-fig-card-inner"><span class="choice-fig-badge">${ch}</span><span class="choice-fig-media"><img alt="${esc(altTxt)}" src="${ART[fig.key]}"></span></span>
+        </label>
+        <button type="button" class="choice-fig-zoom" data-zoom="${fig.key}" data-alt="${esc(altTxt)}" aria-label="Powiększ wariant ${ch}">+</button>
+      </div>`;
+    }).join("")}</div></fieldset></div>`;
+  }
+  return `<div class="choice-list">${task.options.map((line,i)=>{
+    const choices=task.rowChoices?.[i]||task.choices||["P","F"];
+    const parsed=parseLabeledOptions(line,choices);
+    if(parsed){
+      const maxLen=Math.max(...parsed.map(o=>plain(o.text).length));
+      const gridCls=choices.length===3&&maxLen<=28?"is-three-col":(choices.length===2||choices.length===4)&&maxLen<=44?"is-two-col":"is-one-col";
+      return `<fieldset class="choice-row choice-row-cards"><legend class="sr-only">${rich(line)}</legend><div class="choice-card-grid ${gridCls}">${parsed.map(o=>`<label class="choice-card"><input type="radio" name="${side}-${i}" value="${o.ch}" data-value="${i}" ${answer.values[i]===o.ch?"checked":""} aria-label="${o.ch}"><span class="choice-card-inner"><span class="choice-card-key">${o.ch}</span><span class="choice-card-text">${rich(o.text)}</span></span></label>`).join("")}</div></fieldset>`;
+    }
+    return `<fieldset class="choice-row"><legend>${rich(line)}</legend>
     <div class="choices">${choices.map(ch=>`<label><input type="radio" name="${side}-${i}" value="${ch}" data-value="${i}"
-      ${answer.values[i]===ch?"checked":""} aria-label="${ch==="P"?"Prawda":ch==="F"?"Fałsz":ch}"><span>${ch}</span></label>`).join("")}</div></fieldset>`;}).join("")}</div>`;
+      ${answer.values[i]===ch?"checked":""} aria-label="${ch==="P"?"Prawda":ch==="F"?"Fałsz":ch}"><span>${ch}</span></label>`).join("")}</div></fieldset>`;
+  }).join("")}</div>`;
 }
 
 function fieldsMarkup(task,answer){
@@ -560,7 +615,7 @@ function renderPanel(side){
       <div class="task-nav" aria-label="Podzadania ${official?"CKE":"fizLOGOS"}">${b.tasks.map((t,i)=>`<button type="button" data-task="${i}" aria-current="${i===selected(side)?"step":"false"}">${t.id}
        ${state.answers[idOf(side,i)]?.checked?markOf(taskStatus(idOf(side,i))??"manual","done"):""}</button>`).join("")}</div>
       <div class="task-head"><h4>${rich(task.title||`Zadanie ${task.id}`)}</h4>${task.noPoints?"":`<span class="points">0–${task.max} pkt</span>`}</div>
-      ${task.promptBlocks?blocksHtml(task.promptBlocks,"prompt"):`<p class="prompt">${rich(task.prompt)}</p>`}${task.zbior?figList(task.promptFigs):""}
+      ${task.promptBlocks?blocksHtml(task.promptBlocks,"prompt"):`<p class="prompt">${rich(task.prompt)}</p>`}${task.zbior&&!isChoiceFigTask(task)?figList(task.promptFigs):""}
       ${coach?`<aside class="plain-brief"><strong>Co masz zrobić?</strong><p>${rich(coach.plain)}</p></aside>
       <div class="why"><button type="button" class="quiet" data-action="theory" aria-expanded="${!!ans.theory}">Dlaczego to działa? <span aria-hidden="true">${ans.theory?"−":"+"}</span></button>
       ${ans.theory?`<p>${rich(coach.explain)}</p>`:""}</div>`:""}
@@ -622,6 +677,7 @@ function renderPanels(){
   $("panels").classList.toggle("single",sides.length===1);
   document.body.dataset.compare=sides.length===2?"split":"single";
   $("panels").innerHTML=sides.map(renderPanel).join("");
+  fitFigGrids($("panels"));
   $("panels").querySelectorAll(".sketch canvas").forEach(canvas=>{const side=canvas.closest("[data-side]").dataset.side;sketch(canvas,answerFor(side),taskFor(side).drawing==="grid");});
 }
 
@@ -690,7 +746,7 @@ $("panels").addEventListener("click",event=>{
   const coach=coachingFor(side);
   if(btn.dataset.zoom){
     const dialog=$("zoom"),img=dialog.querySelector("img");
-    img.src=ART[btn.dataset.zoom];img.alt=btn.querySelector("img").alt;dialog.showModal();return;
+    img.src=ART[btn.dataset.zoom];img.alt=btn.querySelector("img")?.alt||btn.dataset.alt||"";dialog.showModal();return;
   }
   if(btn.hasAttribute("data-task")||btn.dataset.action==="next"){
     const next=btn.hasAttribute("data-task")?Number(btn.dataset.task):selected(side)+1;

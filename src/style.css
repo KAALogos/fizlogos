@@ -1221,6 +1221,23 @@ body[data-mode="exam"] .exam-banner {
   object-fit: contain;
   display: block;
 }
+.fig-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+.fig-grid[data-count="3"]:not(:has(.diagram.is-wide)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.fig-grid .diagram {
+  height: clamp(160px, 21vw, 225px);
+  margin: 0;
+}
+.fig-grid .diagram.is-wide {
+  grid-column: 1 / -1;
+  height: clamp(185px, 24vw, 265px);
+}
 .zoom-icon {
   position: absolute;
   right: 8px;
@@ -1423,6 +1440,222 @@ body[data-mode="exam"] .exam-banner {
   background: var(--ink);
   color: var(--bg);
   border-color: var(--ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.choice-row.choice-row-figs,
+.choice-row.choice-row-cards {
+  display: block;
+  padding: 11px 12px;
+  position: relative;
+}
+.choice-row .choice-fig-legend {
+  float: left;
+  width: 100%;
+  max-width: 100%;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0 0 10px;
+  padding: 0;
+}
+.choice-fig-grid {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.choice-fig-card {
+  position: relative;
+}
+.choice-fig-option {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+}
+.choice-fig-option input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.choice-fig-card-inner {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 6px;
+  padding: 9px 10px 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--paper-figure);
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+.choice-fig-option:hover .choice-fig-card-inner {
+  border-color: var(--accent, var(--accent-cke));
+}
+.choice-fig-option input:focus-visible + .choice-fig-card-inner {
+  outline: 2px solid var(--accent, var(--accent-cke));
+  outline-offset: 2px;
+}
+.choice-fig-option input:checked + .choice-fig-card-inner {
+  border-color: var(--accent, var(--accent-cke));
+  box-shadow: 0 0 0 2px var(--soft, var(--accent-cke-soft)), inset 0 0 0 1px var(--accent, var(--accent-cke));
+}
+.choice-fig-badge {
+  justify-self: start;
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 26px;
+  padding: 0 7px;
+  border: 1px solid #C4BBB0;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+}
+html[data-theme="antracyt"] .choice-fig-badge {
+  background: #23201C;
+  border-color: #484239;
+  color: #EDE8DD;
+}
+.choice-fig-option input:checked + .choice-fig-card-inner .choice-fig-badge {
+  background: var(--accent, var(--accent-cke));
+  border-color: var(--accent, var(--accent-cke));
+  color: #FFFFFF;
+}
+html[data-theme="antracyt"] .choice-fig-option input:checked + .choice-fig-card-inner .choice-fig-badge {
+  color: #141311;
+}
+.choice-fig-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(140px, 19vw, 195px);
+  padding: 2px 6px;
+}
+.choice-fig-media img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: multiply;
+}
+.choice-fig-zoom {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid #C4BBB0;
+  border-radius: var(--radius);
+  background: #FCFBF8;
+  color: #171614;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+.choice-fig-zoom:hover {
+  border-color: var(--accent, var(--accent-cke));
+  background: #EFEAE0;
+}
+
+.choice-card-grid {
+  display: grid;
+  gap: 8px;
+}
+.choice-card-grid.is-one-col {
+  grid-template-columns: minmax(0, 1fr);
+}
+.choice-card-grid.is-two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.choice-card-grid.is-three-col {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.choice-card {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+}
+.choice-card input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.choice-card-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  height: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.choice-card:hover .choice-card-inner {
+  border-color: var(--accent, var(--accent-cke));
+}
+.choice-card input:focus-visible + .choice-card-inner {
+  outline: 2px solid var(--accent, var(--accent-cke));
+  outline-offset: 2px;
+}
+.choice-card input:checked + .choice-card-inner {
+  border-color: var(--accent, var(--accent-cke));
+  background: var(--soft, var(--accent-cke-soft));
+}
+.choice-card-key {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--plate);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+}
+.choice-card input:checked + .choice-card-inner .choice-card-key {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.choice-card-text {
+  min-width: 0;
+  padding-top: 2px;
+  line-height: 1.42;
 }
 
 .number-row {
@@ -1955,6 +2188,37 @@ dialog form {
   .diagram {
     height: clamp(190px, 54vw, 280px);
   }
+  .fig-grid,
+  .fig-grid[data-count="3"]:not(:has(.diagram.is-wide)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .fig-grid .diagram {
+    height: clamp(135px, 36vw, 195px);
+  }
+  .fig-grid .diagram.is-wide {
+    height: clamp(170px, 48vw, 240px);
+  }
+  .choice-fig-grid {
+    gap: 8px;
+  }
+  .choice-fig-card-inner {
+    padding: 7px 7px 10px;
+  }
+  .choice-fig-media {
+    height: clamp(115px, 31vw, 155px);
+    padding: 2px;
+  }
+  .choice-fig-zoom {
+    right: 6px;
+    bottom: 6px;
+    width: 24px;
+    height: 24px;
+    font-size: 15px;
+  }
+  .choice-card-grid.is-three-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .choice-row {
     flex-wrap: wrap;
   }
@@ -1969,6 +2233,12 @@ dialog form {
 }
 
 @media (max-width: 420px) {
+  .choice-card-grid.is-two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fig-grid .diagram {
+    height: clamp(120px, 34vw, 165px);
+  }
   .brand strong { font-size: 17px; }
   .mark { width: 25px; height: 25px; font-size: 16px; }
   .phase-switch button { padding-inline: 8px; font-size: 12px; }

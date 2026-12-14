@@ -54,8 +54,21 @@
   "pomin_rysunki": [
     "z129_1_2.png",
     "z174_1.png",
-    "z124_1_2.png"
+    "z124_1_2.png",
+    "z56_1_2.png",
+    "z56_1_3.png",
+    "z56_1_8.png",
+    "z56_1_9.png",
+    "z56_1_10.png",
+    "z56_1_11.png"
   ],
+  "warianty_obrazkowe": {
+    "z68.1": "Wybierz właściwy wykres",
+    "z67.2": "Wybierz właściwy rysunek",
+    "z95.3": "Wybierz właściwy wykres",
+    "z53.1": "Wybierz właściwy wykres",
+    "z56.1": "Wybierz właściwy rysunek"
+  },
   "uwagi_fizlogos": {
     "z63.4": "W rozwiązaniu CKE do wzoru podstawiono 0,32 A, choć w treści podano I = 0,34 A; wynik 281 odpowiada wartości 0,34 A.",
     "z120.2": "Odpowiedź D wynika z odczytu wykresu. Obliczenie z równania siatki daje ok. 740 nm – takiej wartości nie ma wśród wariantów.",
