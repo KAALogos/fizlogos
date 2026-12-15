@@ -1,4 +1,4 @@
-## Temat 25 Wielkości, jednostki i wykresy
+## Temat W01 Wielkości, jednostki i wykresy
 
 ### Zapis wyniku i kontrola jednostek
 
@@ -25,7 +25,7 @@ Wykres F(x) ma nachylenie 40 N/m i przechodzi przez początek układu. Ile wynos
 Odpowiedź: 40 N/m·0,25 m = 10 N. Zależność przedstawiona na wykresie jest proporcjonalnością prostą, ponieważ jej wyraz wolny jest zerowy.
 :::
 
-## Temat 26 Pomiar, niepewność i wnioskowanie
+## Temat W02 Pomiar, niepewność i wnioskowanie
 
 ### Projekt doświadczenia
 
@@ -52,7 +52,7 @@ W pomiarach prędkości otrzymano (4,0 ± 0,1) m/s. Przyjęty model przewiduje 4
 Odpowiedź: 4,3 m/s wypada poza przedziałem od 3,9 do 4,1 m/s. W tych warunkach warto sprawdzić przyrząd i założenia modelu.
 :::
 
-## Temat 27 Źródła pola magnetycznego
+## Temat MG01 Źródła pola magnetycznego
 
 ### Bieguny, przewodnik i Ziemia
 
@@ -79,7 +79,7 @@ Przez dwa równoległe przewodniki płyną prądy o jednakowym natężeniu i zwr
 Odpowiedź: Wektory indukcji obu pól mają jednakowe wartości i przeciwne zwroty, więc ich suma w tym punkcie jest zerowa. Na każdy przewodnik nadal działa siła związana z polem magnetycznym drugiego przewodnika.
 :::
 
-## Temat 28 Siła Lorentza, przewodnik i silnik
+## Temat MG02 Siła Lorentza, przewodnik i silnik
 
 ### Siła i tor cząstki
 
@@ -104,7 +104,7 @@ Proton i elektron wlatują prostopadle do tego samego pola z prędkościami o je
 Odpowiedź: Proton. Wartości bezwzględne ładunków są równe, więc promień jest proporcjonalny do masy. Znak ładunku odpowiada za przeciwne strony zakrzywiania się torów.
 :::
 
-## Temat 29 Indukcja, prąd przemienny i transformator
+## Temat MG03 Indukcja, prąd przemienny i transformator
 
 ### Strumień, reguła Lenza i doświadczenie
 
@@ -131,7 +131,7 @@ W cewce o 100 zwojach strumień magnetyczny przez jeden zwój zmienia się o 0,0
 Odpowiedź: 100·0,003/0,10 V = 3 V. Znak zależy od wybranej orientacji zwoju i kierunku zmiany strumienia.
 :::
 
-## Temat 30 Rozchodzenie się fal, natężenie i zjawisko Dopplera
+## Temat FO01 Rozchodzenie się fal, natężenie i zjawisko Dopplera
 
 ### Opis fali i natężenie
 
@@ -158,7 +158,7 @@ W odległości 2 m od źródła natężenie wynosi 12 W/m². Ile wyniesie w odle
 Odpowiedź: 12·(2/6)² W/m² ≈ 1,33 W/m². Amplituda spadnie trzykrotnie.
 :::
 
-## Temat 31 Odbicie, załamanie i polaryzacja
+## Temat FO02 Odbicie, załamanie i polaryzacja
 
 ### Odbicie, załamanie i światłowód
 
@@ -183,7 +183,7 @@ Tęcza główna powstaje, gdy światło słoneczne załamuje się przy wejściu 
 Odpowiedź: I = (I₀/2) cos²60° = I₀/8. Spada o 7/8 wartości początkowej.
 :::
 
-## Temat 32 Dyfrakcja, interferencja i siatka dyfrakcyjna
+## Temat FO03 Dyfrakcja, interferencja i siatka dyfrakcyjna
 
 ### Superpozycja i cienkie warstwy
 
@@ -206,7 +206,7 @@ Co dzieje się z odstępem prążków w doświadczeniu z dwiema szczelinami, gdy
 Odpowiedź: Odstęp się podwaja. Przybliżenie y_m ≈ Lmλ/d daje Δy ≈ Lλ/d.
 :::
 
-## Temat 33 Soczewki i obrazy
+## Temat FO04 Soczewki i obrazy
 
 ### Model cienkiej soczewki
 
@@ -233,7 +233,7 @@ Soczewka skupiająca ma f = 12 cm, a przedmiot jest 18 cm przed nią. Gdzie umie
 Odpowiedź: 1/y = 1/12 − 1/18 = 1/36 w cm^{-1}. Ekran powinien stać 36 cm za soczewką. Obraz ma m = −2.
 :::
 
-## Temat 34 Fotony, promieniowanie cieplne i widmo wodoru
+## Temat FA01 Fotony, promieniowanie cieplne i widmo wodoru
 
 ### Energia i pęd światła
 
@@ -256,7 +256,7 @@ Ile energii potrzeba co najmniej, aby zjonizować atom wodoru znajdujący się n
 Odpowiedź: 0 − (−13,6/4) eV = 3,4 eV.
 :::
 
-## Temat 35 Fotoefekt i fale materii
+## Temat FA02 Fotoefekt i fale materii
 
 ### Bilans w zjawisku fotoelektrycznym
 
@@ -281,7 +281,7 @@ Metal ma pracę wyjścia 2,2 eV. Oświetlasz go światłem złożonym z fotonów
 Odpowiedź: Elektrony mają maksymalnie 0,9 eV energii kinetycznej, więc wartość napięcia hamowania wynosi 0,9 V.
 :::
 
-## Temat 36 Szczególna teoria względności i bilans energii
+## Temat FJ01 Szczególna teoria względności i bilans energii
 
 ### Czas własny, długość własna i prędkości
 
@@ -306,7 +306,7 @@ Pręt o długości własnej 15 m porusza się wzdłuż osi z prędkością 0,8c.
 Odpowiedź: 15 m/(5/3) = 9 m. Położenia obu końców trzeba odczytać jednocześnie w układzie obserwatora.
 :::
 
-## Temat 37 Nuklidy, rozpady i energia wiązania
+## Temat FJ02 Nuklidy, rozpady i energia wiązania
 
 ### Zapis i bilans przemiany
 
@@ -329,7 +329,7 @@ Deficyt masy jądra o A = 4 wynosi 0,030 u. Ile wynosi energia wiązania w przel
 Odpowiedź: 0,030·931,5 MeV / 4 ≈ 6,99 MeV na nukleon.
 :::
 
-## Temat 38 Promieniotwórczość i datowanie
+## Temat FJ03 Promieniotwórczość i datowanie
 
 ### Prawo rozpadu i pomiar aktywności
 
@@ -352,7 +352,7 @@ Tło licznika wynosi 15 zliczeń/min, a początkowy odczyt dla próbki wraz z t�
 Odpowiedź: (95 − 15)/8 + 15 = 25 zliczeń/min.
 :::
 
-## Temat 39 Rozszczepienie, synteza i energia gwiazd
+## Temat FJ04 Rozszczepienie, synteza i energia gwiazd
 
 ### Reakcja łańcuchowa i reaktor
 

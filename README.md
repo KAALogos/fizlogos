@@ -92,6 +92,14 @@ Schematy do wstępów z prądu elektrycznego odtwarza `python tools/pr_figures.p
 
 Test przeglądarkowy uruchom przez `python tests/verify.py` po zainstalowaniu Playwrighta. Na Windows test używa Edge, jeśli jest wykryty. Można wskazać inny plik wykonywalny Chromium zmienną `FIZLOGOS_BROWSER` lub zainstalować przeglądarkę Playwright poleceniem `python -m playwright install chromium`.
 
+## Stałe identyfikatory i zapis postępu
+
+Postęp ucznia jest zapisany w przeglądarce pod kluczem `fizlogos.postep.v3` po stałym identyfikatorze podzadania (uid), a nie po jego pozycji w kursie. Uid ma postać `KOD:ZESTAW:NUMER`, np. `M1:maj-2026:1.2`, `01:informator-21:21.1`, `M1:zb:13.2`, `FO03:own:3.1`. `KOD` to pole `code` tematu, `ZESTAW` to `own`, `zb` (Zbiór CKE 2015) albo pole `step` zestawu CKE zapisane małymi literami bez polskich znaków. Kolejność tematów, działów i kroków można więc zmieniać bez utraty odpowiedzi.
+
+- `tests/uids.json` zawiera wszystkie uid. `tests/verify_uid.py` zgłasza błąd, gdy któryś uid zniknie. Po zmianie numeru podzadania, pola `step` albo kodu tematu dopisz w zadaniu pole `uid` ze starym identyfikatorem. Po dodaniu nowych zadań uruchom `python tests/verify_uid.py --dopisz`.
+- Wstępy w `src/intros.md` i `src/intros_kurs.md` zaczynają się od `## Temat KOD`, np. `## Temat FO03`. Symulacje w `src/sims.js` i wskazówki `extraCoaching` w `src/coaching.js` są przypisane do kodu tematu i uid podzadania.
+- Przy pierwszym uruchomieniu nowa wersja przenosi stary zapis `fizlogos.termolab.v1` i kolejkę `fizlogos.trainer.v1`, a stare klucze zostawia bez zmian. Odpowiedzi do zadań, których nie ma w kursie, pozostają w zapisie.
+
 ## Źródła i zakres testów
 
 - Pliki `src/tasks*.js` zawierają adaptacje poleceń, zadania autorskie, rozwiązania, wskazówki i kody podstawy programowej. Adaptacje w `src/tasks_kurs.js` wskazują numer zadania w Informatorze CKE.

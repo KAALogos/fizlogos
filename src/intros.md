@@ -1,4 +1,4 @@
-## Temat 1
+## Temat 01
 
 ### 1.1 Bilans cieplny
 
@@ -274,7 +274,7 @@ Odpowiedź:
 Więcej. Mniejsza część energii trafia do otoczenia, a większa pozostaje w rozpatrywanej próbce.
 :::
 
-## Temat 2
+## Temat 02
 
 ### 2.1 Parametry stanu gazu
 
@@ -740,7 +740,7 @@ Odpowiedź:
 Nie. Q = 0 oraz W = 0, więc ΔU = 0. W modelu gazu doskonałego temperatura pozostaje stała, mimo że objętość rośnie.
 :::
 
-## Temat 3
+## Temat 03
 
 ### 3.1 Wykres p(T) i objętość gazu
 
@@ -929,7 +929,7 @@ Odpowiedź:
 ΔU = 0, więc W = −Q = +86 J, a W_g = −86 J. Powrót do stanu początkowego dotyczy energii wewnętrznej, a nie sumy ciepła przekazanego podczas cyklu.
 :::
 
-## Temat 4
+## Temat 04
 
 ### 4.1 Silnik cieplny
 
@@ -1331,7 +1331,7 @@ Odpowiedź:
 W pierwszym, jeśli gaz przechodzi przez kolejne stany równowagi. Drugi proces jest nieodwracalny.
 :::
 
-## Temat 5
+## Temat M1
 
 ### 1.1 Położenie, tor, droga i przemieszczenie
 
@@ -1557,7 +1557,7 @@ Odpowiedź:
 Tak. Stałe przyrosty x wynikają ze stałej składowej poziomej prędkości, a coraz większe przemieszczenia w dół – z pionowego przyspieszenia.
 :::
 
-## Temat 6
+## Temat M2
 
 ### 2.1 Zasady dynamiki i układ odniesienia
 
@@ -1709,7 +1709,7 @@ Odpowiedź:
 Nie zmienia się. Wypadkowa sił jest zerowa.
 :::
 
-## Temat 7
+## Temat M3
 
 ### 3.1 Kinematyka ruchu po okręgu
 
@@ -1925,7 +1925,7 @@ Odpowiedź:
 Nie. Poziomo skierowana siła napięcia nici nie ma składowej pionowej potrzebnej do równoważenia siły grawitacji.
 :::
 
-## Temat 8
+## Temat M4
 
 ### 4.1 Pęd układu i popęd siły
 
@@ -2069,7 +2069,7 @@ Odpowiedź:
 Nie. Energie kinetyczne obu poruszających się wózków są dodatnie niezależnie od zwrotu ich prędkości.
 :::
 
-## Temat 9
+## Temat M5
 
 ### 5.1 Ciśnienie i ciśnienie hydrostatyczne
 
@@ -2221,7 +2221,7 @@ Odpowiedź:
 Nie. W równaniu występuje pionowa różnica poziomów cieczy.
 :::
 
-## Temat 10
+## Temat B1
 
 ### 1.1 Bryła sztywna i środek masy
 
@@ -2362,7 +2362,7 @@ Odpowiedź:
 Nie. Jej środek masy zacznie przyspieszać; warunek równowagi sił nie jest spełniony.
 :::
 
-## Temat 11
+## Temat B2
 
 ### 2.1 Kinematyka obrotu wokół stałej osi
 
@@ -2560,7 +2560,7 @@ Nie. Wektory położenia i pędu są równoległe lub przeciwnie zwrócone; ich 
 
 Korzystając ze stabilnego stołka obrotowego i zapewniając asekurację, porównać liczbę obrotów w tym samym przedziale czasu przed przyciągnięciem i po przyciągnięciu rąk do tułowia. Hipoteza: zmniejszenie I zwiększa |ω|. Nie odpychać się od podłoża w trakcie obserwacji; uwzględnić tarcie łożyska. Alternatywa: obrotowa platforma z symetrycznie przesuwanymi ciężarkami i osłoną.
 
-## Temat 12
+## Temat B3
 
 ### 3.1 Kinematyka toczenia bez poślizgu
 
@@ -2722,7 +2722,7 @@ Nie. Równowaga obrotowa zależy od sumy momentów sił. Ta sama energia kinetyc
 
 Na poziomym stanowisku z nieruchomymi osiami porównać dwa wirniki o znanych różnych momentach bezwładności, napędzane tym samym stałym momentem. Zmierzyć zmianę ω w takim samym czasie (np. z nagrania znacznika). Hipoteza: ε |ε|. Kontrolować moment napędowy, tarcie łożysk i początkową prędkość kątową ω; użyć niewielkich prędkości i osłon. To badanie ruchu brył o różnych momentach bezwładności bez kopiowania doświadczenia egzaminacyjnego.
 
-## Temat 13
+## Temat G1
 
 ### 1.1 Oddziaływanie grawitacyjne i odległość
 
@@ -2990,7 +2990,7 @@ Odpowiedź:
 Nie. Prędkość ucieczki nie zależy od masy ciała próbnego w przyjętym modelu.
 :::
 
-## Temat 14
+## Temat G2
 
 ### 2.1 Geometria elipsy i I prawo Keplera
 
@@ -3162,7 +3162,7 @@ Odpowiedź:
 Tak. Energia potencjalna jest taka sama, więc przy zachowanej energii mechanicznej energia kinetyczna i wartość prędkości też są takie same.
 :::
 
-## Temat 15
+## Temat G3
 
 ### 3.1 Skale astronomiczne i rozszerzanie przestrzeni
 
@@ -3288,7 +3288,7 @@ Odpowiedź:
 Odstęp także wzrośnie o 10%, ponieważ obie długości i ich różnica zostaną pomnożone przez 1,1.
 :::
 
-## Temat 16
+## Temat D1
 
 ### 1.1 Położenie równowagi i siła harmoniczna
 
@@ -3442,7 +3442,7 @@ Odpowiedź:
 x(0) = 0,004 m, v_x(0) = −0,08√3 m/s ≈ −0,139 m/s. Membrana porusza się ku położeniu równowagi.
 :::
 
-## Temat 17
+## Temat D2
 
 ### 2.1 Wydłużenie sprężyny i położenie równowagi
 
@@ -3608,7 +3608,7 @@ Odpowiedź:
 Zmiana częstotliwości wymuszenia, zmiana częstotliwości własnej obudowy lub zwiększenie tłumienia.
 :::
 
-## Temat 18
+## Temat D3
 
 ### 3.1 Energia potencjalna sprężystości
 
@@ -3758,7 +3758,7 @@ Odpowiedź:
 Nie było idealnie sprężyste. W izolowanym układzie pęd nie tylko mógł, lecz także musiał pozostać stały; utrata 3 J energii kinetycznej oznacza przemianę energii kinetycznej w inne formy energii.
 :::
 
-## Temat 19
+## Temat E1
 
 ### 1.1 Ładunek elektryczny i zasada jego zachowania
 
@@ -3954,7 +3954,7 @@ Odpowiedź:
 Tak, jeżeli oba rozkłady ładunku są sferycznie symetryczne.
 :::
 
-## Temat 20
+## Temat E2
 
 ### 2.1 Przewodniki, izolatory i indukcja elektrostatyczna
 
@@ -4076,7 +4076,7 @@ Odpowiedź:
 Nie. Ładunki związane mogą osłabiać pole, lecz na ogół nie znoszą go całkowicie.
 :::
 
-## Temat 21
+## Temat E3
 
 ### 3.1 Siła elektryczna i dynamika cząstki
 
@@ -4305,7 +4305,7 @@ Odpowiedź:
 Kondensator przekazuje wcześniej zgromadzoną energię do obwodu, a napięcie na nim maleje podczas rozładowania.
 :::
 
-## Temat 22
+## Temat P1
 
 ### 1.1 Natężenie, napięcie i opór
 
@@ -4427,7 +4427,7 @@ Odpowiedź:
 φ_N = 9 V·28/(14 + 28) = 6,0 V. Jest wyższy. U_{NM} = 6,0 V − 5,4 V = +0,6 V.
 :::
 
-## Temat 23
+## Temat P2
 
 ### 2.1 Siła elektromotoryczna i źródło pod obciążeniem
 
@@ -4541,7 +4541,7 @@ Odpowiedź:
 I = 10 V/(3 Ω + 2 Ω) = 2 A. P_R = 2²·3 W = 12 W, P_w = 2²·2 W = 8 W. Suma wynosi 20 W.
 :::
 
-## Temat 24
+## Temat P3
 
 ### 3.1 Opór metalu i półprzewodnika a temperatura
 

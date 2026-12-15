@@ -169,7 +169,7 @@ with sync_playwright() as pw:
         "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII",
     ]
     counts = page.evaluate("""
-      [intros.length, bundles.length, allKeys.length,
+      [intros.filter(Boolean).length, bundles.length, allKeys.length,
        allKeys.filter(key => key.includes('-own-')).length]
     """)
     assert counts == [39, 42, 282 + 479, 117], counts  # zbiór CKE 2015: 479 podzadań (Partia 1: 209, Partia 2: 270), nowe tematy P4, P5, FJ05

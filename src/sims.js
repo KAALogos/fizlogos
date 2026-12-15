@@ -2976,33 +2976,33 @@ function mountDecaySim(root) {
 }
 
 const SIMS = {
-  0: mountMeltingSim,
-  1: mountPistonSim,
-  3: mountEngineSim,
-  4: mountProjectileSim,
-  6: mountCircleSim,
-  9: mountTorqueSim,
-  11: mountRollingSim,
-  13: mountKeplerSim,
-  [bundles.findIndex(({ code }) => code === "W02")]: FizCourseSims.mountUncertaintySim,
-  [bundles.findIndex(({ code }) => code === "MG02")]: FizMG.mountLorentz,
-  [bundles.findIndex(({ code }) => code === "MG03")]: FizMG.mountInduction,
-  [bundles.findIndex(({ code }) => code === "M4")]: FizCourseSims.mountCollisionSim,
-  [bundles.findIndex(({ code }) => code === "D2")]: FizCourseSims.mountOscillatorSim,
-  [bundles.findIndex(({ code }) => code === "E3")]: FizCourseSims.mountElectricFieldSim,
-  [bundles.findIndex(({ code }) => code === "P2")]: FizCourseSims.mountSourceSim,
-  [bundles.findIndex(({ code }) => code === "FO03")]: mountInterferenceSim,
-  [bundles.findIndex(({ code }) => code === "FO04")]: FizCourseSims.mountLensSim,
-  [bundles.findIndex(({ code }) => code === "FA02")]: FizCourseSims.mountPhotoelectricSim,
-  [bundles.findIndex(({ code }) => code === "FJ01")]: mountLightClockSim,
-  [bundles.findIndex(({ code }) => code === "FJ03")]: mountDecaySim
+  "01": mountMeltingSim,
+  "02": mountPistonSim,
+  "04": mountEngineSim,
+  M1: mountProjectileSim,
+  M3: mountCircleSim,
+  B1: mountTorqueSim,
+  B3: mountRollingSim,
+  G2: mountKeplerSim,
+  W02: FizCourseSims.mountUncertaintySim,
+  MG02: FizMG.mountLorentz,
+  MG03: FizMG.mountInduction,
+  M4: FizCourseSims.mountCollisionSim,
+  D2: FizCourseSims.mountOscillatorSim,
+  E3: FizCourseSims.mountElectricFieldSim,
+  P2: FizCourseSims.mountSourceSim,
+  FO03: mountInterferenceSim,
+  FO04: FizCourseSims.mountLensSim,
+  FA02: FizCourseSims.mountPhotoelectricSim,
+  FJ01: mountLightClockSim,
+  FJ03: mountDecaySim
 };
 
 let currentSimTopic = null;
 
 function renderSimLab(topic, container) {
   if (!container) return;
-  const builder = SIMS[topic];
+  const builder = SIMS[bundles[topic]?.code];
   if (!builder) {
     cleanupSimLab();
     currentSimTopic = null;

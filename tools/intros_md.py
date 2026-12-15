@@ -1,7 +1,7 @@
 """Zamienia src/intros.md na src/intros.js (tablica HTML wstępów, jeden na temat).
 
 Format źródła:
-  ## Temat N <nagłówek>     – początek wstępu dla tematu N w kolejności plików zadań
+  ## Temat KOD <nagłówek>   – początek wstępu dla tematu o polu code = KOD (np. 01, M1, FO03) w src/tasks*.js
   ### <nagłówek sekcji>
   akapity, listy "1." i "-", tabele Markdown, **pogrubienie**
   :::dlaczego <etykieta> … :::   – rozwijane wyjaśnienie
@@ -116,19 +116,21 @@ def blocks(lines):
 
 
 def convert(text):
-    parts = re.split(r"^## Temat (\d+)[ \t]*(.*)$", text, flags=re.M)
-    intros = [None] * max(map(int, parts[1::3]), default=0)
-    for n, title, body in zip(parts[1::3], parts[2::3], parts[3::3]):
-        index = int(n) - 1
-        if index < 0 or intros[index] is not None:
-            raise ValueError(f"Nieprawidłowy lub powtórzony numer tematu {n}")
-        intros[index] = {"title": title.strip(), "html": blocks(body.splitlines())}
+    """Zwraca słownik {kod tematu: wstęp}. Nagłówek „## Temat M1 Tytuł” wiąże wstęp z polem code tematu
+    w src/tasks*.js – nie z pozycją tematu, więc kolejność tematów można zmieniać."""
+    parts = re.split(r"^## Temat (\S+)[ \t]*(.*)$", text, flags=re.M)
+    intros = {}
+    for code, title, body in zip(parts[1::3], parts[2::3], parts[3::3]):
+        if code in intros:
+            raise ValueError(f"Powtórzony kod tematu {code}")
+        intros[code] = {"title": title.strip(), "html": blocks(body.splitlines())}
     return intros
 
 
 if __name__ == "__main__":
     data = convert("\n".join(path.read_text("utf8") for path in SOURCES))
     figs = {f.stem: f.read_text("utf8") for f in sorted((ROOT / "src" / "figures").glob("lekcja-*.svg"))}
-    OUT.write_text("const intros = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n"
+    OUT.write_text("const INTROS_BY_CODE = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n"
+                   + "const intros = bundles.map(b => INTROS_BY_CODE[b.code] ?? null);\n"
                    + "const lessonFigures = " + json.dumps(figs, ensure_ascii=False) + ";\n", encoding="utf8")
-    print("tematy:", [bool(x) for x in data], file=sys.stderr)
+    print("tematy:", list(data), file=sys.stderr)

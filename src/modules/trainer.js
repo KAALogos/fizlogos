@@ -3,7 +3,10 @@
    ===================================================================== */
 
 var refreshTrainerBadge = (() => {
-  const TRAINER_STORAGE = "fizlogos.trainer.v1";
+  /* Kolejka „Do poprawy” jest zapisana po stałych uid zadań (jak postęp w app.js);
+     stary klucz z identyfikatorami pozycyjnymi odczytujemy raz i przepisujemy. */
+  const TRAINER_STORAGE = "fizlogos.trening.v3";
+  const TRAINER_STORAGE_OLD = "fizlogos.trainer.v1";
   const PRESETS = [
     { id: "mini", label: "Mini", count: 5, minutes: 15 },
     { id: "quiz", label: "Kartkówka", count: 10, minutes: 30 },
@@ -12,20 +15,25 @@ var refreshTrainerBadge = (() => {
   ];
 
   function loadStore() {
+    const strings = list => Array.isArray(list) ? list.filter(k => typeof k === "string") : [];
     try {
-      const raw = JSON.parse(localStorage.getItem(TRAINER_STORAGE) || "{}");
-      return {
-        examBadKeys: Array.isArray(raw.examBadKeys) ? raw.examBadKeys.filter(k => typeof k === "string") : [],
-      };
+      const raw = JSON.parse(localStorage.getItem(TRAINER_STORAGE) || "null");
+      if (raw && typeof raw === "object") {
+        const uids = strings(raw.examBadUids);
+        return { examBadKeys: uids.map(keyOfUid).filter(Boolean), orphanUids: uids.filter(u => !keyOfUid(u)) };
+      }
+      const old = JSON.parse(localStorage.getItem(TRAINER_STORAGE_OLD) || "{}");
+      return { examBadKeys: strings(old.examBadKeys), orphanUids: [] };
     } catch {
-      return { examBadKeys: [] };
+      return { examBadKeys: [], orphanUids: [] };
     }
   }
 
   let store = loadStore();
   function saveStore() {
     try {
-      localStorage.setItem(TRAINER_STORAGE, JSON.stringify(store));
+      const uids = store.examBadKeys.map(uidOf).filter(Boolean);
+      localStorage.setItem(TRAINER_STORAGE, JSON.stringify({ ver: 3, examBadUids: [...new Set([...store.orphanUids, ...uids])] }));
     } catch {
       /* plik lokalny */
     }

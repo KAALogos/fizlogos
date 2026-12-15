@@ -1,5 +1,6 @@
 const $ = id => document.getElementById(id);
-const STORAGE = "fizlogos.termolab.v1";
+const STORAGE = "fizlogos.postep.v3";
+const STORAGE_OLD = "fizlogos.termolab.v1";
 const THEME_KEY = "fizlogos.theme.v1";
 const THEMES = new Set(["monografia", "laboratorium", "antracyt"]);
 function applyTheme(theme){
@@ -59,11 +60,84 @@ function migrate(data){
   if(Number.isInteger(data.topic))data.topic=map[data.topic]??0;
   return data;
 }
-const storage = {
-  load(){try{return JSON.parse(localStorage.getItem(STORAGE)) || {};}catch{return {};}},
-  save(){try{localStorage.setItem(STORAGE,JSON.stringify(state));}catch{/* plik może działać bez zapisu */}}
+/* Stałe identyfikatory. W pamięci przeglądarki postęp jest zapisany po uid zadania
+   (kod tematu : zestaw : numer podzadania, np. "M1:maj-2026:1.2"), a nie po pozycji w tablicy bundles.
+   Dzięki temu przestawienie tematów, kroków lub dopisanie nowych nie przesuwa odpowiedzi ucznia.
+   W czasie działania strona nadal używa kluczy pozycyjnych "temat-krok-zadanie" – tłumaczenie odbywa się
+   wyłącznie przy odczycie i zapisie (fromDisk/toDisk). Zadanie może nadpisać wyliczony uid polem task.uid. */
+const slugOf = s => String(s??"").toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+const packIdOf = (t,side) => side==="own"?"own":bundles[t][side].book?"zb":slugOf(bundles[t][side].step??bundles[t][side].source);
+const packUid = (t,side) => `${bundles[t].code}:${packIdOf(t,side)}`;
+const uidOf = key => {
+  const [t,side,j]=String(key).split("-"), task=bundles[t]?.[side]?.tasks[j];
+  return task?(task.uid??`${packUid(Number(t),side)}:${task.id}`):null;
 };
-const cache = migrate(storage.load());
+const KEY_OF_UID = new Map(allKeys.map(key=>[uidOf(key),key]));
+const TOPIC_OF_CODE = new Map(bundles.map((b,i)=>[b.code,i]));
+const SIDE_OF_PACK = new Map(bundles.flatMap((b,t)=>sidesOf(b).map(side=>[packUid(t,side),`${t}-${side}`])));
+const topicOf = code => TOPIC_OF_CODE.get(code);
+const keyOfUid = uid => KEY_OF_UID.get(uid);
+const T_MELT = topicOf("01"), T_WORK = topicOf("02");
+const isObj = value => Boolean(value)&&typeof value==="object";
+function mapKeys(obj,fn,orphans){
+  const out={};
+  for(const [key,value] of Object.entries(isObj(obj)?obj:{})){
+    const next=fn(key);
+    if(next===undefined||next===null){if(orphans)orphans[key]=value;}
+    else out[next]=value;
+  }
+  return out;
+}
+function toDisk(s){
+  const orphans=isObj(s.orphans)?s.orphans:{};
+  const keep=(field,mapped)=>({...(orphans[field]??{}),...mapped});
+  const parts={};
+  for(const [t,step] of Object.entries(s.parts))if(bundles[t]&&(step==="theory"||bundles[t][step]))parts[bundles[t].code]=step==="theory"?"theory":packIdOf(Number(t),step);
+  return {
+    ver:3,
+    topic:bundles[s.topic]?.code,
+    lastTopic:Object.fromEntries(Object.entries(s.lastTopic).map(([name,t])=>[name,bundles[t]?.code]).filter(([,code])=>code)),
+    compare:s.compare, exam:s.exam, phase:s.phase, workPhase:s.workPhase,
+    seen:keep("seen",mapKeys(s.seen,t=>bundles[t]?.code)),
+    parts:keep("parts",parts),
+    tabs:keep("tabs",mapKeys(s.tabs,key=>{const [t,side]=key.split("-");return bundles[t]?.[side]?packUid(Number(t),side):null;})),
+    answers:keep("answers",mapKeys(s.answers,uidOf)),
+    attempted:keep("attempted",mapKeys(s.attempted,uidOf)),
+  };
+}
+function fromDisk(data){
+  if(!isObj(data))data={};
+  if(data.ver!==3)return {...migrate(data),orphans:{}};   /* stary zapis pozycyjny – kolejność tematów od 9.12.2026 bez zmian */
+  const orphans={};
+  const keep=(field,fn)=>mapKeys(data[field],fn,orphans[field]={});
+  const parts={};orphans.parts={};
+  for(const [code,pack] of Object.entries(isObj(data.parts)?data.parts:{})){
+    const t=topicOf(code), side=t===undefined?undefined:pack==="theory"?"theory":SIDE_OF_PACK.get(`${code}:${pack}`)?.split("-")[1];
+    if(side)parts[t]=side;else orphans.parts[code]=pack;
+  }
+  return {
+    order:2,
+    topic:topicOf(data.topic),
+    lastTopic:Object.fromEntries(Object.entries(isObj(data.lastTopic)?data.lastTopic:{}).map(([name,code])=>[name,topicOf(code)]).filter(([,t])=>t!==undefined)),
+    compare:data.compare, exam:data.exam, phase:data.phase, workPhase:data.workPhase,
+    seen:keep("seen",topicOf),
+    tabs:keep("tabs",pack=>SIDE_OF_PACK.get(pack)),
+    answers:keep("answers",keyOfUid),
+    attempted:keep("attempted",keyOfUid),
+    parts,
+    orphans,
+  };
+}
+const storage = {
+  load(){
+    for(const name of [STORAGE,STORAGE_OLD]){
+      try{const raw=JSON.parse(localStorage.getItem(name));if(isObj(raw))return fromDisk(raw);}catch{/* uszkodzony zapis – pomijamy */}
+    }
+    return fromDisk({});
+  },
+  save(){try{localStorage.setItem(STORAGE,JSON.stringify(toDisk(state)));}catch{/* plik może działać bez zapisu */}}
+};
+const cache = storage.load();
 const hashSection = SECTIONS.find(s=>location.hash===`#${s.slug}`);
 const lastTopic = cache.lastTopic&&typeof cache.lastTopic==="object"?cache.lastTopic:{};
 const validTopic = t => Number.isInteger(t)&&Boolean(bundles[t]);
@@ -85,6 +159,7 @@ const state = {
   answers:cache.answers&&typeof cache.answers==="object"?cache.answers:{},
   attempted:cache.attempted&&typeof cache.attempted==="object"?cache.attempted:{},
   parts:cache.parts&&typeof cache.parts==="object"?cache.parts:{},
+  orphans:cache.orphans??{},   /* zapisy zadań, których dziś nie ma w kursie – przechowywane bez zmian */
 };
 for(const [key,answer] of Object.entries(state.answers))if(answer?.checked)state.attempted[key]=true;
 const attemptsIn = topic => allKeys.filter(key=>key.startsWith(`${topic}-`)&&state.attempted[key]).length;
@@ -137,7 +212,7 @@ const idOf = (side,index=selected(side))=>`${state.topic}-${side}-${index}`;
 const answerFor = side => state.answers[idOf(side)] ??= {values:{},note:"",checked:false,hint:false,method:{},strokes:[]};
 const taskFor = side => bundles[state.topic][side].tasks[selected(side)];
 const canCompare = () => Boolean(bundles[state.topic].cke&&bundles[state.topic].own);
-const coachingFor = side => state.exam?null:[meltingCoaching,workCoaching][state.topic]?.[side]?.[selected(side)]??extraCoaching[`${state.topic}-${side}-${selected(side)}`];
+const coachingFor = side => state.exam?null:({"01":meltingCoaching,"02":workCoaching})[bundles[state.topic].code]?.[side]?.[selected(side)]??extraCoaching[uidOf(idOf(side))];
 
 function parseNumber(raw,acceptPercent=false) {
   const cleaned=String(raw).trim().replace(/\s/g,"").replaceAll(",",".").replaceAll("−","-").replaceAll("×","*").replaceAll("·","*");
@@ -288,7 +363,7 @@ function renderChrome(){
   $("next-step").innerHTML=next?`<button type="button" class="check" data-go="${next.topic}:${next.part}">Dalej: ${rich(next.label)} <span aria-hidden="true">→</span></button>`:"";
   renderIntro();
   if(typeof renderSimLab==="function"){
-    if(theory&&!state.exam&&SIMS[state.topic])renderSimLab(state.topic,$("sim-lab"));
+    if(theory&&!state.exam&&SIMS[bundles[state.topic].code])renderSimLab(state.topic,$("sim-lab"));
     else{cleanupSimLab();$("sim-lab").hidden=true;$("sim-lab").replaceChildren();}
   }
   renderScienceLesson();
@@ -406,8 +481,8 @@ function renderIntro(){
 }
 
 function renderScienceLesson(){
-  const lesson=$("science-lesson"), work=state.topic===1;
-  lesson.hidden=state.topic>1||state.exam||partOf(state.topic)==="theory"||(state.topic===0&&attemptsIn(0)===0);
+  const lesson=$("science-lesson"), work=state.topic===T_WORK;
+  lesson.hidden=(state.topic!==T_MELT&&!work)||state.exam||partOf(state.topic)==="theory"||(state.topic===T_MELT&&attemptsIn(T_MELT)===0);
   if(lesson.hidden){lesson.replaceChildren();return;}
   const steps=work?workPhases:meltingPhases, index=work?state.workPhase:state.phase;
   const p=steps[index], image="own-2";
@@ -525,7 +600,7 @@ function feedbackMarkup(task,answer,coaching){
     return `<div class="response"><strong>${message}</strong><ul>${matches.map((ok,i)=>`<li><strong>${task.single?"Wybór":`Wiersz ${i+1}`}</strong> · ${ok?"Poprawnie":"Sprawdź: "+rich(task.correct[i])}. ${rich(task.explanations[i])}</li>`).join("")}</ul></div>`;
   }
   if(!task.fields.length)return '<div class="response"><strong>Uzasadnienie zapisane.</strong><p>Porównaj je z rozwiązaniem i kryteriami poniżej.</p></div>';
-  const carried=state.topic===1&&task.id==="2.3"?carriedWork(task,answer):[];
+  const carried=state.topic===T_WORK&&task.id==="2.3"?carriedWork(task,answer):[];
   const list=matches.map((ok,i)=>{
     if(ok===null)return "";
     const field=task.fields[i];
@@ -545,10 +620,10 @@ function feedbackMarkup(task,answer,coaching){
 }
 
 function carriedWork(task,answer){
-  const workAnswer=state.answers["1-own-1"];
+  const workIndex=bundles[T_WORK].own.tasks.findIndex(t=>t.id==="2.2"), workAnswer=state.answers[`${T_WORK}-own-${workIndex}`];
   if(!workAnswer?.checked)return [];
   const fmt=new Intl.NumberFormat("pl-PL",{maximumFractionDigits:4});
-  const workFields=bundles[1].own.tasks[1].fields;
+  const workFields=bundles[T_WORK].own.tasks[workIndex].fields;
   return task.fields.map((field,i)=>{
     const heat=parseNumber(answer.values[i]), work=parseNumber(workAnswer.values[i]);
     if(!Number.isFinite(work)||near(workFields[i],work,workFields[i].expected)||
@@ -711,7 +786,7 @@ document.querySelector(".workspace").addEventListener("click",event=>{
 $("science-lesson").addEventListener("click",event=>{
   const button=event.target.closest("[data-phase]");if(!button)return;
   const i=Number(button.dataset.phase);
-  if(state.topic===1)state.workPhase=i;else state.phase=i;
+  if(state.topic===T_WORK)state.workPhase=i;else state.phase=i;
   storage.save();renderScienceLesson();
   $("science-lesson").querySelector(`[data-phase="${i}"]`)?.focus({preventScroll:true});
 });
@@ -777,8 +852,9 @@ $("panels").addEventListener("click",event=>{
     input.focus();input.scrollIntoView({block:"nearest"});return;
   }
   if(coach&&btn.dataset.action==="previous-work"){
-    state.tabs["1-own"]=1;
-    const selector=`${prefix}[data-task="1"]`;
+    const workIndex=bundles[T_WORK].own.tasks.findIndex(t=>t.id==="2.2");
+    state.tabs[`${T_WORK}-own`]=workIndex;
+    const selector=`${prefix}[data-task="${workIndex}"]`;
     update({focusSelector:selector});document.querySelector(selector)?.scrollIntoView({block:"center"});return;
   }
   if(coach&&btn.dataset.related!==undefined){

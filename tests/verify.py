@@ -103,9 +103,9 @@ with sync_playwright() as pw:
     page.mouse.down()
     page.mouse.move(box["x"] + 100, box["y"] + 65, steps=3)
     page.mouse.up()
-    assert page.evaluate("JSON.parse(localStorage.getItem('fizlogos.termolab.v1')).answers['2-cke-1'].strokes[0].length") > 1
+    assert page.evaluate("JSON.parse(localStorage.getItem('fizlogos.postep.v3')).answers['03:maj-2025:6.2'].strokes[0].length") > 1
     cke.locator("[data-action=clear-sketch]").click()
-    assert page.evaluate("JSON.parse(localStorage.getItem('fizlogos.termolab.v1')).answers['2-cke-1'].strokes.length") == 0
+    assert page.evaluate("JSON.parse(localStorage.getItem('fizlogos.postep.v3')).answers['03:maj-2025:6.2'].strokes.length") == 0
     page.locator("#mode").click()
     assert page.locator(".solution, [data-action=hint], .meta-links a:nth-child(2)").count() == 0
     own.locator("[data-action=check]").click()
@@ -475,13 +475,13 @@ with sync_playwright() as pw:
     small.close()
     old = browser.new_page()
     old.goto(target)
-    old.evaluate("""localStorage.setItem('fizlogos.termolab.v1', JSON.stringify({topic:1, view:'both',
+    old.evaluate("""localStorage.removeItem('fizlogos.postep.v3'); localStorage.setItem('fizlogos.termolab.v1', JSON.stringify({topic:1, view:'both',
       answers:{'1-cke-0':{values:{0:'336'},note:'',checked:true,hint:false,method:{},strokes:[]}, '0-own-1':{values:{0:'4/9'},note:'',checked:true,hint:false,method:{},strokes:[]}},
       parts:{1:'tasks'}}))""")
     old.reload()
     assert old.locator('#toc [data-topic-sum="0"]').get_attribute("aria-current") == "true"
     assert old.locator(".panel.cke [data-value]").input_value() == "336"
-    saved = old.evaluate("JSON.parse(localStorage.getItem('fizlogos.termolab.v1'))")
-    assert saved["order"] == 2 and "2-own-1" in saved["answers"] and saved["attempted"]["0-cke-0"]
+    saved = old.evaluate("JSON.parse(localStorage.getItem('fizlogos.postep.v3'))")
+    assert saved["ver"] == 3 and "03:own:3.2" in saved["answers"] and saved["attempted"]["01:informator-21:21.1"], saved
     browser.close()
 print("OK: 40 podzadań (28 CKE sprawdzone z kluczami), wstęp do tematu 4, wskazówki do zadań CKE, wiązka T04, kroki teoria/CKE/fizLOGOS, spis treści, przeniesienie starych zapisów, wstępy do 3 tematów, 2 lekcje, stopnie pomocy, błędna odpowiedź i błąd przeniesiony, przejście do CKE, zapis odpowiedzi, tryby i telefon")
