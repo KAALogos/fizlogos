@@ -119,32 +119,189 @@ def zero_axes(a, xticks, yticks, xlabel, ylabel, xfmt=fmt, yfmt=fmt, fs=12):
     return "".join(out)
 
 
+# ---------- Styl Quanta | Feynman dla 5 plansz stanowiskowych (p4/p5) ----------
+import re as _re
+
+_Q_PAPER = "#FCFBF8"
+_Q_INK = "#171614"
+_Q_MUTED = "#6A645B"
+_Q_FRAME = "#DDD6C9"
+_Q_CARD_BORDER = "#E3DDD0"
+_Q_GRID = "#ECE7DC"
+_QB = "#244F7A"
+_QF = "#EDF3F8"
+_QO = "#C45123"
+_QW = "#FAE7DF"
+_QG = "#235C46"
+_QGF = "#EAF3EE"
+_QSANS = "Segoe UI,system-ui,sans-serif"
+_QSUB = _re.compile(r"_\{([^}]+)\}|_([A-Za-z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]+)")
+_QSUP = _re.compile(r"\^\{([^}]+)\}")
+
+
+def _qrich(s):
+    s = _QSUP.sub(lambda m: f'<tspan baseline-shift="super" font-size="72%">{m.group(1)}</tspan>', s)
+    return _QSUB.sub(lambda m: f'<tspan baseline-shift="sub" font-size="72%">{m.group(1) or m.group(2)}</tspan>', s)
+
+
+def _qsvg(prefix, w, h, title, body):
+    defs = (
+        f'<defs>'
+        f'<marker id="{prefix}-arrow" viewBox="0 0 10 10" refX="9" refY="5" '
+        f'markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+        f'<path d="M0 0.8L9.5 5L0 9.2L2.2 5z" fill="context-stroke"/></marker>'
+        f'<pattern id="drg-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+        f'<line x1="0" y1="0" x2="0" y2="7" stroke="{_Q_INK}" stroke-width="1.1" stroke-opacity="0.32"/></pattern>'
+        f'<pattern id="hatch-alt" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">'
+        f'<line x1="0" y1="0" x2="0" y2="7" stroke="{_Q_INK}" stroke-width="1.1" stroke-opacity="0.35"/></pattern>'
+        f'<radialGradient id="{prefix}-sphere" cx="35%" cy="32%" r="68%">'
+        f'<stop offset="0%" stop-color="#FCFBF8"/><stop offset="55%" stop-color="#EAE3D5"/><stop offset="100%" stop-color="#CFC6B4"/>'
+        f'</radialGradient>'
+        f'</defs>'
+    )
+    return (
+        f'<svg data-dual-style="quanta" xmlns="http://www.w3.org/2000/svg" '
+        f'viewBox="0 0 {w} {h}" role="img" font-size="14" font-family="{_QSANS}" fill="{_Q_INK}">'
+        f'{defs}<title>{title}</title>'
+        f'<rect width="{w}" height="{h}" fill="{_Q_PAPER}"/>'
+        + "".join(body)
+        + '</svg>'
+    )
+
+
+def _qpanel(x, y, w, h, heading=None, hcls="q-construct-text", hc=_QB):
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="5" fill="{_Q_PAPER}" stroke="{_Q_FRAME}" stroke-width="1"/>']
+    if heading:
+        out.append(_qtxt(x + 12, y + 23, heading, "start", 11.4, hc, "bold", hcls))
+    return "".join(out)
+
+
+def _qtxt(x, y, s, anchor="middle", size=10.8, c=_Q_INK, weight="", cls="", italic=False):
+    ca = f' class="{cls}"' if cls else ""
+    wa = f' font-weight="{weight}"' if weight else ""
+    ia = ' font-style="italic"' if italic else ""
+    return (
+        f'<text{ca} x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-size="{size}" '
+        f'font-family="{_QSANS}" fill="{c}"{wa}{ia}>{_qrich(s)}</text>'
+    )
+
+
+def _qln(x1, y1, x2, y2, c=_Q_INK, w=1.5, dash="", cls="", arrow="", prefix=""):
+    ca = f' class="{cls}"' if cls else ""
+    da = f' stroke-dasharray="{dash}"' if dash else ""
+    ma = ""
+    if arrow == "end":
+        ma = f' marker-end="url(#{prefix}-arrow)"'
+    elif arrow == "both":
+        ma = f' marker-start="url(#{prefix}-arrow)" marker-end="url(#{prefix}-arrow)"'
+    return f'<line{ca} x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{c}" stroke-width="{w}"{da}{ma}/>'
+
+
+def _qbadge(x, y, w, h, s, fill=_QF, stroke=_QB, tc=_QB, tcls="q-construct-text", size=9.8):
+    return (
+        f'<rect class="q-badge" x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="4" fill="{fill}" stroke="{stroke}" stroke-width="1.1"/>'
+        + _qtxt(x + w / 2, y + h / 2 + 3.5, s, "middle", size, tc, "bold", tcls)
+    )
+
+
+def _qhbeam(x0, x1, y, h=9):
+    """Sztywna belka pozioma z kreskowaniem od góry."""
+    out = [
+        f'<rect class="q-fill" x="{x0:.1f}" y="{y - h:.1f}" width="{x1 - x0:.1f}" height="{h:.1f}" fill="#EAE4D8" stroke="none"/>',
+        f'<rect class="q-drg-hatch" x="{x0:.1f}" y="{y - h:.1f}" width="{x1 - x0:.1f}" height="{h:.1f}" fill="none" stroke="none"/>',
+        _qln(x0, y, x1, y, _Q_INK, 2.0),
+    ]
+    return "".join(out)
+
+
+def _qwall(x, y0, y1, side=-1, w=9):
+    rx = x + w * side if side == -1 else x
+    return (
+        f'<rect class="q-fill" x="{rx:.1f}" y="{y0:.1f}" width="{w:.1f}" height="{y1 - y0:.1f}" fill="#EAE4D8" stroke="none"/>'
+        f'<rect class="q-drg-hatch" x="{rx:.1f}" y="{y0:.1f}" width="{w:.1f}" height="{y1 - y0:.1f}" fill="none" stroke="none"/>'
+        + _qln(x, y0, x, y1, _Q_INK, 2.0)
+    )
+
+
+def _qspring(x0, y0, x1, y1, n=9, amp=6.5, c=_Q_INK, w=1.55, lead=9):
+    L = math.hypot(x1 - x0, y1 - y0)
+    ux, uy = (x1 - x0) / L, (y1 - y0) / L
+    nx, ny = -uy, ux
+    lead = min(lead, L / 5)
+    pts = [(x0, y0), (x0 + ux * lead, y0 + uy * lead)]
+    step = (L - 2 * lead) / (2 * n)
+    for i in range(1, 2 * n):
+        s = lead + i * step
+        k = amp if i % 2 else -amp
+        pts.append((x0 + ux * s + nx * k, y0 + uy * s + ny * k))
+    pts += [(x1 - ux * lead, y1 - uy * lead), (x1, y1)]
+    return f'<polyline points="{" ".join(f"{px:.1f},{py:.1f}" for px, py in pts)}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round"/>'
+
+
 # ---------- Temat 1: ruch harmoniczny i jego wykresy ----------
 
 def f_membrana():
-    b = []
-    for k, (xm, title) in enumerate([(-4, "x = −4 cm"), (0, "x = 0"), (2, "x = +2 cm")]):
-        y = 70 + k * 112
-        a = Axes(130, y + 40, 540, 80, (-6, 6), (0, 1))
-        px = lambda x: a.p(x, 0)[0]  # noqa: E731
-        b += [wall(px(-6.6), y - 18, y + 18, -1), wall(px(6.6), y - 18, y + 18, 1),
-              spring(px(-6.6), y, px(xm), y, 8, 6), spring(px(xm), y, px(6.6), y, 8, 6),
-              f'<rect class="q-soft-glow" x="{px(xm) - 8:.1f}" y="{y - 24:.1f}" width="16" height="48" rx="4" fill="#1B4D6E18"/>',
-              line(px(0), y - 30, px(0), y + 46, MUTED, 1.2, dash="5 4"),
-              f'<line class="q-construct" x1="{px(xm):.1f}" y1="{y - 22:.1f}" x2="{px(xm):.1f}" y2="{y + 22:.1f}" stroke="{ACC}" stroke-width="5" stroke-linecap="round"/>']
-        b += [line(px(-6), y + 40, px(6) + 12, y + 40, INK, 1.2, arrow=True), text(px(6) + 14, y + 36, "x [cm]", "start", 12)]
-        for t in range(-6, 7, 2):
-            b += [line(px(t), y + 36, px(t), y + 44, INK, 1), text(px(t), y + 58, fmt(t) if t <= 0 else "+" + fmt(t), size=11, c=MUTED)]
-        b += [panel_title(20, y + 4, title)]
+    p = "dmem"
+    ax_x0, ax_w = 166, 366  # skala x in [-6, 6] cm -> 30.5 px / cm (lewa kolumna ma pełne 126 px!)
+    px = lambda x: ax_x0 + (x + 6) / 12.0 * ax_w  # noqa: E731
+    row_y = [92, 206, 320]
+    configs = [
+        ("(a)  x = −4 cm", -4, "w prawo (ku równowadze)"),
+        ("(b)  x = 0", 0, "równowaga"),
+        ("(c)  x = +2 cm", 2, "w lewo (½ długości z a)"),
+    ]
+    b = [
+        _qpanel(10, 10, 590, 386),
+        _qtxt(24, 32, "Trzy położenia membrany na sprężystym zawieszeniu", "start", 11.4, _QB, "bold", "q-construct-text"),
+        _qtxt(586, 32, "F_{wx} = −kx", "end", 11.0, _QO, "bold", "q-accent-text", italic=True),
+        # Wspólna pionowa linia położenia równowagi x = 0
+        _qln(px(0), 50, px(0), 366, _Q_MUTED, 1.2, dash="5 4"),
+        _qtxt(px(0), 46, "x = 0", "middle", 9.6, _Q_MUTED, "bold"),
+    ]
+    for (title, xm, subtitle), y in zip(configs, row_y):
+        b.append(f'<rect x="22" y="{y - 42}" width="566" height="98" rx="4" fill="{_Q_PAPER}" stroke="{_Q_CARD_BORDER}" stroke-width="0.9"/>')
+        b.append(_qtxt(32, y - 5, title, "start", 11.2, _Q_INK, "bold"))
+        b.append(_qtxt(32, y + 13, subtitle, "start", 8.6, _Q_MUTED))
+
+        # Sztywne ramy obudowy głośnika
+        xl, xr = px(-6.4), px(6.4)
+        b.append(_qwall(xl, y - 22, y + 22, -1, 8))
+        b.append(_qwall(xr, y - 22, y + 22, 1, 8))
+
+        # Sprężyny zawieszenia (ściśnięta gęstsza, rozciągnięta rzadsza — stała liczba zwojów n=8)
+        mx = px(xm)
+        b.append(_qspring(xl, y, mx - 6, y, 8, 6.2, _Q_INK, 1.5, 6))
+        b.append(_qspring(mx + 6, y, xr, y, 8, 6.2, _Q_INK, 1.5, 6))
+
+        # Membrana (q-fill + q-ghost -> monochromatyczna w Feynman!)
+        b.append(f'<rect class="q-soft-glow" x="{mx - 10:.1f}" y="{y - 26:.1f}" width="20" height="52" rx="4" fill="#244F7A18"/>')
+        b.append(f'<rect class="q-fill" x="{mx - 5.5:.1f}" y="{y - 23:.1f}" width="11" height="46" rx="2.5" fill="{_QF}" stroke="none"/>')
+        b.append(f'<rect class="q-ghost" x="{mx - 5.5:.1f}" y="{y - 23:.1f}" width="11" height="46" rx="2.5" fill="none" stroke="{_QB}" stroke-width="2.0"/>')
+        b.append(f'<circle class="q-solid" cx="{mx:.1f}" cy="{y:.1f}" r="2.8" fill="{_QB}"/>')
+
+        # Wektor siły wypadkowej F_w (skala dokładna: x = -4 -> +4 jedn., x = +2 -> -2 jedn.)
         if xm == -4:
-            b += [f'<line class="q-accent" x1="{px(xm):.1f}" y1="{y - 32:.1f}" x2="{px(xm + 4):.1f}" y2="{y - 32:.1f}" stroke="{RED}" stroke-width="2.6" marker-end="url(#ar)"/>',
-                  qtext(px(xm + 4) + 6, y - 28, "F_w", "q-accent-text", "start", 14, RED, True)]
+            x_end = px(xm + 4)
+            b.append(_qln(mx, y - 31, x_end, y - 31, _QO, 2.5, cls="q-accent", arrow="end", prefix=p))
+            b.append(_qtxt(x_end + 8, y - 27, "F_w", "start", 11.2, _QO, "bold", "q-accent-text", italic=True))
         elif xm == 2:
-            b += [f'<line class="q-accent" x1="{px(xm):.1f}" y1="{y - 32:.1f}" x2="{px(xm - 2):.1f}" y2="{y - 32:.1f}" stroke="{RED}" stroke-width="2.6" marker-end="url(#ar)"/>',
-                  qtext(px(xm - 2) - 6, y - 28, "F_w", "q-accent-text", "end", 14, RED, True)]
+            x_end = px(xm - 2)
+            b.append(_qln(mx, y - 31, x_end, y - 31, _QO, 2.5, cls="q-accent", arrow="end", prefix=p))
+            b.append(_qtxt(x_end - 8, y - 27, "F_w", "end", 11.2, _QO, "bold", "q-accent-text", italic=True))
         else:
-            b += [qtext(px(0) + 10, y - 28, "F_w = 0", "q-construct-text", "start", 14, ACC, True)]
-    return dual(svg(760, 400, "".join(b)))
+            b.append(_qtxt(mx + 12, y - 27, "F_w = 0", "start", 10.6, _QB, "bold", "q-construct-text"))
+
+        # Oś x [cm] pod membraną
+        ay = y + 36
+        b.append(_qln(px(-6), ay, px(6) + 14, ay, _Q_INK, 1.2, arrow="end", prefix=p))
+        b.append(_qtxt(px(6) + 18, ay + 4, "x [cm]", "start", 9.0, _Q_INK, "bold"))
+        for t in range(-6, 7, 2):
+            tx = px(t)
+            b.append(_qln(tx, ay - 3, tx, ay + 3, _Q_INK, 1.0))
+            lbl = fmt(t) if t <= 0 else "+" + fmt(t)
+            b.append(_qtxt(tx, ay + 14, lbl, "middle", 8.9, _Q_MUTED))
+
+    return _qsvg(p, 610, 406, "Trzy położenia membrany i zwrot siły harmonicznej", b)
 
 
 def f_fazy():
@@ -187,112 +344,344 @@ def f_wykresy_faza():
 # ---------- Temat 2: siła sprężystości i okres ----------
 
 def f_sprezyna_pionowa():
-    a = Axes(60, 405, 560, 380, (-22, 30), (-7, 32))
-    x0_sup, y_sup = a.p(0, 30)
-    b = [hline_hatch(x0_sup - 48, x0_sup + 48, y_sup),
-         f'<circle cx="{x0_sup:.1f}" cy="{y_sup:.1f}" r="3.2" fill="{INK}"/>',
-         spring(x0_sup, y_sup, *a.p(0, 3.6), 12, 8, INK, 1.7),
-         f'<line x1="{x0_sup:.1f}" y1="{a.p(0, 3.6)[1]:.1f}" x2="{x0_sup:.1f}" y2="{a.p(0, 2.5)[1]:.1f}" stroke="{INK}" stroke-width="1.6"/>',
-         seg(a, (-6, 10), (7, 10), MUTED, 1.2, dash="5 4"),
-         lab(a, 7.6, 10, "koniec sprężyny bez obciążenia", "start", 12, MUTED, dy=4)]
-    cx, cy = a.p(0, 0)
-    r = a.p(1.9, 0)[0] - cx
-    # Oprawka lampy + klosz w środku masy (0, 0)
-    b += [f'<rect class="q-construct" x="{cx - 5:.1f}" y="{cy - r - 6:.1f}" width="10" height="7" rx="1.5" fill="{ACC}" stroke="{INK}" stroke-width="1.2"/>',
-          f'<circle class="q-star-fill" cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="url(#sphere-grad)" stroke="{INK}" stroke-width="1.5"/>',
-          dot(cx, cy, 2.8),
-          seg(a, (-16, 0), (16, 0), MUTED, 1.2, dash="5 4"),
-          lab(a, 16.6, 0, "równowaga", "start", 12, MUTED, dy=4),
-          # Równe długości wektorów w równowadze: |F_s| = |F_g| = 6,5 jedn.
-          f'<line class="q-construct" x1="{cx:.1f}" y1="{cy:.1f}" x2="{a.p(0, 6.5)[0]:.1f}" y2="{a.p(0, 6.5)[1]:.1f}" stroke="{ACC}" stroke-width="2.6" marker-end="url(#ar)"/>',
-          f'<text class="q-construct-text" x="{a.p(-2.2, 5.6)[0]:.1f}" y="{a.p(-2.2, 5.6)[1]:.1f}" text-anchor="end" font-size="14" fill="{ACC}" font-style="italic" font-weight="bold">F<tspan baseline-shift="sub" font-size="72%">s</tspan></text>',
-          f'<line class="q-accent" x1="{cx:.1f}" y1="{cy:.1f}" x2="{a.p(0, -6.5)[0]:.1f}" y2="{a.p(0, -6.5)[1]:.1f}" stroke="{RED}" stroke-width="2.6" marker-end="url(#ar)"/>',
-          f'<text class="q-accent-text" x="{a.p(1.0, -5.8)[0]:.1f}" y="{a.p(1.0, -5.8)[1]:.1f}" font-size="14" fill="{RED}" font-style="italic" font-weight="bold">F<tspan baseline-shift="sub" font-size="72%">g</tspan></text>']
-    def vdim(x, y0, y1, s):
-        (px, p0), (_, p1) = a.p(x, y0), a.p(x, y1)
-        return (line(px, p0, px, p1, INK, 1.3, arrow=True) + line(px, p1, px, p0, INK, 1.3, arrow=True)
-                + text(px - 8, (p0 + p1) / 2 + 5, s, "end", 13))
-    b += [vdim(-10, 30, 10, "l_0 = 20 cm"), vdim(-10, 10, 0, "Δl_0 = 10 cm"),
-          seg(a, (-11.5, 30), (-6, 30), MUTED, 1, dash="3 3"),
-          seg(a, (-11.5, 10), (-6, 10), MUTED, 1, dash="3 3"),
-          seg(a, (-11.5, 0), (-16, 0), MUTED, 1, dash="3 3")]
-    b += [vec(a, (24, 0), (24, 8), INK, 1.6), lab(a, 24.6, 7, "y", "start", 14, italic=True),
-          lab(a, 24.6, 0, "0", "start", 12, MUTED, dy=4)]
-    return svg(700, 430, "".join(b)).replace("<svg ", '<svg data-dual-style="quanta" ', 1)
+    p = "dspr"
+    # Wspólna skala pionowa: sufit y_top = 64 (l = 0 cm), 1 cm = 7.4 px
+    scale = 7.4
+    y_top = 66
+    y_l0 = y_top + 20 * scale       # 214.0 (koniec bez obciążenia)
+    y_eq = y_top + 30 * scale       # 288.0 (środek masy lampy w równowadze)
+    x_free = 132                    # sprężyna swobodna
+    x_load = 258                    # sprężyna obciążona
+    r_lamp = 15.5
+    vec_len = 56                    # dokładnie równe długości |F_s| = |F_g|
+
+    b = [
+        _qpanel(10, 10, 404, 396, "(a) Lampa na pionowej sprężynie w równowadze"),
+        _qpanel(428, 10, 172, 396, "(b) Bilans sił i osie"),
+
+        # Wspólna belka sufitowa (sztywne zamocowanie)
+        _qhbeam(72, 336, y_top, 10),
+
+        # Linie odniesienia poziome (l0, równowaga)
+        _qln(78, y_l0, 344, y_l0, _Q_MUTED, 1.0, dash="4 3"),
+        _qln(78, y_eq, 384, y_eq, _Q_MUTED, 1.0, dash="4 3"),
+
+        # --- Sprężyna bez obciążenia (po lewej) ---
+        f'<circle cx="{x_free}" cy="{y_top}" r="3.0" fill="{_Q_INK}"/>',
+        _qspring(x_free, y_top, x_free, y_l0, 11, 7.2, _Q_MUTED, 1.4, 8),
+        f'<circle class="q-star-fill" cx="{x_free}" cy="{y_l0}" r="3.2" fill="{_Q_PAPER}" stroke="{_Q_MUTED}" stroke-width="1.3"/>',
+        _qtxt(x_free, y_l0 + 18, "bez obciążenia", "middle", 9.2, _Q_MUTED),
+
+        # Wymiar l0 = 20 cm (po lewej od wolnej sprężyny, z wygodnym marginesem)
+        _qln(88, y_top, 88, y_l0, _Q_INK, 1.2, arrow="both", prefix=p),
+        _qtxt(82, (y_top + y_l0) / 2 + 4, "l_0 = 20 cm", "end", 9.3, _Q_INK, "bold"),
+
+        # --- Sprężyna z lampą w równowadze (po prawej) ---
+        f'<circle cx="{x_load}" cy="{y_top}" r="3.0" fill="{_Q_INK}"/>',
+        _qspring(x_load, y_top, x_load, y_eq - r_lamp - 7, 11, 7.6, _Q_INK, 1.65, 9),
+        _qln(x_load, y_eq - r_lamp - 7, x_load, y_eq - r_lamp - 2, _Q_INK, 1.6),
+        # Oprawka lampy + klosz
+        f'<rect class="q-fill" x="{x_load - 6:.1f}" y="{y_eq - r_lamp - 6:.1f}" width="12" height="7" rx="1.5" fill="{_QF}" stroke="{_Q_INK}" stroke-width="1.3"/>',
+        f'<circle class="q-star-fill" cx="{x_load}" cy="{y_eq}" r="{r_lamp}" fill="url(#{p}-sphere)" stroke="{_Q_INK}" stroke-width="1.5"/>',
+        f'<circle cx="{x_load}" cy="{y_eq}" r="2.6" fill="{_Q_INK}"/>',
+
+        # Wektory sił w równowadze: |F_s| = |F_g| = 56 px
+        _qln(x_load, y_eq, x_load, y_eq - vec_len, _QB, 2.5, cls="q-construct", arrow="end", prefix=p),
+        _qtxt(x_load - 16, y_eq - vec_len + 6, "F_s", "end", 11.4, _QB, "bold", "q-construct-text", italic=True),
+        _qln(x_load, y_eq, x_load, y_eq + vec_len, _QO, 2.5, cls="q-accent", arrow="end", prefix=p),
+        _qtxt(x_load + 12, y_eq + vec_len - 2, "F_g", "start", 11.4, _QO, "bold", "q-accent-text", italic=True),
+
+        # Wymiar Δl0 = 10 cm
+        _qln(314, y_l0, 314, y_eq, _QO, 1.3, cls="q-accent", arrow="both", prefix=p),
+        _qtxt(320, (y_l0 + y_eq) / 2 + 4, "Δl_0 = 10 cm", "start", 9.0, _QO, "bold", "q-accent-text"),
+
+        # Etykiety linii poziomych
+        _qtxt(194, y_l0 - 6, "koniec swobodny", "middle", 8.6, _Q_MUTED),
+        _qtxt(280, y_eq + 14, "równowaga", "start", 9.0, _Q_MUTED),
+
+        # Oś pionowa y (w górę, początek 0 w położeniu równowagi)
+        _qln(376, y_eq + 16, 376, y_eq - 72, _Q_INK, 1.4, arrow="end", prefix=p),
+        _qtxt(383, y_eq - 66, "y", "start", 11.4, _Q_INK, "bold", italic=True),
+        _qln(371, y_eq, 381, y_eq, _Q_INK, 1.2),
+        _qtxt(386, y_eq + 4, "0", "start", 9.8, _Q_MUTED, "bold"),
+
+        # Opis skali na dole
+        _qbadge(24, 366, 376, 26, "Wektor F_s i wektor F_g mają jednakową długość (F_s = F_g).", _QF, _QB, _QB, "q-construct-text", 9.4),
+
+        # --- Panel (b): diagram ciała swobodnego i wzory ---
+        _qtxt(514, 56, "Diagram sił (równowaga)", "middle", 9.5, _Q_MUTED, "bold"),
+        _qln(514, 126, 514, 78, _QB, 2.5, cls="q-construct", arrow="end", prefix=p),
+        _qtxt(524, 88, "F_s = k·Δl_0", "start", 9.6, _QB, "bold", "q-construct-text"),
+        _qln(514, 126, 514, 174, _QO, 2.5, cls="q-accent", arrow="end", prefix=p),
+        _qtxt(524, 168, "F_g = mg", "start", 9.6, _QO, "bold", "q-accent-text"),
+        f'<circle class="q-solid" cx="514" cy="126" r="5" fill="{_Q_INK}"/>',
+
+        _qln(442, 198, 586, 198, _Q_FRAME, 1.0),
+        _qtxt(442, 222, "Dane na rysunku:", "start", 9.6, _Q_MUTED, "bold"),
+        _qtxt(442, 240, "l_0 = 20 cm", "start", 10.2, _Q_INK),
+        _qtxt(442, 258, "Δl_0 = 10 cm", "start", 10.2, _QO, "bold", "q-accent-text"),
+
+        _qln(442, 276, 586, 276, _Q_FRAME, 1.0),
+        _qtxt(442, 298, "W równowadze:", "start", 9.6, _Q_MUTED, "bold"),
+        _qbadge(440, 308, 148, 28, "k·Δl_0 = mg", _QW, _QO, _QO, "q-accent-text", 10.2),
+        _qtxt(442, 356, "Po wychyleniu o y:", "start", 9.4, _Q_MUTED, "bold"),
+        _qbadge(440, 366, 148, 28, "F_{wy} = −k·y", _QF, _QB, _QB, "q-construct-text", 10.2),
+    ]
+    return _qsvg(p, 610, 416, "Lampa na pionowej sprężynie w położeniu równowagi", b)
 
 
 def f_wahadlo():
-    s = 3.4
-    ox, oy = 330, 42
+    p = "dwah"
+    # Główny rysunek w panelu (a): dokładny kąt θ = 8°, l = 100 cm
+    s = 2.45
+    ox, oy = 188, 62
     th = math.radians(8)
     P = lambda X, Y: (ox + X * s, oy + Y * s)  # noqa: E731
-    bx, by = P(100 * math.sin(th), 100 * math.cos(th))
     ex, ey = P(0, 100)
-    b = [line(ox - 74, oy, ox + 74, oy, INK, 2.2)]
-    xx = ox - 70
-    while xx < ox + 72:
-        b.append(line(xx, oy, xx + 8, oy - 8, "#A89F90", 1))
-        xx += 9
-    # Uchwyt wahadła w punkcie O
-    b += [f'<polygon class="q-fill" points="{ox-8},{oy} {ox+8},{oy} {ox},{oy+9}" fill="{FILL}" stroke="{INK}" stroke-width="1.2"/>',
-          line(ox, oy + 5, ex, ey, MUTED, 1.2, dash="5 4"),
-          line(ox, oy + 5, bx, by, INK, 1.7),
-          dot(ox, oy + 5, 4),
-          text(ox - 12, oy + 20, "O", "end", 14, weight="bold")]
-    # łuk toru i kąt wychylenia
-    pts = [P(100 * math.sin(math.radians(d / 4)), 100 * math.cos(math.radians(d / 4))) for d in range(-40, 41)]
-    b += [poly(pts, MUTED, 1.2, dash="3 4"),
-          arc(ox, oy + 5, 68, -90, -82, INK, 1.3),
-          text(ox + 9, oy + 95, "θ", "middle", 14, italic=True)]
-    b += [f'<circle class="q-ghost" cx="{ex:.1f}" cy="{ey:.1f}" r="11" fill="none" stroke="{MUTED}" stroke-width="1.2" stroke-dasharray="3 3"/>',
-          f'<circle class="q-star-fill" cx="{bx:.1f}" cy="{by:.1f}" r="11.5" fill="url(#sphere-grad)" stroke="{INK}" stroke-width="1.4"/>']
-    L = 40 * s
-    b += [f'<line class="q-accent" x1="{bx:.1f}" y1="{by:.1f}" x2="{bx:.1f}" y2="{by + L:.1f}" stroke="{RED}" stroke-width="2.6" marker-end="url(#ar)"/>',
-          f'<text class="q-accent-text" x="{bx + 9:.1f}" y="{by + L - 4:.1f}" font-size="14" fill="{RED}" font-style="italic" font-weight="bold">F<tspan baseline-shift="sub" font-size="72%">g</tspan></text>']
-    tx, ty = -math.cos(th), math.sin(th)
-    ft = L * math.sin(th)
-    b += [f'<line class="q-construct" x1="{bx:.1f}" y1="{by:.1f}" x2="{bx + tx * ft * 3.2:.1f}" y2="{by + ty * ft * 3.2:.1f}" stroke="{ACC}" stroke-width="2.6" marker-end="url(#ar)"/>',
-          f'<text class="q-construct-text" x="{bx + tx * ft * 1.6:.1f}" y="{by + ty * ft * 1.6 + 26:.1f}" text-anchor="middle" font-size="14" fill="{ACC}" font-style="italic" font-weight="bold">F<tspan baseline-shift="sub" font-size="72%">t</tspan></text>']
+    bx, by = P(100 * math.sin(th), 100 * math.cos(th))
+    # Łuk toru
+    arc_pts = [P(100 * math.sin(math.radians(d / 4)), 100 * math.cos(math.radians(d / 4))) for d in range(-44, 45)]
+    arc_d = " ".join(f"{x:.1f},{y:.1f}" for x, y in arc_pts)
+    # Długości wektorów (skala spójna z oryginałem: F_t ×3,2 względem F_g)
+    Lg = 72
+    Fg_end = (bx, by + Lg)
     nx, ny = (ox - bx), (oy + 5 - by)
-    n = math.hypot(nx, ny)
-    b += [arrow(bx, by, bx + nx / n * 90, by + ny / n * 90, GREEN, 2.4),
-          text(bx + nx / n * 90 + 10, by + ny / n * 90 + 4, "F_n", "start", 14, GREEN, True)]
-    b += [text(ox - 18, (oy + ey) / 2 + 40, "l = 100 cm", "end", 13),
-          text(ex - 16, ey + 34, "równowaga", "end", 12, MUTED),
-          text(20, 560, "Strzałka F_t narysowana w powiększeniu (×3,2) względem F_g.", "start", 11, MUTED)]
-    return svg(660, 574, "".join(b)).replace("<svg ", '<svg data-dual-style="quanta" ', 1)
+    nn = math.hypot(nx, ny)
+    Fn_end = (bx + nx / nn * 74, by + ny / nn * 74)
+    tx, ty = -math.cos(th), math.sin(th)
+    ft_len = Lg * math.sin(th) * 3.2  # powiększenie ×3,2
+    Ft_end = (bx + tx * ft_len, by + ty * ft_len)
+
+    # Panel (b): powiększony poglądowo trójkąt rozkładu siły F_g (kąt poglądowy 26°)
+    tx0, ty0 = 492, 92
+    phi = math.radians(26)
+    H = 98
+    t_fg = (tx0, ty0 + H)
+    t_fn = (tx0 + H * math.cos(phi) * math.sin(phi), ty0 + H * math.cos(phi) * math.cos(phi))
+    # symbol kąta prostego przy t_fn
+    ux_n, uy_n = math.sin(phi), math.cos(phi)
+    ux_t, uy_t = -math.cos(phi), math.sin(phi)
+    sq = 9
+    rp1 = (t_fn[0] - ux_n * sq, t_fn[1] - uy_n * sq)
+    rp2 = (rp1[0] + ux_t * sq, rp1[1] + uy_t * sq)
+    rp3 = (t_fn[0] + ux_t * sq, t_fn[1] + uy_t * sq)
+
+    b = [
+        _qpanel(10, 10, 384, 426, "(a) Wahadło matematyczne (θ = 8°)"),
+        _qpanel(408, 10, 192, 426, "(b) Rozkład siły F_g"),
+
+        # Sztywny statyw laboratoryjny (belka pozioma + uchwyt trójkątny w O)
+        _qhbeam(104, 272, oy, 10),
+        f'<polygon class="q-fill" points="{ox - 9},{oy} {ox + 9},{oy} {ox},{oy + 10}" fill="{_QF}" stroke="{_Q_INK}" stroke-width="1.3"/>',
+
+        # Pionowa linia równowagi i nić
+        _qln(ox, oy + 6, ex, ey + 14, _Q_MUTED, 1.15, dash="5 4"),
+        _qln(ox, oy + 6, bx, by, _Q_INK, 1.7),
+        f'<circle cx="{ox}" cy="{oy + 6}" r="3.6" fill="{_Q_INK}"/>',
+        _qtxt(ox - 13, oy + 20, "O", "end", 11.4, _Q_INK, "bold"),
+
+        # Łuk toru i kąt wychylenia θ = 8°
+        f'<polyline points="{arc_d}" fill="none" stroke="{_Q_MUTED}" stroke-width="1.1" stroke-dasharray="3 3"/>',
+        arc(ox, oy + 6, 66, -90, -82, _Q_INK, 1.3),
+        _qtxt(ox + 15, oy + 87, "θ = 8°", "start", 10.2, _Q_INK, "bold", italic=False),
+
+        # Duch kulki w położeniu równowagi + rzeczywista kulka
+        f'<circle class="q-ghost" cx="{ex:.1f}" cy="{ey:.1f}" r="10.5" fill="none" stroke="{_Q_MUTED}" stroke-width="1.2" stroke-dasharray="3 3"/>',
+        _qtxt(ex - 16, ey + 24, "równowaga", "end", 9.4, _Q_MUTED),
+        f'<circle class="q-star-fill" cx="{bx:.1f}" cy="{by:.1f}" r="11.2" fill="url(#{p}-sphere)" stroke="{_Q_INK}" stroke-width="1.45"/>',
+
+        # Długość l = 100 cm
+        _qtxt(ox - 14, (oy + ey) / 2 + 12, "l = 100 cm", "end", 10.4, _Q_INK, "bold"),
+
+        # Siły działające na kulkę
+        _qln(bx, by, Fn_end[0], Fn_end[1], _QG, 2.3, cls="q-construct", arrow="end", prefix=p),
+        _qtxt(Fn_end[0] + 10, Fn_end[1] + 2, "F_n", "start", 11.2, _QG, "bold", "q-construct-text", italic=True),
+        _qln(bx, by, Fg_end[0], Fg_end[1], _QO, 2.5, cls="q-accent", arrow="end", prefix=p),
+        _qtxt(Fg_end[0] + 9, Fg_end[1] - 2, "F_g", "start", 11.2, _QO, "bold", "q-accent-text", italic=True),
+        _qln(bx, by, Ft_end[0], Ft_end[1], _QB, 2.5, cls="q-construct", arrow="end", prefix=p),
+        _qtxt((bx + Ft_end[0]) / 2 - 4, Ft_end[1] + 19, "F_t", "middle", 11.2, _QB, "bold", "q-construct-text", italic=True),
+
+        # Przypis o skali strzałki F_t
+        _qtxt(24, 422, "Strzałka F_t narysowana w powiększeniu (×3,2) względem F_g.", "start", 9.0, _Q_MUTED),
+
+        # --- Panel (b): powiększony trójkąt rozkładu F_g ---
+        _qtxt(504, 56, "kąt θ powiększony poglądowo", "middle", 9.1, _Q_MUTED),
+        _qln(tx0, ty0, t_fn[0], t_fn[1], _Q_MUTED, 1.3, dash="4 3"),
+        _qln(tx0, ty0, t_fg[0], t_fg[1], _QO, 2.4, cls="q-accent", arrow="end", prefix=p),
+        _qln(t_fn[0], t_fn[1], t_fg[0], t_fg[1], _QB, 2.3, cls="q-construct", arrow="end", prefix=p),
+        f'<polyline points="{rp1[0]:.1f},{rp1[1]:.1f} {rp2[0]:.1f},{rp2[1]:.1f} {rp3[0]:.1f},{rp3[1]:.1f}" fill="none" stroke="{_Q_INK}" stroke-width="1.1"/>',
+        arc(tx0, ty0, 30, 90 - 26, 90, _Q_INK, 1.2),
+        _qtxt(tx0 + 8, ty0 + 46, "θ", "start", 10.6, _Q_INK, "bold", italic=True),
+        _qtxt(tx0 - 8, ty0 + H * 0.56, "F_g", "end", 10.8, _QO, "bold", "q-accent-text", italic=True),
+        _qtxt(t_fn[0] + 6, ty0 + H * 0.44, "F_g cos θ", "start", 9.4, _Q_MUTED),
+        _qtxt((t_fn[0] + t_fg[0]) / 2 + 2, (t_fn[1] + t_fg[1]) / 2 + 16, "F_t", "middle", 10.8, _QB, "bold", "q-construct-text", italic=True),
+
+        _qln(422, 224, 586, 224, _Q_FRAME, 1.0),
+        _qtxt(422, 246, "Składowa styczna:", "start", 9.5, _Q_MUTED, "bold"),
+        _qbadge(420, 256, 168, 28, "F_t = −mg·sin θ", _QF, _QB, _QB, "q-construct-text", 10.0),
+        _qtxt(504, 304, "Dla małych kątów (θ ≪ 1 rad):", "middle", 8.9, _Q_MUTED),
+        _qtxt(504, 321, "sin θ ≈ θ   ⇒   ruch harmoniczny", "middle", 9.0, _Q_INK, "bold"),
+
+        _qln(422, 338, 586, 338, _Q_FRAME, 1.0),
+        _qtxt(422, 358, "Okres małych drgań:", "start", 9.5, _Q_MUTED, "bold"),
+        _qbadge(420, 368, 168, 30, "T = 2π√(l / g)", _QW, _QO, _QO, "q-accent-text", 10.8),
+        _qtxt(504, 417, "l mierzymy do środka masy kulki", "middle", 8.8, _Q_MUTED),
+    ]
+    return _qsvg(p, 610, 446, "Wahadło matematyczne i rozkład siły grawitacji", b)
 
 
 def f_pomiar_wahadla():
-    a = Axes(80, 320, 560, 280, (0, 1.2), (0, 5))
+    p = "dpom"
+    a = Axes(60, 274, 300, 198, (0, 1.24), (0, 5.2))
     tri = " ".join("%.1f,%.1f" % a.p(x, y) for x, y in [(0.25, 1), (1, 1), (1, 4)])
     (px0, py0), (px1, py1) = a.p(0, 0), a.p(1.2, 4.8)
-    b = [a.draw([0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2], [0, 1, 2, 3, 4, 5], "l [m]", "T² [s²]"),
-         f'<polygon class="q-fill" points="{tri}" fill="#1B4D6E18" stroke="none"/>',
-         f'<line class="q-construct" x1="{px0:.1f}" y1="{py0:.1f}" x2="{px1:.1f}" y2="{py1:.1f}" stroke="{ACC}" stroke-width="2.6"/>',
-         seg(a, (0.25, 1), (1, 1), INK, 1.3, dash="5 4"),
-         seg(a, (1, 1), (1, 4), INK, 1.3, dash="5 4"), lab(a, 0.625, 1, "Δl = 0,75 m", "middle", 13, dy=20),
-         lab(a, 1.02, 2.5, "Δ(T²) = 3,00 s²", "start", 13)]
-    for q in [(0.25, 1), (0.5, 2), (0.75, 3), (1, 4)]:
-        b += [qdot(*a.p(*q), 5, ACC)]
-    return dual(svg(720, 360, "".join(b)))
+
+    grid = []
+    for tx in (0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2):
+        gx, _ = a.p(tx, 0)
+        if tx > 0:
+            grid.append(_qln(gx, 274, gx, 76, _Q_GRID, 0.9))
+        grid.append(_qtxt(gx, 290, fmt(tx), "middle", 9.6, _Q_INK))
+    for ty in (0, 1, 2, 3, 4, 5):
+        _, gy = a.p(0, ty)
+        if ty > 0:
+            grid.append(_qln(60, gy, 360, gy, _Q_GRID, 0.9))
+        grid.append(_qtxt(52, gy + 3.5, fmt(ty), "end", 9.6, _Q_INK))
+
+    # Mini-tabela punktów w panelu (b)
+    tbl_y = 66
+    rows = [("l [m]", "T² [s²]"), ("0,25", "1,00"), ("0,50", "2,00"), ("0,75", "3,00"), ("1,00", "4,00")]
+    tbl = []
+    for i, (c1, c2) in enumerate(rows):
+        ry = tbl_y + i * 20
+        bg = _QF if i == 0 else _Q_PAPER
+        wgt = "bold" if i == 0 else ""
+        tbl.append(f'<rect class="q-fill" x="424" y="{ry}" width="160" height="20" fill="{bg}" stroke="{_Q_FRAME}" stroke-width="0.9"/>')
+        tbl.append(_qln(504, ry, 504, ry + 20, _Q_FRAME, 0.9))
+        tbl.append(_qtxt(464, ry + 13.5, c1, "middle", 9.4, _Q_INK, wgt))
+        tbl.append(_qtxt(544, ry + 13.5, c2, "middle", 9.4, _Q_INK, wgt))
+
+    b = [
+        _qpanel(10, 10, 384, 316, "(a) Wykres T²(l) z trójkątem nachylenia"),
+        _qpanel(408, 10, 192, 316, "(b) Wyznaczenie g z prostej"),
+
+        *grid,
+        _qln(60, 274, 376, 274, _Q_INK, 1.45, arrow="end", prefix=p),
+        _qln(60, 274, 60, 56, _Q_INK, 1.45, arrow="end", prefix=p),
+        _qtxt(68, 63, "T² [s²]", "start", 10.6, _Q_INK, "bold"),
+        _qtxt(376, 307, "l [m]", "end", 10.6, _Q_INK, "bold"),
+
+        # Trójkąt nachylenia
+        f'<polygon class="q-fill" points="{tri}" fill="{_QW}" opacity="0.65" stroke="none"/>',
+        f'<polyline class="q-accent q-dash" points="{" ".join("%.1f,%.1f" % a.p(x, y) for x, y in [(0.25, 1), (1, 1), (1, 4)])}" fill="none" stroke="{_QO}" stroke-width="1.5" stroke-dasharray="5 3"/>',
+        _qtxt(*a.p(0.625, 1), "Δl = 0,75 m", "middle", 9.6, _QO, "bold", "q-accent-text"),
+        _qtxt(a.p(1.03, 2.5)[0], a.p(1.03, 2.5)[1] + 4, "Δ(T²) = 3,00 s²", "start", 9.0, _QO, "bold", "q-accent-text"),
+
+        # Prosta T² = (4π²/g)·l
+        _qln(px0, py0, px1, py1, _QB, 2.5, cls="q-construct"),
+        # Punkty pomiarowe
+        *[f'<circle class="q-solid" cx="{a.p(*q)[0]:.1f}" cy="{a.p(*q)[1]:.1f}" r="4.4" fill="{_QO}" stroke="{_Q_PAPER}" stroke-width="1.1"/>'
+          for q in [(0.25, 1), (0.5, 2), (0.75, 3), (1, 4)]],
+
+        # Przesunięcie etykiety Δl pod bok trójkąta (usuwamy poprzednią nakładkę powyżej)
+        # --- Panel (b): tabela + rachunek ---
+        _qtxt(504, 56, "Punkty pomiarowe", "middle", 9.4, _Q_MUTED, "bold"),
+        *tbl,
+        _qtxt(424, 186, "Zależność liniowa:", "start", 9.4, _Q_MUTED, "bold"),
+        _qtxt(424, 204, "T² = (4π² / g)·l", "start", 10.6, _QB, "bold", "q-construct-text"),
+        _qtxt(424, 228, "Współczynnik kierunkowy:", "start", 9.4, _Q_MUTED, "bold"),
+        _qtxt(424, 246, "a = Δ(T²) / Δl = 3,00 / 0,75", "start", 9.6, _Q_INK),
+        _qtxt(424, 263, "a = 4,00 s²/m", "start", 10.2, _Q_INK, "bold"),
+        _qbadge(422, 278, 164, 34, "g = 4π² / a ≈ 9,87 m/s²", _QW, _QO, _QO, "q-accent-text", 9.9),
+    ]
+    # Poprawka pozycji etykiety Δl = 0,75 m pod dolną krawędzią trójkąta
+    dl_x, dl_y = a.p(0.625, 1)
+    old_dl = _qtxt(dl_x, dl_y, "Δl = 0,75 m", "middle", 9.6, _QO, "bold", "q-accent-text")
+    new_dl = _qtxt(dl_x, dl_y + 15, "Δl = 0,75 m", "middle", 9.6, _QO, "bold", "q-accent-text")
+    svg_out = _qsvg(p, 610, 336, "Wykres T²(l) dla wahadła matematycznego i wyznaczenie g", b)
+    return svg_out.replace(old_dl, new_dl, 1)
 
 
 # ---------- Temat 3: energia drgań i zderzenia ----------
 
 def f_energia_sprezyny():
-    a = Axes(80, 320, 560, 280, (0, 10), (0, 12))
+    p = "dene"
+    a = Axes(60, 274, 300, 198, (0, 10.5), (0, 12.8))
     tri = " ".join("%.1f,%.1f" % a.p(x, y) for x, y in [(0, 0), (6, 0), (6, 7.2)])
     (px0, py0), (px1, py1) = a.p(0, 0), a.p(10, 12)
-    b = [f'<polygon class="q-drg-hatch" points="{tri}" fill="#1B4D6E26" stroke="{ACC}" stroke-width="1"/>',
-         a.draw([0, 2, 4, 6, 8, 10], [0, 2, 4, 6, 8, 10, 12], "u = |Δl| [cm]", "F [N]"),
-         f'<line class="q-construct" x1="{px0:.1f}" y1="{py0:.1f}" x2="{px1:.1f}" y2="{py1:.1f}" stroke="{ACC}" stroke-width="2.7"/>',
-         seg(a, (6, 0), (6, 7.2), INK, 1.4, dash="5 4"),
-         qdot(*a.p(6, 7.2), 4.8, ACC),
-         lab(a, 5.8, 7.6, "F = 7,2 N", "end", 13),
-         qlab(a, 4.3, 1.6, "E_s", "q-construct-text", "middle", 16, ACC, True, weight="bold"),
-         qlab(a, 9.6, 12, "k = 120 N/m", "q-construct-text", "end", 13, ACC, dy=-6)]
-    return with_hatch(dual(svg(720, 360, "".join(b))))
+    (qx, qy) = a.p(6, 7.2)
+    (_, qy0) = a.p(0, 0)
+    (qx0, _) = a.p(0, 0)
+
+    grid = []
+    for tx in (0, 2, 4, 6, 8, 10):
+        gx, _ = a.p(tx, 0)
+        if tx > 0:
+            grid.append(_qln(gx, 274, gx, 76, _Q_GRID, 0.9))
+        grid.append(_qtxt(gx, 290, fmt(tx), "middle", 9.6, _Q_INK))
+    for ty in (0, 2, 4, 6, 8, 10, 12):
+        _, gy = a.p(0, ty)
+        if ty > 0:
+            grid.append(_qln(60, gy, 360, gy, _Q_GRID, 0.9))
+        grid.append(_qtxt(52, gy + 3.5, fmt(ty), "end", 9.6, _Q_INK))
+
+    ex, ey = a.p(4.2, 1.85)
+
+    b = [
+        _qpanel(10, 10, 384, 316, "(a) Wykres F(u) — pole trójkąta to E_s"),
+        _qpanel(408, 10, 192, 316, "(b) Obliczenie energii"),
+
+        *grid,
+        # Wypełnienie + kreskowanie trójkąta energii E_s
+        f'<polygon class="q-fill" points="{tri}" fill="{_QF}" stroke="none"/>',
+        f'<polygon class="q-drg-hatch" points="{tri}" fill="none" stroke="none"/>',
+
+        # Osie
+        _qln(60, 274, 376, 274, _Q_INK, 1.45, arrow="end", prefix=p),
+        _qln(60, 274, 60, 56, _Q_INK, 1.45, arrow="end", prefix=p),
+        _qtxt(68, 63, "F [N]", "start", 10.6, _Q_INK, "bold"),
+        _qtxt(376, 307, "u = |Δl| [cm]", "end", 10.2, _Q_INK, "bold"),
+
+        # Projekcja do punktu (6 cm; 7,2 N)
+        _qln(qx, qy0, qx, qy, _QO, 1.4, dash="4 3", cls="q-accent q-dash"),
+        _qln(qx0, qy, qx, qy, _QO, 1.4, dash="4 3", cls="q-accent q-dash"),
+
+        # Prosta Hooke'a F = k·u
+        _qln(px0, py0, px1, py1, _QB, 2.6, cls="q-construct"),
+        f'<circle class="q-solid" cx="{qx:.1f}" cy="{qy:.1f}" r="4.5" fill="{_QO}" stroke="{_Q_PAPER}" stroke-width="1.1"/>',
+
+        # Etykiety na wykresie (E_s w małej białej ramce, żeby kreski jej nie zakrywały!)
+        f'<rect class="q-badge" x="{ex - 17:.1f}" y="{ey - 12:.1f}" width="34" height="24" rx="3" fill="{_Q_PAPER}" stroke="{_QB}" stroke-width="1"/>',
+        _qtxt(ex, ey + 3.2, "E_s", "middle", 11.4, _QB, "bold", "q-construct-text", italic=True),
+        _qtxt(qx - 6, qy - 9, "F = 7,2 N", "end", 9.8, _QO, "bold", "q-accent-text"),
+        _qtxt(px1 - 4, py1 - 8, "k = 120 N/m", "end", 9.6, _QB, "bold", "q-construct-text"),
+
+        # --- Panel (b): mini-schemat sprężyny + obliczenia ---
+        _qwall(428, 56, 108, -1, 7),
+        # swobodna u = 0
+        _qspring(428, 70, 514, 70, 7, 4.8, _Q_MUTED, 1.3, 6),
+        _qtxt(522, 74, "u = 0", "start", 9.0, _Q_MUTED),
+        # rozciągnięta u = 6 cm
+        _qspring(428, 96, 548, 96, 7, 5.2, _Q_INK, 1.5, 6),
+        _qln(548, 96, 576, 96, _QO, 2.0, cls="q-accent", arrow="end", prefix=p),
+        _qtxt(563, 89, "F", "middle", 9.8, _QO, "bold", "q-accent-text", italic=True),
+        # linia pomiaru u
+        _qln(514, 70, 514, 114, _Q_MUTED, 0.9, dash="2 2"),
+        _qln(514, 112, 548, 112, _QB, 1.2, cls="q-construct", arrow="both", prefix=p),
+        _qtxt(531, 124, "u = 6 cm", "middle", 8.8, _QB, "bold", "q-construct-text"),
+
+        _qln(422, 138, 586, 138, _Q_FRAME, 1.0),
+        _qtxt(424, 160, "Dane:", "start", 9.4, _Q_MUTED, "bold"),
+        _qtxt(424, 178, "k = 120 N/m", "start", 10.0, _Q_INK),
+        _qtxt(424, 196, "u = 0,06 m", "start", 10.0, _Q_INK),
+        _qtxt(424, 214, "F = k·u = 7,2 N", "start", 10.0, _QO, "bold", "q-accent-text"),
+
+        _qln(422, 228, 586, 228, _Q_FRAME, 1.0),
+        _qtxt(504, 248, "Pole trójkąta pod wykresem:", "middle", 9.1, _Q_MUTED, "bold"),
+        _qtxt(504, 266, "E_s = ½·F·u = ½·k·u²", "middle", 10.0, _QB, "bold", "q-construct-text"),
+        _qbadge(422, 278, 164, 34, "E_s = 0,216 J", _QF, _QB, _QB, "q-construct-text", 10.8),
+    ]
+    return _qsvg(p, 610, 336, "Wykres siły F(u) i energia potencjalna sprężystości", b)
 
 
 def f_energia_drgan():
