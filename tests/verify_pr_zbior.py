@@ -27,6 +27,7 @@ with sync_playwright() as pw:
       return {n,out};}""")
     assert rep["n"] == 58, rep["n"]  # 57 z rozdziału 1.6 i 92.2 z rozdziału 1.4
     assert not rep["out"], rep["out"]
+    page.locator("#toc summary", has_text="Prawa Kirchhoffa").click()
     page.locator("#part-tabs button", has_text="Zbiór 2015").click()
     panel = page.locator("#panels .panel").first
     assert panel.locator(".intro-table table tr").count() == 9  # tabela pomiarów z zad. 144

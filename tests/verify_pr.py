@@ -46,14 +46,13 @@ with sync_playwright() as pw:
     if shots: page.screenshot(path=f"{shots}/pr-start.png", full_page=True)
     intro = page.locator("#topic-intro")
     for i, (title, sections, figures, answer) in enumerate(THEORY):
-        if i:
-            page.locator("#toc summary", has_text=title).click()
+        page.locator("#toc summary", has_text=title).click()
         assert intro.is_visible(), f"Brak wstępu: {title}"
         assert page.locator("#panels").is_hidden()
         assert intro.locator("h4").count() == sections
         assert intro.locator(".intro-question").count() == 2 * sections
         assert intro.locator("figure svg[role='img'][aria-label]").count() == figures
-        assert toc.nth(i).locator("[data-section]").count() == sections
+        assert page.locator("#toc details", has_text=title).first.locator("[data-section]").count() == sections
         last_answer = intro.locator(".intro-question details").last
         assert last_answer.locator("p").is_hidden()
         last_answer.locator("summary").focus()
@@ -63,6 +62,7 @@ with sync_playwright() as pw:
         intro.get_by_role("button", name="Dalej: Zadania CKE").click()
         assert intro.is_hidden()
         assert page.locator("#panels").is_visible()
+    page.locator("#toc summary", has_text="Prawa Kirchhoffa").click()
     page.locator("#part-tabs [data-part='theory']").click()
     page.locator("#mode").click()
     assert intro.is_hidden()
@@ -157,6 +157,9 @@ with sync_playwright() as pw:
     assert page.locator("#progress").inner_text() == f"{checked} / {total} oddanych"
     mobile = browser.new_page(viewport={"width": 390, "height": 839}, offline=True)
     mobile.goto(target + "#prad"); mobile.locator("#part-tabs button").first.wait_for()
+    mobile.locator("#toc-toggle").click()
+    mobile.locator("#toc summary", has_text=THEORY[0][0]).click()
+    mobile.locator("#toc").wait_for(state="hidden")
     assert mobile.locator("#topic-intro").is_visible()
     mobile.locator("#toc-toggle").click()
     mobile.locator("#toc summary", has_text=THEORY[-1][0]).click()

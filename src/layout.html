@@ -11,8 +11,12 @@
 <a class="skip" href="#pracownia">Przejdź do zadań</a>
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="#" aria-label="fizLOGOS — początek strony"><span class="mark" aria-hidden="true">φ</span><strong>fiz<span>LOGOS</span></strong></a>
+    <a class="brand" id="brand-home" href="#start" aria-label="fizLOGOS — strona startowa"><span class="mark" aria-hidden="true">φ</span><strong>fiz<span>LOGOS</span></strong></a>
     <div class="top-right">
+      <div class="top-nav-actions" role="group" aria-label="Nawigacja główna">
+        <button type="button" id="home-open" class="top-nav-btn" aria-pressed="false">Start</button>
+        <button type="button" id="tour-open" class="top-nav-btn" title="Krótki przewodnik po portalu">? Przewodnik</button>
+      </div>
       <div class="theme-switch" role="group" aria-label="Motyw wizualny">
         <button type="button" data-theme-pick="monografia" aria-pressed="true">Monografia</button>
         <button type="button" data-theme-pick="laboratorium" aria-pressed="false">Laboratorium</button>
@@ -32,6 +36,8 @@
   </div>
 </div>
 <main>
+  <section id="home-view" class="home-view" aria-label="Strona startowa fizLOGOS" hidden></section>
+  <div id="course-view">
   <section class="hero">
     <div class="wrap hero-inner">
       <div>
@@ -64,6 +70,7 @@
       <div id="next-step" class="next-step" hidden></div>
       <details class="transfer" id="bridge"><summary>Porównanie wiązek</summary><p id="transfer"></p></details>
     </section>
+  </div>
   </div>
 </main>
 <footer class="wrap footer">

@@ -105,7 +105,7 @@ with sync_playwright() as pw:
     assert page.locator("#progress").inner_text().startswith("0 / ")
 
     # 6. Przepływ kolejki "Do poprawy" z głównego kursu (błąd -> kolejka -> poprawa -> ✓ w kursie)
-    t_prad = page.evaluate("topicsIn('Prąd elektryczny')[0]")
+    t_prad = page.evaluate("topicOf('P1')")
     page.evaluate(f"goTo({t_prad}, 'cke2', {{scroll:false}})")
     panel = page.locator('.panel[data-side="cke2"]')
     panel.locator('[data-value="0"]').fill("999")

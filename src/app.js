@@ -38,9 +38,19 @@ const SECTIONS = [
   {name:"Fizyka atomowa",slug:"atomowa",dzial:"XI"},
   {name:"Fizyka jądrowa",slug:"jadrowa",dzial:"XII"}
 ];
+const TOPIC_ORDER = {
+  "Prąd elektryczny": ["P4", "P1", "P2", "P5", "P3"],
+  "Fale i optyka": ["FO01", "FO02", "FO04", "FO03"]
+};
 const sectionOf = t => bundles[t].section||"Termodynamika";
 const sectionInfo = name => SECTIONS.find(s=>s.name===name);
-const ORDER = SECTIONS.flatMap(s=>bundles.map((_,i)=>i).filter(i=>sectionOf(i)===s.name));
+const ORDER = SECTIONS.flatMap(s=>{
+  const idxs=bundles.map((_,i)=>i).filter(i=>sectionOf(i)===s.name);
+  const pref=TOPIC_ORDER[s.name];
+  if(!pref)return idxs;
+  const rank=i=>{const p=pref.indexOf(bundles[i].code);return p===-1?999:p;};
+  return idxs.sort((a,b)=>rank(a)-rank(b));
+});
 const topicsIn = name => ORDER.filter(t=>sectionOf(t)===name);
 const availableSections = SECTIONS.filter(section=>topicsIn(section.name).length);
 const sectionButtons = current => availableSections.map(section=>
@@ -139,15 +149,18 @@ const storage = {
 };
 const cache = storage.load();
 const hashSection = SECTIONS.find(s=>location.hash===`#${s.slug}`);
+const hashIsHome = location.hash==="#start";
 const lastTopic = cache.lastTopic&&typeof cache.lastTopic==="object"?cache.lastTopic:{};
 const validTopic = t => Number.isInteger(t)&&Boolean(bundles[t]);
+const hasSavedProgress = validTopic(cache.topic);
 const startTopic = () => {
   if(validTopic(cache.topic)&&(!hashSection||sectionOf(cache.topic)===hashSection.name))return cache.topic;
   if(hashSection)return validTopic(lastTopic[hashSection.name])&&sectionOf(lastTopic[hashSection.name])===hashSection.name?lastTopic[hashSection.name]:topicsIn(hashSection.name)[0];
-  return topicsIn("Mechanika")[0];
+  return topicsIn("Metody i pomiary")[0]??topicsIn("Mechanika")[0];
 };
 const state = {
   order:2,
+  view:hashIsHome?"home":hashSection?"course":hasSavedProgress?"course":"home",
   topic:startTopic(),
   lastTopic,
   compare:cache.compare===true,
@@ -333,6 +346,23 @@ function drawHero(name="Termodynamika"){
 }
 
 function renderChrome(){
+  if(state.view==="home"){
+    document.body.dataset.view="home";
+    document.title="fizLOGOS · Strona startowa";
+    $("home-view").hidden=false;
+    $("course-view").hidden=true;
+    $("toc-toggle").hidden=true;
+    $("home-open")?.setAttribute("aria-pressed","true");
+    if(typeof cleanupSimLab==="function")cleanupSimLab();
+    renderHome();
+    updateProgress();
+    return;
+  }
+  document.body.dataset.view="course";
+  $("home-view").hidden=true;
+  $("course-view").hidden=false;
+  $("toc-toggle").hidden=false;
+  $("home-open")?.setAttribute("aria-pressed","false");
   const b=bundles[state.topic], sec=sectionInfo(sectionOf(state.topic));
   state.lastTopic[sec.name]=state.topic;
   document.title=`fizLOGOS · ${sec.name}`;
@@ -506,6 +536,14 @@ function renderScienceLesson(){
 }
 
 function updateProgress(){
+  if(state.view==="home"){
+    const n=allKeys.filter(key=>state.answers[key]?.checked).length;
+    $("progress").textContent=`${n} / ${allKeys.length} oddanych`;
+    const fill=$("progress-fill");
+    if(fill)fill.style.width=`${allKeys.length?(n/allKeys.length)*100:0}%`;
+    if(typeof refreshTrainerBadge==="function")refreshTrainerBadge();
+    return;
+  }
   const own=new Set(topicsIn(sectionOf(state.topic)).map(String)), keys=allKeys.filter(key=>own.has(key.split("-")[0]));
   const n=keys.filter(key=>state.answers[key]?.checked).length;
   $("progress").textContent=`${n} / ${keys.length} oddanych`;
@@ -746,7 +784,137 @@ function sketch(canvas,answer,grid=false){
   canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);draw();
 }
 
+function countAllReview(){
+  const set=new Set(allKeys.filter(k=>taskStatus(k)==="bad"));
+  try{
+    const raw=JSON.parse(localStorage.getItem("fizlogos.trening.v3")||"{}");
+    if(Array.isArray(raw.examBadUids))raw.examBadUids.forEach(uid=>{const k=keyOfUid(uid);if(k&&taskStatus(k)!=="ok")set.add(k);});
+  }catch{/* brak zapisu */}
+  return set.size;
+}
+function renderHome(){
+  const box=$("home-view");
+  if(!box)return;
+  const totalTasks=allKeys.length;
+  const doneTasks=allKeys.filter(k=>state.answers[k]?.checked).length;
+  const totalPct=totalTasks?Math.round((doneTasks/totalTasks)*100):0;
+  const reviewCnt=countAllReview();
+  const simTopics=ORDER.filter(t=>typeof SIMS!=="undefined"&&SIMS[bundles[t].code]);
+  const contTopic=hasSavedProgress||doneTasks>0?state.topic:(topicsIn("Metody i pomiary")[0]??state.topic);
+  const contSec=sectionInfo(sectionOf(contTopic));
+  const contLabel=doneTasks>0||hasSavedProgress?`Kontynuuj: ${contSec.dzial}. ${contSec.name} · ${bundles[contTopic].title}`:`Zacznij od I. ${contSec.name}`;
+
+  const sectionCards=availableSections.map(sec=>{
+    const topics=topicsIn(sec.name);
+    const keys=allKeys.filter(k=>topics.includes(Number(k.split("-")[0])));
+    const done=keys.filter(k=>state.answers[k]?.checked).length;
+    const bad=keys.filter(k=>taskStatus(k)==="bad").length;
+    const pct=keys.length?Math.round((done/keys.length)*100):0;
+    const sims=topics.filter(t=>typeof SIMS!=="undefined"&&SIMS[bundles[t].code]).length;
+    return `<button type="button" class="home-sec-card" data-home-section="${esc(sec.name)}">
+      <div class="home-sec-top"><span class="home-sec-num">Dział ${sec.dzial}</span><span class="home-sec-pct">${pct}%</span></div>
+      <h3 class="home-sec-title">${esc(sec.name)}</h3>
+      <p class="home-sec-meta">${topics.length} ${topics.length===1?"temat":topics.length<5?"tematy":"tematów"} · ${keys.length} zadań${sims?` · ${sims} ${sims===1?"symulacja":sims<5?"symulacje":"symulacji"}`:""}</p>
+      <div class="home-sec-bar" aria-hidden="true"><span style="width:${pct}%"></span></div>
+      <p class="home-sec-status">${done}/${keys.length} oddanych${bad?` · <strong class="is-bad-txt">${bad} do poprawy</strong>`:""}</p>
+    </button>`;
+  }).join("");
+
+  const simCards=simTopics.map(t=>{
+    const b=bundles[t], sec=sectionInfo(sectionOf(t)), sim=SIMS[b.code];
+    const sub=sim?.title&&sim.title!==b.title?b.title:sec.name;
+    return `<button type="button" class="home-sim-card" data-home-sim="${t}">
+      <span class="home-sim-code">${sec.dzial} · ${esc(b.code)}</span>
+      <strong>${esc(sim?.title||b.title)}</strong>
+      <small>${esc(sub)}</small>
+    </button>`;
+  }).join("");
+
+  box.innerHTML=`
+    <div class="wrap home-wrap">
+      <section class="home-hero">
+        <div class="home-hero-copy">
+          <p class="eyebrow"><span></span> Matura z fizyki · Poziom rozszerzony · Formuła 2023</p>
+          <h1>fizLOGOS</h1>
+          <p class="home-lead">Kurs dział po dziale z teorią, planszami, ${simTopics.length} interaktywnymi symulacjami, zadaniami CKE i pełną kartą wzorów — także offline.</p>
+          <div class="home-hero-actions">
+            <button type="button" class="home-btn-primary" data-home-continue="${contTopic}">${rich(contLabel)} →</button>
+            <button type="button" class="home-btn-secondary" data-start-tour>Uruchom przewodnik (60 s)</button>
+          </div>
+        </div>
+        <div class="home-progress-card">
+          <span class="home-prog-label">Postęp całego kursu</span>
+          <strong class="home-prog-num">${doneTasks} / ${totalTasks}</strong>
+          <small class="home-prog-sub">oddanych podzadań (${totalPct}%)${reviewCnt?` · ${reviewCnt} do poprawy`:""}</small>
+          <div class="home-prog-track" aria-hidden="true"><span style="width:${totalPct}%"></span></div>
+          <p class="home-prog-note">Postęp zapisuje się lokalnie w Twojej przeglądarce.</p>
+        </div>
+      </section>
+
+      <section class="home-block" aria-labelledby="home-tools-title">
+        <h2 id="home-tools-title" class="home-block-title">Co chcesz zrobić?</h2>
+        <div class="home-tools-grid">
+          <button type="button" class="home-tool-card" data-home-scroll="home-sections">
+            <span class="home-tool-icon" aria-hidden="true">I–XII</span>
+            <strong>Kurs dział po dziale</strong>
+            <p>Teoria, plansze Quanta / Feynman, arkusze CKE, Zbiór 2015 i zadania autorskie (${availableSections.length} działów, ${bundles.length} tematów).</p>
+          </button>
+          <button type="button" class="home-tool-card" data-home-scroll="home-sims">
+            <span class="home-tool-icon" aria-hidden="true">▶</span>
+            <strong>Laboratorium symulacji</strong>
+            <p>Bezpośredni dostęp do ${simTopics.length} interaktywnych doświadczeń z przełącznikiem Animacja / Statyczna.</p>
+          </button>
+          <button type="button" class="home-tool-card" data-home-open="trainer">
+            <span class="home-tool-icon" aria-hidden="true">✓</span>
+            <strong>Trening i próbna matura</strong>
+            <p>Losuj arkusz z zegarem, ćwicz wykresy CKE i wracaj do kolejki „Do poprawy”${reviewCnt?` (${reviewCnt})`:""}.</p>
+          </button>
+          <button type="button" class="home-tool-card" data-home-open="formulas">
+            <span class="home-tool-icon" aria-hidden="true">Σ</span>
+            <strong>Karta wzorów CKE</strong>
+            <p>Przeszukuj 121 wzorów i 30 stałych fizycznych z opisami symboli oraz warunkami stosowania.</p>
+          </button>
+        </div>
+      </section>
+
+      <section class="home-block" id="home-sections" aria-labelledby="home-sections-title">
+        <div class="home-block-head">
+          <h2 id="home-sections-title" class="home-block-title">12 działów kursu</h2>
+          <span class="home-block-sub">Tematy wewnątrz działów uporządkowane według układu podręcznika</span>
+        </div>
+        <div class="home-sections-grid">${sectionCards}</div>
+      </section>
+
+      <section class="home-block" id="home-sims" aria-labelledby="home-sims-title">
+        <div class="home-block-head">
+          <h2 id="home-sims-title" class="home-block-title">Laboratorium symulacji (${simTopics.length})</h2>
+          <span class="home-block-sub">Otwórz dowolne doświadczenie jednym kliknięciem</span>
+        </div>
+        <div class="home-sims-grid">${simCards}</div>
+      </section>
+    </div>
+  `;
+}
+function openHome({push=true}={}){
+  state.view="home";
+  if(typeof setToc==="function")setToc(false);
+  if(push&&location.hash!=="#start")try{history.pushState(null,"","#start");}catch{/* plik lokalny */}
+  update();
+  window.scrollTo({top:0});
+}
+function openCourse(topic=state.topic,part=partOf(topic),{scroll=true,push=true}={}){
+  state.view="course";
+  state.topic=validTopic(topic)?topic:startTopic();
+  if(part)state.parts[state.topic]=part;
+  const sec=sectionInfo(sectionOf(state.topic));
+  if(push&&location.hash!==`#${sec.slug}`)try{history.pushState(null,"",`#${sec.slug}`);}catch{/* plik lokalny */}
+  goTo(state.topic,partOf(state.topic),{scroll});
+}
 function renderPanels(){
+  if(state.view==="home"){
+    $("panels").innerHTML="";
+    return;
+  }
   const part=partOf(state.topic);
   const sides=part==="theory"?[]:state.compare&&canCompare()&&["cke","own"].includes(part)?["cke","own"]:[part];
   $("panels").classList.toggle("single",sides.length===1);
@@ -763,8 +931,11 @@ function update({focusSelector}={}){
 
 $("compare").addEventListener("click",()=>{state.compare=!state.compare;update({focusSelector:"#compare"});});
 function goTo(topic,part,{scroll=true}={}){
-  if(partOf(state.topic)==="theory"&&(topic!==state.topic||part!=="theory"))state.seen[state.topic]=true;
+  if(state.view==="course"&&partOf(state.topic)==="theory"&&(topic!==state.topic||part!=="theory"))state.seen[state.topic]=true;
+  state.view="course";
   state.topic=topic;state.parts[topic]=part;$("bridge").open=false;
+  const sec=sectionInfo(sectionOf(topic));
+  if(location.hash!==`#${sec.slug}`)try{history.replaceState(null,"",`#${sec.slug}`);}catch{/* plik lokalny */}
   update({focusSelector:`#part-tabs [data-part="${part}"]`});
   if(!scroll)return;
   const target=[$("sim-lab"),$("topic-intro"),$("science-lesson"),$("panels")].find(node=>node&&!node.hidden);
@@ -882,6 +1053,38 @@ $("panels").addEventListener("click",event=>{
   }
 });
 $("zoom").addEventListener("click",event=>{if(event.target===$("zoom"))$("zoom").close();});
+$("brand-home")?.addEventListener("click",event=>{event.preventDefault();openHome();});
+$("home-open")?.addEventListener("click",()=>openHome());
+$("home-view")?.addEventListener("click",event=>{
+  const cont=event.target.closest("[data-home-continue]");
+  if(cont){const t=Number(cont.dataset.homeContinue);openCourse(t,partOf(t),{scroll:false});return;}
+  const sec=event.target.closest("[data-home-section]");
+  if(sec){
+    const name=sec.dataset.homeSection;
+    const saved=state.lastTopic[name], t=validTopic(saved)&&sectionOf(saved)===name?saved:topicsIn(name)[0];
+    openCourse(t,partOf(t),{scroll:false});return;
+  }
+  const sim=event.target.closest("[data-home-sim]");
+  if(sim){openCourse(Number(sim.dataset.homeSim),"theory",{scroll:true});return;}
+  const open=event.target.closest("[data-home-open]");
+  if(open){
+    if(open.dataset.homeOpen==="trainer")$("trainer-open").click();
+    else if(open.dataset.homeOpen==="formulas"){
+      formulaState.scope="all";formulaState.q="";$("formulas-q").value="";renderFormulas();$("formulas").showModal();$("formulas-q").focus();
+    }
+    return;
+  }
+  const scr=event.target.closest("[data-home-scroll]");
+  if(scr){document.getElementById(scr.dataset.homeScroll)?.scrollIntoView({behavior:"smooth",block:"start"});}
+});
+window.addEventListener("hashchange",()=>{
+  if(location.hash==="#start"){openHome({push:false});return;}
+  const sec=SECTIONS.find(s=>location.hash===`#${s.slug}`);
+  if(sec){
+    const saved=state.lastTopic[sec.name], t=validTopic(saved)&&sectionOf(saved)===sec.name?saved:topicsIn(sec.name)[0];
+    openCourse(t,partOf(t),{scroll:false,push:false});
+  }
+});
 update();
 
 // Karta wzorów CKE: wzory bieżącego działu, wyszukiwanie w całej karcie, opisy symboli (poza trybem egzaminu)

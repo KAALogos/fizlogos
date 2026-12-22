@@ -16,7 +16,7 @@ with sync_playwright() as pw:
     page.goto(target + "#prad"); page.locator("#part-tabs button").first.wait_for()
     assert not page.locator("#sections").is_visible()
     assert page.locator("#toc .toc-sections button").count() == 12
-    t = page.evaluate("topicsIn('Prąd elektryczny')[0]")
+    t = page.evaluate("topicOf('P1')")
     page.evaluate(f"goTo({t},'cke2',{{scroll:false}})")
     panel = page.locator('.panel[data-side="cke2"]')
     panel.locator('[data-value="0"]').fill("10"); panel.locator('[data-action="check"]').click()

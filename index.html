@@ -235,8 +235,36 @@ sup { top: -0.45em; }
 .top-right {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   flex-wrap: wrap;
+}
+
+.top-nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.top-nav-btn {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.top-nav-btn:hover {
+  background: var(--plate-hover);
+  border-color: var(--ink);
+}
+.top-nav-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
 }
 
 .theme-switch {
@@ -2261,6 +2289,354 @@ dialog form {
 }
 
 /* =====================================================================
+   STRONA STARTOWA (#home-view)
+   ===================================================================== */
+.home-view {
+  padding-block: clamp(22px, 4vw, 44px) clamp(36px, 5vw, 60px);
+}
+.home-wrap {
+  display: grid;
+  gap: clamp(24px, 3.6vw, 40px);
+}
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.9fr);
+  gap: clamp(18px, 3vw, 32px);
+  align-items: stretch;
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent-heat);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.home-hero-copy h1 {
+  margin: 8px 0 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4.4vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.home-lead {
+  margin: 0 0 18px;
+  max-width: 60ch;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.home-btn-primary,
+.home-btn-secondary {
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.home-btn-primary {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+.home-btn-primary:hover {
+  background: var(--accent-heat);
+  border-color: var(--accent-heat);
+  color: #FFFFFF;
+}
+.home-btn-secondary {
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--ink);
+}
+.home-btn-secondary:hover {
+  background: var(--plate-hover);
+  border-color: var(--ink);
+}
+.home-progress-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 18px 20px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.home-prog-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.home-prog-num {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.1;
+  color: var(--ink);
+}
+.home-prog-sub {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.home-prog-track {
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: var(--plate);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.home-prog-track > span {
+  display: block;
+  height: 100%;
+  background: var(--accent-own);
+  transition: width 0.25s ease;
+}
+.home-prog-note {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.home-block {
+  display: grid;
+  gap: 14px;
+}
+.home-block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.home-block-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.4vw, 28px);
+  color: var(--ink);
+}
+.home-block-sub {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.home-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.home-tool-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 8px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s, transform 0.15s, background-color 0.15s;
+}
+.home-tool-card:hover {
+  border-color: var(--accent-heat);
+  transform: translateY(-1px);
+  background: var(--bg);
+}
+.home-tool-icon {
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius);
+  background: var(--plate);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--accent-heat);
+}
+.home-tool-card strong {
+  font-size: 16.5px;
+  line-height: 1.25;
+}
+.home-tool-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--muted);
+}
+
+.home-sections-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.home-sec-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  gap: 6px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-cke);
+  border-radius: var(--radius);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, transform 0.12s;
+}
+.home-sec-card:hover {
+  border-color: var(--accent-heat);
+  border-left-color: var(--accent-heat);
+  background: var(--bg);
+  transform: translateY(-1px);
+}
+.home-sec-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.home-sec-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-cke);
+}
+.home-sec-pct {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.home-sec-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.home-sec-meta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.home-sec-bar {
+  height: 5px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: var(--plate);
+  overflow: hidden;
+}
+.home-sec-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent-own);
+}
+.home-sec-status {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--subtle);
+}
+.home-sec-status .is-bad-txt {
+  color: var(--accent-err);
+}
+
+.home-sims-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.home-sim-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+  padding: 13px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.home-sim-card:hover {
+  border-color: var(--accent-heat);
+  background: var(--bg);
+}
+.home-sim-code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent-heat);
+}
+.home-sim-card strong {
+  font-size: 14px;
+  line-height: 1.3;
+}
+.home-sim-card small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+body[data-view="home"] .toc-toggle {
+  display: none !important;
+}
+
+@media (max-width: 1060px) {
+  .home-tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-sections-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-sims-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-sims-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .home-tools-grid,
+  .home-sections-grid,
+  .home-sims-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .top-nav-btn {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  .home-btn-primary,
+  .home-btn-secondary {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* =====================================================================
    INTERACTIVE PHYSICS SIMULATIONS (.sim-lab)
    ===================================================================== */
 .sim-lab {
@@ -3667,14 +4043,206 @@ dialog.trainer-dialog::backdrop {
     grid-template-columns: 1fr;
   }
 }
+
+/* =====================================================================
+   fizLOGOS — Interaktywny przewodnik Spotlight Tour (src/modules/tour.css)
+   ===================================================================== */
+
+.tour-root {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  pointer-events: auto;
+}
+
+.tour-backdrop-click {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 13, 11, 0.25);
+  z-index: 1200;
+}
+
+.tour-spotlight {
+  position: fixed;
+  z-index: 1201;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 9999px rgba(14, 13, 11, 0.72),
+    0 0 0 3px var(--accent-heat, #B83B24),
+    0 0 22px rgba(184, 59, 36, 0.45);
+  pointer-events: none;
+  transition: top 0.24s ease, left 0.24s ease, width 0.24s ease, height 0.24s ease;
+}
+
+.tour-card {
+  position: fixed;
+  z-index: 1202;
+  width: min(360px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  background: var(--surface, #FCFBF8);
+  color: var(--ink, #171614);
+  border: 1px solid var(--border-strong, #C4BBB0);
+  border-top: 3px solid var(--accent-heat, #B83B24);
+  border-radius: var(--radius-lg, 8px);
+  padding: 16px 18px 14px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.35);
+  transition: top 0.24s ease, left 0.24s ease;
+}
+
+.tour-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tour-step-badge {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-heat, #B83B24);
+  letter-spacing: 0.02em;
+}
+
+.tour-close {
+  border: 1px solid var(--border, #DDD6C9);
+  background: var(--bg, #F6F3EC);
+  color: var(--ink, #171614);
+  border-radius: var(--radius, 4px);
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tour-close:hover {
+  background: var(--plate-hover, #E6DFD2);
+}
+
+.tour-title {
+  margin: 0 0 6px;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--ink, #171614);
+}
+
+.tour-text {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted, #5A554C);
+}
+
+.tour-dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.tour-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border-strong, #C4BBB0);
+  border: 0;
+  padding: 0;
+}
+
+.tour-dot.is-active {
+  width: 22px;
+  background: var(--accent-heat, #B83B24);
+}
+
+.tour-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tour-nav-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tour-btn {
+  border: 1px solid var(--border-strong, #C4BBB0);
+  border-radius: var(--radius, 4px);
+  background: var(--surface, #FCFBF8);
+  color: var(--ink, #171614);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.tour-btn:hover:not(:disabled) {
+  background: var(--plate-hover, #E6DFD2);
+}
+
+.tour-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tour-btn-skip {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted, #5A554C);
+  padding-inline: 6px;
+  font-weight: 500;
+}
+
+.tour-btn-skip:hover {
+  color: var(--ink, #171614);
+  background: transparent;
+  text-decoration: underline;
+}
+
+.tour-btn-primary {
+  background: var(--ink, #171614);
+  color: var(--bg, #F6F3EC);
+  border-color: var(--ink, #171614);
+}
+
+.tour-btn-primary:hover:not(:disabled) {
+  background: var(--accent-heat, #B83B24);
+  border-color: var(--accent-heat, #B83B24);
+  color: #FFFFFF;
+}
+
+@media (max-width: 520px) {
+  .tour-card {
+    width: calc(100vw - 20px);
+    padding: 14px 14px 12px;
+  }
+  .tour-title {
+    font-size: 18px;
+  }
+  .tour-text {
+    font-size: 13.5px;
+  }
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#pracownia">Przejdź do zadań</a>
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="#" aria-label="fizLOGOS — początek strony"><span class="mark" aria-hidden="true">φ</span><strong>fiz<span>LOGOS</span></strong></a>
+    <a class="brand" id="brand-home" href="#start" aria-label="fizLOGOS — strona startowa"><span class="mark" aria-hidden="true">φ</span><strong>fiz<span>LOGOS</span></strong></a>
     <div class="top-right">
+      <div class="top-nav-actions" role="group" aria-label="Nawigacja główna">
+        <button type="button" id="home-open" class="top-nav-btn" aria-pressed="false">Start</button>
+        <button type="button" id="tour-open" class="top-nav-btn" title="Krótki przewodnik po portalu">? Przewodnik</button>
+      </div>
       <div class="theme-switch" role="group" aria-label="Motyw wizualny">
         <button type="button" data-theme-pick="monografia" aria-pressed="true">Monografia</button>
         <button type="button" data-theme-pick="laboratorium" aria-pressed="false">Laboratorium</button>
@@ -3694,6 +4262,8 @@ dialog.trainer-dialog::backdrop {
   </div>
 </div>
 <main>
+  <section id="home-view" class="home-view" aria-label="Strona startowa fizLOGOS" hidden></section>
+  <div id="course-view">
   <section class="hero">
     <div class="wrap hero-inner">
       <div>
@@ -3726,6 +4296,7 @@ dialog.trainer-dialog::backdrop {
       <div id="next-step" class="next-step" hidden></div>
       <details class="transfer" id="bridge"><summary>Porównanie wiązek</summary><p id="transfer"></p></details>
     </section>
+  </div>
   </div>
 </main>
 <footer class="wrap footer">
@@ -14657,9 +15228,19 @@ const SECTIONS = [
   {name:"Fizyka atomowa",slug:"atomowa",dzial:"XI"},
   {name:"Fizyka jądrowa",slug:"jadrowa",dzial:"XII"}
 ];
+const TOPIC_ORDER = {
+  "Prąd elektryczny": ["P4", "P1", "P2", "P5", "P3"],
+  "Fale i optyka": ["FO01", "FO02", "FO04", "FO03"]
+};
 const sectionOf = t => bundles[t].section||"Termodynamika";
 const sectionInfo = name => SECTIONS.find(s=>s.name===name);
-const ORDER = SECTIONS.flatMap(s=>bundles.map((_,i)=>i).filter(i=>sectionOf(i)===s.name));
+const ORDER = SECTIONS.flatMap(s=>{
+  const idxs=bundles.map((_,i)=>i).filter(i=>sectionOf(i)===s.name);
+  const pref=TOPIC_ORDER[s.name];
+  if(!pref)return idxs;
+  const rank=i=>{const p=pref.indexOf(bundles[i].code);return p===-1?999:p;};
+  return idxs.sort((a,b)=>rank(a)-rank(b));
+});
 const topicsIn = name => ORDER.filter(t=>sectionOf(t)===name);
 const availableSections = SECTIONS.filter(section=>topicsIn(section.name).length);
 const sectionButtons = current => availableSections.map(section=>
@@ -14758,15 +15339,18 @@ const storage = {
 };
 const cache = storage.load();
 const hashSection = SECTIONS.find(s=>location.hash===`#${s.slug}`);
+const hashIsHome = location.hash==="#start";
 const lastTopic = cache.lastTopic&&typeof cache.lastTopic==="object"?cache.lastTopic:{};
 const validTopic = t => Number.isInteger(t)&&Boolean(bundles[t]);
+const hasSavedProgress = validTopic(cache.topic);
 const startTopic = () => {
   if(validTopic(cache.topic)&&(!hashSection||sectionOf(cache.topic)===hashSection.name))return cache.topic;
   if(hashSection)return validTopic(lastTopic[hashSection.name])&&sectionOf(lastTopic[hashSection.name])===hashSection.name?lastTopic[hashSection.name]:topicsIn(hashSection.name)[0];
-  return topicsIn("Mechanika")[0];
+  return topicsIn("Metody i pomiary")[0]??topicsIn("Mechanika")[0];
 };
 const state = {
   order:2,
+  view:hashIsHome?"home":hashSection?"course":hasSavedProgress?"course":"home",
   topic:startTopic(),
   lastTopic,
   compare:cache.compare===true,
@@ -14952,6 +15536,23 @@ function drawHero(name="Termodynamika"){
 }
 
 function renderChrome(){
+  if(state.view==="home"){
+    document.body.dataset.view="home";
+    document.title="fizLOGOS · Strona startowa";
+    $("home-view").hidden=false;
+    $("course-view").hidden=true;
+    $("toc-toggle").hidden=true;
+    $("home-open")?.setAttribute("aria-pressed","true");
+    if(typeof cleanupSimLab==="function")cleanupSimLab();
+    renderHome();
+    updateProgress();
+    return;
+  }
+  document.body.dataset.view="course";
+  $("home-view").hidden=true;
+  $("course-view").hidden=false;
+  $("toc-toggle").hidden=false;
+  $("home-open")?.setAttribute("aria-pressed","false");
   const b=bundles[state.topic], sec=sectionInfo(sectionOf(state.topic));
   state.lastTopic[sec.name]=state.topic;
   document.title=`fizLOGOS · ${sec.name}`;
@@ -15125,6 +15726,14 @@ function renderScienceLesson(){
 }
 
 function updateProgress(){
+  if(state.view==="home"){
+    const n=allKeys.filter(key=>state.answers[key]?.checked).length;
+    $("progress").textContent=`${n} / ${allKeys.length} oddanych`;
+    const fill=$("progress-fill");
+    if(fill)fill.style.width=`${allKeys.length?(n/allKeys.length)*100:0}%`;
+    if(typeof refreshTrainerBadge==="function")refreshTrainerBadge();
+    return;
+  }
   const own=new Set(topicsIn(sectionOf(state.topic)).map(String)), keys=allKeys.filter(key=>own.has(key.split("-")[0]));
   const n=keys.filter(key=>state.answers[key]?.checked).length;
   $("progress").textContent=`${n} / ${keys.length} oddanych`;
@@ -15365,7 +15974,137 @@ function sketch(canvas,answer,grid=false){
   canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);draw();
 }
 
+function countAllReview(){
+  const set=new Set(allKeys.filter(k=>taskStatus(k)==="bad"));
+  try{
+    const raw=JSON.parse(localStorage.getItem("fizlogos.trening.v3")||"{}");
+    if(Array.isArray(raw.examBadUids))raw.examBadUids.forEach(uid=>{const k=keyOfUid(uid);if(k&&taskStatus(k)!=="ok")set.add(k);});
+  }catch{/* brak zapisu */}
+  return set.size;
+}
+function renderHome(){
+  const box=$("home-view");
+  if(!box)return;
+  const totalTasks=allKeys.length;
+  const doneTasks=allKeys.filter(k=>state.answers[k]?.checked).length;
+  const totalPct=totalTasks?Math.round((doneTasks/totalTasks)*100):0;
+  const reviewCnt=countAllReview();
+  const simTopics=ORDER.filter(t=>typeof SIMS!=="undefined"&&SIMS[bundles[t].code]);
+  const contTopic=hasSavedProgress||doneTasks>0?state.topic:(topicsIn("Metody i pomiary")[0]??state.topic);
+  const contSec=sectionInfo(sectionOf(contTopic));
+  const contLabel=doneTasks>0||hasSavedProgress?`Kontynuuj: ${contSec.dzial}. ${contSec.name} · ${bundles[contTopic].title}`:`Zacznij od I. ${contSec.name}`;
+
+  const sectionCards=availableSections.map(sec=>{
+    const topics=topicsIn(sec.name);
+    const keys=allKeys.filter(k=>topics.includes(Number(k.split("-")[0])));
+    const done=keys.filter(k=>state.answers[k]?.checked).length;
+    const bad=keys.filter(k=>taskStatus(k)==="bad").length;
+    const pct=keys.length?Math.round((done/keys.length)*100):0;
+    const sims=topics.filter(t=>typeof SIMS!=="undefined"&&SIMS[bundles[t].code]).length;
+    return `<button type="button" class="home-sec-card" data-home-section="${esc(sec.name)}">
+      <div class="home-sec-top"><span class="home-sec-num">Dział ${sec.dzial}</span><span class="home-sec-pct">${pct}%</span></div>
+      <h3 class="home-sec-title">${esc(sec.name)}</h3>
+      <p class="home-sec-meta">${topics.length} ${topics.length===1?"temat":topics.length<5?"tematy":"tematów"} · ${keys.length} zadań${sims?` · ${sims} ${sims===1?"symulacja":sims<5?"symulacje":"symulacji"}`:""}</p>
+      <div class="home-sec-bar" aria-hidden="true"><span style="width:${pct}%"></span></div>
+      <p class="home-sec-status">${done}/${keys.length} oddanych${bad?` · <strong class="is-bad-txt">${bad} do poprawy</strong>`:""}</p>
+    </button>`;
+  }).join("");
+
+  const simCards=simTopics.map(t=>{
+    const b=bundles[t], sec=sectionInfo(sectionOf(t)), sim=SIMS[b.code];
+    const sub=sim?.title&&sim.title!==b.title?b.title:sec.name;
+    return `<button type="button" class="home-sim-card" data-home-sim="${t}">
+      <span class="home-sim-code">${sec.dzial} · ${esc(b.code)}</span>
+      <strong>${esc(sim?.title||b.title)}</strong>
+      <small>${esc(sub)}</small>
+    </button>`;
+  }).join("");
+
+  box.innerHTML=`
+    <div class="wrap home-wrap">
+      <section class="home-hero">
+        <div class="home-hero-copy">
+          <p class="eyebrow"><span></span> Matura z fizyki · Poziom rozszerzony · Formuła 2023</p>
+          <h1>fizLOGOS</h1>
+          <p class="home-lead">Kurs dział po dziale z teorią, planszami, ${simTopics.length} interaktywnymi symulacjami, zadaniami CKE i pełną kartą wzorów — także offline.</p>
+          <div class="home-hero-actions">
+            <button type="button" class="home-btn-primary" data-home-continue="${contTopic}">${rich(contLabel)} →</button>
+            <button type="button" class="home-btn-secondary" data-start-tour>Uruchom przewodnik (60 s)</button>
+          </div>
+        </div>
+        <div class="home-progress-card">
+          <span class="home-prog-label">Postęp całego kursu</span>
+          <strong class="home-prog-num">${doneTasks} / ${totalTasks}</strong>
+          <small class="home-prog-sub">oddanych podzadań (${totalPct}%)${reviewCnt?` · ${reviewCnt} do poprawy`:""}</small>
+          <div class="home-prog-track" aria-hidden="true"><span style="width:${totalPct}%"></span></div>
+          <p class="home-prog-note">Postęp zapisuje się lokalnie w Twojej przeglądarce.</p>
+        </div>
+      </section>
+
+      <section class="home-block" aria-labelledby="home-tools-title">
+        <h2 id="home-tools-title" class="home-block-title">Co chcesz zrobić?</h2>
+        <div class="home-tools-grid">
+          <button type="button" class="home-tool-card" data-home-scroll="home-sections">
+            <span class="home-tool-icon" aria-hidden="true">I–XII</span>
+            <strong>Kurs dział po dziale</strong>
+            <p>Teoria, plansze Quanta / Feynman, arkusze CKE, Zbiór 2015 i zadania autorskie (${availableSections.length} działów, ${bundles.length} tematów).</p>
+          </button>
+          <button type="button" class="home-tool-card" data-home-scroll="home-sims">
+            <span class="home-tool-icon" aria-hidden="true">▶</span>
+            <strong>Laboratorium symulacji</strong>
+            <p>Bezpośredni dostęp do ${simTopics.length} interaktywnych doświadczeń z przełącznikiem Animacja / Statyczna.</p>
+          </button>
+          <button type="button" class="home-tool-card" data-home-open="trainer">
+            <span class="home-tool-icon" aria-hidden="true">✓</span>
+            <strong>Trening i próbna matura</strong>
+            <p>Losuj arkusz z zegarem, ćwicz wykresy CKE i wracaj do kolejki „Do poprawy”${reviewCnt?` (${reviewCnt})`:""}.</p>
+          </button>
+          <button type="button" class="home-tool-card" data-home-open="formulas">
+            <span class="home-tool-icon" aria-hidden="true">Σ</span>
+            <strong>Karta wzorów CKE</strong>
+            <p>Przeszukuj 121 wzorów i 30 stałych fizycznych z opisami symboli oraz warunkami stosowania.</p>
+          </button>
+        </div>
+      </section>
+
+      <section class="home-block" id="home-sections" aria-labelledby="home-sections-title">
+        <div class="home-block-head">
+          <h2 id="home-sections-title" class="home-block-title">12 działów kursu</h2>
+          <span class="home-block-sub">Tematy wewnątrz działów uporządkowane według układu podręcznika</span>
+        </div>
+        <div class="home-sections-grid">${sectionCards}</div>
+      </section>
+
+      <section class="home-block" id="home-sims" aria-labelledby="home-sims-title">
+        <div class="home-block-head">
+          <h2 id="home-sims-title" class="home-block-title">Laboratorium symulacji (${simTopics.length})</h2>
+          <span class="home-block-sub">Otwórz dowolne doświadczenie jednym kliknięciem</span>
+        </div>
+        <div class="home-sims-grid">${simCards}</div>
+      </section>
+    </div>
+  `;
+}
+function openHome({push=true}={}){
+  state.view="home";
+  if(typeof setToc==="function")setToc(false);
+  if(push&&location.hash!=="#start")try{history.pushState(null,"","#start");}catch{/* plik lokalny */}
+  update();
+  window.scrollTo({top:0});
+}
+function openCourse(topic=state.topic,part=partOf(topic),{scroll=true,push=true}={}){
+  state.view="course";
+  state.topic=validTopic(topic)?topic:startTopic();
+  if(part)state.parts[state.topic]=part;
+  const sec=sectionInfo(sectionOf(state.topic));
+  if(push&&location.hash!==`#${sec.slug}`)try{history.pushState(null,"",`#${sec.slug}`);}catch{/* plik lokalny */}
+  goTo(state.topic,partOf(state.topic),{scroll});
+}
 function renderPanels(){
+  if(state.view==="home"){
+    $("panels").innerHTML="";
+    return;
+  }
   const part=partOf(state.topic);
   const sides=part==="theory"?[]:state.compare&&canCompare()&&["cke","own"].includes(part)?["cke","own"]:[part];
   $("panels").classList.toggle("single",sides.length===1);
@@ -15382,8 +16121,11 @@ function update({focusSelector}={}){
 
 $("compare").addEventListener("click",()=>{state.compare=!state.compare;update({focusSelector:"#compare"});});
 function goTo(topic,part,{scroll=true}={}){
-  if(partOf(state.topic)==="theory"&&(topic!==state.topic||part!=="theory"))state.seen[state.topic]=true;
+  if(state.view==="course"&&partOf(state.topic)==="theory"&&(topic!==state.topic||part!=="theory"))state.seen[state.topic]=true;
+  state.view="course";
   state.topic=topic;state.parts[topic]=part;$("bridge").open=false;
+  const sec=sectionInfo(sectionOf(topic));
+  if(location.hash!==`#${sec.slug}`)try{history.replaceState(null,"",`#${sec.slug}`);}catch{/* plik lokalny */}
   update({focusSelector:`#part-tabs [data-part="${part}"]`});
   if(!scroll)return;
   const target=[$("sim-lab"),$("topic-intro"),$("science-lesson"),$("panels")].find(node=>node&&!node.hidden);
@@ -15501,6 +16243,38 @@ $("panels").addEventListener("click",event=>{
   }
 });
 $("zoom").addEventListener("click",event=>{if(event.target===$("zoom"))$("zoom").close();});
+$("brand-home")?.addEventListener("click",event=>{event.preventDefault();openHome();});
+$("home-open")?.addEventListener("click",()=>openHome());
+$("home-view")?.addEventListener("click",event=>{
+  const cont=event.target.closest("[data-home-continue]");
+  if(cont){const t=Number(cont.dataset.homeContinue);openCourse(t,partOf(t),{scroll:false});return;}
+  const sec=event.target.closest("[data-home-section]");
+  if(sec){
+    const name=sec.dataset.homeSection;
+    const saved=state.lastTopic[name], t=validTopic(saved)&&sectionOf(saved)===name?saved:topicsIn(name)[0];
+    openCourse(t,partOf(t),{scroll:false});return;
+  }
+  const sim=event.target.closest("[data-home-sim]");
+  if(sim){openCourse(Number(sim.dataset.homeSim),"theory",{scroll:true});return;}
+  const open=event.target.closest("[data-home-open]");
+  if(open){
+    if(open.dataset.homeOpen==="trainer")$("trainer-open").click();
+    else if(open.dataset.homeOpen==="formulas"){
+      formulaState.scope="all";formulaState.q="";$("formulas-q").value="";renderFormulas();$("formulas").showModal();$("formulas-q").focus();
+    }
+    return;
+  }
+  const scr=event.target.closest("[data-home-scroll]");
+  if(scr){document.getElementById(scr.dataset.homeScroll)?.scrollIntoView({behavior:"smooth",block:"start"});}
+});
+window.addEventListener("hashchange",()=>{
+  if(location.hash==="#start"){openHome({push:false});return;}
+  const sec=SECTIONS.find(s=>location.hash===`#${s.slug}`);
+  if(sec){
+    const saved=state.lastTopic[sec.name], t=validTopic(saved)&&sectionOf(saved)===sec.name?saved:topicsIn(sec.name)[0];
+    openCourse(t,partOf(t),{scroll:false,push:false});
+  }
+});
 update();
 
 // Karta wzorów CKE: wzory bieżącego działu, wyszukiwanie w całej karcie, opisy symboli (poza trybem egzaminu)
@@ -17333,6 +18107,307 @@ var refreshTrainerBadge = (() => {
   bindDialog();
   refreshBadge();
   return refreshBadge;
+})();
+
+/* =====================================================================
+   fizLOGOS — Interaktywny przewodnik Spotlight Tour (src/modules/tour.js)
+   ===================================================================== */
+
+var startTour = (() => {
+  const TOUR_KEY = "fizlogos.tour.seen.v1";
+
+  const STEPS = [
+    {
+      title: "Start i szybki powrót",
+      text: "Logo φ fizLOGOS oraz przycisk „Start” w każdej chwili zabiorą Cię z powrotem na ekran główny z kaflami działów, symulacji i ogólnym postępem kursu.",
+      prepare() {
+        if (typeof openHome === "function" && state.view !== "home") openHome({ push: false });
+      },
+      target() {
+        return document.getElementById("brand-home");
+      },
+    },
+    {
+      title: "Działy i tematy jak w podręczniku",
+      text: "Wybierz jeden z 12 działów podstawy programowej. Wewnątrz działów tematy ułożone są w logicznej kolejności podręcznikowej — ze statusem ukończenia i liczbą symulacji.",
+      prepare() {
+        if (typeof openHome === "function" && state.view !== "home") openHome({ push: false });
+      },
+      target() {
+        return document.querySelector(".home-sections-grid") || document.getElementById("toc");
+      },
+    },
+    {
+      title: "Ścieżka nauki w każdym temacie",
+      text: "Ten pasek prowadzi Cię krok po kroku: od teorii i symulacji, przez oryginalne arkusze CKE i Zbiór 2015, aż po zadania autorskie fizLOGOS.",
+      prepare() {
+        const m1 = typeof topicOf === "function" ? topicOf("M1") : 0;
+        if (typeof openCourse === "function") openCourse(m1, "theory", { scroll: false, push: false });
+      },
+      target() {
+        return document.getElementById("part-tabs");
+      },
+    },
+    {
+      title: "Symulacje i dwa style plansz",
+      text: "W teorii uruchomisz interaktywne doświadczenia (z przełącznikiem „Animacja | Statyczna”) oraz przełączysz styl ilustracji między Quanta a Feynman.",
+      prepare() {
+        const m1 = typeof topicOf === "function" ? topicOf("M1") : 0;
+        if (typeof openCourse === "function" && (state.view !== "course" || state.topic !== m1 || partOf(m1) !== "theory")) {
+          openCourse(m1, "theory", { scroll: false, push: false });
+        }
+      },
+      target() {
+        const sim = document.getElementById("sim-lab");
+        if (sim && !sim.hidden && sim.getBoundingClientRect().height > 20) return sim;
+        return document.querySelector("#topic-intro .fig-style-bar") || document.getElementById("topic-intro");
+      },
+    },
+    {
+      title: "Karta wzorów i próbna matura",
+      text: "Tu otworzysz wyszukiwarkę wzorów CKE z opisami symboli oraz generator próbnych arkuszy z zegarem i kolejką zadań „Do poprawy”.",
+      prepare() {
+        if (typeof openCourse === "function" && state.view !== "course") {
+          const m1 = typeof topicOf === "function" ? topicOf("M1") : state.topic;
+          openCourse(m1, "theory", { scroll: false, push: false });
+        }
+      },
+      target() {
+        return document.querySelector(".workspace-head .controls") || document.getElementById("formulas-open");
+      },
+    },
+    {
+      title: "Tryb nauki i tryb egzaminu",
+      text: "Przełączaj swobodnie między nauką z podpowiedziami a trybem egzaminu, który ukrywa teorię, wskazówki i rozwiązania. W górnym pasku zmienisz też motyw (jasny, laboratoryjny lub ciemny).",
+      prepare() {
+        if (typeof openCourse === "function" && state.view !== "course") {
+          const m1 = typeof topicOf === "function" ? topicOf("M1") : state.topic;
+          openCourse(m1, "theory", { scroll: false, push: false });
+        }
+      },
+      target() {
+        return document.getElementById("mode");
+      },
+    },
+  ];
+
+  let active = false;
+  let index = 0;
+  let root = null;
+  let spot = null;
+  let card = null;
+  let returnView = null;
+  let returnTopic = null;
+  let returnPart = null;
+  let prevFocus = null;
+  let repositionTimer = null;
+
+  function markSeen() {
+    try { localStorage.setItem(TOUR_KEY, "1"); } catch {/* plik lokalny */}
+  }
+
+  function createUi() {
+    if (root) return;
+    root = document.createElement("div");
+    root.className = "tour-root";
+    root.id = "tour-overlay";
+    root.setAttribute("role", "dialog");
+    root.setAttribute("aria-modal", "true");
+    root.setAttribute("aria-labelledby", "tour-step-title");
+    root.innerHTML = `
+      <div class="tour-backdrop-click" data-tour-skip></div>
+      <div class="tour-spotlight" aria-hidden="true"></div>
+      <div class="tour-card">
+        <div class="tour-card-top">
+          <span class="tour-step-badge"></span>
+          <button type="button" class="tour-close" data-tour-skip aria-label="Zamknij przewodnik">×</button>
+        </div>
+        <h3 class="tour-title" id="tour-step-title"></h3>
+        <p class="tour-text"></p>
+        <div class="tour-dots" aria-hidden="true"></div>
+        <div class="tour-actions">
+          <button type="button" class="tour-btn tour-btn-skip" data-tour-skip>Pomiń</button>
+          <div class="tour-nav-btns">
+            <button type="button" class="tour-btn" data-tour-prev>← Wstecz</button>
+            <button type="button" class="tour-btn tour-btn-primary" data-tour-next>Dalej →</button>
+          </div>
+        </div>
+      </div>
+    `;
+    spot = root.querySelector(".tour-spotlight");
+    card = root.querySelector(".tour-card");
+
+    root.addEventListener("click", event => {
+      if (event.target.closest("[data-tour-skip]")) {
+        stop(true);
+        return;
+      }
+      if (event.target.closest("[data-tour-prev]")) {
+        if (index > 0) { index--; renderStep(); }
+        return;
+      }
+      if (event.target.closest("[data-tour-next]")) {
+        if (index < STEPS.length - 1) { index++; renderStep(); }
+        else stop(true);
+      }
+    });
+
+    document.body.appendChild(root);
+  }
+
+  function isVisible(el) {
+    if (!el) return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+
+  function positionStep() {
+    if (!active || !root) return;
+    const step = STEPS[index];
+    const target = step.target();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const pad = 8;
+
+    let rect = null;
+    if (isVisible(target)) {
+      const r = target.getBoundingClientRect();
+      // Clamp extremely tall spotlight targets so card stays readable on screen
+      const top = Math.max(4, r.top - pad);
+      const left = Math.max(4, r.left - pad);
+      const width = Math.min(vw - left - 4, r.width + pad * 2);
+      const height = Math.min(Math.min(vh * 0.56, r.height + pad * 2), vh - top - 4);
+      rect = { top, left, width: Math.max(36, width), height: Math.max(32, height) };
+    } else {
+      rect = { top: vh / 2 - 20, left: vw / 2 - 20, width: 40, height: 40 };
+    }
+
+    spot.style.top = `${rect.top}px`;
+    spot.style.left = `${rect.left}px`;
+    spot.style.width = `${rect.width}px`;
+    spot.style.height = `${rect.height}px`;
+
+    // Measure card after content update
+    const cw = Math.min(360, vw - 20);
+    card.style.width = `${cw}px`;
+    const ch = card.offsetHeight || 220;
+    const margin = 12;
+
+    let cardLeft = rect.left + rect.width / 2 - cw / 2;
+    cardLeft = Math.max(10, Math.min(vw - cw - 10, cardLeft));
+
+    let cardTop = rect.top + rect.height + margin;
+    if (cardTop + ch > vh - 10) {
+      // Try above spotlight
+      const above = rect.top - ch - margin;
+      if (above >= 10) cardTop = above;
+      else cardTop = Math.max(10, vh - ch - 10);
+    }
+
+    card.style.left = `${cardLeft}px`;
+    card.style.top = `${cardTop}px`;
+  }
+
+  function renderStep() {
+    if (!active) return;
+    const step = STEPS[index];
+    step.prepare?.();
+
+    root.querySelector(".tour-step-badge").textContent = `Krok ${index + 1} z ${STEPS.length}`;
+    root.querySelector(".tour-title").textContent = step.title;
+    root.querySelector(".tour-text").textContent = step.text;
+    root.querySelector(".tour-dots").innerHTML = STEPS.map((_, i) =>
+      `<span class="tour-dot${i === index ? " is-active" : ""}"></span>`
+    ).join("");
+
+    const prevBtn = root.querySelector("[data-tour-prev]");
+    const nextBtn = root.querySelector("[data-tour-next]");
+    prevBtn.disabled = index === 0;
+    nextBtn.textContent = index === STEPS.length - 1 ? "Zakończ ✓" : "Dalej →";
+
+    const target = step.target();
+    if (target) {
+      target.scrollIntoView({ behavior: "instant", block: "center", inline: "nearest" });
+    }
+    requestAnimationFrame(() => {
+      positionStep();
+      nextBtn.focus({ preventScroll: true });
+    });
+  }
+
+  function onKey(event) {
+    if (!active) return;
+    if (event.key === "Escape") { event.preventDefault(); stop(true); }
+    else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      if (index < STEPS.length - 1) { index++; renderStep(); }
+      else stop(true);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      if (index > 0) { index--; renderStep(); }
+    }
+  }
+
+  function onReposition() {
+    if (!active) return;
+    clearTimeout(repositionTimer);
+    repositionTimer = setTimeout(positionStep, 40);
+  }
+
+  function start(startIndex = 0) {
+    if (active) stop(false);
+    // Close any open dialogs or mobile TOC first
+    document.querySelectorAll("dialog[open]").forEach(d => d.close());
+    if (typeof setToc === "function") setToc(false);
+
+    returnView = state.view;
+    returnTopic = state.topic;
+    returnPart = partOf(state.topic);
+    prevFocus = document.activeElement;
+    active = true;
+    index = Math.max(0, Math.min(STEPS.length - 1, Number(startIndex) || 0));
+
+    createUi();
+    root.hidden = false;
+    document.body.classList.add("tour-active");
+    window.addEventListener("keydown", onKey, true);
+    window.addEventListener("resize", onReposition);
+    window.addEventListener("scroll", onReposition, { passive: true });
+    renderStep();
+  }
+
+  function stop(completed = false) {
+    if (!active) return;
+    active = false;
+    if (completed) markSeen();
+    window.removeEventListener("keydown", onKey, true);
+    window.removeEventListener("resize", onReposition);
+    window.removeEventListener("scroll", onReposition);
+    clearTimeout(repositionTimer);
+    if (root) {
+      root.remove();
+      root = null;
+      spot = null;
+      card = null;
+    }
+    document.body.classList.remove("tour-active");
+
+    if (returnView === "home" && typeof openHome === "function") {
+      openHome({ push: false });
+    } else if (returnView === "course" && typeof openCourse === "function") {
+      openCourse(returnTopic, returnPart, { scroll: false, push: false });
+    }
+    prevFocus?.focus?.({ preventScroll: true });
+  }
+
+  document.addEventListener("click", event => {
+    const trigger = event.target.closest("#tour-open, [data-start-tour]");
+    if (!trigger) return;
+    event.preventDefault();
+    start(0);
+  });
+
+  return start;
 })();
 </script>
 </body>

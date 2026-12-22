@@ -67,7 +67,7 @@ try:
 
         rev = browser.new_page()
         rev.on("pageerror", lambda e: errors.append(str(e)))
-        rev.goto(reversed_path.as_uri())
+        rev.goto(reversed_path.as_uri() + "#mechanika")
         rev.locator("#part-tabs button").first.wait_for()
         assert rev.evaluate("bundles[0].code") == "FJ05", "strona testowa nie ma odwróconej kolejności"
         rev.evaluate("([a,b]) => { localStorage.setItem('fizlogos.postep.v3', a); localStorage.setItem('fizlogos.trening.v3', b); localStorage.setItem('fizlogos.postep.v3', a); }", [saved, trening])
@@ -102,7 +102,7 @@ try:
         # Dzisiejszy zapis z produkcji (klucz fizlogos.termolab.v1, order:2, klucze pozycyjne) przechodzi na uid.
         mig = browser.new_page()
         mig.on("pageerror", lambda e: errors.append(str(e)))
-        mig.goto((root / "index.html").as_uri())
+        mig.goto((root / "index.html").as_uri() + "#mechanika")
         mig.locator("#part-tabs button").first.wait_for()
         mig.evaluate("""() => { localStorage.clear();
           const m1 = topicOf('M1'), side = SIDE_OF_PACK.get('M1:maj-2026').split('-')[1];
