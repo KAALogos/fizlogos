@@ -2989,16 +2989,21 @@ const SIMS = {
   MG02: FizMG.mountLorentz,
   MG03: FizMG.mountInduction,
   M4: FizCourseSims.mountCollisionSim,
+  M5: FizCourseSims3.mountBuoyancySim,
+  G1: FizCourseSims3.mountOrbitSim,
   D2: FizCourseSims.mountOscillatorSim,
   E3: FizCourseSims.mountElectricFieldSim,
+  P1: FizCourseSims3.mountKirchhoffSim,
   P2: FizCourseSims.mountSourceSim,
+  FO01: FizCourseSims3.mountDopplerSim,
   FO02: FizCourseSims2.mountRefractionSim,
   FO03: mountInterferenceSim,
   FO04: FizCourseSims.mountLensSim,
   FA01: FizCourseSims2.mountBohrSpectrumSim,
   FA02: FizCourseSims.mountPhotoelectricSim,
   FJ01: mountLightClockSim,
-  FJ03: mountDecaySim
+  FJ03: mountDecaySim,
+  FJ04: FizCourseSims3.mountNuclearReactionSim
 };
 
 let currentSimTopic = null;
