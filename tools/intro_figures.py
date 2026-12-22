@@ -1997,21 +1997,21 @@ def f_ionizing_radiation():
         f'<rect class="q-fill" x="{dose_x(0.02):.1f}" y="92" width="{dose_x(0.1) - dose_x(0.02):.1f}" height="15" rx="2" fill="{qf}" stroke="none"/>',
         f'<rect class="q-ghost" x="{dose_x(0.02):.1f}" y="92" width="{dose_x(0.1) - dose_x(0.02):.1f}" height="15" rx="2" fill="none" stroke="{qb}" stroke-width="1.3"/>',
 
-        # Pasek 2: Tło naturalne (rok) (~2,4–3 mSv)
+        # Pasek 2: Tło naturalne (rok) (~2,4–3 mSv) — pasek kończy się dokładnie na 3,0 mSv, zakres [2,4–3,0] wewnątrz końcówki
         ls(336, 130, "Tło naturalne / rok  (~2,4–3 mSv)", "start", 9.8, qb, "bold", "q-construct-text"),
-        f'<rect class="q-fill" x="{dose_x(0.01):.1f}" y="136" width="{dose_x(2.7) - dose_x(0.01):.1f}" height="15" rx="2" fill="{qf}" stroke="none"/>',
-        f'<rect class="q-drg-hatch" x="{dose_x(0.01):.1f}" y="136" width="{dose_x(2.7) - dose_x(0.01):.1f}" height="15" rx="2" fill="none" stroke="none"/>',
-        f'<rect class="q-ghost" x="{dose_x(0.01):.1f}" y="136" width="{dose_x(2.7) - dose_x(0.01):.1f}" height="15" rx="2" fill="none" stroke="{qb}" stroke-width="1.3"/>',
-        f'<line class="q-construct" x1="{dose_x(2.4):.1f}" y1="134" x2="{dose_x(2.4):.1f}" y2="153" stroke="{qb}" stroke-width="1.4"/>',
-        f'<line class="q-construct" x1="{dose_x(3.0):.1f}" y1="134" x2="{dose_x(3.0):.1f}" y2="153" stroke="{qb}" stroke-width="1.4"/>',
+        f'<rect class="q-fill" x="{dose_x(0.01):.1f}" y="136" width="{dose_x(3.0) - dose_x(0.01):.1f}" height="15" rx="2" fill="{qf}" stroke="none"/>',
+        f'<rect class="q-drg-hatch" x="{dose_x(0.01):.1f}" y="136" width="{dose_x(3.0) - dose_x(0.01):.1f}" height="15" rx="2" fill="none" stroke="none"/>',
+        f'<rect class="q-construct" x="{dose_x(2.4):.1f}" y="136.6" width="{dose_x(3.0) - dose_x(2.4):.1f}" height="13.8" rx="1" fill="{qb}" fill-opacity="0.28" stroke="none"/>',
+        f'<rect class="q-ghost" x="{dose_x(0.01):.1f}" y="136" width="{dose_x(3.0) - dose_x(0.01):.1f}" height="15" rx="2" fill="none" stroke="{qb}" stroke-width="1.3"/>',
+        f'<line class="q-construct" x1="{dose_x(2.4):.1f}" y1="136" x2="{dose_x(2.4):.1f}" y2="151" stroke="{qb}" stroke-width="1.2"/>',
 
-        # Pasek 3: Tomografia (TK) klatki (~5–8 mSv)
+        # Pasek 3: Tomografia (TK) klatki (~5–8 mSv) — pasek kończy się dokładnie na 8,0 mSv, zakres [5,0–8,0] wewnątrz końcówki
         ls(336, 174, "Tomografia (TK) klatki  (~5–8 mSv)", "start", 9.8, qo, "bold", "q-accent-text"),
-        f'<rect class="q-fill" x="{dose_x(0.01):.1f}" y="180" width="{dose_x(6.5) - dose_x(0.01):.1f}" height="15" rx="2" fill="{qw}" stroke="none"/>',
-        f'<rect class="q-hatch-alt" x="{dose_x(0.01):.1f}" y="180" width="{dose_x(6.5) - dose_x(0.01):.1f}" height="15" rx="2" fill="none" stroke="none"/>',
-        f'<rect class="q-ghost" x="{dose_x(0.01):.1f}" y="180" width="{dose_x(6.5) - dose_x(0.01):.1f}" height="15" rx="2" fill="none" stroke="{qo}" stroke-width="1.3"/>',
-        f'<line class="q-accent" x1="{dose_x(5.0):.1f}" y1="178" x2="{dose_x(5.0):.1f}" y2="197" stroke="{qo}" stroke-width="1.4"/>',
-        f'<line class="q-accent" x1="{dose_x(8.0):.1f}" y1="178" x2="{dose_x(8.0):.1f}" y2="197" stroke="{qo}" stroke-width="1.4"/>',
+        f'<rect class="q-fill" x="{dose_x(0.01):.1f}" y="180" width="{dose_x(8.0) - dose_x(0.01):.1f}" height="15" rx="2" fill="{qw}" stroke="none"/>',
+        f'<rect class="q-hatch-alt" x="{dose_x(0.01):.1f}" y="180" width="{dose_x(8.0) - dose_x(0.01):.1f}" height="15" rx="2" fill="none" stroke="none"/>',
+        f'<rect class="q-accent" x="{dose_x(5.0):.1f}" y="180.6" width="{dose_x(8.0) - dose_x(5.0):.1f}" height="13.8" rx="1" fill="{qo}" fill-opacity="0.28" stroke="none"/>',
+        f'<rect class="q-ghost" x="{dose_x(0.01):.1f}" y="180" width="{dose_x(8.0) - dose_x(0.01):.1f}" height="15" rx="2" fill="none" stroke="{qo}" stroke-width="1.3"/>',
+        f'<line class="q-accent" x1="{dose_x(5.0):.1f}" y1="180" x2="{dose_x(5.0):.1f}" y2="195" stroke="{qo}" stroke-width="1.2"/>',
 
         # Linia referencyjna: limit zawodowy 20 mSv/rok
         f'<line class="q-accent q-dash" x1="{dose_x(20):.1f}" y1="74" x2="{dose_x(20):.1f}" y2="232" stroke="{qo}" stroke-width="1.5" stroke-dasharray="4 3"/>',

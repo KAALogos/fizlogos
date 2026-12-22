@@ -25,7 +25,7 @@ function applyTheme(theme){
 })();
 const sidesOf = b => Object.keys(b).filter(key=>/^(cke\d*|own)$/.test(key)).sort((x,y)=>(x==="own")-(y==="own")||x.localeCompare(y,undefined,{numeric:true}));
 const SECTIONS = [
-  {name:"Metody i pomiary",slug:"metody",dzial:"I"},
+  {name:"Metody i pomiary",slug:"metody",dzial:"I",diagram:true},
   {name:"Mechanika",slug:"mechanika",dzial:"II",diagram:true},
   {name:"Bryła sztywna",slug:"bryla",dzial:"III",diagram:true},
   {name:"Grawitacja",slug:"grawitacja",dzial:"IV",diagram:true},
@@ -33,10 +33,10 @@ const SECTIONS = [
   {name:"Termodynamika",slug:"termodynamika",dzial:"VI",diagram:true},
   {name:"Elektrostatyka",slug:"elektrostatyka",dzial:"VII",diagram:true},
   {name:"Prąd elektryczny",slug:"prad",dzial:"VIII",diagram:true},
-  {name:"Magnetyzm",slug:"magnetyzm",dzial:"IX"},
-  {name:"Fale i optyka",slug:"fale-optyka",dzial:"X"},
-  {name:"Fizyka atomowa",slug:"atomowa",dzial:"XI"},
-  {name:"Fizyka jądrowa",slug:"jadrowa",dzial:"XII"}
+  {name:"Magnetyzm",slug:"magnetyzm",dzial:"IX",diagram:true},
+  {name:"Fale i optyka",slug:"fale-optyka",dzial:"X",diagram:true},
+  {name:"Fizyka atomowa",slug:"atomowa",dzial:"XI",diagram:true},
+  {name:"Fizyka jądrowa",slug:"jadrowa",dzial:"XII",diagram:true}
 ];
 const TOPIC_ORDER = {
   "Prąd elektryczny": ["P4", "P1", "P2", "P5", "P3"],
@@ -339,6 +339,89 @@ function drawHero(name="Termodynamika"){
     vec(cx,cy-r,200);vec(cx,cy,100);
     [[cx,cy],[cx,cy+r],[cx,cy-r]].forEach(([x,y])=>{c.beginPath();c.arc(x,y,5,0,Math.PI*2);c.fillStyle=cHeat;c.fill();});
     c.font="italic 24px Georgia";c.fillStyle=cAxis;c.fillText("2v",cx+176,cy-r-12);c.fillText("v",cx+80,cy-10);c.fillText("ω",cx-34,cy-24);return;
+  }
+  if(name==="Metody i pomiary"){
+    const pts=[[130,164,18],[225,138,15],[320,104,19],[415,82,16],[510,50,18]];
+    c.strokeStyle=cCke;c.lineWidth=2.6;c.beginPath();c.moveTo(95,176);c.lineTo(565,36);c.stroke();
+    c.setLineDash([5,5]);c.strokeStyle=cHeat;c.lineWidth=1.8;
+    c.beginPath();c.moveTo(225,137);c.lineTo(415,137);c.lineTo(415,81);c.stroke();c.setLineDash([]);
+    c.strokeStyle=cAxis;c.lineWidth=1.8;
+    pts.forEach(([x,y,e])=>{c.beginPath();c.moveTo(x,y-e);c.lineTo(x,y+e);c.moveTo(x-5,y-e);c.lineTo(x+5,y-e);c.moveTo(x-5,y+e);c.lineTo(x+5,y+e);c.stroke();c.beginPath();c.arc(x,y,4.8,0,Math.PI*2);c.fillStyle=cHeat;c.fill();});
+    c.font="italic 22px Georgia";c.fillStyle=cAxis;c.fillText("y",42,30);c.fillText("x",611,222);
+    c.font="italic 19px Georgia";c.fillStyle=cHeat;c.fillText("Δx",310,160);c.fillText("Δy",425,114);return;
+  }
+  if(name==="Magnetyzm"){
+    c.clearRect(0,0,canvas.width,canvas.height);
+    c.strokeStyle=cGrid;c.lineWidth=1;
+    for(let x=14;x<640;x+=29){c.beginPath();c.moveTo(x,7);c.lineTo(x,213);c.stroke();}
+    for(let y=10;y<228;y+=29){c.beginPath();c.moveTo(14,y);c.lineTo(620,y);c.stroke();}
+    c.strokeStyle=cCke;c.lineWidth=1.6;
+    for(let x=72;x<=572;x+=70){for(let y=46;y<=188;y+=56){c.beginPath();c.arc(x,y,9,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(x-5,y-5);c.lineTo(x+5,y+5);c.moveTo(x+5,y-5);c.lineTo(x-5,y+5);c.stroke();}}
+    const cx=320,cy=188,r=126;
+    c.setLineDash([7,6]);c.strokeStyle=cAxis;c.lineWidth=2.6;c.beginPath();c.arc(cx,cy,r,Math.PI*1.12,Math.PI*1.88);c.stroke();c.setLineDash([]);
+    const ang=Math.PI*1.36,px=cx+r*Math.cos(ang),py=cy+r*Math.sin(ang);
+    const arrow=(x1,y1,x2,y2,col)=>{const a=Math.atan2(y2-y1,x2-x1);c.strokeStyle=c.fillStyle=col;c.lineWidth=3;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-12*Math.cos(a-0.4),y2-12*Math.sin(a-0.4));c.lineTo(x2-12*Math.cos(a+0.4),y2-12*Math.sin(a+0.4));c.closePath();c.fill();};
+    c.strokeStyle=c.fillStyle=cHeat;
+    arrow(px,py,px-Math.sin(ang)*78,py+Math.cos(ang)*78,cCke);
+    arrow(px,py,px-Math.cos(ang)*62,py-Math.sin(ang)*62,cHeat);
+    c.beginPath();c.arc(px,py,11,0,Math.PI*2);c.fillStyle=cHeat;c.fill();
+    c.fillStyle="#FCFBF8";c.font="bold 17px Georgia";c.textAlign="center";c.fillText("−",px,py+5);c.textAlign="start";
+    c.font="italic 20px Georgia";c.fillStyle=cCke;c.fillText("v",px+64,py-34);c.fillStyle=cHeat;c.fillText("F",px+32,py+62);c.font="13px Georgia";c.fillText("L",px+46,py+66);
+    c.font="italic 22px Georgia";c.fillStyle=cAxis;c.fillText("B",582,42);return;
+  }
+  if(name==="Fale i optyka"){
+    c.clearRect(0,0,canvas.width,canvas.height);
+    c.strokeStyle=cGrid;c.lineWidth=1;
+    for(let x=14;x<640;x+=29){c.beginPath();c.moveTo(x,7);c.lineTo(x,213);c.stroke();}
+    for(let y=10;y<228;y+=29){c.beginPath();c.moveTo(14,y);c.lineTo(620,y);c.stroke();}
+    const bx=160,s1=82,s2=142,sx=470;
+    c.strokeStyle=cAxis;c.lineWidth=5;c.beginPath();c.moveTo(bx,18);c.lineTo(bx,s1-9);c.moveTo(bx,s1+9);c.lineTo(bx,s2-9);c.moveTo(bx,s2+9);c.lineTo(bx,206);c.stroke();
+    c.save();c.beginPath();c.rect(bx+2,16,sx-bx-2,192);c.clip();
+    [28,56,84,112,140,168,196,224,252,280].forEach(rad=>{
+      c.strokeStyle=cCke;c.globalAlpha=Math.max(0.22,0.85-rad/360);c.lineWidth=1.8;
+      c.beginPath();c.arc(bx,s1,rad,-Math.PI/2,Math.PI/2);c.stroke();
+      c.beginPath();c.arc(bx,s2,rad,-Math.PI/2,Math.PI/2);c.stroke();
+    });
+    c.restore();c.globalAlpha=1;
+    c.strokeStyle=cAxis;c.lineWidth=2.2;c.beginPath();c.moveTo(sx,16);c.lineTo(sx,208);c.stroke();
+    c.strokeStyle=cHeat;c.lineWidth=2.8;c.beginPath();
+    for(let y=18;y<=206;y+=2){const u=(y-112)/26,inten=Math.cos(u*Math.PI/2)**2*Math.exp(-u*u*0.09);const px=sx+8+inten*96;if(y===18)c.moveTo(px,y);else c.lineTo(px,y);}
+    c.stroke();
+    c.font="italic 19px Georgia";c.fillStyle=cHeat;c.fillText("I(y)",542,38);
+    c.fillStyle=cAxis;c.fillText("d",bx-24,118);return;
+  }
+  if(name==="Fizyka atomowa"){
+    c.clearRect(0,0,canvas.width,canvas.height);
+    c.strokeStyle=cGrid;c.lineWidth=1;
+    for(let x=14;x<640;x+=29){c.beginPath();c.moveTo(x,7);c.lineTo(x,213);c.stroke();}
+    for(let y=10;y<228;y+=29){c.beginPath();c.moveTo(14,y);c.lineTo(620,y);c.stroke();}
+    const levels=[[1,188,"-13,6 eV"],[2,98,"-3,4 eV"],[3,62,"-1,5 eV"],[4,42,"-0,85 eV"]];
+    levels.forEach(([n,y,ev])=>{
+      c.strokeStyle=n===2?cCke:cAxis;c.lineWidth=n<=3?2.6:1.8;
+      c.beginPath();c.moveTo(118,y);c.lineTo(445,y);c.stroke();
+      c.font="15px Georgia";c.fillStyle=cAxis;c.fillText(`n=${n}`,72,y+5);
+      c.font="13px Georgia";c.fillStyle=cCke;c.fillText(ev,458,y+5);
+    });
+    c.strokeStyle=c.fillStyle=cHeat;c.lineWidth=3;c.beginPath();c.moveTo(265,62);c.lineTo(265,98);c.stroke();
+    c.beginPath();c.moveTo(265,98);c.lineTo(258,86);c.lineTo(272,86);c.closePath();c.fill();
+    c.beginPath();
+    for(let i=0;i<=80;i++){const x=278+i*1.85,y=80-11*Math.sin(i*0.42)*Math.sin(Math.PI*i/80);if(i===0)c.moveTo(x,y);else c.lineTo(x,y);}
+    c.strokeStyle=cHeat;c.lineWidth=2.5;c.stroke();
+    c.beginPath();c.moveTo(430,80);c.lineTo(418,74);c.lineTo(418,86);c.closePath();c.fillStyle=cHeat;c.fill();
+    c.font="italic 20px Georgia";c.fillText("hf",342,60);return;
+  }
+  if(name==="Fizyka jądrowa"){
+    const pts=Array.from({length:96},(_,i)=>[67+i*5.5,198-156*Math.pow(0.5,(i*5.5)/152)]);
+    c.strokeStyle=cCke;c.lineWidth=3;c.beginPath();c.moveTo(...pts[0]);pts.slice(1).forEach(p=>c.lineTo(...p));c.stroke();
+    [1,2,3].forEach(k=>{
+      const x=67+k*152,y=198-156*Math.pow(0.5,k);
+      c.setLineDash([5,5]);c.strokeStyle=cHeat;c.lineWidth=1.5;
+      c.beginPath();c.moveTo(67,y);c.lineTo(x,y);c.lineTo(x,198);c.stroke();c.setLineDash([]);
+      c.beginPath();c.arc(x,y,5,0,Math.PI*2);c.fillStyle=cHeat;c.fill();
+      c.font="14px Georgia";c.fillStyle=cAxis;c.fillText(k===1?"T₁/₂":`${k}T₁/₂`,x-16,218);
+    });
+    c.font="13px Georgia";c.fillStyle=cAxis;c.fillText("1",48,46);c.fillText("½",46,125);c.fillText("¼",46,163);c.fillText("⅛",46,184);
+    c.font="italic 19px Georgia";c.fillText("N/N₀",12,26);c.fillText("t",610,218);return;
   }
   curve([[112,170],[223,82],[427,82],[552,32]],cHeat);
   curve([[112,170],[223,132],[427,132],[552,63]],cCke);
