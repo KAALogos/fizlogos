@@ -27,7 +27,7 @@ def build(output):
         "__COACHING__": (SOURCE / "coaching.js").read_text("utf8"),
         "__INTROS__": (SOURCE / "intros.js").read_text("utf8"),
         "__SIMS__": "\n".join((SOURCE / name).read_text("utf8") for name in (
-            "modules/mg-physics.js", "modules/mg-sims.js", "modules/course-sims.js", "sims.js",
+            "modules/mg-physics.js", "modules/mg-sims.js", "modules/course-sims.js", "modules/course-sims-2.js", "sims.js",
         )),
         "__APP__": "\n".join((SOURCE / name).read_text("utf8") for name in (
             "app.js", "modules/graph-lab.js", "modules/trainer.js", "modules/tour.js",

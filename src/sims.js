@@ -2980,6 +2980,7 @@ const SIMS = {
   "02": mountPistonSim,
   "04": mountEngineSim,
   M1: mountProjectileSim,
+  M2: FizCourseSims2.mountInclinedPlaneSim,
   M3: mountCircleSim,
   B1: mountTorqueSim,
   B3: mountRollingSim,
@@ -2991,8 +2992,10 @@ const SIMS = {
   D2: FizCourseSims.mountOscillatorSim,
   E3: FizCourseSims.mountElectricFieldSim,
   P2: FizCourseSims.mountSourceSim,
+  FO02: FizCourseSims2.mountRefractionSim,
   FO03: mountInterferenceSim,
   FO04: FizCourseSims.mountLensSim,
+  FA01: FizCourseSims2.mountBohrSpectrumSim,
   FA02: FizCourseSims.mountPhotoelectricSim,
   FJ01: mountLightClockSim,
   FJ03: mountDecaySim
