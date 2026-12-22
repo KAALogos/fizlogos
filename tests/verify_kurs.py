@@ -91,7 +91,7 @@ def verify_magnetism(page):
 
     lab = page.locator("#sim-lab")
     show_topic("MG01")
-    assert lab.is_hidden()
+    assert lab.is_visible() and lab.locator("canvas").is_visible()
 
     show_topic("MG02")
     for theme in ("laboratorium", "antracyt", "monografia"):
@@ -151,7 +151,7 @@ def verify_magnetism(page):
     lab.get_by_role("button", name="Odtwórz").click()
     show_topic("MG01")
     page.clock.run_for(100)
-    assert lab.is_hidden()
+    assert lab.is_visible() and lab.locator("canvas").is_visible()
     assert lab.locator(".mg-lab").count() == 0
 
 
@@ -398,4 +398,4 @@ with sync_playwright() as pw:
     assert not errors, errors
     browser.close()
     print("OK kurs: 12 działów, 42 tematy, 45 nowych zadań autorskich i 14 podzadań CKE")
-    print("OK magnetyzm: 3 plansze, 2 symulacje, 3 motywy, sterowanie, tryb egzaminu i telefon")
+    print("OK magnetyzm: 3 plansze, 3 symulacje, 3 motywy, sterowanie, tryb egzaminu i telefon")
