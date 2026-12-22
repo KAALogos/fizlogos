@@ -172,7 +172,7 @@ with sync_playwright() as pw:
       [intros.filter(Boolean).length, bundles.length, allKeys.length,
        allKeys.filter(key => key.includes('-own-')).length]
     """)
-    assert counts == [39, 42, 282 + 479, 117], counts  # zbiór CKE 2015: 479 podzadań (Partia 1: 209, Partia 2: 270), nowe tematy P4, P5, FJ05
+    assert counts == [42, 42, 282 + 479, 117], counts  # zbiór CKE 2015: 479 podzadań (Partia 1: 209, Partia 2: 270), teoria dla wszystkich 42 tematów w tym P4, P5, FJ05
 
     theory_figures = {
         "W01": "Ten sam ruch przedstawiony",
@@ -397,5 +397,5 @@ with sync_playwright() as pw:
     mobile.get_by_role("button", name="Pauza").tap()
     assert not errors, errors
     browser.close()
-    print("OK kurs: 12 działów, 39 tematów, 45 nowych zadań autorskich i 14 podzadań CKE")
+    print("OK kurs: 12 działów, 42 tematy, 45 nowych zadań autorskich i 14 podzadań CKE")
     print("OK magnetyzm: 3 plansze, 2 symulacje, 3 motywy, sterowanie, tryb egzaminu i telefon")

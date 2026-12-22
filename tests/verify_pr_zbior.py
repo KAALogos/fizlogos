@@ -32,6 +32,7 @@ with sync_playwright() as pw:
     assert panel.locator(".intro-table table tr").count() == 9  # tabela pomiarów z zad. 144
     assert panel.locator(".points").count() == 0
     page.locator("#toc summary", has_text="Opór przewodnika").click()
+    page.locator("#part-tabs button", has_text="Zbiór").click()
     panel = page.locator("#panels .panel").first
     assert panel.locator("button.diagram").count() >= 2  # rysunek wstępu i warianty 145.1
     panel.locator("fieldset.choice-row label", has_text="C").first.click()

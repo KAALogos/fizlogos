@@ -1627,6 +1627,422 @@ def f_nuclear_energy():
     return svg_text.replace("<svg ", '<svg data-dual-style="quanta" ', 1)
 
 
+def f_wire_resistance():
+    def sub(v):
+        return f'<tspan baseline-shift="sub" font-size="72%">{v}</tspan>'
+
+    def sup(v):
+        return f'<tspan baseline-shift="super" font-size="72%">{v}</tspan>'
+
+    qb, qo = "#244F7A", "#C45123"
+    qf, qw = "#EDF3F8", "#FAE7DF"
+    muted = "#6A645B"
+    sans = "Segoe UI,system-ui,sans-serif"
+
+    def ls(x, y, s, anchor="middle", size=11.5, c=INK, weight="", cls="", italic=False):
+        ca = f' class="{cls}"' if cls else ""
+        wa = f' font-weight="{weight}"' if weight else ""
+        ia = ' font-style="italic"' if italic else ""
+        return (
+            f'<text{ca} x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-size="{size}" '
+            f'font-family="{sans}" fill="{c}"{wa}{ia}>{s}</text>'
+        )
+
+    def wire(x, y, length, height, fill, stroke, cls_stroke, cls_fill="q-fill", hatch=False):
+        rx = 5.2
+        ry = height / 2
+        cy = y + ry
+        out = [
+            f'<rect class="{cls_fill}" x="{x:.1f}" y="{y:.1f}" width="{length:.1f}" height="{height:.1f}" fill="{fill}" stroke="none"/>',
+        ]
+        if hatch:
+            out.append(f'<rect class="q-drg-hatch" x="{x:.1f}" y="{y:.1f}" width="{length:.1f}" height="{height:.1f}" fill="none" stroke="none"/>')
+        out += [
+            f'<line class="{cls_stroke}" x1="{x:.1f}" y1="{y:.1f}" x2="{x + length:.1f}" y2="{y:.1f}" stroke="{stroke}" stroke-width="1.5"/>',
+            f'<line class="{cls_stroke}" x1="{x:.1f}" y1="{y + height:.1f}" x2="{x + length:.1f}" y2="{y + height:.1f}" stroke="{stroke}" stroke-width="1.5"/>',
+            f'<ellipse class="{cls_stroke} {cls_fill}" cx="{x:.1f}" cy="{cy:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="1.4"/>',
+            f'<path class="{cls_stroke}" d="M{x + length:.1f} {y:.1f} A{rx:.1f} {ry:.1f} 0 0 1 {x + length:.1f} {y + height:.1f}" fill="none" stroke="{stroke}" stroke-width="1.5"/>',
+            f'<path class="{cls_stroke}" d="M{x + length:.1f} {y:.1f} A{rx:.1f} {ry:.1f} 0 0 0 {x + length:.1f} {y + height:.1f}" fill="none" stroke="{stroke}" stroke-width="0.9" stroke-dasharray="2.5 2"/>',
+        ]
+        return "".join(out)
+
+    body = [
+        rect(10, 10, 286, 336, PAPER, GRID, 1, 5),
+        rect(314, 10, 286, 336, PAPER, GRID, 1, 5),
+        ls(22, 34, "(a) Wymiary przewodnika: R = ρl / S", "start", 12.2, qb, "bold", "q-construct-text"),
+        ls(326, 34, "(b) Zależność oporu od temperatury", "start", 12.2, qb, "bold", "q-construct-text"),
+
+        # 1. Bazowy przewodnik (l, S)
+        ls(26, 67, "bazowy", "start", 10.5, muted, "bold"),
+        wire(38, 76, 86, 20, qf, qb, "q-construct"),
+        f'<line class="q-muted" x1="38" y1="106" x2="124" y2="106" stroke="{muted}" stroke-width="1" marker-start="url(#ar)" marker-end="url(#ar)"/>',
+        ls(81, 118, "l,  S", "middle", 10.2, INK),
+        ls(222, 91, f"R = R{sub('0')}", "start", 12.2, qb, "bold", "q-construct-text"),
+
+        # 2. 2x dłuższy (2l, S)
+        ls(26, 141, "2× dłuższy", "start", 10.5, qo, "bold", "q-accent-text"),
+        wire(38, 150, 172, 20, qw, qo, "q-accent", hatch=True),
+        f'<line class="q-muted" x1="38" y1="180" x2="210" y2="180" stroke="{muted}" stroke-width="1" marker-start="url(#ar)" marker-end="url(#ar)"/>',
+        ls(124, 192, "2l,  S", "middle", 10.2, INK),
+        ls(222, 165, f"R = 2R{sub('0')}", "start", 12.2, qo, "bold", "q-accent-text"),
+
+        # 3. 2x większy przekrój (l, 2S)
+        ls(26, 213, "2× większy przekrój", "start", 10.5, qb, "bold", "q-construct-text"),
+        wire(38, 222, 86, 40, qf, qb, "q-construct"),
+        f'<line class="q-muted" x1="38" y1="272" x2="124" y2="272" stroke="{muted}" stroke-width="1" marker-start="url(#ar)" marker-end="url(#ar)"/>',
+        ls(81, 284, "l,  2S", "middle", 10.2, INK),
+        ls(222, 247, f"R = R{sub('0')}/2", "start", 12.2, qb, "bold", "q-construct-text"),
+
+        # Podsumowanie lewego panelu
+        line(24, 297, 282, 297, GRID, 1),
+        ls(153, 315, f"S = πd{sup('2')}/4   ⇒   R = 4ρl / (πd{sup('2')})", "middle", 10.8, INK, "bold"),
+        ls(153, 333, f"2× większa średnica (2d) → pole 4S → R{sub('0')}/4", "middle", 9.6, muted),
+
+        # Prawy panel: wykres R(T)
+        line(354, 278, 578, 278, INK, 1.5, arrow=True),
+        line(354, 278, 354, 60, INK, 1.5, arrow=True),
+        ls(363, 66, "R", "start", 12, INK, "bold", italic=True),
+        ls(578, 296, "T", "end", 12, INK, "bold", italic=True),
+
+        # Siatka lekka
+        line(354, 222, 566, 222, "#ECE7DC", 0.9),
+        line(354, 166, 566, 166, "#ECE7DC", 0.9),
+        line(354, 110, 566, 110, "#ECE7DC", 0.9),
+        line(406, 278, 406, 76, "#ECE7DC", 0.9),
+        line(476, 278, 476, 76, "#ECE7DC", 0.9),
+        line(546, 278, 546, 76, "#ECE7DC", 0.9),
+
+        # Krzywa metalu (prosta rosnąca przechodząca przez (406, 186))
+        f'<line class="q-construct" x1="354" y1="210" x2="562" y2="114" stroke="{qb}" stroke-width="2.5"/>',
+        # Krzywa półprzewodnika / NTC (malejąca wykładniczo, przerywana w obu stylach)
+        f'<path class="q-accent q-dash" d="M358 76 C374 134, 392 170, 406 186 C432 216, 480 242, 562 254" fill="none" stroke="{qo}" stroke-width="2.4" stroke-dasharray="7 4"/>',
+
+        # Punkt odniesienia (T0, R0)
+        f'<line class="q-muted" x1="354" y1="186" x2="406" y2="186" stroke="{muted}" stroke-width="1" stroke-dasharray="3 3"/>',
+        f'<line class="q-muted" x1="406" y1="186" x2="406" y2="278" stroke="{muted}" stroke-width="1" stroke-dasharray="3 3"/>',
+        f'<circle class="q-solid" cx="406" cy="186" r="4.2" fill="{INK}" stroke="{PAPER}" stroke-width="1.3"/>',
+        ls(347, 190, f"R{sub('0')}", "end", 11, INK, "bold"),
+        ls(406, 294, f"T{sub('0')}", "middle", 11, INK, "bold"),
+
+        # Etykiety krzywych (w czystej przestrzeni, bez przecinania linii)
+        ls(559, 98, "metal (α > 0)", "end", 10.8, qb, "bold", "q-construct-text"),
+        ls(495, 118, f"R = R{sub('0')}(1 + αΔT)", "end", 10.0, qb, "", "q-construct-text"),
+        ls(559, 206, "termistor NTC", "end", 10.8, qo, "bold", "q-accent-text"),
+        ls(559, 220, "półprzewodnik (α < 0)", "end", 9.6, qo, "", "q-accent-text"),
+
+        # Legenda na dole prawego panelu
+        line(326, 305, 588, 305, GRID, 1),
+        f'<line class="q-construct" x1="330" y1="322" x2="360" y2="322" stroke="{qb}" stroke-width="2.4"/>',
+        ls(366, 326, "silniejsze drgania sieci", "start", 9.7, INK),
+        f'<line class="q-accent q-dash" x1="472" y1="322" x2="502" y2="322" stroke="{qo}" stroke-width="2.4" stroke-dasharray="6 3"/>',
+        ls(508, 326, "więcej nośników", "start", 9.7, INK),
+    ]
+    return course_figure_svg("p4", 356, "Zależność oporu od wymiarów przewodnika i od temperatury", body, dual=True, hatches=True)
+
+
+def f_electrical_measurements():
+    def sub(v):
+        return f'<tspan baseline-shift="sub" font-size="72%">{v}</tspan>'
+
+    qb, qo = "#244F7A", "#C45123"
+    qf, qw = "#EDF3F8", "#FAE7DF"
+    muted = "#6A645B"
+    sans = "Segoe UI,system-ui,sans-serif"
+
+    def ls(x, y, s, anchor="middle", size=11.5, c=INK, weight="", cls="", italic=False):
+        ca = f' class="{cls}"' if cls else ""
+        wa = f' font-weight="{weight}"' if weight else ""
+        ia = ' font-style="italic"' if italic else ""
+        return (
+            f'<text{ca} x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-size="{size}" '
+            f'font-family="{sans}" fill="{c}"{wa}{ia}>{s}</text>'
+        )
+
+    def meter(cx, cy, ch, stroke, fill, cls_stroke):
+        return (
+            f'<circle class="{cls_stroke} q-fill" cx="{cx:.1f}" cy="{cy:.1f}" r="14" fill="{fill}" stroke="{stroke}" stroke-width="1.6"/>'
+            + ls(cx, cy + 4.5, ch, "middle", 12.5, stroke, "bold",
+                 "q-accent-text" if cls_stroke == "q-accent" else "q-construct-text")
+        )
+
+    def resistor(x, y, w=50, h=18, label="R"):
+        return (
+            f'<rect class="q-fill" x="{x:.1f}" y="{y - h / 2:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{PAPER}" stroke="{INK}" stroke-width="1.7"/>'
+            + ls(x + w / 2, y + 4.2, label, "middle", 11.2, INK, "bold", italic=True)
+        )
+
+    def dot(x, y):
+        return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.7" fill="{INK}"/>'
+
+    # Punkty pomiarowe dla U(I) przy R = 10 Ω
+    ax = Axes(360, 286, 214, 198, (0, 0.56), (0, 6))
+    pts = [(0.10, 1.05, 0.015, 0.25), (0.20, 1.92, 0.015, 0.25),
+           (0.30, 3.08, 0.015, 0.25), (0.40, 3.95, 0.015, 0.25),
+           (0.50, 5.05, 0.015, 0.25)]
+    grid_lines = []
+    for tx in (0.1, 0.2, 0.3, 0.4, 0.5):
+        px, _ = ax.p(tx, 0)
+        grid_lines += [line(px, 286, px, 88, "#ECE7DC", 0.9), ls(px, 302, fmt(tx), "middle", 9.8, INK)]
+    for ty in (1, 2, 3, 4, 5, 6):
+        _, py = ax.p(0, ty)
+        grid_lines += [line(360, py, 574, py, "#ECE7DC", 0.9), ls(353, py + 3.5, str(ty), "end", 9.8, INK)]
+
+    p0 = ax.p(0, 0)
+    p_end = ax.p(0.55, 5.5)
+    t1 = ax.p(0.10, 1.0)
+    t2 = ax.p(0.40, 1.0)
+    t3 = ax.p(0.40, 4.0)
+
+    err_marks = []
+    for iv, uv, di, du in pts:
+        cx, cy = ax.p(iv, uv)
+        x_l, _ = ax.p(iv - di, uv)
+        x_r, _ = ax.p(iv + di, uv)
+        _, y_b = ax.p(iv, uv - du)
+        _, y_t = ax.p(iv, uv + du)
+        err_marks += [
+            f'<line class="q-accent" x1="{x_l:.1f}" y1="{cy:.1f}" x2="{x_r:.1f}" y2="{cy:.1f}" stroke="{qo}" stroke-width="1.25"/>',
+            f'<line class="q-accent" x1="{cx:.1f}" y1="{y_b:.1f}" x2="{cx:.1f}" y2="{y_t:.1f}" stroke="{qo}" stroke-width="1.25"/>',
+            f'<line class="q-accent" x1="{cx - 2.6:.1f}" y1="{y_b:.1f}" x2="{cx + 2.6:.1f}" y2="{y_b:.1f}" stroke="{qo}" stroke-width="1.1"/>',
+            f'<line class="q-accent" x1="{cx - 2.6:.1f}" y1="{y_t:.1f}" x2="{cx + 2.6:.1f}" y2="{y_t:.1f}" stroke="{qo}" stroke-width="1.1"/>',
+            f'<circle class="q-accent q-solid" cx="{cx:.1f}" cy="{cy:.1f}" r="2.9" fill="{qo}" stroke="{PAPER}" stroke-width="0.9"/>',
+        ]
+
+    body = [
+        rect(10, 10, 286, 356, PAPER, GRID, 1, 5),
+        rect(314, 10, 286, 356, PAPER, GRID, 1, 5),
+        ls(22, 34, "(a) Układy pomiaru oporu", "start", 12.2, qb, "bold", "q-construct-text"),
+        ls(326, 34, "(b) Odczyt R z wykresu U(I)", "start", 12.2, qb, "bold", "q-construct-text"),
+
+        # Schemat 1: poprawny pomiar napięcia (mały opór R << R_V)
+        rect(22, 48, 262, 128, "#FCFBF8", "#E3DDD0", 1, 4),
+        ls(32, 66, f"1. Mały opór: R ≪ R{sub('V')}", "start", 10.8, qb, "bold", "q-construct-text"),
+        ls(274, 66, "V na samym R", "end", 9.6, muted),
+        line(42, 130, 84, 130, INK, 1.5),
+        line(112, 130, 168, 130, INK, 1.5),
+        line(218, 130, 264, 130, INK, 1.5),
+        meter(98, 130, "A", qb, qf, "q-construct"),
+        resistor(168, 130, 50, 18, "R"),
+        # Woltomierz na samym R
+        qline(146, 130, 146, 94, qb, 1.4, cls="q-construct"),
+        qline(146, 94, 179, 94, qb, 1.4, cls="q-construct"),
+        qline(207, 94, 240, 94, qb, 1.4, cls="q-construct"),
+        qline(240, 94, 240, 130, qb, 1.4, cls="q-construct"),
+        meter(193, 94, "V", qo, qw, "q-accent"),
+        dot(146, 130), dot(240, 130),
+        f'<circle cx="42" cy="130" r="3" fill="{PAPER}" stroke="{INK}" stroke-width="1.4"/>',
+        f'<circle cx="264" cy="130" r="3" fill="{PAPER}" stroke="{INK}" stroke-width="1.4"/>',
+        ls(153, 164, f"Brak błędu od U{sub('A')}; prąd I{sub('V')} jest pomijalny.", "middle", 9.8, muted),
+
+        # Schemat 2: poprawny pomiar natężenia (duży opór R >> R_A)
+        rect(22, 188, 262, 128, "#FCFBF8", "#E3DDD0", 1, 4),
+        ls(32, 206, f"2. Duży opór: R ≫ R{sub('A')}", "start", 10.8, qo, "bold", "q-accent-text"),
+        ls(274, 206, "V na parze A + R", "end", 9.6, muted),
+        line(42, 270, 96, 270, INK, 1.5),
+        line(124, 270, 168, 270, INK, 1.5),
+        line(218, 270, 264, 270, INK, 1.5),
+        meter(110, 270, "A", qb, qf, "q-construct"),
+        resistor(168, 270, 50, 18, "R"),
+        # Woltomierz na A + R
+        qline(68, 270, 68, 234, qb, 1.4, cls="q-construct"),
+        qline(68, 234, 140, 234, qb, 1.4, cls="q-construct"),
+        qline(168, 234, 240, 234, qb, 1.4, cls="q-construct"),
+        qline(240, 234, 240, 270, qb, 1.4, cls="q-construct"),
+        meter(154, 234, "V", qo, qw, "q-accent"),
+        dot(68, 270), dot(240, 270),
+        f'<circle cx="42" cy="270" r="3" fill="{PAPER}" stroke="{INK}" stroke-width="1.4"/>',
+        f'<circle cx="264" cy="270" r="3" fill="{PAPER}" stroke="{INK}" stroke-width="1.4"/>',
+        ls(153, 304, f"Amperomierz mierzy dokładnie I{sub('R')}; U{sub('A')} pomijalne.", "middle", 9.8, muted),
+
+        # Pigułka idealnych mierników
+        f'<rect class="q-badge" x="22" y="328" width="262" height="26" rx="4" fill="{qf}" stroke="{qb}" stroke-width="1.1"/>',
+        ls(153, 345, f"Ideał:  R{sub('A')} → 0 (szeregowo)   ·   R{sub('V')} → ∞ (równolegle)", "middle", 9.9, qb, "bold", "q-construct-text"),
+
+        # Prawy panel: wykres U(I)
+        *grid_lines,
+        line(360, 286, 586, 286, INK, 1.5, arrow=True),
+        line(360, 286, 360, 68, INK, 1.5, arrow=True),
+        ls(368, 72, "U [V]", "start", 11, INK, "bold"),
+        ls(584, 319, "I [A]", "end", 11, INK, "bold"),
+
+        # Trójkąt nachylenia
+        f'<polygon class="q-fill" points="{t1[0]:.1f},{t1[1]:.1f} {t2[0]:.1f},{t2[1]:.1f} {t3[0]:.1f},{t3[1]:.1f}" fill="{qw}" opacity="0.65" stroke="none"/>',
+        f'<polyline class="q-accent q-dash" points="{t1[0]:.1f},{t1[1]:.1f} {t2[0]:.1f},{t2[1]:.1f} {t3[0]:.1f},{t3[1]:.1f}" fill="none" stroke="{qo}" stroke-width="1.5" stroke-dasharray="5 3"/>',
+        ls((t1[0] + t2[0]) / 2, t1[1] + 15, "ΔI = 0,30 A", "middle", 10.1, qo, "bold", "q-accent-text"),
+        ls(t2[0] + 6, (t2[1] + t3[1]) / 2 + 4, "ΔU = 3,0 V", "start", 10.1, qo, "bold", "q-accent-text"),
+
+        # Dopasowana prosta
+        f'<line class="q-construct" x1="{p0[0]:.1f}" y1="{p0[1]:.1f}" x2="{p_end[0]:.1f}" y2="{p_end[1]:.1f}" stroke="{qb}" stroke-width="2.4"/>',
+        *err_marks,
+
+        # Oznaczenie punktów z prostej
+        f'<circle class="q-construct q-solid" cx="{t1[0]:.1f}" cy="{t1[1]:.1f}" r="3.4" fill="{qb}" stroke="{PAPER}" stroke-width="1"/>',
+        f'<circle class="q-construct q-solid" cx="{t3[0]:.1f}" cy="{t3[1]:.1f}" r="3.4" fill="{qb}" stroke="{PAPER}" stroke-width="1"/>',
+
+        # Wynik i reguła
+        f'<rect class="q-badge" x="326" y="328" width="262" height="26" rx="4" fill="{qw}" stroke="{qo}" stroke-width="1.1"/>',
+        ls(457, 345, "R = ΔU / ΔI = 3,0 V / 0,30 A = 10 Ω", "middle", 10.4, qo, "bold", "q-accent-text"),
+        ls(457, 56, "Dwa odległe punkty z prostej (nie z tabeli)", "middle", 9.8, muted),
+    ]
+    return course_figure_svg("p5", 376, "Schematy pomiaru oporu i wyznaczanie R z wykresu U(I)", body, dual=True, hatches=True)
+
+
+def f_ionizing_radiation():
+    def sub(v):
+        return f'<tspan baseline-shift="sub" font-size="72%">{v}</tspan>'
+
+    def sup(v):
+        return f'<tspan baseline-shift="super" font-size="72%">{v}</tspan>'
+
+    qb, qo, qg = "#244F7A", "#C45123", "#235C46"
+    qf, qw = "#EDF3F8", "#FAE7DF"
+    muted = "#6A645B"
+    sans = "Segoe UI,system-ui,sans-serif"
+
+    def ls(x, y, s, anchor="middle", size=11.5, c=INK, weight="", cls="", italic=False):
+        ca = f' class="{cls}"' if cls else ""
+        wa = f' font-weight="{weight}"' if weight else ""
+        ia = ' font-style="italic"' if italic else ""
+        return (
+            f'<text{ca} x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-size="{size}" '
+            f'font-family="{sans}" fill="{c}"{wa}{ia}>{s}</text>'
+        )
+
+    def wave(x1, x2, y0, amp=4.8, periods=7):
+        steps = periods * 12
+        pts = []
+        for i in range(steps + 1):
+            t = i / steps
+            x = x1 + t * (x2 - x1)
+            y = y0 - amp * math.sin(2 * math.pi * periods * t)
+            pts.append(f"{x:.1f},{y:.1f}")
+        return " ".join(pts)
+
+    # Skala logarytmiczna dawek: 0.01 mSv -> x=336, 100 mSv -> x=582 (4 dekady)
+    def dose_x(msv):
+        return 336 + (math.log10(msv) + 2.0) / 4.0 * 246
+
+    dose_grid = []
+    for val, lbl in ((0.01, "0,01"), (0.1, "0,1"), (1, "1"), (10, "10"), (100, "100")):
+        gx = dose_x(val)
+        dose_grid += [
+            line(gx, 72, gx, 232, "#ECE7DC", 0.9),
+            line(gx, 232, gx, 237, INK, 1.1),
+            ls(gx, 250, lbl, "middle", 9.6, INK),
+        ]
+
+    # Ionization sparks along alpha track
+    alpha_ions = "".join(
+        f'<circle class="q-accent" cx="{ix}" cy="{109 + dy}" r="1.9" fill="none" stroke="{qo}" stroke-width="1"/>'
+        for ix, dy in ((68, -6), (76, 6), (84, -5), (92, 5), (100, -4))
+    )
+    beta_ions = "".join(
+        f'<circle class="q-construct" cx="{ix}" cy="{175 + dy}" r="1.6" fill="none" stroke="{qb}" stroke-width="0.9"/>'
+        for ix, dy in ((82, -6), (126, 6), (154, -5))
+    )
+
+    body = [
+        rect(10, 10, 286, 356, PAPER, GRID, 1, 5),
+        rect(314, 10, 286, 356, PAPER, GRID, 1, 5),
+        ls(22, 34, "(a) Przenikliwość i pochłanianie", "start", 12.2, qb, "bold", "q-construct-text"),
+        ls(326, 34, "(b) Orientacyjna skala dawek i ochrona", "start", 12.2, qb, "bold", "q-construct-text"),
+
+        # Przegrody: Papier (x=108), Blacha Al (x=170), Ołów/beton (x=226..270)
+        f'<rect class="q-fill" x="108" y="70" width="6" height="190" fill="#F3EFE6" stroke="{INK}" stroke-width="1.2"/>',
+        f'<rect class="q-fill" x="168" y="70" width="14" height="190" fill="#D5DEE6" stroke="{qb}" stroke-width="1.3"/>',
+        f'<rect class="q-drg-hatch" x="168" y="70" width="14" height="190" fill="none" stroke="none"/>',
+        f'<rect class="q-fill" x="224" y="70" width="44" height="190" fill="#C4C9CE" stroke="{INK}" stroke-width="1.4"/>',
+        f'<rect class="q-hatch-alt" x="224" y="70" width="44" height="190" fill="none" stroke="none"/>',
+
+        ls(111, 61, "papier", "middle", 9.8, INK, "bold"),
+        ls(175, 61, "Al (mm)", "middle", 9.8, qb, "bold", "q-construct-text"),
+        ls(246, 61, "Pb / beton", "middle", 9.8, INK, "bold"),
+
+        # Tor alfa (bez q-solid, aby litera α nie znikała w stylu Feynman!)
+        f'<circle class="q-accent q-fill" cx="38" cy="109" r="9.5" fill="{qw}" stroke="{qo}" stroke-width="1.6"/>',
+        ls(38, 113, "α", "middle", 12.5, qo, "bold", "q-accent-text"),
+        f'<line class="q-accent" x1="50" y1="109" x2="107" y2="109" stroke="{qo}" stroke-width="3.2" marker-end="url(#ar)"/>',
+        alpha_ions,
+        ls(118, 113, "zatrzymane", "start", 9.0, qo, "bold", "q-accent-text"),
+        ls(26, 134, "silna jonizacja", "start", 8.6, muted),
+
+        # Tor beta (bez q-solid!)
+        f'<circle class="q-construct q-fill" cx="38" cy="175" r="9.5" fill="{qf}" stroke="{qb}" stroke-width="1.6"/>',
+        ls(38, 179, "β", "middle", 12.5, qb, "bold", "q-construct-text"),
+        f'<line class="q-construct q-dash" x1="50" y1="175" x2="168" y2="175" stroke="{qb}" stroke-width="2.1" stroke-dasharray="6 3" marker-end="url(#ar)"/>',
+        beta_ions,
+        ls(186, 179, "zatrzymane", "start", 9.0, qb, "bold", "q-construct-text"),
+        ls(26, 200, "średnia jonizacja", "start", 8.4, muted),
+
+        # Tor gamma
+        f'<circle class="q-construct q-fill" cx="38" cy="240" r="9.5" fill="{PAPER}" stroke="{INK}" stroke-width="1.6"/>',
+        ls(38, 244, "γ", "middle", 12.5, INK, "bold"),
+        f'<polyline class="q-construct" points="{wave(50, 224, 240, 4.8, 7)}" fill="none" stroke="{qb}" stroke-width="1.8"/>',
+        f'<polyline class="q-construct q-dash" points="{wave(224, 286, 240, 2.2, 3)}" fill="none" stroke="{qb}" stroke-width="1.2" stroke-dasharray="3 2"/>',
+        ls(153, 277, "γ: stopniowe osłabienie wykładnicze (nie spada ostro do zera)", "middle", 8.5, muted),
+
+        # Pigułka jednostek w lewym panelu
+        f'<rect class="q-badge" x="22" y="294" width="262" height="56" rx="4" fill="{qf}" stroke="{qb}" stroke-width="1.1"/>',
+        ls(153, 312, "Bq — aktywność (1 rozpad/s)", "middle", 9.7, INK, "bold"),
+        ls(153, 327, "Gy — dawka pochłonięta (1 J/kg)", "middle", 9.7, INK),
+        ls(153, 342, f"Sv — dawka równoważna / efektywna (w{sub('R')}, w{sub('T')})", "middle", 9.5, qb, "bold", "q-construct-text"),
+
+        # Prawy panel: oś logarytmiczna dawek (mSv)
+        ls(457, 62, "Dawka skuteczna [mSv] · skala logarytmiczna", "middle", 9.9, muted, "bold"),
+        *dose_grid,
+        line(336, 232, 582, 232, INK, 1.4),
+
+        # Pasek 1: RTG klatki piersiowej (~0,02–0,1 mSv)
+        ls(336, 86, "RTG klatki piersiowej  (~0,02–0,1 mSv)", "start", 9.8, INK, "bold"),
+        f'<rect class="q-fill" x="{dose_x(0.02):.1f}" y="92" width="{dose_x(0.1) - dose_x(0.02):.1f}" height="15" rx="2" fill="{qf}" stroke="none"/>',
+        f'<rect class="q-ghost" x="{dose_x(0.02):.1f}" y="92" width="{dose_x(0.1) - dose_x(0.02):.1f}" height="15" rx="2" fill="none" stroke="{qb}" stroke-width="1.3"/>',
+
+        # Pasek 2: Tło naturalne (rok) (~2,4–3 mSv)
+        ls(336, 130, "Tło naturalne / rok  (~2,4–3 mSv)", "start", 9.8, qb, "bold", "q-construct-text"),
+        f'<rect class="q-fill" x="{dose_x(0.01):.1f}" y="136" width="{dose_x(2.7) - dose_x(0.01):.1f}" height="15" rx="2" fill="{qf}" stroke="none"/>',
+        f'<rect class="q-drg-hatch" x="{dose_x(0.01):.1f}" y="136" width="{dose_x(2.7) - dose_x(0.01):.1f}" height="15" rx="2" fill="none" stroke="none"/>',
+        f'<rect class="q-ghost" x="{dose_x(0.01):.1f}" y="136" width="{dose_x(2.7) - dose_x(0.01):.1f}" height="15" rx="2" fill="none" stroke="{qb}" stroke-width="1.3"/>',
+        f'<line class="q-construct" x1="{dose_x(2.4):.1f}" y1="134" x2="{dose_x(2.4):.1f}" y2="153" stroke="{qb}" stroke-width="1.4"/>',
+        f'<line class="q-construct" x1="{dose_x(3.0):.1f}" y1="134" x2="{dose_x(3.0):.1f}" y2="153" stroke="{qb}" stroke-width="1.4"/>',
+
+        # Pasek 3: Tomografia (TK) klatki (~5–8 mSv)
+        ls(336, 174, "Tomografia (TK) klatki  (~5–8 mSv)", "start", 9.8, qo, "bold", "q-accent-text"),
+        f'<rect class="q-fill" x="{dose_x(0.01):.1f}" y="180" width="{dose_x(6.5) - dose_x(0.01):.1f}" height="15" rx="2" fill="{qw}" stroke="none"/>',
+        f'<rect class="q-hatch-alt" x="{dose_x(0.01):.1f}" y="180" width="{dose_x(6.5) - dose_x(0.01):.1f}" height="15" rx="2" fill="none" stroke="none"/>',
+        f'<rect class="q-ghost" x="{dose_x(0.01):.1f}" y="180" width="{dose_x(6.5) - dose_x(0.01):.1f}" height="15" rx="2" fill="none" stroke="{qo}" stroke-width="1.3"/>',
+        f'<line class="q-accent" x1="{dose_x(5.0):.1f}" y1="178" x2="{dose_x(5.0):.1f}" y2="197" stroke="{qo}" stroke-width="1.4"/>',
+        f'<line class="q-accent" x1="{dose_x(8.0):.1f}" y1="178" x2="{dose_x(8.0):.1f}" y2="197" stroke="{qo}" stroke-width="1.4"/>',
+
+        # Linia referencyjna: limit zawodowy 20 mSv/rok
+        f'<line class="q-accent q-dash" x1="{dose_x(20):.1f}" y1="74" x2="{dose_x(20):.1f}" y2="232" stroke="{qo}" stroke-width="1.5" stroke-dasharray="4 3"/>',
+        ls(dose_x(20) + 4, 214, "20 mSv/rok", "start", 8.8, qo, "bold", "q-accent-text"),
+        ls(dose_x(20) + 4, 224, "limit zawod.", "start", 8.3, muted),
+
+        # Pasek 4: 3 zasady ochrony radiologicznej
+        line(326, 266, 588, 266, GRID, 1),
+        ls(457, 285, "Zasady ochrony radiologicznej", "middle", 10.8, INK, "bold"),
+
+        f'<rect class="q-badge" x="326" y="294" width="82" height="56" rx="4" fill="{qf}" stroke="{qb}" stroke-width="1.2"/>',
+        ls(367, 314, "Czas", "middle", 10.6, qb, "bold", "q-construct-text"),
+        ls(367, 330, "jak najkrócej", "middle", 9.0, INK),
+        ls(367, 342, "(D ∝ t)", "middle", 8.9, muted),
+
+        f'<rect class="q-badge" x="416" y="294" width="82" height="56" rx="4" fill="{qw}" stroke="{qo}" stroke-width="1.2"/>',
+        ls(457, 314, "Odległość", "middle", 10.6, qo, "bold", "q-accent-text"),
+        ls(457, 330, "jak najdalej", "middle", 9.0, INK),
+        ls(457, 342, f"(I ∝ 1/r{sup('2')})", "middle", 8.9, muted),
+
+        f'<rect class="q-badge" x="506" y="294" width="82" height="56" rx="4" fill="{qf}" stroke="{INK}" stroke-width="1.2"/>',
+        ls(547, 314, "Osłona", "middle", 10.6, INK, "bold"),
+        ls(547, 330, "właściwy", "middle", 9.0, INK),
+        ls(547, 342, "materiał", "middle", 9.0, muted),
+    ]
+    out = course_figure_svg("fj05", 376, "Przenikliwość promieniowania jonizującego, skala dawek i zasady ochrony", body, dual=True, hatches=True)
+    alt_pat = ('<pattern id="hatch-alt" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">'
+               '<line x1="0" y1="0" x2="0" y2="7" stroke="#171614" stroke-width="1.1" stroke-opacity="0.38"/></pattern>')
+    return out.replace("</defs>", alt_pat + "</defs>", 1)
+
+
 def f_reversibility():
     b = [cylinder(60, 40, 110, 170, 100, seed=8, label="bez tarcia, powoli"),
          qline(115, 92, 115, 70, ACC, 2, arrow=True, cls="q-construct"),
@@ -1654,6 +2070,9 @@ FIGURES = {
     "fj02-nuklidy": (f_nuclides, "Zapis nuklidu, bilans przemian α, β⁻, γ oraz krzywa energii wiązania na nukleon (AME2020)."),
     "fj03-krzywa-rozpadu": (f_radioactive_decay, "Krzywa rozpadu wykładniczego N/N₀ z graficznym odczytem t = 2T₁/₂ dla węgla-14."),
     "fj04-energia-gwiazd": (f_nuclear_energy, "Rozszczepienie U-235, synteza w łańcuchu protonowym i dwie ścieżki ewolucji gwiazd."),
+    "p4-opor-przewodnika": (f_wire_resistance, "Wpływ wymiarów przewodnika na opór elektryczny oraz zależność oporu metalu i półprzewodnika od temperatury."),
+    "p5-pomiary-elektryczne": (f_electrical_measurements, "Układy pomiaru oporu z woltomierzem i amperomierzem oraz graficzne wyznaczenie R z wykresu U(I)."),
+    "fj05-promieniowanie-jonizujace": (f_ionizing_radiation, "Przenikliwość i pochłanianie promieniowania α, β, γ, orientacyjna skala dawek w mSv i zasady ochrony radiologicznej."),
     "t3-cylindry": (f_cylinders, "Dwa cylindry z gazem. W cylindrze A tłok przesuwa się w dół, energia przez pracę dopływa do gazu. W cylindrze B tłok przesuwa się w górę, energia odpływa od gazu."),
     "t3-tlok": (lambda: f_piston_area(), "Cylinder z tłokiem o powierzchni S przesuniętym o h. Dodatkowa objętość ΔV = S·h, siła gazu F = p·S skierowana w górę."),
     "t3-pole": (f_pv_curve, "Wykres p(V): krzywa od X (2 dm³; 150 kPa) do Y (4 dm³; 75 kPa), kierunek od Y do X. Obszar pod krzywą przybliżony wąskimi prostokątami."),
