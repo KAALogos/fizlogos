@@ -1,0 +1,84 @@
+<svg data-dual-style="quanta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 376" role="img" font-size="15" font-family="Georgia,serif" fill="#171614"><defs><marker id="fj05-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L9.5 5L0 9.2L2.2 5z" fill="context-stroke"/></marker><pattern id="fj05-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#A89F90" stroke-width="1"/></pattern><radialGradient id="fj05-sphere-grad" cx="35%" cy="32%" r="68%"><stop offset="0%" stop-color="#FCFBF8"/><stop offset="55%" stop-color="#EAE3D5"/><stop offset="100%" stop-color="#CFC6B4"/></radialGradient><pattern id="drg-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#171614" stroke-width="1.1" stroke-opacity="0.32"/></pattern><pattern id="hatch-alt" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#171614" stroke-width="1.1" stroke-opacity="0.38"/></pattern></defs><title>Przenikliwość promieniowania jonizującego, skala dawek i zasady ochrony</title>
+<rect width="610" height="376" fill="#FCFBF8"/>
+<rect x="10" y="10" width="286" height="356" rx="5" fill="#FCFBF8" stroke="#DDD6C9" stroke-width="1"/>
+<rect x="314" y="10" width="286" height="356" rx="5" fill="#FCFBF8" stroke="#DDD6C9" stroke-width="1"/>
+<text class="q-construct-text" x="22.0" y="34.0" text-anchor="start" font-size="12.2" font-family="Segoe UI,system-ui,sans-serif" fill="#244F7A" font-weight="bold">(a) Przenikliwość i pochłanianie</text>
+<text class="q-construct-text" x="326.0" y="34.0" text-anchor="start" font-size="12.2" font-family="Segoe UI,system-ui,sans-serif" fill="#244F7A" font-weight="bold">(b) Orientacyjna skala dawek i ochrona</text>
+<rect class="q-fill" x="108" y="70" width="6" height="190" fill="#F3EFE6" stroke="#171614" stroke-width="1.2"/>
+<rect class="q-fill" x="168" y="70" width="14" height="190" fill="#D5DEE6" stroke="#244F7A" stroke-width="1.3"/>
+<rect class="q-drg-hatch" x="168" y="70" width="14" height="190" fill="none" stroke="none"/>
+<rect class="q-fill" x="224" y="70" width="44" height="190" fill="#C4C9CE" stroke="#171614" stroke-width="1.4"/>
+<rect class="q-hatch-alt" x="224" y="70" width="44" height="190" fill="none" stroke="none"/>
+<text x="111.0" y="61.0" text-anchor="middle" font-size="9.8" font-family="Segoe UI,system-ui,sans-serif" fill="#171614" font-weight="bold">papier</text>
+<text class="q-construct-text" x="175.0" y="61.0" text-anchor="middle" font-size="9.8" font-family="Segoe UI,system-ui,sans-serif" fill="#244F7A" font-weight="bold">Al (mm)</text>
+<text x="246.0" y="61.0" text-anchor="middle" font-size="9.8" font-family="Segoe UI,system-ui,sans-serif" fill="#171614" font-weight="bold">Pb / beton</text>
+<circle class="q-accent q-fill" cx="38" cy="109" r="9.5" fill="#FAE7DF" stroke="#C45123" stroke-width="1.6"/>
+<text class="q-accent-text" x="38.0" y="113.0" text-anchor="middle" font-size="12.5" font-family="Segoe UI,system-ui,sans-serif" fill="#C45123" font-weight="bold">α</text>
+<line class="q-accent" x1="50" y1="109" x2="107" y2="109" stroke="#C45123" stroke-width="3.2" marker-end="url(#fj05-arrow)"/>
+<circle class="q-accent" cx="68" cy="103" r="1.9" fill="none" stroke="#C45123" stroke-width="1"/><circle class="q-accent" cx="76" cy="115" r="1.9" fill="none" stroke="#C45123" stroke-width="1"/><circle class="q-accent" cx="84" cy="104" r="1.9" fill="none" stroke="#C45123" stroke-width="1"/><circle class="q-accent" cx="92" cy="114" r="1.9" fill="none" stroke="#C45123" stroke-width="1"/><circle class="q-accent" cx="100" cy="105" r="1.9" fill="none" stroke="#C45123" stroke-width="1"/>
+<text class="q-accent-text" x="118.0" y="113.0" text-anchor="start" font-size="9.0" font-family="Segoe UI,system-ui,sans-serif" fill="#C45123" font-weight="bold">zatrzymane</text>
+<text x="26.0" y="134.0" text-anchor="start" font-size="8.6" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">silna jonizacja</text>
+<circle class="q-construct q-fill" cx="38" cy="175" r="9.5" fill="#EDF3F8" stroke="#244F7A" stroke-width="1.6"/>
+<text class="q-construct-text" x="38.0" y="179.0" text-anchor="middle" font-size="12.5" font-family="Segoe UI,system-ui,sans-serif" fill="#244F7A" font-weight="bold">β</text>
+<line class="q-construct q-dash" x1="50" y1="175" x2="168" y2="175" stroke="#244F7A" stroke-width="2.1" stroke-dasharray="6 3" marker-end="url(#fj05-arrow)"/>
+<circle class="q-construct" cx="82" cy="169" r="1.6" fill="none" stroke="#244F7A" stroke-width="0.9"/><circle class="q-construct" cx="126" cy="181" r="1.6" fill="none" stroke="#244F7A" stroke-width="0.9"/><circle class="q-construct" cx="154" cy="170" r="1.6" fill="none" stroke="#244F7A" stroke-width="0.9"/>
+<text class="q-construct-text" x="186.0" y="179.0" text-anchor="start" font-size="9.0" font-family="Segoe UI,system-ui,sans-serif" fill="#244F7A" font-weight="bold">zatrzymane</text>
+<text x="26.0" y="200.0" text-anchor="start" font-size="8.4" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">średnia jonizacja</text>
+<circle class="q-construct q-fill" cx="38" cy="240" r="9.5" fill="#FCFBF8" stroke="#171614" stroke-width="1.6"/>
+<text x="38.0" y="244.0" text-anchor="middle" font-size="12.5" font-family="Segoe UI,system-ui,sans-serif" fill="#171614" font-weight="bold">γ</text>
+<polyline class="q-construct" points="50.0,240.0 52.1,237.6 54.1,235.8 56.2,235.2 58.3,235.8 60.4,237.6 62.4,240.0 64.5,242.4 66.6,244.2 68.6,244.8 70.7,244.2 72.8,242.4 74.9,240.0 76.9,237.6 79.0,235.8 81.1,235.2 83.1,235.8 85.2,237.6 87.3,240.0 89.4,242.4 91.4,244.2 93.5,244.8 95.6,244.2 97.6,242.4 99.7,240.0 101.8,237.6 103.9,235.8 105.9,235.2 108.0,235.8 110.1,237.6 112.1,240.0 114.2,242.4 116.3,244.2 118.4,244.8 120.4,244.2 122.5,242.4 124.6,240.0 126.6,237.6 128.7,235.8 130.8,235.2 132.9,235.8 134.9,237.6 137.0,240.0 139.1,242.4 141.1,244.2 143.2,244.8 145.3,244.2 147.4,242.4 149.4,240.0 151.5,237.6 153.6,235.8 155.6,235.2 157.7,235.8 159.8,237.6 161.9,240.0 163.9,242.4 166.0,244.2 168.1,244.8 170.1,244.2 172.2,242.4 174.3,240.0 176.4,237.6 178.4,235.8 180.5,235.2 182.6,235.8 184.6,237.6 186.7,240.0 188.8,242.4 190.9,244.2 192.9,244.8 195.0,244.2 197.1,242.4 199.1,240.0 201.2,237.6 203.3,235.8 205.4,235.2 207.4,235.8 209.5,237.6 211.6,240.0 213.6,242.4 215.7,244.2 217.8,244.8 219.9,244.2 221.9,242.4 224.0,240.0" fill="none" stroke="#244F7A" stroke-width="1.8"/>
+<polyline class="q-construct q-dash" points="224.0,240.0 225.7,238.9 227.4,238.1 229.2,237.8 230.9,238.1 232.6,238.9 234.3,240.0 236.1,241.1 237.8,241.9 239.5,242.2 241.2,241.9 242.9,241.1 244.7,240.0 246.4,238.9 248.1,238.1 249.8,237.8 251.6,238.1 253.3,238.9 255.0,240.0 256.7,241.1 258.4,241.9 260.2,242.2 261.9,241.9 263.6,241.1 265.3,240.0 267.1,238.9 268.8,238.1 270.5,237.8 272.2,238.1 273.9,238.9 275.7,240.0 277.4,241.1 279.1,241.9 280.8,242.2 282.6,241.9 284.3,241.1 286.0,240.0" fill="none" stroke="#244F7A" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="153.0" y="277.0" text-anchor="middle" font-size="8.5" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">γ: stopniowe osłabienie wykładnicze (nie spada ostro do zera)</text>
+<rect class="q-badge" x="22" y="294" width="262" height="56" rx="4" fill="#EDF3F8" stroke="#244F7A" stroke-width="1.1"/>
+<text x="153.0" y="312.0" text-anchor="middle" font-size="9.7" font-family="Segoe UI,system-ui,sans-serif" fill="#171614" font-weight="bold">Bq — aktywność (1 rozpad/s)</text>
+<text x="153.0" y="327.0" text-anchor="middle" font-size="9.7" font-family="Segoe UI,system-ui,sans-serif" fill="#171614">Gy — dawka pochłonięta (1 J/kg)</text>
+<text class="q-construct-text" x="153.0" y="342.0" text-anchor="middle" font-size="9.5" font-family="Segoe UI,system-ui,sans-serif" fill="#244F7A" font-weight="bold">Sv — dawka równoważna / efektywna (w<tspan baseline-shift="sub" font-size="72%">R</tspan>, w<tspan baseline-shift="sub" font-size="72%">T</tspan>)</text>
+<text x="457.0" y="62.0" text-anchor="middle" font-size="9.9" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B" font-weight="bold">Dawka skuteczna [mSv] · skala logarytmiczna</text>
+<line x1="336.0" y1="72.0" x2="336.0" y2="232.0" stroke="#ECE7DC" stroke-width="0.9"/>
+<line x1="336.0" y1="232.0" x2="336.0" y2="237.0" stroke="#171614" stroke-width="1.1"/>
+<text x="336.0" y="250.0" text-anchor="middle" font-size="9.6" font-family="Segoe UI,system-ui,sans-serif" fill="#171614">0,01</text>
+<line x1="397.5" y1="72.0" x2="397.5" y2="232.0" stroke="#ECE7DC" stroke-width="0.9"/>
+<line x1="397.5" y1="232.0" x2="397.5" y2="237.0" stroke="#171614" stroke-width="1.1"/>
+<text x="397.5" y="250.0" text-anchor="middle" font-size="9.6" font-family="Segoe UI,system-ui,sans-serif" fill="#171614">0,1</text>
+<line x1="459.0" y1="72.0" x2="459.0" y2="232.0" stroke="#ECE7DC" stroke-width="0.9"/>
+<line x1="459.0" y1="232.0" x2="459.0" y2="237.0" stroke="#171614" stroke-width="1.1"/>
+<text x="459.0" y="250.0" text-anchor="middle" font-size="9.6" font-family="Segoe UI,system-ui,sans-serif" fill="#171614">1</text>
+<line x1="520.5" y1="72.0" x2="520.5" y2="232.0" stroke="#ECE7DC" stroke-width="0.9"/>
+<line x1="520.5" y1="232.0" x2="520.5" y2="237.0" stroke="#171614" stroke-width="1.1"/>
+<text x="520.5" y="250.0" text-anchor="middle" font-size="9.6" font-family="Segoe UI,system-ui,sans-serif" fill="#171614">10</text>
+<line x1="582.0" y1="72.0" x2="582.0" y2="232.0" stroke="#ECE7DC" stroke-width="0.9"/>
+<line x1="582.0" y1="232.0" x2="582.0" y2="237.0" stroke="#171614" stroke-width="1.1"/>
+<text x="582.0" y="250.0" text-anchor="middle" font-size="9.6" font-family="Segoe UI,system-ui,sans-serif" fill="#171614">100</text>
+<line x1="336.0" y1="232.0" x2="582.0" y2="232.0" stroke="#171614" stroke-width="1.4"/>
+<text x="336.0" y="86.0" text-anchor="start" font-size="9.8" font-family="Segoe UI,system-ui,sans-serif" fill="#171614" font-weight="bold">RTG klatki piersiowej  (~0,02–0,1 mSv)</text>
+<rect class="q-fill" x="354.5" y="92" width="43.0" height="15" rx="2" fill="#EDF3F8" stroke="none"/>
+<rect class="q-ghost" x="354.5" y="92" width="43.0" height="15" rx="2" fill="none" stroke="#244F7A" stroke-width="1.3"/>
+<text class="q-construct-text" x="336.0" y="130.0" text-anchor="start" font-size="9.8" font-family="Segoe UI,system-ui,sans-serif" fill="#244F7A" font-weight="bold">Tło naturalne / rok  (~2,4–3 mSv)</text>
+<rect class="q-fill" x="336.0" y="136" width="149.5" height="15" rx="2" fill="#EDF3F8" stroke="none"/>
+<rect class="q-drg-hatch" x="336.0" y="136" width="149.5" height="15" rx="2" fill="none" stroke="none"/>
+<rect class="q-ghost" x="336.0" y="136" width="149.5" height="15" rx="2" fill="none" stroke="#244F7A" stroke-width="1.3"/>
+<line class="q-construct" x1="482.4" y1="134" x2="482.4" y2="153" stroke="#244F7A" stroke-width="1.4"/>
+<line class="q-construct" x1="488.3" y1="134" x2="488.3" y2="153" stroke="#244F7A" stroke-width="1.4"/>
+<text class="q-accent-text" x="336.0" y="174.0" text-anchor="start" font-size="9.8" font-family="Segoe UI,system-ui,sans-serif" fill="#C45123" font-weight="bold">Tomografia (TK) klatki  (~5–8 mSv)</text>
+<rect class="q-fill" x="336.0" y="180" width="173.0" height="15" rx="2" fill="#FAE7DF" stroke="none"/>
+<rect class="q-hatch-alt" x="336.0" y="180" width="173.0" height="15" rx="2" fill="none" stroke="none"/>
+<rect class="q-ghost" x="336.0" y="180" width="173.0" height="15" rx="2" fill="none" stroke="#C45123" stroke-width="1.3"/>
+<line class="q-accent" x1="502.0" y1="178" x2="502.0" y2="197" stroke="#C45123" stroke-width="1.4"/>
+<line class="q-accent" x1="514.5" y1="178" x2="514.5" y2="197" stroke="#C45123" stroke-width="1.4"/>
+<line class="q-accent q-dash" x1="539.0" y1="74" x2="539.0" y2="232" stroke="#C45123" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text class="q-accent-text" x="543.0" y="214.0" text-anchor="start" font-size="8.8" font-family="Segoe UI,system-ui,sans-serif" fill="#C45123" font-weight="bold">20 mSv/rok</text>
+<text x="543.0" y="224.0" text-anchor="start" font-size="8.3" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">limit zawod.</text>
+<line x1="326.0" y1="266.0" x2="588.0" y2="266.0" stroke="#DDD6C9" stroke-width="1"/>
+<text x="457.0" y="285.0" text-anchor="middle" font-size="10.8" font-family="Segoe UI,system-ui,sans-serif" fill="#171614" font-weight="bold">Zasady ochrony radiologicznej</text>
+<rect class="q-badge" x="326" y="294" width="82" height="56" rx="4" fill="#EDF3F8" stroke="#244F7A" stroke-width="1.2"/>
+<text class="q-construct-text" x="367.0" y="314.0" text-anchor="middle" font-size="10.6" font-family="Segoe UI,system-ui,sans-serif" fill="#244F7A" font-weight="bold">Czas</text>
+<text x="367.0" y="330.0" text-anchor="middle" font-size="9.0" font-family="Segoe UI,system-ui,sans-serif" fill="#171614">jak najkrócej</text>
+<text x="367.0" y="342.0" text-anchor="middle" font-size="8.9" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">(D ∝ t)</text>
+<rect class="q-badge" x="416" y="294" width="82" height="56" rx="4" fill="#FAE7DF" stroke="#C45123" stroke-width="1.2"/>
+<text class="q-accent-text" x="457.0" y="314.0" text-anchor="middle" font-size="10.6" font-family="Segoe UI,system-ui,sans-serif" fill="#C45123" font-weight="bold">Odległość</text>
+<text x="457.0" y="330.0" text-anchor="middle" font-size="9.0" font-family="Segoe UI,system-ui,sans-serif" fill="#171614">jak najdalej</text>
+<text x="457.0" y="342.0" text-anchor="middle" font-size="8.9" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">(I ∝ 1/r<tspan baseline-shift="super" font-size="72%">2</tspan>)</text>
+<rect class="q-badge" x="506" y="294" width="82" height="56" rx="4" fill="#EDF3F8" stroke="#171614" stroke-width="1.2"/>
+<text x="547.0" y="314.0" text-anchor="middle" font-size="10.6" font-family="Segoe UI,system-ui,sans-serif" fill="#171614" font-weight="bold">Osłona</text>
+<text x="547.0" y="330.0" text-anchor="middle" font-size="9.0" font-family="Segoe UI,system-ui,sans-serif" fill="#171614">właściwy</text>
+<text x="547.0" y="342.0" text-anchor="middle" font-size="9.0" font-family="Segoe UI,system-ui,sans-serif" fill="#6A645B">materiał</text></svg>

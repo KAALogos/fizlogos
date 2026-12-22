@@ -378,3 +378,134 @@ Rozszczepienie jądra uranu-235 na bar-141, krypton-92 i trzy neutrony z wydziel
 Reaktor dostarcza 900 MW mocy cieplnej przy stałej sprawności 1/3. Ile energii elektrycznej wyprodukuje w 2 h?
 Odpowiedź: Moc elektryczna wynosi 300 MW. Energia to 600 MWh, czyli 2,16·10^{12} J.
 :::
+
+## Temat P4 Opór przewodnika
+
+### Opór właściwy i wymiary przewodnika
+
+Dla jednorodnego przewodnika o długości l, polu przekroju poprzecznego S i oporze właściwym ρ opór elektryczny wyraża się wzorem **R = ρl/S**. Opór właściwy jest cechą materiału (jednostka: Ω·m) i zależy od temperatury. Dla drutu o przekroju kołowym S = πr^{2} = πd^{2}/4, więc po podstawieniu dostajesz **R = 4ρl/(πd^{2})**. W połączeniu z prawem Ohma (R = U/I) pozwala to wyznaczać ρ na podstawie pomiarów napięcia, natężenia i geometrii próbki.
+
+Zwróć uwagę na dwa częste przypadki zmiany kształtu:
+
+- **Stała objętość (przeciąganie drutu):** gdy rozciągasz drut k razy, jego długość rośnie (l' = kl), a przekrój maleje (S' = S/k), bo V = l·S = const. Opór rośnie więc **k^{2} razy**: R' = k^{2}R.
+- **Niezmienny obszar przepływu prądu:** jeżeli materiał zostaje przeformowany, ale prąd nadal płynie tylko przez ten sam przekrój S między okładkami lub stykami, zmiana długości l zmienia opór tylko proporcjonalnie do l.
+
+W zadaniach z jednorodnym drutem oporowym o stałym ρ i S opór odcinka jest wprost proporcjonalny do jego długości: R_1/R_2 = l_1/l_2. Z tego korzysta się m.in. w mostku oporowym z drutem i suwakiem.
+
+### Zależność oporu od temperatury
+
+W **metalu** liczba swobodnych elektronów praktycznie nie rośnie przy ogrzewaniu, natomiast silniejsze drgania sieci krystalicznej utrudniają ich ruch. Dlatego opór metalu rośnie w przybliżeniu liniowo: **R(T) = R_0(1 + αΔT)**, gdzie α > 0 jest temperaturowym współczynnikiem oporu (jednostka: K^{-1} lub 1/°C), a ΔT = T − T_0. Wartość R_0 odnosi się do wybranej temperatury odniesienia T_0 (często 0 °C). Jeżeli zmienisz temperaturę odniesienia z T_0 na T_1 przy idealnie liniowej zależności, nowy współczynnik wynosi α_1 = α_0/(1 + α_0(T_1 − T_0)).
+
+W **półprzewodniku samoistnym** i **termistorze NTC** wzrost temperatury uwalnia znacznie więcej nośników ładunku (elektronów i dziur). W zakresie typowych pomiarów ten efekt przeważa nad drganiami sieci, więc opór **maleje** wraz ze wzrostem temperatury (ujemny współczynnik temperaturowy).
+
+W doświadczeniu wyznaczania zależności R(T) przez badaną próbkę przepuszcza się **mały prąd pomiarowy**. Zbyt duże natężenie powodowałoby wydzielanie ciepła (P = I^{2}R) i podnoszenie temperatury elementu powyżej temperatury kąpieli wodnej lub otoczenia. Opór w 0 °C można odczytać przez przedłużenie prostej R(t) do osi pionowej (ekstrapolacja), a brakującą wartość między punktami pomiarowymi wyznaczyć przez **interpolację liniową**.
+
+**Przykład.** Drut miedziany (ρ = 1,7·10^{-8} Ω·m) o długości l = 10 m ma opór R = 4,0 Ω. Pole przekroju wynosi S = ρl/R = 4,25·10^{-8} m^{2}. Stąd promień r = √(S/π) ≈ 1,16·10^{-4} m, a średnica d = 2r ≈ 2,33·10^{-4} m (ok. 0,23 mm).
+
+:::rysunek p4-opor-przewodnika
+Dwa panele. Po lewej porównanie oporu przewodników z tego samego materiału: bazowy (l, S) ma opór R_0, przewodnik 2 razy dłuższy (2l, S) ma opór 2R_0, a przewodnik o 2 razy większym polu przekroju (l, 2S) ma opór R_0/2; dopisek przypomina, że 2 razy większa średnica daje pole 4S i opór R_0/4. Po prawej jakościowy wykres R(T): liniowy wzrost dla metalu (α > 0) oraz malejąca krzywa dla termistora NTC/półprzewodnika (α < 0).
+:::
+
+### Podsumowanie wzorów
+
+| Wielkość / prawo | Wzór | Jednostka / uwaga |
+| --- | --- | --- |
+| Opór przewodnika | R = ρl/S | Ω; ρ w Ω·m |
+| Przekrój kołowy | S = πr^{2} = πd^{2}/4 | m^{2}; R = 4ρl/(πd^{2}) |
+| Przeciąganie (V = const) | l' = kl, S' = S/k ⇒ R' = k^{2}R | tylko gdy cały przekrój przewodzi |
+| Opór metalu w funkcji T | R(T) = R_0(1 + αΔT) | α w K^{-1}; R_0 w temperaturze T_0 |
+
+:::pytanie
+Jednorodny drut oporowy przeciągnięto równomiernie tak, że jego długość wzrosła 3 razy (objętość i opór właściwy nie uległy zmianie). Ile razy zmienił się opór drutu?
+Odpowiedź: Opór wzrósł 9 razy. Ponieważ V = l·S = const, przy l' = 3l pole przekroju maleje 3 razy (S' = S/3), więc R' = ρ(3l)/(S/3) = 9ρl/S = 9R.
+:::
+
+## Temat P5 Pomiary elektryczne
+
+### Mierniki i wybór układu pomiaru oporu
+
+W obwodzie elektrycznym **amperomierz** włączamy **szeregowo** z badanym elementem, dlatego jego opór wewnętrzny powinien być jak najmniejszy (**R_A ≪ R**), aby nie zmniejszał istotnie prądu i nie zafałszowywał bilansu napięć. **Woltomierz** włączamy **równolegle** do odcinka, którego napięcie mierzymy, dlatego powinien mieć jak największy opór wewnętrzny (**R_V ≫ R**), aby pobierał pomijalnie mały prąd. W idealnym modelu R_A = 0 i R_V = ∞.
+
+Rzeczywiste mierniki zaburzają układ, dlatego przy wyznaczaniu oporu R = U/I dobiera się jeden z dwóch układów:
+
+- **Mały opór (R ≪ R_V) — poprawny pomiar napięcia:** woltomierz podłączamy bezpośrednio do badanego opornika R. Mierzone napięcie dotyczy wyłącznie R (bez spadku napięcia na amperomierzu). Ponieważ R ≪ R_V, prąd uciekający przez woltomierz jest zaniedbywalnie mały.
+- **Duży opór (R ≫ R_A) — poprawny pomiar natężenia:** woltomierz włączamy razem z amperomierzem (na parze A + R). Amperomierz mierzy wówczas dokładnie prąd płynący przez R, a mały spadek napięcia U_A = I·R_A na amperomierzu jest zaniedbywalnie mały względem U_R.
+
+Jeżeli dwa rzeczywiste mierniki połączysz szeregowo ze źródłem napięcia, prąd ogranicza ogromny opór woltomierza; iloraz wskazań U/I daje wówczas przybliżoną wartość oporu wewnętrznego woltomierza R_V. Gdy łączysz identyczne mierniki szeregowo lub równolegle, korzystasz ze zwykłych praw Kirchhoffa (np. dwa takie same woltomierze szeregowo dzielą napięcie po połowie).
+
+### Wykres U(I) i niepewność pomiarowa
+
+Aby wyznaczyć opór elementu liniowego z serii pomiarów, nanieś punkty na wykres U(I) wraz z odcinkami niepewności ±ΔI oraz ±ΔU, a następnie dopasuj prostą (dla opornika spełniającego prawo Ohma przechodzącą przez początek układu). Opór wyznacz jako nachylenie **R = ΔU/ΔI**, odczytując dwa odległe punkty **bezpośrednio z dopasowanej prostej** — nie z pojedynczych, surowych pomiarów z tabeli. Przy wyznaczaniu mocy żarówki lub opornika korzystasz z P = U·I.
+
+Niepewność wyniku wyznaczonego pośrednio (np. R = U/I lub P = U·I) można oszacować **metodą wartości skrajnych**: obliczasz wartość największą i najmniejszą w granicach niepewności pomiarów, a jako niepewność przyjmujesz połowę ich rozstępu (lub większą z różnic względem wartości środkowej):
+
+- R_{max} = (U + ΔU)/(I − ΔI), R_{min} = (U − ΔU)/(I + ΔI), ΔR ≈ (R_{max} − R_{min})/2.
+- P_{max} = (U + ΔU)(I + ΔI), P_{min} = (U − ΔU)(I − ΔI), ΔP ≈ (P_{max} − P_{min})/2.
+
+Dla małych niepewności względnych otrzymujesz szybkie przybliżenia: ΔR/R ≈ ΔU/U + ΔI/I oraz ΔP/P ≈ ΔU/U + ΔI/I. W pomiarach porównawczych z drutem oporowym (gdzie R_1 = R_2·l_3/l_4 i l_3 + l_4 = l) najmniejszą niepewność względną uzyskuje się wtedy, gdy suwak dzieli drut na równe odcinki (**l_3 = l_4 = 0,5l**).
+
+**Przykład.** Zmierzone napięcie wynosi U = (1,23 ± 0,03) V, a natężenie I = (41 ± 2) mA. Opór to R = 1,23/0,041 = 30 Ω. Niepewność względna wynosi w przybliżeniu 0,03/1,23 + 2/41 ≈ 0,024 + 0,049 = 0,073, czyli ΔR ≈ 0,073·30 Ω ≈ 2,2 Ω. Wynik po zaokrągleniu zapisujemy jako R = (30 ± 2) Ω (lub bezpiecznie ± 3 Ω przy zaokrągleniu niepewności w górę, zgodnie z zasadą podaną w treści zadania).
+
+:::rysunek p5-pomiary-elektryczne
+Dwa panele. Po lewej dwa schematy pomiaru oporu: dla małego oporu (R ≪ R_V) woltomierz włączony bezpośrednio na oporniku R, a dla dużego oporu (R ≫ R_A) woltomierz włączony na parze amperomierz plus opornik; poniżej zasada ideału R_A → 0 i R_V → ∞. Po prawej wykres U(I) z punktami pomiarowymi z niepewnościami, dopasowaną prostą oraz trójkątem nachylenia dającym R = ΔU/ΔI = 3,0 V / 0,30 A = 10 Ω.
+:::
+
+### Podsumowanie wzorów
+
+| Wielkość / zasada | Wzór / warunek | Uwaga |
+| --- | --- | --- |
+| Amperomierz / woltomierz | R_A ≪ R, R_V ≫ R | A szeregowo, V równolegle |
+| Opór z charakterystyki | R = ΔU/ΔI | odczyt z dwóch punktów na prostej |
+| Bilans z oporem amperomierza | U_0 = U_R + U_A = I(R + R_A) | gdy nie można pominąć U_A |
+| Niepewność względna R i P | ΔR/R ≈ ΔU/U + ΔI/I | podobnie dla P = U·I |
+
+:::pytanie
+W obwodzie z ogniwem, amperomierzem i opornikiem woltomierz podłączono do zacisków ogniwa (1,53 V), a potem do zacisków samego opornika (1,50 V). Amperomierz wskazywał cały czas 7,5 mA. Ile wynosi spadek napięcia na amperomierzu i jaki jest jego opór wewnętrzny?
+Odpowiedź: Spadek napięcia na amperomierzu wynosi U_A = 1,53 V − 1,50 V = 0,03 V. Jego opór wewnętrzny to R_A = U_A/I = 0,03 V / 0,0075 A = 4,0 Ω.
+:::
+
+## Temat FJ05 Promieniowanie jonizujące
+
+### Przenikliwość, oddziaływanie z materią i detekcja
+
+Promieniowanie jonizujące przekazuje materii energię wystarczającą do odrywania elektronów z atomów i cząsteczek (jonizacji), w tym uszkadzania cząsteczek DNA w komórkach. Poszczególne rodzaje promieniowania różnią się zasięgiem i gęstością jonizacji:
+
+- **Promieniowanie α** (jądra helu ^{4}He): duży ładunek i masa powodują bardzo silną jonizację na krótkim torze. W powietrzu ma zasięg kilku centymetrów; zatrzymuje je już **kartka papieru** lub zewnętrzna warstwa naskórka. Groźne głównie po wniknięciu do organizmu.
+- **Promieniowanie β** (elektrony lub pozytony): lżejsze i mniej silnie jonizujące niż α. Przechodzi przez papier, a zatrzymuje je **cienka blacha aluminiowa** (kilka mm) lub płyta z tworzywa sztucznego.
+- **Promieniowanie γ i rentgenowskie (X)** (fotony wysokiej energii): nie mają ładunku elektrycznego i **nie mają ostrego zasięgu** — w materii ulegają stopniowemu (wykładniczemu) osłabieniu. Znaczne osłabienie wymaga **grubych osłon z ołowiu lub betonu**.
+- **Wiązki protonów lub jonów** (np. w cyklotronach medycznych): zasięg w tkance rośnie wraz z energią kinetyczną cząstek. Zbyt mała energia ogranicza głębokość leczenia (np. protony o energii 60 MeV docierają w tkance do około 3 cm, dlatego nadają się do leczenia nowotworów oka).
+
+Do wykrywania promieniowania jonizującego stosuje się m.in. **detektory scyntylacyjne**. Cząstka lub foton tracąc energię w scyntylatorze, wywołuje słabe błyski światła widzialnego, które zamienia na impuls elektryczny i wzmacnia fotopowielacz. Skuteczny scyntylator powinien pochłaniać jak najwięcej energii padającego promieniowania (daje wtedy silniejszy sygnał), a cały układ detektora musi być **szczelnie osłonięty przed światłem z zewnątrz**, aby do fotopowielacza trafiały wyłącznie fotony ze scyntylacji.
+
+### Aktywność, dawki i ochrona radiologiczna
+
+W zadaniach maturalnych trzeba ściśle odróżniać wielkości opisujące źródło od wielkości opisujących skutek w materii i organizmie:
+
+- **Aktywność A** (Bq = 1 rozpad/s) opisuje samo źródło — jak szybko zachodzą rozpady jąder. Nie mówi bezpośrednio, jaką energię pochłonął organizm.
+- **Dawka pochłonięta D = E/m** (Gy = 1 J/kg) określa energię pochłoniętą przez jednostkę masy napromienianego ciała.
+- **Dawka równoważna (równoważnik dawki) H = w_R · D** (Sv) uwzględnia rodzaj promieniowania poprzez bezwymiarowy współczynnik wagowy promieniowania w_R. Dla promieniowania X, γ i β wynosi on w_R = 1, natomiast dla silniej jonizującego α (i części neutronów) jest wielokrotnie większy.
+- **Dawka efektywna (skuteczna) E = Σ w_T · H_T** (Sv) uwzględnia dodatkowo różną wrażliwość narządów i tkanek poprzez współczynnik wagowy tkanki w_T (suma dla całego organizmu wynosi 1).
+
+Dla porównania rzędu wielkości: zdjęcie RTG klatki piersiowej to orientacyjnie 0,02–0,1 mSv, średnie roczne tło naturalne w Polsce i na świecie to ok. 2,4–3 mSv/rok, tomografia komputerowa klatki piersiowej to ok. 5–8 mSv, a roczny limit zawodowy wynosi 20 mSv. Podstawowe zasady ochrony radiologicznej to **minimalizacja czasu** narażenia, **zwiększenie odległości** od źródła (natężenie spada jak 1/r^{2} dla źródła punktowego) oraz dobór **odpowiedniej osłony**.
+
+W ocenie wpływu **małych dawek** promieniowania na zdrowie w literaturze dyskutowane są różne hipotezy (np. model liniowy bezprogowy, model progowy oraz hipoteza **hormezy radiacyjnej**, zakładająca korzystny efekt lub zmniejszenie ryzyka przy bardzo małych dawkach). W zadaniach źródłowych nie oceniaj sporów z pamięci — dokładnie sprawdzaj, które dane z tabeli lub krzywe na wykresie wspierają opisaną hipotezę, a które jej przeczą.
+
+**Przykład.** Podczas badania płuc promieniowaniem gamma (w_R = 1) tkanka otrzymała dawkę pochłoniętą D = 2,5 mGy. Dawka równoważna wynosi H = w_R · D = 1 · 2,5 mSv = 2,5 mSv. Jeśli współczynnik wagowy tkanki dla płuc wynosi w_T = 0,12 (czyli 12%), to dawka efektywna to E = w_T · H = 0,12 · 2,5 mSv = 0,30 mSv.
+
+:::rysunek fj05-promieniowanie-jonizujace
+Dwa panele. Po lewej porównanie przenikliwości: promieniowanie α zatrzymywane jest w kartce papieru (silna jonizacja), β przechodzi przez papier i zatrzymuje się w blasze aluminiowej, a γ ulega jedynie stopniowemu osłabieniu w grubym ołowiu lub betonie; poniżej zestawienie jednostek Bq, Gy i Sv. Po prawej logarytmiczna oś dawek skutecznych w mSv (RTG klatki ok. 0,02–0,1 mSv, tło naturalne ok. 2,4–3 mSv/rok, TK klatki ok. 5–8 mSv, limit zawodowy 20 mSv/rok) oraz trzy zasady ochrony: czas, odległość (∝ 1/r^{2}) i osłona.
+:::
+
+### Podsumowanie wielkości i jednostek
+
+| Wielkość | Wzór / znaczenie | Jednostka |
+| --- | --- | --- |
+| Aktywność źródła | A = liczba rozpadów / czas | Bq (1/s) |
+| Dawka pochłonięta | D = E/m | Gy (1 J/kg) |
+| Dawka równoważna | H = w_R · D | Sv (1 J/kg) |
+| Dawka efektywna | E = Σ w_T · H_T | Sv (1 J/kg) |
+
+:::pytanie
+Dwie próbki tkanki pochłonęły taką samą dawkę pochłoniętą D = 1,0 mGy: pierwsza od promieniowania gamma (w_R = 1), druga od cząstek alfa (w_R = 20). Która dawka równoważna jest większa i ile wynosi?
+Odpowiedź: Większą dawkę równoważną wywołują cząstki alfa: H_α = 20 · 1,0 mSv = 20 mSv, podczas gdy dla promieniowania gamma H_γ = 1 · 1,0 mSv = 1,0 mSv.
+:::

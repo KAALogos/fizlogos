@@ -65,7 +65,7 @@ def main():
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
-        page.goto(URI)
+        page.goto(URI + "#mechanika")
         page.locator("#part-tabs button").first.wait_for()
 
         # 1. M2 — Równia pochyła i tarcie
@@ -146,7 +146,7 @@ def main():
         # Widok mobilny bez poziomego przewijania
         mobile = browser.new_page(viewport={"width": 390, "height": 844}, offline=True)
         mobile.on("pageerror", lambda e: errors.append(str(e)))
-        mobile.goto(URI)
+        mobile.goto(URI + "#mechanika")
         mobile.locator("#part-tabs button").first.wait_for()
         for code in ("M2", "FO02", "FA01"):
             mlab = open_topic(mobile, code)
