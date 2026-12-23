@@ -608,13 +608,15 @@ var refreshTrainerBadge = (() => {
     const revCount = reviewKeys().length;
     const bodyHtml = tr.tab === "graph"
       ? `<div id="graph-lab-root"></div>`
-      : tr.tab === "review"
-        ? renderReviewQueue()
-        : tr.view === "active"
-          ? renderActiveExam()
-          : tr.view === "report"
-            ? renderReport()
-            : renderSetup();
+      : tr.tab === "gen"
+        ? `<div id="problem-gen-root"></div>`
+        : tr.tab === "review"
+          ? renderReviewQueue()
+          : tr.view === "active"
+            ? renderActiveExam()
+            : tr.view === "report"
+              ? renderReport()
+              : renderSetup();
 
     dlg.innerHTML = `
       <header class="tr-head">
@@ -624,6 +626,7 @@ var refreshTrainerBadge = (() => {
             <button type="button" role="tab" data-tr-tab="exam" aria-selected="${tr.tab === "exam"}">Próbna matura</button>
             <button type="button" role="tab" data-tr-tab="review" aria-selected="${tr.tab === "review"}">Do poprawy <span class="tr-tab-count" ${revCount === 0 ? "hidden" : ""}>${revCount}</span></button>
             <button type="button" role="tab" data-tr-tab="graph" aria-selected="${tr.tab === "graph"}">Wykresy CKE</button>
+            <button type="button" role="tab" data-tr-tab="gen" aria-selected="${tr.tab === "gen"}">Generator zadań</button>
           </div>
         </div>
         <div class="tr-head-actions">
@@ -635,6 +638,9 @@ var refreshTrainerBadge = (() => {
     `;
     if (tr.tab === "graph" && typeof mountGraphLab === "function") {
       mountGraphLab(dlg.querySelector("#graph-lab-root"));
+    }
+    if (tr.tab === "gen" && typeof mountProblemGen === "function") {
+      mountProblemGen(dlg.querySelector("#problem-gen-root"));
     }
     if (typeof fitFigGrids === "function") fitFigGrids(dlg);
     refreshBadge();
@@ -703,7 +709,7 @@ var refreshTrainerBadge = (() => {
     });
 
     dlg.addEventListener("input", event => {
-      if (tr.tab === "graph") return;
+      if (tr.tab === "graph" || tr.tab === "gen") return;
       const node = event.target;
       if (tr.tab === "exam" && tr.view === "active" && tr.exam) {
         const ans = tr.exam.answers[tr.exam.index];
@@ -732,7 +738,7 @@ var refreshTrainerBadge = (() => {
     });
 
     dlg.addEventListener("change", event => {
-      if (tr.tab === "graph") return;
+      if (tr.tab === "graph" || tr.tab === "gen") return;
       const node = event.target;
       if (node.hasAttribute("data-tr-sec")) {
         const sec = node.dataset.trSec;
