@@ -3068,6 +3068,8 @@ function renderSimLab(topic, container) {
   currentSimTopic = topic;
   container.hidden = false;
   const handle = builder(container);
+  // Ograniczenie ruchu w systemie: start w trybie „Statyczna”; „Animacja” włącza ruch na życzenie.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) container.querySelector('[data-view="static"]')?.click();
   SIM_CLEANUP.fn = () => { handle.stop(); currentSimTopic = null; };
   SIM_CLEANUP.redraw = handle.redraw;
 }

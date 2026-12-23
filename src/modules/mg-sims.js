@@ -43,7 +43,7 @@ function arrow(x, y, endX, endY, color = c.ink) {
 }
 const circle=(x,y,r,fill,stroke=c.ink)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
 const read=(pairs)=>pairs.map(([label,val])=>`<div><span>${label}</span><strong>${val}</strong></div>`).join('');
-function common(root, html, { draw, step, reset, change }) {
+function common(root, html, { draw, step, reset, change, rewind = () => {} }) {
   root.innerHTML = html;
   const panel = root.firstElementChild;
   const find = selector => panel.querySelector(selector);
@@ -113,6 +113,7 @@ function common(root, html, { draw, step, reset, change }) {
       return;
     }
     if (stopped) return;
+    rewind(api);
     start();
   });
   find('[data-action="reset"]').addEventListener('click', () => {
@@ -196,6 +197,11 @@ function mountLorentz(root){
      a.get('t').value = time;
      return time < 12;
    },
+   rewind(a) {
+     if (time < 12) return;
+     time = 0;
+     a.get('t').value = time;
+   },
    reset(a) {
      time = 0;
      a.get('t').value = time;
@@ -234,6 +240,7 @@ function mountInduction(root){
    </details>
  </article>`;
  let position = -0.25;
+ let edgeSpeed = 0;
  function draw(a){const x=position,u=a.val('u'),z=P.induction(x,u);a.output('x',fmt(x,3)+' m');a.output('u',fmt(u,2)+' m/s');
  const X=300+x*520,y=100;let d=text(15,22,'A · Cewka i magnes na wspólnej osi',c.ink,'start',15)+line(30,y,570,y,c.grid,1,'5 4');
  // draw magnet before coil so overlapping conceptual dipole is legible
@@ -266,16 +273,25 @@ function mountInduction(root){
      const reachedEdge = speed > 0 ? next >= 0.4 : next <= -0.4;
      position = Math.max(-0.4, Math.min(0.4, next));
      a.get('x').value = position;
-     if (reachedEdge) a.get('u').value = 0;
+     if (reachedEdge) {
+       edgeSpeed = speed;
+       a.get('u').value = 0;
+     }
      return !reachedEdge;
    },
    reset(a) {
      position = -0.25;
+     edgeSpeed = 0;
      a.get('x').value = position;
      a.get('u').value = 0.1;
    },
+   rewind(a) {
+     if (edgeSpeed && Math.abs(position) >= 0.4 && a.val('u') === 0) a.get('u').value = -edgeSpeed;
+     edgeSpeed = 0;
+   },
    change(a, input) {
      if (input === 'x') position = a.val('x');
+     if (input === 'u') edgeSpeed = 0;
    }
  });
 }

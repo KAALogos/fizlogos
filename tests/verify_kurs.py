@@ -140,6 +140,10 @@ def verify_magnetism(page):
     page.clock.run_for(100)
     assert float(position.input_value()) == 0.4
     assert float(speed.input_value()) == 0
+    # Po dojściu do brzegu „Odtwórz” prowadzi magnes z powrotem.
+    lab.get_by_role("button", name="Odtwórz").press("Enter")
+    page.clock.run_for(100)
+    assert float(speed.input_value()) < 0 and float(position.input_value()) < 0.4
 
     lab.get_by_role("button", name="Od początku").click()
     lab.get_by_role("button", name="Odtwórz").click()
