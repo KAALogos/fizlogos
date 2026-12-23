@@ -1,0 +1,80 @@
+Jesteś redaktorem polskiego wykładu z fizyki dla liceum. Poniżej są fragmenty z numerami ID.
+W każdym usuń metajęzyk: wtręty redakcyjne i egzaminacyjne w środku wykładu (matura, CKE, punktacja, „warto zauważyć”, „pamiętaj”, „w tej sekcji”).
+Zasady: zostaw całą treść fizyczną, liczby, jednostki, wzory, znaczniki LaTeX/Markdown/HTML i ukośniki dokładnie jak w oryginale. Niczego nie dopisuj, nie skracaj wyjaśnień, nie dawaj sloganów ani tytułów reklamowych. Po polsku.
+Jeśli wzmianka jest merytorycznie potrzebna (np. ostrzeżenie o konkretnym błędzie fizycznym), zachowaj jej sens w zwykłym zdaniu wykładowym.
+Odpowiedz wyłącznie jednym blokiem kodu z JSON-em: [{"id":"…","status":"bez zmian"|"poprawione","tekst":"…"}]. Przy "bez zmian" pomiń pole "tekst".
+
+FRAGMENTY:
+
+=== intros-001 ===
+Wykładnik k jest dodatnią wielkością bezwymiarową (dla takiego gazu k = C_p/C_v > 1). W zadaniach zależność p·Vᵏ = const może być podana jako informacja. Nie jest ona definicją każdej przemiany adiabatycznej: o adiabatyczności decyduje brak wymiany ciepła.
+
+=== intros-002 ===
+Efektywność pompy ciepła EPC jest ilorazem ciepła oddanego do obszaru ogrzewanego i całkowitej pracy wykonanej nad czynnikiem roboczym. W oznaczeniach stosowanych w zadaniach:
+
+=== intros-003 ===
+Moment bezwładności I opisuje bezwładność obrotową względem określonej osi. Dla punktów materialnych I = Σm_{i}r_i², gdzie r_i to prostopadła odległość od osi. Jednostką jest kg·m². Dla brył rozciągłych stosuje się odpowiednie wzory geometryczne lub dane podane w zadaniu. Momenty części można sumować wyłącznie względem tej samej osi. Wartość I nie zależy od aktualnej prędkości kątowej.
+
+=== intros-004 ===
+Na poziomym stanowisku z nieruchomymi osiami porównać dwa wirniki o znanych różnych momentach bezwładności, napędzane tym samym stałym momentem. Zmierzyć zmianę ω w takim samym czasie (np. z nagrania znacznika). Hipoteza: ε |ε|. Kontrolować moment napędowy, tarcie łożysk i początkową prędkość kątową ω; użyć niewielkich prędkości i osłon. To badanie ruchu brył o różnych momentach bezwładności bez kopiowania doświadczenia egzaminacyjnego.
+
+=== intros-005 ===
+Woltomierz idealny ma nieskończenie duży opór, a idealny amperomierz zerowy. W praktyce duży opór woltomierza i mały opór amperomierza ograniczają wpływ pomiaru na obwód. Jeżeli opór amperomierza w zadaniu jest podany, uwzględnij spadek napięcia I·R_A. W układzie z rysunku woltomierz mierzy napięcie zaciskowe. Jest ono równe napięciu na R przy idealnym amperomierzu.
+
+=== intros-006 ===
+:::pytanie
+Co trzeba sprawdzić w układzie z diodą przed zastosowaniem prawa Ohma do pozostałych elementów?
+Odpowiedź:
+Zwrot polaryzacji diody i model podany w zadaniu. Od tego zależy, czy przez gałąź może płynąć prąd oraz jakie napięcie przyjąć na diodzie.
+:::
+
+=== intros-007 ===
+W kierunku przewodzenia anoda ma wyższy potencjał niż katoda. W kierunku zaporowym wyższy potencjał ma katoda. W **modelu diody idealnej** przewodząca dioda ma zerowy spadek napięcia, a dioda spolaryzowana zaporowo zachowuje się jak przerwa w obwodzie. W diodzie rzeczywistej natężenie prądu w kierunku przewodzenia szybko rośnie wraz ze wzrostem napięcia, a w kierunku zaporowym jest bardzo mały przed przebiciem. Odczytując schemat, pamiętaj, że kreska w symbolu diody oznacza katodę.
+
+=== intros_kurs-008 ===
+Oszacowanie rzędu wielkości pomaga wykryć pominięty przelicznik. Przykładowo 2,1 km pokonane w 8,0 min oznacza około 2 000 m w 500 s, czyli kilka metrów na sekundę. Wynik 0,26 m/s wymagałby sprawdzenia zamiany jednostek. Kartę wzorów i Informator CKE znajdziesz w stopce kursu.
+
+=== intros_kurs-009 ===
+Na wykresie oznacz każdą oś nazwą lub symbolem wielkości oraz jej jednostką. Dobierz czytelną skalę, nanieś punkty i zaznacz kreskami przedziały niepewności, jeśli je wyznaczono. Linię przedstawiającą model dopasuj do całej serii. Porównując dwa opisy tego samego doświadczenia, zanotuj oddzielnie wyniki pomiarów, warunki badania i wnioski autorów. Sprawdź, czy wniosek dotyczy zakresu, który rzeczywiście zbadano. W doświadczeniach Faradaya z dwiema cewkami wychylenie wskazówki następowało przy zmianie prądu w pierwszej cewce. Z tej obserwacji wynika konieczność zmiany strumienia w tym układzie, co można prześledzić w lekcji o indukcji.
+
+=== intros_kurs-010 ===
+Podaj sposób ustalenia niepewności, na przykład na podstawie wartości działki elementarnej przyrządu lub zgodnie z opisem producenta. Jeżeli w zadaniu przyjęto metodę skrajnych odczytów, przybliżony środek przedziału wynosi (x_max + x_min)/2, a połowa rozstępu wynosi (x_max − x_min)/2. Średnią arytmetyczną liczysz, dzieląc sumę odczytów przez ich liczbę. Na przykład (10,2 s + 10,4 s + 10,3 s)/3 = 10,3 s. Niepewność średniej oszacuj zgodnie z metodą podaną w zadaniu. Niepewność względna to u(x)/|x|, a procentowa to ten iloraz pomnożony przez 100%.
+
+=== intros_kurs-011 ===
+Wokół prostoliniowego przewodnika linie pola tworzą okręgi. Ustaw kciuk prawej dłoni zgodnie z umownie przyjętym zwrotem przepływu prądu, a zgięte palce wskażą zwrot pola. W długiej zwojnicy zgięte palce wskazują zwrot prądu w zwojach, a kciuk wskazuje zwrot pola wewnątrz. Zmiana zwrotu prądu odwraca oba pola. Dla długiego cienkiego przewodnika w próżni B = μ₀I/(2πr); w zadaniach dotyczących kilku przewodników dodawaj wektory pól.
+
+=== intros_kurs-012 ===
+Dyfrakcja jest zauważalna, gdy szerokość szczeliny lub rozmiar przeszkody jest porównywalny z długością fali. Interferencja to przestrzenny rozkład wzmocnień i wygaszeń po nałożeniu fal. Obraz interferencyjny jest trwały w przypadku źródeł spójnych, czyli o stałej różnicy faz. Dla dwóch źródeł drgających zgodnie w fazie wzmacnianie występuje przy Δr = mλ, a wygaszanie przy Δr = (m + 1/2)λ. Pełne wygaszenie wymaga równych amplitud.
+
+=== intros_kurs-013 ===
+Zwróć uwagę na dwa częste przypadki zmiany kształtu:
+
+=== intros_kurs-014 ===
+W zadaniach z jednorodnym drutem oporowym o stałym ρ i S opór odcinka jest wprost proporcjonalny do jego długości: R_1/R_2 = l_1/l_2. Z tego korzysta się m.in. w mostku oporowym z drutem i suwakiem.
+
+=== intros_kurs-015 ===
+W zadaniach maturalnych trzeba ściśle odróżniać wielkości opisujące źródło od wielkości opisujących skutek w materii i organizmie:
+
+=== intros_kurs-016 ===
+W ocenie wpływu **małych dawek** promieniowania na zdrowie w literaturze dyskutowane są różne hipotezy (np. model liniowy bezprogowy, model progowy oraz hipoteza **hormezy radiacyjnej**, zakładająca korzystny efekt lub zmniejszenie ryzyka przy bardzo małych dawkach). W zadaniach źródłowych nie oceniaj sporów z pamięci — dokładnie sprawdzaj, które dane z tabeli lub krzywe na wykresie wspierają opisaną hipotezę, a które jej przeczą.
+
+=== coaching-017 ===
+Użyj ΔU = 3(pB·VB − pA·VA)/2. Pamiętaj, że 1 kPa · 1 dm³ = 1 J.
+
+=== coaching-018 ===
+Na izochorze użyj C_v, na izobarze C_p. Pamiętaj, że nR·ΔT jest równe zmianie iloczynu pV.
+
+=== coaching-019 ===
+Przypisz pracom przeciwne znaki zgodnie z konwencją W. Pamiętaj o zerowej zmianie energii wewnętrznej w całym cyklu.
+
+=== coaching-020 ===
+Porównaj zanurzone objętości obu ciał, pamiętając o równych wymiarach.
+
+=== coaching-021 ===
+Odczytaj z siatki promienie orbit. Zwróć uwagę, że oba satelity obiegają tę samą planetę.
+
+=== coaching-022 ===
+Zwróć uwagę na miejsca zerowe i ekstrema funkcji przedstawionej na wykresie.
+
+=== coaching-023 ===
+Przesuń równolegle wektor p_A tak, aby jego początek znalazł się w punkcie B i dodaj wektor zmiany pędu metodą trójkąta lub równoległoboku. Zwróć uwagę na pionowe składowe.
