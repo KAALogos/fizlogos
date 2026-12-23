@@ -691,6 +691,190 @@ def g03():
     return svg(800, 290, "".join(b))
 
 
+# ---------- Ruch na planszach (SMIL) ----------
+
+TAU = 2 * math.pi
+_HINT = "#6E685E"
+
+
+def _anim(attr, f, dur, n=72):
+    values = ";".join(f(i / n) for i in range(n + 1))
+    return f'<animate class="fig-motion" attributeName="{attr}" values="{values}" dur="{dur}s" repeatCount="indefinite"/>'
+
+
+def _spin(cx, cy, start, dur):
+    """Pełny obrót przeciwnie do wskazówek zegara."""
+    return (f'<animateTransform class="fig-motion" attributeName="transform" type="rotate" '
+            f'values="{-start} {cx} {cy};{-start - 360} {cx} {cy}" dur="{dur}s" repeatCount="indefinite"/>')
+
+
+def _dot(xf, yf, dur, c, r=6.0, n=72):
+    return (f'<circle class="fig-motion" cx="{xf(0):.1f}" cy="{yf(0):.1f}" r="{r}" fill="{c}" stroke="#FFFFFF" stroke-width="1.6">'
+            + _anim("cx", lambda s: f"{xf(s):.1f}", dur, n) + _anim("cy", lambda s: f"{yf(s):.1f}", dur, n) + "</circle>")
+
+
+def _seg(p0, p1, dur, c, w=1.4, dash="", arrow_end=False, n=72):
+    """Odcinek o ruchomych końcach: p0(faza), p1(faza) w pikselach."""
+    extra = (f' stroke-dasharray="{dash}"' if dash else "") + (' marker-end="url(#ar)"' if arrow_end else "")
+    out = f'<line class="fig-motion" x1="{p0(0)[0]:.1f}" y1="{p0(0)[1]:.1f}" x2="{p1(0)[0]:.1f}" y2="{p1(0)[1]:.1f}" stroke="{c}" stroke-width="{w}"{extra}>'
+    for attr, f, k in (("x1", p0, 0), ("y1", p0, 1), ("x2", p1, 0), ("y2", p1, 1)):
+        out += _anim(attr, lambda s, f=f, k=k: f"{f(s)[k]:.1f}", dur, n)
+    return out + "</line>"
+
+
+def _close(src, extra):
+    head, tail = src.rsplit("</svg>", 1)
+    return head + extra + "</svg>" + tail
+
+
+def _orbit(s):
+    """Punkt elipsy a = 5, b = 4 w chwili s·T (II prawo Keplera), obieg przeciwny do zegara."""
+    x, y = kepler_point(solve_E(TAU * s))
+    return x, -y
+
+
+def _ramp(s, end=0.7):
+    return min(1.0, s / end)
+
+
+def m_sila(src):
+    out = []
+    for x0, x1 in ((92, 170), (324, 246)):
+        out.append(f'<line class="fig-motion" x1="{x0}" y1="122" x2="{x1}" y2="122" stroke="{_QO}" stroke-width="10" stroke-linecap="round" opacity="0.1">'
+                   '<animate attributeName="opacity" values="0;0.36;0" dur="1.8s" repeatCount="indefinite"/></line>')
+    return _close(src, "".join(out))
+
+
+def m_pole(src):
+    """Swobodny spadek z 3R do R: punkty przyspieszają jak γ ∝ 1/r²; ten sam r na wykresie."""
+    a = Axes(30, 300, 280, 280, (-3.6, 3.6), (-3.6, 3.6))
+    g = Axes(400, 270, 260, 220, (1, 4.4), (0, 1))
+    end = math.acos(-1 / 3)
+    t_end = end + math.sin(end)
+
+    def radius(s):
+        lo, hi = 0.0, end
+        for _ in range(40):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if mid + math.sin(mid) < s * t_end else (lo, mid)
+        return 1.5 * (1 + math.cos(lo))
+
+    out = []
+    for c, d in ((1, 0), (0, 1), (-1, 0), (0, -1)):
+        out.append(_dot(lambda s, c=c, d=d: a.p(radius(s) * c, radius(s) * d)[0],
+                        lambda s, c=c, d=d: a.p(radius(s) * c, radius(s) * d)[1], 3.0, GREEN, 5.5))
+    out.append(_dot(lambda s: g.p(radius(s), 0)[0], lambda s: g.p(1, 1 / radius(s) ** 2)[1], 3.0, RED, 6.5))
+    return _close(src, "".join(out))
+
+
+def m_orbita(src):
+    ghost = ('<g class="fig-motion" opacity="0.6">'
+             + arrow(300, 184, 300, 126, _QB, 2.4) + arrow(300, 184, 244, 184, _QO, 2.4)
+             + f'<circle cx="300" cy="184" r="8" fill="{_QB}"/>' + _spin(172, 184, 0, 8) + "</g>")
+    return _close(src, ghost)
+
+
+def m_geo(src):
+    out = []
+    for cx, start in ((159, 0), (471, 90)):
+        out.append(f'<g class="fig-motion" opacity="0.6" transform="rotate({-start} {cx} 162)">'
+                   f'<line x1="{cx}" y1="162" x2="{cx + 104}" y2="162" stroke="{_QO}" stroke-width="2.4"/>'
+                   f'<circle cx="{cx + 34}" cy="162" r="6" fill="{_QO}"/><circle cx="{cx + 104}" cy="162" r="8" fill="{_QB}"/>'
+                   + _spin(cx, 162, start, 8) + "</g>")
+    return _close(src, "".join(out))
+
+
+def m_energia(src):
+    a = Axes(80, 320, 460, 280, (1, 5), (-1, 0.6))
+    dur = 8.0
+    r = lambda s: 3 - 2 * math.cos(TAU * s)  # noqa: E731
+    xf = lambda s: a.p(r(s), 0)[0]  # noqa: E731
+    out = [_seg(lambda s: a.p(r(s), -1), lambda s: a.p(r(s), 0.6), dur, _HINT, 1.3, "3 3")]
+    for f, c in ((lambda x: -1 / x, RED), (lambda x: 1 / (2 * x), GREEN), (lambda x: -1 / (2 * x), ACC)):
+        out.append(_dot(xf, lambda s, f=f: a.p(1, f(r(s)))[1], dur, c))
+    return _close(src, "".join(out))
+
+
+def m_elipsa(src):
+    px = lambda s: (208 + 29 * _orbit(s)[0], 168 - 29 * _orbit(s)[1])  # noqa: E731
+    out = [_seg(lambda s: (121, 168), px, 7, _QO, 1.6, "5 3"),
+           _dot(lambda s: px(s)[0], lambda s: px(s)[1], 7, _QB, 7.0)]
+    return _close(src, "".join(out))
+
+
+def m_moment(src):
+    """Panel (b): wycinek zakreślany w stałym czasie Δt — zmienia kształt, pole zostaje."""
+    a2 = _QPlotBox(332, 286, 276, 236, (-6.2, 6.2), (-4.6, 6.0))
+    dur = 8.0
+
+    def pts(s):
+        ring = [a2.p(-3, 0)] + [a2.p(*_orbit(s + (j / 24 - 0.5) * 0.28 / TAU)) for j in range(25)]
+        return " ".join(f"{x:.1f},{y:.1f}" for x, y in ring)
+
+    sector = (f'<polygon class="fig-motion" points="{pts(0.25)}" fill="{_QO}" fill-opacity="0.32" stroke="{_QO}" stroke-width="1">'
+              + _anim("points", pts, dur) + "</polygon>")
+    return _close(src, sector + _dot(lambda s: a2.p(*_orbit(s))[0], lambda s: a2.p(*_orbit(s))[1], dur, _QO, 5.5))
+
+
+def m_energia_elipsy(src):
+    a = Axes(30, 352, 400, 332, (-6.5, 6.5), (-5.4, 5.4))
+    dur, ds = 7.0, 1e-4
+    pos = lambda s: a.p(*_orbit(s))  # noqa: E731
+
+    def tip(s):  # długość strzałki proporcjonalna do v (w Q tyle, co na rysunku)
+        (x0, y0), (x1, y1) = _orbit(s - ds), _orbit(s + ds)
+        x, y = _orbit(s)
+        k = 0.4 / (2 * ds * TAU)
+        return a.p(x + (x1 - x0) * k, y + (y1 - y0) * k)
+
+    out = [_seg(lambda s: a.p(-3, 0), pos, dur, _HINT, 1.3, "4 3"),
+           _seg(pos, tip, dur, ACC, 2.6, arrow_end=True),
+           _dot(lambda s: pos(s)[0], lambda s: pos(s)[1], dur, ACC, 7.0)]
+    return _close(src, "".join(out))
+
+
+def m_skala(src):
+    """Lewy panel: odległości rosną od 1× do 2× we wszystkich kierunkach."""
+    a = Axes(30, 310, 280, 280, (-6, 6), (-6, 6))
+    dur = 5.0
+    f = lambda s: 1 + _ramp(s)  # noqa: E731
+    pts = ((-2, -1), (1, -1), (-1, 2), (2, 2))
+    at = [lambda s, x=x, y=y: a.p(x * f(s), y * f(s)) for x, y in pts]
+    out = [_seg(at[0], at[1], dur, RED, 1.6, "6 4"), _seg(at[2], at[3], dur, RED, 1.6, "6 4")]
+    out += [_dot(lambda s, q=q: q(s)[0], lambda s, q=q: q(s)[1], dur, RED, 5.0) for q in at]
+    return _close(src, "".join(out))
+
+
+def m_hubble(src):
+    a = Axes(90, 300, 460, 260, (0, 150), (0, 10000))
+    d = lambda s: 150 * _ramp(s, 0.85)  # noqa: E731
+    here = lambda s: a.p(d(s), 60 * d(s))  # noqa: E731
+    out = [_seg(lambda s: a.p(d(s), 0), here, 5, _HINT, 1.2, "3 3"),
+           _seg(lambda s: a.p(0, 60 * d(s)), here, 5, _HINT, 1.2, "3 3"),
+           _dot(lambda s: here(s)[0], lambda s: here(s)[1], 5, ACC, 6.0)]
+    return _close(src, "".join(out))
+
+
+def m_widmo(src):
+    """Prążki przesuwają się od λ_emit do λ_obs = 1,1·λ_emit."""
+    out = []
+    for lam in (400, 480, 560):
+        x = lambda s, lam=lam: 60 + (lam * (1 + 0.1 * _ramp(s)) - 380) / 320 * 520  # noqa: E731
+        out.append(_seg(lambda s, x=x: (x(s), 173), lambda s, x=x: (x(s), 213), 4, RED, 4))
+    return _close(src, "".join(out))
+
+
+MOTION = {
+    "g-sila-centralna": m_sila, "g-pole": m_pole, "g-orbita-kolowa": m_orbita, "g-geostacjonarna": m_geo,
+    "g-energia": m_energia, "g-elipsa": m_elipsa, "g-moment-pedu": m_moment, "g-energia-elipsy": m_energia_elipsy,
+    "g-skala-przestrzeni": m_skala, "g-hubble": m_hubble, "g-widmo": m_widmo,
+}
+
+
+def animated(key, src):
+    return MOTION[key](src) if key in MOTION else src
+
+
 FIGURES = {
     "g-sila-centralna": f_sila_centralna, "g-pole": f_pole, "g-orbita-kolowa": f_orbita_kolowa, "g-geostacjonarna": f_geostacjonarna,
     "g-energia": f_energia, "g-elipsa": f_elipsa, "g-moment-pedu": f_moment_pedu, "g-energia-elipsy": f_energia_elipsy,
@@ -700,7 +884,7 @@ ASSETS = {"g01": g01, "g02": g02, "g03": g03}
 
 if __name__ == "__main__":
     for key, fn in FIGURES.items():
-        (ROOT / "src" / "figures" / f"{key}.svg").write_text(fn(), encoding="utf8")
+        (ROOT / "src" / "figures" / f"{key}.svg").write_text(animated(key, fn()), encoding="utf8")
     for key, fn in ASSETS.items():
         (ROOT / "src" / "assets" / f"{key}.svg").write_text(fn(), encoding="utf8")
     print(len(FIGURES), "rysunków,", len(ASSETS), "ilustracji wiązek")
