@@ -2980,12 +2980,15 @@ const SIMS = {
   "02": mountPistonSim,
   "03": FizCourseSims4.mountGasLawsSim,
   "04": mountEngineSim,
+  W01: FizCourseSims5.mountMotionGraphsSim,
   M1: mountProjectileSim,
   M2: FizCourseSims2.mountInclinedPlaneSim,
   M3: mountCircleSim,
   B1: mountTorqueSim,
+  B2: FizCourseSims5.mountRotationalKinematicsSim,
   B3: mountRollingSim,
   G2: mountKeplerSim,
+  G3: FizCourseSims5.mountHubbleExpansionSim,
   W02: FizCourseSims.mountUncertaintySim,
   MG01: FizCourseSims4.mountMagSourcesSim,
   MG02: FizMG.mountLorentz,
@@ -2993,13 +2996,17 @@ const SIMS = {
   M4: FizCourseSims.mountCollisionSim,
   M5: FizCourseSims3.mountBuoyancySim,
   G1: FizCourseSims3.mountOrbitSim,
+  D1: FizCourseSims5.mountHarmonicForceSim,
   D2: FizCourseSims.mountOscillatorSim,
   D3: FizCourseSims4.mountOscillatorEnergySim,
   E1: FizCourseSims4.mountCoulombFieldSim,
+  E2: FizCourseSims5.mountCapacitorInductionSim,
   E3: FizCourseSims.mountElectricFieldSim,
   P1: FizCourseSims3.mountKirchhoffSim,
   P2: FizCourseSims.mountSourceSim,
+  P3: FizCourseSims5.mountDiodeSemiconductorSim,
   P4: FizCourseSims4.mountWireResistanceSim,
+  P5: FizCourseSims5.mountElectricMetersSim,
   FO01: FizCourseSims3.mountDopplerSim,
   FO02: FizCourseSims2.mountRefractionSim,
   FO03: mountInterferenceSim,
@@ -3009,7 +3016,8 @@ const SIMS = {
   FJ01: mountLightClockSim,
   FJ02: FizCourseSims4.mountNuclearDecayChainSim,
   FJ03: mountDecaySim,
-  FJ04: FizCourseSims3.mountNuclearReactionSim
+  FJ04: FizCourseSims3.mountNuclearReactionSim,
+  FJ05: FizCourseSims5.mountRadiationShieldingSim
 };
 
 let currentSimTopic = null;
