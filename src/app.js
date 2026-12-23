@@ -966,11 +966,17 @@ function reasonFeedback(reason,i){
   return `<p class="probe-result" data-ok="${i===0}">${rich(reason.options[i][1])}</p>`;
 }
 
+function solutionHtml(w){
+  const list=(tag,items)=>`<${tag}>${items.map(x=>`<li>${rich(x)}</li>`).join("")}</${tag}>`;
+  return `<div class="wyj"><h5>Co wiemy</h5>${list("ul",w.wiemy)}<h5>Krok po kroku</h5>${list("ol",w.kroki)}<h5>Wynik</h5><p>${rich(w.wynik)}</p><h5>Typowy błąd</h5><p>${rich(w.blad)}</p></div>`;
+}
+
 function renderPanel(side){
   const b=bundles[state.topic][side], task=taskFor(side), ans=answerFor(side);
   const coach=coachingFor(side);
   const official=side!=="own";
   const solution=task.key||task.explanations.map((s,i)=>`${task.single?"":i+1+". "}${task.correct[i]} — ${s}`).join(" ");
+  const full=WYJASNIENIA[uidOf(idOf(side,selected(side)))];
   return `<article class="panel ${official?"cke":"own"}" data-side="${side}">
     <div class="panel-inner">
       <header class="panel-header"><span class="badge">${official?"Zadanie CKE":"Zadanie fizLOGOS"}</span><span class="source-label">${b.source}</span></header>
@@ -998,7 +1004,7 @@ function renderPanel(side){
       ${coach?probesMarkup(coach,ans):""}
       ${reasonMarkup(coach,ans,task,side)}
        ${state.exam?'':`<details class="solution"><summary>Rozwiązanie${task.checks?.length?" i kryteria metody":""}</summary>
-       <p>${rich(solution)}</p>${task.zbior?figList(task.keyFigs):""}${task.uwaga?`<p class="uwaga-fiz"><strong>Uwaga fizLOGOS.</strong> ${rich(task.uwaga)}</p>`:""}${task.checks?.length?`<p><strong>Samoocena toku rozumowania</strong></p>${task.checks.map((line,i)=>`<label><input type="checkbox" data-method="${i}" ${ans.method[i]?"checked":""}>${rich(line)}</label>`).join("")}`:""}
+       ${full?solutionHtml(full):`<p>${rich(solution)}</p>`}${task.zbior?figList(task.keyFigs):""}${task.uwaga?`<p class="uwaga-fiz"><strong>Uwaga fizLOGOS.</strong> ${rich(task.uwaga)}</p>`:""}${task.checks?.length?`<p><strong>Samoocena toku rozumowania</strong></p>${task.checks.map((line,i)=>`<label><input type="checkbox" data-method="${i}" ${ans.method[i]?"checked":""}>${rich(line)}</label>`).join("")}`:""}
        <p class="task-standard">${rich(task.note||(!task.correct?"Sprawdzanie automatyczne dotyczy wpisanych wyników. Oceń swoją metodę rozwiązania na podstawie kryteriów.":""))}</p></details>`}
       ${coach?`<div class="skill-note"><strong>Ćwiczysz tę umiejętność</strong><p>${rich(coach.skill)}</p>
         <small>${b.req||"Podstawa programowa 2024"} · ${rich(task.pp)}</small>

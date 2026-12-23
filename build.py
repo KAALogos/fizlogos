@@ -56,6 +56,9 @@ def build(output, tier="full"):
     if tier == "commercial":
         _audit_commercial_sources(task_files + app_files)
 
+    wyjasnienia = {}  # uid zadania -> pełne wyjaśnienie krok po kroku
+    for path in sorted((SOURCE / "wyjasnienia").glob("*.json")):
+        wyjasnienia.update(json.loads(path.read_text("utf8")))
     replacements = {
         "__STYLE__": "\n".join((SOURCE / name).read_text("utf8") for name in (
             "style.css", "modules/mg-sims.css", "modules/trainer.css", "modules/graph-lab.css", "modules/problem-gen.css", "modules/challenges.css", "modules/tour.css",
@@ -66,7 +69,7 @@ def build(output, tier="full"):
         "__SIMS__": "\n".join((SOURCE / name).read_text("utf8") for name in (
             "modules/mg-physics.js", "modules/mg-sims.js", "modules/course-sims.js", "modules/course-sims-2.js", "modules/course-sims-3.js", "modules/course-sims-4.js", "modules/course-sims-5.js", "sims.js",
         )),
-        "__APP__": f'const FIZ_BUILD_TIER = "{tier}";\n' + "\n".join((SOURCE / name).read_text("utf8") for name in app_files),
+        "__APP__": f'const FIZ_BUILD_TIER = "{tier}";\nconst WYJASNIENIA = {json.dumps(wyjasnienia, ensure_ascii=False)};\n' + "\n".join((SOURCE / name).read_text("utf8") for name in app_files),
         "__IMAGES__": json.dumps(assets),
     }
     html = (SOURCE / "layout.html").read_text("utf8")

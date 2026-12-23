@@ -1,0 +1,465 @@
+{
+ "M1:czerwiec-2025:1.1": {
+  "wiemy": [
+   "Położenie ciała opisują dwa wzory: x(t) = 4 + 16t − 4t^2 od 0 s do 3 s oraz x(t) = 40 − 8t od 3 s do 5 s. Wielkości są podane w jednostkach SI.",
+   "Szukasz całej drogi s_C oraz wartości przemieszczenia podzielonego przez czas ruchu."
+  ],
+  "kroki": [
+   "Droga obejmuje także ruch po zawróceniu, więc najpierw ustal chwilę zmiany zwrotu. Porównanie pierwszego wzoru ze wzorem x = x_0 + v_0t + a_xt^2/2 daje v_0 = 16 m/s i a_x = −8 m/s^2.",
+   "Prędkość w pierwszej części ruchu wynosi v_x = 16 m/s − 8 m/s^2 · t. W chwili zawrócenia v_x = 0, więc 8 m/s^2 · t = 16 m/s, czyli t = 2 s.",
+   "Oblicz położenie początkowe: x(0 s) = 4 m.",
+   "Oblicz położenie w chwili zawrócenia: x(2 s) = 4 m + 16 m/s · 2 s − 4 m/s^2 · (2 s)^2 = 20 m.",
+   "Oblicz położenie końcowe: x(5 s) = 40 m − 8 m/s · 5 s = 0 m.",
+   "Do chwili zawrócenia ciało przebywa 20 m − 4 m = 16 m. Następnie wraca z 20 m do 0 m, więc przebywa jeszcze 20 m.",
+   "Dodaj obie części drogi: s_C = 16 m + 20 m = 36 m.",
+   "Przemieszczenie zależy tylko od położenia końcowego i początkowego: Δx_C = 0 m − 4 m = −4 m.",
+   "Czas ruchu wynosi 5 s. Wartość ilorazu przemieszczenia i czasu to |Δx_C/Δt_C| = |−4 m/5 s| = 0,8 m/s."
+  ],
+  "wynik": "Droga wynosi 36 m, a wartość wektora przemieszczenia podzielonego przez czas to 0,8 m/s; mała wartość tego ilorazu wynika z tego, że ciało zawróciło.",
+  "blad": "Podzielenie 36 m przez 5 s daje 7,2 m/s, czyli średnią szybkość, a nie wartość przemieszczenia podzielonego przez czas."
+ },
+ "M1:czerwiec-2025:1.2": {
+  "wiemy": [
+   "W chwili t = 1 s obowiązuje wzór x(t) = 4 + 16t − 4t^2, zapisany w jednostkach SI.",
+   "Masz ocenić kolejno przyspieszenie, prędkość i położenie ciała."
+  ],
+  "kroki": [
+   "Porównaj x(t) ze wzorem x = x_0 + v_0t + a_xt^2/2. Współczynnik przy t^2 to −4 m/s^2, więc a_x/2 = −4 m/s^2 i a_x = −8 m/s^2.",
+   "Wartość przyspieszenia to |−8 m/s^2| = 8 m/s^2, a nie 16 m/s^2. Pierwsze zdanie jest fałszywe.",
+   "W ruchu ze stałym przyspieszeniem v_x = v_0 + a_xt. Po podstawieniu dostajesz v_x = 16 m/s − 8 m/s^2 · t.",
+   "Dla t = 1 s masz v_x = 16 m/s − 8 m/s^2 · 1 s = 8 m/s. Wartość prędkości nie wynosi 16 m/s, więc drugie zdanie jest fałszywe.",
+   "Położenie obliczasz z pierwszego wzoru: x(1 s) = 4 m + 16 m/s · 1 s − 4 m/s^2 · (1 s)^2 = 16 m. Trzecie zdanie jest prawdziwe."
+  ],
+  "wynik": "Kolejne odpowiedzi to F, F, P: po 1 s ciało znajduje się w punkcie x = 16 m, jego szybkość wynosi 8 m/s, a wartość przyspieszenia 8 m/s^2.",
+  "blad": "Współczynnik −4 przy t^2 nie jest całym przyspieszeniem: we wzorze na położenie występuje połowa przyspieszenia."
+ },
+ "M1:czerwiec-2025:1.3": {
+  "wiemy": [
+   "Od 0 s do 3 s położenie opisuje x(t) = 4 + 16t − 4t^2, a od 3 s do 5 s wzór x(t) = 40 − 8t. Jednostki są jednostkami SI.",
+   "Masz opisać wykres v_x(t) i odczytać z niego wskazane wartości."
+  ],
+  "kroki": [
+   "Porównaj pierwszy wzór z x = x_0 + v_0t + a_xt^2/2. Otrzymujesz v_0 = 16 m/s oraz a_x = 2 · (−4 m/s^2) = −8 m/s^2.",
+   "Ponieważ przyspieszenie w tej części jest stałe, v_x(t) = v_0 + a_xt = 16 m/s − 8 m/s^2 · t.",
+   "W chwili 0 s otrzymujesz v_x = 16 m/s. Zaznacz punkt (0 s; 16 m/s).",
+   "W chwili 2 s otrzymujesz v_x = 16 m/s − 8 m/s^2 · 2 s = 0 m/s. Zaznacz punkt (2 s; 0 m/s).",
+   "W chwili 3 s otrzymujesz v_x = 16 m/s − 8 m/s^2 · 3 s = −8 m/s. Połącz trzy punkty prostą.",
+   "W drugim wzorze x(t) = 40 m − 8 m/s · t współczynnik przy czasie jest stałą prędkością. Dla 3 s < t ≤ 5 s narysuj więc poziomy odcinek na wysokości v_x = −8 m/s."
+  ],
+  "wynik": "Wykres opada liniowo od 16 m/s do −8 m/s w ciągu pierwszych 3 s, a następnie jest poziomy; odczyty to 16 m/s, 0 m/s i −8 m/s.",
+  "blad": "Wpisanie dodatnich 8 m/s po 3 s pomija zwrot ruchu: znak minus oznacza ruch przeciwny do dodatniego zwrotu osi x."
+ },
+ "M1:maj-2026:1.1": {
+  "wiemy": [
+   "Ciało wyrzucono pionowo w górę z wysokości h_0 z szybkością początkową v_0.",
+   "Ruch odbywa się w próżni, a przyspieszenie grawitacyjne ma wartość g = 9,81 m/s^2.",
+   "Masz ocenić, czy przyspieszenie zależy od masy i czy czas lotu zależy od v_0."
+  ],
+  "kroki": [
+   "W próżni na ciało działa tylko siła ciężkości F_g = m · g. Z drugiej zasady dynamiki F_g = m · a.",
+   "Porównaj oba zapisy: m · a = m · g. Po podzieleniu przez masę m otrzymujesz a = g = 9,81 m/s^2, niezależnie od masy ciała.",
+   "Pierwsze zdanie jest więc fałszywe: zmiana masy nie zmienia przyspieszenia swobodnie poruszającego się ciała.",
+   "Przy tej samej wysokości początkowej większa szybkość v_0 oznacza dłuższe wytracanie prędkości podczas wznoszenia: t_w = v_0/g.",
+   "Większa v_0 oznacza też większą wysokość maksymalną, a więc dłuższy spadek z wierzchołka. Łączny czas lotu zależy od v_0, więc drugie zdanie jest prawdziwe."
+  ],
+  "wynik": "Odpowiedzi to F, P: przyspieszenie nie zależy od masy, natomiast czas lotu zależy od prędkości początkowej.",
+  "blad": "Wnioskowanie, że cięższe ciało musi mieć większe przyspieszenie, pomija to, że wraz z siłą ciężkości rośnie również masa występująca w drugiej zasadzie dynamiki."
+ },
+ "M1:maj-2026:1.2": {
+  "wiemy": [
+   "Z wykresu odczytujesz, że ciało osiąga najwyższy punkt W po 0,8 s od wyrzucenia.",
+   "Przyjmujesz g = 9,81 m/s^2 i szukasz szybkości początkowej v_0."
+  ],
+  "kroki": [
+   "Wybierz zwrot do góry jako dodatni. Podczas całego lotu przyspieszenie jest skierowane w dół, więc a = −g.",
+   "Prędkość w ruchu ze stałym przyspieszeniem wynosi v = v_0 − g · t.",
+   "W najwyższym punkcie ciało na chwilę przestaje się wznosić, więc v = 0 m/s. Dla t = 0,8 s zapisz 0 m/s = v_0 − 9,81 m/s^2 · 0,8 s.",
+   "Dodaj 9,81 m/s^2 · 0,8 s do obu stron: v_0 = 9,81 m/s^2 · 0,8 s = 7,848 m/s."
+  ],
+  "wynik": "Szybkość początkowa wynosi około 7,85 m/s; grawitacja zmniejsza ją do zera w czasie 0,8 s.",
+  "blad": "Podwojenie 0,8 s jest błędem: odczytany czas prowadzi już od wyrzucenia do najwyższego punktu."
+ },
+ "M1:maj-2026:1.3": {
+  "wiemy": [
+   "Z wykresu odczytujesz chwilę osiągnięcia najwyższego punktu t_W = 0,8 s oraz chwilę uderzenia w podłoże t_B = 1,8 s.",
+   "Przyjmujesz g = 9,81 m/s^2. Szukasz wysokości początkowej h_0 nad podłożem."
+  ],
+  "kroki": [
+   "Najpierw oblicz czas spadania od najwyższego punktu do podłoża: t_s = 1,8 s − 0,8 s = 1,0 s.",
+   "W najwyższym punkcie prędkość pionowa wynosi 0 m/s. Dlatego wysokość maksymalna jest drogą swobodnego spadania: h_max = g · t_s^2/2.",
+   "Podstaw dane: h_max = 9,81 m/s^2 · (1,0 s)^2/2 = 4,905 m.",
+   "Teraz trzeba ustalić, o ile ciało wzniosło się ponad miejsce wyrzutu. Wznosiło się przez 0,8 s. Spadek z wierzchołka z powrotem do wysokości wyrzutu trwa tyle samo, czyli też 0,8 s.",
+   "Oblicz ten przyrost wysokości: Δh = g · (0,8 s)^2/2 = 9,81 m/s^2 · 0,64 s^2/2 = 3,1392 m.",
+   "Wysokość początkowa to różnica: h_0 = h_max − Δh = 4,905 m − 3,1392 m = 1,7658 m."
+  ],
+  "wynik": "Wysokość początkowa wynosi około 1,77 m, czyli w przybliżeniu 1,8 m.",
+  "blad": "Wynik 4,905 m to wysokość maksymalna nad podłożem, a nie wysokość, z której wyrzucono ciało."
+ },
+ "M1:maj-2025:1.1": {
+  "wiemy": [
+   "Kulkę wyrzucono poziomo z niezerową szybkością v_0. Pomijasz opory powietrza i przyjmujesz g = 9,81 m/s^2.",
+   "Masz ocenić trzy zdania o szybkości, przyspieszeniu i czasie lotu."
+  ],
+  "kroki": [
+   "W poziomie nie działa siła, więc składowa pozioma prędkości pozostaje stała: v_x = v_0.",
+   "W pionie kulka zaczyna ruch z prędkością równą 0 m/s i przyspiesza w dół. Po czasie t wartość składowej pionowej wynosi v_y = g · t.",
+   "Składowe są prostopadłe, więc z twierdzenia Pitagorasa szybkość wynosi v = √(v_0^2 + g^2t^2). Nie jest ona wprost proporcjonalna do t, bo już dla t = 0 s jest równa niezerowej v_0. Pierwsze zdanie jest fałszywe.",
+   "Przez cały lot przyspieszenie jest pionowe, skierowane w dół i ma stałą wartość 9,81 m/s^2. Drugie zdanie jest prawdziwe.",
+   "Jeśli wysokość wyrzutu wynosi h, to w pionie h = gt^2/2. Stąd t^2 = 2h/g, a czas lotu t = √(2h/g). Nie ma w tym wzorze poziomej prędkości v_0, więc trzecie zdanie jest fałszywe."
+  ],
+  "wynik": "Odpowiedzi to F, P, F: szybkość rośnie nieliniowo, przyspieszenie jest stałe, a czas lotu z danej wysokości nie zależy od poziomej szybkości początkowej.",
+  "blad": "Nie stosuj do całej szybkości wzoru v = gt: opisuje on tutaj tylko wartość pionowej składowej prędkości."
+ },
+ "M1:maj-2025:1.2": {
+  "wiemy": [
+   "Punkty mają współrzędne A = (0 m; 12 m) i B = (6 m; 0 m). Kulki zderzają się w punkcie C o współrzędnej poziomej x_C = 6 m.",
+   "Kulkę z A wyrzucono poziomo z szybkością 8 m/s, a kulkę z B jednocześnie pionowo w górę. Przyjmujesz g = 9,81 m/s^2.",
+   "Szukasz szybkości początkowej v_{0B} drugiej kulki."
+  ],
+  "kroki": [
+   "Kulka z A porusza się w poziomie ze stałą szybkością, bo nie działa na nią pozioma siła. Do miejsca zderzenia musi przebyć 6 m.",
+   "Z równania x = v · t wyznacz czas: t = 6 m/(8 m/s) = 0,75 s.",
+   "W pionie kulka z A zaczyna z zerową prędkością. Po 0,75 s jej wysokość wynosi y_A = 12 m − 9,81 m/s^2 · (0,75 s)^2/2 ≈ 9,24 m.",
+   "Kulka z B startuje z wysokości 0 m. Po tym samym czasie jest na wysokości y_B = v_{0B} · 0,75 s − 9,81 m/s^2 · (0,75 s)^2/2.",
+   "W chwili zderzenia wysokości są równe. Zapisz 12 m − g · t^2/2 = v_{0B} · t − g · t^2/2.",
+   "Dodaj g · t^2/2 do obu stron. Otrzymujesz 12 m = v_{0B} · 0,75 s.",
+   "Podziel przez 0,75 s: v_{0B} = 12 m/0,75 s = 16 m/s."
+  ],
+  "wynik": "Kulkę z punktu B trzeba wyrzucić z szybkością 16 m/s; obie kulki znajdą się wtedy na tej samej wysokości po 0,75 s.",
+  "blad": "Nie zakładaj, że kulka z A pozostaje na wysokości 12 m: podczas lotu również spada pod wpływem grawitacji."
+ },
+ "M1:czerwiec-2026:1.1": {
+  "wiemy": [
+   "Kulkę K_A wyrzucono poziomo z wysokości h_A = 5,0 m, a kulkę K_B z wysokości h_B = 7,2 m.",
+   "Pomijasz opory, a g = 9,8 m/s^2. Masz porównać czasy lotu i ocenić poziome przyspieszenie K_A."
+  ],
+  "kroki": [
+   "Obie kulki początkowo nie mają pionowej składowej prędkości. W pionie każda przebywa drogę h = gt^2/2.",
+   "Po przekształceniu otrzymujesz t = √(2h/g). Przy tym samym g większa wysokość oznacza większy czas spadania.",
+   "Ponieważ 5,0 m < 7,2 m, kulka K_A leci krócej niż K_B. Pierwsze zdanie jest prawdziwe.",
+   "Siła grawitacji działa pionowo w dół, a opory pomijasz. W poziomie nie ma więc siły wypadkowej.",
+   "Z drugiej zasady dynamiki wynika, że pozioma składowa przyspieszenia K_A wynosi a_x = 0 m/s^2. Drugie zdanie jest fałszywe."
+  ],
+  "wynik": "Odpowiedzi to P, F: kulka z niższego słupa spada krócej, a poziome przyspieszenie jest zerowe.",
+  "blad": "Pozioma prędkość kulki nie oznacza poziomego przyspieszenia: prędkość w poziomie może być niezerowa i jednocześnie stała."
+ },
+ "M1:czerwiec-2026:1.2": {
+  "wiemy": [
+   "Odległość między słupami wynosi d = 4,8 m. Wysokości wyrzutu to h_A = 5,0 m i h_B = 7,2 m.",
+   "Szybkość pozioma pierwszej kulki wynosi v_{0A} = 3,0 m/s, a g = 9,8 m/s^2. Kulki upadają w tym samym punkcie P.",
+   "Szukasz szybkości początkowej v_{0B} drugiej kulki."
+  ],
+  "kroki": [
+   "W pionie pierwsza kulka startuje z zerową prędkością, więc h_A = g · t_A^2/2. Stąd t_A = √(2h_A/g).",
+   "Podstaw dane: t_A = √(2 · 5,0 m/(9,8 m/s^2)) ≈ 1,010 s.",
+   "W poziomie szybkość pierwszej kulki jest stała. Jej droga wynosi x_A = v_{0A} · t_A ≈ 3,0 m/s · 1,010 s ≈ 3,030 m.",
+   "Punkt P leży między słupami, więc druga kulka przebywa w poziomie x_B = d − x_A ≈ 4,8 m − 3,030 m = 1,770 m.",
+   "Czas lotu drugiej kulki wynika z jej wysokości: t_B = √(2h_B/g) = √(2 · 7,2 m/(9,8 m/s^2)) ≈ 1,212 s.",
+   "Druga kulka też porusza się jednostajnie w poziomie. Z x_B = v_{0B} · t_B otrzymujesz v_{0B} = x_B/t_B ≈ 1,770 m/1,212 s ≈ 1,46 m/s."
+  ],
+  "wynik": "Szybkość początkowa kulki K_B wynosi około 1,46 m/s, czyli 1,5 m/s po zaokrągleniu do dwóch cyfr znaczących.",
+  "blad": "Nie przyjmuj, że czasy lotu kulek są jednakowe: zostały wyrzucone z różnych wysokości."
+ },
+ "M1:own:1.1": {
+  "wiemy": [
+   "Z wykresu odczytujesz v_x = −2 m/s dla t = 0 s, v_x = 0 m/s dla t = 1 s i v_x = 2 m/s dla t = 2 s.",
+   "Od 2 s do 4 s prędkość jest stała i wynosi 2 m/s.",
+   "Szukasz przyspieszenia w pierwszych 2 s, całej drogi i przemieszczenia w ciągu 4 s."
+  ],
+  "kroki": [
+   "Przyspieszenie jest zmianą składowej prędkości podzieloną przez czas: a_x = Δv_x/Δt.",
+   "Podstaw oba odczyty wraz ze znakami: a_x = (2 m/s − (−2 m/s))/(2 s) = 4 m/s/2 s = 2 m/s^2.",
+   "Przemieszczenie odczytujesz jako pole między wykresem v_x(t) a osią czasu: pole pod osią liczy się ze znakiem minus, a nad osią ze znakiem plus.",
+   "Od 0 s do 1 s masz trójkąt pod osią o podstawie 1 s i wysokości 2 m/s. Jego wkład do przemieszczenia to −(1 s · 2 m/s)/2 = −1 m.",
+   "Od 1 s do 2 s masz taki sam trójkąt nad osią. Jego wkład wynosi +(1 s · 2 m/s)/2 = +1 m.",
+   "Od 2 s do 4 s masz prostokąt o szerokości 2 s i wysokości 2 m/s. Jego wkład wynosi 2 s · 2 m/s = 4 m.",
+   "Dodaj pola ze znakami: Δx = −1 m + 1 m + 4 m = 4 m.",
+   "Droga zlicza każdy przebyty odcinek dodatnio. Dodaj więc wartości pól: s = 1 m + 1 m + 4 m = 6 m."
+  ],
+  "wynik": "Przyspieszenie wynosi 2 m/s^2, droga 6 m, a przemieszczenie 4 m; wartości drogi i przemieszczenia różnią się, bo wózek zmienił zwrot ruchu.",
+  "blad": "Nie odejmuj ujemnego pola przy obliczaniu drogi: ruch w przeciwnym zwrocie również zwiększa przebytą drogę."
+ },
+ "M1:own:1.2": {
+  "wiemy": [
+   "Kulkę wyrzucono poziomo z wysokości h = 4,905 m z szybkością v_x = 6 m/s.",
+   "Pomijasz opory, a g = 9,81 m/s^2. Szukasz czasu lotu i odległości poziomej do miejsca upadku."
+  ],
+  "kroki": [
+   "Wyrzut jest poziomy, więc początkowa prędkość w pionie wynosi 0 m/s. W pionie kulka spada według wzoru h = gt^2/2.",
+   "Pomnóż równanie przez 2 i podziel przez g: t^2 = 2h/g.",
+   "Podstaw dane: t^2 = 2 · 4,905 m/(9,81 m/s^2) = 1 s^2. Dodatni czas lotu wynosi t = 1 s.",
+   "W poziomie nie ma przyspieszenia, więc szybkość 6 m/s pozostaje stała. Odległość wynosi x = v_x · t = 6 m/s · 1 s = 6 m."
+  ],
+  "wynik": "Lot trwa 1 s, a kulka uderza w podłogę 6 m od wyrzutni w poziomie.",
+  "blad": "Nie pomijaj pierwiastka przy wyznaczaniu czasu: równanie daje najpierw t^2, a nie t."
+ },
+ "M1:own:1.3": {
+  "wiemy": [
+   "Kulkę wyrzucono pionowo w górę z wysokości h_0 = 4,905 m z szybkością v_0 = 4,905 m/s.",
+   "Przyjmujesz g = 9,81 m/s^2. Szukasz czasu wznoszenia i maksymalnej wysokości nad podłogą."
+  ],
+  "kroki": [
+   "Wybierz zwrot w górę jako dodatni. Prędkość podczas wznoszenia wynosi v = v_0 − gt.",
+   "W najwyższym punkcie v = 0 m/s, więc 0 = v_0 − g · t_w. Dodaj g · t_w do obu stron: g · t_w = v_0.",
+   "Podziel przez g: t_w = v_0/g = 4,905 m/s/(9,81 m/s^2) = 0,5 s.",
+   "Przyrost wysokości oblicz ze wzoru Δh = v_0 · t_w − g · t_w^2/2.",
+   "Podstaw dane: Δh = 4,905 m/s · 0,5 s − 9,81 m/s^2 · (0,5 s)^2/2 = 2,4525 m − 1,22625 m = 1,22625 m.",
+   "Dodaj wysokość początkową: h_max = 4,905 m + 1,22625 m = 6,13125 m."
+  ],
+  "wynik": "Czas wznoszenia wynosi 0,5 s, a wysokość maksymalna po zaokrągleniu do 0,001 m to 6,131 m.",
+  "blad": "Wartość 1,22625 m jest tylko przyrostem wysokości; aby otrzymać wysokość nad podłogą, trzeba dodać 4,905 m."
+ },
+ "M1:zb:140.2": {
+  "wiemy": [
+   "Czas od wysłania impulsu do odebrania echa wynosi t = 0,5 · 10^{-4} s.",
+   "Średnia szybkość dźwięku w badanym obszarze wynosi v = 1550 m/s. Szukasz odległości d od głowicy do badanej granicy."
+  ],
+  "kroki": [
+   "Echo wraca do głowicy, więc podany czas obejmuje drogę do granicy i z powrotem. Łączna droga fali wynosi s = 2d.",
+   "Ze wzoru s = v · t otrzymujesz 2d = v · t. Po podzieleniu przez 2: d = v · t/2.",
+   "Podstaw dane: d = 1550 m/s · 0,5 · 10^{-4} s/2 = 0,03875 m.",
+   "Ponieważ 1 m = 100 cm, otrzymujesz d = 0,03875 · 100 cm = 3,875 cm."
+  ],
+  "wynik": "Badana granica znajduje się około 3,88 cm od głowicy; impuls przebył łącznie dwa razy większą odległość.",
+  "blad": "Wynik 7,75 cm jest drogą impulsu tam i z powrotem, a nie odległością samej granicy od głowicy."
+ },
+ "M1:zb:2.1": {
+  "wiemy": [
+   "Wykres pokazuje wartość prędkości samochodu w funkcji czasu. Odczytujesz między innymi około 1 m/s po 1 s, 4 m/s po 2 s i 9 m/s po 3 s.",
+   "Masz wybrać jeden z czterech opisów ruchu."
+  ],
+  "kroki": [
+   "Szybkość rośnie: od około 1 m/s do 4 m/s, a następnie do 9 m/s. Samochód przyspiesza.",
+   "W kolejnych sekundach szybkość wzrasta o różne wartości: od 1 s do 2 s o 3 m/s, a od 2 s do 3 s o 5 m/s. Przyspieszanie nie jest jednostajne.",
+   "A jest błędne, bo w ruchu jednostajnym szybkość byłaby stała.",
+   "B jest błędne, bo w ruchu opóźnionym szybkość by malała, a tutaj rośnie.",
+   "C jest błędne, bo przy jednostajnym przyspieszeniu szybkość przyrastałaby o tę samą wartość w równych odstępach czasu.",
+   "D jest poprawne: szybkość rośnie nierównomiernie, więc ruch jest niejednostajnie przyspieszony."
+  ],
+  "wynik": "Poprawna jest odpowiedź D: samochód porusza się ruchem niejednostajnie przyspieszonym.",
+  "blad": "Nie uznawaj każdego wzrostu szybkości za ruch jednostajnie przyspieszony; sprawdź, czy przyrosty w równych czasach są jednakowe."
+ },
+ "M1:zb:2.2": {
+  "wiemy": [
+   "Druga sekunda ruchu trwa od t = 1 s do t = 2 s.",
+   "Z wykresu odczytujesz na jej początku około 1 m/s, a na końcu około 4 m/s.",
+   "Masz oszacować drogę z nadmiarem, czyli podać wartość większą od pola pod krzywą."
+  ],
+  "kroki": [
+   "Droga na wykresie szybkości od czasu odpowiada polu pod wykresem. Interesuje cię tylko obszar między 1 s i 2 s.",
+   "Na tym fragmencie wykres jest wygięty poniżej odcinka łączącego jego końce. Zastąpienie krzywej tym odcinkiem daje trapez o polu większym od szukanej drogi.",
+   "Równoległe boki trapezu odpowiadają szybkościom 1 m/s i 4 m/s, a odległość między nimi to 2 s − 1 s = 1 s.",
+   "Oblicz pole: s < (1 m/s + 4 m/s) · 1 s/2 = 2,5 m."
+  ],
+  "wynik": "Oszacowanie drogi z nadmiarem wynosi 2,5 m; rzeczywista droga jest nieco mniejsza od pola tego trapezu.",
+  "blad": "Nie licz drogi od 0 s do 2 s: polecenie dotyczy tylko przedziału od 1 s do 2 s."
+ },
+ "M1:zb:7.1": {
+  "wiemy": [
+   "Słupki stoją co 200 m, a pasażer mija je co 5 s.",
+   "Pociąg jadący w przeciwną stronę ma długość 220 m i mija okno pasażera przez 4 s.",
+   "Szukasz szybkości obu pociągów w km/h."
+  ],
+  "kroki": [
+   "W czasie 5 s pociąg pasażera pokonuje odległość między słupkami. Jego szybkość wynosi v_0 = 200 m/5 s = 40 m/s.",
+   "Względem pasażera drugi pociąg przesuwa się od swojego początku do końca o całą swoją długość 220 m. Jego szybkość względem pasażera to v_w = 220 m/4 s = 55 m/s.",
+   "Pociągi jadą w przeciwne strony, więc wartość ich prędkości względnej jest sumą szybkości względem ziemi: v_w = v_0 + v_1.",
+   "Odejmij v_0 od obu stron: v_1 = 55 m/s − 40 m/s = 15 m/s.",
+   "Ponieważ 1 m/s = 3,6 km/h, pierwszy pociąg jedzie z szybkością 40 · 3,6 km/h = 144 km/h, a drugi z szybkością 15 · 3,6 km/h = 54 km/h."
+  ],
+  "wynik": "Pociąg pasażera jedzie 144 km/h, a mijany pociąg 54 km/h; ich szybkość zbliżania się wynosi 198 km/h.",
+  "blad": "Nie traktuj 55 m/s jako szybkości drugiego pociągu względem ziemi: jest to szybkość względem poruszającego się pasażera."
+ },
+ "M1:zb:9.2": {
+  "wiemy": [
+   "Kulkę wyrzucono poziomo z szybkością v_0 = 5,66 m/s. W chwili uderzenia jej prędkość tworzy z pionem kąt α = 60°.",
+   "Pomijasz opory i przyjmujesz g = 10 m/s^2. Masz wykazać, że czas lotu wynosi około 1/3 s."
+  ],
+  "kroki": [
+   "Bez oporów pozioma składowa prędkości jest stała, więc w chwili uderzenia v_x = 5,66 m/s.",
+   "Początkowa składowa pionowa jest zerowa. Po czasie t wartość pionowej składowej wynosi v_y = g · t.",
+   "W trójkącie składowych kąt α mierzysz od pionu. Bokiem naprzeciw tego kąta jest v_x, a bokiem przyległym v_y, więc tg α = v_x/v_y.",
+   "Podstaw v_y = gt: tg α = v_0/(gt). Pomnóż przez gt, aby dostać gt · tg α = v_0.",
+   "Podziel przez g · tg α: t = v_0/(g · tg α).",
+   "Podstaw liczby: t = 5,66 m/s/(10 m/s^2 · tg 60°) ≈ 5,66/(10 · 1,732) s ≈ 0,327 s."
+  ],
+  "wynik": "Czas lotu wynosi około 0,33 s, czyli w przybliżeniu 1/3 s, co należało wykazać.",
+  "blad": "Nie zamieniaj miejscami składowych w tangensie: kąt jest podany względem pionu, więc tg α = v_x/v_y."
+ },
+ "M1:zb:9.3": {
+  "wiemy": [
+   "Szybkość początkowa kulki wyrzuconej poziomo wynosi v_0 = 5,66 m/s.",
+   "W chwili uderzenia wektor prędkości tworzy z pionem kąt α = 60°. Szukasz wartości całej prędkości v_w."
+  ],
+  "kroki": [
+   "Bez oporów pozioma składowa prędkości się nie zmienia, więc w chwili uderzenia v_x = v_0 = 5,66 m/s.",
+   "Narysuj w myślach trójkąt prostokątny ze składowych prędkości. Cała prędkość v_w jest przeciwprostokątną, a v_x leży naprzeciw kąta 60° mierzonego od pionu.",
+   "Z definicji sinusa: sin 60° = v_x/v_w.",
+   "Pomnóż przez v_w, a następnie podziel przez sin 60°: v_w = v_x/sin 60°.",
+   "Podstaw liczby: v_w = 5,66 m/s/0,866 ≈ 6,54 m/s."
+  ],
+  "wynik": "Kulka uderza w piankę z szybkością około 6,54 m/s, większą od początkowej wskutek nabycia pionowej składowej prędkości.",
+  "blad": "Nie używaj cosinusa do stosunku v_x/v_w: kąt jest mierzony od pionu, więc składowa pozioma leży naprzeciw tego kąta."
+ },
+ "M1:zb:10.1": {
+  "wiemy": [
+   "Kapsułkę wyrzucono poziomo z wysokości h = 20 m. Ma ona pokonać w poziomie 15 m.",
+   "Pomijasz opory i przyjmujesz g = 10 m/s^2. Szukasz szybkości początkowej."
+  ],
+  "kroki": [
+   "Ponieważ wyrzut jest poziomy, początkowa prędkość w pionie wynosi zero. Wysokość spadania spełnia h = gt^2/2.",
+   "Pomnóż przez 2 i podziel przez g: t^2 = 2h/g.",
+   "Podstaw dane: t^2 = 2 · 20 m/(10 m/s^2) = 4 s^2. Dodatni czas lotu wynosi t = 2 s.",
+   "W poziomie szybkość jest stała, więc odległość s = v · t. Podziel przez czas: v = s/t.",
+   "Podstaw liczby: v = 15 m/2 s = 7,5 m/s."
+  ],
+  "wynik": "Kapsułkę trzeba wyrzucić poziomo z szybkością 7,5 m/s, aby w ciągu około 2 s pokonała 15 m.",
+  "blad": "Nie podstawiaj 15 m jako wysokości spadania: jest to odległość pozioma, a wysokość wynosi 20 m."
+ },
+ "M1:zb:11.2": {
+  "wiemy": [
+   "Maksymalny przyrost wysokości osoby wyrzuconej do góry szacujesz na h ≈ 8 m.",
+   "Pomijasz opory i przyjmujesz g ≈ 10 m/s^2. Szukasz całkowitego czasu lotu."
+  ],
+  "kroki": [
+   "Przyjmij, że osoba wpada do wody na wysokości zbliżonej do wysokości wyrzutu. Wtedy czas wznoszenia i czas spadania są w przybliżeniu równe.",
+   "W najwyższym punkcie pionowa prędkość jest na chwilę równa zeru. Dla spadania z wysokości h możesz więc użyć wzoru h = gt_s^2/2.",
+   "Przekształć wzór: t_s^2 = 2h/g, czyli t_s = √(2h/g).",
+   "Podstaw dane: t_s = √(2 · 8 m/(10 m/s^2)) = √(1,6 s^2) ≈ 1,26 s.",
+   "Dodaj jednakowe czasy wznoszenia i spadania: t_c ≈ 2 · 1,26 s ≈ 2,53 s."
+  ],
+  "wynik": "Całkowity czas lotu wynosi około 2,5 s. Jeśli zaokrąglisz czas jednej fazy do 1,3 s przed podwojeniem, otrzymasz 2,6 s; oba wyniki są dobrym oszacowaniem.",
+  "blad": "Czas około 1,3 s obejmuje tylko jedną fazę: wznoszenie albo spadanie, a nie cały lot."
+ },
+ "M1:zb:13.1": {
+  "wiemy": [
+   "Lampion wznosi się ze stałą szybkością 2 m/s. Piłeczkę wyrzucono z ziemi 4 s po rozpoczęciu lotu lampionu.",
+   "Pomijasz opory i przyjmujesz g = 10 m/s^2. Szukasz szybkości początkowej piłeczki zapewniającej jedno spotkanie."
+  ],
+  "kroki": [
+   "W chwili wyrzucenia piłeczki lampion jest już na wysokości h_0 = 2 m/s · 4 s = 8 m.",
+   "Odmierzaj czas t od wyrzucenia piłeczki. Wysokość lampionu wynosi wtedy h_L = 8 m + 2 m/s · t.",
+   "Wysokość piłeczki wynosi h_P = v_0 · t − g · t^2/2. Spotkanie następuje, gdy h_P = h_L.",
+   "Wygodnie policzyć wysokość piłeczki względem lampionu: h_P − h_L = −8 m + (v_0 − 2 m/s) · t − g · t^2/2.",
+   "Aby doszło dokładnie do jednego spotkania, piłeczka musi w najwyższym punkcie swojego ruchu względem lampionu osiągnąć jego wysokość, ale go nie minąć.",
+   "Początkowa szybkość piłeczki względem lampionu to u = v_0 − 2 m/s. W najwyższym punkcie tego ruchu względnego prędkość względna jest zerowa, więc t = u/g.",
+   "Podstaw t = u/g do wzoru na zmianę wysokości względnej: 8 m = u · (u/g) − g · (u/g)^2/2 = u^2/(2g).",
+   "Pomnóż przez 2g: u^2 = 2 · 10 m/s^2 · 8 m = 160 m^2/s^2. Dodatnie rozwiązanie to u = √160 m/s ≈ 12,649 m/s.",
+   "Dodaj szybkość lampionu: v_0 = 12,649 m/s + 2 m/s ≈ 14,649 m/s."
+  ],
+  "wynik": "Piłeczkę trzeba wyrzucić z szybkością około 14,65 m/s (przy g = 10 m/s^2).",
+  "blad": "Nie pomijaj 4 s wcześniejszego lotu lampionu: w chwili wyrzucenia piłeczki jest on już 8 m nad ziemią."
+ },
+ "M1:zb:19.1": {
+  "wiemy": [
+   "Pociąg rusza z postoju ze stałym przyspieszeniem i składa się z pięciu wagonów o jednakowej długości.",
+   "Pierwszy wagon mija Marka przez 10 s. Szukasz czasu, przez który mija go piąty wagon."
+  ],
+  "kroki": [
+   "Oznacz długość jednego wagonu przez L. Ponieważ pociąg rusza z postoju, po czasie t pokonuje drogę s = at^2/2.",
+   "Po 10 s minął pierwszy wagon, więc L = a · (10 s)^2/2.",
+   "Gdy miną cztery wagony, pociąg pokona drogę 4L. Niech nastąpi to po czasie t_4: 4L = a · t_4^2/2.",
+   "Podziel równanie dla czterech wagonów przez równanie dla jednego: 4 = t_4^2/(10 s)^2. Stąd t_4 = 20 s.",
+   "Gdy minie pięć wagonów, 5L = a · t_5^2/2. Po podzieleniu przez równanie dla pierwszego wagonu dostajesz 5 = t_5^2/(10 s)^2.",
+   "Stąd t_5 = 10 s · √5 ≈ 22,36 s.",
+   "Piąty wagon zaczyna mijać Marka po 20 s, a kończy po około 22,36 s. Czas jego mijania to 22,36 s − 20 s = 2,36 s."
+  ],
+  "wynik": "Ostatni wagon mija Marka przez około 2,4 s; trwa to krócej niż dla pierwszego wagonu, bo pociąg już się rozpędził.",
+  "blad": "Wynik 22,36 s obejmuje czas od ruszenia do minięcia wszystkich pięciu wagonów, a nie czas mijania samego ostatniego wagonu."
+ },
+ "M1:zb:20.3": {
+  "wiemy": [
+   "Zorba opuszcza poziomy próg z szybkością v = 19,3 m/s.",
+   "Z rysunku odczytujesz wysokość progu h_1 = 5 m. Pomijasz opory i przyjmujesz g = 10 m/s^2.",
+   "Szukasz poziomej odległości lądowania od podstawy progu."
+  ],
+  "kroki": [
+   "Na początku lotu pionowa składowa prędkości jest zerowa. Czas spadania wyznaczysz z równania h_1 = gt^2/2.",
+   "Pomnóż przez 2 i podziel przez g: t^2 = 2h_1/g.",
+   "Podstaw dane: t^2 = 2 · 5 m/(10 m/s^2) = 1 s^2. Dodatni czas lotu wynosi t = 1 s.",
+   "W poziomie szybkość się nie zmienia, więc zasięg wynosi z = v · t = 19,3 m/s · 1 s = 19,3 m."
+  ],
+  "wynik": "Zorba wyląduje około 19,3 m od podstawy progu; w modelu lot trwa 1 s.",
+  "blad": "Nie mnożysz szybkości przez wysokość: do wyznaczenia odległości poziomej potrzebujesz czasu lotu."
+ },
+ "M1:zb:20.4": {
+  "wiemy": [
+   "Zorba opuszcza próg poziomo. W modelu pomijasz opory ruchu podczas lotu.",
+   "Masz porównać poziomą składową prędkości na progu i przy lądowaniu oraz wybrać uzasadnienie."
+  ],
+  "kroki": [
+   "Podczas lotu działa siła grawitacji skierowana pionowo w dół. Nie ma poziomej siły, więc poziome przyspieszenie wynosi 0 m/s^2.",
+   "Zerowe poziome przyspieszenie oznacza, że pozioma składowa prędkości w całym locie jest stała. Tuż przed zetknięciem z podłożem jest taka sama jak na progu.",
+   "W zadaniu chodzi o ruch po wyskoku z progu aż do zetknięcia z podłożem. Poprawna jest więc para 2 i A. Odpowiedzi 1 i 3 są błędne, bo pozioma składowa ani nie maleje, ani nie rośnie.",
+   "Uzasadnienie B nie wystarcza: samo stwierdzenie, że działa grawitacja, nie mówi jeszcze, dlaczego pozioma składowa pozostaje stała. Trzeba wskazać pionowy kierunek tej siły."
+  ],
+  "wynik": "Poprawna odpowiedź to 2A: pozioma składowa prędkości jest taka sama jak na progu, ponieważ w kierunku poziomym nie działa siła.",
+  "blad": "Wybranie uzasadnienia B. Grawitacja działa, ale pionowo, więc sama nie tłumaczy, co dzieje się ze składową poziomą."
+ },
+ "M1:zb:29.1": {
+  "wiemy": [
+   "Urządzenie zostawia kroplę co 2 s. Rysunek pokazuje dwa ślady na siatce, której duża kratka odpowiada 1 cm.",
+   "W górnym śladzie odstępy między kolejnymi kroplami są jednakowe, a w dolnym się zmieniają. Masz ocenić trzy zdania."
+  ],
+  "kroki": [
+   "Oba ślady układają się wzdłuż prostych. Pierwsze zdanie, według którego jeden ruch był krzywoliniowy, jest fałszywe.",
+   "Krople powstają w równych odstępach czasu. Jednakowe odległości między nimi wskazują ruch jednostajny, a zmieniające się odległości wskazują zmianę szybkości.",
+   "W górnym śladzie od pierwszej do ostatniej kropli jest około 7 cm, a w dolnym około 2,5 cm. Dla pokazanych odcinków droga w ruchu jednostajnym jest większa, więc drugie zdanie jest prawdziwe.",
+   "Jeśli pojazd na dolnym śladzie jechał od kropli gęściej położonych do rzadszych, przyspieszał. Jeśli jechał w drugą stronę, opóźniał się.",
+   "Rysunek nie podaje kolejności pozostawienia kropli, więc oba warianty są możliwe. Trzecie zdanie jest prawdziwe."
+  ],
+  "wynik": "Odpowiedzi to F, P, P: oba pokazane tory są proste, a ślad ruchu jednostajnego jest dłuższy.",
+  "blad": "Nie wyznaczaj zwrotu ruchu wyłącznie z położenia kropli: na rysunku nie podano kolejności ich powstawania."
+ },
+ "M1:zb:29.3": {
+  "wiemy": [
+   "Wykres przedstawia 2s w milimetrach w zależności od t^2 w sekundach kwadratowych.",
+   "Z prostej możesz odczytać punkt t^2 = 80 s^2 i 2s = 40 mm.",
+   "Szukasz przyspieszenia w m/s^2 z dokładnością do trzech cyfr znaczących."
+  ],
+  "kroki": [
+   "Dla ruchu jednostajnie przyspieszonego od spoczynku droga wynosi s = at^2/2.",
+   "Pomnóż obie strony przez 2: 2s = at^2. Następnie podziel przez t^2: a = 2s/t^2.",
+   "Zamień odczytaną długość na metry: 40 mm = 0,040 m.",
+   "Podstaw odczytane współrzędne: a = 0,040 m/80 s^2 = 0,0005 m/s^2.",
+   "Zapisz wynik z trzema cyframi znaczącymi: a = 5,00 · 10^{-4} m/s^2."
+  ],
+  "wynik": "Przyspieszenie wynosi 5,00 · 10^{-4} m/s^2; jest niewielkie, zgodnie z milimetrowymi drogami na wykresie.",
+  "blad": "Nie odczytuj 40 mm jako samej drogi s: oś pionowa przedstawia już podwojoną drogę 2s."
+ },
+ "M1:zb:29.4": {
+  "wiemy": [
+   "Z wykresu odczytujesz, że szybkość rośnie liniowo od 0 cm/s w chwili 0 s do 1,75 cm/s w chwili 4 s.",
+   "Od 4 s do 10 s szybkość jest stała i wynosi 1,75 cm/s. Szukasz średniej szybkości w całych 10 s."
+  ],
+  "kroki": [
+   "Średnia szybkość to cała droga podzielona przez cały czas: v_śr = s/t.",
+   "Drogę odczytasz jako pole pod wykresem szybkości. Od 0 s do 4 s jest to trójkąt o podstawie 4 s i wysokości 1,75 cm/s.",
+   "Pole trójkąta wynosi s_1 = 4 s · 1,75 cm/s/2 = 3,5 cm.",
+   "Od 4 s do 10 s pod wykresem znajduje się prostokąt o szerokości 10 s − 4 s = 6 s i wysokości 1,75 cm/s.",
+   "Pole prostokąta wynosi s_2 = 6 s · 1,75 cm/s = 10,5 cm.",
+   "Dodaj drogi: s = 3,5 cm + 10,5 cm = 14 cm.",
+   "Podziel przez cały czas: v_śr = 14 cm/10 s = 1,4 cm/s."
+  ],
+  "wynik": "Średnia szybkość wynosi 1,4 cm/s; jest mniejsza niż 1,75 cm/s, bo na początku pojazd dopiero się rozpędzał.",
+  "blad": "Nie przyjmuj 1,75 cm/s jako średniej za całe 10 s: przez pierwsze 4 s szybkość była mniejsza."
+ },
+ "M1:zb:30.4": {
+  "wiemy": [
+   "Wykres przedstawia przyspieszenie samochodu w kolejnych etapach ruchu po prostym torze. Etap III nie jest podpisany na rysunku: to opadający odcinek między II a IV, leżący jeszcze nad osią czasu.",
+   "W etapie I przyspieszenie jest dodatnie i rośnie, w II dodatnie i stałe, w III dodatnie i maleje, w IV ujemne i jego wartość bezwzględna rośnie, a w V ujemne i jego wartość bezwzględna maleje.",
+   "Przyjmij, że samochód cały czas jedzie w dodatnim zwrocie osi."
+  ],
+  "kroki": [
+   "Przy dodatniej prędkości dodatnie przyspieszenie zwiększa szybkość, a ujemne ją zmniejsza.",
+   "Stałe przyspieszenie oznacza ruch jednostajnie zmienny. Zmieniające się przyspieszenie oznacza ruch niejednostajnie zmienny.",
+   "Etap I: przyspieszenie jest dodatnie i rośnie. Szybkość rośnie, ale przyspieszenie nie jest stałe: ruch przyspieszony, niejednostajnie zmienny.",
+   "Etap II: przyspieszenie jest dodatnie i stałe. Szybkość rośnie przy stałym przyspieszeniu: ruch przyspieszony, jednostajnie zmienny.",
+   "Etap III: przyspieszenie pozostaje dodatnie, lecz maleje. Szybkość nadal rośnie, ale przyspieszenie się zmienia: ruch przyspieszony, niejednostajnie zmienny.",
+   "Etap IV: przyspieszenie jest ujemne, a jego wartość bezwzględna rośnie. Przy dodatniej prędkości szybkość maleje: ruch opóźniony, niejednostajnie zmienny.",
+   "Etap V: przyspieszenie jest ujemne, a jego wartość bezwzględna maleje. Przy dodatniej prędkości szybkość nadal maleje: ruch opóźniony, niejednostajnie zmienny."
+  ],
+  "wynik": "Etapy I i III są przyspieszone niejednostajnie, II jest przyspieszony jednostajnie, a IV i V są opóźnione niejednostajnie, pod warunkiem ruchu samochodu w dodatnim zwrocie osi.",
+  "blad": "Nie uznawaj etapu III za opóźniony tylko dlatego, że przyspieszenie maleje: dopóki jest ono dodatnie i prędkość też jest dodatnia, szybkość rośnie."
+ }
+}

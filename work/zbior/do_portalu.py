@@ -179,6 +179,7 @@ def main(konfig_path):
     POMIN.update(K.get("pomin_rysunki", []))
     WARIANTY_OBRAZKOWE.update(K.get("warianty_obrazkowe", {}))
     UWAGI.update(K.get("uwagi_fizlogos", {}))
+    WARTOSCI = K.get("wartosci_fizlogos", {})  # id -> poprawione liczby przy błędzie w kluczu CKE
     KRYTERIA = K.get("kryteria_fizlogos", {})  # id -> kryteria bez komentarzy roboczych
     rekordy = []  # (rekord GPT, rekord ekstrakcji, katalog ekstrakcji)
     for p in K["pakiety"]:
@@ -188,6 +189,8 @@ def main(konfig_path):
         for r in json.loads((ROOT / p["gpt"]).read_text("utf8")):
             if r["id"] in KRYTERIA:
                 r["kryteria"] = KRYTERIA[r["id"]]
+            for w, v in zip(r.get("wartosci") or [], WARTOSCI.get(r["id"], [])):
+                w["wartosc"] = v
             rekordy.append((r, ext[r["id"]], katalog))
     raport = {}
     for slug, D in K["dzialy"].items():

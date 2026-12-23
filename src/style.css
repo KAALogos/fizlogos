@@ -2232,6 +2232,9 @@ html[data-theme="antracyt"] .choice-fig-option input:checked + .choice-fig-card-
   color: var(--accent);
 }
 .solution p { margin-block: 8px; }
+.solution .wyj h5 { margin: 16px 0 6px; font-size: 1em; }
+.solution .wyj ul, .solution .wyj ol { padding-left: 1.4em; margin: 0; }
+.solution .wyj li { margin: 7px 0; line-height: 1.55; }
 .solution .uwaga-fiz { border-left: 3px solid var(--accent-heat); background: var(--accent-heat-soft); padding: 8px 12px; }
 .solution label {
   display: flex;
