@@ -1,4 +1,7 @@
-# Wyzwania i paradoksy (Paczka A): walidacja licencji, 14 wyzwań (Krok A + B), zapis postępu, filtry, antracyt, mobile 390px
+# Wyzwania, paradoksy i OER (Paczki A + B): walidacja licencji (full: 32 zadania, commercial: 26 zadań / 0 NC), filtry, localStorage, antracyt, mobile 390px
+import subprocess
+import sys
+import tempfile
 from os import environ
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -21,31 +24,38 @@ with sync_playwright() as pw:
     page.goto(target + "#mechanika")
     page.locator("#trainer-open").wait_for()
 
-    # 1. Walidacja metadanych licencyjnych wszystkich 14 wyzwań
+    # 1. Walidacja metadanych licencyjnych wszystkich 32 pozycji w buildzie full (26 commercial + 6 noncommercial)
     audit = page.evaluate("""() => {
         const items = window.FizChallenges.ITEMS;
-        const results = items.map(it => ({
+        return items.map(it => ({
             id: it.id,
             category: it.category,
             level: it.level,
             meta: it.meta,
             check: window.FizLicenses.validateMeta(it.meta),
-            allowed: window.FizLicenses.isAllowed(it.meta, 'commercial'),
+            allowedFull: window.FizLicenses.isAllowed(it.meta, 'full'),
+            allowedComm: window.FizLicenses.isAllowed(it.meta, 'commercial'),
             badge: window.FizLicenses.badgeText(it.meta),
             correctPred: it.prediction.correct,
             expectedCalc: it.calc.expected,
         }));
-        return results;
     }""")
-    assert len(audit) == 14, f"Oczekiwano 14 wyzwań, jest {len(audit)}"
+    assert len(audit) == 32, f"Oczekiwano 32 pozycji (14+12+6), jest {len(audit)}"
     originals = [x for x in audit if x["meta"]["license"] == "original"]
     pds = [x for x in audit if x["meta"]["license"] == "public-domain"]
-    assert len(originals) == 8, f"Oczekiwano 8 original, jest {len(originals)}"
-    assert len(pds) == 6, f"Oczekiwano 6 public-domain, jest {len(pds)}"
+    oer_comm = [x for x in audit if x["category"] == "oer-comm"]
+    oer_nc = [x for x in audit if x["category"] == "oer-nc"]
+    assert len(originals) == 8, len(originals)
+    assert len(pds) == 6, len(pds)
+    assert len(oer_comm) == 12, len(oer_comm)
+    assert len(oer_nc) == 6, len(oer_nc)
     for x in audit:
         assert x["check"]["ok"] is True, f"Błąd validateMeta dla {x['id']}: {x['check']['errors']}"
-        assert x["meta"]["tier"] == "commercial", f"Zły tier dla {x['id']}"
-        assert x["allowed"] is True, f"isAllowed(commercial) false dla {x['id']}"
+        assert x["allowedFull"] is True
+        if x["category"] == "oer-nc":
+            assert x["meta"]["tier"] == "noncommercial" and x["allowedComm"] is False
+        else:
+            assert x["meta"]["tier"] == "commercial" and x["allowedComm"] is True
         assert len(x["badge"]) > 5
     for x in pds:
         assert x["meta"]["authorDeathYear"] <= 1955, f"authorDeathYear > 1955 dla {x['id']}"
@@ -56,8 +66,8 @@ with sync_playwright() as pw:
     assert dlg.is_visible()
     dlg.locator('[role="tab"][data-tr-tab="challenges"]').click()
     dlg.locator(".ch-wrap").wait_for()
-    assert dlg.locator(".ch-pill").count() == 14
-    assert "0 / 14" in dlg.locator("[data-ch-progress]").inner_text()
+    assert dlg.locator(".ch-pill").count() == 32
+    assert "0 / 32" in dlg.locator("[data-ch-progress]").inner_text()
 
     # Zrzut 1: megakreatywne (jasny motyw)
     page.screenshot(path=str(shots / "ch-creative-light.png"))
@@ -68,9 +78,14 @@ with sync_playwright() as pw:
     dlg.locator('[data-ch-cat="paradox"]').click()
     assert dlg.locator(".ch-pill").count() == 6
     page.screenshot(path=str(shots / "ch-paradox-light.png"))
+    dlg.locator('[data-ch-cat="oer-comm"]').click()
+    assert dlg.locator(".ch-pill").count() == 12
+    dlg.locator('[data-ch-cat="oer-nc"]').click()
+    assert dlg.locator(".ch-pill").count() == 6
+    page.screenshot(path=str(shots / "oer-nc-badge.png"))
 
     dlg.locator('[data-ch-cat="all"]').click()
-    assert dlg.locator(".ch-pill").count() == 14
+    assert dlg.locator(".ch-pill").count() == 32
 
     pp_expected = len([x for x in audit if x["level"] == "pp"])
     pr_expected = len([x for x in audit if x["level"] == "pr"])
@@ -79,9 +94,9 @@ with sync_playwright() as pw:
     dlg.locator('[data-ch-lvl="pr"]').click()
     assert dlg.locator(".ch-pill").count() == pr_expected
     dlg.locator('[data-ch-lvl="all"]').click()
-    assert dlg.locator(".ch-pill").count() == 14
+    assert dlg.locator(".ch-pill").count() == 32
 
-    # 4. Przejście przez WSZYSTKIE 14 wyzwań po ich poprawnych odpowiedziach (z polskim przecinkiem)
+    # 4. Przejście przez WSZYSTKIE 32 zadania po ich poprawnych odpowiedziach (z polskim przecinkiem)
     for idx, item in enumerate(audit):
         dlg.locator(f'[data-ch-select="{item["id"]}"]').click()
         assert dlg.locator(".ch-card").get_attribute("data-ch-id") == item["id"]
@@ -97,13 +112,12 @@ with sync_playwright() as pw:
         assert dlg.locator(".ch-attribution").is_visible()
 
         if idx == 0:
-            # Zrzut 2: po sprawdzeniu pierwszego wyzwania (z pułapką myślową i rozwiązaniem)
             dlg.locator(".tr-body").evaluate("el => el.scrollTop = el.scrollHeight")
             page.wait_for_timeout(100)
             page.screenshot(path=str(shots / "ch-checked.png"))
             dlg.locator(".tr-body").evaluate("el => el.scrollTop = 0")
 
-    assert "14 / 14" in dlg.locator("[data-ch-progress]").inner_text()
+    assert "32 / 32" in dlg.locator("[data-ch-progress]").inner_text()
 
     # 5. Zapis trwały po przeładowaniu strony
     page.reload()
@@ -111,8 +125,8 @@ with sync_playwright() as pw:
     page.locator("#trainer-open").click()
     dlg.locator('[role="tab"][data-tr-tab="challenges"]').click()
     dlg.locator(".ch-wrap").wait_for()
-    assert "14 / 14" in dlg.locator("[data-ch-progress]").inner_text()
-    assert dlg.locator(".ch-pill.is-solved").count() == 14
+    assert "32 / 32" in dlg.locator("[data-ch-progress]").inner_text()
+    assert dlg.locator(".ch-pill.is-solved").count() == 32
 
     # 6. Motyw antracyt
     page.evaluate("document.documentElement.setAttribute('data-theme', 'antracyt')")
@@ -137,6 +151,30 @@ with sync_playwright() as pw:
     assert overflow["bodyOverflow"] <= 1, f"Poziome przewijanie .tr-body na mobile: {overflow}"
     page.screenshot(path=str(shots / "ch-mobile390.png"))
 
+    # 8. Weryfikacja fizycznego wycięcia warstwy NC w buildzie --tier commercial
+    with tempfile.TemporaryDirectory() as td:
+        comm_html = Path(td) / "commercial.html"
+        subprocess.run(
+            [sys.executable, str(root / "build.py"), "--tier", "commercial", "--output", str(comm_html)],
+            check=True,
+        )
+        comm_page = browser.new_page(viewport={"width": 1390, "height": 900}, offline=True)
+        comm_page.on("pageerror", lambda e: errors.append(str(e)))
+        comm_page.goto(comm_html.as_uri() + "#mechanika")
+        comm_page.locator("#trainer-open").wait_for()
+        comm_info = comm_page.evaluate("""() => ({
+            tier: window.FizLicenses.buildTier(),
+            total: window.FizChallenges.ITEMS.length,
+            ncCount: window.FizChallenges.ITEMS.filter(x => x.meta.tier === 'noncommercial').length,
+            hasNcGlobal: typeof window.FizOerNonCommercial !== 'undefined',
+        })""")
+        assert comm_info == {"tier": "commercial", "total": 26, "ncCount": 0, "hasNcGlobal": False}, comm_info
+        comm_page.locator("#trainer-open").click()
+        comm_page.locator('[role="tab"][data-tr-tab="challenges"]').click()
+        assert comm_page.locator('[data-ch-cat="oer-nc"]').count() == 0
+        assert comm_page.locator(".ch-pill").count() == 26
+        comm_page.close()
+
     assert not errors, f"Błędy JS: {errors}"
-    print("VERIFY_CHALLENGES OK: 14/14 wyzwań, licencje commercial, filtry, localStorage, antracyt, mobile 390px, 0 błędów JS")
+    print("VERIFY_CHALLENGES OK: 32/32 w full (26 commercial + 6 NC) oraz 26/26 i 0 NC w --tier commercial, filtry, localStorage, antracyt, mobile 390px, 0 błędów JS")
     browser.close()

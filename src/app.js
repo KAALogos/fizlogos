@@ -53,10 +53,16 @@ const ORDER = SECTIONS.flatMap(s=>{
 });
 const topicsIn = name => ORDER.filter(t=>sectionOf(t)===name);
 const availableSections = SECTIONS.filter(section=>topicsIn(section.name).length);
-const sectionButtons = current => availableSections.map(section=>
+const visibleTopicsIn = name => topicsIn(name).filter(t=>isTopicVisibleInLevel(t));
+const visibleSections = () => SECTIONS.filter(section=>visibleTopicsIn(section.name).length);
+const sectionButtons = current => visibleSections().map(section=>
   `<button type="button" data-section-go="${section.name}" aria-pressed="${section.name===current}">${section.dzial}.&nbsp;${section.name}</button>`
 ).join("");
-const numOf = t => topicsIn(sectionOf(t)).indexOf(t)+1;
+const numOf = t => {
+  const vis=visibleTopicsIn(sectionOf(t));
+  const idx=vis.indexOf(t);
+  return idx>=0?idx+1:topicsIn(sectionOf(t)).indexOf(t)+1;
+};
 const allKeys = bundles.flatMap((b,i)=>sidesOf(b).flatMap(side=>b[side].tasks.map((_,j)=>`${i}-${side}-${j}`)));
 function migrate(data){
   if(data.order===2)return data;
@@ -431,7 +437,15 @@ function drawHero(name="Termodynamika"){
   c.font="italic 24px Georgia";c.fillStyle=cAxis;c.fillText("T",42,30);c.fillText("t",611,224);
 }
 
+function syncLevelUi(){
+  const lvl=activeLevel();
+  document.body.dataset.level=lvl;
+  document.querySelectorAll("#level-switch [data-level-pick]").forEach(btn=>{
+    btn.setAttribute("aria-pressed",String(btn.dataset.levelPick===lvl));
+  });
+}
 function renderChrome(){
+  syncLevelUi();
   if(state.view==="home"){
     document.body.dataset.view="home";
     document.body.dataset.mode=state.exam?"exam":"study";
@@ -458,8 +472,9 @@ function renderChrome(){
   hero.classList.toggle("hero-inner-without-diagram",!sec.diagram);
   hero.querySelector(".hero-art").hidden=!sec.diagram;
   drawHero(sec.name);
-  $("section-eyebrow").textContent=`Matura z fizyki · Dział ${sec.dzial}`;
-  $("sections").innerHTML=availableSections.length>1?`<button type="button" class="section-switch" data-open-sections aria-controls="toc">Wszystkie działy (${availableSections.length}) ▾</button>`:"";
+  $("section-eyebrow").textContent=`${activeLevel()==="pp"?"Fizyka podstawowa":"Matura z fizyki"} · Dział ${sec.dzial}`;
+  const visSecs=visibleSections();
+  $("sections").innerHTML=visSecs.length>1?`<button type="button" class="section-switch" data-open-sections aria-controls="toc">Wszystkie działy (${visSecs.length}) ▾</button>`:"";
   if(location.hash!==`#${sec.slug}`)try{history.replaceState(null,"",`#${sec.slug}`);}catch{/* plik lokalny */}
   $("topic-tag").textContent=b.tag;
   $("topic-title").textContent=b.title;
@@ -506,9 +521,10 @@ function renderToc(){
     ?sectionsOf(t).map((title,i)=>`<li><button type="button" data-toc-go="${t}:theory" data-section="${i}">${title}</button></li>`).join("")
     :bundles[t][step].tasks.map((task,j)=>`<li><button type="button" data-toc-go="${t}:${step}" data-subtask="${j}" aria-current="${t===state.topic&&step===part&&!state.compare&&j===(Number.isInteger(state.tabs[`${t}-${step}`])?state.tabs[`${t}-${step}`]:0)?"true":"false"}"><span class="toc-id">${task.id}</span> ${rich(task.title)}${state.attempted[`${t}-${step}-${j}`]?" "+markOf(taskStatus(`${t}-${step}-${j}`),"toc-done"):""}</button></li>`).join("");
   const current=sectionOf(state.topic);
+  const visSecs=visibleSections();
   toc.innerHTML=`<div class="toc-head"><strong>Spis treści</strong><button type="button" class="toc-close" data-toc-close aria-label="Zamknij spis treści">×</button></div>
-  ${availableSections.length>1?`<div class="toc-sections" role="group" aria-label="Działy">${sectionButtons(current)}</div>`:""}
-  <ol class="toc-topics">${topicsIn(current).map(t=>{
+  ${visSecs.length>1?`<div class="toc-sections" role="group" aria-label="Działy">${sectionButtons(current)}</div>`:""}
+  <ol class="toc-topics">${visibleTopicsIn(current).map(t=>{
     const b=bundles[t], steps=stepsOf(t), done=steps.filter(step=>stepDone(t,step)).length;
     return `<li><details data-topic-toc="${t}" ${t===state.topic||tocOpen.has(String(t))?"open":""}><summary data-topic-sum="${t}" aria-current="${t===state.topic}"${t===state.topic?' class="toc-current"':""}><span class="toc-no">${numOf(t)}</span><span class="toc-title">${rich(b.title)}</span><small>${done===steps.length?"ukończony":`${done}/${steps.length} kroków`}</small></summary>
     <ol class="toc-steps">${steps.map(step=>`<li><button type="button" class="toc-step" data-toc-go="${t}:${step}" aria-current="${t===state.topic&&step===part?"location":"false"}">${stepName(t,step)}${stepDone(t,step)?" "+markOf(stepBad(t,step)?"bad":"ok","toc-done"):""}</button>
@@ -561,7 +577,8 @@ $("toc").addEventListener("click",event=>{
 });
 function goSection(name){
   if(name===sectionOf(state.topic))return;
-  const saved=state.lastTopic[name], t=validTopic(saved)&&sectionOf(saved)===name?saved:topicsIn(name)[0];
+  const saved=state.lastTopic[name], vis=visibleTopicsIn(name);
+  const t=validTopic(saved)&&sectionOf(saved)===name&&isTopicVisibleInLevel(saved)?saved:(vis[0]??topicsIn(name)[0]);
   goTo(t,partOf(t),{scroll:false});
 }
 $("sections").addEventListener("click",event=>{if(event.target.closest("[data-open-sections]")){setToc(true);$("toc").scrollTop=0;}});
@@ -912,17 +929,23 @@ function countAllReview(){
 function renderHome(){
   const box=$("home-view");
   if(!box)return;
-  const totalTasks=allKeys.length;
-  const doneTasks=allKeys.filter(k=>state.answers[k]?.checked).length;
+  const lvl=activeLevel(), isPP=lvl==="pp";
+  const visSecs=visibleSections();
+  const visTopics=ORDER.filter(t=>isTopicVisibleInLevel(t));
+  const visTopicSet=new Set(visTopics.map(String));
+  const scopeKeys=isPP?allKeys.filter(k=>visTopicSet.has(k.split("-")[0])):allKeys;
+  const totalTasks=scopeKeys.length;
+  const doneTasks=scopeKeys.filter(k=>state.answers[k]?.checked).length;
   const totalPct=totalTasks?Math.round((doneTasks/totalTasks)*100):0;
   const reviewCnt=countAllReview();
-  const simTopics=ORDER.filter(t=>typeof SIMS!=="undefined"&&SIMS[bundles[t].code]);
-  const contTopic=hasSavedProgress||doneTasks>0?state.topic:(topicsIn("Metody i pomiary")[0]??state.topic);
+  const simTopics=visTopics.filter(t=>typeof SIMS!=="undefined"&&SIMS[bundles[t].code]);
+  const defaultCont=visTopics[0]??state.topic;
+  const contTopic=(hasSavedProgress||doneTasks>0)&&isTopicVisibleInLevel(state.topic)?state.topic:defaultCont;
   const contSec=sectionInfo(sectionOf(contTopic));
-  const contLabel=doneTasks>0||hasSavedProgress?`Kontynuuj: ${contSec.dzial}. ${contSec.name} · ${bundles[contTopic].title}`:`Zacznij od I. ${contSec.name}`;
+  const contLabel=doneTasks>0||hasSavedProgress?`Kontynuuj: ${contSec.dzial}. ${contSec.name} · ${bundles[contTopic].title}`:`Zacznij od ${contSec.dzial}. ${contSec.name}`;
 
-  const sectionCards=availableSections.map(sec=>{
-    const topics=topicsIn(sec.name);
+  const sectionCards=visSecs.map(sec=>{
+    const topics=visibleTopicsIn(sec.name);
     const keys=allKeys.filter(k=>topics.includes(Number(k.split("-")[0])));
     const done=keys.filter(k=>state.answers[k]?.checked).length;
     const bad=keys.filter(k=>taskStatus(k)==="bad").length;
@@ -974,7 +997,7 @@ function renderHome(){
     <div class="wrap home-wrap">
       <section class="home-hero">
         <div class="home-hero-copy">
-          <p class="eyebrow"><span></span> Matura z fizyki · Poziom rozszerzony · Formuła 2023</p>
+          <p class="eyebrow"><span></span> ${isPP?"Fizyka · Poziom podstawowy (zakres LO i technikum)":"Matura z fizyki · Poziom rozszerzony · Formuła 2023"}</p>
           <h1>fizLOGOS</h1>
           <p class="home-lead">Ilustrowana teoria z ${totalFigs} planszami Quanta / Feynman, ${simTopics.length} interaktywnymi symulacjami, arkuszami CKE i pełną kartą wzorów — także offline.</p>
           <div class="home-hero-actions">
@@ -988,7 +1011,7 @@ function renderHome(){
           <strong class="home-prog-num">${doneTasks} / ${totalTasks}</strong>
           <small class="home-prog-sub">oddanych podzadań (${totalPct}%)${reviewCnt?` · ${reviewCnt} do poprawy`:""}</small>
           <div class="home-prog-track" aria-hidden="true"><span style="width:${totalPct}%"></span></div>
-          <p class="home-prog-note">${bundles.length} tematów · ${totalFigs} plansz SVG · ${simTopics.length} symulacji.</p>
+          <p class="home-prog-note">${visTopics.length} tematów · ${totalFigs} plansz SVG · ${simTopics.length} symulacji.</p>
         </div>
       </section>
 
@@ -1028,7 +1051,7 @@ function renderHome(){
 
       <section class="home-block" id="home-sections" aria-labelledby="home-sections-title">
         <div class="home-block-head">
-          <h2 id="home-sections-title" class="home-block-title">12 działów kursu</h2>
+          <h2 id="home-sections-title" class="home-block-title">${visSecs.length} ${isPP?"działów (poziom podstawowy)":"działów kursu"}</h2>
           <span class="home-block-sub">Tematy wewnątrz działów uporządkowane według układu podręcznika</span>
         </div>
         <div class="home-sections-grid">${sectionCards}</div>
@@ -1205,6 +1228,18 @@ $("panels").addEventListener("click",event=>{
 $("zoom").addEventListener("click",event=>{if(event.target===$("zoom"))$("zoom").close();});
 $("brand-home")?.addEventListener("click",event=>{event.preventDefault();openHome();});
 $("home-open")?.addEventListener("click",()=>openHome());
+$("level-switch")?.addEventListener("click",event=>{
+  const btn=event.target.closest("[data-level-pick]");
+  if(!btn)return;
+  const next=typeof FizLevels!=="undefined"?FizLevels.normalizeLevel(btn.dataset.levelPick):"pr";
+  if(state.level===next)return;
+  state.level=next;
+  if(state.view==="course"&&!isTopicVisibleInLevel(state.topic)){
+    const fallback=ORDER.find(t=>isTopicVisibleInLevel(t));
+    if(fallback!==undefined)state.topic=fallback;
+  }
+  update();
+});
 $("home-view")?.addEventListener("click",event=>{
   const cont=event.target.closest("[data-home-continue]");
   if(cont){const t=Number(cont.dataset.homeContinue);openCourse(t,partOf(t),{scroll:false});return;}

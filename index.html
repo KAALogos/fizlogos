@@ -305,6 +305,41 @@ sup { top: -0.45em; }
   border-left: 1px solid var(--border-strong);
 }
 
+.level-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--plate);
+  gap: 2px;
+}
+.level-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: calc(var(--radius) - 1px);
+  white-space: nowrap;
+}
+.level-switch button:hover {
+  color: var(--ink);
+}
+.level-switch button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+body[data-level="pp"] .level-switch {
+  border-color: var(--accent-cke);
+}
+body[data-level="pp"] .level-switch button[data-level-pick="pp"] {
+  background: var(--accent-cke);
+  color: #fff;
+}
+
 .progress-wrap {
   display: inline-flex;
   align-items: center;
@@ -5154,6 +5189,20 @@ html[data-theme="antracyt"] .pg-tpl-pill[aria-pressed="true"] .pg-pill-lvl {
   }
 }
 
+.ch-badge.is-oer-comm {
+  border-color: var(--accent-own);
+  color: var(--accent-own);
+  background: var(--accent-own-soft);
+}
+.ch-badge.is-oer-nc {
+  border-color: var(--accent-work);
+  color: var(--accent-work);
+  background: var(--accent-work-soft);
+}
+.ch-filter-btn.is-nc-filter {
+  border-color: var(--accent-work);
+}
+
 /* =====================================================================
    fizLOGOS — Interaktywny przewodnik Spotlight Tour (src/modules/tour.css)
    ===================================================================== */
@@ -5358,7 +5407,10 @@ html[data-theme="antracyt"] .pg-tpl-pill[aria-pressed="true"] .pg-pill-lvl {
         <button type="button" data-theme-pick="laboratorium" aria-pressed="false">Laboratorium</button>
         <button type="button" data-theme-pick="antracyt" aria-pressed="false">Antracyt</button>
       </div>
-      <span class="exam-tag">Fizyka rozszerzona</span>
+      <div class="level-switch" id="level-switch" role="group" aria-label="Poziom kursu">
+        <button type="button" data-level-pick="pr" aria-pressed="true">Rozszerzona</button>
+        <button type="button" data-level-pick="pp" aria-pressed="false">Podstawowa</button>
+      </div>
       <span class="mode-pill" id="mode-pill" aria-live="polite">Tryb nauki</span>
       <span class="progress-wrap">
         <span class="progress-label" id="progress"></span>
@@ -27039,10 +27091,16 @@ const ORDER = SECTIONS.flatMap(s=>{
 });
 const topicsIn = name => ORDER.filter(t=>sectionOf(t)===name);
 const availableSections = SECTIONS.filter(section=>topicsIn(section.name).length);
-const sectionButtons = current => availableSections.map(section=>
+const visibleTopicsIn = name => topicsIn(name).filter(t=>isTopicVisibleInLevel(t));
+const visibleSections = () => SECTIONS.filter(section=>visibleTopicsIn(section.name).length);
+const sectionButtons = current => visibleSections().map(section=>
   `<button type="button" data-section-go="${section.name}" aria-pressed="${section.name===current}">${section.dzial}.&nbsp;${section.name}</button>`
 ).join("");
-const numOf = t => topicsIn(sectionOf(t)).indexOf(t)+1;
+const numOf = t => {
+  const vis=visibleTopicsIn(sectionOf(t));
+  const idx=vis.indexOf(t);
+  return idx>=0?idx+1:topicsIn(sectionOf(t)).indexOf(t)+1;
+};
 const allKeys = bundles.flatMap((b,i)=>sidesOf(b).flatMap(side=>b[side].tasks.map((_,j)=>`${i}-${side}-${j}`)));
 function migrate(data){
   if(data.order===2)return data;
@@ -27417,7 +27475,15 @@ function drawHero(name="Termodynamika"){
   c.font="italic 24px Georgia";c.fillStyle=cAxis;c.fillText("T",42,30);c.fillText("t",611,224);
 }
 
+function syncLevelUi(){
+  const lvl=activeLevel();
+  document.body.dataset.level=lvl;
+  document.querySelectorAll("#level-switch [data-level-pick]").forEach(btn=>{
+    btn.setAttribute("aria-pressed",String(btn.dataset.levelPick===lvl));
+  });
+}
 function renderChrome(){
+  syncLevelUi();
   if(state.view==="home"){
     document.body.dataset.view="home";
     document.body.dataset.mode=state.exam?"exam":"study";
@@ -27444,8 +27510,9 @@ function renderChrome(){
   hero.classList.toggle("hero-inner-without-diagram",!sec.diagram);
   hero.querySelector(".hero-art").hidden=!sec.diagram;
   drawHero(sec.name);
-  $("section-eyebrow").textContent=`Matura z fizyki · Dział ${sec.dzial}`;
-  $("sections").innerHTML=availableSections.length>1?`<button type="button" class="section-switch" data-open-sections aria-controls="toc">Wszystkie działy (${availableSections.length}) ▾</button>`:"";
+  $("section-eyebrow").textContent=`${activeLevel()==="pp"?"Fizyka podstawowa":"Matura z fizyki"} · Dział ${sec.dzial}`;
+  const visSecs=visibleSections();
+  $("sections").innerHTML=visSecs.length>1?`<button type="button" class="section-switch" data-open-sections aria-controls="toc">Wszystkie działy (${visSecs.length}) ▾</button>`:"";
   if(location.hash!==`#${sec.slug}`)try{history.replaceState(null,"",`#${sec.slug}`);}catch{/* plik lokalny */}
   $("topic-tag").textContent=b.tag;
   $("topic-title").textContent=b.title;
@@ -27492,9 +27559,10 @@ function renderToc(){
     ?sectionsOf(t).map((title,i)=>`<li><button type="button" data-toc-go="${t}:theory" data-section="${i}">${title}</button></li>`).join("")
     :bundles[t][step].tasks.map((task,j)=>`<li><button type="button" data-toc-go="${t}:${step}" data-subtask="${j}" aria-current="${t===state.topic&&step===part&&!state.compare&&j===(Number.isInteger(state.tabs[`${t}-${step}`])?state.tabs[`${t}-${step}`]:0)?"true":"false"}"><span class="toc-id">${task.id}</span> ${rich(task.title)}${state.attempted[`${t}-${step}-${j}`]?" "+markOf(taskStatus(`${t}-${step}-${j}`),"toc-done"):""}</button></li>`).join("");
   const current=sectionOf(state.topic);
+  const visSecs=visibleSections();
   toc.innerHTML=`<div class="toc-head"><strong>Spis treści</strong><button type="button" class="toc-close" data-toc-close aria-label="Zamknij spis treści">×</button></div>
-  ${availableSections.length>1?`<div class="toc-sections" role="group" aria-label="Działy">${sectionButtons(current)}</div>`:""}
-  <ol class="toc-topics">${topicsIn(current).map(t=>{
+  ${visSecs.length>1?`<div class="toc-sections" role="group" aria-label="Działy">${sectionButtons(current)}</div>`:""}
+  <ol class="toc-topics">${visibleTopicsIn(current).map(t=>{
     const b=bundles[t], steps=stepsOf(t), done=steps.filter(step=>stepDone(t,step)).length;
     return `<li><details data-topic-toc="${t}" ${t===state.topic||tocOpen.has(String(t))?"open":""}><summary data-topic-sum="${t}" aria-current="${t===state.topic}"${t===state.topic?' class="toc-current"':""}><span class="toc-no">${numOf(t)}</span><span class="toc-title">${rich(b.title)}</span><small>${done===steps.length?"ukończony":`${done}/${steps.length} kroków`}</small></summary>
     <ol class="toc-steps">${steps.map(step=>`<li><button type="button" class="toc-step" data-toc-go="${t}:${step}" aria-current="${t===state.topic&&step===part?"location":"false"}">${stepName(t,step)}${stepDone(t,step)?" "+markOf(stepBad(t,step)?"bad":"ok","toc-done"):""}</button>
@@ -27547,7 +27615,8 @@ $("toc").addEventListener("click",event=>{
 });
 function goSection(name){
   if(name===sectionOf(state.topic))return;
-  const saved=state.lastTopic[name], t=validTopic(saved)&&sectionOf(saved)===name?saved:topicsIn(name)[0];
+  const saved=state.lastTopic[name], vis=visibleTopicsIn(name);
+  const t=validTopic(saved)&&sectionOf(saved)===name&&isTopicVisibleInLevel(saved)?saved:(vis[0]??topicsIn(name)[0]);
   goTo(t,partOf(t),{scroll:false});
 }
 $("sections").addEventListener("click",event=>{if(event.target.closest("[data-open-sections]")){setToc(true);$("toc").scrollTop=0;}});
@@ -27898,17 +27967,23 @@ function countAllReview(){
 function renderHome(){
   const box=$("home-view");
   if(!box)return;
-  const totalTasks=allKeys.length;
-  const doneTasks=allKeys.filter(k=>state.answers[k]?.checked).length;
+  const lvl=activeLevel(), isPP=lvl==="pp";
+  const visSecs=visibleSections();
+  const visTopics=ORDER.filter(t=>isTopicVisibleInLevel(t));
+  const visTopicSet=new Set(visTopics.map(String));
+  const scopeKeys=isPP?allKeys.filter(k=>visTopicSet.has(k.split("-")[0])):allKeys;
+  const totalTasks=scopeKeys.length;
+  const doneTasks=scopeKeys.filter(k=>state.answers[k]?.checked).length;
   const totalPct=totalTasks?Math.round((doneTasks/totalTasks)*100):0;
   const reviewCnt=countAllReview();
-  const simTopics=ORDER.filter(t=>typeof SIMS!=="undefined"&&SIMS[bundles[t].code]);
-  const contTopic=hasSavedProgress||doneTasks>0?state.topic:(topicsIn("Metody i pomiary")[0]??state.topic);
+  const simTopics=visTopics.filter(t=>typeof SIMS!=="undefined"&&SIMS[bundles[t].code]);
+  const defaultCont=visTopics[0]??state.topic;
+  const contTopic=(hasSavedProgress||doneTasks>0)&&isTopicVisibleInLevel(state.topic)?state.topic:defaultCont;
   const contSec=sectionInfo(sectionOf(contTopic));
-  const contLabel=doneTasks>0||hasSavedProgress?`Kontynuuj: ${contSec.dzial}. ${contSec.name} · ${bundles[contTopic].title}`:`Zacznij od I. ${contSec.name}`;
+  const contLabel=doneTasks>0||hasSavedProgress?`Kontynuuj: ${contSec.dzial}. ${contSec.name} · ${bundles[contTopic].title}`:`Zacznij od ${contSec.dzial}. ${contSec.name}`;
 
-  const sectionCards=availableSections.map(sec=>{
-    const topics=topicsIn(sec.name);
+  const sectionCards=visSecs.map(sec=>{
+    const topics=visibleTopicsIn(sec.name);
     const keys=allKeys.filter(k=>topics.includes(Number(k.split("-")[0])));
     const done=keys.filter(k=>state.answers[k]?.checked).length;
     const bad=keys.filter(k=>taskStatus(k)==="bad").length;
@@ -27960,7 +28035,7 @@ function renderHome(){
     <div class="wrap home-wrap">
       <section class="home-hero">
         <div class="home-hero-copy">
-          <p class="eyebrow"><span></span> Matura z fizyki · Poziom rozszerzony · Formuła 2023</p>
+          <p class="eyebrow"><span></span> ${isPP?"Fizyka · Poziom podstawowy (zakres LO i technikum)":"Matura z fizyki · Poziom rozszerzony · Formuła 2023"}</p>
           <h1>fizLOGOS</h1>
           <p class="home-lead">Ilustrowana teoria z ${totalFigs} planszami Quanta / Feynman, ${simTopics.length} interaktywnymi symulacjami, arkuszami CKE i pełną kartą wzorów — także offline.</p>
           <div class="home-hero-actions">
@@ -27974,7 +28049,7 @@ function renderHome(){
           <strong class="home-prog-num">${doneTasks} / ${totalTasks}</strong>
           <small class="home-prog-sub">oddanych podzadań (${totalPct}%)${reviewCnt?` · ${reviewCnt} do poprawy`:""}</small>
           <div class="home-prog-track" aria-hidden="true"><span style="width:${totalPct}%"></span></div>
-          <p class="home-prog-note">${bundles.length} tematów · ${totalFigs} plansz SVG · ${simTopics.length} symulacji.</p>
+          <p class="home-prog-note">${visTopics.length} tematów · ${totalFigs} plansz SVG · ${simTopics.length} symulacji.</p>
         </div>
       </section>
 
@@ -28014,7 +28089,7 @@ function renderHome(){
 
       <section class="home-block" id="home-sections" aria-labelledby="home-sections-title">
         <div class="home-block-head">
-          <h2 id="home-sections-title" class="home-block-title">12 działów kursu</h2>
+          <h2 id="home-sections-title" class="home-block-title">${visSecs.length} ${isPP?"działów (poziom podstawowy)":"działów kursu"}</h2>
           <span class="home-block-sub">Tematy wewnątrz działów uporządkowane według układu podręcznika</span>
         </div>
         <div class="home-sections-grid">${sectionCards}</div>
@@ -28191,6 +28266,18 @@ $("panels").addEventListener("click",event=>{
 $("zoom").addEventListener("click",event=>{if(event.target===$("zoom"))$("zoom").close();});
 $("brand-home")?.addEventListener("click",event=>{event.preventDefault();openHome();});
 $("home-open")?.addEventListener("click",()=>openHome());
+$("level-switch")?.addEventListener("click",event=>{
+  const btn=event.target.closest("[data-level-pick]");
+  if(!btn)return;
+  const next=typeof FizLevels!=="undefined"?FizLevels.normalizeLevel(btn.dataset.levelPick):"pr";
+  if(state.level===next)return;
+  state.level=next;
+  if(state.view==="course"&&!isTopicVisibleInLevel(state.topic)){
+    const fallback=ORDER.find(t=>isTopicVisibleInLevel(t));
+    if(fallback!==undefined)state.topic=fallback;
+  }
+  update();
+});
 $("home-view")?.addEventListener("click",event=>{
   const cont=event.target.closest("[data-home-continue]");
   if(cont){const t=Number(cont.dataset.homeContinue);openCourse(t,partOf(t),{scroll:false});return;}
@@ -30014,6 +30101,786 @@ var mountProblemGen = window.FizProblemGen.mount;
 window.mountProblemGen = mountProblemGen;
 
 /* =====================================================================
+   fizLOGOS — Bank zadań OER · Warstwa komercyjna (CC BY 3.0 / CC BY 4.0)
+   12 zadań: 6 adaptacji ZPE/PW (CC BY 3.0) + 6 adaptacji OpenStax College
+   Physics 1e 2012 (CC BY 4.0). Dołączane w obu buildach (full i commercial).
+   ===================================================================== */
+
+window.FizOerCommercial = [
+  /* --- ZPE / Politechnika Warszawska (CC BY 3.0) --- */
+  {
+    id: "oer-zpe-fridge",
+    category: "oer-comm",
+    topic: "P1",
+    section: "Prąd elektryczny",
+    level: "pp",
+    title: "Ile prądu zużywa lodówka?",
+    context:
+      "Na etykiecie energetycznej lodówki podano roczne zużycie energii elektrycznej E = 438 kWh (rok liczy 365 dób = 8760 godzin). Lodówka pracuje z przerwami przez cały rok, podłączona do sieci 230 V.",
+    prediction: {
+      prompt: "Jak średnia moc pobierana przez lodówkę wypada na tle typowej mocy jej sprężarki (ok. 150 W)?",
+      options: [
+        { id: "same", label: "Jest równa 150 W, bo lodówka jest podłączona do gniazdka bez przerwy." },
+        { id: "lower", label: "Jest wyraźnie mniejsza niż 150 W, ponieważ termostat okresowo wyłącza sprężarkę." },
+        { id: "higher", label: "Jest większa niż 150 W ze względu na straty w przewodach." },
+      ],
+      correct: "lower",
+    },
+    calc: {
+      prompt: "Oblicz średnią moc elektryczną pobieraną przez lodówkę w ciągu roku (w watach).",
+      label: "Moc średnia P_śr",
+      expected: 50,
+      unit: "W",
+      tol: 1,
+      placeholder: "np. 50",
+    },
+    trap:
+      "Mylenie kilowatogodzin (jednostki energii) z kilowatami (jednostką mocy) oraz zapominanie o zamianie 438 kWh na 438 000 Wh przed podzieleniem przez 8760 h.",
+    solution:
+      "1. Zamieniamy energię na watogodziny: E = 438 kWh = 438 000 Wh.\n" +
+      "2. Rok trwa t = 365 · 24 h = 8760 h.\n" +
+      "3. Średnia moc: P_śr = E / t = 438 000 Wh / 8760 h = 50,0 W.\n" +
+      "4. Przy napięciu 230 V odpowiada to średniemu natężeniu prądu I ≈ 50 / 230 ≈ 0,22 A.",
+    meta: {
+      license: "CC-BY-3.0",
+      tier: "commercial",
+      author: "Politechnika Warszawska · Zrozumieć świat (adaptacja fizLOGOS)",
+      source: "ZPE / PW · ćw. 4",
+      sourceUrl: "https://zpe.gov.pl/a/sprawdz-sie/D1HaYpCHj",
+      licenseVerifiedAt: "2026-12-23",
+      modified: true,
+    },
+  },
+  {
+    id: "oer-zpe-kettle",
+    category: "oer-comm",
+    topic: "01",
+    section: "Termodynamika",
+    level: "pp",
+    title: "Czajnik jako przyrząd pomiarowy",
+    context:
+      "Czajnik elektryczny o mocy P = 2000 W i sprawności η = 84% ogrzał m = 1,0 kg wody o ΔT = 80 K w czasie t = 200 s.",
+    prediction: {
+      prompt: "Co stanie się z wyznaczoną wartością ciepła właściwego wody, jeśli eksperymentator zapomni uwzględnić straty energii (przyjmie η = 100%)?",
+      options: [
+        { id: "high", label: "Otrzyma zawyżony wynik, bo przypisze wodzie także energię oddaną do otoczenia." },
+        { id: "low", label: "Otrzyma zaniżony wynik, bo straty zmniejszają moc czajnika." },
+        { id: "same", label: "Wynik będzie identyczny, bo sprawność skraca się we wzorze." },
+      ],
+      correct: "high",
+    },
+    calc: {
+      prompt: "Oblicz ciepło właściwe wody c_w na podstawie danych z doświadczenia (w J/(kg·K)).",
+      label: "Ciepło właściwe c_w",
+      expected: 4200,
+      unit: "J/(kg·K)",
+      tol: 60,
+      placeholder: "np. 4200",
+    },
+    trap:
+      "Pominięcie sprawności η = 0,84 daje zawyżony wynik 5000 J/(kg·K) zamiast rzeczywistego 4200 J/(kg·K).",
+    solution:
+      "1. Energia elektryczna pobrana przez czajnik: E = P · t = 2000 W · 200 s = 400 000 J.\n" +
+      "2. Ciepło rzeczywiście przekazane wodzie: Q = η · E = 0,84 · 400 000 J = 336 000 J.\n" +
+      "3. Z wzoru Q = m · c_w · ΔT wyznaczamy: c_w = Q / (m · ΔT) = 336 000 / (1,0 · 80) = 4200 J/(kg·K).",
+    meta: {
+      license: "CC-BY-3.0",
+      tier: "commercial",
+      author: "Politechnika Warszawska · Zrozumieć świat (adaptacja fizLOGOS)",
+      source: "ZPE / PW · ćw. 6",
+      sourceUrl: "https://zpe.gov.pl/a/sprawdz-sie/D1HaYpCHj",
+      licenseVerifiedAt: "2026-12-23",
+      modified: true,
+    },
+  },
+  {
+    id: "oer-zpe-home",
+    category: "oer-comm",
+    topic: "P1",
+    section: "Prąd elektryczny",
+    level: "pp",
+    title: "Czy domowa instalacja wytrzyma obciążenie?",
+    context:
+      "Do jednego obwodu kuchennego (napięcie U = 230 V, bezpiecznik I_max = 16 A) podłączono równolegle trzy urządzenia: czajnik 2300 W, kuchenkę mikrofalową 1150 W i toster 690 W.",
+    prediction: {
+      prompt: "Czy bezpiecznik 16 A pozwoli na jednoczesną pracę wszystkich trzech urządzeń?",
+      options: [
+        { id: "ok", label: "Tak — napięcie 230 V dzieli się między trzy urządzenia, więc prąd maleje." },
+        { id: "trip", label: "Nie — w połączeniu równoległym prądy urządzeń dodają się i przekroczą 16 A." },
+        { id: "half", label: "Tak, o ile najpierw włączy się czajnik, a potem toster." },
+      ],
+      correct: "trip",
+    },
+    calc: {
+      prompt: "Oblicz łączne natężenie prądu pobieranego przez wszystkie trzy urządzenia jednocześnie.",
+      label: "Łączny prąd I",
+      expected: 18.0,
+      unit: "A",
+      tol: 0.3,
+      placeholder: "np. 18",
+    },
+    trap:
+      "Przekonanie, że dołączanie kolejnych odbiorników do listwy zmniejsza prąd. W instalacji domowej gniazdka są połączone RÓWNOLEGLE, więc prądy sumują się zgodnie z I prawem Kirchhoffa.",
+    solution:
+      "1. Łączna moc pobierana w obwodzie: P = 2300 + 1150 + 690 = 4140 W.\n" +
+      "2. Natężenia prądów poszczególnych urządzeń: I₁ = 10 A, I₂ = 5 A, I₃ = 3 A.\n" +
+      "3. Całkowity prąd z I prawa Kirchhoffa: I = P / U = 4140 / 230 = 18,0 A > 16 A — bezpiecznik rozłączy obwód.",
+    meta: {
+      license: "CC-BY-3.0",
+      tier: "commercial",
+      author: "Politechnika Warszawska · Zrozumieć świat (adaptacja fizLOGOS)",
+      source: "ZPE / PW · I prawo Kirchhoffa",
+      sourceUrl: "https://zpe.gov.pl/a/sprawdz-sie/DVSDiLIXX",
+      licenseVerifiedAt: "2026-12-23",
+      modified: true,
+    },
+  },
+  {
+    id: "oer-zpe-hoist",
+    category: "oer-comm",
+    topic: "M2",
+    section: "Mechanika",
+    level: "pr",
+    title: "Elektryczna dźwignica",
+    context:
+      "Silnik elektryczny zasilany napięciem U = 240 V napędza bęben dźwignicy podnoszącej jednostajnie ładunek o masie m = 100 kg z szybkością v = 0,60 m/s (g = 10 m/s²). Sprawność całego mechanizmu wynosi η = 75%.",
+    prediction: {
+      prompt: "Jak zmieni się natężenie prądu pobieranego przez silnik, jeśli sprawność dźwignicy spadnie z 75% do 50% przy tej samej prędkości podnoszenia?",
+      options: [
+        { id: "up", label: "Wzrośnie — silnik musi pobrać większą moc elektryczną, aby wykonać tę samą pracę mechaniczną." },
+        { id: "down", label: "Zmaleje — niższa sprawność oznacza mniejszy pobór prądu." },
+        { id: "same", label: "Nie zmieni się, bo napięcie 240 V jest stałe." },
+      ],
+      correct: "up",
+    },
+    calc: {
+      prompt: "Oblicz natężenie prądu I pobieranego przez silnik podczas jednostajnego podnoszenia ładunku.",
+      label: "Natężenie prądu I",
+      expected: 3.33,
+      unit: "A",
+      tol: 0.07,
+      placeholder: "np. 3,33",
+    },
+    trap:
+      "Mnożenie zamiast dzielenia przez sprawność η: moc elektryczna pobierana P_el = P_mech / η jest WIĘKSZA niż użyteczna moc mechaniczna P_mech = m·g·v.",
+    solution:
+      "1. Moc mechaniczna potrzebna do jednostajnego podnoszenia: P_mech = F · v = m · g · v = 100 · 10 · 0,60 = 600 W.\n" +
+      "2. Moc elektryczna pobierana przez silnik: P_el = P_mech / η = 600 W / 0,75 = 800 W.\n" +
+      "3. Natężenie prądu: I = P_el / U = 800 W / 240 V ≈ 3,33 A.",
+    meta: {
+      license: "CC-BY-3.0",
+      tier: "commercial",
+      author: "Politechnika Warszawska · Zrozumieć świat (adaptacja fizLOGOS)",
+      source: "ZPE / PW · ćw. 5",
+      sourceUrl: "https://zpe.gov.pl/a/sprawdz-sie/D1HaYpCHj",
+      licenseVerifiedAt: "2026-12-23",
+      modified: true,
+    },
+  },
+  {
+    id: "oer-zpe-battery",
+    category: "oer-comm",
+    topic: "P2",
+    section: "Prąd elektryczny",
+    level: "pr",
+    title: "Ile energii marnuje bateria?",
+    context:
+      "Do ogniwa o sile elektromotorycznej ε i oporze wewnętrznym r = 1,0 Ω podłączono odbiornik o oporze R = 4,0 Ω. Sprawnością ogniwa nazywamy stosunek mocy wydzielonej na odbiorniku R do całkowitej mocy źródła.",
+    prediction: {
+      prompt: "Kiedy sprawność energetyczna ogniwa (η = P_R / P_całk) jest największa?",
+      options: [
+        { id: "match", label: "Gdy R = r (wtedy sprawność wynosi 100%)." },
+        { id: "large", label: "Gdy R >> r — wtedy prawie całe napięcie odkłada się na odbiorniku, a nie na oporze r." },
+        { id: "small", label: "Gdy R << r, bo płynie maksymalny prąd." },
+      ],
+      correct: "large",
+    },
+    calc: {
+      prompt: "Oblicz sprawność ogniwa η w procentach dla r = 1,0 Ω i R = 4,0 Ω.",
+      label: "Sprawność η",
+      expected: 80,
+      unit: "%",
+      tol: 1.5,
+      placeholder: "np. 80",
+    },
+    trap:
+      "Mylenie warunku maksymalnej MOCY na odbiorniku (R = r, gdzie sprawność to zaledwie 50%) z warunkiem maksymalnej SPRAWNOŚCI (R >> r, gdzie η → 100%).",
+    solution:
+      "1. Moc użyteczna na odbiorniku: P_R = I² · R; moc całkowita źródła: P_całk = I² · (R + r).\n" +
+      "2. Iloraz mocy: η = R / (R + r) — nie zależy od wartości SEM!\n" +
+      "3. Dla R = 4,0 Ω i r = 1,0 Ω: η = 4 / (4 + 1) = 4/5 = 0,80 = 80%.",
+    meta: {
+      license: "CC-BY-3.0",
+      tier: "commercial",
+      author: "Politechnika Warszawska · Zrozumieć świat (adaptacja fizLOGOS)",
+      source: "ZPE / PW · ćw. 8",
+      sourceUrl: "https://zpe.gov.pl/a/sprawdz-sie/DdSXwIXYN",
+      licenseVerifiedAt: "2026-12-23",
+      modified: true,
+    },
+  },
+  {
+    id: "oer-zpe-pot",
+    category: "oer-comm",
+    topic: "P1",
+    section: "Prąd elektryczny",
+    level: "pr",
+    title: "Dlaczego połowa napięcia to nie połowa mocy?",
+    context:
+      "Głośnik o stałym oporze R = 8,0 Ω podłączony jest najpierw do napięcia U₁ = 12 V, a po przesunięciu potencjometru napięcie na nim spada o połowę, do U₂ = 6,0 V.",
+    prediction: {
+      prompt: "Jak zmieni się moc elektryczna wydzielana w głośniku po dwukrotnym zmniejszeniu napięcia?",
+      options: [
+        { id: "half", label: "Zmaleje dwukrotnie, bo P = U · I." },
+        { id: "quarter", label: "Zmaleje czterokrotnie, bo przy stałym oporze R maleje zarówno U, jak i prąd I = U/R." },
+        { id: "same", label: "Pozostanie stała, bo opór głośnika się nie zmienił." },
+      ],
+      correct: "quarter",
+    },
+    calc: {
+      prompt: "Oblicz moc P₂ wydzielaną w głośniku przy obniżonym napięciu U₂ = 6,0 V (w watach).",
+      label: "Moc P₂",
+      expected: 4.5,
+      unit: "W",
+      tol: 0.1,
+      placeholder: "np. 4,5",
+    },
+    trap:
+      "Użycie wzoru P = U·I z błędnym założeniem, że prąd I nie zmienia się przy zmianie napięcia. Dla stałego R mamy P = U²/R, więc spadek U o połowę daje moc równą 1/4 początkowej (z 18 W do 4,5 W).",
+    solution:
+      "1. Moc początkowa: P₁ = U₁² / R = 12² / 8 = 144 / 8 = 18,0 W.\n" +
+      "2. Moc przy U₂ = 6,0 V: P₂ = U₂² / R = 6² / 8 = 36 / 8 = 4,5 W.\n" +
+      "3. Stosunek mocy: P₁ / P₂ = 18 / 4,5 = 4 — dwukrotny spadek napięcia zmniejsza moc czterokrotnie.",
+    meta: {
+      license: "CC-BY-3.0",
+      tier: "commercial",
+      author: "Politechnika Warszawska · Zrozumieć świat (adaptacja fizLOGOS)",
+      source: "ZPE / PW · Konstruowanie obwodów",
+      sourceUrl: "https://zpe.gov.pl/a/sprawdz-sie/DDku5zLNP",
+      licenseVerifiedAt: "2026-12-23",
+      modified: true,
+    },
+  },
+
+  /* --- OpenStax College Physics 1e (2012 · CC BY 4.0) --- */
+  {
+    id: "oer-os1-sprinter",
+    category: "oer-comm",
+    topic: "M1",
+    section: "Mechanika",
+    level: "pp",
+    title: "Sprinter — rekonstrukcja biegu na 100 m",
+    context:
+      "Sprinter startuje ze spoczynku i rozpędza się ze stałym przyspieszeniem do prędkości v = 10,0 m/s w czasie t₁ = 2,0 s. Pozostałą część dystansu 100 m pokonuje ruchem jednostajnym z prędkością 10,0 m/s.",
+    prediction: {
+      prompt: "Jaką drogę przebywa sprinter w pierwszej fazie rozpędzania (0–2,0 s)?",
+      options: [
+        { id: "20", label: "20 m — ponieważ 10 m/s · 2 s = 20 m." },
+        { id: "10", label: "10 m — pole trójkąta pod wykresem v(t) wynosi ½ · 2 s · 10 m/s." },
+        { id: "5", label: "5 m — bo średnie przyspieszenie wynosi 5 m/s²." },
+      ],
+      correct: "10",
+    },
+    calc: {
+      prompt: "Oblicz całkowity czas biegu sprintera na dystansie 100 m (w sekundach).",
+      label: "Czas całkowity t",
+      expected: 11.0,
+      unit: "s",
+      tol: 0.15,
+      placeholder: "np. 11,0",
+    },
+    trap:
+      "Policzono drogę rozpędzania jak w ruchu jednostajnym (20 m zamiast 10 m) albo zapomniano dodać czas fazy rozpędzania t₁ = 2,0 s do czasu biegu jednostajnego.",
+    solution:
+      "1. Droga w fazie rozpędzania (pole trójkąta na wykresie v(t)): s₁ = ½ · v · t₁ = ½ · 10 · 2,0 = 10 m.\n" +
+      "2. Pozostała droga w ruchu jednostajnym: s₂ = 100 m − 10 m = 90 m.\n" +
+      "3. Czas biegu jednostajnego: t₂ = s₂ / v = 90 / 10 = 9,0 s.\n" +
+      "4. Całkowity czas biegu: t = t₁ + t₂ = 2,0 + 9,0 = 11,0 s.",
+    meta: {
+      license: "CC-BY-4.0",
+      tier: "commercial",
+      author: "P. P. Urone, R. Hinrichs · OpenStax (adaptacja fizLOGOS)",
+      source: "OpenStax College Physics 1e (2012), rozdz. 2",
+      sourceUrl: "https://openstax.org/books/college-physics/pages/2-problems-exercises",
+      licenseVerifiedAt: "2026-12-23",
+      modified: true,
+    },
+  },
+  {
+    id: "oer-os1-ice",
+    category: "oer-comm",
+    topic: "M5",
+    section: "Mechanika",
+    level: "pp",
+    title: "Topniejący czysty lód w szklance",
+    context:
+      "W szklance wypełnionej po brzegi czystą wodą (ρ_w = 1,0 g/cm³) pływa czysta kostka lodu o masie m = 45 g (bez żadnych wtopionych ciał). Część kostki wystaje ponad krawędź szklanki.",
+    prediction: {
+      prompt: "Czy woda przeleje się przez krawędź szklanki, gdy kostka lodu całkowicie się stopi?",
+      options: [
+        { id: "overflow", label: "Tak — wystająca ponad brzeg część lodu po stopieniu zwiększy objętość wody." },
+        { id: "same", label: "Nie — stopiony lód zajmie dokładnie taką objętość, jaką wcześniej wypierała zanurzona część kostki." },
+        { id: "drop", label: "Poziom wody opadnie, bo lód ma mniejszą gęstość niż woda." },
+      ],
+      correct: "same",
+    },
+    calc: {
+      prompt: "Jaką objętość wody (w cm³) wypierała zanurzona część pływającej kostki o masie 45 g?",
+      label: "Objętość wyparta V_zan",
+      expected: 45,
+      unit: "cm³",
+      tol: 0.8,
+      placeholder: "np. 45",
+    },
+    trap:
+      "Sugerowanie się objętością wystającej części lodu. Ponieważ lód pływa, ciężar wypartej wody równa się ciężarowi CAŁEJ kostki — po stopieniu zamienia się ona dokładnie w 45 cm³ wody.",
+    solution:
+      "1. Warunek pływania: F_w = F_g, czyli ρ_w · g · V_zan = m · g.\n" +
+      "2. Stąd objętość wypartej wody: V_zan = m / ρ_w = 45 g / (1,0 g/cm³) = 45 cm³.\n" +
+      "3. Po stopieniu 45 g lodu powstaje dokładnie 45 g wody o objętości V_wody = 45 cm³ = V_zan — poziom się nie zmienia.",
+    meta: {
+      license: "CC-BY-4.0",
+      tier: "commercial",
+      author: "P. P. Urone, R. Hinrichs · OpenStax (adaptacja fizLOGOS)",
+      source: "OpenStax College Physics 1e (2012), rozdz. 11",
+      sourceUrl: "https://openstax.org/books/college-physics/pages/11-conceptual-questions",
+      licenseVerifiedAt: "2026-12-23",
+      modified: true,
+    },
+  },
+  {
+    id: "oer-os1-corner",
+    category: "oer-comm",
+    topic: "M3",
+    section: "Mechanika",
+    level: "pr",
+    title: "Dlaczego kierowcy ścinają zakręty?",
+    context:
+      "Samochód pokonuje płaski zakręt po łuku o promieniu r = 50 m. Współczynnik tarcia statycznego opon o suchy asfalt wynosi μ = 0,80 (przyjmij g = 10 m/s²).",
+    prediction: {
+      prompt: "Jak zmieni się maksymalna bezpieczna prędkość na zakręcie, jeśli masa samochodu wzrośnie dwukrotnie (przy tych samych oponach)?",
+      options: [
+        { id: "same", label: "Nie zmieni się — masa skraca się w równaniu m·v²/r = μ·m·g." },
+        { id: "down", label: "Zmaleje, bo cięższy samochód trudniej utrzymać na zakręcie." },
+        { id: "up", label: "Wzrośnie, bo większy nacisk zwiększa siłę tarcia." },
+      ],
+      correct: "same",
+    },
+    calc: {
+      prompt: "Oblicz maksymalną prędkość samochodu na tym zakręcie bez poślizgu (w m/s).",
+      label: "Prędkość maks. v_max",
+      expected: 20.0,
+      unit: "m/s",
+      tol: 0.4,
+      placeholder: "np. 20",
+    },
+    trap:
+      "Intuicja podpowiada, że masa wpływa na v_max — tymczasem większa masa zwiększa proporcjonalnie zarówno wymaganą siłę dośrodkową, jak i maksymalne tarcie statyczne. Ścinanie zakrętu zwiększa promień r, a więc podnosi v_max = √(μ·g·r).",
+    solution:
+      "1. Rolę siły dośrodkowej pełni tarcie statyczne: m·v²/r ≤ μ·m·g.\n" +
+      "2. Masa m skraca się: v_max = √(μ · g · r).\n" +
+      "3. Podstawiamy dane: v_max = √(0,80 · 10 · 50) = √400 = 20,0 m/s (72 km/h).",
+    meta: {
+      license: "CC-BY-4.0",
+      tier: "commercial",
+      author: "P. P. Urone, R. Hinrichs · OpenStax (adaptacja fizLOGOS)",
+      source: "OpenStax College Physics 1e (2012), rozdz. 6",
+      sourceUrl: "https://openstax.org/books/college-physics/pages/6-conceptual-questions",
+      licenseVerifiedAt: "2026-12-23",
+      modified: true,
+    },
+  },
+  {
+    id: "oer-os1-chalk",
+    category: "oer-comm",
+    topic: "M2",
+    section: "Mechanika",
+    level: "pr",
+    title: "Skrzypiąca kreda — tarcie statyczne i kinetyczne",
+    context:
+      "Klocek o masie m = 2,0 kg leży na poziomej desce (g = 10 m/s²). Siłomierz pokazuje, że klocek rusza z miejsca dopiero przy poziomej sile F_s = 10 N, a do utrzymania ruchu jednostajnego wystarcza siła F_k = 6,0 N.",
+    prediction: {
+      prompt: "Dlaczego kreda na tablicy (lub skrzypiące drzwi) wpada w drgania „przyklej-poślizgnij” (stick-slip)?",
+      options: [
+        { id: "gt", label: "Bo maksymalne tarcie statyczne jest większe od kinetycznego — po zerwaniu spoczynku nadwyżka siły nagle przyspiesza ciało." },
+        { id: "lt", label: "Bo tarcie kinetyczne jest zawsze większe od statycznego." },
+        { id: "eq", label: "Bo oba współczynniki tarcia są równe, lecz zmienia się masa kredy." },
+      ],
+      correct: "gt",
+    },
+    calc: {
+      prompt: "Oblicz współczynnik tarcia kinetycznego μ_k między klockiem a deską.",
+      label: "Współczynnik μ_k",
+      expected: 0.3,
+      unit: "",
+      tol: 0.01,
+      placeholder: "np. 0,30",
+    },
+    trap:
+      "Użycie siły potrzebnej do ruszenia (10 N → μ_s = 0,50) zamiast siły w ruchu jednostajnym (6,0 N → μ_k = 0,30).",
+    solution:
+      "1. Siła nacisku na poziomą deskę: F_N = m · g = 2,0 · 10 = 20 N.\n" +
+      "2. W ruchu jednostajnym siła ciągu równoważy tarcie kinetyczne: T_k = F_k = 6,0 N.\n" +
+      "3. Współczynnik tarcia kinetycznego: μ_k = T_k / F_N = 6,0 / 20 = 0,30 (natomiast μ_s = 10 / 20 = 0,50).",
+    meta: {
+      license: "CC-BY-4.0",
+      tier: "commercial",
+      author: "P. P. Urone, R. Hinrichs · OpenStax (adaptacja fizLOGOS)",
+      source: "OpenStax College Physics 1e (2012), rozdz. 5",
+      sourceUrl: "https://openstax.org/books/college-physics/pages/5-conceptual-questions",
+      licenseVerifiedAt: "2026-12-23",
+      modified: true,
+    },
+  },
+  {
+    id: "oer-os1-switch",
+    category: "oer-comm",
+    topic: "P1",
+    section: "Prąd elektryczny",
+    level: "pp",
+    title: "Napięcie na otwartym wyłączniku",
+    context:
+      "Idealny akumulator o napięciu ε = 12 V zasila szeregowo połączoną żarówkę o oporze R = 6,0 Ω oraz wyłącznik. Wyłącznik jest OTWARTY, więc w obwodzie nie płynie prąd (I = 0). Idealny woltomierz podłączono równolegle do zacisków otwartego wyłącznika.",
+    prediction: {
+      prompt: "Co wskaże idealny woltomierz podłączony do zacisków otwartego wyłącznika?",
+      options: [
+        { id: "zero", label: "0 V — skoro w obwodzie nie płynie prąd, to nigdzie nie ma napięcia." },
+        { id: "full", label: "12 V — na żarówce spadek napięcia I·R = 0, więc pełna różnica potencjałów źródła występuje na przerwie." },
+        { id: "half", label: "6 V — napięcie dzieli się po równo między żarówkę a wyłącznik." },
+      ],
+      correct: "full",
+    },
+    calc: {
+      prompt: "Jakie napięcie (w woltach) wskaże idealny woltomierz na zaciskach otwartego wyłącznika?",
+      label: "Napięcie U_wył",
+      expected: 12,
+      unit: "V",
+      tol: 0.2,
+      placeholder: "np. 12",
+    },
+    trap:
+      "Przekonanie, że „brak prądu = brak napięcia”. Prąd to przepływ ładunku, a napięcie to różnica potencjałów — w gniazdku bez wtyczki też nie płynie prąd, a napięcie wynosi 230 V!",
+    solution:
+      "1. Gdy wyłącznik jest otwarty, I = 0, więc spadek napięcia na żarówce wynosi U_R = I · R = 0 V.\n" +
+      "2. Z II prawa Kirchhoffa dla oczka: ε − U_R − U_wył = 0.\n" +
+      "3. Stąd U_wył = ε = 12 V (jeden zacisk wyłącznika ma potencjał bieguna +, a drugi przez żarówkę potencjał bieguna −).",
+    meta: {
+      license: "CC-BY-4.0",
+      tier: "commercial",
+      author: "P. P. Urone, R. Hinrichs · OpenStax (adaptacja fizLOGOS)",
+      source: "OpenStax College Physics 1e (2012), rozdz. 21",
+      sourceUrl: "https://openstax.org/books/college-physics/pages/21-conceptual-questions",
+      licenseVerifiedAt: "2026-12-23",
+      modified: true,
+    },
+  },
+  {
+    id: "oer-os1-pool",
+    category: "oer-comm",
+    topic: "FO02",
+    section: "Fale i optyka",
+    level: "pp",
+    title: "Dlaczego dno basenu wydaje się płytsze?",
+    context:
+      "Patrząc niemal pionowo z góry na dno basenu wypełnionego czystą wodą (współczynnik załamania n_w = 1,33, rzeczywista głębokość h_rz = 2,00 m), obserwator widzi pozorny obraz dna płycej niż w rzeczywistości.",
+    prediction: {
+      prompt: "Jakie zjawisko optyczne powoduje, że dno basenu wydaje się uniesione ku górze?",
+      options: [
+        { id: "refract", label: "Załamanie światła wychodzącego z wody do powietrza (promienie załamują się od normalnej)." },
+        { id: "reflect", label: "Całkowite wewnętrzne odbicie na powierzchni wody." },
+        { id: "diffract", label: "Dyfrakcja światła na falach powierzchniowych." },
+      ],
+      correct: "refract",
+    },
+    calc: {
+      prompt: "Oblicz pozorną głębokość basenu h_poz dla obserwacji niemal prostopadłej (h_poz ≈ h_rz / n_w), w metrach.",
+      label: "Pozorna głębokość h_poz",
+      expected: 1.5,
+      unit: "m",
+      tol: 0.04,
+      placeholder: "np. 1,50",
+    },
+    trap:
+      "Mnożenie przez n_w zamiast dzielenia (2,00 · 1,33 = 2,66 m dałoby basen GŁĘBSZY, co jest sprzeczne z obserwacją).",
+    solution:
+      "1. Promienie biegnące od dna ku powietrzu przechodzą z ośrodka gęstszego optycznie (woda) do rzadszego (powietrze), więc odchylają się od normalnej.\n" +
+      "2. Przedłużenia promieni załamanych przecinają się bliżej powierzchni wody — na pozornej głębokości h_poz ≈ h_rz / n_w.\n" +
+      "3. Podstawiając dane: h_poz = 2,00 m / 1,33 ≈ 1,50 m.",
+    meta: {
+      license: "CC-BY-4.0",
+      tier: "commercial",
+      author: "P. P. Urone, R. Hinrichs · OpenStax (adaptacja fizLOGOS)",
+      source: "OpenStax College Physics 1e (2012), rozdz. 25",
+      sourceUrl: "https://openstax.org/books/college-physics/pages/25-conceptual-questions",
+      licenseVerifiedAt: "2026-12-23",
+      modified: true,
+    },
+  },
+];
+
+/* =====================================================================
+   fizLOGOS — Bank zadań OER · Warstwa NIEKOMERCYJNA (CC BY-NC-SA)
+   6 zadań: 3 z OpenStax College Physics 2e (CC BY-NC-SA 4.0),
+   2 z MIT OpenCourseWare (CC BY-NC-SA 4.0) i 1 z WeBWorK OPL (CC BY-NC-SA 3.0).
+   UWAGA PRAWNA: ten plik jest dołączany WYŁĄCZNIE w buildzie --tier full
+   i jest fizycznie wycinany przy budowaniu paczki --tier commercial.
+   ===================================================================== */
+
+window.FizOerNonCommercial = [
+  /* --- OpenStax College Physics 2e (CC BY-NC-SA 4.0) --- */
+  {
+    id: "nc-os2-ev-brake",
+    category: "oer-nc",
+    topic: "M1",
+    section: "Mechanika",
+    level: "pp",
+    title: "Hamowanie rekuperacyjne auta elektrycznego",
+    context:
+      "Samochód elektryczny o masie m = 1500 kg jedzie po poziomej drodze z prędkością v = 20 m/s (72 km/h) i hamuje do zatrzymania. Układ rekuperacji zamienia 60% energii kinetycznej pojazdu w energię elektryczną wracającą do akumulatora.",
+    prediction: {
+      prompt: "Ile razy więcej energii kinetycznej ma samochód przy prędkości 20 m/s w porównaniu do 10 m/s?",
+      options: [
+        { id: "2x", label: "Dwukrotnie więcej, bo pęd wzrósł dwukrotnie." },
+        { id: "4x", label: "Czterokrotnie więcej, bo energia kinetyczna zależy od kwadratu prędkości (½mv²)." },
+        { id: "same", label: "Tyle samo, bo masa auta się nie zmienia." },
+      ],
+      correct: "4x",
+    },
+    calc: {
+      prompt: "Oblicz ilość energii (w kilodżulach) odzyskanej do akumulatora podczas zatrzymania z 20 m/s.",
+      label: "Energia odzyskana E_odz",
+      expected: 180,
+      unit: "kJ",
+      tol: 3,
+      placeholder: "np. 180",
+    },
+    trap:
+      "Zapomnienie o czynniku ½ we wzorze E_k = ½mv² (co daje 360 kJ) lub o współczynniku sprawności rekuperacji 60% (300 kJ).",
+    solution:
+      "1. Początkowa energia kinetyczna: E_k = ½ · m · v² = 0,5 · 1500 · 20² = 300 000 J = 300 kJ.\n" +
+      "2. Energia odzyskana do akumulatora (60%): E_odz = 0,60 · 300 kJ = 180 kJ.",
+    meta: {
+      license: "CC-BY-NC-SA-4.0",
+      tier: "noncommercial",
+      author: "OpenStax College Physics 2e (adaptacja fizLOGOS)",
+      source: "OpenStax College Physics 2e",
+      sourceUrl: "https://openstax.org/books/college-physics-2e/pages/preface",
+      licenseVerifiedAt: "2026-12-23",
+      modified: true,
+    },
+  },
+  {
+    id: "nc-os2-solar",
+    category: "oer-nc",
+    topic: "FO02",
+    section: "Fale i optyka",
+    level: "pp",
+    title: "Moc panelu fotowoltaicznego",
+    context:
+      "Na panel fotowoltaiczny o powierzchni S = 1,6 m² pada prostopadle promieniowanie słoneczne o natężeniu I = 1000 W/m². Sprawność przetwarzania światła na energię elektryczną wynosi η = 20%.",
+    prediction: {
+      prompt: "Co stanie się z mocą elektryczną panelu, jeśli promienie słoneczne będą padać pod kątem 60° do normalnej zamiast prostopadle?",
+      options: [
+        { id: "half", label: "Zmaleje o połowę, bo efektywna powierzchnia oświetlona zmniejsza się jak cos 60° = 0,5." },
+        { id: "same", label: "Nie zmieni się, bo powierzchnia panelu jest stała." },
+        { id: "up", label: "Wzrośnie, bo światło pokonuje dłuższą drogę w szkle." },
+      ],
+      correct: "half",
+    },
+    calc: {
+      prompt: "Oblicz moc elektryczną uzyskiwaną z tego panelu przy padaniu prostopadłym (w watach).",
+      label: "Moc elektryczna P_el",
+      expected: 320,
+      unit: "W",
+      tol: 5,
+      placeholder: "np. 320",
+    },
+    trap:
+      "Podanie całkowitej mocy padającego promieniowania (1600 W) bez przemnożenia przez sprawność 20%.",
+    solution:
+      "1. Moc promieniowania padającego na panel: P_pad = I · S = 1000 W/m² · 1,6 m² = 1600 W.\n" +
+      "2. Moc elektryczna przy sprawności η = 20%: P_el = 0,20 · 1600 W = 320 W.",
+    meta: {
+      license: "CC-BY-NC-SA-4.0",
+      tier: "noncommercial",
+      author: "OpenStax College Physics 2e (adaptacja fizLOGOS)",
+      source: "OpenStax College Physics 2e",
+      sourceUrl: "https://openstax.org/books/college-physics-2e/pages/preface",
+      licenseVerifiedAt: "2026-12-23",
+      modified: true,
+    },
+  },
+  {
+    id: "nc-os2-pet",
+    category: "oer-nc",
+    topic: "FJ01",
+    section: "Fizyka jądrowa",
+    level: "pr",
+    title: "Anihilacja pozytonu w tomografii PET",
+    context:
+      "W medycznej tomografii PET pozyton (e⁺) zderza się niemal w spoczynku z elektronem (e⁻). Oba ulegają anihilacji, zamieniając swoją energię spoczynkową (m_e·c² = 0,511 MeV dla każdej cząstki) w dwa identyczne fotony promieniowania γ.",
+    prediction: {
+      prompt: "Dlaczego w anihilacji spoczywającej pary e⁺ + e⁻ powstają DWA fotony lecące w przeciwnych kierunkach, a nie jeden foton o energii 1,022 MeV?",
+      options: [
+        { id: "momentum", label: "Z zasady zachowania pędu — początkowy pęd układu wynosi 0, więc pojedynczy foton nie mógłby go zachować." },
+        { id: "charge", label: "Z zasady zachowania ładunku elektrycznego." },
+        { id: "speed", label: "Bo jeden foton poruszałby się szybciej niż c." },
+      ],
+      correct: "momentum",
+    },
+    calc: {
+      prompt: "Jaką energię (w MeV) ma każdy z dwóch powstałych fotonów γ?",
+      label: "Energia fotonu E_γ",
+      expected: 0.511,
+      unit: "MeV",
+      tol: 0.01,
+      placeholder: "np. 0,511",
+    },
+    trap:
+      "Podanie łącznej energii obu cząstek (1,022 MeV) jako energii JEDNEGO fotonu.",
+    solution:
+      "1. Całkowita energia spoczynkowa pary e⁺ + e⁻: E_całk = 2 · m_e·c² = 2 · 0,511 MeV = 1,022 MeV.\n" +
+      "2. Ponieważ pęd początkowy wynosi 0, dwa fotony muszą mieć przeciwne pędy i równe energie: E_γ = E_całk / 2 = 0,511 MeV.",
+    meta: {
+      license: "CC-BY-NC-SA-4.0",
+      tier: "noncommercial",
+      author: "OpenStax College Physics 2e (adaptacja fizLOGOS)",
+      source: "OpenStax College Physics 2e",
+      sourceUrl: "https://openstax.org/books/college-physics-2e/pages/preface",
+      licenseVerifiedAt: "2026-12-23",
+      modified: true,
+    },
+  },
+
+  /* --- MIT OpenCourseWare (CC BY-NC-SA 4.0) --- */
+  {
+    id: "nc-mit-elevator",
+    category: "oer-nc",
+    topic: "M2",
+    section: "Mechanika",
+    level: "pp",
+    title: "Waga łazienkowa w ruszającej windzie",
+    context:
+      "Uczeń o masie m = 60 kg stoi na wadze w windzie. Winda rusza w górę ze stałym przyspieszeniem a = 2,0 m/s² (przyjmij g = 10 m/s²).",
+    prediction: {
+      prompt: "Jak zachowa się wskazanie wagi podczas przyspieszania windy w górę?",
+      options: [
+        { id: "up", label: "Wzrośnie powyżej ciężaru 600 N — podłoga musi pchać ucznia mocniej niż wynosi mg." },
+        { id: "down", label: "Zmaleje poniżej 600 N, bo winda unosi ucznia." },
+        { id: "same", label: "Pozostanie równe 600 N, bo masa ucznia się nie zmienia." },
+      ],
+      correct: "up",
+    },
+    calc: {
+      prompt: "Jaką siłę nacisku (w niutonach) wskaże waga podczas przyspieszania windy w górę?",
+      label: "Nacisk N",
+      expected: 720,
+      unit: "N",
+      tol: 10,
+      placeholder: "np. 720",
+    },
+    trap:
+      "Odejmowanie przyspieszenia zamiast dodawania (60·(10 − 2) = 480 N występuje przy ruszaniu w DÓŁ lub hamowaniu jadąc w górę!).",
+    solution:
+      "1. Z II zasady dynamiki dla osi skierowanej w górę: N − m·g = m·a.\n" +
+      "2. Stąd siła nacisku: N = m·(g + a) = 60 · (10 + 2,0) = 720 N (stan przeciążenia).",
+    meta: {
+      license: "CC-BY-NC-SA-4.0",
+      tier: "noncommercial",
+      author: "MIT OpenCourseWare 8.01 (adaptacja fizLOGOS)",
+      source: "MIT OpenCourseWare · Classical Mechanics",
+      sourceUrl: "https://ocw.mit.edu/",
+      licenseVerifiedAt: "2026-12-23",
+      modified: true,
+    },
+  },
+  {
+    id: "nc-mit-rc",
+    category: "oer-nc",
+    topic: "E2",
+    section: "Elektrostatyka",
+    level: "pr",
+    title: "Kondensator w lampie błyskowej",
+    context:
+      "Lampa błyskowa aparatu fotograficznego ładuje kondensator o pojemności C = 200 μF do napięcia U = 300 V, a następnie rozładowuje go w ułamku milisekundy przez palnik ksenonowy.",
+    prediction: {
+      prompt: "Ile razy więcej energii zgromadzi ten kondensator, jeśli podwoimy napięcie ładowania (przy stałej pojemności C)?",
+      options: [
+        { id: "4x", label: "Czterokrotnie więcej, bo energia kondensatora wynosi W = ½·C·U²." },
+        { id: "2x", label: "Dwukrotnie więcej, bo ładunek Q = C·U rośnie dwukrotnie." },
+        { id: "same", label: "Tyle samo, bo pojemność C jest stała." },
+      ],
+      correct: "4x",
+    },
+    calc: {
+      prompt: "Oblicz energię zgromadzoną w naładowanym kondensatorze (w dżulach).",
+      label: "Energia W",
+      expected: 9.0,
+      unit: "J",
+      tol: 0.2,
+      placeholder: "np. 9,0",
+    },
+    trap:
+      "Błąd przeliczenia mikrofaradów (1 μF = 10⁻⁶ F) lub pominięcie czynnika ½ we wzorze W = ½·C·U² (co daje 18 J).",
+    solution:
+      "1. Zamieniamy pojemność na farady: C = 200 μF = 200 · 10⁻⁶ F = 2 · 10⁻⁴ F.\n" +
+      "2. Energia kondensatora: W = ½ · C · U² = 0,5 · 2·10⁻⁴ · 300² = 10⁻⁴ · 90 000 = 9,0 J.",
+    meta: {
+      license: "CC-BY-NC-SA-4.0",
+      tier: "noncommercial",
+      author: "MIT OpenCourseWare 8.02 (adaptacja fizLOGOS)",
+      source: "MIT OpenCourseWare · Electricity & Magnetism",
+      sourceUrl: "https://ocw.mit.edu/",
+      licenseVerifiedAt: "2026-12-23",
+      modified: true,
+    },
+  },
+
+  /* --- WeBWorK Open Problem Library (CC BY-NC-SA 3.0) --- */
+  {
+    id: "nc-opl-doppler",
+    category: "oer-nc",
+    topic: "FO01",
+    section: "Fale i optyka",
+    level: "pr",
+    title: "Syrena zbliżającej się karetki",
+    context:
+      "Karetka jedzie w stronę nieruchomego przechodnia z prędkością v_z = 34 m/s, nadając sygnał o częstotliwości f₀ = 900 Hz. Prędkość dźwięku w powietrzu wynosi v = 340 m/s.",
+    prediction: {
+      prompt: "Jaką częstotliwość słyszy przechodzień w porównaniu z f₀ = 900 Hz?",
+      options: [
+        { id: "higher", label: "Wyższą niż 900 Hz — czoła fal przed jadącą karetką zagęszczają się." },
+        { id: "lower", label: "Niższą niż 900 Hz, bo długość fali rośnie." },
+        { id: "same", label: "Równą 900 Hz, bo przechodzień stoi w miejscu." },
+      ],
+      correct: "higher",
+    },
+    calc: {
+      prompt: "Oblicz częstotliwość dźwięku słyszaną przez przechodnia (w hercach).",
+      label: "Częstotliwość f_obs",
+      expected: 1000,
+      unit: "Hz",
+      tol: 15,
+      placeholder: "np. 1000",
+    },
+    trap:
+      "Wstawienie plusa zamiast minusa w mianowniku f₀·v/(v + v_z) = 818 Hz (to wzór dla źródła ODDALAJĄCEGO się!).",
+    solution:
+      "1. Dla źródła zbliżającego się do nieruchomego obserwatora: f_obs = f₀ · v / (v − v_z).\n" +
+      "2. Podstawiamy dane: f_obs = 900 · 340 / (340 − 34) = 900 · 340 / 306 = 900 / 0,9 = 1000 Hz.",
+    meta: {
+      license: "CC-BY-NC-SA-3.0",
+      tier: "noncommercial",
+      author: "WeBWorK Open Problem Library (adaptacja fizLOGOS)",
+      source: "WeBWorK OPL · Physics",
+      sourceUrl: "https://github.com/openwebwork/webwork-open-problem-library",
+      licenseVerifiedAt: "2026-12-23",
+      modified: true,
+    },
+  },
+];
+
+/* =====================================================================
    fizLOGOS — Wyzwania i paradoksy (src/modules/challenges.js)
    Paczka A: 8 autorskich zadań megakreatywnych + 6 paradoksów z domeny publicznej.
    Wszystkie 14 pozycji należy do warstwy komercyjnej (commercial).
@@ -30606,7 +31473,7 @@ window.FizChallenges = (() => {
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
       if (raw && Array.isArray(raw.solved)) {
-        const valid = new Set(ITEMS.map(x => x.id));
+        const valid = new Set(ALL_ITEMS.map(x => x.id));
         return new Set(raw.solved.filter(id => valid.has(id)));
       }
     } catch {
@@ -30646,9 +31513,19 @@ window.FizChallenges = (() => {
       .replace(/"/g, "&quot;");
   }
 
+  function fmtRich(s) {
+    return typeof rich === "function" ? rich(String(s ?? "")) : escHtml(s);
+  }
+
+  const ALL_ITEMS = [
+    ...ITEMS,
+    ...(Array.isArray(window.FizOerCommercial) ? window.FizOerCommercial : []),
+    ...(Array.isArray(window.FizOerNonCommercial) ? window.FizOerNonCommercial : []),
+  ].filter(item => !window.FizLicenses || window.FizLicenses.isAllowed(item.meta));
+
   function validateAll() {
     const lic = window.FizLicenses;
-    return ITEMS.map(item => ({
+    return ALL_ITEMS.map(item => ({
       id: item.id,
       result: lic ? lic.validateMeta(item.meta) : { ok: false, errors: ["Brak FizLicenses"] },
     }));
@@ -30657,7 +31534,7 @@ window.FizChallenges = (() => {
   const ui = {
     category: "all",
     level: "all",
-    selectedId: ITEMS[0].id,
+    selectedId: (ALL_ITEMS[0] || ITEMS[0]).id,
     drafts: {},
     results: {},
     solved: loadSolved(),
@@ -30665,7 +31542,7 @@ window.FizChallenges = (() => {
 
   function visibleItems() {
     const lic = window.FizLicenses;
-    return ITEMS.filter(item => {
+    return ALL_ITEMS.filter(item => {
       if (lic && !lic.isAllowed(item.meta)) return false;
       if (ui.category !== "all" && item.category !== ui.category) return false;
       if (ui.level !== "all" && item.level !== ui.level) return false;
@@ -30709,9 +31586,11 @@ window.FizChallenges = (() => {
     ui.solved = loadSolved();
 
     function render() {
-      const allCount = ITEMS.length;
-      const creativeCount = ITEMS.filter(x => x.category === "creative").length;
-      const paradoxCount = ITEMS.filter(x => x.category === "paradox").length;
+      const allCount = ALL_ITEMS.length;
+      const creativeCount = ALL_ITEMS.filter(x => x.category === "creative").length;
+      const paradoxCount = ALL_ITEMS.filter(x => x.category === "paradox").length;
+      const oerCommCount = ALL_ITEMS.filter(x => x.category === "oer-comm").length;
+      const oerNcCount = ALL_ITEMS.filter(x => x.category === "oer-nc").length;
       const list = visibleItems();
 
       if (list.length && !list.some(x => x.id === ui.selectedId)) {
@@ -30719,7 +31598,8 @@ window.FizChallenges = (() => {
       }
       const item = list.find(x => x.id === ui.selectedId) || list[0] || null;
       const curIndex = item ? list.findIndex(x => x.id === item.id) : -1;
-      const solvedCount = ui.solved.size;
+      const activeIdSet = new Set(ALL_ITEMS.map(x => x.id));
+      const solvedCount = [...ui.solved].filter(id => activeIdSet.has(id)).length;
       const pct = allCount ? Math.round((solvedCount / allCount) * 100) : 0;
 
       const pillsHtml = list
@@ -30741,10 +31621,18 @@ window.FizChallenges = (() => {
         const draft = (ui.drafts[item.id] ??= { pred: "", calc: "" });
         const res = ui.results[item.id] || null;
         const isDone = ui.solved.has(item.id);
-        const catLabel = item.category === "creative" ? "Autorskie megakreatywne" : "Paradoks · Domena publiczna";
-        const catCls = item.category === "creative" ? "is-creative" : "is-paradox";
+        const catMap = {
+          creative: ["Autorskie megakreatywne", "is-creative"],
+          paradox: ["Paradoks · Domena publiczna", "is-paradox"],
+          "oer-comm": ["OER · Komercyjne (CC BY)", "is-oer-comm"],
+          "oer-nc": ["OER · Niekomercyjne (NC)", "is-oer-nc"],
+        };
+        const [catLabel, catCls] = catMap[item.category] || ["Wyzwanie", "is-creative"];
         const licBadge = window.FizLicenses ? window.FizLicenses.badgeText(item.meta) : "";
         const sourcePart = item.meta.source ? ` · ${item.meta.source}` : "";
+        const sourceLink = item.meta.sourceUrl
+          ? ` · <a href="${escHtml(item.meta.sourceUrl)}" target="_blank" rel="noopener">Źródło ↗</a>`
+          : "";
 
         const optionsHtml = item.prediction.options
           .map(opt => {
@@ -30775,7 +31663,7 @@ window.FizChallenges = (() => {
           } else {
             const solLines = item.solution
               .split("\n")
-              .map(line => `<p>${escHtml(line)}</p>`)
+              .map(line => `<p>${fmtRich(line)}</p>`)
               .join("");
             feedbackHtml = `<div class="ch-feedback ${res.bothOk ? "is-ok" : "is-bad"}">
               <div class="ch-feedback-head">
@@ -30787,7 +31675,7 @@ window.FizChallenges = (() => {
               </div>
               <div class="ch-trap">
                 <span class="ch-trap-title">Pułapka myślowa</span>
-                <p>${escHtml(item.trap)}</p>
+                <p>${fmtRich(item.trap)}</p>
               </div>
               <div class="ch-solution">
                 <span class="ch-solution-title">Wyjaśnienie krok po kroku</span>
@@ -30808,15 +31696,15 @@ window.FizChallenges = (() => {
               ${isDone ? `<span class="ch-solved-tag">✓ Zaliczone</span>` : `<span class="ch-unsolved-tag">Do rozwiązania</span>`}
             </div>
 
-            <h3 class="ch-title">${escHtml(item.title)}</h3>
-            <p class="ch-context">${escHtml(item.context)}</p>
+            <h3 class="ch-title">${fmtRich(item.title)}</h3>
+            <p class="ch-context">${fmtRich(item.context)}</p>
 
             <section class="ch-step" aria-label="Krok A: Przewidywanie">
               <div class="ch-step-head">
                 <span class="ch-step-num">Krok A</span>
                 <strong>Przewidywanie</strong>
               </div>
-              <p class="ch-step-prompt">${escHtml(item.prediction.prompt)}</p>
+              <p class="ch-step-prompt">${fmtRich(item.prediction.prompt)}</p>
               <div class="ch-choices">${optionsHtml}</div>
             </section>
 
@@ -30825,9 +31713,9 @@ window.FizChallenges = (() => {
                 <span class="ch-step-num">Krok B</span>
                 <strong>Rachunek</strong>
               </div>
-              <p class="ch-step-prompt">${escHtml(item.calc.prompt)}</p>
+              <p class="ch-step-prompt">${fmtRich(item.calc.prompt)}</p>
               <label class="ch-calc-row">
-                <span class="ch-calc-label">${escHtml(item.calc.label)}:</span>
+                <span class="ch-calc-label">${fmtRich(item.calc.label)}:</span>
                 <span class="ch-calc-input-wrap">
                   <input type="text" inputmode="decimal" autocomplete="off" class="ch-calc-input" data-ch-calc value="${escHtml(draft.calc)}" placeholder="${escHtml(item.calc.placeholder)}">
                   <span class="ch-unit">${escHtml(item.calc.unit)}</span>
@@ -30847,7 +31735,7 @@ window.FizChallenges = (() => {
             ${feedbackHtml}
 
             <footer class="ch-attribution">
-              <span>${escHtml(licBadge)}${escHtml(sourcePart)}</span>
+              <span>${escHtml(licBadge)}${escHtml(sourcePart)}${sourceLink}</span>
             </footer>
           </article>
         `;
@@ -30870,7 +31758,9 @@ window.FizChallenges = (() => {
               <div class="ch-filter-group" role="group" aria-label="Filtr kategorii">
                 <button type="button" class="ch-filter-btn" data-ch-cat="all" aria-pressed="${ui.category === "all"}">Wszystkie (${allCount})</button>
                 <button type="button" class="ch-filter-btn" data-ch-cat="creative" aria-pressed="${ui.category === "creative"}">Megakreatywne (${creativeCount})</button>
-                <button type="button" class="ch-filter-btn" data-ch-cat="paradox" aria-pressed="${ui.category === "paradox"}">Paradoksy · Domena publiczna (${paradoxCount})</button>
+                <button type="button" class="ch-filter-btn" data-ch-cat="paradox" aria-pressed="${ui.category === "paradox"}">Domena publiczna (${paradoxCount})</button>
+                ${oerCommCount ? `<button type="button" class="ch-filter-btn" data-ch-cat="oer-comm" aria-pressed="${ui.category === "oer-comm"}">OER · Komercyjne (${oerCommCount})</button>` : ""}
+                ${oerNcCount ? `<button type="button" class="ch-filter-btn is-nc-filter" data-ch-cat="oer-nc" aria-pressed="${ui.category === "oer-nc"}">OER · Niekomercyjne (${oerNcCount})</button>` : ""}
               </div>
               <div class="ch-filter-group" role="group" aria-label="Filtr poziomu">
                 <button type="button" class="ch-filter-btn" data-ch-lvl="all" aria-pressed="${ui.level === "all"}">Wszystkie poziomy</button>
@@ -30912,7 +31802,7 @@ window.FizChallenges = (() => {
     root.addEventListener("keydown", event => {
       if (event.key === "Enter" && event.target.matches("[data-ch-calc]")) {
         event.preventDefault();
-        const item = ITEMS.find(x => x.id === ui.selectedId);
+        const item = ALL_ITEMS.find(x => x.id === ui.selectedId);
         if (item) {
           checkItem(item);
           render();
@@ -30940,7 +31830,7 @@ window.FizChallenges = (() => {
         return;
       }
       if (event.target.closest("[data-ch-check]")) {
-        const item = ITEMS.find(x => x.id === ui.selectedId);
+        const item = ALL_ITEMS.find(x => x.id === ui.selectedId);
         if (item) {
           checkItem(item);
           render();
@@ -30973,7 +31863,7 @@ window.FizChallenges = (() => {
 
   return {
     STORAGE_KEY,
-    ITEMS,
+    ITEMS: ALL_ITEMS,
     mount,
     validateAll,
     getSolvedIds: () => [...loadSolved()],

@@ -298,6 +298,41 @@ sup { top: -0.45em; }
   border-left: 1px solid var(--border-strong);
 }
 
+.level-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--plate);
+  gap: 2px;
+}
+.level-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: calc(var(--radius) - 1px);
+  white-space: nowrap;
+}
+.level-switch button:hover {
+  color: var(--ink);
+}
+.level-switch button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+body[data-level="pp"] .level-switch {
+  border-color: var(--accent-cke);
+}
+body[data-level="pp"] .level-switch button[data-level-pick="pp"] {
+  background: var(--accent-cke);
+  color: #fff;
+}
+
 .progress-wrap {
   display: inline-flex;
   align-items: center;

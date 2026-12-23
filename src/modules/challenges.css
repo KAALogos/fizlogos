@@ -496,3 +496,17 @@
     justify-content: space-between;
   }
 }
+
+.ch-badge.is-oer-comm {
+  border-color: var(--accent-own);
+  color: var(--accent-own);
+  background: var(--accent-own-soft);
+}
+.ch-badge.is-oer-nc {
+  border-color: var(--accent-work);
+  color: var(--accent-work);
+  background: var(--accent-work-soft);
+}
+.ch-filter-btn.is-nc-filter {
+  border-color: var(--accent-work);
+}

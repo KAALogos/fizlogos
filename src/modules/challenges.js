@@ -591,7 +591,7 @@ window.FizChallenges = (() => {
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
       if (raw && Array.isArray(raw.solved)) {
-        const valid = new Set(ITEMS.map(x => x.id));
+        const valid = new Set(ALL_ITEMS.map(x => x.id));
         return new Set(raw.solved.filter(id => valid.has(id)));
       }
     } catch {
@@ -631,9 +631,19 @@ window.FizChallenges = (() => {
       .replace(/"/g, "&quot;");
   }
 
+  function fmtRich(s) {
+    return typeof rich === "function" ? rich(String(s ?? "")) : escHtml(s);
+  }
+
+  const ALL_ITEMS = [
+    ...ITEMS,
+    ...(Array.isArray(window.FizOerCommercial) ? window.FizOerCommercial : []),
+    ...(Array.isArray(window.FizOerNonCommercial) ? window.FizOerNonCommercial : []),
+  ].filter(item => !window.FizLicenses || window.FizLicenses.isAllowed(item.meta));
+
   function validateAll() {
     const lic = window.FizLicenses;
-    return ITEMS.map(item => ({
+    return ALL_ITEMS.map(item => ({
       id: item.id,
       result: lic ? lic.validateMeta(item.meta) : { ok: false, errors: ["Brak FizLicenses"] },
     }));
@@ -642,7 +652,7 @@ window.FizChallenges = (() => {
   const ui = {
     category: "all",
     level: "all",
-    selectedId: ITEMS[0].id,
+    selectedId: (ALL_ITEMS[0] || ITEMS[0]).id,
     drafts: {},
     results: {},
     solved: loadSolved(),
@@ -650,7 +660,7 @@ window.FizChallenges = (() => {
 
   function visibleItems() {
     const lic = window.FizLicenses;
-    return ITEMS.filter(item => {
+    return ALL_ITEMS.filter(item => {
       if (lic && !lic.isAllowed(item.meta)) return false;
       if (ui.category !== "all" && item.category !== ui.category) return false;
       if (ui.level !== "all" && item.level !== ui.level) return false;
@@ -694,9 +704,11 @@ window.FizChallenges = (() => {
     ui.solved = loadSolved();
 
     function render() {
-      const allCount = ITEMS.length;
-      const creativeCount = ITEMS.filter(x => x.category === "creative").length;
-      const paradoxCount = ITEMS.filter(x => x.category === "paradox").length;
+      const allCount = ALL_ITEMS.length;
+      const creativeCount = ALL_ITEMS.filter(x => x.category === "creative").length;
+      const paradoxCount = ALL_ITEMS.filter(x => x.category === "paradox").length;
+      const oerCommCount = ALL_ITEMS.filter(x => x.category === "oer-comm").length;
+      const oerNcCount = ALL_ITEMS.filter(x => x.category === "oer-nc").length;
       const list = visibleItems();
 
       if (list.length && !list.some(x => x.id === ui.selectedId)) {
@@ -704,7 +716,8 @@ window.FizChallenges = (() => {
       }
       const item = list.find(x => x.id === ui.selectedId) || list[0] || null;
       const curIndex = item ? list.findIndex(x => x.id === item.id) : -1;
-      const solvedCount = ui.solved.size;
+      const activeIdSet = new Set(ALL_ITEMS.map(x => x.id));
+      const solvedCount = [...ui.solved].filter(id => activeIdSet.has(id)).length;
       const pct = allCount ? Math.round((solvedCount / allCount) * 100) : 0;
 
       const pillsHtml = list
@@ -726,10 +739,18 @@ window.FizChallenges = (() => {
         const draft = (ui.drafts[item.id] ??= { pred: "", calc: "" });
         const res = ui.results[item.id] || null;
         const isDone = ui.solved.has(item.id);
-        const catLabel = item.category === "creative" ? "Autorskie megakreatywne" : "Paradoks · Domena publiczna";
-        const catCls = item.category === "creative" ? "is-creative" : "is-paradox";
+        const catMap = {
+          creative: ["Autorskie megakreatywne", "is-creative"],
+          paradox: ["Paradoks · Domena publiczna", "is-paradox"],
+          "oer-comm": ["OER · Komercyjne (CC BY)", "is-oer-comm"],
+          "oer-nc": ["OER · Niekomercyjne (NC)", "is-oer-nc"],
+        };
+        const [catLabel, catCls] = catMap[item.category] || ["Wyzwanie", "is-creative"];
         const licBadge = window.FizLicenses ? window.FizLicenses.badgeText(item.meta) : "";
         const sourcePart = item.meta.source ? ` · ${item.meta.source}` : "";
+        const sourceLink = item.meta.sourceUrl
+          ? ` · <a href="${escHtml(item.meta.sourceUrl)}" target="_blank" rel="noopener">Źródło ↗</a>`
+          : "";
 
         const optionsHtml = item.prediction.options
           .map(opt => {
@@ -760,7 +781,7 @@ window.FizChallenges = (() => {
           } else {
             const solLines = item.solution
               .split("\n")
-              .map(line => `<p>${escHtml(line)}</p>`)
+              .map(line => `<p>${fmtRich(line)}</p>`)
               .join("");
             feedbackHtml = `<div class="ch-feedback ${res.bothOk ? "is-ok" : "is-bad"}">
               <div class="ch-feedback-head">
@@ -772,7 +793,7 @@ window.FizChallenges = (() => {
               </div>
               <div class="ch-trap">
                 <span class="ch-trap-title">Pułapka myślowa</span>
-                <p>${escHtml(item.trap)}</p>
+                <p>${fmtRich(item.trap)}</p>
               </div>
               <div class="ch-solution">
                 <span class="ch-solution-title">Wyjaśnienie krok po kroku</span>
@@ -793,15 +814,15 @@ window.FizChallenges = (() => {
               ${isDone ? `<span class="ch-solved-tag">✓ Zaliczone</span>` : `<span class="ch-unsolved-tag">Do rozwiązania</span>`}
             </div>
 
-            <h3 class="ch-title">${escHtml(item.title)}</h3>
-            <p class="ch-context">${escHtml(item.context)}</p>
+            <h3 class="ch-title">${fmtRich(item.title)}</h3>
+            <p class="ch-context">${fmtRich(item.context)}</p>
 
             <section class="ch-step" aria-label="Krok A: Przewidywanie">
               <div class="ch-step-head">
                 <span class="ch-step-num">Krok A</span>
                 <strong>Przewidywanie</strong>
               </div>
-              <p class="ch-step-prompt">${escHtml(item.prediction.prompt)}</p>
+              <p class="ch-step-prompt">${fmtRich(item.prediction.prompt)}</p>
               <div class="ch-choices">${optionsHtml}</div>
             </section>
 
@@ -810,9 +831,9 @@ window.FizChallenges = (() => {
                 <span class="ch-step-num">Krok B</span>
                 <strong>Rachunek</strong>
               </div>
-              <p class="ch-step-prompt">${escHtml(item.calc.prompt)}</p>
+              <p class="ch-step-prompt">${fmtRich(item.calc.prompt)}</p>
               <label class="ch-calc-row">
-                <span class="ch-calc-label">${escHtml(item.calc.label)}:</span>
+                <span class="ch-calc-label">${fmtRich(item.calc.label)}:</span>
                 <span class="ch-calc-input-wrap">
                   <input type="text" inputmode="decimal" autocomplete="off" class="ch-calc-input" data-ch-calc value="${escHtml(draft.calc)}" placeholder="${escHtml(item.calc.placeholder)}">
                   <span class="ch-unit">${escHtml(item.calc.unit)}</span>
@@ -832,7 +853,7 @@ window.FizChallenges = (() => {
             ${feedbackHtml}
 
             <footer class="ch-attribution">
-              <span>${escHtml(licBadge)}${escHtml(sourcePart)}</span>
+              <span>${escHtml(licBadge)}${escHtml(sourcePart)}${sourceLink}</span>
             </footer>
           </article>
         `;
@@ -855,7 +876,9 @@ window.FizChallenges = (() => {
               <div class="ch-filter-group" role="group" aria-label="Filtr kategorii">
                 <button type="button" class="ch-filter-btn" data-ch-cat="all" aria-pressed="${ui.category === "all"}">Wszystkie (${allCount})</button>
                 <button type="button" class="ch-filter-btn" data-ch-cat="creative" aria-pressed="${ui.category === "creative"}">Megakreatywne (${creativeCount})</button>
-                <button type="button" class="ch-filter-btn" data-ch-cat="paradox" aria-pressed="${ui.category === "paradox"}">Paradoksy · Domena publiczna (${paradoxCount})</button>
+                <button type="button" class="ch-filter-btn" data-ch-cat="paradox" aria-pressed="${ui.category === "paradox"}">Domena publiczna (${paradoxCount})</button>
+                ${oerCommCount ? `<button type="button" class="ch-filter-btn" data-ch-cat="oer-comm" aria-pressed="${ui.category === "oer-comm"}">OER · Komercyjne (${oerCommCount})</button>` : ""}
+                ${oerNcCount ? `<button type="button" class="ch-filter-btn is-nc-filter" data-ch-cat="oer-nc" aria-pressed="${ui.category === "oer-nc"}">OER · Niekomercyjne (${oerNcCount})</button>` : ""}
               </div>
               <div class="ch-filter-group" role="group" aria-label="Filtr poziomu">
                 <button type="button" class="ch-filter-btn" data-ch-lvl="all" aria-pressed="${ui.level === "all"}">Wszystkie poziomy</button>
@@ -897,7 +920,7 @@ window.FizChallenges = (() => {
     root.addEventListener("keydown", event => {
       if (event.key === "Enter" && event.target.matches("[data-ch-calc]")) {
         event.preventDefault();
-        const item = ITEMS.find(x => x.id === ui.selectedId);
+        const item = ALL_ITEMS.find(x => x.id === ui.selectedId);
         if (item) {
           checkItem(item);
           render();
@@ -925,7 +948,7 @@ window.FizChallenges = (() => {
         return;
       }
       if (event.target.closest("[data-ch-check]")) {
-        const item = ITEMS.find(x => x.id === ui.selectedId);
+        const item = ALL_ITEMS.find(x => x.id === ui.selectedId);
         if (item) {
           checkItem(item);
           render();
@@ -958,7 +981,7 @@ window.FizChallenges = (() => {
 
   return {
     STORAGE_KEY,
-    ITEMS,
+    ITEMS: ALL_ITEMS,
     mount,
     validateAll,
     getSolvedIds: () => [...loadSolved()],

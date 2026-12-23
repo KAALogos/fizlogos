@@ -8,9 +8,10 @@ ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "src"
 ASSETS = ("cke-1", "cke-2", "cke-3", "cke-options", "own-1", "own-2", "own-3")
 
-# Pliki zadań dopuszczone wyłącznie w warstwie niekomercyjnej (--tier full),
+# Pliki dopuszczone wyłącznie w warstwie niekomercyjnej (--tier full),
 # automatycznie pomijane przy budowaniu paczki komercyjnej (--tier commercial).
 NONCOMMERCIAL_TASKS = ()
+NONCOMMERCIAL_APP_FILES = ("modules/oer-nc-pack.js",)
 
 _COMMERCIAL_FORBIDDEN = re.compile(
     r'tier\s*:\s*["\']noncommercial["\']|license\s*:\s*["\']CC-BY-(?:NC|SA)',
@@ -47,8 +48,11 @@ def build(output, tier="full"):
         task_files.extend(NONCOMMERCIAL_TASKS)
     app_files = [
         "modules/license-tiers.js", "modules/curriculum-levels.js", "app.js",
-        "modules/graph-lab.js", "modules/problem-gen.js", "modules/challenges.js", "modules/trainer.js", "modules/tour.js",
+        "modules/graph-lab.js", "modules/problem-gen.js", "modules/oer-pp-commercial.js",
     ]
+    if tier == "full":
+        app_files.extend(NONCOMMERCIAL_APP_FILES)
+    app_files.extend(["modules/challenges.js", "modules/trainer.js", "modules/tour.js"])
     if tier == "commercial":
         _audit_commercial_sources(task_files + app_files)
 

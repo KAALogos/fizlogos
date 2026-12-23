@@ -87,13 +87,24 @@ with sync_playwright() as pw:
     assert page.locator("body").get_attribute("data-mode") == "study"
     assert page.locator(".exam-banner").is_hidden()
 
-    # Warstwa poziomów podstawy programowej (Fizyka podstawowa / rozszerzona)
+    # Warstwa poziomów podstawy programowej (Fizyka podstawowa / rozszerzona) + przełącznik #level-switch
     lvl_summary = page.evaluate("FizLevels.getLevelSummary(bundles)")
     assert lvl_summary["totalTopics"] == 42 and not lvl_summary["unmapped"], lvl_summary
     assert lvl_summary["ppTopics"] + lvl_summary["prOnlyTopics"] == 42, lvl_summary
 
     page.locator("#home-open").click()
     page.locator("#home-view").wait_for(state="visible")
+    page.locator('#level-switch [data-level-pick="pp"]').click()
+    assert page.locator("body").get_attribute("data-level") == "pp"
+    assert page.locator(".home-sec-card").count() == 11
+    assert page.locator(".home-sim-card").count() == lvl_summary["ppTopics"]
+    assert page.locator('.home-sec-card[data-home-section="Bryła sztywna"]').count() == 0
+    if shots:
+        page.screenshot(path=f"{shots}/level-pp-home.png")
+    page.locator('#level-switch [data-level-pick="pr"]').click()
+    assert page.locator("body").get_attribute("data-level") == "pr"
+    assert page.locator(".home-sec-card").count() == 12
+    assert page.locator(".home-sim-card").count() == 42
 
     # Kliknięcie kafla symulacji otwiera temat z symulacją
     page.locator('.home-sim-card').first.click()
