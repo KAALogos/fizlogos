@@ -3,16 +3,36 @@ const STORAGE = "fizlogos.postep.v3";
 const STORAGE_OLD = "fizlogos.termolab.v1";
 const THEME_KEY = "fizlogos.theme.v1";
 const THEMES = new Set(["monografia", "laboratorium", "antracyt"]);
+const FONT_SCALE_KEY = "fizlogos.fontscale.v1";
+const FONT_MIN = 0.9, FONT_MAX = 1.4, FONT_STEP = 0.1;
+let currentFontScale = 1;
 function applyTheme(theme){
   const t = THEMES.has(theme) ? theme : "monografia";
   document.documentElement.dataset.theme = t;
   document.querySelectorAll("[data-theme-pick]").forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.themePick === t)));
   try{ localStorage.setItem(THEME_KEY, t); }catch{/* plik lokalny */}
 }
+function applyFontScale(val){
+  const raw = Number(val);
+  const clamped = Number.isFinite(raw) ? Math.min(FONT_MAX, Math.max(FONT_MIN, raw)) : 1;
+  const s = Math.round(clamped * 10) / 10;
+  currentFontScale = s;
+  document.documentElement.style.setProperty("--font-scale", String(s));
+  const pct = $("font-pct");
+  if(pct) pct.textContent = `${Math.round(s * 100)}%`;
+  const dec = document.querySelector('#font-switch [data-font-step="-1"]');
+  const inc = document.querySelector('#font-switch [data-font-step="1"]');
+  if(dec) dec.disabled = s <= FONT_MIN + 1e-6;
+  if(inc) inc.disabled = s >= FONT_MAX - 1e-6;
+  try{ localStorage.setItem(FONT_SCALE_KEY, String(s)); }catch{/* plik lokalny */}
+}
 (() => {
   let saved = "monografia";
   try{ saved = localStorage.getItem(THEME_KEY) || "monografia"; }catch{/* plik lokalny */}
   applyTheme(saved);
+  let savedScale = 1;
+  try{ const fs = localStorage.getItem(FONT_SCALE_KEY); if(fs) savedScale = Number(fs); }catch{/* plik lokalny */}
+  applyFontScale(savedScale);
   document.querySelectorAll("[data-theme-pick]").forEach(btn => {
     btn.addEventListener("click", () => {
       applyTheme(btn.dataset.themePick);
@@ -21,6 +41,14 @@ function applyTheme(theme){
       document.querySelectorAll(".sketch canvas").forEach(c => c._redraw?.());
       if(typeof redrawSimLab==="function")redrawSimLab();
     });
+  });
+  $("font-switch")?.addEventListener("click", event => {
+    const stepBtn = event.target.closest("[data-font-step]");
+    if(stepBtn){
+      applyFontScale(currentFontScale + Number(stepBtn.dataset.fontStep) * FONT_STEP);
+      return;
+    }
+    if(event.target.closest("[data-font-reset]")) applyFontScale(1);
   });
 })();
 const sidesOf = b => Object.keys(b).filter(key=>/^(cke\d*|own)$/.test(key)).sort((x,y)=>(x==="own")-(y==="own")||x.localeCompare(y,undefined,{numeric:true}));
@@ -63,6 +91,9 @@ const numOf = t => {
   const idx=vis.indexOf(t);
   return idx>=0?idx+1:topicsIn(sectionOf(t)).indexOf(t)+1;
 };
+const sectionNumOf = name => SECTIONS.findIndex(s=>s.name===name)+1;
+const topicDottedOf = t => `${sectionNumOf(sectionOf(t))}.${numOf(t)}`;
+const normSearch = s => String(s??"").toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const allKeys = bundles.flatMap((b,i)=>sidesOf(b).flatMap(side=>b[side].tasks.map((_,j)=>`${i}-${side}-${j}`)));
 function migrate(data){
   if(data.order===2)return data;
@@ -476,7 +507,7 @@ function renderChrome(){
   const visSecs=visibleSections();
   $("sections").innerHTML=visSecs.length>1?`<button type="button" class="section-switch" data-open-sections aria-controls="toc">Wszystkie działy (${visSecs.length}) ▾</button>`:"";
   if(location.hash!==`#${sec.slug}`)try{history.replaceState(null,"",`#${sec.slug}`);}catch{/* plik lokalny */}
-  $("topic-tag").textContent=b.tag;
+  $("topic-tag").textContent=`§ ${topicDottedOf(state.topic)} · ${b.tag}`;
   $("topic-title").textContent=b.title;
   $("transfer").textContent=b.transfer??"";
   const part=partOf(state.topic), theory=part==="theory";
@@ -513,22 +544,59 @@ function renderChrome(){
 }
 
 const tocOpen=new Set();
+let tocQuery="";
 const sectionsOf = topic => (intros[topic]?.html.match(/<h4>.*?<\/h4>/g)??[]).map(h=>h.slice(4,-5));
+function ensureTocShell(){
+  const toc=$("toc");
+  if(toc.querySelector("#toc-tree"))return;
+  toc.innerHTML=`<div class="toc-head"><strong>Spis treści</strong><button type="button" class="toc-close" data-toc-close aria-label="Zamknij spis treści">×</button></div>
+  <div class="toc-search-wrap"><input type="search" id="toc-search" placeholder="Szukaj działu lub tematu…" aria-label="Szukaj działu lub tematu" autocomplete="off"></div>
+  <div id="toc-tree" class="toc-tree"></div>`;
+  toc.querySelector("#toc-search").addEventListener("input",event=>{
+    tocQuery=event.target.value;
+    renderToc();
+  });
+}
+function clearTocQuery(){
+  if(!tocQuery)return;
+  tocQuery="";
+  const inp=$("toc-search");
+  if(inp)inp.value="";
+}
 function renderToc(){
-  const part=partOf(state.topic), toc=$("toc");
+  ensureTocShell();
+  const part=partOf(state.topic), toc=$("toc"), tree=$("toc-tree");
   toc.querySelectorAll("details[data-topic-toc]").forEach(node=>node.querySelector("summary").getAttribute("aria-current")==="true"?tocOpen.delete(node.dataset.topicToc):node.open?tocOpen.add(node.dataset.topicToc):tocOpen.delete(node.dataset.topicToc));
   const item=(t,step)=>step==="theory"
     ?sectionsOf(t).map((title,i)=>`<li><button type="button" data-toc-go="${t}:theory" data-section="${i}">${title}</button></li>`).join("")
     :bundles[t][step].tasks.map((task,j)=>`<li><button type="button" data-toc-go="${t}:${step}" data-subtask="${j}" aria-current="${t===state.topic&&step===part&&!state.compare&&j===(Number.isInteger(state.tabs[`${t}-${step}`])?state.tabs[`${t}-${step}`]:0)?"true":"false"}"><span class="toc-id">${task.id}</span> ${rich(task.title)}${state.attempted[`${t}-${step}-${j}`]?" "+markOf(taskStatus(`${t}-${step}-${j}`),"toc-done"):""}</button></li>`).join("");
   const current=sectionOf(state.topic);
   const visSecs=visibleSections();
-  toc.innerHTML=`<div class="toc-head"><strong>Spis treści</strong><button type="button" class="toc-close" data-toc-close aria-label="Zamknij spis treści">×</button></div>
-  ${visSecs.length>1?`<div class="toc-sections" role="group" aria-label="Działy">${sectionButtons(current)}</div>`:""}
-  <ol class="toc-topics">${visibleTopicsIn(current).map(t=>{
+  const rawQ=tocQuery.trim(), q=normSearch(rawQ);
+  const renderTopicItem=t=>{
     const b=bundles[t], steps=stepsOf(t), done=steps.filter(step=>stepDone(t,step)).length;
-    return `<li><details data-topic-toc="${t}" ${t===state.topic||tocOpen.has(String(t))?"open":""}><summary data-topic-sum="${t}" aria-current="${t===state.topic}"${t===state.topic?' class="toc-current"':""}><span class="toc-no">${numOf(t)}</span><span class="toc-title">${rich(b.title)}</span><small>${done===steps.length?"ukończony":`${done}/${steps.length} kroków`}</small></summary>
+    const isOpen=!q?(t===state.topic||tocOpen.has(String(t))):(t===state.topic);
+    return `<li><details data-topic-toc="${t}" ${isOpen?"open":""}><summary data-topic-sum="${t}" aria-current="${t===state.topic}"${t===state.topic?' class="toc-current"':""}><span class="toc-no">${topicDottedOf(t)}</span><span class="toc-title">${rich(b.title)}</span><small>${done===steps.length?"ukończony":`${done}/${steps.length} kroków`}</small></summary>
     <ol class="toc-steps">${steps.map(step=>`<li><button type="button" class="toc-step" data-toc-go="${t}:${step}" aria-current="${t===state.topic&&step===part?"location":"false"}">${stepName(t,step)}${stepDone(t,step)?" "+markOf(stepBad(t,step)?"bad":"ok","toc-done"):""}</button>
-      ${t===state.topic&&step===part?`<ol class="toc-items">${item(t,step)}</ol>`:""}</li>`).join("")}</ol></details></li>`;}).join("")}</ol>`;
+      ${t===state.topic&&step===part?`<ol class="toc-items">${item(t,step)}</ol>`:""}</li>`).join("")}</ol></details></li>`;
+  };
+  const groups=[];
+  for(const sec of visSecs){
+    const topics=visibleTopicsIn(sec.name);
+    const secMatches=!q||normSearch(sec.name).includes(q)||sec.dzial.toLowerCase()===q;
+    const matchedTopics=q?topics.filter(t=>normSearch(bundles[t].title).includes(q)||normSearch(bundles[t].code).includes(q)||topicDottedOf(t).includes(q)):topics;
+    if(q&&!secMatches&&!matchedTopics.length)continue;
+    const isCurrentSec=sec.name===current;
+    const isExpanded=Boolean(q?true:isCurrentSec);
+    const listToShow=q&&!secMatches?matchedTopics:topics;
+    groups.push(`<div class="toc-mod-group${isExpanded?" is-open":""}">
+      <div class="toc-sections" role="group" aria-label="Dział ${sec.dzial}">
+        <button type="button" class="toc-mod-row" data-section-go="${esc(sec.name)}" aria-pressed="${isCurrentSec}" aria-expanded="${isExpanded}">${sec.dzial}.&nbsp;<span class="toc-sec-name">${esc(sec.name)}</span><span class="toc-sec-chev" aria-hidden="true">${isExpanded?"▾":"›"}</span></button>
+      </div>
+      ${isExpanded?`<ol class="toc-topics">${listToShow.map(renderTopicItem).join("")}</ol>`:""}
+    </div>`);
+  }
+  tree.innerHTML=groups.length?groups.join(""):`<div class="toc-empty">Brak wyników dla „${esc(rawQ)}”.</div>`;
   spyToc();
 }
 function spyToc(){
@@ -557,15 +625,17 @@ window.addEventListener("scroll",()=>{if(spyQueued)return;spyQueued=true;request
 $("toc").addEventListener("click",event=>{
   if(event.target.closest("[data-toc-close]")){setToc(false);$("toc-toggle").focus();return;}
   const sec=event.target.closest("[data-section-go]");
-  if(sec){goSection(sec.dataset.sectionGo);renderToc();return;}
+  if(sec){clearTocQuery();goSection(sec.dataset.sectionGo);renderToc();return;}
   const sum=event.target.closest("summary[data-topic-sum]");
   if(sum){
     const t=Number(sum.dataset.topicSum);
-    if(t!==state.topic){event.preventDefault();goTo(t,partOf(t));setToc(false);}
+    if(t!==state.topic){event.preventDefault();clearTocQuery();goTo(t,partOf(t));setToc(false);}
+    else if(tocQuery){clearTocQuery();renderToc();}
     return;
   }
   const btn=event.target.closest("[data-toc-go]");if(!btn)return;
   const [t,part]=btn.dataset.tocGo.split(":"), topic=Number(t);
+  clearTocQuery();
   if(btn.dataset.subtask!==undefined)state.tabs[`${topic}-${part}`]=Number(btn.dataset.subtask);
   goTo(topic,part);
   const offset=$("part-tabs").getBoundingClientRect().height+12;
@@ -951,12 +1021,19 @@ function renderHome(){
     const bad=keys.filter(k=>taskStatus(k)==="bad").length;
     const pct=keys.length?Math.round((done/keys.length)*100):0;
     const sims=topics.filter(t=>typeof SIMS!=="undefined"&&SIMS[bundles[t].code]).length;
+    const preview=topics.slice(0,3).map(t=>bundles[t].title).join(" · ")+(topics.length>3?" · …":"");
     return `<button type="button" class="home-sec-card" data-home-section="${esc(sec.name)}">
-      <div class="home-sec-top"><span class="home-sec-num">Dział ${sec.dzial}</span><span class="home-sec-pct">${pct}%</span></div>
-      <h3 class="home-sec-title">${esc(sec.name)}</h3>
-      <p class="home-sec-meta">${topics.length} ${topics.length===1?"temat":topics.length<5?"tematy":"tematów"} · ${keys.length} zadań${sims?` · ${sims} ${sims===1?"symulacja":sims<5?"symulacje":"symulacji"}`:""}</p>
-      <div class="home-sec-bar" aria-hidden="true"><span style="width:${pct}%"></span></div>
-      <p class="home-sec-status">${done}/${keys.length} oddanych${bad?` · <strong class="is-bad-txt">${bad} do poprawy</strong>`:""}</p>
+      <span class="home-sec-num" aria-hidden="true">${sec.dzial}</span>
+      <span class="home-sec-main">
+        <h3 class="home-sec-title">${esc(sec.name)}</h3>
+        <span class="home-sec-preview">${esc(preview)}</span>
+        <span class="home-sec-meta">${topics.length} ${topics.length===1?"temat":topics.length<5?"tematy":"tematów"} · ${keys.length} zadań${sims?` · ${sims} ${sims===1?"symulacja":sims<5?"symulacje":"symulacji"}`:""}</span>
+      </span>
+      <span class="home-sec-side">
+        <span class="home-sec-status">${done}/${keys.length} (${pct}%)${bad?` · <strong class="is-bad-txt">${bad} do poprawy</strong>`:""}</span>
+        <span class="home-sec-bar" aria-hidden="true"><span style="width:${pct}%"></span></span>
+        <span class="home-sec-open">Otwórz →</span>
+      </span>
     </button>`;
   }).join("");
 
@@ -971,27 +1048,6 @@ function renderHome(){
   }).join("");
 
   const totalFigs=Object.values(intros).reduce((acc,it)=>acc+((it?.html?.match(/<svg\b/g)||[]).length),0);
-  const featuredTheory=[
-    {code:"FJ01",pitch:"Dylatacja czasu na zegarze świetlnym + bilans E₀ = mc²"},
-    {code:"FO04",pitch:"Konstrukcja obrazu rzeczywistego i pozornego w jednej skali"},
-    {code:"MG02",pitch:"Siła Lorentza, tor ładunków w polu B i ramka silnika"},
-    {code:"D2",pitch:"Wahadło matematyczne, sprężyna i pomiar okresu drgań"},
-  ].map(item=>{
-    const t=topicOf(item.code);
-    if(t===undefined||!intros[t]?.html)return "";
-    const b=bundles[t], sec=sectionInfo(sectionOf(t));
-    const m=intros[t].html.match(/<svg\b[\s\S]*?<\/svg>/i);
-    const thumb=m?`<img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(m[0])}" alt="" loading="lazy">`:"";
-    return `<button type="button" class="home-theory-card" data-home-theory="${t}">
-      <div class="home-theory-thumb" aria-hidden="true">${thumb}</div>
-      <div class="home-theory-body">
-        <span class="home-theory-code">Dział ${sec.dzial} · ${esc(b.code)}</span>
-        <h3>${esc(b.title)}</h3>
-        <p>${esc(item.pitch)}</p>
-        <span class="home-theory-cta">Otwórz teorię i symulację →</span>
-      </div>
-    </button>`;
-  }).join("");
 
   box.innerHTML=`
     <div class="wrap home-wrap">
@@ -999,10 +1055,9 @@ function renderHome(){
         <div class="home-hero-copy">
           <p class="eyebrow"><span></span> ${isPP?"Fizyka · Poziom podstawowy (zakres LO i technikum)":"Matura z fizyki · Poziom rozszerzony · Formuła 2023"}</p>
           <h1>fizLOGOS</h1>
-          <p class="home-lead">Ilustrowana teoria z ${totalFigs} planszami Quanta / Feynman, ${simTopics.length} interaktywnymi symulacjami, arkuszami CKE i pełną kartą wzorów — także offline.</p>
+          <p class="home-lead">Kurs w porządku podręcznikowym: każdy dział startuje od interaktywnej animacji i ilustrowanej teorii (${totalFigs} plansz Quanta / Feynman, ${simTopics.length} symulacji), a dalej prowadzi przez zadania CKE i kartę wzorów — także offline.</p>
           <div class="home-hero-actions">
             <button type="button" class="home-btn-primary" data-home-continue="${contTopic}">${rich(contLabel)} →</button>
-            <button type="button" class="home-btn-secondary" data-home-scroll="home-theory-showcase">Zobacz ilustrowaną teorię</button>
             <button type="button" class="home-btn-secondary" data-start-tour>Przewodnik (60 s)</button>
           </div>
         </div>
@@ -1018,10 +1073,10 @@ function renderHome(){
       <section class="home-block" aria-labelledby="home-tools-title">
         <h2 id="home-tools-title" class="home-block-title">Co chcesz zrobić?</h2>
         <div class="home-tools-grid">
-          <button type="button" class="home-tool-card is-featured-tool" data-home-scroll="home-theory-showcase">
+          <button type="button" class="home-tool-card is-featured-tool" data-home-scroll="home-sections">
             <span class="home-tool-icon" aria-hidden="true">I–XII</span>
-            <strong>Ilustrowana teoria i kurs</strong>
-            <p>${bundles.length} tematów z ${totalFigs} planszami Quanta / Feynman, arkuszami CKE, Zbiorem 2015 i zadaniami fizLOGOS.</p>
+            <strong>Spis działów i teoria</strong>
+            <p>${visSecs.length} działów i ${visTopics.length} tematów — każdy otwiera się animacją i planszami, a potem zadaniami CKE.</p>
           </button>
           <button type="button" class="home-tool-card" data-home-scroll="home-sims">
             <span class="home-tool-icon" aria-hidden="true">▶</span>
@@ -1041,20 +1096,12 @@ function renderHome(){
         </div>
       </section>
 
-      <section class="home-block home-theory-showcase" id="home-theory-showcase" aria-labelledby="home-theory-title">
-        <div class="home-block-head">
-          <h2 id="home-theory-title" class="home-block-title">Ilustrowana teoria w praktyce (${totalFigs} plansz · ${simTopics.length} symulacji)</h2>
-          <span class="home-block-sub">Każdy temat łączy plansze w stylach Quanta i Feynman z interaktywną symulacją</span>
-        </div>
-        <div class="home-theory-grid">${featuredTheory}</div>
-      </section>
-
       <section class="home-block" id="home-sections" aria-labelledby="home-sections-title">
         <div class="home-block-head">
-          <h2 id="home-sections-title" class="home-block-title">${visSecs.length} ${isPP?"działów (poziom podstawowy)":"działów kursu"}</h2>
-          <span class="home-block-sub">Tematy wewnątrz działów uporządkowane według układu podręcznika</span>
+          <h2 id="home-sections-title" class="home-block-title">Spis rozdziałów (${visSecs.length} ${isPP?"działów PP":"działów"})</h2>
+          <span class="home-block-sub">Wybierz dział — otworzy się od animacji i teorii pierwszego tematu</span>
         </div>
-        <div class="home-sections-grid">${sectionCards}</div>
+        <div class="home-sections-list">${sectionCards}</div>
       </section>
 
       <section class="home-block" id="home-sims" aria-labelledby="home-sims-title">
@@ -1075,12 +1122,14 @@ function openHome({push=true}={}){
   window.scrollTo({top:0});
 }
 function openCourse(topic=state.topic,part=partOf(topic),{scroll=true,push=true}={}){
+  const wasHome=state.view==="home";
   state.view="course";
   state.topic=validTopic(topic)?topic:startTopic();
   if(part)state.parts[state.topic]=part;
   const sec=sectionInfo(sectionOf(state.topic));
   if(push&&location.hash!==`#${sec.slug}`)try{history.pushState(null,"",`#${sec.slug}`);}catch{/* plik lokalny */}
   goTo(state.topic,partOf(state.topic),{scroll});
+  if(wasHome&&!scroll)window.scrollTo({top:0});
 }
 function renderPanels(){
   if(state.view==="home"){
@@ -1246,11 +1295,10 @@ $("home-view")?.addEventListener("click",event=>{
   const sec=event.target.closest("[data-home-section]");
   if(sec){
     const name=sec.dataset.homeSection;
-    const saved=state.lastTopic[name], t=validTopic(saved)&&sectionOf(saved)===name?saved:topicsIn(name)[0];
+    const vis=visibleTopicsIn(name);
+    const saved=state.lastTopic[name], t=validTopic(saved)&&sectionOf(saved)===name&&isTopicVisibleInLevel(saved)?saved:(vis[0]??topicsIn(name)[0]);
     openCourse(t,partOf(t),{scroll:false});return;
   }
-  const th=event.target.closest("[data-home-theory]");
-  if(th){openCourse(Number(th.dataset.homeTheory),"theory",{scroll:false});return;}
   const sim=event.target.closest("[data-home-sim]");
   if(sim){openCourse(Number(sim.dataset.homeSim),"theory",{scroll:true});return;}
   const open=event.target.closest("[data-home-open]");

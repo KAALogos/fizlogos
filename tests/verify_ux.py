@@ -40,38 +40,57 @@ with sync_playwright() as pw:
     assert order_pr == ["P4", "P1", "P2", "P5", "P3"], order_pr
     assert order_fo == ["FO01", "FO02", "FO04", "FO03"], order_fo
 
-    # 3. Kliknięcie kafla działu -> kurs, następnie powrót przez logo #brand-home
+    # 3. Kliknięcie działu w spisie rozdziałów -> 1. temat w kroku Teoria z symulacją + akordeon #toc + numeracja 8.1
+    assert page.locator("#home-theory-showcase").count() == 0
+    assert page.locator(".home-sections-list .home-sec-card").count() == 12
     page.locator('.home-sec-card[data-home-section="Prąd elektryczny"]').click()
     page.locator("#course-view").wait_for(state="visible")
     assert page.locator("#section-title").inner_text() == "Prąd elektryczny"
-    assert page.locator("#toc .toc-topics > li").first.inner_text().startswith("1\nOpór przewodnika") or "Opór przewodnika" in page.locator("#toc .toc-topics > li").first.inner_text()
+    assert page.locator("#sim-lab").is_visible()
+    assert page.locator("#topic-intro .theory-spotlight-bar").is_visible()
+    assert page.locator("#part-tabs button.is-theory-tab").is_visible()
+    assert page.locator("#toc .toc-sections button").count() == 12
+    first_toc_txt = page.locator("#toc .toc-topics > li").first.inner_text()
+    assert "8.1" in first_toc_txt and "Opór przewodnika" in first_toc_txt, first_toc_txt
     if shots:
         page.screenshot(path=f"{shots}/ux-prad-order.png")
 
-    # hashchange: #fale-optyka i powrót Wstecz do #prad i #start
-    page.evaluate("location.hash = '#fale-optyka'")
-    page.wait_for_timeout(120)
+    # Wyszukiwarka na żywo w #toc (#toc-search) bez utraty fokusu + powrót do 12 działów po kliknięciu
+    search = page.locator("#toc-search")
+    search.click()
+    search.fill("soczew")
+    assert page.evaluate("document.activeElement && document.activeElement.id === 'toc-search'")
+    assert page.locator("#toc .toc-sections button").count() == 1
+    assert page.locator("#toc .toc-topics > li").count() == 1
+    assert "10.3" in page.locator("#toc .toc-topics > li").first.inner_text()
+    page.locator('#toc summary[data-topic-sum]', has_text="Soczewki i obrazy").click()
     assert page.locator("#section-title").inner_text() == "Fale i optyka"
+    assert page.locator("#topic-title").inner_text() == "Soczewki i obrazy"
+    assert page.locator("#toc-search").input_value() == ""
+    assert page.locator("#toc .toc-sections button").count() == 12
     fo_titles = page.locator("#toc .toc-topics > li .toc-title").all_inner_texts()
     assert fo_titles[2] == "Soczewki i obrazy" and fo_titles[3] == "Dyfrakcja, interferencja i siatka dyfrakcyjna", fo_titles
+
+    # Skalowanie wielkości tekstu (A− / A+ / reset)
+    base_fs = page.evaluate("parseFloat(getComputedStyle(document.querySelector('#topic-intro .intro-body')).fontSize)")
+    page.locator('#font-switch [data-font-step="1"]').click()
+    page.locator('#font-switch [data-font-step="1"]').click()
+    assert page.locator("#font-pct").inner_text() == "120%"
+    assert page.evaluate("localStorage.getItem('fizlogos.fontscale.v1')") == "1.2"
+    big_fs = page.evaluate("parseFloat(getComputedStyle(document.querySelector('#topic-intro .intro-body')).fontSize)")
+    assert big_fs > base_fs + 2.0, (base_fs, big_fs)
+    assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth"), "desktop overflow at 120%"
+    page.locator('#font-switch [data-font-reset]').click()
+    assert page.locator("#font-pct").inner_text() == "100%"
 
     page.locator("#brand-home").click()
     page.locator("#home-view").wait_for(state="visible")
     assert page.locator("#course-view").is_hidden()
 
-    # Kliknięcie kafla podglądu teorii otwiera teorię + pasek wyróżniający + symulację
-    assert page.locator(".home-theory-card").count() == 4
-    assert page.locator(".home-theory-card .home-theory-thumb img").count() == 4
-    if shots:
-        page.locator("#home-theory-showcase").screenshot(path=f"{shots}/start-theory.png")
-    page.locator(".home-theory-card").first.click()
-    page.locator("#topic-intro .theory-spotlight-bar").wait_for(state="visible")
-    page.locator("#sim-lab").wait_for(state="visible")
-    assert page.locator("#part-tabs button.is-theory-tab").is_visible()
-    if shots:
-        page.screenshot(path=f"{shots}/course-theory-study.png")
-
     # Wyraźne odróżnienie trybu nauki i trybu egzaminu (#mode dwusegmentowy + sticky .exam-banner + #exam-exit)
+    page.locator('.home-sec-card[data-home-section="Mechanika"]').click()
+    page.locator("#course-view").wait_for(state="visible")
+    assert page.locator("#sim-lab").is_visible()
     assert page.locator("body").get_attribute("data-mode") == "study"
     assert page.locator("#mode .mode-seg-study").is_visible() and page.locator("#mode .mode-seg-exam").is_visible()
     page.locator("#mode").click()
@@ -128,12 +147,17 @@ with sync_playwright() as pw:
     assert overlay.count() == 0
     assert page.evaluate("localStorage.getItem('fizlogos.tour.seen.v1')") == "1"
 
-    # 5. Mobile 390px: strona startowa + Spotlight Tour bez poziomego przewijania
+    # 5. Mobile 390px: strona startowa (także przy 120%) + Spotlight Tour bez poziomego przewijania
     mobile = browser.new_page(viewport={"width": 390, "height": 844}, offline=True)
     mobile.on("pageerror", lambda e: errors.append(str(e)))
     mobile.goto(target)
     mobile.locator("#home-view").wait_for(state="visible")
     assert not mobile.evaluate("document.documentElement.scrollWidth > window.innerWidth"), "mobile home overflow"
+    mobile.locator('#font-switch [data-font-step="1"]').click()
+    mobile.locator('#font-switch [data-font-step="1"]').click()
+    assert mobile.locator("#font-pct").inner_text() == "120%"
+    assert not mobile.evaluate("document.documentElement.scrollWidth > window.innerWidth"), "mobile home overflow at 120%"
+    mobile.locator('#font-switch [data-font-reset]').click()
     if shots:
         mobile.screenshot(path=f"{shots}/ux-home-mobile390.png", full_page=True)
     mobile.locator("[data-start-tour]").click()

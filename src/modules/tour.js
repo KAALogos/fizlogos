@@ -23,7 +23,7 @@ var startTour = (() => {
         if (typeof openHome === "function" && state.view !== "home") openHome({ push: false });
       },
       target() {
-        return document.querySelector(".home-sections-grid") || document.getElementById("toc");
+        return document.querySelector(".home-sections-list, .home-sections-grid") || document.getElementById("toc");
       },
     },
     {

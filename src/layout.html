@@ -26,6 +26,11 @@
         <button type="button" data-level-pick="pr" aria-pressed="true">Rozszerzona</button>
         <button type="button" data-level-pick="pp" aria-pressed="false">Podstawowa</button>
       </div>
+      <div class="font-switch" id="font-switch" role="group" aria-label="Wielkość tekstu">
+        <button type="button" data-font-step="-1" title="Zmniejsz tekst" aria-label="Zmniejsz tekst">A−</button>
+        <button type="button" data-font-reset title="Domyślny rozmiar tekstu (100%)" aria-label="Domyślny rozmiar tekstu"><span id="font-pct">100%</span></button>
+        <button type="button" data-font-step="1" title="Powiększ tekst" aria-label="Powiększ tekst">A+</button>
+      </div>
       <span class="mode-pill" id="mode-pill" aria-live="polite">Tryb nauki</span>
       <span class="progress-wrap">
         <span class="progress-label" id="progress"></span>
