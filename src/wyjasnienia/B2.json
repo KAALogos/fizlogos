@@ -1,0 +1,253 @@
+{
+ "B2:maj-2026:3.1": {
+  "wiemy": [
+   "Bloczek i ciężarek stoją. Lina jest nieważka i nie ślizga się, bloczek nie ma tarcia w osi."
+  ],
+  "kroki": [
+   "Ciężarek stoi, więc naciąg liny po jego stronie równa się m_cg.",
+   "Bloczek się nie obraca, więc momenty z obu stron liny są równe.",
+   "Oba naciągi działają na ramieniu R, więc F = m_cg.",
+   "Kąt α nie ma znaczenia: lina jest zawsze styczna do bloczka."
+  ],
+  "wynik": "Poprawna odpowiedź: A (F = m_cg).",
+  "blad": "Nie mnóż przez cos α ani sin α: nieruchomy bloczek zmienia tylko kierunek siły."
+ },
+ "B2:maj-2026:3.2": {
+  "wiemy": [
+   "Ciężarek opada z przyspieszeniem g/2. Bloczek: I = m_wR^2/2."
+  ],
+  "kroki": [
+   "Ciężarek: m_c · g/2 = m_cg − F_n, więc naciąg F_n = m_cg/2.",
+   "Bloczek obraca się, bo naciągi po obu stronach są różne: (F_n − F) · R = I · ε.",
+   "Lina nie ślizga się, więc ε = a/R = g/(2R).",
+   "(F_n − F) · R = m_wR^2/2 · g/(2R), skąd F_n − F = m_wg/4.",
+   "F = m_cg/2 − m_wg/4 = g/2 · (m_c − m_w/2).",
+   "Dla mas po 2 kg: F = 9,81/2 · 1 ≈ 4,9 N."
+  ],
+  "wynik": "F = g(m_c − m_w/2)/2 ≈ 4,9 N.",
+  "blad": "Gdy bloczek ma masę i przyspiesza, naciągi po jego obu stronach nie są równe."
+ },
+ "B2:informator-4:4.1": {
+  "wiemy": [
+   "m_1 = 2 kg na R_1 = 5 cm, m_2 = 1 kg na R_2 = 12 cm, nawinięte przeciwnie."
+  ],
+  "kroki": [
+   "Każdy ciężarek chce obrócić bryłę w swoją stronę. Porównaj momenty.",
+   "Pierwszy: m_1gR_1 = 2 · 9,81 · 0,05 ≈ 0,98 N·m.",
+   "Drugi: m_2gR_2 = 1 · 9,81 · 0,12 ≈ 1,18 N·m.",
+   "Większy moment ma ciężarek drugi, więc on opada, a pierwszy się wznosi."
+  ],
+  "wynik": "Ciężarek m_1 zacznie się wznosić (B).",
+  "blad": "Nie porównuj samych mas: liczy się masa razy promień."
+ },
+ "B2:informator-4:4.2": {
+  "wiemy": [
+   "M_1 = 3 kg, M_2 = 8 kg. Bryła to dwa walce: I = M_1R_1^2/2 + M_2R_2^2/2."
+  ],
+  "kroki": [
+   "I = 3 · 0,05^2/2 + 8 · 0,12^2/2 ≈ 0,0614 kg·m^2.",
+   "Napędza różnica momentów: g(m_2R_2 − m_1R_1) = 9,81 · (0,12 − 0,10) = 0,196 N·m.",
+   "Rozpędzać trzeba bryłę i oba ciężarki: I + m_1R_1^2 + m_2R_2^2 = 0,0614 + 0,005 + 0,0144 ≈ 0,0808 kg·m^2.",
+   "ε = 0,196/0,0808 ≈ 2,43 rad/s^2.",
+   "a_1 = ε · R_1 = 2,43 · 0,05 ≈ 0,12 m/s^2."
+  ],
+  "wynik": "a_1 ≈ 0,12 m/s^2.",
+  "blad": "Przyspieszenia ciężarków są różne, bo wiszą na różnych promieniach."
+ },
+ "B2:zb:157.1": {
+  "wiemy": [
+   "Wirnik rusza z miejsca ze stałym przyspieszeniem. Jeden obrót to jeden pełny cykl wykresu strumienia."
+  ],
+  "kroki": [
+   "Strumień startuje od maksimum. Każdy kolejny szczyt to kolejny pełny obrót.",
+   "Z wykresu: po około 5 s wirnik ma za sobą 2 obroty, czyli kąt φ = 4π.",
+   "Ruch bez prędkości początkowej: φ = ε · t^2/2.",
+   "ε = 2φ/t^2 = 8π/25 ≈ 1 rad/s^2."
+  ],
+  "wynik": "ε ≈ 1 rad/s^2.",
+  "blad": "Tu ε to przyspieszenie kątowe, a nie siła elektromotoryczna z drugiego wykresu."
+ },
+ "B2:zb:66.3": {
+  "wiemy": [
+   "Lewitron to namagnesowany bąk nad magnesem. Bez obrotu od razu się przewraca."
+  ],
+  "kroki": [
+   "Nieruchomy magnes jest w równowadze nietrwałej: pole stara się obrócić go biegunem S w dół.",
+   "Wirujący bąk ma moment pędu skierowany wzdłuż osi.",
+   "Żeby go przewrócić, trzeba zmienić kierunek tego wektora, a to wymaga czasu i momentu siły.",
+   "Zamiast się przewrócić, bąk wykonuje precesję (jego oś zatacza stożek).",
+   "Tarcie o powietrze hamuje obrót. Po około 2 minutach moment pędu jest za mały i bąk spada."
+  ],
+  "wynik": "Duży moment pędu utrzymuje kierunek osi; bez obrotu nic nie przeciwdziała przewróceniu.",
+  "blad": "Obrót nie zmniejsza siły magnetycznej, tylko stabilizuje oś."
+ },
+ "B2:zb:16.1": {
+  "wiemy": [
+   "Tarcza kręci się ze stałą prędkością kątową. Lód topnieje, a woda podchodzi ku ściankom."
+  ],
+  "kroki": [
+   "Woda przesunęła się dalej od osi.",
+   "Moment bezwładności to suma mas razy kwadraty odległości od osi, więc wzrósł.",
+   "E_k = Iω^2/2, a ω się nie zmienia.",
+   "Większe I oznacza większą energię. Dostarcza ją napęd tarczy."
+  ],
+  "wynik": "Poprawny wybór: 1 C.",
+  "blad": "Nie stosuj zachowania momentu pędu: silnik tarczy działa na układ."
+ },
+ "B2:zb:17.1": {
+  "wiemy": [
+   "Krążek 2 kg, wiadro 0,5 kg, w ostatnim pomiarze 2,5 kg wody. Tabela liczona dla g = 10 m/s^2."
+  ],
+  "kroki": [
+   "Masa opadająca: M = 0,5 + 2,5 = 3 kg.",
+   "Wiadro: M·a = M·g − N.",
+   "Krążek: N·R = I·ε, a I = m_kR^2/2 i ε = a/R. Stąd N = m_k·a/2 = 1 kg · a.",
+   "Dodaj równania: (3 + 1)·a = 3·10.",
+   "a = 7,5 m/s^2."
+  ],
+  "wynik": "a = 7,5 m/s^2.",
+  "blad": "Masy krążka nie dodajesz w całości: wchodzi jej połowa."
+ },
+ "B2:zb:17.2": {
+  "wiemy": [
+   "a = Mg/(M + m_k/2), gdzie M to masa wiadra z wodą."
+  ],
+  "kroki": [
+   "Zdanie 1. a zmienia się z ilością wody, więc ε = a/R też. Fałsz.",
+   "Zdanie 2. Masa wiadra jest częścią M, więc wpływa na a. Fałsz.",
+   "Zdanie 3. We wzorze na a nie ma promienia R. Prawda."
+  ],
+  "wynik": "Odpowiedzi: F, F, P.",
+  "blad": "Promień wpływa na przyspieszenie kątowe, ale nie na liniowe."
+ },
+ "B2:zb:20.1": {
+  "wiemy": [
+   "Sfera zewnętrzna: 58 kg, r = 1,6 m. Wewnętrzna: 22 kg, r = 1 m. Walec: 80 kg, długość 2 m, oś prostopadła do niego."
+  ],
+  "kroki": [
+   "Momenty bezwładności części dodają się.",
+   "Zewnętrzna sfera: 2/3 · 58 · 1,6^2 ≈ 98,99.",
+   "Wewnętrzna: 2/3 · 22 · 1^2 ≈ 14,67.",
+   "Walec względem osi prostopadłej (wzór jak dla pręta): 80 · 2^2/12 ≈ 26,67.",
+   "Suma: 98,99 + 14,67 + 26,67 ≈ 140,32 kg·m^2."
+  ],
+  "wynik": "I ≈ 140,32 kg·m^2.",
+  "blad": "Do wzorów podstawiaj promienie, nie średnice."
+ },
+ "B2:zb:23.4": {
+  "wiemy": [
+   "T = 2π·√(I/(mgd)). Magnes traktujemy jako punkt i mocujemy dokładnie na osi obrotu."
+  ],
+  "kroki": [
+   "Masa na osi ma odległość r = 0, więc nie zwiększa I.",
+   "Nowy środek ciężkości jest bliżej osi: masa rośnie, a d maleje.",
+   "Iloczyn m·d to suma mas razy odległości, a magnes wnosi zero. Zostaje taki sam.",
+   "I/(md) się nie zmienia, więc okres też nie."
+  ],
+  "wynik": "Poprawny wybór: 2 B.",
+  "blad": "Większa masa nie zmienia tu okresu: trzeba patrzeć na cały iloraz I/(md)."
+ },
+ "B2:zb:31.3": {
+  "wiemy": [
+   "Dwa koła zębate o różnych promieniach łączy łańcuch."
+  ],
+  "kroki": [
+   "Łańcuch się nie rozciąga, więc brzegi obu kół mają tę samą prędkość liniową. A jest prawdziwe.",
+   "Siła łańcucha jest ta sama, a ramiona różne, więc momenty są różne. B jest prawdziwe.",
+   "Przy tej samej prędkości brzegu większe koło obraca się rzadziej. C jest prawdziwe.",
+   "Prędkość kątowa ω = v/r zależy od promienia, więc nie jest taka sama. D jest nieprawdziwe."
+  ],
+  "wynik": "Zdanie nieprawdziwe: D.",
+  "blad": "Czytaj polecenie: szukasz zdania fałszywego."
+ },
+ "B2:zb:35.1": {
+  "wiemy": [
+   "Wirnik: jednorodne koło, m = 1500 kg, R = 0,8 m. Częstotliwość spada z 3000 do 2100 obr/min."
+  ],
+  "kroki": [
+   "Zamień na obroty na sekundę: 50 Hz i 35 Hz.",
+   "I = mR^2/2 = 1500 · 0,64/2 = 480 kg·m^2.",
+   "E = Iω^2/2, a ω = 2πf.",
+   "Do użycia jest różnica: ΔE = 480/2 · 4π^2 · (50^2 − 35^2).",
+   "ΔE ≈ 1,2 · 10^7 J = 12 MJ."
+  ],
+  "wynik": "Można było wykorzystać około 12 MJ.",
+  "blad": "Nie odejmuj częstotliwości przed podniesieniem do kwadratu."
+ },
+ "B2:zb:35.2": {
+  "wiemy": [
+   "Masa, promień i maksymalna częstotliwość mają zostać bez zmian. Zasięg zależy od zgromadzonej energii."
+  ],
+  "kroki": [
+   "Energia: E = Iω^2/2. Skoro ω się nie zmienia, trzeba zwiększyć I.",
+   "I rośnie, gdy masa jest dalej od osi.",
+   "Przenieś więc materiał ze środka na obwód: koło wydrążone, a najlepiej pierścień.",
+   "Pierścień ma I = mR^2, dwa razy więcej niż pełne koło."
+  ],
+  "wynik": "Przesunąć masę ku obwodowi (cieńszy środek, grubszy brzeg), aby zwiększyć moment bezwładności.",
+  "blad": "Samo „zrobić większe koło” łamie warunek o niezmienionym promieniu."
+ },
+ "B2:zb:37.1": {
+  "wiemy": [
+   "Żyrokompas to szybko wirująca kula w obudowie, niezależna od magnetyzmu."
+  ],
+  "kroki": [
+   "Zdanie 1. Wirujące ciało ma duży moment pędu i utrzymuje kierunek osi. Prawda.",
+   "Zdanie 2. Żyrokompas nie ma igły magnetycznej, więc nie szuka biegunów magnetycznych. Fałsz.",
+   "Zdanie 3. Skoro nie korzysta z pola magnetycznego, zakłócenia mu nie szkodzą. Prawda."
+  ],
+  "wynik": "Odpowiedzi: P, F, P.",
+  "blad": "Nie myl żyrokompasu ze zwykłym kompasem."
+ },
+ "B2:zb:37.3": {
+  "wiemy": [
+   "Krążek: m = 0,8 kg, R = 0,1 m, rozpędzany do 40 000 obr/min."
+  ],
+  "kroki": [
+   "I = mR^2/2 = 0,8 · 0,01/2 = 0,004 kg·m^2.",
+   "f = 40 000/60 ≈ 666,7 Hz.",
+   "ω = 2πf ≈ 4189 rad/s.",
+   "Praca równa się energii: W = Iω^2/2 = 0,002 · 4189^2 ≈ 35 100 J."
+  ],
+  "wynik": "W ≈ 35,1 kJ.",
+  "blad": "Obroty na minutę trzeba najpierw zamienić na radiany na sekundę."
+ },
+ "B2:own:2.1": {
+  "wiemy": [
+   "Bęben R = 0,2 m, ładunek 4 kg wisi nieruchomo."
+  ],
+  "kroki": [
+   "Ładunek stoi, więc naciąg T = mg = 4 · 9,81 = 39,24 N.",
+   "Lina działa na bęben momentem T · R.",
+   "Silnik musi go zrównoważyć: M_s = 39,24 · 0,2 = 7,848 N·m."
+  ],
+  "wynik": "M_s = 7,848 N·m.",
+  "blad": "Moment to siła razy promień, nie sama siła."
+ },
+ "B2:own:2.2": {
+  "wiemy": [
+   "M_s = 11,048 N·m, I = 0,16 kg·m^2, m = 4 kg, R = 0,2 m."
+  ],
+  "kroki": [
+   "Ładunek: T − mg = ma.",
+   "Bęben: M_s − TR = Iε, a a = εR.",
+   "Po podstawieniu T: M_s − mgR = (I + mR^2) · ε.",
+   "11,048 − 7,848 = 3,2 N·m, a I + mR^2 = 0,16 + 0,16 = 0,32.",
+   "ε = 10 rad/s^2, a = 10 · 0,2 = 2 m/s^2."
+  ],
+  "wynik": "a = 2 m/s^2 (w górę), ε = 10 rad/s^2.",
+  "blad": "Naciąg liny nie jest teraz równy mg."
+ },
+ "B2:own:2.3": {
+  "wiemy": [
+   "Ładunek 4 kg jedzie w górę z a = 2 m/s^2."
+  ],
+  "kroki": [
+   "Na ładunek działają T w górę i mg w dół.",
+   "T − mg = ma, więc T = m(g + a).",
+   "T = 4 · (9,81 + 2) = 47,24 N."
+  ],
+  "wynik": "T = 47,24 N.",
+  "blad": "Przy przyspieszaniu w górę naciąg jest większy od ciężaru."
+ }
+}

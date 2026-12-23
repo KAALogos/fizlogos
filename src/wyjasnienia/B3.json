@@ -1,0 +1,213 @@
+{
+ "B3:czerwiec-2025:3.1": {
+  "wiemy": [
+   "W czasie 0,2 s walec wykonał pół obrotu."
+  ],
+  "kroki": [
+   "Pół obrotu to kąt π radianów.",
+   "ω = kąt/czas = π/0,2.",
+   "ω = 5π rad/s."
+  ],
+  "wynik": "Poprawna odpowiedź: C (5π rad/s).",
+  "blad": "Pełny obrót to 2π, a nie π."
+ },
+ "B3:czerwiec-2025:3.2": {
+  "wiemy": [
+   "Punkt A był na górze (wysokość 2R), po pół obrocie dotyka podłoża."
+  ],
+  "kroki": [
+   "Bez poślizgu środek przesuwa się o pół obwodu: πR.",
+   "Punkt A przesunął się w poziomie o πR i w dół o 2R.",
+   "Przemieszczenie to przekątna (Pitagoras): √((πR)^2 + (2R)^2).",
+   "Po podzieleniu przez R: √(π^2 + 4) ≈ 3,72."
+  ],
+  "wynik": "|A_0A_1|/R = √(4 + π^2) ≈ 3,72.",
+  "blad": "Przemieszczenie to odcinek prosty, nie długość toru punktu."
+ },
+ "B3:czerwiec-2025:3.3": {
+  "wiemy": [
+   "I = 4mR^2/5, toczenie bez poślizgu z prędkością v."
+  ],
+  "kroki": [
+   "Energia ruchu toczącego = postępowa + obrotowa.",
+   "Bez poślizgu ω = v/R.",
+   "Obrotowa: Iω^2/2 = 4mR^2/5 · v^2/(2R^2) = 0,4mv^2.",
+   "Razem: 0,5mv^2 + 0,4mv^2 = 0,9mv^2."
+  ],
+  "wynik": "k = 0,9.",
+  "blad": "Nie zapomnij o energii obrotowej: sama mv^2/2 to za mało."
+ },
+ "B3:czerwiec-2026:4.1": {
+  "wiemy": [
+   "Po poziomym odcinku bryła toczy się ze stałą prędkością, bez poślizgu i bez oporów."
+  ],
+  "kroki": [
+   "Prędkość środka się nie zmienia, więc wypadkowa siła pozioma jest zerowa.",
+   "Jedyną siłą poziomą mogłoby być tarcie.",
+   "Zatem tarcie nie działa. Prędkość obrotowa też jest stała, więc zgadza się to z momentami."
+  ],
+  "wynik": "Poprawna odpowiedź: A.",
+  "blad": "Toczenie nie wymaga tarcia, jeśli nic się nie przyspiesza."
+ },
+ "B3:czerwiec-2026:4.2": {
+  "wiemy": [
+   "Bryła wtacza się pod górę (w prawo) i zwalnia."
+  ],
+  "kroki": [
+   "Zwalnia ruch środka, więc musi też zwalniać obrót.",
+   "Ciężar i nacisk nie dają momentu względem środka O. Zostaje tarcie.",
+   "Toczy się w prawo, czyli obraca zgodnie z zegarem. Hamujący moment musi być przeciwny.",
+   "Daje go tarcie w punkcie styku skierowane w górę równi (w prawo)."
+  ],
+  "wynik": "Poprawna odpowiedź: D.",
+  "blad": "Tarcie nie zawsze jest przeciwne do ruchu środka: tu działa w górę równi."
+ },
+ "B3:czerwiec-2026:4.3": {
+  "wiemy": [
+   "P_2 to punkt styku na równi. O to środek masy."
+  ],
+  "kroki": [
+   "Zdanie 1. Ciężar działa pionowo w dół z O. O nie leży pionowo nad P_2, bo równia jest pochyła, więc ramię nie jest zerowe. Fałsz.",
+   "Zdanie 2. Bryła coraz wolniej się obraca, więc moment pędu maleje (działa moment tarcia). Fałsz."
+  ],
+  "wynik": "Odpowiedzi: F, F.",
+  "blad": "Na równi punkt styku nie leży pionowo pod środkiem."
+ },
+ "B3:czerwiec-2026:4.4": {
+  "wiemy": [
+   "Obręcz: masa M, promień R. Dwa pręty: długość 2R, masa M/2 każdy, oś przez ich środki."
+  ],
+  "kroki": [
+   "Momenty bezwładności części dodają się.",
+   "Obręcz: cała masa w odległości R, więc I = MR^2.",
+   "Jeden pręt: ml^2/12 = (M/2) · (2R)^2/12 = MR^2/6.",
+   "Dwa pręty: MR^2/3.",
+   "Razem: MR^2 + MR^2/3 = 4MR^2/3."
+  ],
+  "wynik": "I = 4MR^2/3.",
+  "blad": "Dla pręta obracanego wokół środka jest ml^2/12, a nie ml^2/3."
+ },
+ "B3:czerwiec-2026:4.5": {
+  "wiemy": [
+   "Masa bryły: M + 2 · M/2 = 2M. I = 4MR^2/3, v = 1,4 m/s, g = 9,8 m/s^2."
+  ],
+  "kroki": [
+   "Energia postępowa: 2M · v^2/2 = Mv^2.",
+   "Obrotowa (ω = v/R): 4MR^2/3 · v^2/(2R^2) = 2Mv^2/3.",
+   "Razem 5Mv^2/3.",
+   "Cała zamienia się w energię potencjalną: 5Mv^2/3 = 2Mg · Δh.",
+   "Δh = 5v^2/(6g) = 5 · 1,96/58,8 ≈ 0,167 m."
+  ],
+  "wynik": "Δh_{max} ≈ 0,167 m.",
+  "blad": "Masa całej bryły to 2M, nie M."
+ },
+ "B3:grudzien-2024:3.1": {
+  "wiemy": [
+   "Walec toczy się w prawo bez poślizgu, v_S = 2,5 m/s. A na górze, B z boku."
+  ],
+  "kroki": [
+   "Prędkość punktu = prędkość środka + prędkość obrotowa względem środka (też o wartości v_S).",
+   "Na górze obie mają ten sam zwrot: v_A = 2,5 + 2,5 = 5 m/s.",
+   "Z boku (z przodu) są prostopadłe: jedna w prawo, druga w dół.",
+   "v_B = √(2,5^2 + 2,5^2) ≈ 3,54 m/s."
+  ],
+  "wynik": "v_A = 5 m/s, v_B ≈ 3,54 m/s.",
+  "blad": "Prędkości prostopadłych nie dodaje się jak liczb."
+ },
+ "B3:grudzien-2024:3.2": {
+  "wiemy": [
+   "Linka ciągnie siłą F na górze walca, w prawo. I = mR^2/2."
+  ],
+  "kroki": [
+   "Załóż, że tarcie T działa w prawo.",
+   "Ruch postępowy: ma = F + T.",
+   "Obrót wokół S: F i T kręcą w przeciwne strony: (F − T) · R = I · a/R.",
+   "Stąd F − T = ma/2.",
+   "Podstaw ma: 2(F − T) = F + T, więc T = F/3.",
+   "Wynik jest dodatni, więc zwrot był dobrze założony: tarcie działa w punkcie C w prawo."
+  ],
+  "wynik": "T_x = F/3 (w prawo), T_x/F ≈ 0,333.",
+  "blad": "Tarcie nie musi działać przeciwnie do ruchu: tu działa zgodnie z nim."
+ },
+ "B3:maj-2025:2.1": {
+  "wiemy": [
+   "W1 pełny, W2 częściowo wydrążony, te same masy, promienie i wysokość startu."
+  ],
+  "kroki": [
+   "W wydrążonym walcu masa leży dalej od osi, więc k_2 > k_1. Zdanie 1 prawdziwe.",
+   "Oba tracą tę samą energię potencjalną mgh i nie ma strat, więc energie całkowite są równe. Zdanie 2 prawdziwe.",
+   "W2 więcej energii oddaje na obrót, więc na ruch postępowy zostaje mu mniej.",
+   "Szybszy jest W1. Zdanie 3 fałszywe."
+  ],
+  "wynik": "Odpowiedzi: P, P, F.",
+  "blad": "Równe energie całkowite nie oznaczają równych prędkości."
+ },
+ "B3:maj-2025:2.2": {
+  "wiemy": [
+   "Walec na równi: ciężar, nacisk i tarcie T w górę równi. I = k_2mR^2."
+  ],
+  "kroki": [
+   "Ruch postępowy: ma = mg·sin β − T.",
+   "Obrót: T·R = k_2mR^2 · ε.",
+   "Bez poślizgu ε = a/R, więc T = k_2ma.",
+   "ma = mg·sin β − k_2ma.",
+   "a = g·sin β/(1 + k_2). Dla k_2 = 0,8 iloraz to 1/1,8 ≈ 0,556."
+  ],
+  "wynik": "a = g·sin β/(1 + k_2); dla k_2 = 0,8: 0,556.",
+  "blad": "Na równi z toczeniem a nie równa się g·sin β: część siły idzie na obrót."
+ },
+ "B3:zb:20.2": {
+  "wiemy": [
+   "Zorba: masa 58 + 22 + 80 = 160 kg, I = 140,32 kg·m^2, promień 1,6 m. Start h = 30 m, próg h_1 = 5 m, g = 10."
+  ],
+  "kroki": [
+   "Spadek wysokości: 30 − 5 = 25 m.",
+   "Energia potencjalna zamienia się w postępową i obrotową: mgΔh = mv^2/2 + Iω^2/2.",
+   "Bez poślizgu ω = v/1,6.",
+   "160 · 10 · 25 = v^2 · (80 + 140,32/5,12).",
+   "40 000 = 107,4 · v^2, więc v ≈ 19,3 m/s."
+  ],
+  "wynik": "v ≈ 19,3 m/s.",
+  "blad": "Do ω = v/r bierzesz promień zewnętrznej powłoki, bo ona się toczy."
+ },
+ "B3:own:3.1": {
+  "wiemy": [
+   "Pełna kula 5 kg, I = 2mR^2/5, g·sin β = 2,8 m/s^2."
+  ],
+  "kroki": [
+   "Ruch postępowy: ma = mg·sin β − T.",
+   "Obrót: T·R = I · a/R, więc T = 2ma/5.",
+   "ma + 2ma/5 = mg·sin β, więc a = 2,8/1,4 = 2 m/s^2.",
+   "T = 2 · 5 · 2/5 = 4 N, skierowane w górę pochylni."
+  ],
+  "wynik": "a = 2 m/s^2, T = 4 N (w górę pochylni).",
+  "blad": "Nie licz tarcia jako μN: przy toczeniu bez poślizgu wynika ono z równań."
+ },
+ "B3:own:3.2": {
+  "wiemy": [
+   "Po 1 s: v_S = 2 · 1 = 2 m/s. R = 0,2 m. Punkt U jest 0,1 m od środka, od strony przeciwnej do podłoża."
+  ],
+  "kroki": [
+   "ω = v_S/R = 2/0,2 = 10 rad/s.",
+   "Prędkość U względem środka: ω · r = 10 · 0,1 = 1 m/s.",
+   "Nad środkiem ten ruch jest zgodny z ruchem kuli (w dół pochylni).",
+   "v_U = 2 + 1 = 3 m/s."
+  ],
+  "wynik": "ω = 10 rad/s, v_U = 3 m/s.",
+  "blad": "Do prędkości obrotowej U bierz 0,1 m, a nie cały promień."
+ },
+ "B3:own:3.3": {
+  "wiemy": [
+   "Kula przejechała 4 m, a = 2 m/s^2, sin β = 2,8/9,81."
+  ],
+  "kroki": [
+   "Spadek wysokości: 4 · sin β.",
+   "E_k = mg · 4·sin β = 5 · 4 · 2,8 = 56 J.",
+   "Prędkość: v^2 = 2 · a · s = 16, więc v = 4 m/s i ω = 20 rad/s.",
+   "I = 2 · 5 · 0,2^2/5 = 0,08 kg·m^2.",
+   "L = I · ω = 0,08 · 20 = 1,6 kg·m^2/s."
+  ],
+  "wynik": "E_k = 56 J, L = 1,6 kg·m^2/s.",
+  "blad": "E_k = 56 J to już całość: ruch postępowy i obrotowy razem."
+ }
+}

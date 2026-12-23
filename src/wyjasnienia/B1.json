@@ -1,0 +1,265 @@
+{
+ "B1:styczen-2026:3.1": {
+  "wiemy": [
+   "Osie O_1 i O_2 są 2 m i 6 m od końca A. Cała płyta ma 2 + 4 + 3 = 9 m, więc środek S jest 4,5 m od A."
+  ],
+  "kroki": [
+   "Na płytę działają w dół Q_P, a w górę F_1 i F_2.",
+   "Płyta się nie porusza, więc F_1 + F_2 = Q_P.",
+   "S jest 2,5 m od O_1 i 1,5 m od O_2.",
+   "Momenty względem S: F_1 · 2,5 = F_2 · 1,5.",
+   "Mniejsze ramię wymaga większej siły, więc F_2 > F_1."
+  ],
+  "wynik": "Poprawny wybór: A 1.",
+  "blad": "Środek płyty nie leży w połowie między osiami, bo wystające końce mają różne długości."
+ },
+ "B1:styczen-2026:3.2": {
+  "wiemy": [
+   "Q_K = 0,4 Q_P, a teraz F_1 = F_2. Ramiona względem S: 2,5 m (O_1) i 1,5 m (O_2)."
+  ],
+  "kroki": [
+   "Razem w dół działa 1,4 Q_P, więc każda oś daje 0,7 Q_P.",
+   "Bez klocka bardziej obciążona była O_2, więc klocek musi leżeć po stronie O_1.",
+   "Momenty względem S: 0,7Q_P · 2,5 = 0,4Q_P · x + 0,7Q_P · 1,5.",
+   "Skróć Q_P: 1,75 = 0,4x + 1,05.",
+   "0,4x = 0,7, więc x = 1,75 m."
+  ],
+  "wynik": "x = 1,75 m.",
+  "blad": "Nie pomiń momentu samych reakcji osi. Momentu Q_P tu nie ma, bo liczysz względem S."
+ },
+ "B1:zb:66.2": {
+  "wiemy": [
+   "Układ A: kulka na wypukłej powierzchni. B: ołówek stojący na końcu. C: kulka w zagłębieniu."
+  ],
+  "kroki": [
+   "Równowaga trwała: wytrącone ciało samo wraca.",
+   "Kulka na górce stoczy się dalej, ołówek się przewróci.",
+   "Kulka w misce po wychyleniu wróci na dno.",
+   "To układ C (numer 3), bo ciało wraca do stanu początkowego (A)."
+  ],
+  "wynik": "Poprawny wybór: 3 A.",
+  "blad": "Samo to, że ciało stoi w bezruchu, nie mówi jeszcze, czy równowaga jest trwała."
+ },
+ "B1:zb:15.1": {
+  "wiemy": [
+   "Żyrandol o ciężarze 20 N wisi nieruchomo na środku sufitu."
+  ],
+  "kroki": [
+   "Na żyrandol działa ciężar w dół i siła od mocowania w górę.",
+   "Obie mają tę samą wartość 20 N i działają wzdłuż tej samej prostej.",
+   "Siły się znoszą, więc ich momenty względem dowolnego punktu też się znoszą.",
+   "Wypadkowy moment to 0 N·m, a powodem jest zrównoważenie ciężaru."
+  ],
+  "wynik": "Poprawny wybór: 1 B.",
+  "blad": "Pytanie o moment wypadkowy: nie licz momentu samego ciężaru względem A."
+ },
+ "B1:zb:21.1": {
+  "wiemy": [
+   "Trójkąt równoboczny o boku 20 cm, ciężar 1,4 N. Punkt O leży przy ścianie."
+  ],
+  "kroki": [
+   "Wysokość: h = a√3/2 = 0,2 · 0,866 ≈ 0,173 m.",
+   "Środek ciężkości trójkąta leży h/3 od podstawy przy ścianie: 0,058 m.",
+   "Ciężar działa prostopadle do tego ramienia.",
+   "M = 1,4 · 0,058 ≈ 0,08 N·m."
+  ],
+  "wynik": "M ≈ 0,08 N·m.",
+  "blad": "Środek ciężkości trójkąta nie leży w połowie wysokości."
+ },
+ "B1:zb:21.2": {
+  "wiemy": [
+   "Rurka leży w odległości x od ściany. Im dalej, tym jest krótsza, bo trójkąt się zwęża."
+  ],
+  "kroki": [
+   "Długość rurki maleje liniowo do zera w wierzchołku: jest proporcjonalna do 1 − x/h.",
+   "Ciężar rurki jest proporcjonalny do długości: F = F_0 · (1 − x/h).",
+   "Moment: M = F · x = F_0 · (1 − x/h) · x.",
+   "To parabola ramionami w dół z miejscami zerowymi x = 0 i x = h.",
+   "Największa wartość jest w połowie między nimi: x = h/2."
+  ],
+  "wynik": "Największy moment dla x = h/2.",
+  "blad": "Nie kładź rurki „jak najdalej”: przy wierzchołku prawie nic nie waży."
+ },
+ "B1:zb:22.1": {
+  "wiemy": [
+   "Środek masy wysuniętej szuflady jest na prawo od linii A–B, czyli poza biurkiem."
+  ],
+  "kroki": [
+   "Ciężar chce obrócić szufladę wokół krawędzi przy linii A–B.",
+   "Przed obrotem chroni ją nacisk blatu od góry na tylną część szuflady.",
+   "Im dalej wysuniesz szufladę, tym większe ramię ma ciężar, więc większy moment.",
+   "Zarazem tył szuflady zbliża się do krawędzi, więc siła od blatu musi być jeszcze większa."
+  ],
+  "wynik": "Poprawny wybór: 3 C.",
+  "blad": "Siła od blatu nie jest zerowa: to ona trzyma szufladę przed przechyleniem."
+ },
+ "B1:zb:27.1": {
+  "wiemy": [
+   "Ciężarek 50 g wisi 13 cm od pionu, słonik 18 cm od pionu. Wieszak jest poziomy."
+  ],
+  "kroki": [
+   "W równowadze momenty po obu stronach są równe.",
+   "50 · g · 13 = m · g · 18.",
+   "g się skraca: m = 50 · 13/18.",
+   "m ≈ 36 g."
+  ],
+  "wynik": "Słonik ma masę około 36 g.",
+  "blad": "Dłuższe ramię oznacza mniejszą masę, nie większą."
+ },
+ "B1:zb:27.2": {
+  "wiemy": [
+   "Po zanurzeniu słonika ciężarek przesunięto o 1,5 cm, na 11,5 cm od środka. Masa słonika 36 g, woda 1 g/cm^3."
+  ],
+  "kroki": [
+   "Na słonika działa teraz dodatkowo siła wyporu w górę.",
+   "„Pozorna masa” słonika w wodzie: m − ρV = 36 − V (w gramach).",
+   "Równowaga momentów: 50 · 11,5 = (36 − V) · 18.",
+   "36 − V = 575/18 ≈ 31,9.",
+   "V ≈ 4,1 cm^3."
+  ],
+  "wynik": "V ≈ 4,1 cm^3.",
+  "blad": "Nowe ramię ciężarka to 13 − 1,5 = 11,5 cm, a nie 1,5 cm."
+ },
+ "B1:zb:27.5": {
+  "wiemy": [
+   "Punkt zawieszenia wieszaka przenosi się z A (nad hakiem) do B (u nasady haka)."
+  ],
+  "kroki": [
+   "Zdanie 1. Środek masy wieszaka zostaje w tym samym miejscu wieszaka, ale punkt zawieszenia jest inny. Ich wzajemne położenie się zmienia. Prawda.",
+   "Zdanie 2. Naciągi nici z ciężarkiem i słonikiem równają się ich ciężarom, a te się nie zmieniły. Fałsz.",
+   "Zdanie 3. Nie wynika to ze zmiany punktu zawieszenia: środek masy wieszaka leży poniżej B. Fałsz."
+  ],
+  "wynik": "Odpowiedzi: P, F, F.",
+  "blad": "Nie myl zmiany punktu zawieszenia ze zmianą ciężarów."
+ },
+ "B1:zb:31.4": {
+  "wiemy": [
+   "Walec z ciężarkami obraca się w nieruchomym bębnie, a lina z ciężarem rozwija się ruchem jednostajnym."
+  ],
+  "kroki": [
+   "Ciężarki odsuwają się od osi i trą o bęben. Tarcie hamuje obrót.",
+   "Ruch jest jednostajny, gdy moment od liny równa się momentowi tarcia.",
+   "Długość liny nie wchodzi do tego warunku, więc zdanie o niej jest błędne.",
+   "Naciąg liny jest przy danym ciężarze stały, więc CKE uznaje go za drugi błędny czynnik."
+  ],
+  "wynik": "Błędne: zależność prędkości od długości liny oraz od siły naciągu liny (według CKE).",
+  "blad": "Uwaga: większy ciężar daje większy naciąg i większą prędkość; CKE traktuje naciąg jako niezależny parametr, którym on nie jest."
+ },
+ "B1:zb:33.1": {
+  "wiemy": [
+   "Środek ciężkości jest 140 cm od przedniej osi (z lewej) i 154 cm od tylnej. Samochód ma przedni napęd."
+  ],
+  "kroki": [
+   "Siła ciężkości Q: w dół, zaczepiona w środku ciężkości.",
+   "Reakcje R_1 i R_2: w górę, zaczepione tam, gdzie koła dotykają jezdni.",
+   "R_1 + R_2 = Q, więc długości strzałek R_1 i R_2 razem dają długość Q.",
+   "Środek ciężkości jest bliżej przodu, więc R_1 jest trochę większe od R_2.",
+   "Siła napędowa F: pozioma, do przodu (w lewo), przy styku przedniego koła z jezdnią."
+  ],
+  "wynik": "Rysunek: Q w dół, R_1 i R_2 w górę (R_1 > R_2), F do przodu przy przednim kole.",
+  "blad": "Siła napędowa to tarcie jezdni o koło i działa do przodu, nie do tyłu."
+ },
+ "B1:zb:33.3": {
+  "wiemy": [
+   "Q = 12 000 N, odległości środka ciężkości: 140 cm od przedniej osi, 154 cm od tylnej."
+  ],
+  "kroki": [
+   "Momenty licz względem tylnej osi, wtedy R_2 wypada z równania.",
+   "Rozstaw osi: 140 + 154 = 294 cm.",
+   "R_1 · 294 = 12 000 · 154.",
+   "R_1 = 12 000 · 154/294 ≈ 6286 N."
+  ],
+  "wynik": "R_1 ≈ 6286 N.",
+  "blad": "Do R_1 bierzesz odległość środka ciężkości od tylnej osi (154), nie od przedniej."
+ },
+ "B1:zb:34.1": {
+  "wiemy": [
+   "Zabawka ma na dole metalowy obciążnik, więc środek ciężkości jest nisko."
+  ],
+  "kroki": [
+   "Gdy stoi pionowo, prosta działania ciężaru przechodzi przez punkt styku. Ramię jest zerowe, więc moment równy 0.",
+   "Po przechyleniu w prawo kula się toczy i punkt styku przesuwa się w prawo bardziej niż środek ciężkości.",
+   "Ciężar działa więc po lewej stronie punktu styku.",
+   "Taki moment obraca zabawkę z powrotem. Zanim stanie, kilka razy się zakołysze."
+  ],
+  "wynik": "1. równy zeru, 2. lewej, 3. drgań (wahnięć).",
+  "blad": "Moment zerowy nie oznacza, że ciężar znika: po prostu nie ma ramienia."
+ },
+ "B1:zb:34.2": {
+  "wiemy": [
+   "Kule o promieniach 9 cm, 6 cm i 3 cm z tego samego drewna, jedna na drugiej."
+  ],
+  "kroki": [
+   "Masa jest proporcjonalna do objętości, czyli do promienia w trzeciej potędze: 27m, 8m, m.",
+   "Wysokości środków: dolna 9 cm, środkowa 18 + 6 = 24 cm, górna 18 + 12 + 3 = 33 cm.",
+   "x = (27 · 9 + 8 · 24 + 1 · 33)/36.",
+   "x = 468/36 = 13 cm."
+  ],
+  "wynik": "Środek masy jest 13 cm nad podłożem.",
+  "blad": "Nie bierz średniej z 9, 24 i 33: kule mają różne masy."
+ },
+ "B1:zb:34.3": {
+  "wiemy": [
+   "Zabawka leży na boku, podstawa największej kuli jest po lewej stronie, punkt 4 to miejsce styku z podłożem."
+  ],
+  "kroki": [
+   "Żeby wstać, zabawka musi obrócić się wokół punktu styku w lewą stronę, podstawą w dół.",
+   "Taki obrót daje ciężar działający po lewej stronie punktu styku.",
+   "Po lewej leży tylko punkt 1."
+  ],
+  "wynik": "Poprawna odpowiedź: A (punkt 1).",
+  "blad": "Punkt nad stykiem (2) nie daje momentu, więc zabawka by się nie podniosła."
+ },
+ "B1:zb:40.1": {
+  "wiemy": [
+   "Gwóźdź wbija się w puszkę z piaskiem na dnie. Mierzy się, jak daleko puszka się przesunie."
+  ],
+  "kroki": [
+   "Pomiar działa, gdy puszka tylko się przesuwa, a się nie obraca.",
+   "Obrotu nie ma, gdy uderzenie trafia na wysokości środka masy.",
+   "Puszka aluminiowa jest lekka, piasek ciężki, więc środek masy leży mniej więcej w połowie warstwy piasku.",
+   "Na rysunku to poziom 4."
+  ],
+  "wynik": "Poprawna odpowiedź: D (poziom 4).",
+  "blad": "Nie celuj w połowę wysokości puszki: górna część to głównie lekkie powietrze."
+ },
+ "B1:own:1.1": {
+  "wiemy": [
+   "Pręt AB: ciężar 200 N w środku, 2 m od A. Obciążenie 300 N, 1 m od A."
+  ],
+  "kroki": [
+   "Moment to siła razy ramię, czyli odległość od A.",
+   "Pręt: 200 · 2 = 400 N·m.",
+   "Obciążenie: 300 · 1 = 300 N·m.",
+   "Obie siły obracają w tę samą stronę, więc dodajesz: 700 N·m."
+  ],
+  "wynik": "Suma momentów ma wartość 700 N·m.",
+  "blad": "Ciężar pręta działa w jego środku, nie na końcu."
+ },
+ "B1:own:1.2": {
+  "wiemy": [
+   "Lina ciągnie w górę w punkcie B, 4 m od A. Momenty ciężarów: 700 N·m."
+  ],
+  "kroki": [
+   "Pręt się nie obraca: 4 · T = 700.",
+   "T = 175 N.",
+   "Pręt nie porusza się w pionie: H_y + T = 200 + 300.",
+   "H_y = 500 − 175 = 325 N."
+  ],
+  "wynik": "T = 175 N, H_y = 325 N.",
+  "blad": "Reakcja przegubu nie pojawia się w momentach względem A, bo ma zerowe ramię."
+ },
+ "B1:own:1.3": {
+  "wiemy": [
+   "Obciążenie 300 N jest teraz 3 m od A."
+  ],
+  "kroki": [
+   "Nowe momenty: 200 · 2 + 300 · 3 = 1300 N·m.",
+   "4 · T = 1300, więc T = 325 N.",
+   "H_y = 500 − 325 = 175 N.",
+   "Im bliżej liny wisi ciężar, tym więcej przejmuje lina."
+  ],
+  "wynik": "T = 325 N, H_y = 175 N.",
+  "blad": "Suma T + H_y dalej wynosi 500 N, zmienia się tylko podział."
+ }
+}

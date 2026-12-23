@@ -1836,6 +1836,11 @@
         "plik": "rysunki/z98_1_3.png",
         "strona": 98,
         "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z98_wykres.png",
+        "strona": 98,
+        "rola": "wstęp"
       }
     ],
     "uwagi_ekstrakcji": []
@@ -1930,6 +1935,11 @@
       },
       {
         "plik": "rysunki/z98_1_3.png",
+        "strona": 98,
+        "rola": "wstęp"
+      },
+      {
+        "plik": "rysunki/z98_wykres.png",
         "strona": 98,
         "rola": "wstęp"
       }
