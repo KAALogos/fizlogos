@@ -228,7 +228,7 @@ const workCoaching = {
       explain:"Zmiana energii wewnętrznej zależy od stanów A i B. Praca zależy od drogi. Jeśli gaz wykonuje więcej pracy przy tym samym przyroście energii wewnętrznej, musi pobrać więcej ciepła.",
       probes:[
         probe("O ile wzrosła energia wewnętrzna gazu?", "J", 1200, "Tak. Ta sama wartość pasuje do obu dróg.",
-          "Użyj ΔU = 3(pB·VB − pA·VA)/2. Pamiętaj, że 1 kPa · 1 dm³ = 1 J.")
+          "Użyj ΔU = 3(pB·VB − pA·VA)/2. Zachodzi równość 1 kPa · 1 dm³ = 1 J.")
       ],
       reason:{
         title:"Uzasadnienie różnicy ciepła",question:"Dlaczego na drodze ACB gaz pobiera więcej ciepła?",
@@ -444,7 +444,7 @@ const extraCoaching = {
     skill:"Obliczam sprawność silnika z wykresu cyklu i ciepeł molowych gazu.",
     hints:[
         "Rozpoznaj odcinki izochoryczne i izobaryczne. Na każdym sprawdź, jak zmienia się iloczyn pV.",
-        "Na izochorze użyj C_v, na izobarze C_p. Pamiętaj, że nR·ΔT jest równe zmianie iloczynu pV.",
+        "Na izochorze użyj C_v, na izobarze C_p. nR·ΔT jest równe zmianie iloczynu pV.",
         "Dodaj dodatnie ciepła z A–B i B–C. Pole wnętrza prostokąta podziel przez otrzymaną sumę."
     ],
     explain:"Praca użyteczna jest różnicą prac rozprężania i sprężania. Całkowite ciepło pobrane obejmuje oba odcinki ogrzewania, a wybór ciepła molowego zależy od rodzaju przemiany."
@@ -454,7 +454,7 @@ const extraCoaching = {
     skill:"Rozróżniam pracę sprężania, pracę rozprężania i pracę netto w cyklu odwróconym.",
     hints:[
         "Rozpoznaj, która z prac oznacza dopływ energii do czynnika, a która odpływ.",
-        "Przypisz pracom przeciwne znaki zgodnie z konwencją W. Pamiętaj o zerowej zmianie energii wewnętrznej w całym cyklu.",
+        "Przypisz pracom przeciwne znaki zgodnie z konwencją W. Zmiana energii wewnętrznej w całym cyklu jest zerowa.",
         "W_cal = |W_spr| − |W_roz|. Z równania 0 = Q_pob − Q_odd + W_cal wyznacz Q_pob."
     ],
     explain:"Podczas sprężania energia dopływa do czynnika, a podczas rozprężania część tej energii jest oddawana w postaci pracy. W pełnym cyklu do ciepła pobranego dodaje się tylko różnicę tych prac, nie ich sumę, aby otrzymać ciepło oddane."
@@ -853,7 +853,7 @@ Object.assign(extraCoaching, {
     skill:"Łączę warunek równowagi z zależnością siły wyporu od zanurzonej objętości.",
     hints:[
       "Sprawdź, jakie siły działają na każde nieruchome ciało.",
-      "Porównaj zanurzone objętości obu ciał, pamiętając o równych wymiarach.",
+      "Porównaj zanurzone objętości obu ciał o równych wymiarach.",
       "Ustal F_g1 z równowagi C_1, wyznacz F_w2 z proporcji zanurzonych objętości i użyj równowagi C_2. Narysuj odpowiednie wektory."
     ],
     explain:"Równowaga wymaga zerowej wypadkowej dla każdego ciała oddzielnie. Prawo Archimedesa wiąże siłę wyporu z objętością wypartej cieczy."
@@ -947,7 +947,7 @@ Object.assign(extraCoaching, {
 // Dział IV: Grawitacja
 Object.assign(extraCoaching, {
   // grudzień 2024 · 4.1
-  "G1:grudzien-2024:4.1": {"plain":"Oceń osobno zdania o okresie, przyspieszeniu i prędkości orbitalnej.","skill":"Rozróżniam zależności opisujące okres, przyspieszenie i prędkość satelity.","hints":["Odczytaj z siatki promienie orbit. Zwróć uwagę, że oba satelity obiegają tę samą planetę.","Okres powiąż z III prawem Keplera, kierunek przyspieszenia z siłą wypadkową, a prędkość z dynamiką ruchu po okręgu.","Zapisz T_B²/T_A² = (r_B/r_A)³. W równaniu GM_{Z}m/r² = mv²/r sprawdź, co dzieje się z masą satelity i w którą stronę działa siła."],"explain":"Okres i prędkość ruchu po okręgu zależą od promienia orbity i masy centralnej. Siła grawitacji zmienia kierunek wektora prędkości, nadając satelicie przyspieszenie dośrodkowe."},
+  "G1:grudzien-2024:4.1": {"plain":"Oceń osobno zdania o okresie, przyspieszeniu i prędkości orbitalnej.","skill":"Rozróżniam zależności opisujące okres, przyspieszenie i prędkość satelity.","hints":["Odczytaj z siatki promienie orbit. Oba satelity obiegają tę samą planetę.","Okres powiąż z III prawem Keplera, kierunek przyspieszenia z siłą wypadkową, a prędkość z dynamiką ruchu po okręgu.","Zapisz T_B²/T_A² = (r_B/r_A)³. W równaniu GM_{Z}m/r² = mv²/r sprawdź, co dzieje się z masą satelity i w którą stronę działa siła."],"explain":"Okres i prędkość ruchu po okręgu zależą od promienia orbity i masy centralnej. Siła grawitacji zmienia kierunek wektora prędkości, nadając satelicie przyspieszenie dośrodkowe."},
   // grudzień 2024 · 4.2
   "G1:grudzien-2024:4.2": {"plain":"Porównaj wartości sił grawitacji działających na oba satelity i wybierz właściwą zależność.","skill":"Porównuję siły grawitacji na podstawie stosunku odległości.","hints":["Sprawdź, które masy w obu przypadkach są jednakowe.","Zapisz prawo grawitacji oddzielnie dla A i B.","Podziel F_A przez F_B, skróć wspólne czynniki i podstaw odczytany z rysunku stosunek r_B/r_A do (r_B/r_A)²."],"explain":"Siła grawitacji maleje z kwadratem odległości od środka Ziemi. Przy jednakowych masach różnica sił wynika wyłącznie z różnych promieni orbit."},
   // grudzień 2024 · 4.3
@@ -1011,7 +1011,7 @@ Object.assign(extraCoaching, {
 // Dział V: Drgania
 Object.assign(extraCoaching, {
   // maj 2024 · 3.1
-  "D1:maj-2024:3.1": {"plain":"Oceń trzy stwierdzenia, korzystając z wykresu prędkości. Rozróżnij wartość prędkości, przyspieszenie i energię kinetyczną.","skill":"Rozpoznaję stan oscylatora na podstawie wykresu prędkości.","hints":["Zwróć uwagę na miejsca zerowe i ekstrema funkcji przedstawionej na wykresie.","Przyspieszenie wyznaczasz na podstawie nachylenia stycznej do wykresu v_y(t), a nie wartości odczytanej z osi pionowej. Energia kinetyczna zależy od kwadratu prędkości.","Porównaj nachylenia stycznych w chwilach 0,2 s, 0,4 s i 0,5 s oraz kwadraty współrzędnych prędkości w chwilach 0,1 s i 0,3 s."],"explain":"W ruchu harmonicznym przejście przez równowagę i chwilowe zatrzymanie w skrajnym położeniu to różne stany. Siła wypadkowa wynika z przyspieszenia, a energia kinetyczna nie zależy od zwrotu ruchu."},
+  "D1:maj-2024:3.1": {"plain":"Oceń trzy stwierdzenia, korzystając z wykresu prędkości. Rozróżnij wartość prędkości, przyspieszenie i energię kinetyczną.","skill":"Rozpoznaję stan oscylatora na podstawie wykresu prędkości.","hints":["Uwzględnij miejsca zerowe i ekstrema funkcji przedstawionej na wykresie.","Przyspieszenie wyznaczasz na podstawie nachylenia stycznej do wykresu v_y(t), a nie wartości odczytanej z osi pionowej. Energia kinetyczna zależy od kwadratu prędkości.","Porównaj nachylenia stycznych w chwilach 0,2 s, 0,4 s i 0,5 s oraz kwadraty współrzędnych prędkości w chwilach 0,1 s i 0,3 s."],"explain":"W ruchu harmonicznym przejście przez równowagę i chwilowe zatrzymanie w skrajnym położeniu to różne stany. Siła wypadkowa wynika z przyspieszenia, a energia kinetyczna nie zależy od zwrotu ruchu."},
   // maj 2024 · 3.2
   "D1:maj-2024:3.2": {"plain":"Narysuj dwa wektory sił działających na ciężarek w punkcie P. Porównaj ich wartości.","skill":"Rysuję wektory sił i porównuję ich wartości w pionowym oscylatorze.","hints":["Rozpatrz każdą siłę osobno. Co wyznacza jej zwrot?","Porównaj długość sprężyny w punkcie P z jej długością w równowadze. Czy zmiana położenia wpływa na ciężar?","W równowadze F_s = F_g. Z prawa Hooke'a ustal zmianę F_s, a następnie narysuj obie strzałki zaczepione w P, dobierając ich długości proporcjonalnie do wartości."],"explain":"Ciężar jest stały w jednorodnym polu grawitacyjnym, natomiast siła sprężystości zależy od odkształcenia. Długości wektorów powinny odzwierciedlać relację wartości sił, a zwroty — kierunki oddziaływań."},
   // maj 2024 · 3.3
@@ -1049,7 +1049,7 @@ Object.assign(extraCoaching, {
   // Informator 15 · 15.2
   "E2:informator-15:15.2": {"plain":"Ustal znak całkowitego ładunku klocka w D2 i uzasadnij go, uwzględniając indukcję oraz oddziaływania elektryczne.","skill":"Wnioskuję o znaku ładunku przewodnika na podstawie równowagi oddziaływań.","hints":["Brak wypadkowego oddziaływania nie oznacza, że nie ma żadnych ładunków.","Porównaj D2 z D1. Zastanów się, jak indukcja wpływa na oddziaływanie obojętnego przewodnika.","Aby wypadkowa siła na dodatnią kulkę zniknęła, oddziaływanie odpychające musi równoważyć przyciągające. Ustal, jaki nadmiar ładunku może to zapewnić."],"explain":"W przewodniku następuje zmiana rozkładu ładunków. Zanik siły wypadkowej może wynikać z równoważenia się oddziaływań przyciągających i odpychających, a nie z zaniku pola w całym otoczeniu."},
   // czerwiec 2025 · 9.1
-  "E3:czerwiec-2025:9.1": {"plain":"Skonstruuj w punkcie B wektor p_B z właściwym kierunkiem, zwrotem i długością. Odczytaj jego wartość w jednostkach kratki.","skill":"Dodaję wektor zmiany pędu do pędu początkowego.","hints":["Wyznacz zwrot siły elektrycznej działającej na proton na podstawie znaku jego ładunku.","Zmiana pędu ma zwrot stałej siły wypadkowej. Narysuj ją w skali kratek zgodnej z poleceniem.","Przesuń równolegle wektor p_A tak, aby jego początek znalazł się w punkcie B i dodaj wektor zmiany pędu metodą trójkąta lub równoległoboku. Zwróć uwagę na pionowe składowe."],"explain":"II zasada dynamiki wiąże zmianę pędu z siłą i czasem jej działania. Pęd końcowy otrzymuje się przez dodawanie wektorów, nie przez dodawanie samych ich długości."},
+  "E3:czerwiec-2025:9.1": {"plain":"Skonstruuj w punkcie B wektor p_B z właściwym kierunkiem, zwrotem i długością. Odczytaj jego wartość w jednostkach kratki.","skill":"Dodaję wektor zmiany pędu do pędu początkowego.","hints":["Wyznacz zwrot siły elektrycznej działającej na proton na podstawie znaku jego ładunku.","Zmiana pędu ma zwrot stałej siły wypadkowej. Narysuj ją w skali kratek zgodnej z poleceniem.","Przesuń równolegle wektor p_A tak, aby jego początek znalazł się w punkcie B i dodaj wektor zmiany pędu metodą trójkąta lub równoległoboku. Uwzględnij pionowe składowe."],"explain":"II zasada dynamiki wiąże zmianę pędu z siłą i czasem jej działania. Pęd końcowy otrzymuje się przez dodawanie wektorów, nie przez dodawanie samych ich długości."},
   // czerwiec 2025 · 9.2
   "E3:czerwiec-2025:9.2": {"plain":"Oblicz natężenie pola na podstawie zmiany pędu protonu i czasu jego ruchu w polu.","skill":"Łączę zmianę pędu z siłą elektryczną i natężeniem pola.","hints":["Najpierw wyznacz pęd początkowy z masy i prędkości.","Zmiana wartości pędu nie jest tym samym co wartość wektora zmiany pędu. Użyj podanej wartości Δp_{AB} jako części p_A.","Połącz Δp_{AB} = F·Δt oraz F = eE; wyznacz E i przelicz mikrosekundy na sekundy."],"explain":"W jednorodnym polu siła działająca na proton jest stała. Wartość wektora zmiany pędu jest równa iloczynowi wartości tej siły i czasu jej działania."},
   // czerwiec 2024 · 8.1

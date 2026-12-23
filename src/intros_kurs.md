@@ -6,7 +6,7 @@ Przed podstawieniem zamień wielkości na zgodne jednostki. 1 mm = 10^{-3} m, le
 
 Wielkość skalarna ma wartość, a wektor ma także kierunek i zwrot. Dodając wektory w dwóch wymiarach, sumuj osobno rzuty na wybrane osie. Wynik obliczeń zaokrąglaj na końcu. Jeżeli podajesz niepewność, zaokrąglij wynik do tego samego miejsca po przecinku co niepewność.
 
-Oszacowanie rzędu wielkości pomaga wykryć pominięty przelicznik. Przykładowo 2,1 km pokonane w 8,0 min oznacza około 2 000 m w 500 s, czyli kilka metrów na sekundę. Wynik 0,26 m/s wymagałby sprawdzenia zamiany jednostek. Kartę wzorów i Informator CKE znajdziesz w stopce kursu.
+Oszacowanie rzędu wielkości pomaga wykryć pominięty przelicznik. Przykładowo 2,1 km pokonane w 8,0 min oznacza około 2 000 m w 500 s, czyli kilka metrów na sekundę. Wynik 0,26 m/s wymagałby sprawdzenia zamiany jednostek.
 
 ### Odczyt i model zależności
 
@@ -33,11 +33,11 @@ Pytanie badawcze określa związek między wielkościami. W badaniu zależności
 
 Zapisz w protokole schemat, zakresy przyrządów, jednostki i warunki. Tabelę uporządkuj według wartości zmienianej wielkości. Hipotezę o proporcjonalności porównaj z prostą przechodzącą przez początek układu, uwzględniając niepewności. Model sprawdzony w danym zakresie pozwala interpolować. Ekstrapolacja wymaga dodatkowego uzasadnienia fizycznego.
 
-Na wykresie oznacz każdą oś nazwą lub symbolem wielkości oraz jej jednostką. Dobierz czytelną skalę, nanieś punkty i zaznacz kreskami przedziały niepewności, jeśli je wyznaczono. Linię przedstawiającą model dopasuj do całej serii. Porównując dwa opisy tego samego doświadczenia, zanotuj oddzielnie wyniki pomiarów, warunki badania i wnioski autorów. Sprawdź, czy wniosek dotyczy zakresu, który rzeczywiście zbadano. W doświadczeniach Faradaya z dwiema cewkami wychylenie wskazówki następowało przy zmianie prądu w pierwszej cewce. Z tej obserwacji wynika konieczność zmiany strumienia w tym układzie, co można prześledzić w lekcji o indukcji.
+Na wykresie oznacz każdą oś nazwą lub symbolem wielkości oraz jej jednostką. Dobierz czytelną skalę, nanieś punkty i zaznacz kreskami przedziały niepewności, jeśli je wyznaczono. Linię przedstawiającą model dopasuj do całej serii. Porównując dwa opisy tego samego doświadczenia, zanotuj oddzielnie wyniki pomiarów, warunki badania i wnioski autorów. Sprawdź, czy wniosek dotyczy zakresu, który rzeczywiście zbadano. W doświadczeniach Faradaya z dwiema cewkami wychylenie wskazówki następowało przy zmianie prądu w pierwszej cewce. Z tej obserwacji wynika konieczność zmiany strumienia w tym układzie.
 
 ### Niepewność oraz porównanie wyniku z modelem
 
-Podaj sposób ustalenia niepewności, na przykład na podstawie wartości działki elementarnej przyrządu lub zgodnie z opisem producenta. Jeżeli w zadaniu przyjęto metodę skrajnych odczytów, przybliżony środek przedziału wynosi (x_max + x_min)/2, a połowa rozstępu wynosi (x_max − x_min)/2. Średnią arytmetyczną liczysz, dzieląc sumę odczytów przez ich liczbę. Na przykład (10,2 s + 10,4 s + 10,3 s)/3 = 10,3 s. Niepewność średniej oszacuj zgodnie z metodą podaną w zadaniu. Niepewność względna to u(x)/|x|, a procentowa to ten iloraz pomnożony przez 100%.
+Podaj sposób ustalenia niepewności, na przykład na podstawie wartości działki elementarnej przyrządu lub zgodnie z opisem producenta. Jeżeli stosuje się metodę skrajnych odczytów, przybliżony środek przedziału wynosi (x_max + x_min)/2, a połowa rozstępu wynosi (x_max − x_min)/2. Średnią arytmetyczną liczysz, dzieląc sumę odczytów przez ich liczbę. Na przykład (10,2 s + 10,4 s + 10,3 s)/3 = 10,3 s. Niepewność średniej oszacuj zgodnie z przyjętą metodą. Niepewność względna to u(x)/|x|, a procentowa to ten iloraz pomnożony przez 100%.
 
 :::rysunek w02-pomiar-sprezyny
 Pomiar wydłużenia sprężyny na podstawie odczytów położenia przed obciążeniem i po obciążeniu. Na wykresie cztery przykładowe punkty mają pionowe kreski niepewności ±0,10 cm. Prosta przedstawiająca model przechodzi przez początek układu współrzędnych i ma nachylenie 2,00 cm/N. Przy każdym obciążeniu wartość modelowa mieści się w przedziale wyznaczonym przez kreskę.
@@ -58,7 +58,7 @@ Odpowiedź: 4,3 m/s wypada poza przedziałem od 3,9 do 4,1 m/s. W tych warunkach
 
 Pole magnetyczne opisuje wektor indukcji B w teslach. W wybranym punkcie zwrot B pokrywa się ze zwrotem wskazywanym przez północny koniec swobodnej igły magnetycznej. Na zewnątrz magnesu linie biegną od N do S, a w magnesie wracają od S do N. Rozdzielenie magnesu daje dwa obiekty, z których każdy ma dwa bieguny.
 
-Wokół prostoliniowego przewodnika linie pola tworzą okręgi. Ustaw kciuk prawej dłoni zgodnie z umownie przyjętym zwrotem przepływu prądu, a zgięte palce wskażą zwrot pola. W długiej zwojnicy zgięte palce wskazują zwrot prądu w zwojach, a kciuk wskazuje zwrot pola wewnątrz. Zmiana zwrotu prądu odwraca oba pola. Dla długiego cienkiego przewodnika w próżni B = μ₀I/(2πr); w zadaniach dotyczących kilku przewodników dodawaj wektory pól.
+Wokół prostoliniowego przewodnika linie pola tworzą okręgi. Ustaw kciuk prawej dłoni zgodnie z umownie przyjętym zwrotem przepływu prądu, a zgięte palce wskażą zwrot pola. W długiej zwojnicy zgięte palce wskazują zwrot prądu w zwojach, a kciuk wskazuje zwrot pola wewnątrz. Zmiana zwrotu prądu odwraca oba pola. Dla długiego cienkiego przewodnika w próżni B = μ₀I/(2πr); w przypadku kilku przewodników dodaje się wektory pól.
 
 :::rysunek mg01-zrodla-pola szeroki
 Pole magnetyczne trzech źródeł. A. Linie pola magnesu biegną na zewnątrz od N po prawej do S po lewej, a wewnątrz od S do N. B. Prąd w przewodniku płynie ku obserwatorowi, a linie pola biegną przeciwnie do ruchu wskazówek zegara. C. Na przedniej stronie zwojnicy prąd płynie w dół, więc pole w środku jest skierowane w prawo. Kropka oznacza zwrot ku obserwatorowi, a krzyżyk — zwrot od obserwatora.
@@ -385,12 +385,12 @@ Odpowiedź: Moc elektryczna wynosi 300 MW. Energia to 600 MWh, czyli 2,16·10^{1
 
 Dla jednorodnego przewodnika o długości l, polu przekroju poprzecznego S i oporze właściwym ρ opór elektryczny wyraża się wzorem **R = ρl/S**. Opór właściwy jest cechą materiału (jednostka: Ω·m) i zależy od temperatury. Dla drutu o przekroju kołowym S = πr^{2} = πd^{2}/4, więc po podstawieniu dostajesz **R = 4ρl/(πd^{2})**. W połączeniu z prawem Ohma (R = U/I) pozwala to wyznaczać ρ na podstawie pomiarów napięcia, natężenia i geometrii próbki.
 
-Zwróć uwagę na dwa częste przypadki zmiany kształtu:
+Dwa częste przypadki zmiany kształtu:
 
 - **Stała objętość (przeciąganie drutu):** gdy rozciągasz drut k razy, jego długość rośnie (l' = kl), a przekrój maleje (S' = S/k), bo V = l·S = const. Opór rośnie więc **k^{2} razy**: R' = k^{2}R.
 - **Niezmienny obszar przepływu prądu:** jeżeli materiał zostaje przeformowany, ale prąd nadal płynie tylko przez ten sam przekrój S między okładkami lub stykami, zmiana długości l zmienia opór tylko proporcjonalnie do l.
 
-W zadaniach z jednorodnym drutem oporowym o stałym ρ i S opór odcinka jest wprost proporcjonalny do jego długości: R_1/R_2 = l_1/l_2. Z tego korzysta się m.in. w mostku oporowym z drutem i suwakiem.
+W jednorodnym drucie oporowym o stałym ρ i S opór odcinka jest wprost proporcjonalny do jego długości: R_1/R_2 = l_1/l_2. Z tego korzysta się m.in. w mostku oporowym z drutem i suwakiem.
 
 ### Zależność oporu od temperatury
 
@@ -479,7 +479,7 @@ Do wykrywania promieniowania jonizującego stosuje się m.in. **detektory scynty
 
 ### Aktywność, dawki i ochrona radiologiczna
 
-W zadaniach maturalnych trzeba ściśle odróżniać wielkości opisujące źródło od wielkości opisujących skutek w materii i organizmie:
+Należy ściśle odróżniać wielkości opisujące źródło od wielkości opisujących skutek w materii i organizmie:
 
 - **Aktywność A** (Bq = 1 rozpad/s) opisuje samo źródło — jak szybko zachodzą rozpady jąder. Nie mówi bezpośrednio, jaką energię pochłonął organizm.
 - **Dawka pochłonięta D = E/m** (Gy = 1 J/kg) określa energię pochłoniętą przez jednostkę masy napromienianego ciała.
@@ -488,7 +488,7 @@ W zadaniach maturalnych trzeba ściśle odróżniać wielkości opisujące źró
 
 Dla porównania rzędu wielkości: zdjęcie RTG klatki piersiowej to orientacyjnie 0,02–0,1 mSv, średnie roczne tło naturalne w Polsce i na świecie to ok. 2,4–3 mSv/rok, tomografia komputerowa klatki piersiowej to ok. 5–8 mSv, a roczny limit zawodowy wynosi 20 mSv. Podstawowe zasady ochrony radiologicznej to **minimalizacja czasu** narażenia, **zwiększenie odległości** od źródła (natężenie spada jak 1/r^{2} dla źródła punktowego) oraz dobór **odpowiedniej osłony**.
 
-W ocenie wpływu **małych dawek** promieniowania na zdrowie w literaturze dyskutowane są różne hipotezy (np. model liniowy bezprogowy, model progowy oraz hipoteza **hormezy radiacyjnej**, zakładająca korzystny efekt lub zmniejszenie ryzyka przy bardzo małych dawkach). W zadaniach źródłowych nie oceniaj sporów z pamięci — dokładnie sprawdzaj, które dane z tabeli lub krzywe na wykresie wspierają opisaną hipotezę, a które jej przeczą.
+W ocenie wpływu **małych dawek** promieniowania na zdrowie w literaturze dyskutowane są różne hipotezy (np. model liniowy bezprogowy, model progowy oraz hipoteza **hormezy radiacyjnej**, zakładająca korzystny efekt lub zmniejszenie ryzyka przy bardzo małych dawkach). Oceniając hipotezę na podstawie danych, należy ustalić, które dane z tabeli lub krzywe na wykresie wspierają opisaną hipotezę, a które jej przeczą.
 
 **Przykład.** Podczas badania płuc promieniowaniem gamma (w_R = 1) tkanka otrzymała dawkę pochłoniętą D = 2,5 mGy. Dawka równoważna wynosi H = w_R · D = 1 · 2,5 mSv = 2,5 mSv. Jeśli współczynnik wagowy tkanki dla płuc wynosi w_T = 0,12 (czyli 12%), to dawka efektywna to E = w_T · H = 0,12 · 2,5 mSv = 0,30 mSv.
 

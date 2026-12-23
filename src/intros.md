@@ -698,7 +698,7 @@ Dla odwracalnej przemiany adiabatycznej gazu doskonałego o stałych ciepłach m
 
 p·Vᵏ = const
 
-Wykładnik k jest dodatnią wielkością bezwymiarową (dla takiego gazu k = C_p/C_v > 1). W zadaniach zależność p·Vᵏ = const może być podana jako informacja. Nie jest ona definicją każdej przemiany adiabatycznej: o adiabatyczności decyduje brak wymiany ciepła.
+Wykładnik k jest dodatnią wielkością bezwymiarową (dla takiego gazu k = C_p/C_v > 1). Zależność p·Vᵏ = const nie jest definicją każdej przemiany adiabatycznej: o adiabatyczności decyduje brak wymiany ciepła.
 
 :::dlaczego Adiabata i izoterma
 Podczas adiabatycznego rozprężania, podczas którego gaz wykonuje pracę, energia wewnętrzna gazu maleje. Podczas izotermicznego rozprężania gazu doskonałego pozostaje stała, ponieważ gaz pobiera ciepło. Dla tego samego stanu początkowego odwracalna adiabata opada na wykresie p(V) bardziej stromo niż izoterma.
@@ -1144,7 +1144,7 @@ Odpowiedź:
 Nie. Oprócz energii dostarczonej w wyniku wykonania pracy pobiera ciepło z obszaru chłodniejszego.
 :::
 
-Efektywność pompy ciepła EPC jest ilorazem ciepła oddanego do obszaru ogrzewanego i całkowitej pracy wykonanej nad czynnikiem roboczym. W oznaczeniach stosowanych w zadaniach:
+Efektywność pompy ciepła EPC jest ilorazem ciepła oddanego do obszaru ogrzewanego i całkowitej pracy wykonanej nad czynnikiem roboczym. W przyjętych oznaczeniach:
 
 EPC = |Q_odd|/|W_cal|
 
@@ -2412,7 +2412,7 @@ Odpowiedź:
 Tak. Reakcja zależy od rozkładu masy względem osi.
 :::
 
-Moment bezwładności I opisuje bezwładność obrotową względem określonej osi. Dla punktów materialnych I = Σm_{i}r_i², gdzie r_i to prostopadła odległość od osi. Jednostką jest kg·m². Dla brył rozciągłych stosuje się odpowiednie wzory geometryczne lub dane podane w zadaniu. Momenty części można sumować wyłącznie względem tej samej osi. Wartość I nie zależy od aktualnej prędkości kątowej.
+Moment bezwładności I opisuje bezwładność obrotową względem określonej osi. Dla punktów materialnych I = Σm_{i}r_i², gdzie r_i to prostopadła odległość od osi. Jednostką jest kg·m². Dla brył rozciągłych stosuje się odpowiednie wzory geometryczne lub znane wartości momentów bezwładności. Momenty części można sumować wyłącznie względem tej samej osi. Wartość I nie zależy od aktualnej prędkości kątowej.
 
 | Bryła jednorodna | Oś | Moment bezwładności |
 | --- | --- | --- |
@@ -2720,7 +2720,7 @@ Nie. Równowaga obrotowa zależy od sumy momentów sił. Ta sama energia kinetyc
 
 **Doświadczenie – III.8b**
 
-Na poziomym stanowisku z nieruchomymi osiami porównać dwa wirniki o znanych różnych momentach bezwładności, napędzane tym samym stałym momentem. Zmierzyć zmianę ω w takim samym czasie (np. z nagrania znacznika). Hipoteza: ε |ε|. Kontrolować moment napędowy, tarcie łożysk i początkową prędkość kątową ω; użyć niewielkich prędkości i osłon. To badanie ruchu brył o różnych momentach bezwładności bez kopiowania doświadczenia egzaminacyjnego.
+Na poziomym stanowisku z nieruchomymi osiami porównać dwa wirniki o znanych różnych momentach bezwładności, napędzane tym samym stałym momentem. Zmierzyć zmianę ω w takim samym czasie (np. z nagrania znacznika). Hipoteza: ε |ε|. Kontrolować moment napędowy, tarcie łożysk i początkową prędkość kątową ω; użyć niewielkich prędkości i osłon. To badanie ruchu brył o różnych momentach bezwładności.
 
 ## Temat G1
 
@@ -4495,7 +4495,7 @@ Równolegle, do dwu końców odbiornika. Amperomierz mierzący natężenie prąd
 Układ do badania źródła. Amperomierz A i regulowany opornik R są połączone w jednej gałęzi. Woltomierz V jest podłączony do obu zacisków źródła, równolegle do całej gałęzi.
 :::
 
-Woltomierz idealny ma nieskończenie duży opór, a idealny amperomierz zerowy. W praktyce duży opór woltomierza i mały opór amperomierza ograniczają wpływ pomiaru na obwód. Jeżeli opór amperomierza w zadaniu jest podany, uwzględnij spadek napięcia I·R_A. W układzie z rysunku woltomierz mierzy napięcie zaciskowe. Jest ono równe napięciu na R przy idealnym amperomierzu.
+Woltomierz idealny ma nieskończenie duży opór, a idealny amperomierz zerowy. W praktyce duży opór woltomierza i mały opór amperomierza ograniczają wpływ pomiaru na obwód. Przy niezerowym oporze amperomierza należy uwzględnić spadek napięcia I·R_A. W układzie z rysunku woltomierz mierzy napięcie zaciskowe. Jest ono równe napięciu na R przy idealnym amperomierzu.
 
 Wyznaczając ℰ i R_w, zmieniamy obciążenie i nanosimy pary (I, U) wraz z niepewnościami. Wybieramy dwa odległe punkty z **dopasowanej prostej**. Punkty te mogą leżeć między punktami pomiarowymi. Gdy natężenie odczytano w miliamperach, przeliczamy wynik na ampery przed wyznaczeniem współczynnika kierunkowego w omach.
 
@@ -4572,14 +4572,14 @@ Wzrośnie z 2,8 V do 4,0 V, bo U = I·R.
 :::pytanie
 Co trzeba sprawdzić w układzie z diodą przed zastosowaniem prawa Ohma do pozostałych elementów?
 Odpowiedź:
-Zwrot polaryzacji diody i model podany w zadaniu. Od tego zależy, czy przez gałąź może płynąć prąd oraz jakie napięcie przyjąć na diodzie.
+Zwrot polaryzacji diody i przyjęty model. Od tego zależy, czy przez gałąź może płynąć prąd oraz jakie napięcie przyjąć na diodzie.
 :::
 
 :::rysunek p-dioda
 Symbol diody z anodą po lewej i katodą zaznaczoną pionową kreską po prawej. Na górze znak plus przy anodzie, minus przy katodzie i strzałka wskazująca umowny zwrot prądu od anody do katody. Na dole bieguny odwrócone.
 :::
 
-W kierunku przewodzenia anoda ma wyższy potencjał niż katoda. W kierunku zaporowym wyższy potencjał ma katoda. W **modelu diody idealnej** przewodząca dioda ma zerowy spadek napięcia, a dioda spolaryzowana zaporowo zachowuje się jak przerwa w obwodzie. W diodzie rzeczywistej natężenie prądu w kierunku przewodzenia szybko rośnie wraz ze wzrostem napięcia, a w kierunku zaporowym jest bardzo mały przed przebiciem. Odczytując schemat, pamiętaj, że kreska w symbolu diody oznacza katodę.
+W kierunku przewodzenia anoda ma wyższy potencjał niż katoda. W kierunku zaporowym wyższy potencjał ma katoda. W **modelu diody idealnej** przewodząca dioda ma zerowy spadek napięcia, a dioda spolaryzowana zaporowo zachowuje się jak przerwa w obwodzie. W diodzie rzeczywistej natężenie prądu w kierunku przewodzenia szybko rośnie wraz ze wzrostem napięcia, a w kierunku zaporowym jest bardzo mały przed przebiciem. Na schemacie kreska w symbolu diody oznacza katodę.
 
 W diodzie LED rekombinacji elektronu i dziury może towarzyszyć emisja fotonu. Materiał półprzewodnika decyduje o typowej energii fotonu, a więc również o barwie światła. Rezystor włączony szeregowo ogranicza natężenie prądu płynącego przez diodę LED. Charakterystykę I(U) diody można wyznaczyć na zestawie niskonapięciowym z ograniczeniem prądu. Dla kolejnych nastaw zapisz napięcie na diodzie i natężenie prądu w gałęzi. Zacznij od zera i przestrzegaj dopuszczalnych zakresów pracy zestawu. Wykres dla kierunku przewodzenia pokazuje silny wzrost I po osiągnięciu określonego zakresu napięć, podczas gdy prostoliniowa charakterystyka opornika ma stałe nachylenie.
 

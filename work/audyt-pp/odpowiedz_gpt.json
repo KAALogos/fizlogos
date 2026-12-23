@@ -1,0 +1,116 @@
+﻿[
+  {
+    "id": "intros-001",
+    "status": "poprawione",
+    "tekst": "Wykładnik k jest dodatnią wielkością bezwymiarową (dla takiego gazu k = C_p/C_v > 1). Zależność p·Vᵏ = const nie jest definicją każdej przemiany adiabatycznej: o adiabatyczności decyduje brak wymiany ciepła."
+  },
+  {
+    "id": "intros-002",
+    "status": "poprawione",
+    "tekst": "Efektywność pompy ciepła EPC jest ilorazem ciepła oddanego do obszaru ogrzewanego i całkowitej pracy wykonanej nad czynnikiem roboczym. W przyjętych oznaczeniach:"
+  },
+  {
+    "id": "intros-003",
+    "status": "poprawione",
+    "tekst": "Moment bezwładności I opisuje bezwładność obrotową względem określonej osi. Dla punktów materialnych I = Σm_{i}r_i², gdzie r_i to prostopadła odległość od osi. Jednostką jest kg·m². Dla brył rozciągłych stosuje się odpowiednie wzory geometryczne lub znane wartości momentów bezwładności. Momenty części można sumować wyłącznie względem tej samej osi. Wartość I nie zależy od aktualnej prędkości kątowej."
+  },
+  {
+    "id": "intros-004",
+    "status": "poprawione",
+    "tekst": "Na poziomym stanowisku z nieruchomymi osiami porównać dwa wirniki o znanych różnych momentach bezwładności, napędzane tym samym stałym momentem. Zmierzyć zmianę ω w takim samym czasie (np. z nagrania znacznika). Hipoteza: ε |ε|. Kontrolować moment napędowy, tarcie łożysk i początkową prędkość kątową ω; użyć niewielkich prędkości i osłon. To badanie ruchu brył o różnych momentach bezwładności."
+  },
+  {
+    "id": "intros-005",
+    "status": "poprawione",
+    "tekst": "Woltomierz idealny ma nieskończenie duży opór, a idealny amperomierz zerowy. W praktyce duży opór woltomierza i mały opór amperomierza ograniczają wpływ pomiaru na obwód. Przy niezerowym oporze amperomierza należy uwzględnić spadek napięcia I·R_A. W układzie z rysunku woltomierz mierzy napięcie zaciskowe. Jest ono równe napięciu na R przy idealnym amperomierzu."
+  },
+  {
+    "id": "intros-006",
+    "status": "poprawione",
+    "tekst": ":::pytanie\nCo trzeba sprawdzić w układzie z diodą przed zastosowaniem prawa Ohma do pozostałych elementów?\nOdpowiedź:\nZwrot polaryzacji diody i przyjęty model. Od tego zależy, czy przez gałąź może płynąć prąd oraz jakie napięcie przyjąć na diodzie.\n:::"
+  },
+  {
+    "id": "intros-007",
+    "status": "poprawione",
+    "tekst": "W kierunku przewodzenia anoda ma wyższy potencjał niż katoda. W kierunku zaporowym wyższy potencjał ma katoda. W **modelu diody idealnej** przewodząca dioda ma zerowy spadek napięcia, a dioda spolaryzowana zaporowo zachowuje się jak przerwa w obwodzie. W diodzie rzeczywistej natężenie prądu w kierunku przewodzenia szybko rośnie wraz ze wzrostem napięcia, a w kierunku zaporowym jest bardzo mały przed przebiciem. Na schemacie kreska w symbolu diody oznacza katodę."
+  },
+  {
+    "id": "intros_kurs-008",
+    "status": "poprawione",
+    "tekst": "Oszacowanie rzędu wielkości pomaga wykryć pominięty przelicznik. Przykładowo 2,1 km pokonane w 8,0 min oznacza około 2 000 m w 500 s, czyli kilka metrów na sekundę. Wynik 0,26 m/s wymagałby sprawdzenia zamiany jednostek."
+  },
+  {
+    "id": "intros_kurs-009",
+    "status": "poprawione",
+    "tekst": "Na wykresie oznacz każdą oś nazwą lub symbolem wielkości oraz jej jednostką. Dobierz czytelną skalę, nanieś punkty i zaznacz kreskami przedziały niepewności, jeśli je wyznaczono. Linię przedstawiającą model dopasuj do całej serii. Porównując dwa opisy tego samego doświadczenia, zanotuj oddzielnie wyniki pomiarów, warunki badania i wnioski autorów. Sprawdź, czy wniosek dotyczy zakresu, który rzeczywiście zbadano. W doświadczeniach Faradaya z dwiema cewkami wychylenie wskazówki następowało przy zmianie prądu w pierwszej cewce. Z tej obserwacji wynika konieczność zmiany strumienia w tym układzie."
+  },
+  {
+    "id": "intros_kurs-010",
+    "status": "poprawione",
+    "tekst": "Podaj sposób ustalenia niepewności, na przykład na podstawie wartości działki elementarnej przyrządu lub zgodnie z opisem producenta. Jeżeli stosuje się metodę skrajnych odczytów, przybliżony środek przedziału wynosi (x_max + x_min)/2, a połowa rozstępu wynosi (x_max − x_min)/2. Średnią arytmetyczną liczysz, dzieląc sumę odczytów przez ich liczbę. Na przykład (10,2 s + 10,4 s + 10,3 s)/3 = 10,3 s. Niepewność średniej oszacuj zgodnie z przyjętą metodą. Niepewność względna to u(x)/|x|, a procentowa to ten iloraz pomnożony przez 100%."
+  },
+  {
+    "id": "intros_kurs-011",
+    "status": "poprawione",
+    "tekst": "Wokół prostoliniowego przewodnika linie pola tworzą okręgi. Ustaw kciuk prawej dłoni zgodnie z umownie przyjętym zwrotem przepływu prądu, a zgięte palce wskażą zwrot pola. W długiej zwojnicy zgięte palce wskazują zwrot prądu w zwojach, a kciuk wskazuje zwrot pola wewnątrz. Zmiana zwrotu prądu odwraca oba pola. Dla długiego cienkiego przewodnika w próżni B = μ₀I/(2πr); w przypadku kilku przewodników dodaje się wektory pól."
+  },
+  {
+    "id": "intros_kurs-012",
+    "status": "bez zmian"
+  },
+  {
+    "id": "intros_kurs-013",
+    "status": "poprawione",
+    "tekst": "Dwa częste przypadki zmiany kształtu:"
+  },
+  {
+    "id": "intros_kurs-014",
+    "status": "poprawione",
+    "tekst": "W jednorodnym drucie oporowym o stałym ρ i S opór odcinka jest wprost proporcjonalny do jego długości: R_1/R_2 = l_1/l_2. Z tego korzysta się m.in. w mostku oporowym z drutem i suwakiem."
+  },
+  {
+    "id": "intros_kurs-015",
+    "status": "poprawione",
+    "tekst": "Należy ściśle odróżniać wielkości opisujące źródło od wielkości opisujących skutek w materii i organizmie:"
+  },
+  {
+    "id": "intros_kurs-016",
+    "status": "poprawione",
+    "tekst": "W ocenie wpływu **małych dawek** promieniowania na zdrowie w literaturze dyskutowane są różne hipotezy (np. model liniowy bezprogowy, model progowy oraz hipoteza **hormezy radiacyjnej**, zakładająca korzystny efekt lub zmniejszenie ryzyka przy bardzo małych dawkach). Oceniając hipotezę na podstawie danych, należy ustalić, które dane z tabeli lub krzywe na wykresie wspierają opisaną hipotezę, a które jej przeczą."
+  },
+  {
+    "id": "coaching-017",
+    "status": "poprawione",
+    "tekst": "Użyj ΔU = 3(pB·VB − pA·VA)/2. Zachodzi równość 1 kPa · 1 dm³ = 1 J."
+  },
+  {
+    "id": "coaching-018",
+    "status": "poprawione",
+    "tekst": "Na izochorze użyj C_v, na izobarze C_p. nR·ΔT jest równe zmianie iloczynu pV."
+  },
+  {
+    "id": "coaching-019",
+    "status": "poprawione",
+    "tekst": "Przypisz pracom przeciwne znaki zgodnie z konwencją W. Zmiana energii wewnętrznej w całym cyklu jest zerowa."
+  },
+  {
+    "id": "coaching-020",
+    "status": "poprawione",
+    "tekst": "Porównaj zanurzone objętości obu ciał o równych wymiarach."
+  },
+  {
+    "id": "coaching-021",
+    "status": "poprawione",
+    "tekst": "Odczytaj z siatki promienie orbit. Oba satelity obiegają tę samą planetę."
+  },
+  {
+    "id": "coaching-022",
+    "status": "poprawione",
+    "tekst": "Uwzględnij miejsca zerowe i ekstrema funkcji przedstawionej na wykresie."
+  },
+  {
+    "id": "coaching-023",
+    "status": "poprawione",
+    "tekst": "Przesuń równolegle wektor p_A tak, aby jego początek znalazł się w punkcie B i dodaj wektor zmiany pędu metodą trójkąta lub równoległoboku. Uwzględnij pionowe składowe."
+  }
+]
