@@ -66,9 +66,20 @@ const SECTIONS = [
   {name:"Fizyka atomowa",slug:"atomowa",dzial:"XI",diagram:true},
   {name:"Fizyka jądrowa",slug:"jadrowa",dzial:"XII",diagram:true}
 ];
+/* Jawna kolejność tematów w układzie podręczników Nowej Ery (Odkryć fizykę / Zrozumieć fizykę) */
 const TOPIC_ORDER = {
+  "Metody i pomiary": ["W01", "W02"],
+  "Mechanika": ["M1", "M2", "M3", "M4", "M5"],
+  "Bryła sztywna": ["B1", "B2", "B3"],
+  "Grawitacja": ["G1", "G2", "G3"],
+  "Drgania": ["D1", "D2", "D3"],
+  "Termodynamika": ["01", "02", "03", "04"],
+  "Elektrostatyka": ["E1", "E2", "E3"],
   "Prąd elektryczny": ["P4", "P1", "P2", "P5", "P3"],
-  "Fale i optyka": ["FO01", "FO02", "FO04", "FO03"]
+  "Magnetyzm": ["MG01", "MG02", "MG03"],
+  "Fale i optyka": ["FO01", "FO02", "FO04", "FO03"],
+  "Fizyka atomowa": ["FA01", "FA02"],
+  "Fizyka jądrowa": ["FJ01", "FJ02", "FJ03", "FJ04", "FJ05"]
 };
 const sectionOf = t => bundles[t].section||"Termodynamika";
 const sectionInfo = name => SECTIONS.find(s=>s.name===name);
@@ -185,25 +196,45 @@ const storage = {
   save(){try{localStorage.setItem(STORAGE,JSON.stringify(toDisk(state)));}catch{/* plik może działać bez zapisu */}}
 };
 const cache = storage.load();
-const hashSection = SECTIONS.find(s=>location.hash===`#${s.slug}`);
-const hashIsHome = location.hash==="#start";
+function parseCourseHash(rawHash){
+  const clean=String(rawHash||"").replace(/^#\/?/,"").trim();
+  if(!clean)return {kind:"none",section:null,topic:null};
+  if(clean.toLowerCase()==="start")return {kind:"home",section:null,topic:null};
+  const [slugPart,codePart]=clean.split("/");
+  const section=SECTIONS.find(s=>s.slug===slugPart.toLowerCase())||null;
+  let topic=null;
+  if(codePart){
+    const wanted=codePart.trim().toUpperCase();
+    const idx=bundles.findIndex(b=>String(b.code).toUpperCase()===wanted);
+    if(idx>=0)topic=idx;
+  }
+  if(section||topic!==null)return {kind:"course",section:section??sectionInfo(sectionOf(topic)),topic};
+  return {kind:"none",section:null,topic:null};
+}
+const initHash = parseCourseHash(location.hash);
+const hashSection = initHash.section;
+const hashIsHome = initHash.kind==="home";
 const lastTopic = cache.lastTopic&&typeof cache.lastTopic==="object"?cache.lastTopic:{};
 const validTopic = t => Number.isInteger(t)&&Boolean(bundles[t]);
 const hasSavedProgress = validTopic(cache.topic);
 const startTopic = () => {
+  if(initHash.topic!==null&&validTopic(initHash.topic))return initHash.topic;
   if(validTopic(cache.topic)&&(!hashSection||sectionOf(cache.topic)===hashSection.name))return cache.topic;
   if(hashSection)return validTopic(lastTopic[hashSection.name])&&sectionOf(lastTopic[hashSection.name])===hashSection.name?lastTopic[hashSection.name]:topicsIn(hashSection.name)[0];
   return topicsIn("Metody i pomiary")[0]??topicsIn("Mechanika")[0];
 };
+const initTopicVal = startTopic();
+const initLevelRaw = typeof FizLevels!=="undefined"?FizLevels.normalizeLevel(cache.level):"pr";
+const initLevelVal = (initHash.topic!==null&&typeof FizLevels!=="undefined"&&!FizLevels.isTopicInLevel(bundles[initTopicVal]?.code,initLevelRaw))?"pr":initLevelRaw;
 const state = {
   order:2,
   view:hashIsHome?"home":hashSection?"course":hasSavedProgress?"course":"home",
-  topic:startTopic(),
+  topic:initTopicVal,
   lastTopic,
   compare:cache.compare===true,
   seen:cache.seen&&typeof cache.seen==="object"?cache.seen:{},
   exam:cache.exam===true,
-  level:typeof FizLevels!=="undefined"?FizLevels.normalizeLevel(cache.level):"pr",
+  level:initLevelVal,
   phase:Number.isInteger(cache.phase)&&meltingPhases[cache.phase]?cache.phase:1,
   workPhase:Number.isInteger(cache.workPhase)&&workPhases[cache.workPhase]?cache.workPhase:0,
   tabs:cache.tabs&&typeof cache.tabs==="object"?cache.tabs:{},
@@ -702,7 +733,7 @@ function renderIntro(){
   const spotlight=`<div class="theory-spotlight-bar">
     <div class="theory-spotlight-meta">
       <span class="theory-badge">Ilustrowana teoria</span>
-      <span class="theory-meta-text">${figCnt?`${figCnt} ${figWord} Quanta / Feynman`:""}${figCnt&&hasSim?" · ":""}${hasSim?"interaktywna symulacja powyżej":""}</span>
+      <span class="theory-meta-text">${figCnt?`${figCnt} ${figWord}`:""}${figCnt&&hasSim?" · ":""}${hasSim?"symulacja powyżej":""}</span>
     </div>
     <div class="theory-spotlight-actions">
       ${hasSim?'<button type="button" class="theory-jump-btn" data-scroll-sim>↑ Symulacja</button>':""}
@@ -734,7 +765,7 @@ function renderScienceLesson(){
     <figure class="phase-chart">
       <div>${work?lessonFigures[p.figure].replace("<svg ",`<svg aria-label="${esc(plain(p.caption))}" `):
         `<img src="${ART[image]}" alt="${alt}"><span class="phase-window" style="--start:${p.start}%;--span:${p.end-p.start}%;" aria-hidden="true"></span>`}</div>
-      <figcaption>${rich(work?caption:`${caption} · wykres z wiązki fizLOGOS`)}</figcaption>
+      <figcaption>${rich(work?caption:`${caption} · wykres z zadania fizLOGOS`)}</figcaption>
     </figure>
   </section>`;
 }
@@ -925,10 +956,10 @@ function renderPanel(side){
   const solution=task.key||task.explanations.map((s,i)=>`${task.single?"":i+1+". "}${task.correct[i]} — ${s}`).join(" ");
   return `<article class="panel ${official?"cke":"own"}" data-side="${side}">
     <div class="panel-inner">
-      <header class="panel-header"><span class="badge">${official?"Materiał CKE":"Zadanie autorskie"}</span><span class="source-label">${b.source}</span></header>
+      <header class="panel-header"><span class="badge">${official?"Zadanie CKE":"Zadanie fizLOGOS"}</span><span class="source-label">${b.source}</span></header>
       <h3>${rich(b.name)}</h3>${task.zbior?blocksHtml(task.lead,"intro"):`<p class="intro">${rich(b.intro)}</p>`}
       ${task.zbior?figList(task.leadFigs):b.img?diagram(b.img,b.alt):""}
-      <div class="meta-links">${official?(b.book?`<span>${rich(b.book)}</span>`:b.paper?`<a href="${b.paper}" target="_blank" rel="noopener">Oryginał CKE ↗</a>${state.exam?"":`<a href="${b.key}" target="_blank" rel="noopener">Klucz CKE ↗</a>`}`:`<span>Arkusz ${rich(b.sheet)}</span>`):"<span>Formuła 2023 · PP 2024</span>"}</div>
+      <div class="meta-links">${official?(b.book?`<span>${rich(b.book)}</span>`:b.paper?`<a href="${b.paper}" target="_blank" rel="noopener">Oryginał CKE ↗</a>${state.exam?"":`<a href="${b.key}" target="_blank" rel="noopener">Klucz CKE ↗</a>`}`:`<span>Arkusz ${rich(b.sheet)}</span>`):"<span>Zadania fizLOGOS</span>"}</div>
       <div class="task-nav" aria-label="Podzadania ${official?"CKE":"fizLOGOS"}">${b.tasks.map((t,i)=>`<button type="button" data-task="${i}" aria-current="${i===selected(side)?"step":"false"}">${t.id}
        ${state.answers[idOf(side,i)]?.checked?markOf(taskStatus(idOf(side,i))??"manual","done"):""}</button>`).join("")}</div>
       <div class="task-head"><h4>${rich(task.title||`Zadanie ${task.id}`)}</h4>${task.noPoints?"":`<span class="points">0–${task.max} pkt</span>`}</div>
@@ -1053,9 +1084,9 @@ function renderHome(){
     <div class="wrap home-wrap">
       <section class="home-hero">
         <div class="home-hero-copy">
-          <p class="eyebrow"><span></span> ${isPP?"Fizyka · Poziom podstawowy (zakres LO i technikum)":"Matura z fizyki · Poziom rozszerzony · Formuła 2023"}</p>
+          <p class="eyebrow"><span></span> ${isPP?"Fizyka · Poziom podstawowy":"Matura z fizyki · Poziom rozszerzony"}</p>
           <h1>fizLOGOS</h1>
-          <p class="home-lead">Kurs w porządku podręcznikowym: każdy dział startuje od interaktywnej animacji i ilustrowanej teorii (${totalFigs} plansz Quanta / Feynman, ${simTopics.length} symulacji), a dalej prowadzi przez zadania CKE i kartę wzorów — także offline.</p>
+          <p class="home-lead">Kurs w porządku podręcznikowym: każdy dział zaczyna się od interaktywnej animacji i ilustrowanej teorii (${totalFigs} ilustracji, ${simTopics.length} symulacji), a dalej prowadzi przez zadania maturalne i kartę wzorów — także offline.</p>
           <div class="home-hero-actions">
             <button type="button" class="home-btn-primary" data-home-continue="${contTopic}">${rich(contLabel)} →</button>
             <button type="button" class="home-btn-secondary" data-start-tour>Przewodnik (60 s)</button>
@@ -1064,9 +1095,9 @@ function renderHome(){
         <div class="home-progress-card">
           <span class="home-prog-label">Postęp całego kursu</span>
           <strong class="home-prog-num">${doneTasks} / ${totalTasks}</strong>
-          <small class="home-prog-sub">oddanych podzadań (${totalPct}%)${reviewCnt?` · ${reviewCnt} do poprawy`:""}</small>
+          <small class="home-prog-sub">rozwiązanych zadań (${totalPct}%)${reviewCnt?` · ${reviewCnt} do poprawy`:""}</small>
           <div class="home-prog-track" aria-hidden="true"><span style="width:${totalPct}%"></span></div>
-          <p class="home-prog-note">${visTopics.length} tematów · ${totalFigs} plansz SVG · ${simTopics.length} symulacji.</p>
+          <p class="home-prog-note">${visTopics.length} tematów · ${totalFigs} ilustracji · ${simTopics.length} symulacji.</p>
         </div>
       </section>
 
@@ -1076,12 +1107,12 @@ function renderHome(){
           <button type="button" class="home-tool-card is-featured-tool" data-home-scroll="home-sections">
             <span class="home-tool-icon" aria-hidden="true">I–XII</span>
             <strong>Spis działów i teoria</strong>
-            <p>${visSecs.length} działów i ${visTopics.length} tematów — każdy otwiera się animacją i planszami, a potem zadaniami CKE.</p>
+            <p>${visSecs.length} działów i ${visTopics.length} tematów — każdy otwiera się animacją i ilustracjami, a potem zadaniami CKE.</p>
           </button>
           <button type="button" class="home-tool-card" data-home-scroll="home-sims">
             <span class="home-tool-icon" aria-hidden="true">▶</span>
             <strong>Laboratorium symulacji</strong>
-            <p>Bezpośredni dostęp do ${simTopics.length} interaktywnych doświadczeń z przełącznikiem Animacja / Statyczna.</p>
+            <p>Bezpośredni dostęp do ${simTopics.length} interaktywnych doświadczeń z animacją i widokiem statycznym.</p>
           </button>
           <button type="button" class="home-tool-card" data-home-open="trainer">
             <span class="home-tool-icon" aria-hidden="true">✓</span>
@@ -1313,13 +1344,109 @@ $("home-view")?.addEventListener("click",event=>{
   if(scr){document.getElementById(scr.dataset.homeScroll)?.scrollIntoView({behavior:"smooth",block:"start"});}
 });
 window.addEventListener("hashchange",()=>{
-  if(location.hash==="#start"){openHome({push:false});return;}
-  const sec=SECTIONS.find(s=>location.hash===`#${s.slug}`);
-  if(sec){
-    const saved=state.lastTopic[sec.name], t=validTopic(saved)&&sectionOf(saved)===sec.name?saved:topicsIn(sec.name)[0];
-    openCourse(t,partOf(t),{scroll:false,push:false});
+  const parsed=parseCourseHash(location.hash);
+  if(parsed.kind==="home"){openHome({push:false});return;}
+  if(parsed.kind==="course"){
+    if(parsed.topic!==null&&validTopic(parsed.topic)){
+      if(!isTopicVisibleInLevel(parsed.topic))state.level="pr";
+      openCourse(parsed.topic,partOf(parsed.topic),{scroll:false,push:false});
+      return;
+    }
+    if(parsed.section){
+      const sec=parsed.section;
+      const vis=visibleTopicsIn(sec.name);
+      const saved=state.lastTopic[sec.name], t=validTopic(saved)&&sectionOf(saved)===sec.name&&isTopicVisibleInLevel(saved)?saved:(vis[0]??topicsIn(sec.name)[0]);
+      if(!isTopicVisibleInLevel(t))state.level="pr";
+      openCourse(t,partOf(t),{scroll:false,push:false});
+    }
   }
 });
+
+/* Kopia zapasowa postępu (eksport i import JSON) */
+window.FizBackup=(()=>{
+  const safeParseLS=key=>{try{const v=localStorage.getItem(key);return v?JSON.parse(v):null;}catch{return null;}};
+  function exportPayload(){
+    return {
+      schema:"fizlogos.backup.v1",
+      exportedAt:new Date().toISOString(),
+      progress:toDisk(state),
+      trainer:safeParseLS("fizlogos.trening.v3"),
+      challenges:safeParseLS("fizlogos.challenges.v1"),
+      prefs:{
+        theme:document.documentElement.dataset.theme||"monografia",
+        fontScale:currentFontScale
+      }
+    };
+  }
+  function downloadJson(){
+    const payload=exportPayload();
+    const json=JSON.stringify(payload,null,2);
+    const stamp=new Date().toISOString().slice(0,10);
+    const blob=new Blob([json],{type:"application/json;charset=utf-8"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url;a.download=`fizlogos-postep-${stamp}.json`;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    return payload;
+  }
+  function importJsonText(raw){
+    let parsed;
+    try{parsed=typeof raw==="string"?JSON.parse(raw):raw;}catch{return {ok:false,error:"Nieprawidłowy plik JSON."};}
+    if(!isObj(parsed))return {ok:false,error:"Plik nie zawiera obiektu kopii zapasowej."};
+    const prog=parsed.schema==="fizlogos.backup.v1"?parsed.progress:(parsed.ver===3?parsed:null);
+    if(!isObj(prog))return {ok:false,error:"Nierozpoznany format kopii zapasowej fizLOGOS."};
+    try{
+      localStorage.setItem(STORAGE,JSON.stringify(prog));
+      if(isObj(parsed.trainer))localStorage.setItem("fizlogos.trening.v3",JSON.stringify(parsed.trainer));
+      if(parsed.challenges!==undefined&&parsed.challenges!==null)localStorage.setItem("fizlogos.challenges.v1",JSON.stringify(parsed.challenges));
+    }catch{/* plik lokalny */}
+    const restored=fromDisk(prog);
+    if(validTopic(restored.topic))state.topic=restored.topic;
+    state.lastTopic=isObj(restored.lastTopic)?restored.lastTopic:{};
+    state.compare=restored.compare===true;
+    state.exam=restored.exam===true;
+    state.level=typeof FizLevels!=="undefined"?FizLevels.normalizeLevel(restored.level):"pr";
+    state.seen=isObj(restored.seen)?restored.seen:{};
+    state.parts=isObj(restored.parts)?restored.parts:{};
+    state.tabs=isObj(restored.tabs)?restored.tabs:{};
+    state.answers=isObj(restored.answers)?restored.answers:{};
+    state.attempted=isObj(restored.attempted)?restored.attempted:{};
+    state.orphans=isObj(restored.orphans)?restored.orphans:{};
+    for(const [k,ans] of Object.entries(state.answers))if(ans?.checked)state.attempted[k]=true;
+    if(isObj(parsed.prefs)){
+      if(THEMES.has(parsed.prefs.theme))applyTheme(parsed.prefs.theme);
+      if(Number.isFinite(Number(parsed.prefs.fontScale)))applyFontScale(Number(parsed.prefs.fontScale));
+    }
+    if(typeof window.reloadTrainerStore==="function")window.reloadTrainerStore();
+    update();
+    return {ok:true,answersCount:Object.keys(state.answers).length};
+  }
+  const setStatus=(msg,err=false)=>{
+    const el=$("backup-status");
+    if(!el)return;
+    el.textContent=msg;
+    el.classList.toggle("is-err",err);
+  };
+  $("backup-export")?.addEventListener("click",()=>{
+    downloadJson();
+    setStatus("Zapisano kopię postępu.");
+  });
+  $("backup-import")?.addEventListener("click",()=>$("backup-file")?.click());
+  $("backup-file")?.addEventListener("change",event=>{
+    const file=event.target.files?.[0];
+    if(!file)return;
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const res=importJsonText(String(reader.result||""));
+      if(res.ok)setStatus(`Wczytano postęp (${res.answersCount} odpowiedzi).`);
+      else setStatus(res.error||"Nie udało się wczytać pliku.",true);
+      event.target.value="";
+    };
+    reader.readAsText(file,"utf-8");
+  });
+  return {exportPayload,downloadJson,importJsonText};
+})();
 update();
 
 // Karta wzorów CKE: wzory bieżącego działu, wyszukiwanie w całej karcie, opisy symboli (poza trybem egzaminu)

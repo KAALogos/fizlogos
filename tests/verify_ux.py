@@ -128,6 +128,44 @@ with sync_playwright() as pw:
     # Kliknięcie kafla symulacji otwiera temat z symulacją
     page.locator('.home-sim-card').first.click()
     page.locator("#sim-lab").wait_for(state="visible")
+
+    # Deep-linki #<slug>/<KOD> (mostek fizLOGOS <-> MATH LOGOS) + przełączenie PP->PR dla tematu wyłącznie PR
+    page.evaluate("location.hash = '#fale-optyka/FO04'")
+    page.wait_for_timeout(120)
+    assert page.locator("#section-title").inner_text() == "Fale i optyka"
+    assert page.locator("#topic-title").inner_text() == "Soczewki i obrazy"
+    page.locator('#level-switch [data-level-pick="pp"]').click()
+    assert page.locator("body").get_attribute("data-level") == "pp"
+    page.evaluate("location.hash = '#bryla/B1'")
+    page.wait_for_timeout(120)
+    assert page.locator("body").get_attribute("data-level") == "pr"
+    assert page.locator("#section-title").inner_text() == "Bryła sztywna"
+    assert page.locator("#topic-title").inner_text() == "Moment siły i równowaga"
+
+    # Kopia zapasowa postępu JSON (eksport + wyczyszczenie localStorage + import)
+    page.locator('#font-switch [data-font-step="1"]').click()
+    backup_ok = page.evaluate("""() => {
+        state.seen[0] = true;
+        storage.save();
+        localStorage.setItem('fizlogos.trening.v3', JSON.stringify({ ver: 3, examBadUids: ['M1:own:1.1'] }));
+        const payload = window.FizBackup.exportPayload();
+        const jsonStr = JSON.stringify(payload);
+        localStorage.clear();
+        applyFontScale(1);
+        const res = window.FizBackup.importJsonText(jsonStr);
+        const trainerRaw = JSON.parse(localStorage.getItem('fizlogos.trening.v3') || 'null');
+        return {
+            ok: res.ok,
+            schema: payload.schema,
+            fontScale: document.documentElement.style.getPropertyValue('--font-scale'),
+            seen0: Boolean(state.seen[0]),
+            badCount: trainerRaw?.examBadUids?.length || 0,
+        };
+    }""")
+    assert backup_ok["ok"] is True and backup_ok["schema"] == "fizlogos.backup.v1", backup_ok
+    assert backup_ok["fontScale"] == "1.1" and backup_ok["seen0"] is True and backup_ok["badCount"] == 1, backup_ok
+    page.locator('#font-switch [data-font-reset]').click()
+
     page.locator("#home-open").click()
     page.locator("#home-view").wait_for(state="visible")
 

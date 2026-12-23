@@ -2344,6 +2344,34 @@ html[data-theme="antracyt"] .choice-fig-option input:checked + .choice-fig-card-
 
 .footer-sources a { color: inherit; }
 
+.footer-backup {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+.footer-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius);
+}
+.footer-btn:hover {
+  background: var(--plate);
+  border-color: var(--ink);
+}
+.backup-status {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-own);
+}
+.backup-status.is-err {
+  color: var(--accent-err);
+}
+
 dialog {
   max-width: min(920px, 94vw);
   max-height: 91vh;
@@ -5495,7 +5523,7 @@ html[data-theme="antracyt"] .pg-tpl-pill[aria-pressed="true"] .pg-pill-lvl {
       <div class="workspace-head">
         <div><p class="small-tag" id="topic-tag"></p><h2 id="topic-title"></h2></div>
         <div class="controls">
-          <button type="button" id="compare" class="mode" aria-pressed="false">Obie wiązki obok siebie</button>
+          <button type="button" id="compare" class="mode" aria-pressed="false">Zadania CKE i fizLOGOS obok siebie</button>
           <button type="button" id="formulas-open" class="mode" aria-haspopup="dialog" aria-controls="formulas">Karta wzorów</button>
           <button type="button" id="trainer-open" class="mode" aria-haspopup="dialog" aria-controls="trainer">Trening i matura</button>
           <button type="button" id="mode" class="mode mode-toggle" aria-pressed="false" aria-label="Tryb nauki — kliknij, aby włączyć tryb egzaminu" title="Przełącz między trybem nauki a trybem egzaminu"><span class="mode-seg mode-seg-study"><span class="mode-dot" aria-hidden="true"></span>Nauka</span><span class="mode-seg mode-seg-exam"><span class="mode-dot" aria-hidden="true"></span>Egzamin</span></button>
@@ -5507,14 +5535,20 @@ html[data-theme="antracyt"] .pg-tpl-pill[aria-pressed="true"] .pg-pill-lvl {
       <div id="science-lesson" hidden></div>
       <div id="panels" class="compare"></div>
       <div id="next-step" class="next-step" hidden></div>
-      <details class="transfer" id="bridge"><summary>Porównanie wiązek</summary><p id="transfer"></p></details>
+      <details class="transfer" id="bridge"><summary>Porównanie zadań</summary><p id="transfer"></p></details>
     </section>
   </div>
   </div>
 </main>
 <footer class="wrap footer">
   <strong>fizLOGOS</strong>
-  <span>Podstawa programowa 2024 · Odpowiedzi zapisywane lokalnie w tej przeglądarce</span>
+  <span>Matura z fizyki · Postęp zapisywany lokalnie w przeglądarce</span>
+  <div class="footer-backup" role="group" aria-label="Kopia zapasowa postępu">
+    <button type="button" id="backup-export" class="footer-btn">Zapisz postęp (JSON)</button>
+    <button type="button" id="backup-import" class="footer-btn">Wczytaj postęp</button>
+    <input type="file" id="backup-file" accept="application/json,.json" hidden>
+    <span id="backup-status" class="backup-status" role="status" aria-live="polite"></span>
+  </div>
   <nav class="footer-sources" aria-label="Materiały CKE">
     <a href="https://bip.cke.gov.pl/attachments/download/10000">Informator CKE (PDF)</a>
     <a href="https://bip.cke.gov.pl/attachments/download/10004">Karta wzorów CKE (PDF)</a>
@@ -8356,7 +8390,7 @@ bundles.push({"section": "Fizyka jądrowa", "title": "Promieniowanie jonizujące
 // Elektrostatyka: zadania ze zbioru CKE 2015, generowane przez work/zbior/do_portalu.py (konfig_zbior.json) – nie edytować ręcznie
 // Istniejące tematy: krok „Zbiór 2015” jako kolejna wolna strona cke{n}; nowe tematy dopisane na końcu bundles
 {const ZL=[[{"t": "p", "x": "Dwa ładunki dodatnie o wartościach q_{1} = 2 µC i q_{2} = 4 µC znajdują się w odległości R = 2 m od siebie. Na prostej łączącej ładunki, pomiędzy nimi, ustawiono trzeci ładunek dodatni q_{3}, przy czym odległość ładunku q_{3} od q_{1} była zmieniana. W tabeli przedstawiono wartości siły wypadkowej działającej na ładunek q_{3} w zależności od odległości od ładunku q_{1}. Pod wpływem działających sił ładunki nie mogą się poruszać."}, {"t": "table", "rows": [["x (m)", "F_{w} (N)"], ["0,2", "0,439"], ["0,3", "0,188"], ["0,4", "0,099"], ["0,5", "0,056"]]}],
-[{"t": "p", "x": "„[…] Michael Faraday opisał w liście do Richarda Philipsa, […] prosty eksperyment z elektrostatyki znany z historii nauki jako Faraday’s ice pail experiment (eksperyment Faradaya z wiaderkiem lodu). Wiaderko Faraday’a to puste naczynie metalowe umieszczone na izolowanej podstawce, na którego wewnętrzną powierzchnię można wprowadzić ładunki elektryczne. Na drewnianym taborecie postaw ocynkowane wiaderko o średnicy ok.18 cm i wysokości ok. 25 cm. Połącz je drutem z elektroskopem. Listki elektroskopu nie rozchylą się, co oznacza, że na ścinkach naczynia nie ma ładunków elektrycznych. Wprowadź do środka „naładowaną elektrycznie” metalową kulkę zawieszoną na długiej, suchej jedwabnej nici. Powinna znaleźć się w połowie wysokości naczynia. […] Potrzebny w tym eksperymencie elektroskop listkowy można wykonać w prosty sposób. Średniej wielkości szklany słoik zamknij metalową zakrętką (niezadrukowaną). W środku pokrywki zrób mały otworek, przez który przeciągnij wygięty kawałek sztywnego drutu (spinacz biurowy). Na końcu zrób haczyk do zawieszenia listków z folii aluminiowej”. Źródło: H. Męczyńska, Generator Kelvina, „Wiedza i życie”, 2014 nr 4, s. 76–77."}],
+[{"t": "p", "x": "„[…] Michael Faraday opisał w liście do Richarda Philipsa, […] prosty eksperyment z elektrostatyki znany z historii nauki jako Faraday’s ice pail experiment (eksperyment Faradaya z wiaderkiem lodu). Wiaderko Faradaya to puste naczynie metalowe umieszczone na izolowanej podstawce, na którego wewnętrzną powierzchnię można wprowadzić ładunki elektryczne. Na drewnianym taborecie postaw ocynkowane wiaderko o średnicy ok.18 cm i wysokości ok. 25 cm. Połącz je drutem z elektroskopem. Listki elektroskopu nie rozchylą się, co oznacza, że na ścinkach naczynia nie ma ładunków elektrycznych. Wprowadź do środka „naładowaną elektrycznie” metalową kulkę zawieszoną na długiej, suchej jedwabnej nici. Powinna znaleźć się w połowie wysokości naczynia. […] Potrzebny w tym eksperymencie elektroskop listkowy można wykonać w prosty sposób. Średniej wielkości szklany słoik zamknij metalową zakrętką (niezadrukowaną). W środku pokrywki zrób mały otworek, przez który przeciągnij wygięty kawałek sztywnego drutu (spinacz biurowy). Na końcu zrób haczyk do zawieszenia listków z folii aluminiowej”. Źródło: H. Męczyńska, Generator Kelvina, „Wiedza i życie”, 2014 nr 4, s. 76–77."}],
 [{"t": "p", "x": "Metalową kulę zamocowano na izolującym elektrycznie uchwycie. Kulę tę zbliżono do naładowanej dodatnio płyty (patrz rysunek)."}],
 [{"t": "p", "x": "Dwie jednakowe, równoległe do siebie okładki kondensatora płaskiego były jednorodnie naładowane różnoimiennymi ładunkami o takich samych wartościach. Kondensator ten nie był podłączony do źródła napięcia. Przyjmujemy, że pole elektrostatyczne między okładkami kondensatora było jednorodne, a poza tym obszarem – równe zeru. Pomiędzy okładki wsunięto nienaładowaną elektrycznie, wykonaną z przewodnika płytkę. Płytka miała grubość x, przy czym 0 < x < d, gdzie d – odległość między okładkami kondensatora. Pozostałe wymiary płytki były takie same jak wymiary okładek kondensatora. Pole powierzchni okładek wynosiło S. Płytka nie stykała się z żadną z okładek kondensatora. Opisaną sytuację przedstawiono na rysunku. Przestrzeń między okładkami kondensatora była wypełniona powietrzem, którego względną przenikalność elektryczną można przyjąć za równą 1 i traktować ten kondensator tak samo, jakby między jego okładkami znajdowała się próżnia."}],
 [{"t": "p", "x": "Proton i elektron przyspieszano napięciem elektrycznym i wstrzeliwano w pole magnetyczne o indukcji →{B} prostopadle do linii pola. Obie cząstki zataczały półokręgi i opuszczały obszar pola magnetycznego. Na rysunku zaznaczono schematycznie tylko tor protonu."}],
@@ -27150,9 +27184,20 @@ const SECTIONS = [
   {name:"Fizyka atomowa",slug:"atomowa",dzial:"XI",diagram:true},
   {name:"Fizyka jądrowa",slug:"jadrowa",dzial:"XII",diagram:true}
 ];
+/* Jawna kolejność tematów w układzie podręczników Nowej Ery (Odkryć fizykę / Zrozumieć fizykę) */
 const TOPIC_ORDER = {
+  "Metody i pomiary": ["W01", "W02"],
+  "Mechanika": ["M1", "M2", "M3", "M4", "M5"],
+  "Bryła sztywna": ["B1", "B2", "B3"],
+  "Grawitacja": ["G1", "G2", "G3"],
+  "Drgania": ["D1", "D2", "D3"],
+  "Termodynamika": ["01", "02", "03", "04"],
+  "Elektrostatyka": ["E1", "E2", "E3"],
   "Prąd elektryczny": ["P4", "P1", "P2", "P5", "P3"],
-  "Fale i optyka": ["FO01", "FO02", "FO04", "FO03"]
+  "Magnetyzm": ["MG01", "MG02", "MG03"],
+  "Fale i optyka": ["FO01", "FO02", "FO04", "FO03"],
+  "Fizyka atomowa": ["FA01", "FA02"],
+  "Fizyka jądrowa": ["FJ01", "FJ02", "FJ03", "FJ04", "FJ05"]
 };
 const sectionOf = t => bundles[t].section||"Termodynamika";
 const sectionInfo = name => SECTIONS.find(s=>s.name===name);
@@ -27269,25 +27314,45 @@ const storage = {
   save(){try{localStorage.setItem(STORAGE,JSON.stringify(toDisk(state)));}catch{/* plik może działać bez zapisu */}}
 };
 const cache = storage.load();
-const hashSection = SECTIONS.find(s=>location.hash===`#${s.slug}`);
-const hashIsHome = location.hash==="#start";
+function parseCourseHash(rawHash){
+  const clean=String(rawHash||"").replace(/^#\/?/,"").trim();
+  if(!clean)return {kind:"none",section:null,topic:null};
+  if(clean.toLowerCase()==="start")return {kind:"home",section:null,topic:null};
+  const [slugPart,codePart]=clean.split("/");
+  const section=SECTIONS.find(s=>s.slug===slugPart.toLowerCase())||null;
+  let topic=null;
+  if(codePart){
+    const wanted=codePart.trim().toUpperCase();
+    const idx=bundles.findIndex(b=>String(b.code).toUpperCase()===wanted);
+    if(idx>=0)topic=idx;
+  }
+  if(section||topic!==null)return {kind:"course",section:section??sectionInfo(sectionOf(topic)),topic};
+  return {kind:"none",section:null,topic:null};
+}
+const initHash = parseCourseHash(location.hash);
+const hashSection = initHash.section;
+const hashIsHome = initHash.kind==="home";
 const lastTopic = cache.lastTopic&&typeof cache.lastTopic==="object"?cache.lastTopic:{};
 const validTopic = t => Number.isInteger(t)&&Boolean(bundles[t]);
 const hasSavedProgress = validTopic(cache.topic);
 const startTopic = () => {
+  if(initHash.topic!==null&&validTopic(initHash.topic))return initHash.topic;
   if(validTopic(cache.topic)&&(!hashSection||sectionOf(cache.topic)===hashSection.name))return cache.topic;
   if(hashSection)return validTopic(lastTopic[hashSection.name])&&sectionOf(lastTopic[hashSection.name])===hashSection.name?lastTopic[hashSection.name]:topicsIn(hashSection.name)[0];
   return topicsIn("Metody i pomiary")[0]??topicsIn("Mechanika")[0];
 };
+const initTopicVal = startTopic();
+const initLevelRaw = typeof FizLevels!=="undefined"?FizLevels.normalizeLevel(cache.level):"pr";
+const initLevelVal = (initHash.topic!==null&&typeof FizLevels!=="undefined"&&!FizLevels.isTopicInLevel(bundles[initTopicVal]?.code,initLevelRaw))?"pr":initLevelRaw;
 const state = {
   order:2,
   view:hashIsHome?"home":hashSection?"course":hasSavedProgress?"course":"home",
-  topic:startTopic(),
+  topic:initTopicVal,
   lastTopic,
   compare:cache.compare===true,
   seen:cache.seen&&typeof cache.seen==="object"?cache.seen:{},
   exam:cache.exam===true,
-  level:typeof FizLevels!=="undefined"?FizLevels.normalizeLevel(cache.level):"pr",
+  level:initLevelVal,
   phase:Number.isInteger(cache.phase)&&meltingPhases[cache.phase]?cache.phase:1,
   workPhase:Number.isInteger(cache.workPhase)&&workPhases[cache.workPhase]?cache.workPhase:0,
   tabs:cache.tabs&&typeof cache.tabs==="object"?cache.tabs:{},
@@ -27786,7 +27851,7 @@ function renderIntro(){
   const spotlight=`<div class="theory-spotlight-bar">
     <div class="theory-spotlight-meta">
       <span class="theory-badge">Ilustrowana teoria</span>
-      <span class="theory-meta-text">${figCnt?`${figCnt} ${figWord} Quanta / Feynman`:""}${figCnt&&hasSim?" · ":""}${hasSim?"interaktywna symulacja powyżej":""}</span>
+      <span class="theory-meta-text">${figCnt?`${figCnt} ${figWord}`:""}${figCnt&&hasSim?" · ":""}${hasSim?"symulacja powyżej":""}</span>
     </div>
     <div class="theory-spotlight-actions">
       ${hasSim?'<button type="button" class="theory-jump-btn" data-scroll-sim>↑ Symulacja</button>':""}
@@ -27818,7 +27883,7 @@ function renderScienceLesson(){
     <figure class="phase-chart">
       <div>${work?lessonFigures[p.figure].replace("<svg ",`<svg aria-label="${esc(plain(p.caption))}" `):
         `<img src="${ART[image]}" alt="${alt}"><span class="phase-window" style="--start:${p.start}%;--span:${p.end-p.start}%;" aria-hidden="true"></span>`}</div>
-      <figcaption>${rich(work?caption:`${caption} · wykres z wiązki fizLOGOS`)}</figcaption>
+      <figcaption>${rich(work?caption:`${caption} · wykres z zadania fizLOGOS`)}</figcaption>
     </figure>
   </section>`;
 }
@@ -28009,10 +28074,10 @@ function renderPanel(side){
   const solution=task.key||task.explanations.map((s,i)=>`${task.single?"":i+1+". "}${task.correct[i]} — ${s}`).join(" ");
   return `<article class="panel ${official?"cke":"own"}" data-side="${side}">
     <div class="panel-inner">
-      <header class="panel-header"><span class="badge">${official?"Materiał CKE":"Zadanie autorskie"}</span><span class="source-label">${b.source}</span></header>
+      <header class="panel-header"><span class="badge">${official?"Zadanie CKE":"Zadanie fizLOGOS"}</span><span class="source-label">${b.source}</span></header>
       <h3>${rich(b.name)}</h3>${task.zbior?blocksHtml(task.lead,"intro"):`<p class="intro">${rich(b.intro)}</p>`}
       ${task.zbior?figList(task.leadFigs):b.img?diagram(b.img,b.alt):""}
-      <div class="meta-links">${official?(b.book?`<span>${rich(b.book)}</span>`:b.paper?`<a href="${b.paper}" target="_blank" rel="noopener">Oryginał CKE ↗</a>${state.exam?"":`<a href="${b.key}" target="_blank" rel="noopener">Klucz CKE ↗</a>`}`:`<span>Arkusz ${rich(b.sheet)}</span>`):"<span>Formuła 2023 · PP 2024</span>"}</div>
+      <div class="meta-links">${official?(b.book?`<span>${rich(b.book)}</span>`:b.paper?`<a href="${b.paper}" target="_blank" rel="noopener">Oryginał CKE ↗</a>${state.exam?"":`<a href="${b.key}" target="_blank" rel="noopener">Klucz CKE ↗</a>`}`:`<span>Arkusz ${rich(b.sheet)}</span>`):"<span>Zadania fizLOGOS</span>"}</div>
       <div class="task-nav" aria-label="Podzadania ${official?"CKE":"fizLOGOS"}">${b.tasks.map((t,i)=>`<button type="button" data-task="${i}" aria-current="${i===selected(side)?"step":"false"}">${t.id}
        ${state.answers[idOf(side,i)]?.checked?markOf(taskStatus(idOf(side,i))??"manual","done"):""}</button>`).join("")}</div>
       <div class="task-head"><h4>${rich(task.title||`Zadanie ${task.id}`)}</h4>${task.noPoints?"":`<span class="points">0–${task.max} pkt</span>`}</div>
@@ -28137,9 +28202,9 @@ function renderHome(){
     <div class="wrap home-wrap">
       <section class="home-hero">
         <div class="home-hero-copy">
-          <p class="eyebrow"><span></span> ${isPP?"Fizyka · Poziom podstawowy (zakres LO i technikum)":"Matura z fizyki · Poziom rozszerzony · Formuła 2023"}</p>
+          <p class="eyebrow"><span></span> ${isPP?"Fizyka · Poziom podstawowy":"Matura z fizyki · Poziom rozszerzony"}</p>
           <h1>fizLOGOS</h1>
-          <p class="home-lead">Kurs w porządku podręcznikowym: każdy dział startuje od interaktywnej animacji i ilustrowanej teorii (${totalFigs} plansz Quanta / Feynman, ${simTopics.length} symulacji), a dalej prowadzi przez zadania CKE i kartę wzorów — także offline.</p>
+          <p class="home-lead">Kurs w porządku podręcznikowym: każdy dział zaczyna się od interaktywnej animacji i ilustrowanej teorii (${totalFigs} ilustracji, ${simTopics.length} symulacji), a dalej prowadzi przez zadania maturalne i kartę wzorów — także offline.</p>
           <div class="home-hero-actions">
             <button type="button" class="home-btn-primary" data-home-continue="${contTopic}">${rich(contLabel)} →</button>
             <button type="button" class="home-btn-secondary" data-start-tour>Przewodnik (60 s)</button>
@@ -28148,9 +28213,9 @@ function renderHome(){
         <div class="home-progress-card">
           <span class="home-prog-label">Postęp całego kursu</span>
           <strong class="home-prog-num">${doneTasks} / ${totalTasks}</strong>
-          <small class="home-prog-sub">oddanych podzadań (${totalPct}%)${reviewCnt?` · ${reviewCnt} do poprawy`:""}</small>
+          <small class="home-prog-sub">rozwiązanych zadań (${totalPct}%)${reviewCnt?` · ${reviewCnt} do poprawy`:""}</small>
           <div class="home-prog-track" aria-hidden="true"><span style="width:${totalPct}%"></span></div>
-          <p class="home-prog-note">${visTopics.length} tematów · ${totalFigs} plansz SVG · ${simTopics.length} symulacji.</p>
+          <p class="home-prog-note">${visTopics.length} tematów · ${totalFigs} ilustracji · ${simTopics.length} symulacji.</p>
         </div>
       </section>
 
@@ -28160,12 +28225,12 @@ function renderHome(){
           <button type="button" class="home-tool-card is-featured-tool" data-home-scroll="home-sections">
             <span class="home-tool-icon" aria-hidden="true">I–XII</span>
             <strong>Spis działów i teoria</strong>
-            <p>${visSecs.length} działów i ${visTopics.length} tematów — każdy otwiera się animacją i planszami, a potem zadaniami CKE.</p>
+            <p>${visSecs.length} działów i ${visTopics.length} tematów — każdy otwiera się animacją i ilustracjami, a potem zadaniami CKE.</p>
           </button>
           <button type="button" class="home-tool-card" data-home-scroll="home-sims">
             <span class="home-tool-icon" aria-hidden="true">▶</span>
             <strong>Laboratorium symulacji</strong>
-            <p>Bezpośredni dostęp do ${simTopics.length} interaktywnych doświadczeń z przełącznikiem Animacja / Statyczna.</p>
+            <p>Bezpośredni dostęp do ${simTopics.length} interaktywnych doświadczeń z animacją i widokiem statycznym.</p>
           </button>
           <button type="button" class="home-tool-card" data-home-open="trainer">
             <span class="home-tool-icon" aria-hidden="true">✓</span>
@@ -28397,13 +28462,109 @@ $("home-view")?.addEventListener("click",event=>{
   if(scr){document.getElementById(scr.dataset.homeScroll)?.scrollIntoView({behavior:"smooth",block:"start"});}
 });
 window.addEventListener("hashchange",()=>{
-  if(location.hash==="#start"){openHome({push:false});return;}
-  const sec=SECTIONS.find(s=>location.hash===`#${s.slug}`);
-  if(sec){
-    const saved=state.lastTopic[sec.name], t=validTopic(saved)&&sectionOf(saved)===sec.name?saved:topicsIn(sec.name)[0];
-    openCourse(t,partOf(t),{scroll:false,push:false});
+  const parsed=parseCourseHash(location.hash);
+  if(parsed.kind==="home"){openHome({push:false});return;}
+  if(parsed.kind==="course"){
+    if(parsed.topic!==null&&validTopic(parsed.topic)){
+      if(!isTopicVisibleInLevel(parsed.topic))state.level="pr";
+      openCourse(parsed.topic,partOf(parsed.topic),{scroll:false,push:false});
+      return;
+    }
+    if(parsed.section){
+      const sec=parsed.section;
+      const vis=visibleTopicsIn(sec.name);
+      const saved=state.lastTopic[sec.name], t=validTopic(saved)&&sectionOf(saved)===sec.name&&isTopicVisibleInLevel(saved)?saved:(vis[0]??topicsIn(sec.name)[0]);
+      if(!isTopicVisibleInLevel(t))state.level="pr";
+      openCourse(t,partOf(t),{scroll:false,push:false});
+    }
   }
 });
+
+/* Kopia zapasowa postępu (eksport i import JSON) */
+window.FizBackup=(()=>{
+  const safeParseLS=key=>{try{const v=localStorage.getItem(key);return v?JSON.parse(v):null;}catch{return null;}};
+  function exportPayload(){
+    return {
+      schema:"fizlogos.backup.v1",
+      exportedAt:new Date().toISOString(),
+      progress:toDisk(state),
+      trainer:safeParseLS("fizlogos.trening.v3"),
+      challenges:safeParseLS("fizlogos.challenges.v1"),
+      prefs:{
+        theme:document.documentElement.dataset.theme||"monografia",
+        fontScale:currentFontScale
+      }
+    };
+  }
+  function downloadJson(){
+    const payload=exportPayload();
+    const json=JSON.stringify(payload,null,2);
+    const stamp=new Date().toISOString().slice(0,10);
+    const blob=new Blob([json],{type:"application/json;charset=utf-8"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url;a.download=`fizlogos-postep-${stamp}.json`;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    return payload;
+  }
+  function importJsonText(raw){
+    let parsed;
+    try{parsed=typeof raw==="string"?JSON.parse(raw):raw;}catch{return {ok:false,error:"Nieprawidłowy plik JSON."};}
+    if(!isObj(parsed))return {ok:false,error:"Plik nie zawiera obiektu kopii zapasowej."};
+    const prog=parsed.schema==="fizlogos.backup.v1"?parsed.progress:(parsed.ver===3?parsed:null);
+    if(!isObj(prog))return {ok:false,error:"Nierozpoznany format kopii zapasowej fizLOGOS."};
+    try{
+      localStorage.setItem(STORAGE,JSON.stringify(prog));
+      if(isObj(parsed.trainer))localStorage.setItem("fizlogos.trening.v3",JSON.stringify(parsed.trainer));
+      if(parsed.challenges!==undefined&&parsed.challenges!==null)localStorage.setItem("fizlogos.challenges.v1",JSON.stringify(parsed.challenges));
+    }catch{/* plik lokalny */}
+    const restored=fromDisk(prog);
+    if(validTopic(restored.topic))state.topic=restored.topic;
+    state.lastTopic=isObj(restored.lastTopic)?restored.lastTopic:{};
+    state.compare=restored.compare===true;
+    state.exam=restored.exam===true;
+    state.level=typeof FizLevels!=="undefined"?FizLevels.normalizeLevel(restored.level):"pr";
+    state.seen=isObj(restored.seen)?restored.seen:{};
+    state.parts=isObj(restored.parts)?restored.parts:{};
+    state.tabs=isObj(restored.tabs)?restored.tabs:{};
+    state.answers=isObj(restored.answers)?restored.answers:{};
+    state.attempted=isObj(restored.attempted)?restored.attempted:{};
+    state.orphans=isObj(restored.orphans)?restored.orphans:{};
+    for(const [k,ans] of Object.entries(state.answers))if(ans?.checked)state.attempted[k]=true;
+    if(isObj(parsed.prefs)){
+      if(THEMES.has(parsed.prefs.theme))applyTheme(parsed.prefs.theme);
+      if(Number.isFinite(Number(parsed.prefs.fontScale)))applyFontScale(Number(parsed.prefs.fontScale));
+    }
+    if(typeof window.reloadTrainerStore==="function")window.reloadTrainerStore();
+    update();
+    return {ok:true,answersCount:Object.keys(state.answers).length};
+  }
+  const setStatus=(msg,err=false)=>{
+    const el=$("backup-status");
+    if(!el)return;
+    el.textContent=msg;
+    el.classList.toggle("is-err",err);
+  };
+  $("backup-export")?.addEventListener("click",()=>{
+    downloadJson();
+    setStatus("Zapisano kopię postępu.");
+  });
+  $("backup-import")?.addEventListener("click",()=>$("backup-file")?.click());
+  $("backup-file")?.addEventListener("change",event=>{
+    const file=event.target.files?.[0];
+    if(!file)return;
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const res=importJsonText(String(reader.result||""));
+      if(res.ok)setStatus(`Wczytano postęp (${res.answersCount} odpowiedzi).`);
+      else setStatus(res.error||"Nie udało się wczytać pliku.",true);
+      event.target.value="";
+    };
+    reader.readAsText(file,"utf-8");
+  });
+  return {exportPayload,downloadJson,importJsonText};
+})();
 update();
 
 // Karta wzorów CKE: wzory bieżącego działu, wyszukiwanie w całej karcie, opisy symboli (poza trybem egzaminu)
@@ -29351,7 +29512,7 @@ var mountGraphLab = (() => {
 
 /* =====================================================================
    fizLOGOS — Generator zadań parametryzowanych (src/modules/problem-gen.js)
-   10 autorskich wzorców (PP/PR) z losowaniem danych i detekcją pułapek.
+   24 autorskie wzorce (12 działów × 2, PP/PR) z losowaniem danych i pułapkami.
    ===================================================================== */
 
 window.FizProblemGen = (() => {
@@ -29438,7 +29599,7 @@ window.FizProblemGen = (() => {
         return [
           {
             value: (p.v * p.v) / (2 * p.a),
-            message: `Pułapka maturalna: obliczyłeś tylko drogę samego hamowania s<sub>h</sub> = v²/(2a) = ${fmt((p.v * p.v) / (2 * p.a))} m, pomijając drogę pokonaną ruchem jednostajnym w czasie reakcji (s<sub>r</sub> = v·t<sub>r</sub> = ${fmt(p.v * p.tr)} m).`,
+            message: `Pułapka: obliczyłeś tylko drogę samego hamowania s<sub>h</sub> = v²/(2a) = ${fmt((p.v * p.v) / (2 * p.a))} m, pomijając drogę pokonaną ruchem jednostajnym w czasie reakcji (s<sub>r</sub> = v·t<sub>r</sub> = ${fmt(p.v * p.tr)} m).`,
           },
         ];
       },
@@ -29917,6 +30078,607 @@ window.FizProblemGen = (() => {
 2. Liczba pozostałych jąder: <strong>N = N<sub>0</sub> / 2<sup>k</sup> = ${fmt(p.N0)} / 2<sup>${p.k}</sup> = ${fmt(p.N0)} / ${pow2} = ${fmt(rem)} tys. jąder</strong>.`;
       },
     },
+    {
+      id: "met-slope",
+      code: "W01",
+      level: "pp",
+      section: "Metody i pomiary",
+      title: "Prędkość średnia z wykresu x(t)",
+      unit: "m/s",
+      answerLabel: "Prędkość średnia v_śr",
+      placeholder: "np. 4",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const x1s = [4, 6, 8, 10, 12];
+        const t1s = [1, 2, 3];
+        const dts = [2, 4, 5];
+        const vs = [2, 3, 4, 5, 6];
+        for (let i = 0; i < 40; i++) {
+          const x1 = pick(x1s), t1 = pick(t1s), dt = pick(dts), v = pick(vs);
+          const t2 = t1 + dt, x2 = x1 + v * dt;
+          if (Math.abs(x2 / t2 - v) / v > 0.12) return { x1, t1, x2, t2, v };
+        }
+        return { x1: 6, t1: 2, x2: 26, t2: 7, v: 4 };
+      },
+      prompt(p) {
+        return `Na wykresie zależności położenia wózka od czasu x(t) odczytano dwa punkty leżące na prostej: w chwili <strong>t<sub>1</sub> = ${fmt(p.t1)} s</strong> położenie wynosiło <strong>x<sub>1</sub> = ${fmt(p.x1)} m</strong>, a w chwili <strong>t<sub>2</sub> = ${fmt(p.t2)} s</strong> położenie wynosiło <strong>x<sub>2</sub> = ${fmt(p.x2)} m</strong>. Oblicz wartość prędkości wózka <strong>v<sub>śr</sub></strong>.`;
+      },
+      answer(p) {
+        return (p.x2 - p.x1) / (p.t2 - p.t1);
+      },
+      traps(p) {
+        return [
+          {
+            value: p.x2 / p.t2,
+            message: `Pułapka: podzieliłeś x<sub>2</sub> / t<sub>2</sub> = ${fmt(p.x2 / p.t2)} m/s, zapominając, że prosta nie przechodzi przez (0, 0). Trzeba wyznaczyć przyrosty Δx = x<sub>2</sub> − x<sub>1</sub> oraz Δt = t<sub>2</sub> − t<sub>1</sub>.`,
+          },
+        ];
+      },
+      hint() {
+        return "Prędkość jest współczynnikiem kierunkowym prostej na wykresie x(t): v = (x_2 − x_1) / (t_2 − t_1).";
+      },
+      solution(p) {
+        const dx = p.x2 - p.x1, dt = p.t2 - p.t1;
+        return `1. Przyrost położenia: <strong>Δx = x<sub>2</sub> − x<sub>1</sub> = ${fmt(p.x2)} − ${fmt(p.x1)} = ${fmt(dx)} m</strong>.<br>
+2. Przyrost czasu: <strong>Δt = t<sub>2</sub> − t<sub>1</sub> = ${fmt(p.t2)} − ${fmt(p.t1)} = ${fmt(dt)} s</strong>.<br>
+3. Prędkość: <strong>v<sub>śr</sub> = Δx / Δt = ${fmt(dx)} / ${fmt(dt)} = ${fmt(dx / dt)} m/s</strong>.`;
+      },
+    },
+    {
+      id: "met-uncertainty",
+      code: "W02",
+      level: "pp",
+      section: "Metody i pomiary",
+      title: "Niepewność względna pomiaru",
+      unit: "%",
+      answerLabel: "Niepewność względna δx",
+      placeholder: "np. 2",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const xs = [20, 25, 40, 50, 80, 100];
+        const dxs = [0.2, 0.4, 0.5, 0.8, 1.0, 2.0];
+        const x = pick(xs);
+        const dx = pick(dxs);
+        return { x, dx };
+      },
+      prompt(p) {
+        return `Uczeń zmierzył długość sprężyny i zapisał wynik w postaci <strong>x = (${fmt(p.x)} ± ${fmt(p.dx)}) cm</strong>. Oblicz <strong>niepewność względną</strong> tego pomiaru wyrażoną w procentach.`;
+      },
+      answer(p) {
+        return (p.dx / p.x) * 100;
+      },
+      traps(p) {
+        return [
+          {
+            value: p.dx / p.x,
+            message: `Pułapka: podałeś ułamek dziesiętny Δx / x = ${fmt(p.dx / p.x, 4)} zamiast wartości w procentach. Pomnóż wynik przez 100%.`,
+          },
+        ];
+      },
+      hint() {
+        return "Niepewność względna w procentach to δx = (Δx / x) · 100%.";
+      },
+      solution(p) {
+        const frac = p.dx / p.x;
+        return `1. Dzielimy niepewność bezwzględną przez wartość zmierzoną: <strong>Δx / x = ${fmt(p.dx)} / ${fmt(p.x)} = ${fmt(frac, 4)}</strong>.<br>
+2. Zamieniamy na procenty: <strong>δx = ${fmt(frac, 4)} · 100% = ${fmt(frac * 100, 2)}%</strong>.`;
+      },
+    },
+    {
+      id: "bryla-inertia",
+      code: "B2",
+      level: "pr",
+      section: "Bryła sztywna",
+      title: "Przyspieszenie kątowe walca",
+      unit: "rad/s²",
+      answerLabel: "Przyspieszenie kątowe ε",
+      placeholder: "np. 10",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const ms = [2, 4, 5, 8, 10];
+        const Rs = [0.2, 0.25, 0.4, 0.5];
+        const Fs = [4, 6, 8, 10, 12, 16];
+        return { m: pick(ms), R: pick(Rs), F: pick(Fs) };
+      },
+      prompt(p) {
+        return `Na jednorodny walec o masie <strong>m = ${fmt(p.m)} kg</strong> i promieniu <strong>R = ${fmt(p.R)} m</strong> (moment bezwładności I = ½mR²), mogący obracać się bez tarcia wokół własnej osi, działa stycznie do jego powierzchni stała siła <strong>F = ${fmt(p.F)} N</strong>. Oblicz wartość przyspieszenia kątowego walca <strong>ε</strong>.`;
+      },
+      answer(p) {
+        return (2 * p.F) / (p.m * p.R);
+      },
+      traps(p) {
+        return [
+          {
+            value: p.F / (p.m * p.R),
+            message: `Pułapka: użyłeś wzoru I = mR² (dla obręczy) zamiast I = ½mR² (dla jednorodnego walca). Przyspieszenie kątowe walca jest dwa razy większe.`,
+          },
+        ];
+      },
+      hint() {
+        return "Z II zasady dynamiki dla ruchu obrotowego M = I·ε, gdzie M = F·R oraz I = ½mR².";
+      },
+      solution(p) {
+        const M = p.F * p.R;
+        const I = 0.5 * p.m * p.R * p.R;
+        return `1. Moment siły: <strong>M = F · R = ${fmt(p.F)} · ${fmt(p.R)} = ${fmt(M, 3)} N·m</strong>.<br>
+2. Moment bezwładności walca: <strong>I = ½mR² = 0,5 · ${fmt(p.m)} · ${fmt(p.R)}² = ${fmt(I, 4)} kg·m²</strong>.<br>
+3. Przyspieszenie kątowe: <strong>ε = M / I = 2F / (mR) = ${fmt(M / I, 2)} rad/s²</strong>.`;
+      },
+    },
+    {
+      id: "graw-weight",
+      code: "G1",
+      level: "pp",
+      section: "Grawitacja",
+      title: "Grawitacja na wysokości h = k·R",
+      unit: "m/s²",
+      answerLabel: "Natężenie pola g_h",
+      placeholder: "np. 2,5",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const g0s = [9.8, 10, 12, 16, 18, 25];
+        const ks = [1, 2, 3, 4];
+        return { g0: pick(g0s), k: pick(ks) };
+      },
+      prompt(p) {
+        return `Na powierzchni pewnej planety o promieniu R przyspieszenie grawitacyjne wynosi <strong>g<sub>0</sub> = ${fmt(p.g0)} m/s²</strong>. Oblicz wartość przyspieszenia grawitacyjnego <strong>g<sub>h</sub></strong> na wysokości <strong>h = ${p.k === 1 ? "R" : `${p.k}R`}</strong> ponad powierzchnią tej planety.`;
+      },
+      answer(p) {
+        return p.g0 / Math.pow(1 + p.k, 2);
+      },
+      traps(p) {
+        const list = [
+          {
+            value: p.g0 / (1 + p.k),
+            message: `Pułapka: przyspieszenie grawitacyjne maleje odwrotnie proporcjonalnie do kwadratu odległości od środka planety (r² = (${1 + p.k}R)²), a nie liniowo.`,
+          },
+        ];
+        if (p.k >= 2) {
+          list.unshift({
+            value: p.g0 / (p.k * p.k),
+            message: `Pułapka: jako odległość od środka planety przyjąłeś samą wysokość h = ${p.k}R zamiast r = R + h = ${1 + p.k}R.`,
+          });
+        }
+        return list;
+      },
+      hint() {
+        return "Odległość od środka planety wynosi r = R + h = (1 + k)R, więc g_h = g_0 / (1 + k)².";
+      },
+      solution(p) {
+        const denom = Math.pow(1 + p.k, 2);
+        const gh = p.g0 / denom;
+        return `1. Odległość od środka planety: <strong>r = R + h = R + ${p.k}R = ${1 + p.k}R</strong>.<br>
+2. Z prawa powszechnego ciążenia: <strong>g<sub>h</sub> = g<sub>0</sub> · (R / r)² = ${fmt(p.g0)} / ${1 + p.k}² = ${fmt(p.g0)} / ${denom} = ${fmt(gh, 2)} m/s²</strong>.`;
+      },
+    },
+    {
+      id: "drg-spring",
+      code: "D2",
+      level: "pp",
+      section: "Drgania",
+      title: "Okres drgań po zmianie masy",
+      unit: "s",
+      answerLabel: "Nowy okres drgań T_2",
+      placeholder: "np. 1,6",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const T1s = [0.4, 0.5, 0.6, 0.8, 1.0, 1.2];
+        const m1s = [0.2, 0.25, 0.4, 0.5];
+        const ks = [4, 9];
+        const T1 = pick(T1s), m1 = pick(m1s), k = pick(ks);
+        return { T1, m1, m2: m1 * k, k };
+      },
+      prompt(p) {
+        return `Ciężarek o masie <strong>m<sub>1</sub> = ${fmt(p.m1)} kg</strong> zawieszony na idealnej sprężynie wykonuje drgania harmoniczne o okresie <strong>T<sub>1</sub> = ${fmt(p.T1)} s</strong>. Jaką wartość przyjmie okres drgań <strong>T<sub>2</sub></strong>, gdy na tej samej sprężynie zawiesimy ciężarek o masie <strong>m<sub>2</sub> = ${fmt(p.m2)} kg</strong>?`;
+      },
+      answer(p) {
+        return p.T1 * Math.sqrt(p.m2 / p.m1);
+      },
+      traps(p) {
+        return [
+          {
+            value: p.T1 * (p.m2 / p.m1),
+            message: `Pułapka: okres drgań na sprężynie T = 2π√(m/k) jest proporcjonalny do pierwiastka z masy (√${p.k} = ${fmt(Math.sqrt(p.k))}), a nie wprost proporcjonalny do masy.`,
+          },
+        ];
+      },
+      hint() {
+        return "Skorzystaj ze wzoru T = 2π√(m/k) — przy stałej sztywności sprężyny T_2 / T_1 = √(m_2 / m_1).";
+      },
+      solution(p) {
+        const ratio = p.m2 / p.m1;
+        const root = Math.sqrt(ratio);
+        return `1. Stosunek mas: <strong>m<sub>2</sub> / m<sub>1</sub> = ${fmt(p.m2)} / ${fmt(p.m1)} = ${fmt(ratio)}</strong>.<br>
+2. Okres rośnie √(m<sub>2</sub>/m<sub>1</sub>) = <strong>${fmt(root)}</strong> razy.<br>
+3. Nowy okres: <strong>T<sub>2</sub> = ${fmt(p.T1)} · ${fmt(root)} = ${fmt(p.T1 * root, 2)} s</strong>.`;
+      },
+    },
+    {
+      id: "termo-isobaric",
+      code: "02",
+      level: "pr",
+      section: "Termodynamika",
+      title: "Ciepło w przemianie izobarycznej",
+      unit: "J",
+      answerLabel: "Pobrane ciepło Q",
+      placeholder: "np. 1000",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const ps = [100, 120, 150, 200, 250];
+        const dVs = [2, 3, 4, 5, 6];
+        return { p: pick(ps), dV: pick(dVs) };
+      },
+      prompt(p) {
+        return `Jednoatomowy gaz doskonały rozpręża się izobarycznie pod stałym ciśnieniem <strong>p = ${fmt(p.p)} kPa</strong>, zwiększając swoją objętość o <strong>ΔV = ${fmt(p.dV)} dm³</strong>. Oblicz ciepło <strong>Q</strong> pobrane przez gaz podczas tej przemiany.`;
+      },
+      answer(p) {
+        return 2.5 * p.p * p.dV;
+      },
+      traps(p) {
+        return [
+          {
+            value: p.p * p.dV,
+            message: `Pułapka: obliczyłeś tylko pracę zewnętrzną W = p·ΔV = ${fmt(p.p * p.dV)} J. W przemianie izobarycznej ciepło idzie na pracę ORAZ na wzrost energii wewnętrznej (Q = W + ΔU = 2,5·p·ΔV).`,
+          },
+          {
+            value: 1.5 * p.p * p.dV,
+            message: `Pułapka: obliczyłeś samą zmianę energii wewnętrznej ΔU = 1,5·p·ΔV = ${fmt(1.5 * p.p * p.dV)} J, pomijając pracę rozprężania W = p·ΔV.`,
+          },
+        ];
+      },
+      hint() {
+        return "Dla gazu jednoatomowego w przemianie izobarycznej W = p·ΔV oraz ΔU = (3/2)·p·ΔV, więc Q = (5/2)·p·ΔV. Pamiętaj: 1 kPa · 1 dm³ = 1 J.";
+      },
+      solution(p) {
+        const W = p.p * p.dV;
+        const dU = 1.5 * W;
+        const Q = 2.5 * W;
+        return `1. Praca wykonana przez gaz: <strong>W = p · ΔV = ${fmt(p.p)}·10³ Pa · ${fmt(p.dV)}·10⁻³ m³ = ${fmt(W)} J</strong>.<br>
+2. Przyrost energii wewnętrznej gazu jednoatomowego: <strong>ΔU = 1,5 · p · ΔV = ${fmt(dU)} J</strong>.<br>
+3. Z I zasady termodynamiki: <strong>Q = W + ΔU = ${fmt(W)} + ${fmt(dU)} = ${fmt(Q)} J</strong>.`;
+      },
+    },
+    {
+      id: "el-capacitor",
+      code: "E2",
+      level: "pr",
+      section: "Elektrostatyka",
+      title: "Energia naładowanego kondensatora",
+      unit: "mJ",
+      answerLabel: "Energia kondensatora E",
+      placeholder: "np. 20",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const Cs = [20, 40, 50, 80, 100, 200];
+        const Us = [10, 20, 25, 30, 40, 50];
+        return { C: pick(Cs), U: pick(Us) };
+      },
+      prompt(p) {
+        return `Kondensator o pojemności <strong>C = ${fmt(p.C)} µF</strong> naładowano do napięcia <strong>U = ${fmt(p.U)} V</strong>. Oblicz energię pola elektrycznego <strong>E</strong> zgromadzoną w tym kondensatorze (w milidżulach).`;
+      },
+      answer(p) {
+        return (0.5 * p.C * p.U * p.U) / 1000;
+      },
+      traps(p) {
+        return [
+          {
+            value: (p.C * p.U * p.U) / 1000,
+            message: `Pułapka: zapomniałeś o czynniku ½ we wzorze na energię kondensatora E = ½CU² (napięcie podczas ładowania rośnie liniowo od 0 do U).`,
+          },
+        ];
+      },
+      hint() {
+        return "Użyj wzoru E = ½CU² i zamień mikrofarady (10⁻⁶ F) na milidżule (10⁻³ J).";
+      },
+      solution(p) {
+        const E = (0.5 * p.C * p.U * p.U) / 1000;
+        return `1. Zamiana pojemności: <strong>C = ${fmt(p.C)} µF = ${fmt(p.C)}·10⁻⁶ F</strong>.<br>
+2. Energia kondensatora: <strong>E = ½CU² = 0,5 · ${fmt(p.C)}·10⁻⁶ · ${fmt(p.U)}² = ${fmt(E / 1000, 5)} J = ${fmt(E, 2)} mJ</strong>.`;
+      },
+    },
+    {
+      id: "prad-power",
+      code: "P4",
+      level: "pp",
+      section: "Prąd elektryczny",
+      title: "Moc grzałki po skróceniu drutu",
+      unit: "W",
+      answerLabel: "Nowa moc grzałki P_2",
+      placeholder: "np. 800",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const P1s = [200, 300, 400, 500, 600, 800];
+        const ks = [2, 3, 4];
+        return { P1: pick(P1s), k: pick(ks) };
+      },
+      prompt(p) {
+        return `Jednorodny drut grzejny podłączony do stałego napięcia U wydziela moc <strong>P<sub>1</sub> = ${fmt(p.P1)} W</strong>. Drut skrócono <strong>${p.k}-krotnie</strong> i podłączono do tego samego stałego napięcia U (pomijamy zmianę oporu od temperatury). Oblicz nową moc grzałki <strong>P<sub>2</sub></strong>.`;
+      },
+      answer(p) {
+        return p.P1 * p.k;
+      },
+      traps(p) {
+        return [
+          {
+            value: p.P1 / p.k,
+            message: `Pułapka: przy stałym napięciu U moc wynosi P = U²/R. Skrócenie drutu ${p.k}-krotnie zmniejsza opór ${p.k}-krotnie, więc moc ROŚNIE ${p.k}-krotnie, a nie maleje.`,
+          },
+        ];
+      },
+      hint() {
+        return "Opór drutu R = ρ·l/S jest proporcjonalny do długości l, a przy stałym napięciu moc P = U²/R jest odwrotnie proporcjonalna do R.";
+      },
+      solution(p) {
+        const P2 = p.P1 * p.k;
+        return `1. Po ${p.k}-krotnym skróceniu drutu jego opór maleje ${p.k}-krotnie: <strong>R<sub>2</sub> = R<sub>1</sub> / ${p.k}</strong>.<br>
+2. Przy stałym napięciu U: <strong>P<sub>2</sub> = U² / R<sub>2</sub> = ${p.k} · (U² / R<sub>1</sub>) = ${p.k} · ${fmt(p.P1)} = ${fmt(P2)} W</strong>.`;
+      },
+    },
+    {
+      id: "mag-lorentz",
+      code: "MG02",
+      level: "pr",
+      section: "Magnetyzm",
+      title: "Promień toru cząstki w polu B",
+      unit: "mm",
+      answerLabel: "Promień okręgu r",
+      placeholder: "np. 25",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const ms = [2, 4, 6, 8];
+        const qs = [1.6, 3.2];
+        const vs = [2, 4, 5, 6];
+        const Bs = [0.2, 0.25, 0.4, 0.5];
+        return { m: pick(ms), q: pick(qs), v: pick(vs), B: pick(Bs) };
+      },
+      prompt(p) {
+        return `Cząstka o masie <strong>m = ${fmt(p.m)}·10⁻²⁷ kg</strong> i ładunku <strong>q = ${fmt(p.q)}·10⁻¹⁹ C</strong> wpada prostopadle w jednorodne pole magnetyczne o indukcji <strong>B = ${fmt(p.B)} T</strong> z prędkością <strong>v = ${fmt(p.v)}·10⁵ m/s</strong>. Oblicz promień zataczanego okręgu <strong>r</strong> (w milimetrach).`;
+      },
+      answer(p) {
+        return (p.m * p.v) / (p.q * p.B);
+      },
+      traps(p) {
+        return [
+          {
+            value: (p.m * p.v * p.v) / (p.q * p.B),
+            message: `Pułapka: w równaniu qvB = mv²/r jedna potęga prędkości v się skraca — promień zależy liniowo od v (r = mv/(qB)), a nie od v².`,
+          },
+        ];
+      },
+      hint() {
+        return "Siła Lorentza pełni rolę siły dośrodkowej: qvB = mv²/r, stąd r = mv / (qB). Pamiętaj o zamianie metrów na milimetry (1 m = 1000 mm).";
+      },
+      solution(p) {
+        const rMm = (p.m * p.v) / (p.q * p.B);
+        return `1. Z warunku qvB = mv²/r otrzymujemy <strong>r = mv / (qB)</strong>.<br>
+2. Podstawiamy dane: <strong>r = (${fmt(p.m)}·10⁻²⁷ · ${fmt(p.v)}·10⁵) / (${fmt(p.q)}·10⁻¹⁹ · ${fmt(p.B)}) = ${fmt(rMm / 1000, 4)} m = ${fmt(rMm, 2)} mm</strong>.`;
+      },
+    },
+    {
+      id: "mag-transformer",
+      code: "MG03",
+      level: "pp",
+      section: "Magnetyzm",
+      title: "Prąd w uzwojeniu wtórnym transformatora",
+      unit: "A",
+      answerLabel: "Natężenie wtórne I_2",
+      placeholder: "np. 4",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const pairs = [
+          { N1: 400, N2: 100 },
+          { N1: 600, N2: 200 },
+          { N1: 800, N2: 200 },
+          { N1: 1000, N2: 250 },
+          { N1: 200, N2: 500 },
+          { N1: 300, N2: 600 },
+        ];
+        const I1s = [0.5, 1.0, 1.5, 2.0, 2.5];
+        const pair = pick(pairs);
+        return { N1: pair.N1, N2: pair.N2, I1: pick(I1s) };
+      },
+      prompt(p) {
+        return `Idealny transformator ma <strong>N<sub>1</sub> = ${fmt(p.N1)}</strong> zwojów w uzwojeniu pierwotnym oraz <strong>N<sub>2</sub> = ${fmt(p.N2)}</strong> zwojów w uzwojeniu wtórnym. Przez uzwojenie pierwotne płynie prąd o natężeniu skutecznym <strong>I<sub>1</sub> = ${fmt(p.I1)} A</strong>. Oblicz natężenie skuteczne prądu <strong>I<sub>2</sub></strong> w uzwojeniu wtórnym.`;
+      },
+      answer(p) {
+        return (p.I1 * p.N1) / p.N2;
+      },
+      traps(p) {
+        return [
+          {
+            value: (p.I1 * p.N2) / p.N1,
+            message: `Pułapka: użyłeś przekładni napięciowej (N<sub>2</sub>/N<sub>1</sub>) zamiast prądowej (N<sub>1</sub>/N<sub>2</sub>). W idealnym transformatorze U<sub>1</sub>I<sub>1</sub> = U<sub>2</sub>I<sub>2</sub>, więc tam gdzie napięcie maleje, prąd rośnie.`,
+          },
+        ];
+      },
+      hint() {
+        return "Dla idealnego transformatora moc po obu stronach jest równa (U_1·I_1 = U_2·I_2), stąd I_2 / I_1 = N_1 / N_2.";
+      },
+      solution(p) {
+        const I2 = (p.I1 * p.N1) / p.N2;
+        return `1. Z równości mocy P<sub>1</sub> = P<sub>2</sub> wynika <strong>I<sub>2</sub> = I<sub>1</sub> · (N<sub>1</sub> / N<sub>2</sub>)</strong>.<br>
+2. Podstawiamy dane: <strong>I<sub>2</sub> = ${fmt(p.I1)} · (${fmt(p.N1)} / ${fmt(p.N2)}) = ${fmt(I2, 2)} A</strong>.`;
+      },
+    },
+    {
+      id: "opt-grating",
+      code: "FO03",
+      level: "pr",
+      section: "Fale i optyka",
+      title: "Długość fali z siatki dyfrakcyjnej",
+      unit: "nm",
+      answerLabel: "Długość fali λ",
+      placeholder: "np. 500",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const combos = [
+          { d: 2.0, n: 2, sinA: 0.5 },
+          { d: 2.5, n: 2, sinA: 0.48 },
+          { d: 3.0, n: 2, sinA: 0.4 },
+          { d: 3.0, n: 3, sinA: 0.5 },
+          { d: 4.0, n: 3, sinA: 0.45 },
+          { d: 2.0, n: 2, sinA: 0.64 },
+        ];
+        return pick(combos);
+      },
+      prompt(p) {
+        return `Na siatkę dyfrakcyjną o stałej <strong>d = ${fmt(p.d)} µm</strong> pada prostopadle wiązka światła monochromatycznego. Maksimum dyfrakcyjne <strong>n = ${p.n}</strong> rzędu zaobserwowano pod kątem α spełniającym warunek <strong>sin α = ${fmt(p.sinA)}</strong>. Oblicz długość fali tego światła <strong>λ</strong> (w nanometrach).`;
+      },
+      answer(p) {
+        return (p.d * 1000 * p.sinA) / p.n;
+      },
+      traps(p) {
+        return [
+          {
+            value: p.d * 1000 * p.sinA,
+            message: `Pułapka: zapomniałeś podzielić przez rząd ugięcia n = ${p.n} w równaniu siatki dyfrakcyjnej d·sin α = n·λ.`,
+          },
+        ];
+      },
+      hint() {
+        return "Z równania siatki dyfrakcyjnej d·sin α = n·λ wyznacz λ = (d·sin α) / n (pamiętaj: 1 µm = 1000 nm).";
+      },
+      solution(p) {
+        const dNm = p.d * 1000;
+        const lam = (dNm * p.sinA) / p.n;
+        return `1. Stała siatki w nanometrach: <strong>d = ${fmt(p.d)} µm = ${fmt(dNm)} nm</strong>.<br>
+2. Z równania d·sin α = n·λ: <strong>λ = (${fmt(dNm)} · ${fmt(p.sinA)}) / ${p.n} = ${fmt(lam, 1)} nm</strong>.`;
+      },
+    },
+    {
+      id: "atom-bohr",
+      code: "FA01",
+      level: "pp",
+      section: "Fizyka atomowa",
+      title: "Energia fotonu w atomie wodoru",
+      unit: "eV",
+      answerLabel: "Energia fotonu ΔE",
+      placeholder: "np. 1,89",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const pairs = [
+          { n1: 3, n2: 2 },
+          { n1: 4, n2: 2 },
+          { n1: 5, n2: 2 },
+          { n1: 2, n2: 1 },
+          { n1: 3, n2: 1 },
+          { n1: 4, n2: 1 },
+        ];
+        return pick(pairs);
+      },
+      prompt(p) {
+        return `Elektron w atomie wodoru (poziomy energetyczne E<sub>n</sub> = −13,6 eV / n²) przechodzi ze stanu o numerze <strong>n<sub>1</sub> = ${p.n1}</strong> na niższy poziom <strong>n<sub>2</sub> = ${p.n2}</strong>, emitując jeden foton. Oblicz energię wyemitowanego fotonu <strong>ΔE</strong> (w elektronowoltach).`;
+      },
+      answer(p) {
+        return 13.6 * (1 / (p.n2 * p.n2) - 1 / (p.n1 * p.n1));
+      },
+      traps(p) {
+        return [
+          {
+            value: 13.6 * (1 / p.n2 - 1 / p.n1),
+            message: `Pułapka: w modelu Bohra energia poziomu jest odwrotnie proporcjonalna do kwadratu liczby kwantowej (1/n²), a nie do 1/n.`,
+          },
+        ];
+      },
+      hint() {
+        return "Energia wyemitowanego fotonu to różnica poziomów: ΔE = E_{n1} − E_{n2} = 13,6 · (1/n_2² − 1/n_1²) eV.";
+      },
+      solution(p) {
+        const e1 = -13.6 / (p.n1 * p.n1);
+        const e2 = -13.6 / (p.n2 * p.n2);
+        const dE = e1 - e2;
+        return `1. Energia stanu początkowego (n<sub>1</sub> = ${p.n1}): <strong>E<sub>${p.n1}</sub> = −13,6 / ${p.n1}² = ${fmt(e1, 2)} eV</strong>.<br>
+2. Energia stanu końcowego (n<sub>2</sub> = ${p.n2}): <strong>E<sub>${p.n2}</sub> = −13,6 / ${p.n2}² = ${fmt(e2, 2)} eV</strong>.<br>
+3. Energia fotonu: <strong>ΔE = E<sub>${p.n1}</sub> − E<sub>${p.n2}</sub> = ${fmt(dE, 2)} eV</strong>.`;
+      },
+    },
+    {
+      id: "atom-photo",
+      code: "FA02",
+      level: "pr",
+      section: "Fizyka atomowa",
+      title: "Energia kinetyczna fotoelektronów",
+      unit: "eV",
+      answerLabel: "Maksymalna energia E_k,max",
+      placeholder: "np. 2,1",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const lams = [200, 250, 310, 400];
+        const Ws = [1.8, 2.0, 2.2, 2.3, 2.5];
+        for (let i = 0; i < 40; i++) {
+          const lam = pick(lams), W = pick(Ws);
+          if (1240 / lam - W >= 0.7) return { lam, W };
+        }
+        return { lam: 250, W: 2.2 };
+      },
+      prompt(p) {
+        return `Na płytkę metalową o pracy wyjścia <strong>W = ${fmt(p.W)} eV</strong> pada światło o długości fali <strong>λ = ${fmt(p.lam)} nm</strong>. Przyjmij przybliżenie iloczynu h·c = 1240 eV·nm i oblicz maksymalną energię kinetyczną wybijanych fotoelektronów <strong>E<sub>k,max</sub></strong>.`;
+      },
+      answer(p) {
+        return 1240 / p.lam - p.W;
+      },
+      traps(p) {
+        return [
+          {
+            value: 1240 / p.lam + p.W,
+            message: `Pułapka: dodałeś pracę wyjścia zamiast ją odjąć. Z równania Einsteina E<sub>f</sub> = W + E<sub>k,max</sub> wynika E<sub>k,max</sub> = E<sub>f</sub> − W.`,
+          },
+        ];
+      },
+      hint() {
+        return "Oblicz energię fotonu E_f = (h·c)/λ = 1240 / λ [eV], a następnie odejmij pracę wyjścia W.";
+      },
+      solution(p) {
+        const Ef = 1240 / p.lam;
+        const Ek = Ef - p.W;
+        return `1. Energia padającego fotonu: <strong>E<sub>f</sub> = 1240 / ${fmt(p.lam)} = ${fmt(Ef, 2)} eV</strong>.<br>
+2. Z równania Einsteina: <strong>E<sub>k,max</sub> = E<sub>f</sub> − W = ${fmt(Ef, 2)} − ${fmt(p.W)} = ${fmt(Ek, 2)} eV</strong>.`;
+      },
+    },
+    {
+      id: "jad-binding",
+      code: "FJ02",
+      level: "pp",
+      section: "Fizyka jądrowa",
+      title: "Energia wiązania na jeden nukleon",
+      unit: "MeV",
+      answerLabel: "Energia wiązania na nukleon E_w/A",
+      placeholder: "np. 7,08",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const nuclides = [
+          { name: "helu-4 (⁴He)", A: 4, dm: 0.0304 },
+          { name: "węgla-12 (¹²C)", A: 12, dm: 0.0989 },
+          { name: "tlenu-16 (¹⁶O)", A: 16, dm: 0.1370 },
+          { name: "żelaza-56 (⁵⁶Fe)", A: 56, dm: 0.5285 },
+          { name: "uranu-235 (²³⁵U)", A: 235, dm: 1.915 },
+        ];
+        return pick(nuclides);
+      },
+      prompt(p) {
+        return `Deficyt masy jądra <strong>${p.name}</strong> (liczba masowa <strong>A = ${p.A}</strong>) wynosi <strong>Δm = ${fmt(p.dm, 4)} u</strong>. Przyjmując równoważnik energetyczny 1 u · c² = 931,5 MeV, oblicz energię wiązania przypadającą na <strong>jeden nukleon</strong> (w MeV).`;
+      },
+      answer(p) {
+        return (p.dm * 931.5) / p.A;
+      },
+      traps(p) {
+        return [
+          {
+            value: p.dm * 931.5,
+            message: `Pułapka: obliczyłeś całkowitą energię wiązania całego jądra E<sub>w</sub> = ${fmt(p.dm * 931.5, 2)} MeV. Aby uzyskać energię na jeden nukleon, podziel ten wynik przez liczbę masową A = ${p.A}.`,
+          },
+        ];
+      },
+      hint() {
+        return "Najpierw oblicz całkowitą energię wiązania E_w = Δm · 931,5 MeV, a następnie podziel ją przez liczbę nukleonów A.";
+      },
+      solution(p) {
+        const Ew = p.dm * 931.5;
+        const perNuc = Ew / p.A;
+        return `1. Całkowita energia wiązania: <strong>E<sub>w</sub> = Δm · 931,5 = ${fmt(p.dm, 4)} · 931,5 = ${fmt(Ew, 2)} MeV</strong>.<br>
+2. Energia wiązania na jeden nukleon (A = ${p.A}): <strong>E<sub>w</sub> / A = ${fmt(Ew, 2)} / ${p.A} = ${fmt(perNuc, 2)} MeV</strong>.`;
+      },
+    },
   ];
 
   function rollDifferent(tpl, prevParams) {
@@ -29969,6 +30731,7 @@ window.FizProblemGen = (() => {
 
   const state = {
     filter: "all",
+    userPickedFilter: false,
     tplId: TEMPLATES[0].id,
     params: TEMPLATES[0].generate(),
     answerInput: "",
@@ -30146,6 +30909,7 @@ window.FizProblemGen = (() => {
     container.addEventListener("click", e => {
       const filterBtn = e.target.closest("[data-pg-filter]");
       if (filterBtn) {
+        state.userPickedFilter = true;
         state.filter = filterBtn.dataset.pgFilter;
         renderGen(container);
         return;
@@ -30174,6 +30938,9 @@ window.FizProblemGen = (() => {
 
   function mount(container) {
     if (!container) return;
+    if (!state.userPickedFilter) {
+      state.filter = document.body.dataset.level === "pp" ? "pp" : "all";
+    }
     attachEvents(container);
     renderGen(container);
   }
@@ -31678,6 +32445,9 @@ window.FizChallenges = (() => {
   function mount(root) {
     if (!root) return;
     ui.solved = loadSolved();
+    if (!ui.userPickedLevel) {
+      ui.level = document.body.dataset.level === "pp" ? "pp" : "all";
+    }
 
     function render() {
       const allCount = ALL_ITEMS.length;
@@ -31716,10 +32486,10 @@ window.FizChallenges = (() => {
         const res = ui.results[item.id] || null;
         const isDone = ui.solved.has(item.id);
         const catMap = {
-          creative: ["Autorskie megakreatywne", "is-creative"],
-          paradox: ["Paradoks · Domena publiczna", "is-paradox"],
-          "oer-comm": ["OER · Komercyjne (CC BY)", "is-oer-comm"],
-          "oer-nc": ["OER · Niekomercyjne (NC)", "is-oer-nc"],
+          creative: ["Wyzwanie", "is-creative"],
+          paradox: ["Paradoks klasyczny", "is-paradox"],
+          "oer-comm": ["Zbiór otwarty", "is-oer-comm"],
+          "oer-nc": ["Zbiór akademicki", "is-oer-nc"],
         };
         const [catLabel, catCls] = catMap[item.category] || ["Wyzwanie", "is-creative"];
         const licBadge = window.FizLicenses ? window.FizLicenses.badgeText(item.meta) : "";
@@ -31851,10 +32621,10 @@ window.FizChallenges = (() => {
             <div class="ch-filters">
               <div class="ch-filter-group" role="group" aria-label="Filtr kategorii">
                 <button type="button" class="ch-filter-btn" data-ch-cat="all" aria-pressed="${ui.category === "all"}">Wszystkie (${allCount})</button>
-                <button type="button" class="ch-filter-btn" data-ch-cat="creative" aria-pressed="${ui.category === "creative"}">Megakreatywne (${creativeCount})</button>
-                <button type="button" class="ch-filter-btn" data-ch-cat="paradox" aria-pressed="${ui.category === "paradox"}">Domena publiczna (${paradoxCount})</button>
-                ${oerCommCount ? `<button type="button" class="ch-filter-btn" data-ch-cat="oer-comm" aria-pressed="${ui.category === "oer-comm"}">OER · Komercyjne (${oerCommCount})</button>` : ""}
-                ${oerNcCount ? `<button type="button" class="ch-filter-btn is-nc-filter" data-ch-cat="oer-nc" aria-pressed="${ui.category === "oer-nc"}">OER · Niekomercyjne (${oerNcCount})</button>` : ""}
+                <button type="button" class="ch-filter-btn" data-ch-cat="creative" aria-pressed="${ui.category === "creative"}">Wyzwania (${creativeCount})</button>
+                <button type="button" class="ch-filter-btn" data-ch-cat="paradox" aria-pressed="${ui.category === "paradox"}">Paradoksy (${paradoxCount})</button>
+                ${oerCommCount ? `<button type="button" class="ch-filter-btn" data-ch-cat="oer-comm" aria-pressed="${ui.category === "oer-comm"}">Zbiory otwarte (${oerCommCount})</button>` : ""}
+                ${oerNcCount ? `<button type="button" class="ch-filter-btn is-nc-filter" data-ch-cat="oer-nc" aria-pressed="${ui.category === "oer-nc"}">Zbiory akademickie (${oerNcCount})</button>` : ""}
               </div>
               <div class="ch-filter-group" role="group" aria-label="Filtr poziomu">
                 <button type="button" class="ch-filter-btn" data-ch-lvl="all" aria-pressed="${ui.level === "all"}">Wszystkie poziomy</button>
@@ -31913,6 +32683,7 @@ window.FizChallenges = (() => {
       }
       const lvlBtn = event.target.closest("[data-ch-lvl]");
       if (lvlBtn) {
+        ui.userPickedLevel = true;
         ui.level = lvlBtn.dataset.chLvl;
         render();
         return;
@@ -32333,7 +33104,7 @@ var refreshTrainerBadge = (() => {
             <div class="tr-radio-col">
               <label><input type="radio" name="tr-source" value="all" ${tr.source === "all" ? "checked" : ""}><span>Wszystkie (CKE, Zbiór 2015, fizLOGOS)</span></label>
               <label><input type="radio" name="tr-source" value="cke" ${tr.source === "cke" ? "checked" : ""}><span>Tylko CKE i Zbiór CKE 2015</span></label>
-              <label><input type="radio" name="tr-source" value="own" ${tr.source === "own" ? "checked" : ""}><span>Tylko autorskie fizLOGOS</span></label>
+              <label><input type="radio" name="tr-source" value="own" ${tr.source === "own" ? "checked" : ""}><span>Tylko zadania fizLOGOS</span></label>
             </div>
           </div>
 
@@ -32353,7 +33124,7 @@ var refreshTrainerBadge = (() => {
       </div>
 
       <div class="tr-start-bar">
-        <span class="tr-start-info">Dostępnych w filtrze: <strong>${pool.length}</strong> podzadań · do wylosowania: <strong>${drawCount}</strong></span>
+        <span class="tr-start-info">Dostępnych zadań: <strong>${pool.length}</strong> · do wylosowania: <strong>${drawCount}</strong></span>
         <button type="button" class="tr-btn-primary" data-tr-start ${pool.length === 0 ? "disabled" : ""}>Rozpocznij arkusz (${drawCount}) →</button>
       </div>
     `;
@@ -32863,6 +33634,11 @@ var refreshTrainerBadge = (() => {
     });
   }
 
+  window.reloadTrainerStore = () => {
+    store = loadStore();
+    refreshBadge();
+  };
+
   bindDialog();
   refreshBadge();
   return refreshBadge;
@@ -32878,7 +33654,7 @@ var startTour = (() => {
   const STEPS = [
     {
       title: "Start i szybki powrót",
-      text: "Logo φ fizLOGOS oraz przycisk „Start” w każdej chwili zabiorą Cię z powrotem na ekran główny z kaflami działów, symulacji i ogólnym postępem kursu.",
+      text: "Logo φ fizLOGOS oraz przycisk „Start” w każdej chwili zabiorą Cię z powrotem na ekran główny ze spisem działów, symulacji i ogólnym postępem.",
       prepare() {
         if (typeof openHome === "function" && state.view !== "home") openHome({ push: false });
       },
@@ -32888,7 +33664,7 @@ var startTour = (() => {
     },
     {
       title: "Działy i tematy jak w podręczniku",
-      text: "Wybierz jeden z 12 działów podstawy programowej. Wewnątrz działów tematy ułożone są w logicznej kolejności podręcznikowej — ze statusem ukończenia i liczbą symulacji.",
+      text: "Wybierz jeden z 12 działów fizyki. Tematy wewnątrz działów ułożone są w kolejności podręcznikowej — ze statusem ukończenia i liczbą symulacji.",
       prepare() {
         if (typeof openHome === "function" && state.view !== "home") openHome({ push: false });
       },
@@ -32898,7 +33674,7 @@ var startTour = (() => {
     },
     {
       title: "Ścieżka nauki w każdym temacie",
-      text: "Ten pasek prowadzi Cię krok po kroku: od teorii i symulacji, przez oryginalne arkusze CKE i Zbiór 2015, aż po zadania autorskie fizLOGOS.",
+      text: "Ten pasek prowadzi Cię od teorii i symulacji, przez oryginalne arkusze CKE i Zbiór 2015, aż po zadania fizLOGOS.",
       prepare() {
         const m1 = typeof topicOf === "function" ? topicOf("M1") : 0;
         if (typeof openCourse === "function") openCourse(m1, "theory", { scroll: false, push: false });
@@ -32908,8 +33684,8 @@ var startTour = (() => {
       },
     },
     {
-      title: "Symulacje i dwa style plansz",
-      text: "W teorii uruchomisz interaktywne doświadczenia (z przełącznikiem „Animacja | Statyczna”) oraz przełączysz styl ilustracji między Quanta a Feynman.",
+      title: "Symulacje i ilustracje",
+      text: "W teorii uruchomisz interaktywne doświadczenia (z animacją lub w widoku statycznym) oraz wybierzesz styl rysunków: kolorowy (Quanta) lub klasyczny szkic (Feynman).",
       prepare() {
         const m1 = typeof topicOf === "function" ? topicOf("M1") : 0;
         if (typeof openCourse === "function" && (state.view !== "course" || state.topic !== m1 || partOf(m1) !== "theory")) {

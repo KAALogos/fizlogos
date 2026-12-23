@@ -40,12 +40,13 @@ with sync_playwright() as pw:
     assert gen_tab.get_attribute("aria-selected") == "true"
     assert dlg.locator("#problem-gen-root .pg-wrap").is_visible()
 
-    # 2. Walidacja licencji FizLicenses.validateMeta dla wszystkich 10 wzorców
+    # 2. Walidacja licencji FizLicenses.validateMeta dla wszystkich 24 wzorców (12 działów × 2)
     meta_report = page.evaluate("""() => {
         const tpls = window.FizProblemGen.TEMPLATES;
         return tpls.map(t => ({
             id: t.id,
             code: t.code,
+            section: t.section,
             level: t.level,
             tier: t.meta?.tier,
             license: t.meta?.license,
@@ -54,7 +55,11 @@ with sync_playwright() as pw:
             badge: window.FizLicenses.badgeText(t.meta),
         }));
     }""")
-    assert len(meta_report) == 10, f"Oczekiwano 10 wzorców, jest {len(meta_report)}"
+    assert len(meta_report) == 24, f"Oczekiwano 24 wzorców, jest {len(meta_report)}"
+    by_sec = {}
+    for item in meta_report:
+        by_sec[item["section"]] = by_sec.get(item["section"], 0) + 1
+    assert len(by_sec) == 12 and all(v == 2 for v in by_sec.values()), f"Zły rozkład po działach: {by_sec}"
     for item in meta_report:
         assert item["valid"]["ok"] is True, f"Błąd licencji dla {item['id']}: {item['valid']}"
         assert item["tier"] == "commercial", f"Zły tier dla {item['id']}: {item['tier']}"
@@ -115,7 +120,7 @@ with sync_playwright() as pw:
         # Sprawdź, czy rozwiązanie zawiera przynajmniej jedną wartość z bieżących parametrów
         param_tokens = []
         for k, v in info["params"].items():
-            if k in ("g", "c", "vZ"):
+            if k in ("g", "c", "vZ", "name") or not isinstance(v, (int, float)):
                 continue
             param_tokens.append(fmt_pl(abs(v), use_comma=True))
         assert any(tok in sol_text for tok in param_tokens), f"Rozwiązanie {tpl_id} nie zawiera danych {param_tokens}: {sol_text}"
@@ -138,16 +143,18 @@ with sync_playwright() as pw:
     assert dlg.locator("[data-pg-streak]").inner_text().strip() == "2"
 
     # 4. Filtry PP / PR / Wszystkie
+    pp_cnt = sum(1 for x in meta_report if x["level"] == "pp")
+    pr_cnt = sum(1 for x in meta_report if x["level"] == "pr")
     dlg.locator('[data-pg-filter="pp"]').click()
-    assert dlg.locator(".pg-tpl-pill").count() == 6
+    assert dlg.locator(".pg-tpl-pill").count() == pp_cnt
     assert dlg.locator(".pg-tpl-pill .pg-pill-lvl.is-pr").count() == 0
 
     dlg.locator('[data-pg-filter="pr"]').click()
-    assert dlg.locator(".pg-tpl-pill").count() == 4
+    assert dlg.locator(".pg-tpl-pill").count() == pr_cnt
     assert dlg.locator(".pg-tpl-pill .pg-pill-lvl.is-pp").count() == 0
 
     dlg.locator('[data-pg-filter="all"]').click()
-    assert dlg.locator(".pg-tpl-pill").count() == 10
+    assert dlg.locator(".pg-tpl-pill").count() == 24
 
     # 5. Motyw antracyt
     page.evaluate('applyTheme("antracyt")')
@@ -169,5 +176,5 @@ with sync_playwright() as pw:
     mobile.screenshot(path=str(shots_dir / "gen-mobile390.png"))
 
     assert not errors, f"Błędy JS: {errors}"
-    print("OK problem-gen: 10 wzorców PP/PR, licencje commercial, detekcja pułapek, passa, losowanie, filtry, antracyt i mobile 390px")
+    print("OK problem-gen: 24 wzorce (12 działów × 2, PP/PR), licencje commercial, detekcja pułapek, passa, losowanie, filtry, antracyt i mobile 390px")
     browser.close()

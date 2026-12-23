@@ -364,7 +364,7 @@ var refreshTrainerBadge = (() => {
             <div class="tr-radio-col">
               <label><input type="radio" name="tr-source" value="all" ${tr.source === "all" ? "checked" : ""}><span>Wszystkie (CKE, Zbiór 2015, fizLOGOS)</span></label>
               <label><input type="radio" name="tr-source" value="cke" ${tr.source === "cke" ? "checked" : ""}><span>Tylko CKE i Zbiór CKE 2015</span></label>
-              <label><input type="radio" name="tr-source" value="own" ${tr.source === "own" ? "checked" : ""}><span>Tylko autorskie fizLOGOS</span></label>
+              <label><input type="radio" name="tr-source" value="own" ${tr.source === "own" ? "checked" : ""}><span>Tylko zadania fizLOGOS</span></label>
             </div>
           </div>
 
@@ -384,7 +384,7 @@ var refreshTrainerBadge = (() => {
       </div>
 
       <div class="tr-start-bar">
-        <span class="tr-start-info">Dostępnych w filtrze: <strong>${pool.length}</strong> podzadań · do wylosowania: <strong>${drawCount}</strong></span>
+        <span class="tr-start-info">Dostępnych zadań: <strong>${pool.length}</strong> · do wylosowania: <strong>${drawCount}</strong></span>
         <button type="button" class="tr-btn-primary" data-tr-start ${pool.length === 0 ? "disabled" : ""}>Rozpocznij arkusz (${drawCount}) →</button>
       </div>
     `;
@@ -893,6 +893,11 @@ var refreshTrainerBadge = (() => {
       }
     });
   }
+
+  window.reloadTrainerStore = () => {
+    store = loadStore();
+    refreshBadge();
+  };
 
   bindDialog();
   refreshBadge();

@@ -1,6 +1,6 @@
 /* =====================================================================
    fizLOGOS — Generator zadań parametryzowanych (src/modules/problem-gen.js)
-   10 autorskich wzorców (PP/PR) z losowaniem danych i detekcją pułapek.
+   24 autorskie wzorce (12 działów × 2, PP/PR) z losowaniem danych i pułapkami.
    ===================================================================== */
 
 window.FizProblemGen = (() => {
@@ -87,7 +87,7 @@ window.FizProblemGen = (() => {
         return [
           {
             value: (p.v * p.v) / (2 * p.a),
-            message: `Pułapka maturalna: obliczyłeś tylko drogę samego hamowania s<sub>h</sub> = v²/(2a) = ${fmt((p.v * p.v) / (2 * p.a))} m, pomijając drogę pokonaną ruchem jednostajnym w czasie reakcji (s<sub>r</sub> = v·t<sub>r</sub> = ${fmt(p.v * p.tr)} m).`,
+            message: `Pułapka: obliczyłeś tylko drogę samego hamowania s<sub>h</sub> = v²/(2a) = ${fmt((p.v * p.v) / (2 * p.a))} m, pomijając drogę pokonaną ruchem jednostajnym w czasie reakcji (s<sub>r</sub> = v·t<sub>r</sub> = ${fmt(p.v * p.tr)} m).`,
           },
         ];
       },
@@ -566,6 +566,607 @@ window.FizProblemGen = (() => {
 2. Liczba pozostałych jąder: <strong>N = N<sub>0</sub> / 2<sup>k</sup> = ${fmt(p.N0)} / 2<sup>${p.k}</sup> = ${fmt(p.N0)} / ${pow2} = ${fmt(rem)} tys. jąder</strong>.`;
       },
     },
+    {
+      id: "met-slope",
+      code: "W01",
+      level: "pp",
+      section: "Metody i pomiary",
+      title: "Prędkość średnia z wykresu x(t)",
+      unit: "m/s",
+      answerLabel: "Prędkość średnia v_śr",
+      placeholder: "np. 4",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const x1s = [4, 6, 8, 10, 12];
+        const t1s = [1, 2, 3];
+        const dts = [2, 4, 5];
+        const vs = [2, 3, 4, 5, 6];
+        for (let i = 0; i < 40; i++) {
+          const x1 = pick(x1s), t1 = pick(t1s), dt = pick(dts), v = pick(vs);
+          const t2 = t1 + dt, x2 = x1 + v * dt;
+          if (Math.abs(x2 / t2 - v) / v > 0.12) return { x1, t1, x2, t2, v };
+        }
+        return { x1: 6, t1: 2, x2: 26, t2: 7, v: 4 };
+      },
+      prompt(p) {
+        return `Na wykresie zależności położenia wózka od czasu x(t) odczytano dwa punkty leżące na prostej: w chwili <strong>t<sub>1</sub> = ${fmt(p.t1)} s</strong> położenie wynosiło <strong>x<sub>1</sub> = ${fmt(p.x1)} m</strong>, a w chwili <strong>t<sub>2</sub> = ${fmt(p.t2)} s</strong> położenie wynosiło <strong>x<sub>2</sub> = ${fmt(p.x2)} m</strong>. Oblicz wartość prędkości wózka <strong>v<sub>śr</sub></strong>.`;
+      },
+      answer(p) {
+        return (p.x2 - p.x1) / (p.t2 - p.t1);
+      },
+      traps(p) {
+        return [
+          {
+            value: p.x2 / p.t2,
+            message: `Pułapka: podzieliłeś x<sub>2</sub> / t<sub>2</sub> = ${fmt(p.x2 / p.t2)} m/s, zapominając, że prosta nie przechodzi przez (0, 0). Trzeba wyznaczyć przyrosty Δx = x<sub>2</sub> − x<sub>1</sub> oraz Δt = t<sub>2</sub> − t<sub>1</sub>.`,
+          },
+        ];
+      },
+      hint() {
+        return "Prędkość jest współczynnikiem kierunkowym prostej na wykresie x(t): v = (x_2 − x_1) / (t_2 − t_1).";
+      },
+      solution(p) {
+        const dx = p.x2 - p.x1, dt = p.t2 - p.t1;
+        return `1. Przyrost położenia: <strong>Δx = x<sub>2</sub> − x<sub>1</sub> = ${fmt(p.x2)} − ${fmt(p.x1)} = ${fmt(dx)} m</strong>.<br>
+2. Przyrost czasu: <strong>Δt = t<sub>2</sub> − t<sub>1</sub> = ${fmt(p.t2)} − ${fmt(p.t1)} = ${fmt(dt)} s</strong>.<br>
+3. Prędkość: <strong>v<sub>śr</sub> = Δx / Δt = ${fmt(dx)} / ${fmt(dt)} = ${fmt(dx / dt)} m/s</strong>.`;
+      },
+    },
+    {
+      id: "met-uncertainty",
+      code: "W02",
+      level: "pp",
+      section: "Metody i pomiary",
+      title: "Niepewność względna pomiaru",
+      unit: "%",
+      answerLabel: "Niepewność względna δx",
+      placeholder: "np. 2",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const xs = [20, 25, 40, 50, 80, 100];
+        const dxs = [0.2, 0.4, 0.5, 0.8, 1.0, 2.0];
+        const x = pick(xs);
+        const dx = pick(dxs);
+        return { x, dx };
+      },
+      prompt(p) {
+        return `Uczeń zmierzył długość sprężyny i zapisał wynik w postaci <strong>x = (${fmt(p.x)} ± ${fmt(p.dx)}) cm</strong>. Oblicz <strong>niepewność względną</strong> tego pomiaru wyrażoną w procentach.`;
+      },
+      answer(p) {
+        return (p.dx / p.x) * 100;
+      },
+      traps(p) {
+        return [
+          {
+            value: p.dx / p.x,
+            message: `Pułapka: podałeś ułamek dziesiętny Δx / x = ${fmt(p.dx / p.x, 4)} zamiast wartości w procentach. Pomnóż wynik przez 100%.`,
+          },
+        ];
+      },
+      hint() {
+        return "Niepewność względna w procentach to δx = (Δx / x) · 100%.";
+      },
+      solution(p) {
+        const frac = p.dx / p.x;
+        return `1. Dzielimy niepewność bezwzględną przez wartość zmierzoną: <strong>Δx / x = ${fmt(p.dx)} / ${fmt(p.x)} = ${fmt(frac, 4)}</strong>.<br>
+2. Zamieniamy na procenty: <strong>δx = ${fmt(frac, 4)} · 100% = ${fmt(frac * 100, 2)}%</strong>.`;
+      },
+    },
+    {
+      id: "bryla-inertia",
+      code: "B2",
+      level: "pr",
+      section: "Bryła sztywna",
+      title: "Przyspieszenie kątowe walca",
+      unit: "rad/s²",
+      answerLabel: "Przyspieszenie kątowe ε",
+      placeholder: "np. 10",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const ms = [2, 4, 5, 8, 10];
+        const Rs = [0.2, 0.25, 0.4, 0.5];
+        const Fs = [4, 6, 8, 10, 12, 16];
+        return { m: pick(ms), R: pick(Rs), F: pick(Fs) };
+      },
+      prompt(p) {
+        return `Na jednorodny walec o masie <strong>m = ${fmt(p.m)} kg</strong> i promieniu <strong>R = ${fmt(p.R)} m</strong> (moment bezwładności I = ½mR²), mogący obracać się bez tarcia wokół własnej osi, działa stycznie do jego powierzchni stała siła <strong>F = ${fmt(p.F)} N</strong>. Oblicz wartość przyspieszenia kątowego walca <strong>ε</strong>.`;
+      },
+      answer(p) {
+        return (2 * p.F) / (p.m * p.R);
+      },
+      traps(p) {
+        return [
+          {
+            value: p.F / (p.m * p.R),
+            message: `Pułapka: użyłeś wzoru I = mR² (dla obręczy) zamiast I = ½mR² (dla jednorodnego walca). Przyspieszenie kątowe walca jest dwa razy większe.`,
+          },
+        ];
+      },
+      hint() {
+        return "Z II zasady dynamiki dla ruchu obrotowego M = I·ε, gdzie M = F·R oraz I = ½mR².";
+      },
+      solution(p) {
+        const M = p.F * p.R;
+        const I = 0.5 * p.m * p.R * p.R;
+        return `1. Moment siły: <strong>M = F · R = ${fmt(p.F)} · ${fmt(p.R)} = ${fmt(M, 3)} N·m</strong>.<br>
+2. Moment bezwładności walca: <strong>I = ½mR² = 0,5 · ${fmt(p.m)} · ${fmt(p.R)}² = ${fmt(I, 4)} kg·m²</strong>.<br>
+3. Przyspieszenie kątowe: <strong>ε = M / I = 2F / (mR) = ${fmt(M / I, 2)} rad/s²</strong>.`;
+      },
+    },
+    {
+      id: "graw-weight",
+      code: "G1",
+      level: "pp",
+      section: "Grawitacja",
+      title: "Grawitacja na wysokości h = k·R",
+      unit: "m/s²",
+      answerLabel: "Natężenie pola g_h",
+      placeholder: "np. 2,5",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const g0s = [9.8, 10, 12, 16, 18, 25];
+        const ks = [1, 2, 3, 4];
+        return { g0: pick(g0s), k: pick(ks) };
+      },
+      prompt(p) {
+        return `Na powierzchni pewnej planety o promieniu R przyspieszenie grawitacyjne wynosi <strong>g<sub>0</sub> = ${fmt(p.g0)} m/s²</strong>. Oblicz wartość przyspieszenia grawitacyjnego <strong>g<sub>h</sub></strong> na wysokości <strong>h = ${p.k === 1 ? "R" : `${p.k}R`}</strong> ponad powierzchnią tej planety.`;
+      },
+      answer(p) {
+        return p.g0 / Math.pow(1 + p.k, 2);
+      },
+      traps(p) {
+        const list = [
+          {
+            value: p.g0 / (1 + p.k),
+            message: `Pułapka: przyspieszenie grawitacyjne maleje odwrotnie proporcjonalnie do kwadratu odległości od środka planety (r² = (${1 + p.k}R)²), a nie liniowo.`,
+          },
+        ];
+        if (p.k >= 2) {
+          list.unshift({
+            value: p.g0 / (p.k * p.k),
+            message: `Pułapka: jako odległość od środka planety przyjąłeś samą wysokość h = ${p.k}R zamiast r = R + h = ${1 + p.k}R.`,
+          });
+        }
+        return list;
+      },
+      hint() {
+        return "Odległość od środka planety wynosi r = R + h = (1 + k)R, więc g_h = g_0 / (1 + k)².";
+      },
+      solution(p) {
+        const denom = Math.pow(1 + p.k, 2);
+        const gh = p.g0 / denom;
+        return `1. Odległość od środka planety: <strong>r = R + h = R + ${p.k}R = ${1 + p.k}R</strong>.<br>
+2. Z prawa powszechnego ciążenia: <strong>g<sub>h</sub> = g<sub>0</sub> · (R / r)² = ${fmt(p.g0)} / ${1 + p.k}² = ${fmt(p.g0)} / ${denom} = ${fmt(gh, 2)} m/s²</strong>.`;
+      },
+    },
+    {
+      id: "drg-spring",
+      code: "D2",
+      level: "pp",
+      section: "Drgania",
+      title: "Okres drgań po zmianie masy",
+      unit: "s",
+      answerLabel: "Nowy okres drgań T_2",
+      placeholder: "np. 1,6",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const T1s = [0.4, 0.5, 0.6, 0.8, 1.0, 1.2];
+        const m1s = [0.2, 0.25, 0.4, 0.5];
+        const ks = [4, 9];
+        const T1 = pick(T1s), m1 = pick(m1s), k = pick(ks);
+        return { T1, m1, m2: m1 * k, k };
+      },
+      prompt(p) {
+        return `Ciężarek o masie <strong>m<sub>1</sub> = ${fmt(p.m1)} kg</strong> zawieszony na idealnej sprężynie wykonuje drgania harmoniczne o okresie <strong>T<sub>1</sub> = ${fmt(p.T1)} s</strong>. Jaką wartość przyjmie okres drgań <strong>T<sub>2</sub></strong>, gdy na tej samej sprężynie zawiesimy ciężarek o masie <strong>m<sub>2</sub> = ${fmt(p.m2)} kg</strong>?`;
+      },
+      answer(p) {
+        return p.T1 * Math.sqrt(p.m2 / p.m1);
+      },
+      traps(p) {
+        return [
+          {
+            value: p.T1 * (p.m2 / p.m1),
+            message: `Pułapka: okres drgań na sprężynie T = 2π√(m/k) jest proporcjonalny do pierwiastka z masy (√${p.k} = ${fmt(Math.sqrt(p.k))}), a nie wprost proporcjonalny do masy.`,
+          },
+        ];
+      },
+      hint() {
+        return "Skorzystaj ze wzoru T = 2π√(m/k) — przy stałej sztywności sprężyny T_2 / T_1 = √(m_2 / m_1).";
+      },
+      solution(p) {
+        const ratio = p.m2 / p.m1;
+        const root = Math.sqrt(ratio);
+        return `1. Stosunek mas: <strong>m<sub>2</sub> / m<sub>1</sub> = ${fmt(p.m2)} / ${fmt(p.m1)} = ${fmt(ratio)}</strong>.<br>
+2. Okres rośnie √(m<sub>2</sub>/m<sub>1</sub>) = <strong>${fmt(root)}</strong> razy.<br>
+3. Nowy okres: <strong>T<sub>2</sub> = ${fmt(p.T1)} · ${fmt(root)} = ${fmt(p.T1 * root, 2)} s</strong>.`;
+      },
+    },
+    {
+      id: "termo-isobaric",
+      code: "02",
+      level: "pr",
+      section: "Termodynamika",
+      title: "Ciepło w przemianie izobarycznej",
+      unit: "J",
+      answerLabel: "Pobrane ciepło Q",
+      placeholder: "np. 1000",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const ps = [100, 120, 150, 200, 250];
+        const dVs = [2, 3, 4, 5, 6];
+        return { p: pick(ps), dV: pick(dVs) };
+      },
+      prompt(p) {
+        return `Jednoatomowy gaz doskonały rozpręża się izobarycznie pod stałym ciśnieniem <strong>p = ${fmt(p.p)} kPa</strong>, zwiększając swoją objętość o <strong>ΔV = ${fmt(p.dV)} dm³</strong>. Oblicz ciepło <strong>Q</strong> pobrane przez gaz podczas tej przemiany.`;
+      },
+      answer(p) {
+        return 2.5 * p.p * p.dV;
+      },
+      traps(p) {
+        return [
+          {
+            value: p.p * p.dV,
+            message: `Pułapka: obliczyłeś tylko pracę zewnętrzną W = p·ΔV = ${fmt(p.p * p.dV)} J. W przemianie izobarycznej ciepło idzie na pracę ORAZ na wzrost energii wewnętrznej (Q = W + ΔU = 2,5·p·ΔV).`,
+          },
+          {
+            value: 1.5 * p.p * p.dV,
+            message: `Pułapka: obliczyłeś samą zmianę energii wewnętrznej ΔU = 1,5·p·ΔV = ${fmt(1.5 * p.p * p.dV)} J, pomijając pracę rozprężania W = p·ΔV.`,
+          },
+        ];
+      },
+      hint() {
+        return "Dla gazu jednoatomowego w przemianie izobarycznej W = p·ΔV oraz ΔU = (3/2)·p·ΔV, więc Q = (5/2)·p·ΔV. Pamiętaj: 1 kPa · 1 dm³ = 1 J.";
+      },
+      solution(p) {
+        const W = p.p * p.dV;
+        const dU = 1.5 * W;
+        const Q = 2.5 * W;
+        return `1. Praca wykonana przez gaz: <strong>W = p · ΔV = ${fmt(p.p)}·10³ Pa · ${fmt(p.dV)}·10⁻³ m³ = ${fmt(W)} J</strong>.<br>
+2. Przyrost energii wewnętrznej gazu jednoatomowego: <strong>ΔU = 1,5 · p · ΔV = ${fmt(dU)} J</strong>.<br>
+3. Z I zasady termodynamiki: <strong>Q = W + ΔU = ${fmt(W)} + ${fmt(dU)} = ${fmt(Q)} J</strong>.`;
+      },
+    },
+    {
+      id: "el-capacitor",
+      code: "E2",
+      level: "pr",
+      section: "Elektrostatyka",
+      title: "Energia naładowanego kondensatora",
+      unit: "mJ",
+      answerLabel: "Energia kondensatora E",
+      placeholder: "np. 20",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const Cs = [20, 40, 50, 80, 100, 200];
+        const Us = [10, 20, 25, 30, 40, 50];
+        return { C: pick(Cs), U: pick(Us) };
+      },
+      prompt(p) {
+        return `Kondensator o pojemności <strong>C = ${fmt(p.C)} µF</strong> naładowano do napięcia <strong>U = ${fmt(p.U)} V</strong>. Oblicz energię pola elektrycznego <strong>E</strong> zgromadzoną w tym kondensatorze (w milidżulach).`;
+      },
+      answer(p) {
+        return (0.5 * p.C * p.U * p.U) / 1000;
+      },
+      traps(p) {
+        return [
+          {
+            value: (p.C * p.U * p.U) / 1000,
+            message: `Pułapka: zapomniałeś o czynniku ½ we wzorze na energię kondensatora E = ½CU² (napięcie podczas ładowania rośnie liniowo od 0 do U).`,
+          },
+        ];
+      },
+      hint() {
+        return "Użyj wzoru E = ½CU² i zamień mikrofarady (10⁻⁶ F) na milidżule (10⁻³ J).";
+      },
+      solution(p) {
+        const E = (0.5 * p.C * p.U * p.U) / 1000;
+        return `1. Zamiana pojemności: <strong>C = ${fmt(p.C)} µF = ${fmt(p.C)}·10⁻⁶ F</strong>.<br>
+2. Energia kondensatora: <strong>E = ½CU² = 0,5 · ${fmt(p.C)}·10⁻⁶ · ${fmt(p.U)}² = ${fmt(E / 1000, 5)} J = ${fmt(E, 2)} mJ</strong>.`;
+      },
+    },
+    {
+      id: "prad-power",
+      code: "P4",
+      level: "pp",
+      section: "Prąd elektryczny",
+      title: "Moc grzałki po skróceniu drutu",
+      unit: "W",
+      answerLabel: "Nowa moc grzałki P_2",
+      placeholder: "np. 800",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const P1s = [200, 300, 400, 500, 600, 800];
+        const ks = [2, 3, 4];
+        return { P1: pick(P1s), k: pick(ks) };
+      },
+      prompt(p) {
+        return `Jednorodny drut grzejny podłączony do stałego napięcia U wydziela moc <strong>P<sub>1</sub> = ${fmt(p.P1)} W</strong>. Drut skrócono <strong>${p.k}-krotnie</strong> i podłączono do tego samego stałego napięcia U (pomijamy zmianę oporu od temperatury). Oblicz nową moc grzałki <strong>P<sub>2</sub></strong>.`;
+      },
+      answer(p) {
+        return p.P1 * p.k;
+      },
+      traps(p) {
+        return [
+          {
+            value: p.P1 / p.k,
+            message: `Pułapka: przy stałym napięciu U moc wynosi P = U²/R. Skrócenie drutu ${p.k}-krotnie zmniejsza opór ${p.k}-krotnie, więc moc ROŚNIE ${p.k}-krotnie, a nie maleje.`,
+          },
+        ];
+      },
+      hint() {
+        return "Opór drutu R = ρ·l/S jest proporcjonalny do długości l, a przy stałym napięciu moc P = U²/R jest odwrotnie proporcjonalna do R.";
+      },
+      solution(p) {
+        const P2 = p.P1 * p.k;
+        return `1. Po ${p.k}-krotnym skróceniu drutu jego opór maleje ${p.k}-krotnie: <strong>R<sub>2</sub> = R<sub>1</sub> / ${p.k}</strong>.<br>
+2. Przy stałym napięciu U: <strong>P<sub>2</sub> = U² / R<sub>2</sub> = ${p.k} · (U² / R<sub>1</sub>) = ${p.k} · ${fmt(p.P1)} = ${fmt(P2)} W</strong>.`;
+      },
+    },
+    {
+      id: "mag-lorentz",
+      code: "MG02",
+      level: "pr",
+      section: "Magnetyzm",
+      title: "Promień toru cząstki w polu B",
+      unit: "mm",
+      answerLabel: "Promień okręgu r",
+      placeholder: "np. 25",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const ms = [2, 4, 6, 8];
+        const qs = [1.6, 3.2];
+        const vs = [2, 4, 5, 6];
+        const Bs = [0.2, 0.25, 0.4, 0.5];
+        return { m: pick(ms), q: pick(qs), v: pick(vs), B: pick(Bs) };
+      },
+      prompt(p) {
+        return `Cząstka o masie <strong>m = ${fmt(p.m)}·10⁻²⁷ kg</strong> i ładunku <strong>q = ${fmt(p.q)}·10⁻¹⁹ C</strong> wpada prostopadle w jednorodne pole magnetyczne o indukcji <strong>B = ${fmt(p.B)} T</strong> z prędkością <strong>v = ${fmt(p.v)}·10⁵ m/s</strong>. Oblicz promień zataczanego okręgu <strong>r</strong> (w milimetrach).`;
+      },
+      answer(p) {
+        return (p.m * p.v) / (p.q * p.B);
+      },
+      traps(p) {
+        return [
+          {
+            value: (p.m * p.v * p.v) / (p.q * p.B),
+            message: `Pułapka: w równaniu qvB = mv²/r jedna potęga prędkości v się skraca — promień zależy liniowo od v (r = mv/(qB)), a nie od v².`,
+          },
+        ];
+      },
+      hint() {
+        return "Siła Lorentza pełni rolę siły dośrodkowej: qvB = mv²/r, stąd r = mv / (qB). Pamiętaj o zamianie metrów na milimetry (1 m = 1000 mm).";
+      },
+      solution(p) {
+        const rMm = (p.m * p.v) / (p.q * p.B);
+        return `1. Z warunku qvB = mv²/r otrzymujemy <strong>r = mv / (qB)</strong>.<br>
+2. Podstawiamy dane: <strong>r = (${fmt(p.m)}·10⁻²⁷ · ${fmt(p.v)}·10⁵) / (${fmt(p.q)}·10⁻¹⁹ · ${fmt(p.B)}) = ${fmt(rMm / 1000, 4)} m = ${fmt(rMm, 2)} mm</strong>.`;
+      },
+    },
+    {
+      id: "mag-transformer",
+      code: "MG03",
+      level: "pp",
+      section: "Magnetyzm",
+      title: "Prąd w uzwojeniu wtórnym transformatora",
+      unit: "A",
+      answerLabel: "Natężenie wtórne I_2",
+      placeholder: "np. 4",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const pairs = [
+          { N1: 400, N2: 100 },
+          { N1: 600, N2: 200 },
+          { N1: 800, N2: 200 },
+          { N1: 1000, N2: 250 },
+          { N1: 200, N2: 500 },
+          { N1: 300, N2: 600 },
+        ];
+        const I1s = [0.5, 1.0, 1.5, 2.0, 2.5];
+        const pair = pick(pairs);
+        return { N1: pair.N1, N2: pair.N2, I1: pick(I1s) };
+      },
+      prompt(p) {
+        return `Idealny transformator ma <strong>N<sub>1</sub> = ${fmt(p.N1)}</strong> zwojów w uzwojeniu pierwotnym oraz <strong>N<sub>2</sub> = ${fmt(p.N2)}</strong> zwojów w uzwojeniu wtórnym. Przez uzwojenie pierwotne płynie prąd o natężeniu skutecznym <strong>I<sub>1</sub> = ${fmt(p.I1)} A</strong>. Oblicz natężenie skuteczne prądu <strong>I<sub>2</sub></strong> w uzwojeniu wtórnym.`;
+      },
+      answer(p) {
+        return (p.I1 * p.N1) / p.N2;
+      },
+      traps(p) {
+        return [
+          {
+            value: (p.I1 * p.N2) / p.N1,
+            message: `Pułapka: użyłeś przekładni napięciowej (N<sub>2</sub>/N<sub>1</sub>) zamiast prądowej (N<sub>1</sub>/N<sub>2</sub>). W idealnym transformatorze U<sub>1</sub>I<sub>1</sub> = U<sub>2</sub>I<sub>2</sub>, więc tam gdzie napięcie maleje, prąd rośnie.`,
+          },
+        ];
+      },
+      hint() {
+        return "Dla idealnego transformatora moc po obu stronach jest równa (U_1·I_1 = U_2·I_2), stąd I_2 / I_1 = N_1 / N_2.";
+      },
+      solution(p) {
+        const I2 = (p.I1 * p.N1) / p.N2;
+        return `1. Z równości mocy P<sub>1</sub> = P<sub>2</sub> wynika <strong>I<sub>2</sub> = I<sub>1</sub> · (N<sub>1</sub> / N<sub>2</sub>)</strong>.<br>
+2. Podstawiamy dane: <strong>I<sub>2</sub> = ${fmt(p.I1)} · (${fmt(p.N1)} / ${fmt(p.N2)}) = ${fmt(I2, 2)} A</strong>.`;
+      },
+    },
+    {
+      id: "opt-grating",
+      code: "FO03",
+      level: "pr",
+      section: "Fale i optyka",
+      title: "Długość fali z siatki dyfrakcyjnej",
+      unit: "nm",
+      answerLabel: "Długość fali λ",
+      placeholder: "np. 500",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const combos = [
+          { d: 2.0, n: 2, sinA: 0.5 },
+          { d: 2.5, n: 2, sinA: 0.48 },
+          { d: 3.0, n: 2, sinA: 0.4 },
+          { d: 3.0, n: 3, sinA: 0.5 },
+          { d: 4.0, n: 3, sinA: 0.45 },
+          { d: 2.0, n: 2, sinA: 0.64 },
+        ];
+        return pick(combos);
+      },
+      prompt(p) {
+        return `Na siatkę dyfrakcyjną o stałej <strong>d = ${fmt(p.d)} µm</strong> pada prostopadle wiązka światła monochromatycznego. Maksimum dyfrakcyjne <strong>n = ${p.n}</strong> rzędu zaobserwowano pod kątem α spełniającym warunek <strong>sin α = ${fmt(p.sinA)}</strong>. Oblicz długość fali tego światła <strong>λ</strong> (w nanometrach).`;
+      },
+      answer(p) {
+        return (p.d * 1000 * p.sinA) / p.n;
+      },
+      traps(p) {
+        return [
+          {
+            value: p.d * 1000 * p.sinA,
+            message: `Pułapka: zapomniałeś podzielić przez rząd ugięcia n = ${p.n} w równaniu siatki dyfrakcyjnej d·sin α = n·λ.`,
+          },
+        ];
+      },
+      hint() {
+        return "Z równania siatki dyfrakcyjnej d·sin α = n·λ wyznacz λ = (d·sin α) / n (pamiętaj: 1 µm = 1000 nm).";
+      },
+      solution(p) {
+        const dNm = p.d * 1000;
+        const lam = (dNm * p.sinA) / p.n;
+        return `1. Stała siatki w nanometrach: <strong>d = ${fmt(p.d)} µm = ${fmt(dNm)} nm</strong>.<br>
+2. Z równania d·sin α = n·λ: <strong>λ = (${fmt(dNm)} · ${fmt(p.sinA)}) / ${p.n} = ${fmt(lam, 1)} nm</strong>.`;
+      },
+    },
+    {
+      id: "atom-bohr",
+      code: "FA01",
+      level: "pp",
+      section: "Fizyka atomowa",
+      title: "Energia fotonu w atomie wodoru",
+      unit: "eV",
+      answerLabel: "Energia fotonu ΔE",
+      placeholder: "np. 1,89",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const pairs = [
+          { n1: 3, n2: 2 },
+          { n1: 4, n2: 2 },
+          { n1: 5, n2: 2 },
+          { n1: 2, n2: 1 },
+          { n1: 3, n2: 1 },
+          { n1: 4, n2: 1 },
+        ];
+        return pick(pairs);
+      },
+      prompt(p) {
+        return `Elektron w atomie wodoru (poziomy energetyczne E<sub>n</sub> = −13,6 eV / n²) przechodzi ze stanu o numerze <strong>n<sub>1</sub> = ${p.n1}</strong> na niższy poziom <strong>n<sub>2</sub> = ${p.n2}</strong>, emitując jeden foton. Oblicz energię wyemitowanego fotonu <strong>ΔE</strong> (w elektronowoltach).`;
+      },
+      answer(p) {
+        return 13.6 * (1 / (p.n2 * p.n2) - 1 / (p.n1 * p.n1));
+      },
+      traps(p) {
+        return [
+          {
+            value: 13.6 * (1 / p.n2 - 1 / p.n1),
+            message: `Pułapka: w modelu Bohra energia poziomu jest odwrotnie proporcjonalna do kwadratu liczby kwantowej (1/n²), a nie do 1/n.`,
+          },
+        ];
+      },
+      hint() {
+        return "Energia wyemitowanego fotonu to różnica poziomów: ΔE = E_{n1} − E_{n2} = 13,6 · (1/n_2² − 1/n_1²) eV.";
+      },
+      solution(p) {
+        const e1 = -13.6 / (p.n1 * p.n1);
+        const e2 = -13.6 / (p.n2 * p.n2);
+        const dE = e1 - e2;
+        return `1. Energia stanu początkowego (n<sub>1</sub> = ${p.n1}): <strong>E<sub>${p.n1}</sub> = −13,6 / ${p.n1}² = ${fmt(e1, 2)} eV</strong>.<br>
+2. Energia stanu końcowego (n<sub>2</sub> = ${p.n2}): <strong>E<sub>${p.n2}</sub> = −13,6 / ${p.n2}² = ${fmt(e2, 2)} eV</strong>.<br>
+3. Energia fotonu: <strong>ΔE = E<sub>${p.n1}</sub> − E<sub>${p.n2}</sub> = ${fmt(dE, 2)} eV</strong>.`;
+      },
+    },
+    {
+      id: "atom-photo",
+      code: "FA02",
+      level: "pr",
+      section: "Fizyka atomowa",
+      title: "Energia kinetyczna fotoelektronów",
+      unit: "eV",
+      answerLabel: "Maksymalna energia E_k,max",
+      placeholder: "np. 2,1",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const lams = [200, 250, 310, 400];
+        const Ws = [1.8, 2.0, 2.2, 2.3, 2.5];
+        for (let i = 0; i < 40; i++) {
+          const lam = pick(lams), W = pick(Ws);
+          if (1240 / lam - W >= 0.7) return { lam, W };
+        }
+        return { lam: 250, W: 2.2 };
+      },
+      prompt(p) {
+        return `Na płytkę metalową o pracy wyjścia <strong>W = ${fmt(p.W)} eV</strong> pada światło o długości fali <strong>λ = ${fmt(p.lam)} nm</strong>. Przyjmij przybliżenie iloczynu h·c = 1240 eV·nm i oblicz maksymalną energię kinetyczną wybijanych fotoelektronów <strong>E<sub>k,max</sub></strong>.`;
+      },
+      answer(p) {
+        return 1240 / p.lam - p.W;
+      },
+      traps(p) {
+        return [
+          {
+            value: 1240 / p.lam + p.W,
+            message: `Pułapka: dodałeś pracę wyjścia zamiast ją odjąć. Z równania Einsteina E<sub>f</sub> = W + E<sub>k,max</sub> wynika E<sub>k,max</sub> = E<sub>f</sub> − W.`,
+          },
+        ];
+      },
+      hint() {
+        return "Oblicz energię fotonu E_f = (h·c)/λ = 1240 / λ [eV], a następnie odejmij pracę wyjścia W.";
+      },
+      solution(p) {
+        const Ef = 1240 / p.lam;
+        const Ek = Ef - p.W;
+        return `1. Energia padającego fotonu: <strong>E<sub>f</sub> = 1240 / ${fmt(p.lam)} = ${fmt(Ef, 2)} eV</strong>.<br>
+2. Z równania Einsteina: <strong>E<sub>k,max</sub> = E<sub>f</sub> − W = ${fmt(Ef, 2)} − ${fmt(p.W)} = ${fmt(Ek, 2)} eV</strong>.`;
+      },
+    },
+    {
+      id: "jad-binding",
+      code: "FJ02",
+      level: "pp",
+      section: "Fizyka jądrowa",
+      title: "Energia wiązania na jeden nukleon",
+      unit: "MeV",
+      answerLabel: "Energia wiązania na nukleon E_w/A",
+      placeholder: "np. 7,08",
+      meta: { ...ORIGINAL_META },
+      generate() {
+        const nuclides = [
+          { name: "helu-4 (⁴He)", A: 4, dm: 0.0304 },
+          { name: "węgla-12 (¹²C)", A: 12, dm: 0.0989 },
+          { name: "tlenu-16 (¹⁶O)", A: 16, dm: 0.1370 },
+          { name: "żelaza-56 (⁵⁶Fe)", A: 56, dm: 0.5285 },
+          { name: "uranu-235 (²³⁵U)", A: 235, dm: 1.915 },
+        ];
+        return pick(nuclides);
+      },
+      prompt(p) {
+        return `Deficyt masy jądra <strong>${p.name}</strong> (liczba masowa <strong>A = ${p.A}</strong>) wynosi <strong>Δm = ${fmt(p.dm, 4)} u</strong>. Przyjmując równoważnik energetyczny 1 u · c² = 931,5 MeV, oblicz energię wiązania przypadającą na <strong>jeden nukleon</strong> (w MeV).`;
+      },
+      answer(p) {
+        return (p.dm * 931.5) / p.A;
+      },
+      traps(p) {
+        return [
+          {
+            value: p.dm * 931.5,
+            message: `Pułapka: obliczyłeś całkowitą energię wiązania całego jądra E<sub>w</sub> = ${fmt(p.dm * 931.5, 2)} MeV. Aby uzyskać energię na jeden nukleon, podziel ten wynik przez liczbę masową A = ${p.A}.`,
+          },
+        ];
+      },
+      hint() {
+        return "Najpierw oblicz całkowitą energię wiązania E_w = Δm · 931,5 MeV, a następnie podziel ją przez liczbę nukleonów A.";
+      },
+      solution(p) {
+        const Ew = p.dm * 931.5;
+        const perNuc = Ew / p.A;
+        return `1. Całkowita energia wiązania: <strong>E<sub>w</sub> = Δm · 931,5 = ${fmt(p.dm, 4)} · 931,5 = ${fmt(Ew, 2)} MeV</strong>.<br>
+2. Energia wiązania na jeden nukleon (A = ${p.A}): <strong>E<sub>w</sub> / A = ${fmt(Ew, 2)} / ${p.A} = ${fmt(perNuc, 2)} MeV</strong>.`;
+      },
+    },
   ];
 
   function rollDifferent(tpl, prevParams) {
@@ -618,6 +1219,7 @@ window.FizProblemGen = (() => {
 
   const state = {
     filter: "all",
+    userPickedFilter: false,
     tplId: TEMPLATES[0].id,
     params: TEMPLATES[0].generate(),
     answerInput: "",
@@ -795,6 +1397,7 @@ window.FizProblemGen = (() => {
     container.addEventListener("click", e => {
       const filterBtn = e.target.closest("[data-pg-filter]");
       if (filterBtn) {
+        state.userPickedFilter = true;
         state.filter = filterBtn.dataset.pgFilter;
         renderGen(container);
         return;
@@ -823,6 +1426,9 @@ window.FizProblemGen = (() => {
 
   function mount(container) {
     if (!container) return;
+    if (!state.userPickedFilter) {
+      state.filter = document.body.dataset.level === "pp" ? "pp" : "all";
+    }
     attachEvents(container);
     renderGen(container);
   }

@@ -8,7 +8,7 @@ var startTour = (() => {
   const STEPS = [
     {
       title: "Start i szybki powrót",
-      text: "Logo φ fizLOGOS oraz przycisk „Start” w każdej chwili zabiorą Cię z powrotem na ekran główny z kaflami działów, symulacji i ogólnym postępem kursu.",
+      text: "Logo φ fizLOGOS oraz przycisk „Start” w każdej chwili zabiorą Cię z powrotem na ekran główny ze spisem działów, symulacji i ogólnym postępem.",
       prepare() {
         if (typeof openHome === "function" && state.view !== "home") openHome({ push: false });
       },
@@ -18,7 +18,7 @@ var startTour = (() => {
     },
     {
       title: "Działy i tematy jak w podręczniku",
-      text: "Wybierz jeden z 12 działów podstawy programowej. Wewnątrz działów tematy ułożone są w logicznej kolejności podręcznikowej — ze statusem ukończenia i liczbą symulacji.",
+      text: "Wybierz jeden z 12 działów fizyki. Tematy wewnątrz działów ułożone są w kolejności podręcznikowej — ze statusem ukończenia i liczbą symulacji.",
       prepare() {
         if (typeof openHome === "function" && state.view !== "home") openHome({ push: false });
       },
@@ -28,7 +28,7 @@ var startTour = (() => {
     },
     {
       title: "Ścieżka nauki w każdym temacie",
-      text: "Ten pasek prowadzi Cię krok po kroku: od teorii i symulacji, przez oryginalne arkusze CKE i Zbiór 2015, aż po zadania autorskie fizLOGOS.",
+      text: "Ten pasek prowadzi Cię od teorii i symulacji, przez oryginalne arkusze CKE i Zbiór 2015, aż po zadania fizLOGOS.",
       prepare() {
         const m1 = typeof topicOf === "function" ? topicOf("M1") : 0;
         if (typeof openCourse === "function") openCourse(m1, "theory", { scroll: false, push: false });
@@ -38,8 +38,8 @@ var startTour = (() => {
       },
     },
     {
-      title: "Symulacje i dwa style plansz",
-      text: "W teorii uruchomisz interaktywne doświadczenia (z przełącznikiem „Animacja | Statyczna”) oraz przełączysz styl ilustracji między Quanta a Feynman.",
+      title: "Symulacje i ilustracje",
+      text: "W teorii uruchomisz interaktywne doświadczenia (z animacją lub w widoku statycznym) oraz wybierzesz styl rysunków: kolorowy (Quanta) lub klasyczny szkic (Feynman).",
       prepare() {
         const m1 = typeof topicOf === "function" ? topicOf("M1") : 0;
         if (typeof openCourse === "function" && (state.view !== "course" || state.topic !== m1 || partOf(m1) !== "theory")) {

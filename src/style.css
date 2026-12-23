@@ -2337,6 +2337,34 @@ html[data-theme="antracyt"] .choice-fig-option input:checked + .choice-fig-card-
 
 .footer-sources a { color: inherit; }
 
+.footer-backup {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+.footer-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius);
+}
+.footer-btn:hover {
+  background: var(--plate);
+  border-color: var(--ink);
+}
+.backup-status {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-own);
+}
+.backup-status.is-err {
+  color: var(--accent-err);
+}
+
 dialog {
   max-width: min(920px, 94vw);
   max-height: 91vh;

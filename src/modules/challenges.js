@@ -702,6 +702,9 @@ window.FizChallenges = (() => {
   function mount(root) {
     if (!root) return;
     ui.solved = loadSolved();
+    if (!ui.userPickedLevel) {
+      ui.level = document.body.dataset.level === "pp" ? "pp" : "all";
+    }
 
     function render() {
       const allCount = ALL_ITEMS.length;
@@ -740,10 +743,10 @@ window.FizChallenges = (() => {
         const res = ui.results[item.id] || null;
         const isDone = ui.solved.has(item.id);
         const catMap = {
-          creative: ["Autorskie megakreatywne", "is-creative"],
-          paradox: ["Paradoks · Domena publiczna", "is-paradox"],
-          "oer-comm": ["OER · Komercyjne (CC BY)", "is-oer-comm"],
-          "oer-nc": ["OER · Niekomercyjne (NC)", "is-oer-nc"],
+          creative: ["Wyzwanie", "is-creative"],
+          paradox: ["Paradoks klasyczny", "is-paradox"],
+          "oer-comm": ["Zbiór otwarty", "is-oer-comm"],
+          "oer-nc": ["Zbiór akademicki", "is-oer-nc"],
         };
         const [catLabel, catCls] = catMap[item.category] || ["Wyzwanie", "is-creative"];
         const licBadge = window.FizLicenses ? window.FizLicenses.badgeText(item.meta) : "";
@@ -875,10 +878,10 @@ window.FizChallenges = (() => {
             <div class="ch-filters">
               <div class="ch-filter-group" role="group" aria-label="Filtr kategorii">
                 <button type="button" class="ch-filter-btn" data-ch-cat="all" aria-pressed="${ui.category === "all"}">Wszystkie (${allCount})</button>
-                <button type="button" class="ch-filter-btn" data-ch-cat="creative" aria-pressed="${ui.category === "creative"}">Megakreatywne (${creativeCount})</button>
-                <button type="button" class="ch-filter-btn" data-ch-cat="paradox" aria-pressed="${ui.category === "paradox"}">Domena publiczna (${paradoxCount})</button>
-                ${oerCommCount ? `<button type="button" class="ch-filter-btn" data-ch-cat="oer-comm" aria-pressed="${ui.category === "oer-comm"}">OER · Komercyjne (${oerCommCount})</button>` : ""}
-                ${oerNcCount ? `<button type="button" class="ch-filter-btn is-nc-filter" data-ch-cat="oer-nc" aria-pressed="${ui.category === "oer-nc"}">OER · Niekomercyjne (${oerNcCount})</button>` : ""}
+                <button type="button" class="ch-filter-btn" data-ch-cat="creative" aria-pressed="${ui.category === "creative"}">Wyzwania (${creativeCount})</button>
+                <button type="button" class="ch-filter-btn" data-ch-cat="paradox" aria-pressed="${ui.category === "paradox"}">Paradoksy (${paradoxCount})</button>
+                ${oerCommCount ? `<button type="button" class="ch-filter-btn" data-ch-cat="oer-comm" aria-pressed="${ui.category === "oer-comm"}">Zbiory otwarte (${oerCommCount})</button>` : ""}
+                ${oerNcCount ? `<button type="button" class="ch-filter-btn is-nc-filter" data-ch-cat="oer-nc" aria-pressed="${ui.category === "oer-nc"}">Zbiory akademickie (${oerNcCount})</button>` : ""}
               </div>
               <div class="ch-filter-group" role="group" aria-label="Filtr poziomu">
                 <button type="button" class="ch-filter-btn" data-ch-lvl="all" aria-pressed="${ui.level === "all"}">Wszystkie poziomy</button>
@@ -937,6 +940,7 @@ window.FizChallenges = (() => {
       }
       const lvlBtn = event.target.closest("[data-ch-lvl]");
       if (lvlBtn) {
+        ui.userPickedLevel = true;
         ui.level = lvlBtn.dataset.chLvl;
         render();
         return;

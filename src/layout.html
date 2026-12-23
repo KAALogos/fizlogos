@@ -69,7 +69,7 @@
       <div class="workspace-head">
         <div><p class="small-tag" id="topic-tag"></p><h2 id="topic-title"></h2></div>
         <div class="controls">
-          <button type="button" id="compare" class="mode" aria-pressed="false">Obie wiązki obok siebie</button>
+          <button type="button" id="compare" class="mode" aria-pressed="false">Zadania CKE i fizLOGOS obok siebie</button>
           <button type="button" id="formulas-open" class="mode" aria-haspopup="dialog" aria-controls="formulas">Karta wzorów</button>
           <button type="button" id="trainer-open" class="mode" aria-haspopup="dialog" aria-controls="trainer">Trening i matura</button>
           <button type="button" id="mode" class="mode mode-toggle" aria-pressed="false" aria-label="Tryb nauki — kliknij, aby włączyć tryb egzaminu" title="Przełącz między trybem nauki a trybem egzaminu"><span class="mode-seg mode-seg-study"><span class="mode-dot" aria-hidden="true"></span>Nauka</span><span class="mode-seg mode-seg-exam"><span class="mode-dot" aria-hidden="true"></span>Egzamin</span></button>
@@ -81,14 +81,20 @@
       <div id="science-lesson" hidden></div>
       <div id="panels" class="compare"></div>
       <div id="next-step" class="next-step" hidden></div>
-      <details class="transfer" id="bridge"><summary>Porównanie wiązek</summary><p id="transfer"></p></details>
+      <details class="transfer" id="bridge"><summary>Porównanie zadań</summary><p id="transfer"></p></details>
     </section>
   </div>
   </div>
 </main>
 <footer class="wrap footer">
   <strong>fizLOGOS</strong>
-  <span>Podstawa programowa 2024 · Odpowiedzi zapisywane lokalnie w tej przeglądarce</span>
+  <span>Matura z fizyki · Postęp zapisywany lokalnie w przeglądarce</span>
+  <div class="footer-backup" role="group" aria-label="Kopia zapasowa postępu">
+    <button type="button" id="backup-export" class="footer-btn">Zapisz postęp (JSON)</button>
+    <button type="button" id="backup-import" class="footer-btn">Wczytaj postęp</button>
+    <input type="file" id="backup-file" accept="application/json,.json" hidden>
+    <span id="backup-status" class="backup-status" role="status" aria-live="polite"></span>
+  </div>
   <nav class="footer-sources" aria-label="Materiały CKE">
     <a href="https://bip.cke.gov.pl/attachments/download/10000">Informator CKE (PDF)</a>
     <a href="https://bip.cke.gov.pl/attachments/download/10004">Karta wzorów CKE (PDF)</a>
