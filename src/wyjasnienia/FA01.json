@@ -1,0 +1,157 @@
+{
+ "FA01:informator-26:26.1": {
+  "wiemy": [
+   "Atom cezu spoczywa, m = 2,19·10^{-25} kg; foton 59,5 eV."
+  ],
+  "kroki": [
+   "Zamień energię na dżule: 59,5·1,60·10^{-19} ≈ 9,53·10^{-18} J.",
+   "Pęd fotonu: p = E_f/c = 9,53·10^{-18}/(3·10^8) ≈ 3,18·10^{-26} kg·m/s.",
+   "Na początku pęd był zerowy, więc atom dostaje taki sam pęd w przeciwną stronę.",
+   "v = p/m = 3,18·10^{-26}/2,19·10^{-25} ≈ 0,145 m/s."
+  ],
+  "wynik": "v ≈ 0,145 m/s.",
+  "blad": "Elektronowolty trzeba zamienić na dżule."
+ },
+ "FA01:informator-26:26.2": {
+  "wiemy": [
+   "Pęd atomu ma wartość pędu fotonu: p = E_f/c."
+  ],
+  "kroki": [
+   "Energia kinetyczna: E_kin = mv^2/2.",
+   "Ponieważ v = p/m, to E_kin = p^2/(2m).",
+   "Wstaw p = E_f/c: E_kin = E_f^2/(2mc^2)."
+  ],
+  "wynik": "E_kin = E_f^2/(2mc^2).",
+  "blad": "Całe p podnosisz do kwadratu, więc c też."
+ },
+ "FA01:informator-26:26.3": {
+  "wiemy": [
+   "E_kin = E_f^2/(2mc^2), E_f ≈ 9,53·10^{-18} J."
+  ],
+  "kroki": [
+   "Podziel przez E_f: E_kin/E_f = E_f/(2mc^2).",
+   "Mianownik: 2·2,19·10^{-25}·9·10^{16} ≈ 3,94·10^{-8} J.",
+   "Iloraz: 9,53·10^{-18}/3,94·10^{-8} ≈ 2,42·10^{-10}."
+  ],
+  "wynik": "E_kin/E_f ≈ 2,42·10^{-10}, czyli 24,2·10^{-11}: odrzut zabiera znikomą część energii.",
+  "blad": "c w mianowniku jest w kwadracie."
+ },
+ "FA01:zb:167.2": {
+  "wiemy": [
+   "Dla przejścia K_{α1} poziomy: 8047 eV i 0 eV."
+  ],
+  "kroki": [
+   "Foton dostaje różnicę energii: E = 8047 eV.",
+   "E = 8047·1,6·10^{-19} ≈ 1,29·10^{-15} J.",
+   "λ = hc/E = 6,63·10^{-34}·3·10^8/1,29·10^{-15} ≈ 1,545·10^{-10} m."
+  ],
+  "wynik": "λ ≈ 1,545·10^{-10} m.",
+  "blad": "Nie wstawiaj elektronowoltów do wzoru z h w J·s."
+ },
+ "FA01:zb:167.3": {
+  "wiemy": [
+   "Piki charakterystyczne zależą od pierwiastka."
+  ],
+  "kroki": [
+   "Każdy pierwiastek ma własne poziomy energetyczne.",
+   "Z położenia linii rozpoznaje się więc pierwiastki: to analiza widm atomowych."
+  ],
+  "wynik": "Widm atomowych.",
+  "blad": "Ciągłe tło nie mówi o składzie, mówią o nim piki."
+ },
+ "FA01:zb:170.2": {
+  "wiemy": [
+   "Elektron na pierwszej orbicie, energia −13,6 eV."
+  ],
+  "kroki": [
+   "To najniższy możliwy stan: podstawowy.",
+   "Niżej nie ma dokąd spaść, więc atom nie może wysłać fotonu."
+  ],
+  "wynik": "Poprawny wybór: 2 C.",
+  "blad": "13,6 eV to energia potrzebna do jonizacji, a nie do wypromieniowania."
+ },
+ "FA01:zb:171.2": {
+  "wiemy": [
+   "E_n = −13,6/n^2 eV, v_n = v_1/n."
+  ],
+  "kroki": [
+   "Z n = 2 na n = 5 energia rośnie: foton jest pochłaniany. Zdanie 1 fałszywe.",
+   "Na n = 3 prędkość to v_1/3, czyli mniejsza niż na n = 1. Zdanie 2 fałszywe.",
+   "Z n = 2 na n = 3 prędkość maleje, więc energia kinetyczna też maleje. Zdanie 3 fałszywe."
+  ],
+  "wynik": "Odpowiedzi: F, F, F.",
+  "blad": "Wyższa orbita to wyższa energia całkowita, ale wolniejszy elektron."
+ },
+ "FA01:zb:171.3": {
+  "wiemy": [
+   "Granica krótkofalowa serii Balmera 365 nm."
+  ],
+  "kroki": [
+   "Najkrótsza fala to największa energia: elektron spada z bardzo dalekiej orbity, n → ∞.",
+   "Wtedy 1/n^2 = 0 i 1/λ = R/4.",
+   "R = 4/λ = 4/(365·10^{-9}) ≈ 1,096·10^7 1/m."
+  ],
+  "wynik": "R ≈ 1,096·10^7 1/m.",
+  "blad": "Krótkofalowa granica to n nieskończone, nie n = 3."
+ },
+ "FA01:zb:52.1": {
+  "wiemy": [
+   "Ogniwo: sprawność 20%, kryształ w ok. 1000°C, prawo Wiena."
+  ],
+  "kroki": [
+   "Energia zawsze jest zachowana; reszta zamienia się np. w ciepło. Zdanie 1 fałszywe.",
+   "T = 1000 + 273 = 1273 K, λ_max = 2,9·10^{-3}/1273 ≈ 2,28·10^{-6} m. Zdanie 2 prawdziwe.",
+   "Pęd całego układu elektrony i sieć jest zachowany. Klucz CKE: zdanie 3 fałszywe."
+  ],
+  "wynik": "Odpowiedzi: F, P, F.",
+  "blad": "Temperaturę do wzoru Wiena podawaj w kelwinach."
+ },
+ "FA01:zb:52.3": {
+  "wiemy": [
+   "Promienie słoneczne, pochłaniacz, żarzący się kryształ, ogniwo."
+  ],
+  "kroki": [
+   "Światło pada na pochłaniacz i zamienia się w ciepło.",
+   "Gorący kryształ świeci.",
+   "To światło ogniwo zamienia w prąd."
+  ],
+  "wynik": "Świetlna → cieplna → świetlna → elektryczna.",
+  "blad": "Nie pomijaj drugiej przemiany w światło."
+ },
+ "FA01:own:1.1": {
+  "wiemy": [
+   "Przejście 4 → 2, hc = 1240 eV·nm."
+  ],
+  "kroki": [
+   "Energie poziomów: −13,6/n^2 eV.",
+   "E = 13,6·(1/4 − 1/16) ≈ 2,55 eV.",
+   "λ = 1240/2,55 ≈ 486 nm."
+  ],
+  "wynik": "E = 2,55 eV, λ ≈ 486 nm.",
+  "blad": "Najpierw policz różnicę odwrotności kwadratów."
+ },
+ "FA01:own:1.2": {
+  "wiemy": [
+   "Energia fotonu 2,55 eV."
+  ],
+  "kroki": [
+   "E = 2,55·1,6·10^{-19} ≈ 4,08·10^{-19} J.",
+   "p = E/c ≈ 1,36·10^{-27} kg·m/s.",
+   "Atom odskakuje w przeciwną stronę niż foton."
+  ],
+  "wynik": "p ≈ 1,36·10^{-27} kg·m/s, przeciwnie do fotonu.",
+  "blad": "Foton ma pęd, choć nie ma masy."
+ },
+ "FA01:own:1.3": {
+  "wiemy": [
+   "Maksima 500 nm i 1000 nm, równe pola."
+  ],
+  "kroki": [
+   "Wien: T = b/λ_max.",
+   "T_1 = 2,9·10^{-3}/500·10^{-9} = 5800 K, T_2 = 2900 K.",
+   "Moc rośnie jak T^4: (5800/2900)^4 = 16."
+  ],
+  "wynik": "T_1 = 5800 K, P_1/P_2 = 16.",
+  "blad": "Dwa razy wyższa temperatura to nie dwa razy większa moc."
+ }
+}

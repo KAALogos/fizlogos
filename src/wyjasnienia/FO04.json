@@ -1,0 +1,190 @@
+{
+ "FO04:zb:102.1": {
+  "wiemy": [
+   "Przedmiot AB i obraz A' (kropka) punktu A."
+  ],
+  "kroki": [
+   "Promień A–A' nie łamie się w środku soczewki: gdzie przecina oś, tam soczewka.",
+   "Z A puść promień równoległy do osi: po załamaniu idzie do A' i przecina oś w F_2; F_1 symetrycznie.",
+   "Dla B: promień przez środek i równoległy przez F_2; przecięcie to B'."
+  ],
+  "wynik": "Soczewka, dwa ogniska i obraz A'B' z konstrukcji.",
+  "blad": "A leży pod osią, więc A' nad osią."
+ },
+ "FO04:zb:116.1": {
+  "wiemy": [
+   "Obraz A'B' pozorny, większy, z tej samej strony."
+  ],
+  "kroki": [
+   "Poprowadź prostą przez B' i B do osi: tam jest środek soczewki skupiającej.",
+   "Z B puść promień równoległy; po soczewce biegnie tak, że jego przedłużenie przechodzi przez B'.",
+   "Gdzie przecina oś, tam ognisko F."
+  ],
+  "wynik": "Soczewka skupiająca na prawo od przedmiotu; ognisko z konstrukcji.",
+  "blad": "Obraz pozorny rysuj linią przerywaną."
+ },
+ "FO04:zb:117.1": {
+  "wiemy": [
+   "Soczewki f = 8 i 16 cm, wiązka równoległa."
+  ],
+  "kroki": [
+   "Pierwsza (8 cm) skupia wiązkę w swoim ognisku.",
+   "Drugą (16 cm) ustaw tak, by to ognisko było też jej ogniskiem: odstęp 24 cm.",
+   "Za drugą wiązka znów równoległa, 2 razy szersza."
+  ],
+  "wynik": "Najpierw f = 8 cm, potem 16 cm, w odstępie 24 cm.",
+  "blad": "Odwrotna kolejność zwęzi wiązkę."
+ },
+ "FO04:zb:130.4": {
+  "wiemy": [
+   "Promień przechodzi przez element soczewki skupiającej."
+  ],
+  "kroki": [
+   "Na pierwszej ściance promień załamuje się ku normalnej.",
+   "Na drugiej odchyla się od normalnej.",
+   "Narysuj bieg za soczewką, zbliżający się do osi."
+  ],
+  "wynik": "Dwa załamania; promień odchylony ku osi.",
+  "blad": "Normalna jest prostopadła do powierzchni w punkcie padania."
+ },
+ "FO04:zb:132.1": {
+  "wiemy": [
+   "Tabela x, y."
+  ],
+  "kroki": [
+   "Dla x = 40 cm jest y = 40 cm.",
+   "Obraz tej samej wielkości powstaje, gdy x = y = 2f."
+  ],
+  "wynik": "f = 20 cm.",
+  "blad": "To sposób bez liczenia: znajdź x = y."
+ },
+ "FO04:zb:132.2": {
+  "wiemy": [
+   "x: 30–100 cm, y: 61–25 cm."
+  ],
+  "kroki": [
+   "Narysuj y od x gładką krzywą.",
+   "Obraz powiększony, gdy y > x.",
+   "To dzieje się od 30 do 40 cm (z danych)."
+  ],
+  "wynik": "30 cm < x < 40 cm.",
+  "blad": "Na x = 40 cm obraz jest równy przedmiotowi."
+ },
+ "FO04:zb:132.3": {
+  "wiemy": [
+   "D = 5, więc f = 20 cm; x = 60 cm, z tabeli y = 29 cm."
+  ],
+  "kroki": [
+   "Z pomiaru: p = 29/60 = 0,483.",
+   "Z teorii: 1/y = 1/20 − 1/60, y = 30 cm, p = 0,5.",
+   "Błąd: (0,5 − 0,483)/0,5 = 3,3%."
+  ],
+  "wynik": "p ≈ 0,48, błąd 3,3%.",
+  "blad": "Błąd liczysz względem wartości teoretycznej."
+ },
+ "FO04:zb:133.1": {
+  "wiemy": [
+   "x = (d − l)/2, y = (d + l)/2."
+  ],
+  "kroki": [
+   "1/f = 1/x + 1/y = (x + y)/(xy).",
+   "x + y = d, xy = (d^2 − l^2)/4.",
+   "f = xy/(x + y) = (d^2 − l^2)/(4d)."
+  ],
+  "wynik": "f = (d^2 − l^2)/(4d).",
+  "blad": "Wzór (d−l)(d+l) = d^2 − l^2."
+ },
+ "FO04:zb:133.2": {
+  "wiemy": [
+   "f = (d^2 − l^2)/(4d)."
+  ],
+  "kroki": [
+   "4df = d^2 − l^2, więc l^2 = d(d − 4f).",
+   "l^2 > 0 i d > 0, więc d − 4f > 0."
+  ],
+  "wynik": "Tak: d > 4f.",
+  "blad": "Przy d = 4f jest tylko jedno położenie soczewki."
+ },
+ "FO04:zb:133.3": {
+  "wiemy": [
+   "Trzy pomiary: d, y_1, y_2."
+  ],
+  "kroki": [
+   "l = y_1 − y_2, np. 70 − 28 = 42 cm.",
+   "f = (d^2 − l^2)/(4d) = (98,5^2 − 42^2)/(4·98,5) ≈ 20,15 cm.",
+   "Tak samo dla pozostałych, potem średnia."
+  ],
+  "wynik": "f_śr ≈ 20,04 cm.",
+  "blad": "W mianowniku jest d, nie l."
+ },
+ "FO04:zb:133.5": {
+  "wiemy": [
+   "Metoda wymaga obrazu na ekranie."
+  ],
+  "kroki": [
+   "Soczewka rozpraszająca daje tylko obraz pozorny.",
+   "Pozornego obrazu nie da się złapać na ekranie."
+  ],
+  "wynik": "Bo nie powstaje obraz rzeczywisty.",
+  "blad": "Widać go okiem, ale nie na ekranie."
+ },
+ "FO04:zb:137.1": {
+  "wiemy": [
+   "Przesuwamy soczewkę w stronę ekranu."
+  ],
+  "kroki": [
+   "Rośnie odległość od przedmiotu, więc ostry obraz powstawałby bliżej soczewki.",
+   "Ekran stoi teraz w złym miejscu: nieostro.",
+   "Plamka obrazu jest mniejsza."
+  ],
+  "wynik": "Nieostry; mniejszy.",
+  "blad": "Ekran się nie przesuwa razem z soczewką."
+ },
+ "FO04:zb:137.2": {
+  "wiemy": [
+   "Punkty y(x) na wykresie."
+  ],
+  "kroki": [
+   "Poprowadź gładką krzywą malejącą przez punkty.",
+   "Wybierz x między 17 a 20 cm, np. 18 cm.",
+   "Odczytaj y ze swojej krzywej: ok. 31 cm."
+  ],
+  "wynik": "Np. x ≈ 18 cm, y ≈ 31 cm. Uwaga: przykład z klucza (17,5; 25) nie pasuje do wykresu.",
+  "blad": "Krzywa to nie łamana."
+ },
+ "FO04:own:4.1": {
+  "wiemy": [
+   "x = 45 cm, y = 90 cm."
+  ],
+  "kroki": [
+   "f = xy/(x + y) = 45·90/135 = 30 cm.",
+   "D = 1/0,30 m ≈ 3,33 dpt."
+  ],
+  "wynik": "f = 30 cm, D ≈ 3,33 dpt.",
+  "blad": "Do dioptrii f w metrach."
+ },
+ "FO04:own:4.2": {
+  "wiemy": [
+   "x = 20 cm, f = 30 cm."
+  ],
+  "kroki": [
+   "1/y = 1/30 − 1/20 = −1/60.",
+   "y = −60 cm: obraz pozorny.",
+   "p = −y/x = 3."
+  ],
+  "wynik": "y = −60 cm, powiększenie 3, pozorny, prosty.",
+  "blad": "Minus oznacza tę samą stronę co przedmiot."
+ },
+ "FO04:own:4.3": {
+  "wiemy": [
+   "x = 45 cm, f = 30 cm."
+  ],
+  "kroki": [
+   "Promień równoległy do osi po soczewce idzie przez ognisko.",
+   "Promień przez środek biegnie prosto.",
+   "Przecinają się 90 cm za soczewką pod osią."
+  ],
+  "wynik": "Obraz odwrócony, 2 razy wyższy.",
+  "blad": "Kreską zaznacz obraz od osi do punktu przecięcia."
+ }
+}

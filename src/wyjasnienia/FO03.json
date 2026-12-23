@@ -1,0 +1,237 @@
+{
+ "FO03:informator-13:13": {
+  "wiemy": [
+   "Dwa głośniki, I = 0,10 W/m^2 w 1 m, punkt 2,5 m od obu."
+  ],
+  "kroki": [
+   "Jeden głośnik: 0,10/2,5^2 = 0,016 W/m^2.",
+   "Drogi równe, fale zgodne: amplitudy się dodają (2 razy).",
+   "Natężenie ∼ amplituda^2: 4 razy, 0,064 W/m^2."
+  ],
+  "wynik": "0,064 W/m^2.",
+  "blad": "Nie dodawaj natężeń spójnych fal."
+ },
+ "FO03:zb:118.1": {
+  "wiemy": [
+   "Czarna skrzynka daje widmo, czerwony odchylony mocniej niż fioletowy."
+  ],
+  "kroki": [
+   "Widmo daje pryzmat albo siatka.",
+   "Pryzmat mocniej odchyla fiolet, siatka czerwień."
+  ],
+  "wynik": "Siatka dyfrakcyjna.",
+  "blad": "Kolejność barw rozstrzyga."
+ },
+ "FO03:zb:120.1": {
+  "wiemy": [
+   "Wykres sin α od λ dla I i II rzędu."
+  ],
+  "kroki": [
+   "d·sin α = n·λ.",
+   "Punkt z wykresu: n = 1, λ = 750 nm, sin α = 0,15.",
+   "d = 750·10^{−9}/0,15 = 5·10^{−6} m."
+  ],
+  "wynik": "d = 5·10^{−6} m.",
+  "blad": "Bierz punkt z dobrego rzędu."
+ },
+ "FO03:zb:120.2": {
+  "wiemy": [
+   "II rząd dla 370 nm."
+  ],
+  "kroki": [
+   "Z wykresu sin α ≈ 0,15.",
+   "W I rzędzie temu sinusowi odpowiada 750 nm.",
+   "(Z równania: 2·370 = 740 nm; wśród wariantów najbliższe 750.)"
+  ],
+  "wynik": "Poprawna odpowiedź: D (750 nm).",
+  "blad": "II rząd krótszej fali trafia tam, gdzie I rząd fali dwa razy dłuższej."
+ },
+ "FO03:zb:121.1": {
+  "wiemy": [
+   "d = 2·3 cm = 6 cm, λ = 560 nm."
+  ],
+  "kroki": [
+   "φ = 1,22·λ/d.",
+   "1,22·5,6·10^{−7}/0,06 ≈ 1,14·10^{−5} rad."
+  ],
+  "wynik": "φ ≈ 1,14·10^{−5} rad.",
+  "blad": "Średnica to dwa promienie; dioptrie nie są potrzebne."
+ },
+ "FO03:zb:121.2": {
+  "wiemy": [
+   "φ = 1,22·λ/d."
+  ],
+  "kroki": [
+   "Mniejszy kąt wymaga mniejszej λ.",
+   "Niebieskie światło ma krótszą falę niż żółte."
+  ],
+  "wynik": "Mniejszej; niebieskiej.",
+  "blad": "Więcej szczegółów to mniejszy kąt."
+ },
+ "FO03:zb:134.1": {
+  "wiemy": [
+   "Siatka 100 rys/mm, x = 11 cm, l = 1,5 m."
+  ],
+  "kroki": [
+   "d = 1 mm/100 = 10^{−5} m.",
+   "sin α ≈ tg α = 0,11/1,5 = 0,0733.",
+   "λ = d·sin α ≈ 7,33·10^{−7} m."
+  ],
+  "wynik": "λ ≈ 733 nm.",
+  "blad": "Stała siatki to odległość między rysami."
+ },
+ "FO03:zb:134.2": {
+  "wiemy": [
+   "d = 10^{−5} m, λ ≈ 733 nm."
+  ],
+  "kroki": [
+   "Warunek: sin α = nλ/d ≤ 1, więc n ≤ d/λ ≈ 13,6.",
+   "Największy rząd 13.",
+   "Prążki po obu stronach i środkowy: 2·13 + 1 = 27."
+  ],
+  "wynik": "27 prążków.",
+  "blad": "Nie zapomnij o zerowym i drugiej stronie."
+ },
+ "FO03:zb:134.3": {
+  "wiemy": [
+   "Ekran 130 cm, więc od środka 65 cm; l = 1,5 m."
+  ],
+  "kroki": [
+   "n = 5: sin α = 5λ/d ≈ 0,366, z tablicy α ≈ 21,4°, tg ≈ 0,392.",
+   "x = 1,5·0,392 ≈ 0,59 m, mieści się.",
+   "n = 6: sin ≈ 0,44, α ≈ 26°, x = 1,5·0,488 ≈ 0,73 m, poza ekranem."
+  ],
+  "wynik": "Najwyższy widoczny rząd to 5.",
+  "blad": "Porównujesz z połową szerokości ekranu. Tu już nie wolno przyjąć sin α ≈ tg α."
+ },
+ "FO03:zb:135.1": {
+  "wiemy": [
+   "Płyta CD jako siatka, laser jednobarwny."
+  ],
+  "kroki": [
+   "Jedna długość fali nie rozszczepi się na kolory. Zdanie 1 fałszywe.",
+   "Warunek interferencji jest ten sam dla odbicia i przejścia. Zdanie 2 prawdziwe.",
+   "Przy przejściu ścieżki działają jak szczeliny. Zdanie 3 prawdziwe."
+  ],
+  "wynik": "Odpowiedzi: F, P, P.",
+  "blad": "Kolory widać przy białym świetle."
+ },
+ "FO03:zb:135.2": {
+  "wiemy": [
+   "d = 1,6 μm, x = 37,3 cm, l = 80 cm."
+  ],
+  "kroki": [
+   "λ = d·x/√(x^2 + l^2).",
+   "√(37,3^2 + 80^2) ≈ 88,3 cm.",
+   "λ = 1,6·37,3/88,3 ≈ 0,676 μm."
+  ],
+  "wynik": "λ ≈ 676 nm.",
+  "blad": "x i l w tych samych jednostkach."
+ },
+ "FO03:zb:135.3": {
+  "wiemy": [
+   "Pierwszy prążek: n = 1."
+  ],
+  "kroki": [
+   "d·sin α = λ.",
+   "Z trójkąta: sin α = x/√(x^2 + l^2).",
+   "λ = d·x/√(x^2 + l^2)."
+  ],
+  "wynik": "λ = d·x/√(l^2 + x^2).",
+  "blad": "sin to x przez przeciwprostokątną, nie przez l."
+ },
+ "FO03:zb:135.4": {
+  "wiemy": [
+   "DVD ma ścieżki gęściej: d = 0,74 μm."
+  ],
+  "kroki": [
+   "sin α = λ/d: mniejsze d to większy sin α.",
+   "Większe ugięcie, większe x."
+  ],
+  "wynik": "Poprawny wybór: 1 C.",
+  "blad": "Gęstsza siatka rozrzuca szerzej."
+ },
+ "FO03:zb:136.1": {
+  "wiemy": [
+   "Siatka, czerwony laser, ekran w b = 25 cm; a = |AD|."
+  ],
+  "kroki": [
+   "Widok z góry: laser, siatka, ekran.",
+   "Od siatki promień prosto do A i ukośnie do D.",
+   "Zaznacz b między siatką a ekranem i a między A i D, opisz elementy."
+  ],
+  "wynik": "Rysunek z laserem, siatką, ekranem, promieniami do A i D.",
+  "blad": "A to prążek zerowy."
+ },
+ "FO03:zb:136.2": {
+  "wiemy": [
+   "Prążki w poziomie (A, D) i w pionie (A, B, C)."
+  ],
+  "kroki": [
+   "Dwa prostopadłe układy prążków: szczeliny prostopadłe.",
+   "AD = 8,5 cm to 1. rząd; BC = 1,7 cm to dwa odstępy, więc jeden = 0,85 cm.",
+   "sin: 8,5/26,4 ≈ 0,32 i 0,85/25 ≈ 0,034, stosunek ok. 10."
+  ],
+  "wynik": "Poprawna odpowiedź: D.",
+  "blad": "BC obejmuje prążki po obu stronach środka."
+ },
+ "FO03:zb:136.3": {
+  "wiemy": [
+   "Dwie siatki o różnej gęstości."
+  ],
+  "kroki": [
+   "B i C są blisko środka: mały kąt, duże d, mniej rys. Zdanie 1 fałszywe.",
+   "Liczba prążków ≈ d/λ zależy od rys/mm. Zdanie 2 prawdziwe.",
+   "Ustawiając szczeliny równolegle, prążki leżą w jednej linii. Zdanie 3 prawdziwe."
+  ],
+  "wynik": "Odpowiedzi: F, P, P.",
+  "blad": "Więcej rys to szerszy rozrzut."
+ },
+ "FO03:zb:136.4": {
+  "wiemy": [
+   "Ekran szerokości b odsunięty dalej."
+  ],
+  "kroki": [
+   "Kąty ugięcia nie zależą od ekranu.",
+   "Prążki rozjeżdżają się bardziej, mniej mieści się na ekranie."
+  ],
+  "wynik": "Poprawny wybór: 1 B.",
+  "blad": "Rząd maksymalny się nie zmienia, zmienia się to, co widać."
+ },
+ "FO03:own:3.1": {
+  "wiemy": [
+   "d = 2,50 μm, l = 1,20 m, x = 0,350 m."
+  ],
+  "kroki": [
+   "Przeciwprostokątna: √(1,20^2 + 0,35^2) = 1,25 m.",
+   "sin θ = 0,35/1,25 = 0,28, θ ≈ 16,3°.",
+   "λ = d·sin θ = 0,70 μm."
+  ],
+  "wynik": "θ ≈ 16,26°, λ = 700 nm.",
+  "blad": "Tu nie przybliżaj sin przez tg."
+ },
+ "FO03:own:3.2": {
+  "wiemy": [
+   "d/λ = 3,57."
+  ],
+  "kroki": [
+   "Rząd nie większy niż d/λ: maksymalnie 3.",
+   "sin θ_2 = 2·0,7/2,5 = 0,56.",
+   "y = 1,20·tg θ_2 = 1,20·0,56/√(1 − 0,56^2) ≈ 0,81 m."
+  ],
+  "wynik": "Rząd 3; y_2 ≈ 0,81 m.",
+  "blad": "Zaokrąglaj rząd w dół."
+ },
+ "FO03:own:3.3": {
+  "wiemy": [
+   "Błona n = 1,40 w powietrzu."
+  ],
+  "kroki": [
+   "Odbicie od górnej granicy zmienia fazę o π, od dolnej nie.",
+   "Maksimum odbicia: 2nd = λ/2.",
+   "d = 700/(4·1,4) = 125 nm."
+  ],
+  "wynik": "d = 125 nm.",
+  "blad": "Uwzględnij n: droga w błonie to n·2d."
+ }
+}

@@ -1,0 +1,180 @@
+{
+ "FO01:zb:165.2": {
+  "wiemy": [
+   "Ciepło przesuwa widmo diody w stronę dłuższych fal."
+  ],
+  "kroki": [
+   "Dłuższe fale w świetle widzialnym to czerwień.",
+   "f = c/λ: większa λ to mniejsza częstotliwość."
+  ],
+  "wynik": "Poprawny wybór: 1 B.",
+  "blad": "Długość i częstotliwość zmieniają się przeciwnie."
+ },
+ "FO01:zb:107.1": {
+  "wiemy": [
+   "Te same f i l; stal: 7 razy większa gęstość, 2 razy mniejszy przekrój."
+  ],
+  "kroki": [
+   "f = (1/2l)·√(F/μ), więc F/μ takie samo dla obu strun.",
+   "μ = ρ·S.",
+   "F_1/F_2 = μ_1/μ_2 = 7·(1/2) = 3,5."
+  ],
+  "wynik": "F_stal/F_nylon = 3,5.",
+  "blad": "μ to masa metra struny, zależy od gęstości i przekroju."
+ },
+ "FO01:zb:110.1": {
+  "wiemy": [
+   "Motorówki 10 m/s, fale 2 m/s; wędkarz 10 m od toru każdej."
+  ],
+  "kroki": [
+   "Fale tworzą za motorówką klin (jak stożek za samolotem).",
+   "sin połowy kąta klina = prędkość fali / prędkość łodzi = 0,2.",
+   "Brzeg klina dociera do wędkarza, gdy odległość łodzi od niego to 10/0,2 = 50 m."
+  ],
+  "wynik": "x = 50 m.",
+  "blad": "To odległość po skosie, nie sama droga wzdłuż toru."
+ },
+ "FO01:zb:110.2": {
+  "wiemy": [
+   "Silniki emitują 100 Hz."
+  ],
+  "kroki": [
+   "Dźwięk słyszany w chwili mijania wyruszył wcześniej, gdy łódź się zbliżała.",
+   "Zbliżające się źródło daje wyższą częstotliwość. Zdanie 1 fałszywe.",
+   "W wodzie dźwięk biegnie szybciej niż w powietrzu. Zdanie 2 prawdziwe."
+  ],
+  "wynik": "Odpowiedzi: F, P.",
+  "blad": "Liczy się chwila wysłania, nie odbioru."
+ },
+ "FO01:zb:127.2": {
+  "wiemy": [
+   "Idiofon drga i wysyła dźwięk w powietrze."
+  ],
+  "kroki": [
+   "Częstotliwość zadaje źródło.",
+   "Przy przejściu do innego ośrodka zmienia się prędkość i długość fali, a nie częstotliwość."
+  ],
+  "wynik": "Poprawny wybór: 3 C.",
+  "blad": "Prędkość dźwięku nie zmienia częstotliwości."
+ },
+ "FO01:zb:140.1": {
+  "wiemy": [
+   "Krew: ρ = 1055 kg/m^3, v = 1570 m/s. Kość: 3,6·1,52·10^6."
+  ],
+  "kroki": [
+   "Z = ρ·v.",
+   "Krew: 1055·1570 ≈ 1,66·10^6 kg/(m^2·s).",
+   "Kość: 3,6·1,52·10^6 ≈ 5,47·10^6.",
+   "Z_krwi/Z_kości ≈ 0,30, czyli krew ma ok. 3,3 razy mniejszy opór."
+  ],
+  "wynik": "Z_krwi ≈ 1,66·10^6; ok. 3,3 razy mniejszy (iloraz 0,3).",
+  "blad": "Zamień g/cm^3 na kg/m^3."
+ },
+ "FO01:zb:140.3": {
+  "wiemy": [
+   "Badanie USG."
+  ],
+  "kroki": [
+   "Kość ma największy opór akustyczny z wymienionych. Zdanie 1 prawdziwe.",
+   "Głowica sama nadaje i odbiera. Zdanie 2 fałszywe.",
+   "Żel usuwa powietrze, które odbijałoby fale. Zdanie 3 fałszywe."
+  ],
+  "wynik": "Odpowiedzi: P, F, F.",
+  "blad": "Żel nie służy do zmniejszania tarcia."
+ },
+ "FO01:zb:141.1": {
+  "wiemy": [
+   "Piszczałka o większej długości."
+  ],
+  "kroki": [
+   "Fala stojąca mieści się w rurze: dłuższa rura, dłuższa fala.",
+   "f = v/λ: dłuższa fala to mniejsza częstotliwość, niższy dźwięk."
+  ],
+  "wynik": "Poprawny wybór: 2 B.",
+  "blad": "Długość nie zmienia prędkości dźwięku."
+ },
+ "FO01:zb:141.3": {
+  "wiemy": [
+   "Piszczałki wargowe i języczkowe."
+  ],
+  "kroki": [
+   "Wargowe: drgają wiry powietrza.",
+   "Języczkowe: drga metalowy języczek.",
+   "Słup powietrza wzmacnia te częstotliwości, które tworzą falę stojącą."
+  ],
+  "wynik": "Wargowe: wiry powietrza; języczkowe: języczek; rura wzmacnia falę stojącą.",
+  "blad": "Nie zapomnij o roli słupa powietrza."
+ },
+ "FO01:zb:142.4": {
+  "wiemy": [
+   "Mikrofale w metalowej komorze."
+  ],
+  "kroki": [
+   "Odbicia od ścian dają fale stojące. Zdanie 1 prawdziwe.",
+   "Mieszadło rozprasza mikrofale, nie miesza powietrza. Zdanie 2 fałszywe.",
+   "Szkło i ceramika to izolatory, mikrofale przez nie przechodzą. Zdanie 3 prawdziwe."
+  ],
+  "wynik": "Odpowiedzi: P, F, P.",
+  "blad": "Nazwa „mieszadło” myli."
+ },
+ "FO01:zb:184.2": {
+  "wiemy": [
+   "P_S = 4·10^{26} W, r = 1,5·10^{11} m, pas: obwód 11 000 km, szerokość 400 km."
+  ],
+  "kroki": [
+   "Od strony Słońca pas widać jako prostokąt: średnica × szerokość = (l/π)·d.",
+   "(11 000/3,14)·400 ≈ 1,4·10^6 km^2 = 1,4·10^{12} m^2.",
+   "Moc rozkłada się na kulę 4πr^2 ≈ 2,8·10^{23} m^2.",
+   "P = 4·10^{26}·1,4·10^{12}/2,8·10^{23} ≈ 2·10^{15} W.",
+   "13 000 TW = 1,3·10^{16} W, więc to za dużo."
+  ],
+  "wynik": "P ≈ 2·10^{15} W; 13 tys. TW nierealne.",
+  "blad": "Liczy się pole widziane od Słońca, a nie cała powierzchnia pasa."
+ },
+ "FO01:zb:26.5": {
+  "wiemy": [
+   "Czujnik odbiera echo od tarczy na przyspieszającym wózku zbliżającym się do niego."
+  ],
+  "kroki": [
+   "Zbliżający się odbijacz podnosi częstotliwość (Doppler).",
+   "Wózek jest coraz szybszy, więc podnosi ją coraz bardziej."
+  ],
+  "wynik": "Poprawny wybór: 2 A.",
+  "blad": "Sama odległość nie zmienia częstotliwości."
+ },
+ "FO01:own:1.1": {
+  "wiemy": [
+   "f = 680 Hz, v = 340 m/s."
+  ],
+  "kroki": [
+   "λ = v/f = 340/680 = 0,50 m.",
+   "T = 1/f = 1/680 s ≈ 1,47 ms."
+  ],
+  "wynik": "λ = 0,50 m, T ≈ 1,47 ms.",
+  "blad": "1 ms = 10^{−3} s."
+ },
+ "FO01:own:1.2": {
+  "wiemy": [
+   "Odległości 3 m i 12 m."
+  ],
+  "kroki": [
+   "Natężenie z punktowego źródła: I ∼ 1/r^2.",
+   "I_1/I_2 = (12/3)^2 = 16.",
+   "Natężenie ∼ amplituda^2, więc A_1/A_2 = 4."
+  ],
+  "wynik": "Natężenie 16 razy, amplituda 4 razy.",
+  "blad": "Amplituda to pierwiastek z natężenia."
+ },
+ "FO01:own:1.3": {
+  "wiemy": [
+   "Źródło zbliża się z 20 m/s."
+  ],
+  "kroki": [
+   "W czasie jednego okresu fala ucieka 340T, źródło goni 20T.",
+   "λ' = (340 − 20)/680 ≈ 0,471 m.",
+   "f' = 340/λ' = 722,5 Hz."
+  ],
+  "wynik": "f' = 722,5 Hz, λ' ≈ 0,47 m.",
+  "blad": "Zbliżanie: częstotliwość rośnie."
+ }
+}

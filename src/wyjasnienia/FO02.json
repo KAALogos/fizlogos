@@ -1,0 +1,319 @@
+{
+ "FO02:informator-14:14": {
+  "wiemy": [
+   "Po pierwszym polaryzatorze 20 W/m^2, kąt 60°."
+  ],
+  "kroki": [
+   "Prawo Malusa: I = I_0·cos^2 α.",
+   "cos 60° = 0,5, kwadrat 0,25.",
+   "I = 20·0,25 = 5 W/m^2."
+  ],
+  "wynik": "5 W/m^2.",
+  "blad": "Cosinus trzeba podnieść do kwadratu."
+ },
+ "FO02:zb:113.1": {
+  "wiemy": [
+   "Dwa zwierciadła pod kątem 90°."
+  ],
+  "kroki": [
+   "Pierwsze odbicie: kąt padania α = kąt odbicia α.",
+   "Na drugim zwierciadle kąt padania to 90° − α i tyle samo odbicia.",
+   "Razem promień zmienia kierunek o 180°: wraca równolegle."
+  ],
+  "wynik": "Promień wychodzący jest równoległy do padającego.",
+  "blad": "Kąty mierz od normalnej, nie od zwierciadła."
+ },
+ "FO02:zb:113.2": {
+  "wiemy": [
+   "Narożnik z trzech zwierciadeł; mają być tylko niektóre odbicia."
+  ],
+  "kroki": [
+   "Jeśli promień pada prostopadle na jedno zwierciadło, wraca tą samą drogą.",
+   "Jeśli płaszczyzna promienia jest prostopadła do dwóch zwierciadeł, odbija się tylko od nich i też wraca równolegle."
+  ],
+  "wynik": "Np. padanie prostopadłe na jedno zwierciadło albo odbicie od dwóch w przekroju.",
+  "blad": "Narysuj kąt padania równy kątowi odbicia."
+ },
+ "FO02:zb:113.3": {
+  "wiemy": [
+   "Retroreflektory i pomiar odległości do Księżyca."
+  ],
+  "kroki": [
+   "d = c·t/2: dokładniejszy czas to dokładniejsza odległość. Zdanie 1 prawdziwe.",
+   "Są też retroreflektory z soczewkami, które nie zawsze dają równoległość dla każdego promienia. Zdanie 2 fałszywe.",
+   "Świecenie w ciemności to fosforescencja, nie odbicie. Zdanie 3 fałszywe."
+  ],
+  "wynik": "Odpowiedzi: P, F, F.",
+  "blad": "Odblask nie świeci sam."
+ },
+ "FO02:zb:114.1": {
+  "wiemy": [
+   "n wody = 1,33."
+  ],
+  "kroki": [
+   "Krawędź okna to promień ślizgający się po powierzchni w powietrzu (90°).",
+   "1,33·sin α = 1·sin 90°.",
+   "sin α = 0,752, więc α ≈ 49°."
+  ],
+  "wynik": "α ≈ 49°.",
+  "blad": "Kąt mierzy się od pionu."
+ },
+ "FO02:zb:114.2": {
+  "wiemy": [
+   "Nurek patrzy w górę."
+  ],
+  "kroki": [
+   "Kąt 49° jest stały, więc im głębiej, tym większa średnica okna. Zdanie 1 prawdziwe.",
+   "Światło wpada przez całą powierzchnię wody. Zdanie 2 fałszywe.",
+   "Poza oknem następuje całkowite odbicie: widać odbicie dna. Zdanie 3 prawdziwe."
+  ],
+  "wynik": "Odpowiedzi: P, F, P.",
+  "blad": "Okno dotyczy tego, co widzi nurek, a nie miejsca wnikania światła."
+ },
+ "FO02:zb:115.1": {
+  "wiemy": [
+   "Lusterko na dnie, promień po odbiciu wychodzi wzdłuż powierzchni."
+  ],
+  "kroki": [
+   "Promień odbity obraca się o 2 razy kąt lusterka: lusterko skręcone o β/2. Zdanie 1 fałszywe.",
+   "Poziome lusterko odbija promień z powrotem pionowo: równolegle. Zdanie 2 prawdziwe.",
+   "Światło białe rozszczepia się przy załamaniu. Zdanie 3 prawdziwe."
+  ],
+  "wynik": "Odpowiedzi: F, P, P.",
+  "blad": "Obrót lusterka o kąt daje obrót promienia o dwa razy tyle."
+ },
+ "FO02:zb:115.2": {
+  "wiemy": [
+   "Promień pada od dołu na powierzchnię pod kątem β i ślizga się po niej."
+  ],
+  "kroki": [
+   "To kąt graniczny: n·sin β = 1·sin 90°.",
+   "n = 1/sin β."
+  ],
+  "wynik": "n = 1/sin β.",
+  "blad": "Kąt β to kąt padania, bo linie są naprzemianległe."
+ },
+ "FO02:zb:115.3": {
+  "wiemy": [
+   "n_1 większe od n, n_2 mniejsze od n."
+  ],
+  "kroki": [
+   "Kąt graniczny: sin α_g = 1/n.",
+   "n_1 > n: kąt graniczny mniejszy niż β, więc całkowite odbicie w dół.",
+   "n_2 < n: kąt graniczny większy niż β, więc promień wychodzi do powietrza, odchylony od normalnej, ale nie ślizga się."
+  ],
+  "wynik": "n_1: odbicie całkowite; n_2: załamanie do powietrza.",
+  "blad": "Gęściejsza ciecz łatwiej „zatrzymuje” światło."
+ },
+ "FO02:zb:115.4": {
+  "wiemy": [
+   "β = 40°, n cieczy = 1,61."
+  ],
+  "kroki": [
+   "Na górze: 1,61·sin 40° > 1, więc promień odbija się w dół.",
+   "Na ściankę boczną pada pod kątem 90° − 40° = 50°.",
+   "Warunek: sin 50° ≥ n_naczynia/1,61.",
+   "n_naczynia ≤ 1,61·0,766 ≈ 1,23."
+  ],
+  "wynik": "n ≤ 1,23.",
+  "blad": "Na bocznej ścianie kąt to 50°, nie 40°."
+ },
+ "FO02:zb:119.1": {
+  "wiemy": [
+   "Polaryzator i analizator; I = I_0·cos^2 α."
+  ],
+  "kroki": [
+   "Polaryzują się tylko fale poprzeczne. Zdanie 1 prawdziwe.",
+   "Ekrany LCD używają polaryzacji. Zdanie 2 prawdziwe.",
+   "cos^2 315° = 0,5. Zdanie 3 prawdziwe."
+  ],
+  "wynik": "Odpowiedzi: P, P, P.",
+  "blad": "315° ma taki sam cosinus co 45°."
+ },
+ "FO02:zb:130.1": {
+  "wiemy": [
+   "Zestaw do tarczy Kolbego; nie ma linijki."
+  ],
+  "kroki": [
+   "Potrzebne źródło wąskiej wiązki: laser.",
+   "Do odczytu kątów: tarcza Kolbego.",
+   "Badany materiał w wygodnym kształcie: półkrążek."
+  ],
+  "wynik": "Laser, tarcza Kolbego, półkrążek.",
+  "blad": "Nie dodawaj przyrządów „na zapas”."
+ },
+ "FO02:zb:130.2": {
+  "wiemy": [
+   "Laser, tarcza, półkrążek."
+  ],
+  "kroki": [
+   "Zamocuj półkrążek na środku tarczy.",
+   "Puść wiązkę od strony łuku (wchodzi bez załamania).",
+   "Obracaj, aż promień załamany ślizga się po płaskiej ścianie; odczytaj kąt graniczny.",
+   "Powtórz i policz n = 1/sin α_g."
+  ],
+  "wynik": "Ustawienie, dobranie kąta granicznego, odczyt, obliczenie.",
+  "blad": "Wiązka musi iść przez łuk, a nie przez płaską stronę."
+ },
+ "FO02:zb:130.3": {
+  "wiemy": [
+   "Przejście z tworzywa do powietrza."
+  ],
+  "kroki": [
+   "Prawo załamania: n·sin α = 1·sin β.",
+   "Dla kąta granicznego β = 90°.",
+   "n·sin α_g = 1, więc sin α_g = 1/n."
+  ],
+  "wynik": "sin α_g = 1/n.",
+  "blad": "Działa tylko z ośrodka gęstszego do rzadszego."
+ },
+ "FO02:zb:131.1": {
+  "wiemy": [
+   "Promień od dołu odbija się od powierzchni wody i nie wychodzi."
+  ],
+  "kroki": [
+   "Nie ma promienia załamanego.",
+   "Cała wiązka wraca do wody: całkowite wewnętrzne odbicie."
+  ],
+  "wynik": "Poprawna odpowiedź: D.",
+  "blad": "Zwykłe odbicie zostawia też część załamaną."
+ },
+ "FO02:zb:131.2": {
+  "wiemy": [
+   "Chwila, gdy plamka prawie znika."
+  ],
+  "kroki": [
+   "Kąt padania zmalał do granicznego.",
+   "Narysuj promień załamany wzdłuż powierzchni wody (90° od normalnej).",
+   "Odbity jest wtedy bardzo słaby."
+  ],
+  "wynik": "Promień załamany ślizga się po powierzchni.",
+  "blad": "Nie rysuj promienia w głąb powietrza."
+ },
+ "FO02:zb:131.3": {
+  "wiemy": [
+   "h = 20 cm, x = 40,4 cm."
+  ],
+  "kroki": [
+   "Połowa drogi w poziomie: 20,2 cm.",
+   "Długość odcinka: √(20,2^2 + 20^2) ≈ 28,4 cm.",
+   "sin α_g = 20,2/28,4 ≈ 0,71.",
+   "n = 1/sin α_g ≈ 1,41."
+  ],
+  "wynik": "n ≈ 1,41.",
+  "blad": "Do trójkąta bierzesz połowę x."
+ },
+ "FO02:zb:131.4": {
+  "wiemy": [
+   "Światło z powietrza do wody."
+  ],
+  "kroki": [
+   "Całkowite odbicie zdarza się tylko z ośrodka gęstszego do rzadszego.",
+   "Tu jest odwrotnie, więc nie wystąpi przy żadnym kącie."
+  ],
+  "wynik": "Poprawny wybór: 2 A.",
+  "blad": "Nie ma sensu porównywać z kątem granicznym."
+ },
+ "FO02:zb:138.1": {
+  "wiemy": [
+   "Ustawić zwierciadło albo pryzmat, by promień biegł poziomo."
+  ],
+  "kroki": [
+   "Zwierciadło: kąt padania = kąt odbicia, więc normalna dzieli kąt między promieniem a poziomem na pół.",
+   "Pryzmat: trzeba dobrać kąt łamiący, który odchyli promień dokładnie do poziomu: pryzmat II."
+  ],
+  "wynik": "Zwierciadło z równymi kątami; pryzmat II.",
+  "blad": "Narysuj normalną, zanim narysujesz zwierciadło."
+ },
+ "FO02:zb:138.2": {
+  "wiemy": [
+   "Na wyjściu kąt padania 41°, zielony to granica: kąt załamania 90°."
+  ],
+  "kroki": [
+   "n·sin 41° = 1·sin 90°.",
+   "sin 41° ≈ 0,656 (interpolacja z tablic).",
+   "n = 1/0,656 ≈ 1,52."
+  ],
+  "wynik": "n ≈ 1,52 (klucz: 1,53, dopuszcza 1,52).",
+  "blad": "Kąt 41° to kąt przy wierzchołku pryzmatu."
+ },
+ "FO02:zb:138.3": {
+  "wiemy": [
+   "Na ekranie widać widmo kończące się na zielonej."
+  ],
+  "kroki": [
+   "Barwy z krótszych fal załamują się mocniej i ulegają całkowitemu odbiciu.",
+   "Wychodzą te słabiej załamywane: czerwona, pomarańczowa, żółta.",
+   "Mają mniejsze n niż zielona."
+  ],
+  "wynik": "Poprawny wybór: 2 A.",
+  "blad": "Fiolet ma największy współczynnik załamania."
+ },
+ "FO02:zb:138.4": {
+  "wiemy": [
+   "Jeden pryzmat rozszczepił światło."
+  ],
+  "kroki": [
+   "Drugi taki sam ustaw obrócony o 180°, ścianą równoległą do wyjściowej pierwszego.",
+   "Odchylenia się znoszą, barwy biegną równolegle, przesunięte."
+  ],
+  "wynik": "Pryzmat obrócony o 180°; promienie równoległe.",
+  "blad": "Nie skupią się z powrotem w jeden, tylko będą równoległe."
+ },
+ "FO02:zb:142.3": {
+  "wiemy": [
+   "Mikrofale z powietrza do wody."
+  ],
+  "kroki": [
+   "Częstotliwość zostaje.",
+   "W wodzie fala jest wolniejsza.",
+   "λ = v/f, więc długość maleje."
+  ],
+  "wynik": "Poprawny wybór: 3 A.",
+  "blad": "Zmienia się długość, nie częstotliwość."
+ },
+ "FO02:zb:52.2": {
+  "wiemy": [
+   "Skupianie promieni słonecznych."
+  ],
+  "kroki": [
+   "Skupiają zwierciadła wklęsłe albo wiele płaskich ustawionych wklęsło.",
+   "Wypukłe rozpraszają."
+  ],
+  "wynik": "Poprawna odpowiedź: C.",
+  "blad": "Pytanie: czego na pewno nie użyją."
+ },
+ "FO02:own:2.1": {
+  "wiemy": [
+   "n = 1,50, kąt 30°, λ = 600 nm."
+  ],
+  "kroki": [
+   "sin β = sin 30°/1,5 = 1/3, β ≈ 19,5°.",
+   "λ w szkle = 600/1,5 = 400 nm."
+  ],
+  "wynik": "β ≈ 19,47°, λ = 400 nm.",
+  "blad": "Częstotliwość się nie zmienia."
+ },
+ "FO02:own:2.2": {
+  "wiemy": [
+   "Szkło–powietrze."
+  ],
+  "kroki": [
+   "sin α_g = 1/1,5, α_g ≈ 41,8°.",
+   "50° jest większe, więc całkowite odbicie."
+  ],
+  "wynik": "α_g ≈ 41,81°; przy 50° całkowite odbicie.",
+  "blad": "Porównuj z kątem granicznym po stronie szkła."
+ },
+ "FO02:own:2.3": {
+  "wiemy": [
+   "80 W/m^2 światła niespolaryzowanego, osie pod 45°."
+  ],
+  "kroki": [
+   "Pierwszy polaryzator przepuszcza połowę: 40.",
+   "Drugi: 40·cos^2 45° = 20."
+  ],
+  "wynik": "20 W/m^2.",
+  "blad": "Pierwsze przejście to 1/2, a nie cos^2."
+ }
+}

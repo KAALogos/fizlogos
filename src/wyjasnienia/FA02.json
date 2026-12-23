@@ -1,0 +1,203 @@
+{
+ "FA02:informator-27:27.1": {
+  "wiemy": [
+   "Elektrony przyspieszane napięciem, potem dwie szczeliny."
+  ],
+  "kroki": [
+   "Większe napięcie daje większy pęd.",
+   "λ = h/p, więc długość fali maleje.",
+   "sin θ = λ/d, więc kąty maksimów maleją."
+  ],
+  "wynik": "Kąty maleją, długość fali maleje.",
+  "blad": "Prążki się zagęszczają."
+ },
+ "FA02:informator-27:27.2": {
+  "wiemy": [
+   "U = 610 V, m_e = 9,11·10^{-31} kg."
+  ],
+  "kroki": [
+   "Praca pola daje energię: eU = p^2/(2m).",
+   "p = √(2·9,11·10^{-31}·1,6·10^{-19}·610).",
+   "p ≈ 1,33·10^{-23} kg·m/s."
+  ],
+  "wynik": "p ≈ 1,33·10^{-23} kg·m/s.",
+  "blad": "Nie zapomnij o pierwiastku."
+ },
+ "FA02:informator-27:27.3": {
+  "wiemy": [
+   "p = 1,33·10^{-23} kg·m/s, d = 270 nm."
+  ],
+  "kroki": [
+   "λ = h/p = 6,63·10^{-34}/1,33·10^{-23} ≈ 4,98·10^{-11} m.",
+   "sin θ = λ/d = 4,98·10^{-11}/2,7·10^{-7} ≈ 1,85·10^{-4}.",
+   "θ ≈ 0,0106°."
+  ],
+  "wynik": "θ ≈ 0,0106°.",
+  "blad": "Sprawdź, że kalkulator liczy w stopniach."
+ },
+ "FA02:informator-27:27.4": {
+  "wiemy": [
+   "Elektrony przelatują pojedynczo."
+  ],
+  "kroki": [
+   "Jeden elektron zostawia jeden punkt w miejscu, którego nie da się przewidzieć.",
+   "Po bardzo wielu punktach widać prążki: to mapa prawdopodobieństwa.",
+   "Jej kształt zależy od długości fali (czyli pędu) i od rozstawu szczelin."
+  ],
+  "wynik": "Prążki budują się z wielu trafień; zależą od pędu i rozstawu szczelin.",
+  "blad": "To nie elektrony zderzają się ze sobą."
+ },
+ "FA02:zb:168.1": {
+  "wiemy": [
+   "W = 3,5 eV, fotony 10 eV, n sztuk."
+  ],
+  "kroki": [
+   "Jeden foton oddaje energię jednemu elektronowi.",
+   "Nadwyżka energii idzie na prędkość, nie na drugi elektron."
+  ],
+  "wynik": "Poprawny wybór: 1 A.",
+  "blad": "10 eV to ponad 2W, ale to nic nie zmienia."
+ },
+ "FA02:zb:168.2": {
+  "wiemy": [
+   "Krótsza fala padająca na lantan."
+  ],
+  "kroki": [
+   "Krótsza fala to większa energia fotonu: E = hc/λ.",
+   "E_kin = E − W rośnie, więc prędkość rośnie."
+  ],
+  "wynik": "Poprawna odpowiedź: A.",
+  "blad": "Fotoemisja już zachodziła, więc nie ma wariantu „bez zmian”."
+ },
+ "FA02:zb:169.1": {
+  "wiemy": [
+   "Dwa wykresy I(U), ta sama długość fali."
+  ],
+  "kroki": [
+   "Wykres przecina oś U w minus napięciu hamowania.",
+   "Dla A leży dalej w lewo: napięcie hamowania większe.",
+   "eU_h = hf − W, więc W dla A jest mniejsza."
+  ],
+  "wynik": "Poprawny wybór: 1 C.",
+  "blad": "Porównuj miejsca przecięcia z osią U, nie nasycenie."
+ },
+ "FA02:zb:169.2": {
+  "wiemy": [
+   "Ten sam prąd nasycenia, ta sama długość fali."
+  ],
+  "kroki": [
+   "Ten sam prąd to tyle samo elektronów na sekundę.",
+   "Przy tej samej czułości katod to tyle samo fotonów na sekundę.",
+   "Każdy foton ma tę samą energię, więc moc jest taka sama."
+  ],
+  "wynik": "Równy prąd nasycenia i równa λ dają równą moc.",
+  "blad": "Założenie: obie katody mają taki sam ułamek fotonów wybijających elektrony."
+ },
+ "FA02:zb:178.1": {
+  "wiemy": [
+   "Hipoteza de Broglie’a i doświadczenie z niklem."
+  ],
+  "kroki": [
+   "Kryształ niklu ma regularne odstępy atomów, działa jak siatka dyfrakcyjna. Zdanie 1 prawdziwe.",
+   "Duże ciała mają fale, tylko niezmiernie krótkie. Zdanie 2 fałszywe.",
+   "Mikroskop elektronowy korzysta z fal elektronów. Zdanie 3 fałszywe."
+  ],
+  "wynik": "Odpowiedzi: P, F, F.",
+  "blad": "Brak obserwacji to nie brak własności."
+ },
+ "FA02:zb:181.1": {
+  "wiemy": [
+   "Wykres I(P) to prosta; światło 532 nm."
+  ],
+  "kroki": [
+   "Nachylenie mówi, ile prądu daje 1 W.",
+   "Zależy od energii jednego fotonu, czyli od długości fali: przy tej samej mocy inna λ to inna liczba fotonów.",
+   "Napięcie powyżej nasycenia i czas świecenia prądu nie zmieniają."
+  ],
+  "wynik": "Poprawna odpowiedź: C.",
+  "blad": "Zmiana mocy przesuwa punkt po prostej, nie obraca jej."
+ },
+ "FA02:zb:181.2": {
+  "wiemy": [
+   "Fotokomórka oświetlana laserem."
+  ],
+  "kroki": [
+   "Wiązka lasera prawie się nie rozszerza, więc odległość nie zmienia mocy na katodzie. Zdanie 1 prawdziwe.",
+   "W powietrzu światło jest trochę wolniejsze niż w próżni w bańce. Zdanie 2 fałszywe.",
+   "Elektron wybija tylko mały ułamek fotonów. Zdanie 3 fałszywe."
+  ],
+  "wynik": "Odpowiedzi: P, F, F.",
+  "blad": "Dla żarówki odległość miałaby znaczenie, dla lasera prawie nie."
+ },
+ "FA02:zb:181.3": {
+  "wiemy": [
+   "Większa moc lasera."
+  ],
+  "kroki": [
+   "Moc to energia na sekundę; fotony mają jednakową energię.",
+   "Większa moc to więcej fotonów na sekundę.",
+   "Więcej fotonów wybija proporcjonalnie więcej elektronów: większy prąd."
+  ],
+  "wynik": "I ∼ liczba elektronów ∼ liczba fotonów ∼ P.",
+  "blad": "Energia pojedynczego elektronu nie rośnie."
+ },
+ "FA02:zb:181.4": {
+  "wiemy": [
+   "I = 15 μA, czułość 0,5‰, λ = 532 nm."
+  ],
+  "kroki": [
+   "Elektrony na sekundę: I/e = 15·10^{-6}/1,6·10^{-19} ≈ 9,4·10^{13}.",
+   "0,5‰ to 1 na 2000, więc fotonów na sekundę 2000 razy więcej: ≈ 1,9·10^{17}.",
+   "Energia fotonu: hc/λ ≈ 3,74·10^{-19} J.",
+   "P = 1,9·10^{17}·3,74·10^{-19} ≈ 0,07 W."
+  ],
+  "wynik": "P ≈ 0,07 W.",
+  "blad": "‰ to promil, a nie procent."
+ },
+ "FA02:zb:185.2": {
+  "wiemy": [
+   "Piłeczka o masie m i energii kinetycznej E."
+  ],
+  "kroki": [
+   "E = p^2/(2m), więc p = √(2mE).",
+   "λ = h/p = h/√(2mE)."
+  ],
+  "wynik": "Poprawna odpowiedź: A.",
+  "blad": "Stała h stoi w liczniku."
+ },
+ "FA02:own:2.1": {
+  "wiemy": [
+   "W = 2,30 eV."
+  ],
+  "kroki": [
+   "Próg: cała energia fotonu idzie na wyjście, E = W.",
+   "λ = 1240/2,30 ≈ 539 nm."
+  ],
+  "wynik": "λ_gr ≈ 539 nm.",
+  "blad": "To największa długość fali, dłuższe nie działają."
+ },
+ "FA02:own:2.2": {
+  "wiemy": [
+   "λ = 400 nm, W = 2,30 eV."
+  ],
+  "kroki": [
+   "E = 1240/400 = 3,10 eV.",
+   "E_kin = 3,10 − 2,30 = 0,80 eV, więc U_h = 0,80 V.",
+   "Podwojone natężenie: dwa razy więcej fotonów i elektronów, U_h bez zmian."
+  ],
+  "wynik": "U_h = 0,80 V; rośnie prąd, nie U_h.",
+  "blad": "Napięcie hamowania zależy od częstotliwości, nie od natężenia."
+ },
+ "FA02:own:2.3": {
+  "wiemy": [
+   "Napięcia 25 V i 225 V."
+  ],
+  "kroki": [
+   "p = √(2meU), więc p ∼ √U.",
+   "λ = h/p ∼ 1/√U.",
+   "λ_{25}/λ_{225} = √(225/25) = 3."
+  ],
+  "wynik": "3.",
+  "blad": "Dziewięć razy większe napięcie to trzy razy krótsza fala."
+ }
+}
