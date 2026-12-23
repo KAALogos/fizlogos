@@ -1621,7 +1621,7 @@
 
     aIn.addEventListener("input", () => { state.A = Number(aIn.value); draw(); });
     wIn.addEventListener("input", () => { state.w = Number(wIn.value); draw(); });
-    pIn.addEventListener("input", () => { state.phiDeg = Number(pIn.value) % 360; state.preset = ""; draw(); });
+    pIn.addEventListener("input", () => { state.phiDeg = Number(pIn.value); state.preset = ""; draw(); });
 
     const PRESETS = {
       pos: 0,

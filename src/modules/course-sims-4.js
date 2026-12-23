@@ -943,8 +943,8 @@
       aOut.textContent = `${fmtHalfUp(ph.A_cm, 1)} cm`;
       kOut.textContent = `${ph.k} N/m`;
       mOut.textContent = `${fmtHalfUp(ph.m, 1)} kg`;
-      phiOut.textContent = `${Math.round(state.phiDeg % 360)}°`;
-      phiInput.value = String(Math.round(state.phiDeg % 360));
+      phiOut.textContent = `${Math.round(state.phiDeg)}°`;
+      phiInput.value = String(Math.round(state.phiDeg));
 
       outX.textContent = `${fmtMinus(ph.x * 100, 1)} cm`;
       outEk.textContent = `${fmtHalfUp(ph.Ek * 1000, 1)} mJ (${fmtHalfUp(ph.rEk, 2)})`;
@@ -952,7 +952,7 @@
       outEc.textContent = `${fmtHalfUp(ph.Ec * 1000, 1)} mJ`;
       outPeriod.textContent = `${fmtHalfUp(ph.T, 2)} s`;
 
-      const deg = Math.round(state.phiDeg % 360);
+      const deg = Math.round(state.phiDeg);
       presetBtns.forEach((b) => {
         const match =
           (b.dataset.preset === "eq" && (deg === 90 || deg === 270)) ||
