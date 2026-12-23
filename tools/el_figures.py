@@ -6,7 +6,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import intro_figures  # noqa: E402
 from intro_figures import ACC, FILL, GREEN, GRID, INK, METAL, Axes, line, rect, svg, text  # noqa: E402
-from mech_figures import RED, arrow, dot, poly, polygon, panel_title  # noqa: E402
+from mech_figures import (  # noqa: E402
+    RED, arrow, dot, poly, polygon, panel_title,
+    _Q_PAPER, _Q_INK, _Q_MUTED, _Q_FRAME, _Q_GRID,
+    _QB, _QF, _QO, _QW, _QG, _QGF, _QSTONE,
+    _qsvg, _qpanel, _qtxt, _qln, _qbadge, _qcard, _qdim_h,
+)
 from bryla_figures import circle  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -149,27 +154,63 @@ def f_zachowanie():
 
 
 def f_coulomb():
-    b = []
-    s = 60
-    for k, (title, sb, inward) in enumerate([("I · ładunki jednoimienne: odpychanie", "+", False),
-                                             ("II · ładunki różnoimienne: przyciąganie", "−", True)]):
-        y = 90 + k * 150
-        xa, xb = 190, 190 + 6 * s
-        b += [panel_title(20, y - 52, title), line(70, y, 760, y, GRID, 1.2), qcharge(xa, y, "+"), qcharge(xb, y, sb),
-              text(xa, y + 36, "A", size=15, weight="bold"), text(xb, y + 36, "B", size=15, weight="bold"),
-              hdim(xa, xb, y + 52, "r = 6 cm", 13, MUTED, dy=16)]
-        L = 1.5 * s
-        if inward:
-            b += [qarrow(xa + 16, y - 24, xa + 16 + L, y - 24, RED, 2.6, cls="q-accent"),
-                  qtext(xa + 16 + L + 6, y - 20, "F_A", "start", 15, RED, True, cls="q-accent-text"),
-                  qarrow(xb - 16, y - 24, xb - 16 - L, y - 24, RED, 2.6, cls="q-accent"),
-                  qtext(xb - 16 - L - 6, y - 20, "F_B", "end", 15, RED, True, cls="q-accent-text")]
+    p = "ecoul"
+    xa, xb = 192.0, 418.0
+    rch = 17.0
+    L = 74.0
+
+    def charge_disk(cx, cy, sgn):
+        if sgn == "+":
+            fill, stroke, tcol, tcls = _QW, _QO, _QO, "q-accent-text"
         else:
-            b += [qarrow(xa - 16, y - 24, xa - 16 - L, y - 24, RED, 2.6, cls="q-accent"),
-                  qtext(xa - 16 - L - 6, y - 20, "F_A", "end", 15, RED, True, cls="q-accent-text"),
-                  qarrow(xb + 16, y - 24, xb + 16 + L, y - 24, RED, 2.6, cls="q-accent"),
-                  qtext(xb + 16 + L + 6, y - 20, "F_B", "start", 15, RED, True, cls="q-accent-text")]
-    return dual(svg(780, 320, "".join(b)))
+            fill, stroke, tcol, tcls = _QF, _QB, _QB, "q-construct-text"
+        return (
+            f'<circle class="q-badge" cx="{cx:.1f}" cy="{cy:.1f}" r="{rch:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="1.9"/>'
+            + _qtxt(cx, cy + 6.0, "+" if sgn == "+" else "−", "middle", 17.5, tcol, "bold", tcls)
+        )
+
+    b = [
+        _qpanel(10, 10, 590, 148, "(a) I · ładunki jednoimienne (+, +) — odpychanie"),
+        _qpanel(10, 168, 590, 148, "(b) II · ładunki różnoimienne (+, −) — przyciąganie"),
+    ]
+
+    rows = [
+        (86.0, "+", False),
+        (244.0, "−", True),
+    ]
+    for y, sb, inward in rows:
+        b += [
+            _qln(46, y, 564, y, _Q_GRID, 1.2, dash="4 3"),
+            # Strzałki sił Coulomba F_A i F_B (jednakowe długości, przeciwne zwroty)
+        ]
+        if inward:
+            ax0, ax1 = xa + rch + 3, xa + rch + 3 + L
+            bx0, bx1 = xb - rch - 3, xb - rch - 3 - L
+        else:
+            ax0, ax1 = xa - rch - 3, xa - rch - 3 - L
+            bx0, bx1 = xb + rch + 3, xb + rch + 3 + L
+        b += [
+            _qln(ax0, y, ax1, y, _QO, 2.7, cls="q-accent", arrow="end", prefix=p),
+            _qln(bx0, y, bx1, y, _QO, 2.7, cls="q-accent", arrow="end", prefix=p),
+            _qtxt((ax0 + ax1) / 2, y - 12, "F_A", "middle", 11.4, _QO, "bold", "q-accent-text", italic=True),
+            _qtxt((bx0 + bx1) / 2, y - 12, "F_B", "middle", 11.4, _QO, "bold", "q-accent-text", italic=True),
+            charge_disk(xa, y, "+"),
+            charge_disk(xb, y, sb),
+            _qtxt(xa, y + 34, "A", "middle", 11.6, _Q_INK, "bold"),
+            _qtxt(xb, y + 34, "B", "middle", 11.6, _Q_INK, "bold"),
+            _qln(xa, y + 39, xa, y + 52, _Q_FRAME, 1.0, dash="2 2"),
+            _qln(xb, y + 39, xb, y + 52, _Q_FRAME, 1.0, dash="2 2"),
+            _qdim_h(xa, xb, y + 48, "r = 6 cm", p, _Q_MUTED, dy=-6, size=10.2),
+        ]
+
+    # Dolny pasek z prawem Coulomba
+    b += [
+        _qpanel(10, 326, 590, 36),
+        _qbadge(22, 332, 184, 24, "F = k·|Q_1·Q_2| / r²", _QF, _QB, _QB, "q-construct-text", 10.4),
+        _qtxt(222, 348, "|F_A| = |F_B| = F", "start", 10.6, _QO, "bold", "q-accent-text"),
+        _qtxt(332, 348, "(III zasada dynamiki — równe wartości, przeciwne zwroty)", "start", 9.6, _Q_MUTED),
+    ]
+    return _qsvg(p, 610, 372, "Dwa ładunki A i B w odległości r = 6 cm: odpychanie jednoimiennych i przyciąganie różnoimiennych", b)
 
 
 def f_skladowe():
@@ -232,25 +273,86 @@ def f_linie_pola():
 
 
 def f_sfera():
-    P = S(200, 190, 55)
-    b = [line(*P(-3.6, 0), P(6.4, 0)[0], P(6.4, 0)[1], MUTED, 1.2, arrow=True), text(P(6.4, 0)[0] - 4, P(6.4, 0)[1] - 8, "x", "end", 14, MUTED, True)]
-    b += [circle(*P(0, 0), 2 * 55, "#F7EFE6", INK, 2).replace("<circle ", '<circle class="q-fill" ', 1)]
+    p = "esfr"
+    ox, oy = 142.0, 172.0
+    R = 62.0
+    px = 296.0  # punkt P na zewnątrz kuli (r > R)
+
+    b = [
+        _qpanel(10, 10, 384, 324, "(a) Pole poza kulą o symetrii sferycznej"),
+        _qpanel(408, 10, 192, 324, "(b) Model dla r > R"),
+
+        # Oś pozioma x przez środek O i punkt P
+        _qln(28, oy, 378, oy, _Q_GRID, 1.2, arrow="end", prefix=p),
+        _qtxt(378, oy - 8, "x", "end", 10.6, _Q_MUTED, "bold", italic=True),
+    ]
+
+    # Promieniowe linie pola wokół kuli
+    for deg in (45, 90, 135, 180, 225, 270, 315):
+        a = math.radians(deg)
+        r0, r1 = R + 6, R + 37
+        b.append(_qln(
+            ox + r0 * math.cos(a), oy - r0 * math.sin(a),
+            ox + r1 * math.cos(a), oy - r1 * math.sin(a),
+            _Q_MUTED, 1.45, arrow="end", prefix=p,
+        ))
+    # Linia pola po prawej (zatrzymuje się przed punktem P)
+    b.append(_qln(ox + R + 6, oy, ox + R + 37, oy, _Q_MUTED, 1.45, arrow="end", prefix=p))
+
+    # Kula przewodząca/naładowana z miękkim gradientem (w trybie Feynman biała z obrysem)
+    b += [
+        f'<circle class="q-star-fill" cx="{ox:.1f}" cy="{oy:.1f}" r="{R:.1f}" fill="url(#{p}-sphere)" stroke="{_Q_INK}" stroke-width="1.9"/>',
+        f'<circle cx="{ox:.1f}" cy="{oy:.1f}" r="{R - 14:.1f}" fill="none" stroke="{_Q_FRAME}" stroke-width="1.0" stroke-dasharray="3 3"/>',
+    ]
+
+    # 12 równomiernie rozłożonych znaków "+" na powierzchni kuli
     for i in range(12):
         a = math.radians(30 * i + 15)
-        b += [qsign(P(0, 0)[0] + 1.75 * 55 * math.cos(a), P(0, 0)[1] - 1.75 * 55 * math.sin(a), "+", 15)]
-    for a in (90, 180, 270):
-        r = math.radians(a)
-        b += [arrow(P(0, 0)[0] + 2.25 * 55 * math.cos(r), P(0, 0)[1] - 2.25 * 55 * math.sin(r),
-                    P(0, 0)[0] + 3.2 * 55 * math.cos(r), P(0, 0)[1] - 3.2 * 55 * math.sin(r), INK, 1.8)]
-    b += [arrow(*P(2.25, 0.0), *P(3.2, 0.0), INK, 1.8)]
-    b += [dot(*P(0, 0), 4), text(P(0, 0)[0] - 6, P(0, 0)[1] + 20, "O", "end", 15, weight="bold"),
-          line(*P(0, 0), *P(-2 * math.cos(math.radians(30)), 2 * math.sin(math.radians(30))), INK, 1.4),
-          text(*P(-0.8, 0.68), "R", "middle", 16, italic=True),
-          dot(*P(5, 0), 4.5), text(P(5, 0)[0] + 2, P(5, 0)[1] + 22, "P", size=15, weight="bold"),
-          qarrow(*P(5, 0), *P(6.1, 0), GREEN, 3, cls="q-accent"),
-          qtext(P(5.6, 0)[0], P(5.6, 0)[1] - 12, "E", size=16, c=GREEN, italic=True, cls="q-accent-text"),
-          hdim(P(0, 0)[0], P(5, 0)[0], P(0, -3.55)[1], "r", 16, INK, dy=20)]
-    return dual(svg(600, 410, "".join(b)))
+        sx = ox + (R - 11.5) * math.cos(a)
+        sy = oy - (R - 11.5) * math.sin(a)
+        b.append(_qtxt(sx, sy + 4.2, "+", "middle", 11.6, _QO, "bold", "q-accent-text"))
+
+    # Promień R (kąt 120° — między znakami "+" oraz między liniami pola)
+    ra = math.radians(120)
+    rx, ry = ox + R * math.cos(ra), oy - R * math.sin(ra)
+    b += [
+        _qln(ox, oy, rx, ry, _Q_INK, 1.45),
+        _qtxt(ox + 0.48 * R * math.cos(ra) - 9, oy - 0.48 * R * math.sin(ra) + 2, "R", "end", 11.6, _Q_INK, "bold", italic=True),
+    ]
+
+    # Środek O, punkt P i wektor E w punkcie P
+    b += [
+        f'<circle class="q-solid" cx="{ox:.1f}" cy="{oy:.1f}" r="3.8" fill="{_Q_INK}"/>',
+        _qtxt(ox - 7, oy + 17, "O", "end", 11.6, _Q_INK, "bold"),
+        _qln(px + 3, oy, px + 60, oy, _QG, 2.8, cls="q-accent", arrow="end", prefix=p),
+        _qtxt(px + 31, oy - 12, "E", "middle", 12.6, _QG, "bold", "q-accent-text", italic=True),
+        f'<circle class="q-solid" cx="{px:.1f}" cy="{oy:.1f}" r="4.2" fill="{_Q_INK}"/>',
+        _qtxt(px, oy + 18, "P", "middle", 11.6, _Q_INK, "bold"),
+
+        # Linie pomocnicze i wymiar r (od środka O do punktu P)
+        _qln(ox, oy + R + 3, ox, 297, _Q_FRAME, 1.0, dash="3 3"),
+        _qln(px, oy + 23, px, 297, _Q_FRAME, 1.0, dash="3 3"),
+        _qdim_h(ox, px, 292, "r", p, _QB, "q-construct", "q-construct-text", dy=17, size=11.6),
+        _qtxt((ox + px) / 2, 285, "od środka O", "middle", 9.0, _Q_MUTED),
+
+        # --- Panel (b): model i wzór ---
+        _qtxt(422, 58, "Rozkład równomierny (Q > 0):", "start", 9.3, _Q_MUTED, "bold"),
+        _qcard(420, 68, 168, 66, _QF, _QB, 1.0),
+        _qtxt(430, 89, "Poza kulą pole jest takie,", "start", 9.4, _Q_INK),
+        _qtxt(430, 106, "jakby cały ładunek Q", "start", 9.4, _Q_INK),
+        _qtxt(430, 123, "był w środku O.", "start", 9.4, _Q_INK, "bold"),
+
+        _qtxt(422, 162, "Natężenie pola dla r > R:", "start", 9.3, _Q_MUTED, "bold"),
+        _qbadge(420, 172, 168, 32, "E = k·|Q| / r²", _QW, _QO, _QO, "q-accent-text", 11.0),
+
+        _qtxt(422, 226, "r to odległość od środka O,", "start", 9.1, _Q_MUTED),
+        _qtxt(422, 241, "a nie od powierzchni kuli.", "start", 9.1, _Q_MUTED, "bold"),
+
+        _qln(422, 257, 586, 257, _Q_FRAME, 1.0),
+        _qbadge(420, 270, 168, 28, "E ∥ OP, od kuli (Q > 0)", _QGF, _QG, _QG, "q-construct-text", 9.6),
+        _qtxt(504, 317, "k = 8,99·10^{9} N·m²/C²", "middle", 9.0, _Q_MUTED),
+    ]
+    return _qsvg(p, 610, 344, "Kula o promieniu R z równomiernym ładunkiem dodatnim, promieniowe linie pola i wektor E w punkcie P", b)
 
 
 def sphere_q(cx, cy, r, signs, around=False, side=None):
@@ -348,39 +450,102 @@ def f_klatka():
 
 
 def f_ostrze():
-    s = 45
-    P = S(170, 175, s)
-    R, d = 2.0, 6.0
-    al = math.acos(R / d)
-    t1 = (R * math.cos(al), R * math.sin(al))
-    t2 = (R * math.cos(al), -R * math.sin(al))
-    (ax, ay), (bx, by), (tx, ty) = P(*t1), P(*t2), P(d, 0)
-    path = (f'<path class="q-fill" d="M{tx:.1f} {ty:.1f} L{ax:.1f} {ay:.1f} A{R * s:.1f} {R * s:.1f} 0 1 0 {bx:.1f} {by:.1f} Z" '
-            f'fill="{METAL}" stroke="{INK}" stroke-width="2"/>')
-    b = [path]
-    for ang in (100, 140, 180, 220, 260):
-        a = math.radians(ang)
-        x0, y0 = P(R * math.cos(a), R * math.sin(a))
-        x1, y1 = P(2.9 * math.cos(a), 2.9 * math.sin(a))
-        b += [arrow(x0, y0, x1, y1, INK, 1.4)]
-    for ang in (90, 120, 150, 180, 210, 240, 270):
-        a = math.radians(ang)
-        b += [qsign(*P(1.68 * math.cos(a), 1.68 * math.sin(a)), "+", 14)]
-    nx, ny = math.sin(al), math.cos(al)  # normalna do górnej krawędzi
-    for f in (0.35, 0.62, 0.82):
-        x = t1[0] + (d - t1[0]) * f
-        y = t1[1] * (1 - f)
-        for sgn in (1, -1):
-            yy = y * sgn
-            b += [qsign(*P(x - 0.32 * nx, yy - 0.32 * ny * sgn), "+", 13)]
-            b += [arrow(*P(x, yy), *P(x + 1.1 * nx, yy + 1.1 * ny * sgn), INK, 1.4)]
-    for ang in (-30, -10, 10, 30):
-        a = math.radians(ang)
-        b += [arrow(*P(d, 0), *P(d + 1.6 * math.cos(a), 1.6 * math.sin(a)), INK, 1.4)]
-    b += [qsign(*P(d - 0.55, 0), "+", 13)]
-    b += [text(P(0, -2.8)[0], P(0, -2.8)[1] + 10, "część zaokrąglona", size=14, c=MUTED),
-          text(P(d, -1.2)[0], P(d, -1.2)[1] + 10, "ostrze", size=14, c=MUTED)]
-    return dual(svg(660, 350, "".join(b)))
+    p = "eost"
+    # Geometria przewodnika w kształcie kropli: dwa okręgi połączone gładkimi stycznymi
+    cx1, cy, R1 = 132.0, 166.0, 58.0
+    cx2, R2 = 286.0, 9.0
+    D = cx2 - cx1
+    cos_a = (R1 - R2) / D
+    sin_a = math.sqrt(1.0 - cos_a * cos_a)
+
+    # Punkty styczności (górny i dolny na dużym i małym okręgu)
+    t1u = (cx1 + R1 * cos_a, cy - R1 * sin_a)
+    t1d = (cx1 + R1 * cos_a, cy + R1 * sin_a)
+    t2u = (cx2 + R2 * cos_a, cy - R2 * sin_a)
+    t2d = (cx2 + R2 * cos_a, cy + R2 * sin_a)
+
+    drop_d = (
+        f"M{t1u[0]:.1f} {t1u[1]:.1f} "
+        f"A{R1:.1f} {R1:.1f} 0 1 0 {t1d[0]:.1f} {t1d[1]:.1f} "
+        f"L{t2d[0]:.1f} {t2d[1]:.1f} "
+        f"A{R2:.1f} {R2:.1f} 0 0 0 {t2u[0]:.1f} {t2u[1]:.1f} Z"
+    )
+
+    b = [
+        _qpanel(10, 10, 396, 318, "(a) Rozkład ładunku i linie pola na przewodniku"),
+        _qpanel(420, 10, 180, 318, "(b) Gęstość ładunku i pole"),
+
+        # Korpus metalowego przewodnika
+        f'<path class="q-fill" d="{drop_d}" fill="{_QSTONE}" stroke="none"/>',
+        f'<path d="{drop_d}" fill="none" stroke="{_Q_INK}" stroke-width="2.0" stroke-linejoin="round"/>',
+    ]
+
+    # Rzadziej rozmieszczone znaki "+" i krótsze rzadsze linie pola na części zaokrąglonej
+    for deg in (105, 142, 180, 218, 255):
+        a = math.radians(deg)
+        nx, ny = math.cos(a), -math.sin(a)
+        b.append(_qtxt(cx1 + (R1 - 12.5) * nx, cy + (R1 - 12.5) * ny + 4.0, "+", "middle", 11.4, _QO, "bold", "q-accent-text"))
+        b.append(_qln(
+            cx1 + (R1 + 4) * nx, cy + (R1 + 4) * ny,
+            cx1 + (R1 + 30) * nx, cy + (R1 + 30) * ny,
+            _QB, 1.35, cls="q-construct", arrow="end", prefix=p,
+        ))
+
+    # Gęstniejące znaki "+" i coraz dłuższe linie pola wzdłuż obu zboczy
+    # Normalne zewnętrzne do górnej i dolnej stycznej: (cos_a, -sin_a) i (cos_a, +sin_a)
+    for f, arrow_len in ((0.28, 30.0), (0.56, 35.0), (0.78, 41.0)):
+        for sgn in (-1.0, 1.0):
+            px0 = t1u[0] + (t2u[0] - t1u[0]) * f
+            py0 = cy + sgn * ((cy - t1u[1]) + (t1u[1] - t2u[1]) * f)
+            nx, ny = cos_a, sgn * sin_a
+            # Przesunięcie wewnętrzne mniejsze bliżej ostrza (zachowanie luzu)
+            d_in = 11.5 if f < 0.7 else 8.6
+            b.append(_qtxt(px0 - d_in * nx, py0 - d_in * ny + 3.8, "+", "middle", 10.8, _QO, "bold", "q-accent-text"))
+            b.append(_qln(
+                px0 + 3.5 * nx, py0 + 3.5 * ny,
+                px0 + (3.5 + arrow_len) * nx, py0 + (3.5 + arrow_len) * ny,
+                _QB, 1.35 if f < 0.7 else 1.6, cls="q-construct", arrow="end", prefix=p,
+            ))
+
+    # Zagęszczone znaki "+" przy samym ostrzu i najdłuższe, gęstsze linie pola
+    b.append(_qtxt(cx2 - 12.0, cy + 3.8, "+", "middle", 10.6, _QO, "bold", "q-accent-text"))
+    b.append(_qtxt(cx2 - 2.0, cy + 3.6, "+", "middle", 9.8, _QO, "bold", "q-accent-text"))
+    for deg in (-46, -22, 0, 22, 46):
+        a = math.radians(deg)
+        nx, ny = math.cos(a), math.sin(a)
+        L_tip = 50.0 if abs(deg) <= 22 else 45.0
+        b.append(_qln(
+            cx2 + (R2 + 3.5) * nx, cy + (R2 + 3.5) * ny,
+            cx2 + (R2 + 3.5 + L_tip) * nx, cy + (R2 + 3.5 + L_tip) * ny,
+            _QB, 1.8, cls="q-construct", arrow="end", prefix=p,
+        ))
+
+    # Podpisy pod obiema częściami przewodnika
+    b += [
+        _qtxt(cx1, 294, "część zaokrąglona", "middle", 10.2, _Q_MUTED, "bold"),
+        _qtxt(cx2 + 6, 294, "ostrze", "middle", 10.2, _Q_MUTED, "bold"),
+        _qtxt(cx2 + 6, 309, "(duża krzywizna)", "middle", 8.8, _Q_MUTED),
+        _qtxt(cx1, 309, "(mała krzywizna)", "middle", 8.8, _Q_MUTED),
+
+        # --- Panel (b): wniosek fizyczny ---
+        _qcard(432, 52, 156, 62, _QF, _QB, 1.0),
+        _qtxt(442, 72, "Część zaokrąglona", "start", 9.5, _QB, "bold", "q-construct-text"),
+        _qtxt(442, 89, "• ładunek rzadszy", "start", 9.1, _Q_INK),
+        _qtxt(442, 105, "• mniejsze natężenie E", "start", 9.1, _Q_INK),
+
+        _qcard(432, 128, 156, 62, _QW, _QO, 1.0),
+        _qtxt(442, 148, "Ostrze", "start", 9.5, _QO, "bold", "q-accent-text"),
+        _qtxt(442, 165, "• ładunek gęstszy", "start", 9.1, _Q_INK),
+        _qtxt(442, 181, "• większe natężenie E", "start", 9.1, _Q_INK),
+
+        _qln(432, 206, 588, 206, _Q_FRAME, 1.0),
+        _qbadge(432, 218, 156, 28, "V = const na powierzchni", _QGF, _QG, _QG, "q-construct-text", 9.2),
+        _qtxt(432, 266, "Linie pola wychodzą", "start", 9.0, _Q_MUTED),
+        _qtxt(432, 280, "prostopadle do powierzchni.", "start", 9.0, _Q_MUTED),
+        _qtxt(432, 300, "Silne pole przy ostrzu może", "start", 8.9, _Q_MUTED),
+        _qtxt(432, 314, "jonizować powietrze (ulot).", "start", 8.9, _Q_MUTED),
+    ]
+    return _qsvg(p, 610, 338, "Naładowany dodatnio przewodnik w kształcie kropli z większą gęstością ładunku i pola przy ostrzu", b)
 
 
 def f_dielektryk():
@@ -477,24 +642,79 @@ def f_praca_wykres():
 
 
 def f_kondensator():
-    s = 40
-    P = S(230, 330, s)
-    b = [rect(P(0, 7)[0] - 12, P(0, 7)[1], 12, 7 * s, POS_FILL, RED, 1.6).replace("<rect ", '<rect class="q-badge" ', 1),
-         rect(P(3, 7)[0], P(3, 7)[1], 12, 7 * s, NEG_FILL, ACC, 1.6).replace("<rect ", '<rect class="q-badge" ', 1)]
-    for i in range(7):
-        y = 0.5 + i
-        b += [qsign(P(0, y)[0] + 10, P(0, y)[1], "+", 14), qsign(P(3, y)[0] - 10, P(3, y)[1], "−", 14)]
-    for y in (1.2, 2.35, 3.5, 4.65, 5.8):
-        b += [line(*P(0.35, y), *P(2.65, y), INK, 1.5), arrow(P(1.0, y)[0], P(1.0, y)[1], P(1.3, y)[0], P(1.3, y)[1], INK, 1.5)]
-    for y0, bend in ((7, 1), (0, -1)):
-        (x0, yy0), (x1, yy1) = P(0, y0), P(3, y0)
-        cy = yy0 - bend * 46
-        b += [f'<path d="M{x0:.1f} {yy0:.1f} Q{(x0 + x1) / 2:.1f} {cy:.1f} {x1:.1f} {yy1:.1f}" fill="none" stroke="{INK}" stroke-width="1.3" marker-end="url(#ar)"/>']
-    b += [qarrow(*P(1.0, 4.08), *P(2.0, 4.08), GREEN, 3, cls="q-accent"),
-          qtext(P(1.0, 4.08)[0] - 6, P(1.0, 4.08)[1] + 6, "E", "end", 16, GREEN, True, cls="q-accent-text")]
-    b += [hdim(P(0, 0)[0], P(3, 0)[0], P(0, -0.9)[1], "d = 3 cm", 14, INK, dy=20),
-          text(P(1.5, 0)[0], P(1.5, -0.9)[1] + 46, "U = 120 V", size=15)]
-    return dual(svg(580, 440, "".join(b)))
+    p = "ekon"
+    x_l, x_r = 132.0, 274.0   # wewnętrzne ścianki okładek (odstęp d = 142 px)
+    pw = 18.0
+    y_top, y_bot = 68.0, 236.0
+    y_mid = (y_top + y_bot) / 2  # 152
+
+    b = [
+        _qpanel(10, 10, 384, 336, "(a) Kondensator płaski — pole między okładkami"),
+        _qpanel(408, 10, 192, 336, "(b) Natężenie pola"),
+
+        # Przewody doprowadzające napięcie U z zaciskami
+        _qln(58, y_mid, x_l - pw, y_mid, _Q_INK, 1.6),
+        _qln(x_r + pw, y_mid, 348, y_mid, _Q_INK, 1.6),
+        f'<circle cx="54" cy="{y_mid:.1f}" r="4.0" fill="{_Q_PAPER}" stroke="{_QO}" stroke-width="1.6" class="q-badge"/>',
+        f'<circle cx="352" cy="{y_mid:.1f}" r="4.0" fill="{_Q_PAPER}" stroke="{_QB}" stroke-width="1.6" class="q-badge"/>',
+        _qtxt(54, y_mid - 11, "+", "middle", 12.2, _QO, "bold", "q-accent-text"),
+        _qtxt(352, y_mid - 11, "−", "middle", 12.2, _QB, "bold", "q-construct-text"),
+
+        # Okładka dodatnia (lewa) i ujemna (prawa)
+        f'<rect class="q-badge" x="{x_l - pw:.1f}" y="{y_top:.1f}" width="{pw:.1f}" height="{y_bot - y_top:.1f}" rx="2" fill="{_QW}" stroke="{_QO}" stroke-width="1.7"/>',
+        f'<rect class="q-badge" x="{x_r:.1f}" y="{y_top:.1f}" width="{pw:.1f}" height="{y_bot - y_top:.1f}" rx="2" fill="{_QF}" stroke="{_QB}" stroke-width="1.7"/>',
+    ]
+
+    # Znaki "+" i "−" równomiernie wewnątrz okładek
+    for i in range(6):
+        sy = y_top + 16.0 + i * ((y_bot - y_top - 32.0) / 5.0)
+        b.append(_qtxt(x_l - pw / 2, sy + 4.4, "+", "middle", 11.8, _QO, "bold", "q-accent-text"))
+        b.append(_qtxt(x_r + pw / 2, sy + 4.4, "−", "middle", 11.8, _QB, "bold", "q-construct-text"))
+
+    # Równoległe linie pola jednorodnego (z wolnym kanałem na wektor E w środku)
+    for ly in (92.0, 122.0, 182.0, 212.0):
+        b.append(_qln(x_l + 4, ly, (x_l + x_r) / 2 + 5, ly, _Q_MUTED, 1.35, arrow="end", prefix=p))
+        b.append(_qln((x_l + x_r) / 2 + 5, ly, x_r - 4, ly, _Q_MUTED, 1.35))
+
+    # Zakrzywione linie pola przy górnym i dolnym brzegu
+    for y0, bend in ((y_top + 1, -1.0), (y_bot - 1, 1.0)):
+        cy = y0 + bend * 38.0
+        mx = (x_l + x_r) / 2
+        b.append(
+            f'<path d="M{x_l - 4:.1f} {y0:.1f} Q{mx:.1f} {cy:.1f} {x_r + 4:.1f} {y0:.1f}" '
+            f'fill="none" stroke="{_Q_MUTED}" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#{p}-arrow)"/>'
+        )
+        b.append(_qln(mx - 6, y0 + bend * 19.0, mx + 6, y0 + bend * 19.0, _Q_MUTED, 1.2, arrow="end", prefix=p))
+
+    # Wyróżniony wektor E w środku (wolny pas y = 152)
+    b += [
+        _qln(166, y_mid, 240, y_mid, _QG, 3.0, cls="q-accent", arrow="end", prefix=p),
+        _qtxt(203, y_mid - 11, "E", "middle", 13.0, _QG, "bold", "q-accent-text", italic=True),
+
+        # Wymiar d = 3 cm oraz podpis napięcia U = 120 V
+        _qln(x_l, y_bot + 4, x_l, 291, _Q_FRAME, 1.0, dash="3 3"),
+        _qln(x_r, y_bot + 4, x_r, 291, _Q_FRAME, 1.0, dash="3 3"),
+        _qdim_h(x_l, x_r, 286, "d = 3 cm", p, _Q_INK, dy=16, size=10.6),
+        _qbadge(146, 311, 114, 24, "U = 120 V", _QSTONE, _Q_FRAME, _Q_INK, "", 10.2),
+
+        # --- Panel (b): wzór i obliczenie ---
+        _qtxt(422, 58, "Dane z rysunku:", "start", 9.3, _Q_MUTED, "bold"),
+        _qtxt(422, 78, "d = 3 cm = 0,030 m", "start", 9.8, _Q_INK),
+        _qtxt(422, 97, "U = 120 V", "start", 9.8, _Q_INK),
+
+        _qln(422, 113, 586, 113, _Q_FRAME, 1.0),
+        _qtxt(422, 134, "Pole jednorodne między płytami:", "start", 9.2, _Q_MUTED, "bold"),
+        _qbadge(420, 144, 168, 30, "E = |U| / d", _QF, _QB, _QB, "q-construct-text", 11.0),
+        _qtxt(504, 193, "E = 120 / 0,030 V/m", "middle", 9.6, _Q_INK),
+        _qbadge(420, 204, 168, 30, "E = 4,0 kV/m", _QW, _QO, _QO, "q-accent-text", 10.8),
+        _qtxt(504, 249, "(4000 V/m)", "middle", 9.0, _Q_MUTED),
+
+        _qln(422, 265, 586, 265, _Q_FRAME, 1.0),
+        _qcard(420, 276, 168, 42, _QGF, _QG, 1.0),
+        _qtxt(504, 294, "zwrot E: od + do −", "middle", 9.5, _QG, "bold", "q-construct-text"),
+        _qtxt(504, 310, "przy brzegach: łuki", "middle", 8.9, _Q_MUTED),
+    ]
+    return _qsvg(p, 610, 356, "Kondensator płaski: płyta dodatnia po lewej, ujemna po prawej, d = 3 cm, U = 120 V, pole E = 4,0 kV/m", b)
 
 
 # ---------- Wiązki ----------

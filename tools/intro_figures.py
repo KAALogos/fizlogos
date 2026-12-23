@@ -133,6 +133,103 @@ def f_cylinders():
     return dual_svg(560, 240, "".join(b))
 
 
+def f_t3_tlok():
+    from mech_figures import (
+        _Q_PAPER, _Q_INK, _Q_MUTED, _Q_FRAME,
+        _QB, _QF, _QO, _QW, _QG, _QGF, _QSTONE,
+        _qsvg, _qpanel, _qtxt, _qln, _qbadge, _qcard, _qdim_v,
+    )
+    p = "t3t"
+    # Cylinder (wewnętrzny prześwit x = 112..250, dno y = 268)
+    xi0, xi1 = 112.0, 250.0
+    wt = 10.0
+    y_top, y_floor = 80.0, 270.0
+    y_p1 = 216.0   # początkowa dolna powierzchnia tłoka
+    y_p2 = 146.0   # końcowa dolna powierzchnia tłoka (h = 70 px)
+    ph = 14.0      # grubość tłoka
+    cx = (xi0 + xi1) / 2
+
+    # Punkty cząsteczek gazu pod tłokiem
+    gas_pts = [
+        (128, 236), (156, 228), (186, 237), (218, 229), (236, 243),
+        (136, 256), (168, 252), (198, 258), (228, 257), (152, 242),
+    ]
+
+    b = [
+        _qpanel(10, 10, 360, 314, "(a) Cylinder z tłokiem i ciężarkiem"),
+        _qpanel(384, 10, 216, 314, "(b) Praca gazu (p = const)"),
+
+        # Gaz (obszar początkowy) + przyrost objętości ΔV = S·h (kreskowany w Feynman)
+        f'<rect class="q-fill" x="{xi0:.1f}" y="{y_p1:.1f}" width="{xi1 - xi0:.1f}" height="{y_floor - y_p1:.1f}" fill="{_QW}" stroke="none"/>',
+        f'<rect class="q-fill" x="{xi0:.1f}" y="{y_p2:.1f}" width="{xi1 - xi0:.1f}" height="{y_p1 - y_p2:.1f}" fill="{_QF}" stroke="none"/>',
+        f'<rect class="q-hatch-alt" x="{xi0:.1f}" y="{y_p2:.1f}" width="{xi1 - xi0:.1f}" height="{y_p1 - y_p2:.1f}" fill="none" stroke="none"/>',
+
+        # Cząsteczki gazu
+        *[f'<circle class="q-solid" cx="{gx:.1f}" cy="{gy:.1f}" r="2.7" fill="{_QO}" opacity="0.85"/>' for gx, gy in gas_pts],
+
+        # Ścianki i dno cylindra (izolowane/metalowe kreskowanie)
+        f'<rect class="q-fill" x="{xi0 - wt:.1f}" y="{y_top:.1f}" width="{wt:.1f}" height="{y_floor - y_top + wt:.1f}" fill="{_QSTONE}" stroke="none"/>',
+        f'<rect class="q-drg-hatch" x="{xi0 - wt:.1f}" y="{y_top:.1f}" width="{wt:.1f}" height="{y_floor - y_top + wt:.1f}" fill="none" stroke="none"/>',
+        f'<rect class="q-fill" x="{xi1:.1f}" y="{y_top:.1f}" width="{wt:.1f}" height="{y_floor - y_top + wt:.1f}" fill="{_QSTONE}" stroke="none"/>',
+        f'<rect class="q-drg-hatch" x="{xi1:.1f}" y="{y_top:.1f}" width="{wt:.1f}" height="{y_floor - y_top + wt:.1f}" fill="none" stroke="none"/>',
+        f'<rect class="q-fill" x="{xi0 - wt:.1f}" y="{y_floor:.1f}" width="{xi1 - xi0 + 2 * wt:.1f}" height="{wt:.1f}" fill="{_QSTONE}" stroke="none"/>',
+        f'<rect class="q-drg-hatch" x="{xi0 - wt:.1f}" y="{y_floor:.1f}" width="{xi1 - xi0 + 2 * wt:.1f}" height="{wt:.1f}" fill="none" stroke="none"/>',
+        f'<path d="M{xi0 - wt:.1f} {y_top:.1f} V{y_floor + wt:.1f} H{xi1 + wt:.1f} V{y_top:.1f}" fill="none" stroke="{_Q_INK}" stroke-width="1.6"/>',
+        f'<path d="M{xi0:.1f} {y_top:.1f} V{y_floor:.1f} H{xi1:.1f} V{y_top:.1f}" fill="none" stroke="{_Q_INK}" stroke-width="1.8"/>',
+
+        # Położenie początkowe tłoka (przerywana linia)
+        _qln(xi0 + 1, y_p1, xi1 - 1, y_p1, _QB, 1.5, dash="6 4", cls="q-construct"),
+        _qtxt(xi0 - wt - 8, y_p1 + 4, "stan 1", "end", 9.0, _Q_MUTED, "bold"),
+        _qtxt(xi0 - wt - 8, y_p2 + 8, "stan 2", "end", 9.0, _Q_MUTED, "bold"),
+
+        # Etykieta przyrostu objętości ΔV = S·h na czystej plakietce
+        _qbadge(cx - 43, (y_p1 + y_p2) / 2 - 11, 86, 22, "ΔV = S·h", _Q_PAPER, _QB, _QB, "q-construct-text", 10.2),
+
+        # Tłok w położeniu końcowym
+        f'<rect class="q-fill" x="{xi0 + 1:.1f}" y="{y_p2 - ph:.1f}" width="{xi1 - xi0 - 2:.1f}" height="{ph:.1f}" fill="{_QSTONE}" stroke="none"/>',
+        f'<rect class="q-drg-hatch" x="{xi0 + 1:.1f}" y="{y_p2 - ph:.1f}" width="{xi1 - xi0 - 2:.1f}" height="{ph:.1f}" fill="none" stroke="none"/>',
+        f'<rect x="{xi0 + 1:.1f}" y="{y_p2 - ph:.1f}" width="{xi1 - xi0 - 2:.1f}" height="{ph:.1f}" fill="none" stroke="{_Q_INK}" stroke-width="1.8"/>',
+
+        # Ciężarek na tłoku (trapez z uchwytem)
+        f'<path class="q-fill" d="M{cx - 32:.1f} {y_p2 - ph:.1f} L{cx - 25:.1f} {y_p2 - ph - 30:.1f} H{cx + 25:.1f} L{cx + 32:.1f} {y_p2 - ph:.1f} Z" fill="#D9D2C5" stroke="none"/>',
+        f'<path d="M{cx - 32:.1f} {y_p2 - ph:.1f} L{cx - 25:.1f} {y_p2 - ph - 30:.1f} H{cx + 25:.1f} L{cx + 32:.1f} {y_p2 - ph:.1f} Z" fill="none" stroke="{_Q_INK}" stroke-width="1.6" stroke-linejoin="round"/>',
+        f'<path d="M{cx - 10:.1f} {y_p2 - ph - 30:.1f} A10 8 0 0 1 {cx + 10:.1f} {y_p2 - ph - 30:.1f}" fill="none" stroke="{_Q_INK}" stroke-width="1.8"/>',
+        _qtxt(cx, y_p2 - ph - 10, "m", "middle", 11.4, _Q_INK, "bold", italic=True),
+
+        # Siła gazu F = p·S skierowana w górę (etykieta wyraźnie nad ścianką cylindra, zero kolizji)
+        _qln(232, y_p2 - ph - 2, 232, 66, _QO, 2.8, cls="q-accent", arrow="end", prefix=p),
+        _qtxt(232, 57, "F = p·S", "middle", 10.6, _QO, "bold", "q-accent-text"),
+
+        # Etykieta powierzchni tłoka S (wyraźny odstęp powyżej "stan 2")
+        _qln(84, y_p2 - ph + 2, xi0 - 2, y_p2 - ph + 2, _Q_MUTED, 1.1, dash="2 2"),
+        _qtxt(79, y_p2 - ph + 5, "S", "end", 11.4, _Q_INK, "bold", italic=True),
+
+        # Wymiar przesunięcia h
+        _qln(xi1 + wt + 3, y_p2, 290, y_p2, _Q_FRAME, 1.0, dash="3 3"),
+        _qln(xi1 + wt + 3, y_p1, 290, y_p1, _Q_FRAME, 1.0, dash="3 3"),
+        _qdim_v(286, y_p2, y_p1, "h", p, _QB, "q-construct", "q-construct-text", side=1, size=11.6, text_dx=9),
+
+        _qtxt(cx, 302, "stały ciężarek utrzymuje stałe ciśnienie p", "middle", 9.2, _Q_MUTED),
+
+        # --- Panel (b): wzory pracy gazu ---
+        _qtxt(398, 58, "Siła nacisku gazu na tłok:", "start", 9.3, _Q_MUTED, "bold"),
+        _qcard(398, 68, 188, 34, _QW, _QO, 1.0),
+        _qtxt(492, 89, "F = p·S   (w górę)", "middle", 10.6, _QO, "bold", "q-accent-text"),
+
+        _qtxt(398, 124, "Przyrost objętości przy ruchu o h:", "start", 9.3, _Q_MUTED, "bold"),
+        _qcard(398, 134, 188, 36, _QF, _QB, 1.0),
+        _qtxt(492, 156, "ΔV = V_2 − V_1 = S·h", "middle", 10.4, _QB, "bold", "q-construct-text"),
+
+        _qln(398, 186, 586, 186, _Q_FRAME, 1.0),
+        _qtxt(398, 206, "Praca wykonana przez gaz:", "start", 9.3, _Q_MUTED, "bold"),
+        _qbadge(398, 216, 188, 32, "W_g = F·h = p·ΔV", _QW, _QO, _QO, "q-accent-text", 10.8),
+
+        _qtxt(398, 268, "Praca wykonana nad gazem:", "start", 9.1, _Q_MUTED, "bold"),
+        _qbadge(398, 278, 188, 30, "W = −p·ΔV", _QGF, _QG, _QG, "q-construct-text", 10.6),
+    ]
+    return _qsvg(p, 610, 334, "Cylinder z tłokiem o powierzchni S i ciężarkiem przesunięty o h; przyrost objętości ΔV = S·h i siła gazu F = p·S", b)
+
+
 def f_piston_area():
     x, y, w = 150, 30, 150
     b = [f'<path d="M{x} {y}V230H{x + w}V{y}" fill="none" stroke="{INK}" stroke-width="2.2"/>',
@@ -250,12 +347,52 @@ def f_cp_split():
 
 
 def f_two_bodies():
-    b = [rect(30, 30, 460, 150, "none", INK, 1.6, 12, "8 5"),
-         qrect(70, 65, 140, 80, "#F8E3DC", INK, 1.8, 8, cls="q-drg-hatch"), text(140, 100, "A", size=17, weight="bold"), text(140, 124, "65°C", size=15),
-         qrect(310, 65, 140, 80, "#DCE8F0", INK, 1.8, 8, cls="q-fill"), text(380, 100, "B", size=17, weight="bold"), text(380, 124, "18°C", size=15),
-         qline(216, 105, 304, 105, ACC, 3, arrow=True, cls="q-accent"), qtext(260, 94, "Q", size=16, c=ACC, italic=True, cls="q-accent-text"),
-         text(140, 168, "Q_1 &lt; 0", size=15), text(380, 168, "Q_2 &gt; 0", size=15)]
-    return dual_svg(520, 205, "".join(b), hatches=True)
+    from mech_figures import (
+        _Q_PAPER, _Q_INK, _Q_MUTED, _Q_FRAME,
+        _QB, _QF, _QO, _QW, _QG, _QGF,
+        _qsvg, _qpanel, _qtxt, _qln, _qbadge, _qcard,
+    )
+    p = "t2c"
+    b = [
+        _qpanel(10, 10, 384, 246, "(a) Wymiana ciepła w układzie izolowanym"),
+        _qpanel(408, 10, 192, 246, "(b) Konwencja znaków"),
+
+        # Izolowana obudowa (brak wymiany ciepła z otoczeniem)
+        f'<rect class="q-ghost" x="30" y="50" width="344" height="164" rx="10" fill="none" stroke="{_Q_MUTED}" stroke-width="1.6" stroke-dasharray="7 5"/>',
+        _qtxt(202, 232, "izolacja termiczna · brak wymiany z otoczeniem (Q_zew = 0)", "middle", 9.0, _Q_MUTED),
+
+        # Ciało A (cieplejsze, 65°C)
+        f'<rect class="q-fill" x="54" y="78" width="116" height="88" rx="7" fill="{_QW}" stroke="none"/>',
+        f'<rect class="q-ghost" x="54" y="78" width="116" height="88" rx="7" fill="none" stroke="{_QO}" stroke-width="1.9"/>',
+        _qtxt(112, 114, "A", "middle", 18.0, _Q_INK, "bold"),
+        _qtxt(112, 142, "65°C", "middle", 13.0, _QO, "bold", "q-accent-text"),
+        _qtxt(112, 193, "Q_1 < 0", "middle", 11.4, _QO, "bold", "q-accent-text"),
+
+        # Ciało B (chłodniejsze, 18°C)
+        f'<rect class="q-fill" x="234" y="78" width="116" height="88" rx="7" fill="{_QF}" stroke="none"/>',
+        f'<rect class="q-ghost" x="234" y="78" width="116" height="88" rx="7" fill="none" stroke="{_QB}" stroke-width="1.9"/>',
+        _qtxt(292, 114, "B", "middle", 18.0, _Q_INK, "bold"),
+        _qtxt(292, 142, "18°C", "middle", 13.0, _QB, "bold", "q-construct-text"),
+        _qtxt(292, 193, "Q_2 > 0", "middle", 11.4, _QB, "bold", "q-construct-text"),
+
+        # Strzałka przepływu ciepła Q z A do B
+        _qln(176, 122, 228, 122, _QO, 3.2, cls="q-accent", arrow="end", prefix=p),
+        _qtxt(202, 108, "Q", "middle", 13.6, _QO, "bold", "q-accent-text", italic=True),
+
+        # --- Panel (b): konwencja znaków i bilans ---
+        _qcard(420, 52, 168, 56, _QW, _QO, 1.0),
+        _qtxt(432, 72, "Ciało A (65°C)", "start", 9.6, _QO, "bold", "q-accent-text"),
+        _qtxt(432, 92, "Q_1 < 0  ·  oddaje ciepło", "start", 9.4, _Q_INK),
+
+        _qcard(420, 120, 168, 56, _QF, _QB, 1.0),
+        _qtxt(432, 140, "Ciało B (18°C)", "start", 9.6, _QB, "bold", "q-construct-text"),
+        _qtxt(432, 160, "Q_2 > 0  ·  pobiera ciepło", "start", 9.4, _Q_INK),
+
+        _qln(422, 191, 586, 191, _Q_FRAME, 1.0),
+        _qbadge(420, 203, 168, 30, "Q_1 + Q_2 = 0", _QGF, _QG, _QG, "q-construct-text", 10.8),
+        _qtxt(504, 246, "bilans układu izolowanego", "middle", 8.8, _Q_MUTED),
+    ]
+    return _qsvg(p, 610, 266, "Układ izolowany: ciało A (65°C) przekazuje ciepło Q ciału B (18°C); Q_1 < 0, Q_2 > 0", b)
 
 
 def f_phases():
@@ -280,15 +417,106 @@ def f_phases():
 
 
 def f_heater():
-    b = [qrect(20, 85, 120, 56, "#F6EAD4", INK, 1.8, 8, cls="q-fill"), text(80, 118, "GRZAŁKA", size=14, weight="bold"),
-         line(140, 113, 220, 113, INK, 3), text(180, 103, "E", size=16, italic=True),
-         f'<path class="q-accent" d="M220 113C255 113 255 60 290 60" fill="none" stroke="{GREEN}" stroke-width="3" marker-end="url(#ar)"/>',
-         f'<path class="q-dash" d="M220 113C255 113 255 166 290 166" fill="none" stroke="{HEAT}" stroke-width="3" marker-end="url(#ar)"/>',
-         qrect(295, 34, 160, 52, "#DCECE4", INK, 1.8, 8, cls="q-fill"), text(375, 58, "PRÓBKA", size=14, weight="bold"),
-         qtext(375, 78, "Q_pob", size=14, c=GREEN, italic=True, cls="q-accent-text"),
-         qrect(295, 140, 250, 52, "#F6F2E9", INK, 1.8, 8, cls="q-fill"), text(420, 164, "NACZYNIE I OTOCZENIE", size=13, weight="bold"),
-         qtext(420, 184, "E_strat", size=14, c=HEAT, italic=True, cls="q-construct-text")]
-    return dual_svg(560, 210, "".join(b))
+    from mech_figures import (
+        _Q_PAPER, _Q_INK, _Q_MUTED, _Q_FRAME,
+        _QB, _QF, _QO, _QW, _QG, _QGF, _QWATER, _QSTONE,
+        _qsvg, _qpanel, _qtxt, _qln, _qbadge, _qcard,
+    )
+    p = "t2g"
+    # Kalorymetr: zewnętrzna izolowana obudowa i wewnętrzne naczynie z cieczą
+    ox0, ox1 = 58.0, 258.0
+    oy0, oy1 = 98.0, 252.0
+    wall = 15.0
+    ix0, ix1 = ox0 + wall, ox1 - wall
+    iy1 = oy1 - wall
+    y_liq = 132.0
+    cx = (ox0 + ox1) / 2  # 158
+
+    # Spirala grzałki zanurzona w cieczy
+    coil_d = (
+        f"M{cx - 14:.1f} {154:.1f} "
+        f"V168 "
+        f"C{cx - 32:.1f} 170 {cx - 32:.1f} 182 {cx - 14:.1f} 184 "
+        f"L{cx + 14:.1f} 184 "
+        f"C{cx + 32:.1f} 186 {cx + 32:.1f} 198 {cx + 14:.1f} 200 "
+        f"L{cx - 14:.1f} 200 "
+        f"C{cx - 30:.1f} 202 {cx - 30:.1f} 214 {cx - 14:.1f} 216 "
+        f"L{cx + 14:.1f} 216 "
+        f"V154"
+    )
+
+    b = [
+        _qpanel(10, 10, 344, 274, "(a) Kalorymetr z grzałką w cieczy"),
+        _qpanel(368, 10, 232, 274, "(b) Podział energii z grzałki"),
+
+        # Ścianki izolowane kalorymetru
+        f'<rect class="q-fill" x="{ox0:.1f}" y="{oy0:.1f}" width="{ox1 - ox0:.1f}" height="{oy1 - oy0:.1f}" rx="4" fill="{_QSTONE}" stroke="none"/>',
+        f'<rect class="q-drg-hatch" x="{ox0:.1f}" y="{oy0:.1f}" width="{ox1 - ox0:.1f}" height="{oy1 - oy0:.1f}" rx="4" fill="none" stroke="none"/>',
+        f'<rect x="{ox0:.1f}" y="{oy0:.1f}" width="{ox1 - ox0:.1f}" height="{oy1 - oy0:.1f}" rx="4" fill="none" stroke="{_Q_INK}" stroke-width="1.6"/>',
+
+        # Wnętrze (powietrze nad cieczą + ciecz)
+        f'<rect x="{ix0:.1f}" y="{oy0:.1f}" width="{ix1 - ix0:.1f}" height="{iy1 - oy0:.1f}" fill="{_Q_PAPER}" stroke="{_Q_INK}" stroke-width="1.3"/>',
+        f'<rect class="q-fill" x="{ix0 + 0.8:.1f}" y="{y_liq:.1f}" width="{ix1 - ix0 - 1.6:.1f}" height="{iy1 - y_liq - 0.8:.1f}" fill="{_QWATER}" stroke="none"/>',
+        _qln(ix0, y_liq, ix1, y_liq, _QB, 1.5, cls="q-construct"),
+
+        # Pokrywa kalorymetru
+        f'<rect class="q-fill" x="{ox0 - 4:.1f}" y="{oy0 - 11:.1f}" width="{ox1 - ox0 + 8:.1f}" height="11" rx="2" fill="{_QSTONE}" stroke="none"/>',
+        f'<rect class="q-drg-hatch" x="{ox0 - 4:.1f}" y="{oy0 - 11:.1f}" width="{ox1 - ox0 + 8:.1f}" height="11" rx="2" fill="none" stroke="none"/>',
+        f'<rect x="{ox0 - 4:.1f}" y="{oy0 - 11:.1f}" width="{ox1 - ox0 + 8:.1f}" height="11" rx="2" fill="none" stroke="{_Q_INK}" stroke-width="1.5"/>',
+
+        # Przewody zasilające grzałkę (energia E)
+        _qln(cx - 14, 58, cx - 14, 154, _Q_INK, 2.0),
+        _qln(cx + 14, 58, cx + 14, 154, _Q_INK, 2.0),
+        f'<circle cx="{cx - 14:.1f}" cy="56" r="3.6" fill="{_Q_PAPER}" stroke="{_Q_INK}" stroke-width="1.5"/>',
+        f'<circle cx="{cx + 14:.1f}" cy="56" r="3.6" fill="{_Q_PAPER}" stroke="{_Q_INK}" stroke-width="1.5"/>',
+        _qln(cx + 28, 60, cx + 28, 82, _Q_INK, 1.6, arrow="end", prefix=p),
+        _qtxt(cx + 36, 74, "E (zasilanie)", "start", 9.6, _Q_INK, "bold"),
+
+        # Element grzejny (spirala zanurzona w cieczy)
+        f'<path class="q-accent" d="{coil_d}" fill="none" stroke="{_QO}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',
+
+        # Ciepło pobrane przez próbkę (Q_pob) — strzałki od spirali do cieczy
+        _qln(cx - 34, 192, ix0 + 8, 192, _QG, 2.2, cls="q-construct", arrow="end", prefix=p),
+        _qln(cx + 34, 192, ix1 - 8, 192, _QG, 2.2, cls="q-construct", arrow="end", prefix=p),
+        _qtxt(ix0 + 10, 152, "próbka", "start", 9.4, _QB, "bold", "q-construct-text"),
+        _qtxt(ix0 + 10, 165, "(ciecz)", "start", 8.6, _Q_MUTED),
+        _qtxt(cx, 230, "Q_pob", "middle", 9.6, _QG, "bold", "q-construct-text"),
+        _qtxt(cx + 42, 152, "grzałka", "start", 8.8, _QO, "bold", "q-accent-text"),
+
+        # Straty energii do naczynia i otoczenia (E_strat)
+        _qln(ox1 - 4, 158, ox1 + 36, 158, _QO, 2.1, dash="5 3", cls="q-accent q-dash", arrow="end", prefix=p),
+        _qln(ox1 - 4, 210, ox1 + 36, 210, _QO, 2.1, dash="5 3", cls="q-accent q-dash", arrow="end", prefix=p),
+        _qtxt(ox1 + 42, 182, "E_strat", "start", 10.0, _QO, "bold", "q-accent-text"),
+        _qtxt(ox1 + 42, 195, "straty", "start", 8.6, _Q_MUTED),
+
+        _qtxt(cx, 269, "kalorymetr (naczynie izolowane)", "middle", 9.2, _Q_MUTED),
+
+        # --- Panel (b): bilans energii ---
+        _qbadge(386, 52, 196, 28, "Energia z grzałki: E", _QSTONE, _Q_FRAME, _Q_INK, "", 10.0),
+
+        # Rozgałęzienie E -> Q_pob i E_strat
+        _qln(484, 80, 484, 96, _Q_INK, 1.8),
+        f'<path class="q-construct" d="M484 96 C484 110 434 102 434 122" fill="none" stroke="{_QG}" stroke-width="2.4" marker-end="url(#{p}-arrow)"/>',
+        f'<path class="q-accent q-dash" d="M484 96 C484 110 536 102 536 122" fill="none" stroke="{_QO}" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#{p}-arrow)"/>',
+
+        _qcard(382, 126, 102, 42, _QGF, _QG, 1.1),
+        _qtxt(433, 144, "Q_pob", "middle", 10.8, _QG, "bold", "q-construct-text"),
+        _qtxt(433, 160, "próbka", "middle", 8.8, _Q_MUTED),
+        _qcard(492, 126, 94, 42, _QW, _QO, 1.1),
+        _qtxt(539, 144, "E_strat", "middle", 10.6, _QO, "bold", "q-accent-text"),
+        _qtxt(539, 160, "otoczenie", "middle", 8.8, _Q_MUTED),
+
+        # Symboliczny pasek podziału energii (bez zmyślonych liczb; etykiety pod paskiem bez kolizji z kreskowaniem)
+        f'<rect class="q-drg-hatch" x="386" y="182" width="150" height="16" rx="2" fill="{_QGF}" stroke="{_QG}" stroke-width="1.2"/>',
+        f'<rect class="q-hatch-alt" x="536" y="182" width="46" height="16" rx="2" fill="{_QW}" stroke="{_QO}" stroke-width="1.2"/>',
+        _qtxt(461, 211, "Q_pob", "middle", 9.0, _QG, "bold", "q-construct-text"),
+        _qtxt(559, 211, "E_strat", "middle", 9.0, _QO, "bold", "q-accent-text"),
+
+        _qln(386, 222, 582, 222, _Q_FRAME, 1.0),
+        _qbadge(386, 231, 196, 27, "E = Q_pob + E_strat", _QF, _QB, _QB, "q-construct-text", 10.3),
+        _qtxt(484, 273, "dla stałej mocy: P = P_próbki + P_strat", "middle", 8.8, _Q_MUTED),
+    ]
+    return _qsvg(p, 610, 294, "Kalorymetr z grzałką zanurzoną w cieczy oraz podział energii E na Q_pob i E_strat", b)
 
 
 def f_pv_point():
@@ -2074,7 +2302,7 @@ FIGURES = {
     "p5-pomiary-elektryczne": (f_electrical_measurements, "Układy pomiaru oporu z woltomierzem i amperomierzem oraz graficzne wyznaczenie R z wykresu U(I)."),
     "fj05-promieniowanie-jonizujace": (f_ionizing_radiation, "Przenikliwość i pochłanianie promieniowania α, β, γ, orientacyjna skala dawek w mSv i zasady ochrony radiologicznej."),
     "t3-cylindry": (f_cylinders, "Dwa cylindry z gazem. W cylindrze A tłok przesuwa się w dół, energia przez pracę dopływa do gazu. W cylindrze B tłok przesuwa się w górę, energia odpływa od gazu."),
-    "t3-tlok": (lambda: f_piston_area(), "Cylinder z tłokiem o powierzchni S przesuniętym o h. Dodatkowa objętość ΔV = S·h, siła gazu F = p·S skierowana w górę."),
+    "t3-tlok": (f_t3_tlok, "Cylinder z tłokiem o powierzchni S przesuniętym o h. Dodatkowa objętość ΔV = S·h, siła gazu F = p·S skierowana w górę."),
     "t3-pole": (f_pv_curve, "Wykres p(V): krzywa od X (2 dm³; 150 kPa) do Y (4 dm³; 75 kPa), kierunek od Y do X. Obszar pod krzywą przybliżony wąskimi prostokątami."),
     "t3-bilans": (lambda: f_energy_box("W = +90 J", "Q = −35 J", "ΔU = ?"), "Schemat gazu: praca nad gazem W = +90 J dopływa, ciepło Q = −35 J odpływa, zmiana energii wewnętrznej nieznana."),
     "t3-temperatura": (f_temperature, "Wykres T(t): temperatura rośnie od 295 K w chwili 0 s do 325 K w chwili 35 s, potem spada do 295 K w chwili 90 s."),
