@@ -23,7 +23,7 @@ with sync_playwright() as pw:
     assert page.locator(".home-tool-card").count() == 4
     assert page.locator(".home-sec-card").count() == 12
     sim_cnt = page.locator(".home-sim-card").count()
-    assert sim_cnt == 34, sim_cnt
+    assert sim_cnt == 42, sim_cnt
     assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
     if shots:
         page.screenshot(path=f"{shots}/ux-home-light.png", full_page=True)
