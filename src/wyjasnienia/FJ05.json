@@ -1,0 +1,103 @@
+{
+ "FJ05:zb:174.1": {
+  "wiemy": [
+   "Cyklotron daje protony 60 MeV, zasięg ok. 30 mm."
+  ],
+  "kroki": [
+   "Głębokość wnikania zależy od energii protonów.",
+   "3 cm wystarcza na oko, ale narządy w głębi ciała leżą dalej."
+  ],
+  "wynik": "Energia 60 MeV jest za mała na głębiej położone narządy.",
+  "blad": "Chodzi o energię, nie o natężenie wiązki."
+ },
+ "FJ05:zb:177.1": {
+  "wiemy": [
+   "D = 10^{-3} mGy, promienie rentgena."
+  ],
+  "kroki": [
+   "Rentgen to fotony, więc w_R = 1.",
+   "H = D·w_R = 10^{-3} mSv."
+  ],
+  "wynik": "H = 10^{-3} mSv.",
+  "blad": "Gy zamienia się w Sv dopiero przez w_R."
+ },
+ "FJ05:zb:177.2": {
+  "wiemy": [
+   "D = 2,5 mGy, gamma, płuca."
+  ],
+  "kroki": [
+   "Gamma to fotony: w_R = 1.",
+   "Z rysunku dla płuc 12, czyli w_T = 0,12.",
+   "E = 2,5·1·0,12 = 0,3 mSv."
+  ],
+  "wynik": "E = 0,3 mSv.",
+  "blad": "Liczbę z rysunku podziel przez 100."
+ },
+ "FJ05:zb:177.3": {
+  "wiemy": [
+   "Rysunek z w_T i tabela w_R."
+  ],
+  "kroki": [
+   "Skóra ma na rysunku 1, najmniej (tak samo powierzchnia kości). Zdanie 1 prawdziwe według klucza.",
+   "Dawka pochłonięta to energia na kilogram, nie zależy od w_R. Zdanie 2 fałszywe."
+  ],
+  "wynik": "Odpowiedzi: P, F.",
+  "blad": "Od rodzaju promieniowania zależy dawka równoważna, nie pochłonięta."
+ },
+ "FJ05:zb:180.1": {
+  "wiemy": [
+   "Fotopowielacz liczy błyski światła."
+  ],
+  "kroki": [
+   "Czujnik reaguje na każdy foton, także z pokoju.",
+   "Obce światło dałoby fałszywe impulsy i zagłuszyło słabe błyski."
+  ],
+  "wynik": "Żeby do fotopowielacza trafiały tylko błyski ze scyntylatora.",
+  "blad": "Osłona jest przeciw światłu, a promieniowanie jonizujące musi wejść."
+ },
+ "FJ05:zb:180.2": {
+  "wiemy": [
+   "Szukamy błędnego zdania o dobrym scyntylatorze."
+  ],
+  "kroki": [
+   "Więcej straconej energii to więcej światła, więc „jak najmniej” jest źle.",
+   "Przezroczystość, dużo światła i szybkie wygasanie to zalety."
+  ],
+  "wynik": "Błędne jest A.",
+  "blad": "Pytanie o zdanie błędne, nie poprawne."
+ },
+ "FJ05:zb:182.1": {
+  "wiemy": [
+   "Artykuł o małych dawkach."
+  ],
+  "kroki": [
+   "Hormeza: mała dawka pomaga. Przykład: u napromienionych robotników śmiertelność ok. 24% mniejsza.",
+   "Przeciw liniowej: przy 350 mSv przewidywano 1,75% więcej zgonów nowotworowych, a nie zaobserwowano wzrostu."
+  ],
+  "wynik": "Niższa śmiertelność robotników; brak wzrostu zgonów przy 350 mSv.",
+  "blad": "Podaj oba przykłady osobno."
+ },
+ "FJ05:zb:182.2": {
+  "wiemy": [
+   "Zgony przy kolejnych dawkach."
+  ],
+  "kroki": [
+   "Szukasz miejsca, gdzie dawka rośnie, a zgonów ubywa.",
+   "Wiersz 2: 421,8 wobec 578,6 w wierszu 1.",
+   "Klucz wymienia też wiersz 5: 610,0 wobec 650,7 w wierszu 4."
+  ],
+  "wynik": "Wiersz 2 (klucz: 2 i 5): większa dawka, mniej zgonów.",
+  "blad": "Najmocniejszy przykład to wiersz 2, bo jest niższy także od grupy z najmniejszą dawką."
+ },
+ "FJ05:zb:182.3": {
+  "wiemy": [
+   "Trzy linie: X, Y, Z."
+  ],
+  "kroki": [
+   "Hormeza to pozytywny skutek małych dawek.",
+   "Tylko linia Z schodzi przy małych dawkach poniżej zera, na stronę pozytywną."
+  ],
+  "wynik": "Poprawny wybór: 3 B.",
+  "blad": "Linia Y to próg: brak skutku, ale i brak korzyści."
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "FJ02:zb:64.3": {
+  "wiemy": [
+   "Elektrony w komorze Wilsona: z preparatu radowego albo z metalowej płytki."
+  ],
+  "kroki": [
+   "Elektrony z jądra wylatują w rozpadzie beta.",
+   "Światło wybija elektrony z metalu w efekcie fotoelektrycznym."
+  ],
+  "wynik": "beta; fotoelektrycznemu.",
+  "blad": "Alfa to jądra helu, gamma to fotony."
+ },
+ "FJ02:zb:176.1": {
+  "wiemy": [
+   "Tryt ^{3}_{1}T rozpada się β^-."
+  ],
+  "kroki": [
+   "W rozpadzie β^- neutron zamienia się w proton.",
+   "Liczba masowa zostaje 3, atomowa rośnie z 1 do 2: hel.",
+   "Wylatuje elektron i antyneutrino."
+  ],
+  "wynik": "^{3}_{1}T → ^{3}_{2}He + ^{0}_{-1}e + ν̄_e",
+  "blad": "Sumy górne i dolne po obu stronach muszą się zgadzać."
+ },
+ "FJ02:zb:176.4": {
+  "wiemy": [
+   "Lit ^{6}_{3}Li, neutron, powstaje tryt i coś jeszcze."
+  ],
+  "kroki": [
+   "Góra: 6 + 1 = 7, tryt zabiera 3, zostaje 4.",
+   "Dół: 3 + 0 = 3, tryt zabiera 1, zostaje 2.",
+   "Liczba masowa 4 i atomowa 2 to hel."
+  ],
+  "wynik": "^{6}_{3}Li + ^{1}_{0}n → ^{3}_{1}T + ^{4}_{2}He",
+  "blad": "Neutron ma liczbę atomową 0."
+ },
+ "FJ02:zb:183.3": {
+  "wiemy": [
+   "Deuter ^{2}_{1}H i tryt ^{3}_{1}H łączą się."
+  ],
+  "kroki": [
+   "Góra: 2 + 3 = 5; dół: 1 + 1 = 2.",
+   "Powstaje hel ^{4}_{2}He, zostaje 1 i 0: neutron."
+  ],
+  "wynik": "^{2}_{1}H + ^{3}_{1}H → ^{4}_{2}He + ^{1}_{0}n",
+  "blad": "Nie gub neutronu."
+ },
+ "FJ02:zb:184.3": {
+  "wiemy": [
+   "^{3}_{2}He i ^{2}_{1}H, dwa nowe trwałe produkty."
+  ],
+  "kroki": [
+   "Góra: 3 + 2 = 5; dół: 2 + 1 = 3.",
+   "Hel ^{4}_{2}He zabiera 4 i 2.",
+   "Zostaje 1 i 1: proton."
+  ],
+  "wynik": "^{3}_{2}He + ^{2}_{1}H → ^{4}_{2}He + ^{1}_{1}p",
+  "blad": "Liczbę protonów i neutronów sprawdź osobno."
+ },
+ "FJ02:zb:184.4": {
+  "wiemy": [
+   "Reakcja wyzwala dużo energii."
+  ],
+  "kroki": [
+   "Energia bierze się z ubytku masy: E = Δm·c^2.",
+   "Skoro energia wychodzi, masa przed reakcją była większa."
+  ],
+  "wynik": "Poprawny wybór: 3 C.",
+  "blad": "Liczba nukleonów jest ta sama, a masa jednak inna."
+ },
+ "FJ02:own:2.1": {
+  "wiemy": [
+   "A = 226, Z = 88; rozpad α, potem β^-."
+  ],
+  "kroki": [
+   "α zabiera 4 z A i 2 z Z: 222 i 86.",
+   "β^- zwiększa Z o 1: 87; A bez zmian.",
+   "Neutrony: A − Z = 222 − 87 = 135."
+  ],
+  "wynik": "A = 222, Z = 87, N = 135.",
+  "blad": "β^- zwiększa Z, a nie zmniejsza."
+ },
+ "FJ02:own:2.2": {
+  "wiemy": [
+   "m deuteru 2,01355 u, proton 1,00728 u, neutron 1,00866 u."
+  ],
+  "kroki": [
+   "Części osobno: 1,00728 + 1,00866 = 2,01594 u.",
+   "Deficyt: 2,01594 − 2,01355 = 0,00239 u.",
+   "E = 0,00239·931,5 ≈ 2,23 MeV."
+  ],
+  "wynik": "Δm = 0,00239 u, E_w ≈ 2,23 MeV.",
+  "blad": "Nie zaokrąglaj mas przed odejmowaniem."
+ },
+ "FJ02:own:2.3": {
+  "wiemy": [
+   "Masy: przed 10,020 u, po 10,025 u."
+  ],
+  "kroki": [
+   "Q = (m_przed − m_po)·c^2.",
+   "Q = (−0,005)·931,5 ≈ −4,66 MeV.",
+   "Q ujemne: produkty są cięższe, energię trzeba dostarczyć."
+  ],
+  "wynik": "Q ≈ −4,66 MeV; bez dostarczenia energii nie zajdzie.",
+  "blad": "Znak minus jest częścią odpowiedzi."
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "FJ01:zb:185.1": {
+  "wiemy": [
+   "Neutrina Bern i Ernie mają energię ponad 1 PeV."
+  ],
+  "kroki": [
+   "Autorzy mówią, że to cząstki z dalekiego kosmosu, raczej z okolic czarnych dziur, więc nie ze Słońca. Zdanie 1 fałszywe.",
+   "1 PeV = 10^{15} eV = 10^{15}·1,6·10^{-19} J = 1,6·10^{-4} J. Zdanie 2 prawdziwe.",
+   "Ogromna energia przy znikomej masie oznacza prędkość bliską c. Zdanie 3 prawdziwe."
+  ],
+  "wynik": "Odpowiedzi: F, P, P.",
+  "blad": "Peta to 10^{15}."
+ },
+ "FJ01:own:1.1": {
+  "wiemy": [
+   "v = 0,60c; czas na zegarze obiektu 8,0 μs; długość własna 10,0 m."
+  ],
+  "kroki": [
+   "γ = 1/√(1 − 0,36) = 1/0,8 = 1,25.",
+   "Czas w układzie toru się wydłuża: Δt = 1,25·8,0 = 10,0 μs.",
+   "Długość w układzie toru się skraca: L = 10,0/1,25 = 8,0 m."
+  ],
+  "wynik": "Δt = 10,0 μs, L = 8,0 m.",
+  "blad": "Czas mnożysz przez γ, długość dzielisz."
+ },
+ "FJ01:own:1.2": {
+  "wiemy": [
+   "Obiekt 0,60c, cząstka 0,50c względem obiektu, ten sam kierunek."
+  ],
+  "kroki": [
+   "Prędkości nie dodaje się zwyczajnie.",
+   "u = (u' + v)/(1 + u'v/c^2).",
+   "u = (0,50 + 0,60)/(1 + 0,30) c = 1,10/1,30 c ≈ 0,846c."
+  ],
+  "wynik": "u ≈ 0,846c.",
+  "blad": "Wynik nie może przekroczyć c."
+ },
+ "FJ01:own:1.3": {
+  "wiemy": [
+   "Elektron i pozyton spoczywają; energia spoczynkowa każdego 511 keV."
+  ],
+  "kroki": [
+   "Razem 1022 keV, i tyle unoszą dwa fotony.",
+   "Pęd na początku był zerowy, więc fotony lecą w przeciwne strony z równymi pędami.",
+   "Równe pędy to równe energie: po 511 keV."
+  ],
+  "wynik": "511 keV, kąt 180°.",
+  "blad": "Są dwa fotony, więc 1022 keV dzielisz na pół."
+ }
+}

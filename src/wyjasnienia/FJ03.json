@@ -1,0 +1,96 @@
+{
+ "FJ03:informator-25:25.1": {
+  "wiemy": [
+   "Tc i Mo: Z = 43 i 42."
+  ],
+  "kroki": [
+   "Przejście do stanu podstawowego: wylatuje tylko foton, A i Z bez zmian: ^{99m}Tc → ^{99}Tc + γ.",
+   "β^-: ^{99}Mo → ^{99m}Tc + e^- + antyneutrino.",
+   "Proton w molibden-100: 100 + 1 = 101, a technet ma 99, więc wylatują 2 cząstki o A = 1 i Z = 0: neutrony.",
+   "p + ^{100}Mo → ^{99m}Tc + 2n."
+  ],
+  "wynik": "^{99m}Tc → ^{99}Tc + γ; ^{99}Mo → ^{99m}Tc + e^- + antyneutrino; p + ^{100}Mo → ^{99m}Tc + 2n.",
+  "blad": "Litera m znaczy stan wzbudzony, nie inny pierwiastek."
+ },
+ "FJ03:informator-25:25.2": {
+  "wiemy": [
+   "T = 6 h, t = 2 h."
+  ],
+  "kroki": [
+   "Zostaje 2^{-t/T} = 2^{-1/3} ≈ 0,794.",
+   "Przeszło: 1 − 0,794 ≈ 0,21."
+  ],
+  "wynik": "ok. 0,21.",
+  "blad": "Pytanie o te, które opuściły stan, a nie o te, które zostały."
+ },
+ "FJ03:informator-25:25.3": {
+  "wiemy": [
+   "λ = 8,69 pm; masa w stanie podstawowym 164,23768·10^{-27} kg."
+  ],
+  "kroki": [
+   "Jądro wzbudzone jest cięższe o E_f/c^2.",
+   "E_f = hc/λ, więc dodatkowa masa to h/(λc).",
+   "h/(λc) = 6,63·10^{-34}/(8,69·10^{-12}·3·10^8) ≈ 2,54·10^{-31} kg = 0,000254·10^{-27} kg.",
+   "Dodaj: 164,23768 + 0,00025 = 164,23793."
+  ],
+  "wynik": "164,23793·10^{-27} kg.",
+  "blad": "Masę dodajesz, nie odejmujesz."
+ },
+ "FJ03:zb:139.1": {
+  "wiemy": [
+   "Natężenie światła maleje z grubością mleka, mniej więcej o połowę na każdy centymetr."
+  ],
+  "kroki": [
+   "Stały czynnik na równe odcinki to zależność wykładnicza.",
+   "Tak samo maleje liczba jąder w czasie."
+  ],
+  "wynik": "Prawo rozpadu promieniotwórczego.",
+  "blad": "Podaj nazwę prawa, nie sam wzór."
+ },
+ "FJ03:zb:176.3": {
+  "wiemy": [
+   "A_0 = 10^9 Bq = 1000 MBq, T = 12,33 lat."
+  ],
+  "kroki": [
+   "Co jeden okres aktywność spada o połowę.",
+   "Punkty (lata; MBq): (0; 1000), (12,3; 500), (24,7; 250), (37,0; 125), (49,3; 62,5), (61,7; 31,25).",
+   "Opisz osie t [lata] i A [MBq] i poprowadź gładką krzywą."
+  ],
+  "wynik": "Krzywa malejąca przez te sześć punktów.",
+  "blad": "Krzywa nie dochodzi do zera i nie jest prostą."
+ },
+ "FJ03:own:3.1": {
+  "wiemy": [
+   "260 i po 18 h 50 zliczeń/min, tło 20."
+  ],
+  "kroki": [
+   "Odejmij tło: 240 i 30.",
+   "30/240 = 1/8 = (1/2)^3, czyli trzy okresy.",
+   "T = 18/3 = 6 h."
+  ],
+  "wynik": "T = 6 h.",
+  "blad": "Najpierw tło, potem dzielenie."
+ },
+ "FJ03:own:3.2": {
+  "wiemy": [
+   "Start 240 bez tła, T = 6 h."
+  ],
+  "kroki": [
+   "24 h to 4 okresy: 240/16 = 15.",
+   "Licznik widzi też tło: 15 + 20 = 35."
+  ],
+  "wynik": "35 zliczeń/min.",
+  "blad": "Tło trzeba z powrotem dodać."
+ },
+ "FJ03:own:3.3": {
+  "wiemy": [
+   "Aktywność 12,5% wzorca, T = 5730 lat."
+  ],
+  "kroki": [
+   "12,5% = 1/8 = (1/2)^3.",
+   "Minęły 3 okresy: 3·5730 = 17 190 lat."
+  ],
+  "wynik": "17 190 lat.",
+  "blad": "12,5% to trzy połówki, nie osiem."
+ }
+}

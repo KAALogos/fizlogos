@@ -1,0 +1,120 @@
+{
+ "FJ04:zb:172.1": {
+  "wiemy": [
+   "Reaktor z prętami paliwowymi."
+  ],
+  "kroki": [
+   "Rozszczepienie wywołuje cząstka, która łatwo wchodzi do jądra.",
+   "Neutron nie ma ładunku, więc jądro go nie odpycha."
+  ],
+  "wynik": "Poprawna odpowiedź: C.",
+  "blad": "Proton jest odpychany przez jądro."
+ },
+ "FJ04:zb:172.2": {
+  "wiemy": [
+   "Pręty regulacyjne wsuwane i wysuwane."
+  ],
+  "kroki": [
+   "Liczbę rozszczepień wyznacza liczba neutronów.",
+   "Pręty pochłaniają nadmiar neutronów."
+  ],
+  "wynik": "Poprawna odpowiedź: B.",
+  "blad": "Spowalnia moderator (woda), nie pręty."
+ },
+ "FJ04:zb:173.1": {
+  "wiemy": [
+   "Uran: 200 MeV na jądro (A = 235). Hel: 27 MeV na jądro (A = 4)."
+  ],
+  "kroki": [
+   "Porównaj energię na jeden nukleon (czyli na tę samą masę).",
+   "Uran: 200/235 ≈ 0,85 MeV.",
+   "Synteza: 27/4 ≈ 6,8 MeV.",
+   "6,8/0,85 ≈ 8 razy więcej."
+  ],
+  "wynik": "Synteza, około 8 razy.",
+  "blad": "Nie porównuj energii na jedno jądro."
+ },
+ "FJ04:zb:175.1": {
+  "wiemy": [
+   "Reaktor i bomba."
+  ],
+  "kroki": [
+   "W reaktorze też jest reakcja łańcuchowa, tylko kontrolowana. Zdanie 1 fałszywe.",
+   "Moderator spowalnia neutrony. Zdanie 2 prawdziwe.",
+   "Masa krytyczna zależy od materiału. Zdanie 3 fałszywe.",
+   "Kształt decyduje, ile neutronów ucieka. Zdanie 4 prawdziwe (tak przyjmuje klucz)."
+  ],
+  "wynik": "Odpowiedzi: F, P, F, P.",
+  "blad": "Kula traci najmniej neutronów."
+ },
+ "FJ04:zb:183.2": {
+  "wiemy": [
+   "Tekst o fuzji."
+  ],
+  "kroki": [
+   "Wybierz dwie różne zalety, np.: paliwa jest dużo.",
+   "Powstaje mało odpadów promieniotwórczych; nie ma groźby wybuchu; bardzo duża energia z małej masy."
+  ],
+  "wynik": "Np. dostępne paliwo i bezpieczeństwo.",
+  "blad": "Dwa argumenty muszą być naprawdę różne."
+ },
+ "FJ04:zb:183.4": {
+  "wiemy": [
+   "Reaktor fuzyjny z plazmą."
+  ],
+  "kroki": [
+   "Plazma to naładowane cząstki; trzyma je pole magnetyczne. Zdanie 1 prawdziwe.",
+   "Jądra się odpychają, więc muszą być bardzo szybkie: wysoka temperatura. Zdanie 2 prawdziwe.",
+   "Żadna elektrownia nie zamienia całej energii na prąd. Zdanie 3 fałszywe."
+  ],
+  "wynik": "Odpowiedzi: P, P, F.",
+  "blad": "Sprawność nigdy nie wynosi 100%."
+ },
+ "FJ04:zb:183.5": {
+  "wiemy": [
+   "Fuzja jąder cięższych niż izotopy wodoru."
+  ],
+  "kroki": [
+   "Cięższe jądra mają więcej protonów.",
+   "Większy ładunek to silniejsze odpychanie.",
+   "Potrzeba większych prędkości, czyli wyższej temperatury."
+  ],
+  "wynik": "Poprawny wybór: 1 B.",
+  "blad": "Powodem jest ładunek, nie sama masa."
+ },
+ "FJ04:own:4.1": {
+  "wiemy": [
+   "200 MeV na rozszczepienie, moc cieplna 640 MW."
+  ],
+  "kroki": [
+   "200 MeV = 200·10^6·1,6·10^{-19} = 3,2·10^{-11} J.",
+   "Liczba na sekundę: 640·10^6/3,2·10^{-11} = 2,0·10^{19}."
+  ],
+  "wynik": "2,0·10^{19} s^{-1}.",
+  "blad": "Używaj mocy cieplnej, nie elektrycznej."
+ },
+ "FJ04:own:4.2": {
+  "wiemy": [
+   "Sprawność 35%, moc cieplna 640 MW, 5 h."
+  ],
+  "kroki": [
+   "P_el = 0,35·640 = 224 MW.",
+   "E = P·t = 224·5 = 1120 MWh."
+  ],
+  "wynik": "224 MW; 1120 MWh.",
+  "blad": "MWh to nie MW na godzinę."
+ },
+ "FJ04:own:4.3": {
+  "wiemy": [
+   "Rozszczepienie ciężkich i synteza lekkich jąder."
+  ],
+  "kroki": [
+   "Najmocniej związane są jądra średnie (okolice żelaza).",
+   "Obie drogi prowadzą w ich stronę: energia wiązania na nukleon rośnie.",
+   "Produkty mają mniejszą masę, więc Q > 0.",
+   "W Słońcu wodór łączy się w hel (cykl protonowy)."
+  ],
+  "wynik": "Bo rośnie energia wiązania na nukleon; Słońce: synteza wodoru w hel.",
+  "blad": "W Słońcu nie zachodzi rozszczepienie uranu."
+ }
+}
