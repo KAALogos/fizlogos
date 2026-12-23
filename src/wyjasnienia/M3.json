@@ -1,0 +1,315 @@
+{
+ "M3:grudzien-2024:1.1": {
+  "wiemy": [
+   "Platforma obraca się coraz szybciej wokół środka S. Punkt P leży na jej brzegu, a promień platformy wynosi R = 4 m.",
+   "Wektor prędkości v w punkcie P jest skierowany po stycznej, ukośnie w dół i w prawo.",
+   "Masz narysować składowe przyspieszenia: styczną a_s i dośrodkową a_r, a potem ich sumę a. Długości składowych mogą być umowne."
+  ],
+  "kroki": [
+   "Przyspieszenie styczne opisuje zmianę wartości prędkości. Ponieważ punkt przyspiesza, narysuj od P wektor a_s w tę samą stronę co v: ukośnie w dół i w prawo.",
+   "Przyspieszenie dośrodkowe opisuje zmianę kierunku prędkości. Narysuj od P wektor a_r wzdłuż promienia, w stronę S: ukośnie w dół i w lewo.",
+   "Obie składowe są prostopadłe. Przez koniec każdej z nich poprowadź prostą równoległą do drugiej składowej, aby otrzymać prostokąt.",
+   "Suma dwóch wektorów jest przekątną tego prostokąta. Narysuj ją od P do przeciwległego wierzchołka i podpisz a."
+  ],
+  "wynik": "Wektor a_s jest zgodny z v, wektor a_r jest skierowany do S, a ich suma a leży między nimi.",
+  "blad": "Skierowanie a_r na zewnątrz jest błędem, ponieważ przyspieszenie dośrodkowe zawsze wskazuje środek okręgu."
+ },
+ "M3:grudzien-2024:1.2": {
+  "wiemy": [
+   "Sztywna platforma o promieniu R = 4 m zaczyna obrót ze spoczynku i przez pierwsze 8 s obraca się ze stałym przyspieszeniem kątowym.",
+   "W tym czasie wykonuje jeden pełny obrót, czyli zakreśla kąt 2π rad.",
+   "Masz ocenić trzy stwierdzenia dotyczące chwili t = 5 s."
+  ],
+  "kroki": [
+   "Cała sztywna platforma obraca się o ten sam kąt w tym samym czasie. Dlatego punkty różne od S mają takie samo przyspieszenie kątowe: pierwsze stwierdzenie jest prawdziwe.",
+   "Przy starcie ze spoczynku kąt obrotu wynosi φ = εt^2/2. Po podstawieniu 2π rad = ε · (8 s)^2/2 otrzymujesz ε = π/16 rad/s^2.",
+   "Po 5 s prędkość kątowa wynosi ω = εt = (π/16 rad/s^2) · 5 s = 5π/16 rad/s.",
+   "Prędkość liniowa punktu w odległości r od osi ma wartość v = ωr. Przy tym samym ω rośnie ona wraz z r, więc największa jest na brzegu: drugie stwierdzenie jest prawdziwe.",
+   "Przyspieszenie dośrodkowe ma wartość a_r = ω^2r. W środku, gdzie r = 0 m, jest równe zero, a na brzegu jest większe od zera: trzecie stwierdzenie jest fałszywe."
+  ],
+  "wynik": "Kolejne odpowiedzi to P, P, F: jednakowy obrót platformy nie oznacza jednakowych prędkości i przyspieszeń liniowych.",
+  "blad": "Przyjęcie, że wszystkie punkty mają tę samą prędkość liniową, pomija zależność v = ωr."
+ },
+ "M3:grudzien-2024:1.3": {
+  "wiemy": [
+   "Platforma startuje ze spoczynku. Przez pierwsze 8 s obraca się ze stałym przyspieszeniem kątowym i wykonuje jeden obrót, czyli 2π rad.",
+   "Po 8 s obraca się jednostajnie z uzyskaną wtedy prędkością kątową.",
+   "Masz obliczyć liczbę obrotów od chwili startu do chwili t = 60 s."
+  ],
+  "kroki": [
+   "Podczas rozpędzania od spoczynku kąt obrotu wynosi φ = εt^2/2. Zatem 2π rad = ε · (8 s)^2/2.",
+   "Pomnóż obie strony równania przez 2 i podziel przez 64 s^2. Otrzymasz ε = π/16 rad/s^2.",
+   "Prędkość kątowa po 8 s wynosi ω = εt = (π/16 rad/s^2) · 8 s = π/2 rad/s.",
+   "W ruchu jednostajnym czas jednego obrotu to T = 2π rad/ω. Stąd T = 2π rad/(π/2 rad/s) = 4 s.",
+   "Po rozpędzaniu pozostaje 60 s − 8 s = 52 s. W tym czasie platforma wykonuje 52 s/4 s = 13 obrotów.",
+   "Dodaj jeden obrót z pierwszych 8 s: 1 + 13 = 14 obrotów."
+  ],
+  "wynik": "Platforma wykona 14 obrotów: jeden podczas rozpędzania i 13 podczas ruchu jednostajnego.",
+  "blad": "Wynik 13 pomija obrót wykonany w pierwszych 8 s."
+ },
+ "M3:maj-2026:2.1": {
+  "wiemy": [
+   "Ciało B porusza się po okręgu o środku S, a długość nici l jest promieniem tego okręgu.",
+   "Na siatce zaznaczono dwa położenia ciała i wektory prędkości v_1 oraz v_2. Początek v_2 leży 6 kratek w lewo i 18 kratek w dół od początku v_1.",
+   "Środek S leży w punkcie kratowym. Masz go wyznaczyć i podać l w jednostkach długości boku kratki."
+  ],
+  "kroki": [
+   "Prędkość w ruchu po okręgu jest styczna do toru. Promień poprowadzony do danego punktu jest więc prostopadły do wektora prędkości.",
+   "Przez początek v_1 poprowadź prostą prostopadłą do v_1. Ponieważ v_1 jest poziomy, ta prosta jest pionowa.",
+   "Przez początek v_2 poprowadź prostą prostopadłą do v_2. Punkt przecięcia obu prostych oznacz S.",
+   "Z siatki odczytaj, że S leży 10 kratek w dół od początku v_1. Jest to długość promienia l.",
+   "Dla sprawdzenia zauważ, że od początku v_2 do S jest 6 kratek w prawo i 8 kratek w górę. Z twierdzenia Pitagorasa odległość wynosi √(6^2 + 8^2) = 10 kratek."
+  ],
+  "wynik": "Środek S leży 10 kratek poniżej początku v_1, a długość nici wynosi l = 10 kratek.",
+  "blad": "Prowadzenie promienia równolegle do wektora prędkości jest błędem: promień i styczna są prostopadłe."
+ },
+ "M3:maj-2026:2.2": {
+  "wiemy": [
+   "Ciało porusza się po pionowym okręgu na nici i przechodzi przez najniższy punkt z niezerową prędkością.",
+   "Działają na nie siła grawitacji F_g oraz siła napięcia nici F_n.",
+   "Masz wybrać rysunek przedstawiający kierunki, zwroty i wartości tych sił."
+  ],
+  "kroki": [
+   "W najniższym punkcie środek okręgu S znajduje się nad ciałem. Nić ciągnie ciało ku S, więc F_n jest skierowana pionowo w górę.",
+   "Siła grawitacji jest skierowana pionowo w dół, więc ma zwrot przeciwny do F_n.",
+   "Ciało zakrzywia tor w stronę środka. Wypadkowa siła musi być skierowana w górę i mieć wartość mv^2/l.",
+   "Zapisz równanie sił w kierunku środka: F_n − F_g = mv^2/l. Ponieważ v > 0, prawa strona jest dodatnia, więc F_n > F_g.",
+   "Rysunek B pokazuje oba właściwe zwroty i większą wartość F_n.",
+   "Na rysunku A ciężar jest większy od napięcia, więc wypadkowa byłaby skierowana w dół.",
+   "Na rysunku C napięcie jest skierowane w dół, chociaż nić ciągnie ciało ku górze.",
+   "Na rysunku D siły mają równe wartości i przeciwnie zwroty, więc ich wypadkowa byłaby zerowa."
+  ],
+  "wynik": "Poprawna jest odpowiedź B: napięcie działa w górę i jest większe od ciężaru.",
+  "blad": "Traktowanie siły dośrodkowej jako trzeciej, dodatkowej siły jest błędem: tutaj jest ona wypadkową napięcia nici i ciężaru."
+ },
+ "M3:maj-2026:2.3": {
+  "wiemy": [
+   "Ciało o masie m porusza się po pionowym okręgu na nici o długości l. Pomijamy opory, a nić pozostaje napięta.",
+   "Stosunek największej szybkości do najmniejszej wynosi v_max/v_min = √3.",
+   "Masz obliczyć F_{n max}/F_{n min}."
+  ],
+  "kroki": [
+   "Energia mechaniczna jest zachowana. Największą szybkość ciało ma na dole, a najmniejszą na górze, gdzie jest o 2l wyżej.",
+   "Przyjmij zerową energię potencjalną na dole. Wtedy mv_max^2/2 = mv_min^2/2 + mg · 2l.",
+   "Pomnóż równanie przez 2/m. Otrzymasz v_max^2 = v_min^2 + 4gl.",
+   "Podnieś dany stosunek szybkości do kwadratu: v_max^2/v_min^2 = 3, czyli v_max^2 = 3v_min^2.",
+   "Podstaw tę zależność do równania energii: 3v_min^2 = v_min^2 + 4gl. Po odjęciu v_min^2 dostajesz 2v_min^2 = 4gl, a więc v_min^2 = 2gl.",
+   "Na górze obie siły są skierowane do środka. Dlatego F_{n min} + mg = mv_min^2/l = m · 2gl/l = 2mg.",
+   "Odejmij mg od obu stron: F_{n min} = mg.",
+   "Na dole do środka działa napięcie, a ciężar ma przeciwny zwrot. Ponieważ v_max^2 = 3 · 2gl = 6gl, otrzymujesz F_{n max} − mg = m · 6gl/l = 6mg.",
+   "Dodaj mg do obu stron: F_{n max} = 7mg. Zatem F_{n max}/F_{n min} = 7mg/mg = 7."
+  ],
+  "wynik": "Iloraz napięć wynosi 7, czyli na dole nić jest napięta siedem razy silniej niż na górze.",
+  "blad": "Odpowiedź 3 wynika z porównania samych kwadratów szybkości; napięcie nie jest jedyną siłą działającą na ciało."
+ },
+ "M3:czerwiec-2026:2.1": {
+  "wiemy": [
+   "Kulka ma masę m i jest podnoszona pionowo w górę z przyspieszeniem a.",
+   "Dopuszczalne napięcie linki wynosi F_{n max} = 2mg, a g = 9,8 m/s^2.",
+   "Masz wybrać największe przyspieszenie, przy którym linka jeszcze się nie zerwie."
+  ],
+  "kroki": [
+   "Na kulkę działa napięcie linki w górę i ciężar mg w dół. Wypadkowa siła w górę wynosi F_n − mg.",
+   "Z II zasady dynamiki F_n − mg = ma.",
+   "Przy największym dopuszczalnym przyspieszeniu podstaw F_n = 2mg: 2mg − mg = ma_max.",
+   "Uprość lewą stronę i podziel przez m: a_max = g = 9,8 m/s^2.",
+   "Odpowiedź B jest poprawna. W A przyspieszenie 0,5g jest dopuszczalne, lecz nie jest największe.",
+   "W C przyspieszenie 2g wymagałoby napięcia 3mg, a w D przyspieszenie 3g wymagałoby napięcia 4mg. Obie wartości przekraczają 2mg."
+  ],
+  "wynik": "Poprawna odpowiedź to B: a_max = g = 9,8 m/s^2.",
+  "blad": "Podzielenie samego napięcia 2mg przez masę pomija ciężar, który działa w dół."
+ },
+ "M3:czerwiec-2026:2.2": {
+  "wiemy": [
+   "Kulka o masie m porusza się jednostajnie po poziomym okręgu na lince o długości l.",
+   "Linka tworzy z pionem kąt θ, a jej dopuszczalne napięcie wynosi F_{n max} = 2mg.",
+   "Masz wyznaczyć największą częstotliwość f_max za pomocą g i l."
+  ],
+  "kroki": [
+   "Promień poziomego okręgu jest poziomą składową długości linki, więc r = l sin θ.",
+   "Kulka nie przyspiesza pionowo. Pionowa składowa napięcia równoważy ciężar: F_n cos θ = mg.",
+   "Pozioma składowa napięcia zapewnia przyspieszenie dośrodkowe. Dlatego F_n sin θ = mω^2r.",
+   "Podstaw r = l sin θ: F_n sin θ = mω^2l sin θ.",
+   "Dla ruchu po okręgu o niezerowym promieniu sin θ > 0. Podziel obie strony przez sin θ, otrzymując F_n = mω^2l.",
+   "Największa częstotliwość odpowiada największemu dopuszczalnemu napięciu. Podstaw 2mg = mω_max^2l.",
+   "Podziel przez ml: ω_max^2 = 2g/l. Po spierwiastkowaniu ω_max = √(2g/l).",
+   "Ponieważ ω = 2πf, podziel prędkość kątową przez 2π: f_max = √(2g/l)/(2π).",
+   "Sprawdź pion: przy F_n = 2mg równanie 2mg cos θ = mg daje cos θ = 1/2. Taki kąt istnieje, więc ruch jest możliwy."
+  ],
+  "wynik": "Największa częstotliwość wynosi f_max = √(2g/l)/(2π); ma ona jednostkę Hz.",
+  "blad": "Przyjęcie r = l jest błędem: promień poziomego okręgu to tylko pozioma składowa długości linki, czyli l sin θ."
+ },
+ "M3:zb:171.1": {
+  "wiemy": [
+   "Promień pierwszej orbity w modelu Bohra wynosi R = 5,3 · 10^{-11} m.",
+   "Przyjmij ładunek elementarny e = 1,60 · 10^{-19} C, masę elektronu m = 9,11 · 10^{-31} kg i stałą Coulomba k = 8,99 · 10^9 N · m^2/C^2.",
+   "Masz obliczyć częstotliwość f obiegu elektronu po pierwszej orbicie."
+  ],
+  "kroki": [
+   "Przyciąganie elektrostatyczne elektronu i protonu zapewnia siłę dośrodkową. Zapisz więc ke^2/R^2 = mv^2/R.",
+   "Pomnóż obie strony przez R/m. Otrzymasz v^2 = ke^2/(mR).",
+   "W jednym obiegu elektron pokonuje obwód 2πR. Jeśli wykonuje f obiegów na sekundę, jego szybkość wynosi v = 2πRf.",
+   "Podstaw v do równania na v^2: 4π^2R^2f^2 = ke^2/(mR).",
+   "Podziel przez 4π^2R^2: f^2 = ke^2/(4π^2mR^3).",
+   "Wyciągnij pierwiastek: f = √(ke^2/(4π^2mR^3)).",
+   "Po podstawieniu wartości otrzymujesz f = √[(8,99 · 10^9 N · m^2/C^2)(1,60 · 10^{-19} C)^2/(4π^2 · 9,11 · 10^{-31} kg · (5,3 · 10^{-11} m)^3)] ≈ 6,6 · 10^{15} s^{-1}."
+  ],
+  "wynik": "Częstotliwość wynosi około 6,6 · 10^{15} Hz, czyli w modelu elektron wykonuje około 6,6 biliarda obiegów na sekundę.",
+  "blad": "Podstawienie promienia R zamiast obwodu 2πR do wzoru na drogę jednego obiegu prowadzi do błędnej częstotliwości."
+ },
+ "M3:zb:187.2": {
+  "wiemy": [
+   "Mars obraca się wokół własnej osi w czasie około 24 h 37 min.",
+   "Obserwator na Marsie widzi wschód Fobosa na zachodzie i jego zachód na wschodzie. Od wschodu do zachodu upływają około 4 h.",
+   "Masz wybrać kierunek obiegu Fobosa oraz uzasadnienie."
+  ],
+  "kroki": [
+   "Mars obraca się z zachodu na wschód. Dlatego zwykłe ciała niebieskie, które go nie wyprzedzają, wschodzą dla obserwatora na wschodzie i zachodzą na zachodzie.",
+   "Fobos przesuwa się pozornie w przeciwną stronę: od zachodu ku wschodowi. Oznacza to, że jego ruch orbitalny ku wschodowi wyprzedza obrót Marsa.",
+   "Fobos krąży więc zgodnie z kierunkiem obrotu Marsa, co odpowiada stwierdzeniu 1. Stwierdzenie 2 o kierunku przeciwnym jest błędne.",
+   "Uzasadnienie A podaje obserwowany ruch od zachodu ku wschodowi, więc jest właściwe.",
+   "Czas około 4 h podany w B nie rozstrzyga samodzielnie o kierunku ruchu: nie podaje, po której stronie następują wschód i zachód.",
+   "C opisuje wschód na wschodzie i zachód na zachodzie, czyli ruch przeciwny do podanej obserwacji."
+  ],
+  "wynik": "Wybierz 1 i A: Fobos krąży zgodnie z obrotem Marsa, a na jego niebie przesuwa się od zachodu ku wschodowi.",
+  "blad": "Uznanie zachodniego wschodu za dowód ruchu przeciwnego do obrotu Marsa pomija to, że Fobos wyprzedza obracającą się powierzchnię."
+ },
+ "M3:zb:188.1": {
+  "wiemy": [
+   "Aparat był nieruchomy, a jego obiektyw skierowano w okolice Gwiazdy Polarnej.",
+   "Na rysunku ślady gwiazd mają kształt łuków o długości około jednej czwartej pełnego okręgu.",
+   "Masz wyjaśnić kształt śladów i oszacować czas otwarcia migawki."
+  ],
+  "kroki": [
+   "Ziemia obraca się wokół własnej osi, a aparat obraca się razem z nią. Dlatego gwiazdy pozornie przesuwają się po niebie.",
+   "Oś obrotu Ziemi wskazuje okolice Gwiazdy Polarnej. Pozorne tory gwiazd w tej okolicy tworzą okręgi wokół punktu bliskiego tej gwieździe.",
+   "Podczas otwarcia migawki światło dociera do różnych miejsc kliszy. Każda przesuwająca się pozornie gwiazda pozostawia więc łuk.",
+   "Pełny pozorny obrót gwiazd trwa w przybliżeniu 24 h. Na rysunku widzisz około 1/4 pełnego okręgu.",
+   "Oblicz 1/4 · 24 h = 6 h."
+  ],
+  "wynik": "Ślady są łukami wskutek obrotu Ziemi, a migawka była otwarta około 6 h.",
+  "blad": "Przypisanie dobowych łuków obiegowi Ziemi wokół Słońca pomija główną przyczynę tego szybkiego pozornego ruchu: obrót Ziemi wokół osi."
+ },
+ "M3:zb:1.1": {
+  "wiemy": [
+   "Lokomotywa rusza ze spoczynku z punktu 1 i jedzie po łuku z przyspieszeniem stycznym a_s = 1 m/s^2.",
+   "Łuk od punktu 1 do punktu 3 ma długość 3,14 m. Punkt 2 leży na początku tego łuku, mniej więcej w 1/6 jego długości.",
+   "Masz wskazać położenie lokomotywy po czasie t = 1 s."
+  ],
+  "kroki": [
+   "Przy stałym przyspieszeniu stycznym i starcie ze spoczynku droga wzdłuż toru wynosi s = a_st^2/2.",
+   "Podstaw wartości: s = (1 m/s^2) · (1 s)^2/2 = 0,5 m.",
+   "Porównaj tę drogę z całym łukiem: 0,5 m/3,14 m ≈ 0,16, czyli około 1/6 łuku.",
+   "Na rysunku w takim miejscu znajduje się punkt 2. Odpowiada mu odpowiedź B.",
+   "Punkt 1 z odpowiedzi A jest miejscem startu, więc lokomotywa już go minęła.",
+   "Punkt 3 z odpowiedzi C leży na końcu łuku, po przebyciu 3,14 m, a punkt 4 z odpowiedzi D leży jeszcze dalej."
+  ],
+  "wynik": "Wybierz B: po 1 s lokomotywa znajduje się w przybliżeniu w punkcie 2.",
+  "blad": "Obliczenie drogi jako a_st^2 = 1 m pomija czynnik 1/2 wynikający ze wzrostu szybkości od zera."
+ },
+ "M3:zb:1.2": {
+  "wiemy": [
+   "Łuk toru między punktami 1 i 3 ma promień 1 m i długość 3,14 m. Punkt 4 leży na prostym odcinku toru.",
+   "Lokomotywa rusza ze spoczynku z przyspieszeniem stycznym 1 m/s^2.",
+   "W drugim stwierdzeniu rozpatrujesz osobno przejazd łuku ze stałą szybkością 2 m/s."
+  ],
+  "kroki": [
+   "W punkcie 4 tor jest prosty, więc kierunek prędkości się tam nie zmienia. Przyspieszenie związane z zakrzywieniem toru wynosi 0 m/s^2: pierwsze stwierdzenie jest fałszywe.",
+   "Przy stałej szybkości czas przejazdu wynosi t = s/v. Dla łuku podstaw t = 3,14 m/(2 m/s) = 1,57 s.",
+   "Otrzymany czas zgadza się z drugim stwierdzeniem, więc jest ono prawdziwe.",
+   "Podczas przyspieszania po łuku szybkość v rośnie. Ponieważ a_r = v^2/r, przy stałym promieniu r = 1 m rośnie też przyspieszenie dośrodkowe.",
+   "Składowa styczna i dośrodkowa są prostopadłe. Wartość całkowitego przyspieszenia to a = √(a_s^2 + a_r^2), więc ona również rośnie.",
+   "Przy stałej masie lokomotywy wartość wypadkowej siły F = ma rośnie wraz z przyspieszeniem. Trzecie stwierdzenie jest fałszywe."
+  ],
+  "wynik": "Kolejne odpowiedzi to F, P, F; czas jednostajnego przejazdu łuku wynosi 1,57 s.",
+  "blad": "Uznanie 1 m/s^2 za przyspieszenie dośrodkowe myli je z podanym przyspieszeniem stycznym."
+ },
+ "M3:zb:31.1": {
+  "wiemy": [
+   "W sprzęgle odśrodkowym walec od silnika obraca dwa ciężarki przytrzymywane sprężynami. Gdy obroty są duże, ciężarki dociskają się do bębna połączonego z kołem, a tarcie obraca bęben.",
+   "Masz ocenić trzy zdania: o polu powierzchni styku, o masie ciężarków i o gwałtownym zahamowaniu."
+  ],
+  "kroki": [
+   "Zdanie 1. Siłę tarcia opisuje wzór T = μ · N: zależy od współczynnika tarcia μ i od siły nacisku N.",
+   "We wzorze nie ma pola powierzchni styku, więc większa powierzchnia nie zwiększa znacząco tarcia. Zdanie 1 jest fałszywe.",
+   "Zdanie 2. Żeby ciężarek krążył po okręgu, potrzebna jest siła do środka o wartości m · v^2/r. Sprężyna może jej dostarczyć tylko do pewnej granicy.",
+   "Gdy potrzebna siła jest większa niż siła sprężyny, ciężarek odsuwa się od osi i dotyka bębna.",
+   "Większa masa m oznacza, że tę samą wartość m · v^2/r osiągasz przy mniejszej prędkości. Ciężarki dotkną bębna wcześniej, więc zdanie 2 jest prawdziwe.",
+   "Zdanie 3. Silnik i bęben nie są połączone na sztywno: łączy je tylko tarcie ciężarków.",
+   "Po zatrzymaniu koła bęben staje, ale walec może nadal się obracać, a ciężarki ślizgają się po bębnie. Silnik nie musi się zatrzymać, więc zdanie 3 jest fałszywe."
+  ],
+  "wynik": "Odpowiedzi: F, P, F.",
+  "blad": "Nie zakładaj, że większa powierzchnia styku zawsze daje większe tarcie: o tarciu decydują μ i nacisk."
+ },
+ "M3:zb:31.2": {
+  "wiemy": [
+   "Środek masy ciężarka o masie m krąży po okręgu o promieniu r z częstotliwością f.",
+   "Współczynnik tarcia ciężarka o bęben to μ. Siły sprężyn pomijasz.",
+   "Masz wykazać, że F_T = 4π^2 · f^2 · r · m · μ."
+  ],
+  "kroki": [
+   "Tarcie zależy od nacisku ciężarka na bęben: F_T = μ · N.",
+   "Skoro pomijasz sprężyny, jedyną siłą skierowaną do środka okręgu jest nacisk bębna na ciężarek. To on zakrzywia tor.",
+   "Siła dośrodkowa ma wartość m · v^2/r, więc N = m · v^2/r.",
+   "W czasie jednego obrotu ciężarek przebywa obwód okręgu 2πr. W ciągu sekundy robi f obrotów, więc v = 2π · r · f.",
+   "Podnieś prędkość do kwadratu: v^2 = 4π^2 · r^2 · f^2.",
+   "Wstaw to do nacisku: N = m · 4π^2 · r^2 · f^2 / r. Jedno r się skraca: N = 4π^2 · f^2 · r · m.",
+   "Pomnóż przez μ: F_T = μ · N = 4π^2 · f^2 · r · m · μ."
+  ],
+  "wynik": "Otrzymałeś wzór F_T = 4π^2 · f^2 · r · m · μ, czyli to, co należało wykazać.",
+  "blad": "Nie podstawiaj f jako prędkości liniowej: f to liczba obrotów na sekundę, a prędkość to v = 2πrf."
+ },
+ "M3:own:3.1": {
+  "wiemy": [
+   "Tarcza ma promień r = 0,5 m i rusza z postoju. Przez 4 s ma przyspieszenie kątowe ε = π/2 rad/s^2, potem przez 3 s obraca się jednostajnie.",
+   "Szukasz liczby obrotów w ciągu 7 s oraz przyspieszenia dośrodkowego a_r i stycznego a_s punktu na brzegu w chwili 2 s."
+  ],
+  "kroki": [
+   "W ruchu przyspieszonym prędkość kątowa rośnie: ω = ε · t. Po 4 s: ω = π/2 rad/s^2 · 4 s = 2π rad/s.",
+   "Kąt obrotu w pierwszych 4 s: φ_1 = ε · t^2/2 = π/2 · 16/2 rad = 4π rad.",
+   "Potem tarcza obraca się ze stałą prędkością 2π rad/s przez 3 s: φ_2 = 2π · 3 rad = 6π rad.",
+   "Razem 10π rad. Jeden obrót to 2π rad, więc liczba obrotów wynosi 10π/2π = 5.",
+   "W chwili 2 s tarcza wciąż przyspiesza: ω = π/2 · 2 rad/s = π rad/s.",
+   "Przyspieszenie dośrodkowe zmienia kierunek prędkości: a_r = ω^2 · r = π^2 · 0,5 m/s^2 ≈ 4,93 m/s^2. Wektor a_r rysujesz od punktu P do środka tarczy O.",
+   "Przyspieszenie styczne zmienia wartość prędkości: a_s = ε · r = π/2 · 0,5 m/s^2 ≈ 0,79 m/s^2. Wektor a_s rysujesz stycznie do okręgu, zgodnie z kierunkiem ruchu.",
+   "Te dwa wektory są prostopadłe. Ich suma to przekątna prostokąta zbudowanego na a_r i a_s."
+  ],
+  "wynik": "Tarcza wykona 5 obrotów; w chwili 2 s a_r ≈ 4,93 m/s^2, a a_s ≈ 0,79 m/s^2.",
+  "blad": "Nie licz przyspieszenia dośrodkowego z końcowej prędkości 2π rad/s: pytanie dotyczy chwili 2 s."
+ },
+ "M3:own:3.2": {
+  "wiemy": [
+   "Kulka o masie m krąży po pionowym okręgu na nici o długości l. W najwyższym punkcie v_góra^2 = 3 · g · l. Opory pomijasz.",
+   "Szukasz ilorazu kwadratów szybkości (dół/góra) i ilorazu napięć nici (dół/góra)."
+  ],
+  "kroki": [
+   "Najniższy punkt leży o 2l niżej niż najwyższy, bo to średnica okręgu.",
+   "Energia mechaniczna jest zachowana: m · v_dół^2/2 = m · v_góra^2/2 + m · g · 2l.",
+   "Podziel przez m i pomnóż przez 2: v_dół^2 = v_góra^2 + 4gl = 3gl + 4gl = 7gl.",
+   "Iloraz kwadratów: v_dół^2/v_góra^2 = 7gl/3gl = 7/3 ≈ 2,333.",
+   "Na dole siła do środka okręgu jest skierowana w górę: napięcie ciągnie w górę, ciężar w dół. Zatem F_dół − mg = m · v_dół^2/l = 7mg, czyli F_dół = 8mg.",
+   "Na górze i napięcie, i ciężar działają w dół, do środka: F_góra + mg = m · v_góra^2/l = 3mg, czyli F_góra = 2mg.",
+   "Iloraz napięć: 8mg/2mg = 4."
+  ],
+  "wynik": "Kwadrat szybkości na dole jest około 2,333 raza większy niż na górze, a napięcie nici 4 razy większe.",
+  "blad": "Nie pomijaj ciężaru w równaniach sił: na dole odejmuje się od napięcia, a na górze się do niego dodaje."
+ },
+ "M3:own:3.3": {
+  "wiemy": [
+   "Kulka ma masę m = 0,625 kg, linka długość l = 0,981 m i wytrzymuje napięcie najwyżej 9,81 N. g = 9,81 m/s^2.",
+   "Szukasz największego przyspieszenia przy podnoszeniu w pionie oraz największej prędkości kątowej i częstotliwości wahadła stożkowego."
+  ],
+  "kroki": [
+   "Przy podnoszeniu linka ciągnie w górę, a ciężar w dół. Druga zasada dynamiki: F − mg = m · a.",
+   "Największe przyspieszenie dostajesz przy największym napięciu: a = F/m − g = 9,81 N/0,625 kg − 9,81 m/s^2 = 5,886 m/s^2.",
+   "W wahadle stożkowym kulka zatacza poziomy okrąg o promieniu r = l · sin θ, gdzie θ to kąt linki z pionem.",
+   "Do środka okręgu działa pozioma składowa napięcia: F · sin θ = m · ω^2 · r = m · ω^2 · l · sin θ.",
+   "Skróć sin θ po obu stronach: F = m · ω^2 · l, więc ω^2 = F/(m · l).",
+   "Podstaw największe napięcie: ω^2 = 9,81/(0,625 · 0,981) = 16 rad^2/s^2, więc ω = 4 rad/s.",
+   "Częstotliwość to liczba obrotów na sekundę: f = ω/(2π) = 4/(2π) Hz ≈ 0,637 Hz.",
+   "Sprawdź, czy taki ruch istnieje: w pionie F · cos θ = mg, więc cos θ = 0,625 · 9,81/9,81 = 0,625. To poprawna wartość cosinusa."
+  ],
+  "wynik": "a_max = 5,886 m/s^2, ω_max = 4 rad/s, f_max ≈ 0,637 Hz.",
+  "blad": "Nie wstawiaj długości linki jako promienia okręgu: promień to l · sin θ."
+ }
+}

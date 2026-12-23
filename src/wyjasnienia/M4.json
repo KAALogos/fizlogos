@@ -1,0 +1,400 @@
+{
+ "M4:informator-1:1.1": {
+  "wiemy": [
+   "Masa ciała wynosi 0,5 kg. Siła działa przez 0,02 s.",
+   "Kolejne zaznaczone położenia dzieli czas 1 s. Przed punktem A4 ciało przesuwa się o 4 m w prawo w ciągu 1 s. Po minięciu A4 w ciągu 1 s przesuwa się o 5 m w prawo i 2 m w dół.",
+   "Szukasz diagramu, na którym poprawnie zaznaczono siłę."
+  ],
+  "kroki": [
+   "Prędkość otrzymujesz, dzieląc przemieszczenie przez czas. Przed zadziałaniem siły jej składowe wynoszą v_k = [4; 0] m/s.",
+   "Po zadziałaniu siły składowe prędkości wynoszą v_l = [5; −2] m/s.",
+   "Siła powoduje zmianę prędkości. Oblicz więc różnicę składowych: Δv = v_l − v_k = [5 − 4; −2 − 0] m/s = [1; −2] m/s.",
+   "Zmiana prędkości jest skierowana w prawo i w dół. Jej składowa pionowa ma dwukrotnie większą wartość niż pozioma. Taki kierunek i zwrot ma również siła: przedstawia ją diagram C.",
+   "Na diagramie A siła jest skierowana wzdłuż końcowej prędkości, a nie jej zmiany. Na B jest zbyt mało nachylona w dół. Na D jest pionowa, chociaż pozioma składowa prędkości też się zmieniła."
+  ],
+  "wynik": "Poprawna jest odpowiedź C: siła jest skierowana w prawo i w dół, zgodnie ze zmianą prędkości.",
+  "blad": "Nie wskazuj kierunku końcowej prędkości jako kierunku siły: siła ma kierunek zmiany prędkości, a niekoniecznie samej prędkości."
+ },
+ "M4:informator-1:1.2": {
+  "wiemy": [
+   "Masa ciała to m = 0,5 kg, a stała siła działa przez Δτ = 0,02 s.",
+   "Z położeń oddalonych w czasie o 1 s odczytujesz prędkości v_k = [4; 0] m/s i v_l = [5; −2] m/s.",
+   "Szukasz wartości siły F."
+  ],
+  "kroki": [
+   "Najpierw oblicz zmianę każdej składowej prędkości: Δv = [5 − 4; −2 − 0] m/s = [1; −2] m/s.",
+   "Składowe są prostopadłe, więc wartość zmiany prędkości obliczasz z twierdzenia Pitagorasa: |Δv| = √(1^2 + (−2)^2) m/s = √5 m/s ≈ 2,236 m/s.",
+   "Z II zasady dynamiki F = m·|Δv|/Δτ, ponieważ przyspieszenie jest zmianą prędkości podzieloną przez czas.",
+   "Podstaw dane: F = 0,5 kg · 2,236 m/s / 0,02 s ≈ 55,9 N."
+  ],
+  "wynik": "Wartość siły wynosi około 56 N.",
+  "blad": "Nie odejmuj samych wartości prędkości: prędkość jest wektorem, więc musisz uwzględnić zmiany obu jej składowych."
+ },
+ "M4:informator-2:2.1": {
+  "wiemy": [
+   "Kulka znajduje się początkowo na wysokości h = 1,80 m i porusza się w dół z szybkością v_0 = 3,20 m/s.",
+   "Przyspieszenie ziemskie wynosi g = 9,81 m/s^2. Pomijasz opór powietrza.",
+   "Szukasz czasu t od chwili początkowej do uderzenia w podłoże."
+  ],
+  "kroki": [
+   "Kulka ma już prędkość początkową, a grawitacja dodatkowo ją rozpędza. Dlatego przebytą drogę opisuje wzór h = v_0·t + g·t^2/2.",
+   "Podstaw dane z jednostkami: 1,80 m = 3,20 m/s · t + 4,905 m/s^2 · t^2.",
+   "Przenieś wszystko na jedną stronę: 4,905t^2 + 3,20t − 1,80 = 0, gdzie t wyrażasz w sekundach.",
+   "Ze wzoru na pierwiastki równania kwadratowego wybierz dodatni czas: t = (−3,20 + √(3,20^2 + 4 · 4,905 · 1,80))/(2 · 4,905) s.",
+   "Po obliczeniu otrzymujesz t ≈ 0,362 s. Ujemny pierwiastek nie opisuje czasu spadania po chwili początkowej."
+  ],
+  "wynik": "Kulka uderza w podłoże po około 0,36 s.",
+  "blad": "Nie korzystaj ze wzoru h = gt^2/2 bez składnika v_0t: obowiązuje on dla spadku z zerową prędkością początkową."
+ },
+ "M4:informator-2:2.2": {
+  "wiemy": [
+   "Na wysokości h = 1,80 m szybkość kulki wynosi v_0 = 3,20 m/s.",
+   "Przyjmujesz g = 9,81 m/s^2 i pomijasz opór powietrza.",
+   "Szukasz szybkości v_1 tuż przed uderzeniem o podłoże."
+  ],
+  "kroki": [
+   "Podczas spadania energia potencjalna ciężkości zamienia się w energię kinetyczną. Energia mechaniczna pozostaje stała.",
+   "Za poziom zerowej energii potencjalnej przyjmij podłoże. Wtedy mv_0^2/2 + mgh = mv_1^2/2.",
+   "Podziel równanie przez m i pomnóż przez 2: v_0^2 + 2gh = v_1^2.",
+   "Szybkość jest dodatnia, więc v_1 = √(v_0^2 + 2gh).",
+   "Podstaw dane: v_1 = √((3,20 m/s)^2 + 2 · 9,81 m/s^2 · 1,80 m) = √(45,556 m^2/s^2) ≈ 6,75 m/s."
+  ],
+  "wynik": "Tuż przed uderzeniem szybkość kulki wynosi około 6,75 m/s, czyli jest większa niż początkowa.",
+  "blad": "Nie pomijaj początkowej energii kinetycznej: kulka już na wysokości 1,80 m porusza się z szybkością 3,20 m/s."
+ },
+ "M4:informator-2:2.3": {
+  "wiemy": [
+   "Masa kulki wynosi m = 0,250 kg, a czas zderzenia Δt = 5,00·10^{−3} s.",
+   "Tuż przed uderzeniem kulka porusza się w dół z szybkością v_1 = 6,75 m/s. W zderzeniu traci 25% energii mechanicznej.",
+   "Przyjmujesz g = 9,81 m/s^2 oraz stałą siłę reakcji podłoża. Szukasz jej wartości F_R."
+  ],
+  "kroki": [
+   "Po zderzeniu pozostaje 75% energii kinetycznej bezpośrednio przed zderzeniem, więc mv_2^2/2 = 0,75 · mv_1^2/2.",
+   "Skróć m/2 i spierwiastkuj: v_2 = √0,75 · v_1 = √0,75 · 6,75 m/s ≈ 5,846 m/s.",
+   "Wybierz zwrot do góry jako dodatni. Przed zderzeniem prędkość wynosi −6,75 m/s, a po nim około +5,846 m/s.",
+   "Zmiana prędkości wynosi zatem Δv = 5,846 m/s − (−6,75 m/s) = 12,596 m/s.",
+   "Na kulkę działają reakcja podłoża w górę i ciężar w dół. Z zasady pędu F_R − mg = mΔv/Δt.",
+   "Przekształć równanie: F_R = mΔv/Δt + mg.",
+   "Podstaw dane: F_R = 0,250 kg · 12,596 m/s / 0,00500 s + 0,250 kg · 9,81 m/s^2 ≈ 632,24 N."
+  ],
+  "wynik": "Wartość siły reakcji wynosi około 632 N i jest znacznie większa od ciężaru kulki.",
+  "blad": "Nie odejmuj samych szybkości: po odbiciu prędkość ma przeciwny zwrot, więc wartości szybkości dodają się przy obliczaniu zmiany prędkości."
+ },
+ "M4:styczen-2026:2.1": {
+  "wiemy": [
+   "Kula K1 uderza w spoczywającą kulę K2. Na rysunku K1 znajduje się po lewej stronie K2.",
+   "Szukasz kierunków, zwrotów i wzajemnej relacji wartości sił, którymi kule działają na siebie podczas zderzenia."
+  ],
+  "kroki": [
+   "Podczas zetknięcia każda kula odpycha drugą. Siły działają wzdłuż prostej łączącej środki kul.",
+   "W środku K1 narysuj strzałkę skierowaną w lewo i oznacz ją jako siłę wywieraną przez K2 na K1.",
+   "W środku K2 narysuj strzałkę skierowaną w prawo i oznacz ją jako siłę wywieraną przez K1 na K2.",
+   "Z III zasady dynamiki wartości sił wzajemnego oddziaływania są równe. Dlatego narysuj obie strzałki jednakowej długości."
+  ],
+  "wynik": "Siła działająca na K1 jest skierowana w lewo, a siła działająca na K2 w prawo; obie mają równe wartości.",
+  "blad": "Nie przykładaj obu sił do jednej kuli: siły wzajemnego oddziaływania działają na dwa różne ciała."
+ },
+ "M4:styczen-2026:2.2": {
+  "wiemy": [
+   "Przed zderzeniem kula K1 o masie m_1 porusza się z szybkością v_1, a kula K2 o masie m_2 spoczywa.",
+   "Po zderzeniu kule poruszają się w przeciwnych kierunkach z jednakową szybkością u. Zderzenie jest doskonale sprężyste.",
+   "Szukasz ilorazu m_2/m_1."
+  ],
+  "kroki": [
+   "Wybierz początkowy zwrot ruchu K1 jako dodatni. K1 odbija się, więc po zderzeniu jej prędkość to −u, a prędkość K2 to +u.",
+   "Zachowanie pędu daje m_1v_1 = −m_1u + m_2u, czyli m_1v_1 = (m_2 − m_1)u.",
+   "W zderzeniu doskonale sprężystym zachowana jest też energia kinetyczna: m_1v_1^2/2 = m_1u^2/2 + m_2u^2/2.",
+   "Pomnóż równanie energii przez 2 i podziel przez m_1: v_1^2 = (1 + m_2/m_1)u^2.",
+   "Oznacz x = m_2/m_1. Z równania pędu masz v_1 = (x − 1)u.",
+   "Podstaw to do równania energii: (x − 1)^2u^2 = (1 + x)u^2. Dla u > 0 skróć u^2.",
+   "Rozwiń nawias: x^2 − 2x + 1 = 1 + x. Po przeniesieniu otrzymujesz x^2 − 3x = 0, czyli x(x − 3) = 0.",
+   "Masa drugiej kuli jest dodatnia, więc x = 0 odrzucasz. Pozostaje x = 3."
+  ],
+  "wynik": "Iloraz m_2/m_1 wynosi 3: druga kula ma trzykrotnie większą masę od pierwszej.",
+  "blad": "Nie zapisuj obu końcowych prędkości z tym samym znakiem: kule po zderzeniu poruszają się w przeciwnych zwrotach."
+ },
+ "M4:informator-3:3.1": {
+  "wiemy": [
+   "Masa ciała A wynosi m_A = 200 g. Ciało B początkowo spoczywa.",
+   "Zdjęcia wykonano w równych odstępach czasu. Jako jednostkę długości przyjmij bok najmniejszej kratki, a jako jednostkę czasu odstęp między zdjęciami.",
+   "Z rysunku odczytujesz w tych jednostkach: v_A przed = [18,5; 0], v_A po = [8,5; −7,5], v_B po = [8; 6].",
+   "Szukasz masy ciała B."
+  ],
+  "kroki": [
+   "Prędkości są proporcjonalne do przemieszczeń między kolejnymi zdjęciami, ponieważ odstępy czasu są jednakowe.",
+   "Wybierz oś y skierowaną w górę. Przed zderzeniem całkowity pęd w tym kierunku wynosi zero.",
+   "Po zderzeniu zachowanie pędu wzdłuż y daje 0 = m_A · (−7,5) + m_B · 6. Wspólna jednostka prędkości skraca się w równaniu.",
+   "Przenieś pierwszy składnik na drugą stronę: 6m_B = 7,5m_A.",
+   "Podziel przez 6: m_B = 7,5m_A/6 = 1,25m_A.",
+   "Podstaw masę ciała A: m_B = 1,25 · 200 g = 250 g.",
+   "Możesz sprawdzić wynik wzdłuż x: 200 · 18,5 = 200 · 8,5 + 250 · 8; obie strony wynoszą 3700 w tej samej umownej jednostce pędu."
+  ],
+  "wynik": "Masa ciała B wynosi około 250 g.",
+  "blad": "Nie zakładaj, że masy ciał są równe: o masie B wnioskujesz z zachowania pędu i zmierzonych przemieszczeń."
+ },
+ "M4:informator-3:3.2": {
+  "wiemy": [
+   "Masy ciał wynoszą m_A = 0,200 kg i m_B = 0,250 kg. Przed zderzeniem ciało B spoczywa.",
+   "W jednostkach najmniejszych kratek na odstęp między zdjęciami odczytujesz v_A przed = [18,5; 0], v_A po = [8,5; −7,5] i v_B po = [8; 6].",
+   "Szukasz ilorazu energii kinetycznej po zderzeniu do energii przed nim oraz rodzaju zderzenia."
+  ],
+  "kroki": [
+   "Energia kinetyczna zależy od kwadratu wartości prędkości: E_k = mv^2/2. Ta sama umowna jednostka prędkości występuje przed zderzeniem i po nim, więc skróci się w ilorazie.",
+   "Przed zderzeniem porusza się tylko A. W umownej jednostce energii E_przed = 0,200 · 18,5^2/2 = 34,225.",
+   "Kwadrat szybkości A po zderzeniu to suma kwadratów jej składowych: 8,5^2 + (−7,5)^2 = 128,5.",
+   "Dla B analogicznie: 8^2 + 6^2 = 100.",
+   "Energia po zderzeniu wynosi E_po = 0,200 · 128,5/2 + 0,250 · 100/2 = 12,85 + 12,50 = 25,35 w tej samej umownej jednostce.",
+   "Podziel energie: E_po/E_przed = 25,35/34,225 ≈ 0,74.",
+   "W zderzeniu doskonale sprężystym ten iloraz wynosiłby 1. Tutaj energia kinetyczna zmalała."
+  ],
+  "wynik": "Iloraz energii wynosi około 0,74, więc zderzenie nie było doskonale sprężyste.",
+  "blad": "Nie dodawaj składowych prędkości przed podniesieniem do kwadratu: kwadrat szybkości to suma kwadratów prostopadłych składowych."
+ },
+ "M4:zb:59.1": {
+  "wiemy": [
+   "Energia kinetyczna deuteronu wynosi E_k = 60 MeV, a jego masa w przybliżeniu m = 3,34·10^{−27} kg.",
+   "Jeden elektronowolt to około 1,60·10^{−19} J, a 1 MeV = 10^6 eV.",
+   "Stosujesz nierelatywistyczny wzór na energię kinetyczną. Szukasz szybkości deuteronu."
+  ],
+  "kroki": [
+   "Przelicz energię na dżule: 60 MeV = 60·10^6 eV · 1,60·10^{−19} J/eV = 9,60·10^{−12} J.",
+   "Ze wzoru E_k = mv^2/2 wyznacz kwadrat szybkości: v^2 = 2E_k/m.",
+   "Szybkość jest dodatnia, więc v = √(2E_k/m).",
+   "Podstaw dane: v = √(2 · 9,60·10^{−12} J / 3,34·10^{−27} kg).",
+   "Po obliczeniu otrzymujesz v ≈ 7,58·10^7 m/s."
+  ],
+  "wynik": "Szybkość deuteronu wynosi około 7,58·10^7 m/s według wzoru nierelatywistycznego.",
+  "blad": "Nie podstawiaj energii w MeV prosto do wzoru: najpierw zamień ją na dżule, bo tylko wtedy prędkość wyjdzie w m/s."
+ },
+ "M4:zb:12.2": {
+  "wiemy": [
+   "Dwa kamienie zderzają się na lodzie. Podczas zderzenia słychać dźwięk.",
+   "Podczas krótkiego zderzenia pomijasz zewnętrzny impuls poziomy działający na kamienie.",
+   "Masz wybrać, czy zachowane są energia mechaniczna i pęd układu kamieni."
+  ],
+  "kroki": [
+   "Dźwięk unosi część energii. Część energii może również przejść w energię wewnętrzną kamieni i otoczenia.",
+   "Dlatego energia mechaniczna samych kamieni nie musi być zachowana podczas zderzenia.",
+   "W poziomie siły, którymi kamienie działają na siebie, są siłami wewnętrznymi. Ich impulsy wzajemnie się równoważą.",
+   "Przy pomijalnym zewnętrznym impulsie poziomym całkowity pęd poziomy układu kamieni pozostaje stały."
+  ],
+  "wynik": "Wpisz kolejno: energii mechanicznej, pędu.",
+  "blad": "Nie utożsamiaj energii mechanicznej z całkowitą energią: energia całkowita jest zachowana także wtedy, gdy część energii mechanicznej przechodzi w dźwięk i energię wewnętrzną."
+ },
+ "M4:zb:38.1": {
+  "wiemy": [
+   "Kulka o masie 2m i prędkości v uderza centralnie w nieruchomą kulkę o masie m.",
+   "Po zderzeniu pierwsza kulka ma prędkość v/3 w tę samą stronę.",
+   "Zderzenie jest doskonale sprężyste wtedy, gdy zachowany jest nie tylko pęd, ale też energia kinetyczna."
+  ],
+  "kroki": [
+   "Najpierw znajdź prędkość u drugiej kulki z zasady zachowania pędu (pęd to masa razy prędkość).",
+   "Przed zderzeniem porusza się tylko pierwsza: p = 2m · v.",
+   "Po zderzeniu: 2m · v/3 + m · u. Porównaj: 2mv = 2mv/3 + mu.",
+   "Podziel przez m i wylicz: u = 2v − 2v/3 = 4v/3.",
+   "Energia przed: 2m · v^2/2 = mv^2.",
+   "Energia po: 2m · (v/3)^2/2 + m · (4v/3)^2/2 = mv^2/9 + 8mv^2/9 = mv^2.",
+   "Energia przed i po jest taka sama, więc nic nie zamieniło się w ciepło ani w odkształcenie."
+  ],
+  "wynik": "Zachowane są pęd i energia kinetyczna, więc zderzenie było doskonale sprężyste.",
+  "blad": "Nie wystarczy sprawdzić samego pędu: jest zachowany w każdym zderzeniu, także niesprężystym."
+ },
+ "M4:zb:39.1": {
+  "wiemy": [
+   "Pojazd z rakietą ma masę M. Silnik wyrzuca spaliny z prędkością v, a w każdej sekundzie wylatuje ich k kilogramów.",
+   "Na początku ruchu pomijasz opory. Masz wykazać, że a = k · v/M."
+  ],
+  "kroki": [
+   "W krótkim czasie Δt silnik wyrzuca porcję spalin o masie Δm = k · Δt.",
+   "Ta porcja dostaje pęd Δp = Δm · v. Na początku pojazd prawie stoi, więc v to jej prędkość także względem podłoża.",
+   "Zgodnie z zasadą zachowania pędu pojazd dostaje taki sam pęd w przeciwną stronę.",
+   "Siła to zmiana pędu w jednostce czasu: F = Δp/Δt = Δm · v/Δt = k · v.",
+   "Druga zasada dynamiki: F = M · a. Na początku ubytek paliwa jest znikomy, więc masa wynosi M.",
+   "Porównaj oba wzory: M · a = k · v, stąd a = k · v/M."
+  ],
+  "wynik": "a = k · v/M, czyli to, co należało udowodnić.",
+  "blad": "Nie myl k z masą: k to kilogramy spalin na sekundę, więc k · v ma jednostkę siły, czyli niutona."
+ },
+ "M4:zb:40.2": {
+  "wiemy": [
+   "Gwóźdź o masie m i prędkości v_0 wbija się w stojącą puszkę o masie M.",
+   "Puszka z gwoździem przesuwa się o drogę s po podłożu o współczynniku tarcia μ i zatrzymuje się.",
+   "Masz wykazać, że v_0 = ((M + m)/m) · √(2gμs)."
+  ],
+  "kroki": [
+   "Podziel zdarzenie na dwa etapy: wbicie gwoździa, a potem hamowanie puszki.",
+   "Wbicie jest niesprężyste, więc wolno użyć tylko zasady zachowania pędu: m · v_0 = (M + m) · u.",
+   "Stąd prędkość puszki z gwoździem tuż po uderzeniu: u = m · v_0/(M + m).",
+   "Podczas hamowania całą energię kinetyczną (M + m) · u^2/2 zabiera tarcie.",
+   "Siła tarcia to T = μ · (M + m) · g, a jej praca na drodze s to T · s.",
+   "Porównaj: (M + m) · u^2/2 = μ(M + m)gs. Masa (M + m) się skraca: u^2 = 2gμs, więc u = √(2gμs).",
+   "Wróć do pędu: v_0 = (M + m) · u/m = ((M + m)/m) · √(2gμs)."
+  ],
+  "wynik": "Otrzymany wzór to v_0 = ((M + m)/m) · √(2gμs).",
+  "blad": "Nie przyrównuj energii kinetycznej gwoździa od razu do pracy tarcia: przy wbijaniu większość tej energii zamienia się w ciepło i odkształcenie."
+ },
+ "M4:zb:41.1": {
+  "wiemy": [
+   "Kula o masie 2 kg uderza w podłoże z prędkością 5 m/s i odbija się z prędkością 3 m/s.",
+   "Pytanie dotyczy całego układu kula–podłoże, a nie samej kuli."
+  ],
+  "kroki": [
+   "Sprawdź samą kulę: pęd przed uderzeniem to 2 · 5 = 10 kg·m/s w dół, po odbiciu 2 · 3 = 6 kg·m/s w górę. Pęd kuli się zmienił.",
+   "Siły między kulą a podłożem są wewnętrzne w układzie i działają parami, w przeciwne strony.",
+   "Dlatego tyle, ile pędu traci kula, tyle zyskuje podłoże razem z Ziemią. Pęd układu jest zachowany.",
+   "Energia kinetyczna kuli spadła z 2 · 25/2 = 25 J do 2 · 9/2 = 9 J.",
+   "Brakujące 16 J nie znikło: przeszło do podłoża i kuli jako ciepło, dźwięk i odkształcenie. Całkowita energia układu jest zachowana.",
+   "Zachowane są więc i pęd, i energia (odpowiedź 3), bo część pędu i energii kuli przejmuje podłoże (uzasadnienie A)."
+  ],
+  "wynik": "Poprawny wybór: 3 A.",
+  "blad": "Nie myl zachowania całkowitej energii układu z zachowaniem energii kinetycznej samej kuli."
+ },
+ "M4:zb:42.1": {
+  "wiemy": [
+   "Rakieta wodna wyrzuca w dół wodę i wznosi się. Potem opada na spadochronie.",
+   "Na wykresie wysokości od czasu opadanie jest prawie prostą linią."
+  ],
+  "kroki": [
+   "Zdanie 1. Rakieta wyrzuca wodę w dół, więc woda dostaje pęd w dół.",
+   "Zasada zachowania pędu mówi, że rakieta musi dostać pęd w górę. Zdanie 1 jest prawdziwe.",
+   "Zdanie 2. Prosta linia na wykresie wysokości od czasu oznacza stałą prędkość opadania.",
+   "Stała prędkość to stała energia kinetyczna. Energia potencjalna maleje, ale zabierają ją opory powietrza. Zdanie 2 jest fałszywe.",
+   "Zdanie 3. Ilość wody decyduje o tym, ile masy można wyrzucić i ile miejsca zostaje na sprężone powietrze.",
+   "Od tego zależy prędkość rakiety po starcie, a więc i wysokość. Zdanie 3 jest prawdziwe."
+  ],
+  "wynik": "Odpowiedzi: P, F, P.",
+  "blad": "Nie zakładaj, że przy spadaniu energia kinetyczna zawsze rośnie: ze spadochronem prędkość jest stała."
+ },
+ "M4:zb:43.1": {
+  "wiemy": [
+   "Dwie kulki o równych masach m poruszają się w tę samą stronę: pierwsza 5 m/s, druga 1 m/s.",
+   "Pytasz, czy po zderzeniu doskonale sprężystym mogą mieć 4 m/s i 2 m/s."
+  ],
+  "kroki": [
+   "Zderzenie doskonale sprężyste musi spełniać dwa warunki: stały pęd i stałą energię kinetyczną.",
+   "Pęd przed: m · 5 + m · 1 = 6m. Pęd po: m · 4 + m · 2 = 6m. Zgadza się.",
+   "Energia przed: m · 25/2 + m · 1/2 = 13m.",
+   "Energia po: m · 16/2 + m · 4/2 = 10m.",
+   "Energia zmalała z 13m do 10m, więc takie zderzenie nie jest doskonale sprężyste.",
+   "Odpowiadasz „Nie” (2), ponieważ nie jest spełniona zasada zachowania energii (D)."
+  ],
+  "wynik": "Poprawny wybór: 2 D.",
+  "blad": "Nie kończ na sprawdzeniu pędu: zgodny pęd nie dowodzi, że zderzenie jest sprężyste."
+ },
+ "M4:zb:46.2": {
+  "wiemy": [
+   "Śrut o masie m i prędkości v = 100 m/s zostaje w klocku o masie M. Klocek na lince podnosi się o h = 5 cm = 0,05 m.",
+   "Masa śrutu jest dużo mniejsza od masy klocka.",
+   "Szukasz, jaka część energii kinetycznej śrutu rozproszyła się przy zderzeniu."
+  ],
+  "kroki": [
+   "Zacznij od końca. Klocek po uderzeniu ma prędkość u i cała jego energia kinetyczna zamienia się w potencjalną: M · u^2/2 = M · g · h.",
+   "Stąd u = √(2gh) = √(2 · 9,81 · 0,05) m/s ≈ 0,99 m/s.",
+   "Samo wbijanie opisuje zasada zachowania pędu: m · v = M · u (masę śrutu obok masy klocka pomijasz).",
+   "Energia po zderzeniu to M · u^2/2 = (M · u) · u/2 = m · v · u/2.",
+   "Porównaj z energią przed: m · v^2/2. Iloraz wynosi u/v = 0,99/100 ≈ 0,01.",
+   "Zostaje więc około 1% energii, a rozprasza się 1 − 0,01 = 0,99."
+  ],
+  "wynik": "Rozproszyło się około 0,99, czyli 99% energii kinetycznej śrutu.",
+  "blad": "Nie zapisuj m · v^2/2 = M · g · h: w czasie wbijania energia mechaniczna nie jest zachowana."
+ },
+ "M4:zb:47.1": {
+  "wiemy": [
+   "Samochodzik o masie m = 100 g jedzie z prędkością v_0 = 4 m/s i wjeżdża na wolną równię o masie M.",
+   "Na końcu samochodzik stoi na równi i oba poruszają się razem z prędkością v = 0,5 m/s. Tarcie równi o stół pomijasz."
+  ],
+  "kroki": [
+   "W kierunku poziomym na układ samochodzik–równia nie działa siła z zewnątrz, więc poziomy pęd jest zachowany.",
+   "Przed wjazdem porusza się tylko samochodzik: p = m · v_0 = 100 · 4 = 400 g·m/s.",
+   "Po zatrzymaniu na równi porusza się razem masa m + M: p = (m + M) · v.",
+   "Porównaj: 400 = (100 + M) · 0,5.",
+   "Podziel przez 0,5: 100 + M = 800, więc M = 700 g."
+  ],
+  "wynik": "Masa równi wynosi 700 g.",
+  "blad": "Nie zapomnij o masie samochodzika po prawej stronie: porusza się nie sama równia, lecz równia z samochodzikiem."
+ },
+ "M4:zb:47.3": {
+  "wiemy": [
+   "Pierwsza równia jest przymocowana, druga może się przesuwać. Samochodziki mają m = 0,1 kg i v_0 = 4 m/s, równie M = 0,7 kg.",
+   "Szukasz ilorazu h_1/h_2 wysokości, na które wjadą."
+  ],
+  "kroki": [
+   "Równia przymocowana: cała energia kinetyczna zamienia się w potencjalną: m · v_0^2/2 = m · g · h_1, więc h_1 = v_0^2/(2g) = 16/(2g).",
+   "Równia swobodna: w najwyższym punkcie samochodzik i równia mają tę samą prędkość v.",
+   "Z pędu: m · v_0 = (m + M) · v, więc v = 0,1 · 4/0,8 = 0,5 m/s.",
+   "Z energii: m · v_0^2/2 = (m + M) · v^2/2 + m · g · h_2.",
+   "Liczby: 0,1 · 16/2 = 0,8 J oraz 0,8 · 0,25/2 = 0,1 J. Na wysokość zostaje 0,7 J.",
+   "Zatem h_2 = 0,7/(0,1 · g) = 7/g, a h_1 = 8/g.",
+   "Iloraz: h_1/h_2 = 8/7 ≈ 1,14. Przyspieszenie g się skraca."
+  ],
+  "wynik": "h_1/h_2 = 8/7 ≈ 1,14.",
+  "blad": "Nie pomijaj energii kinetycznej równi i samochodzika na końcu: na swobodnej równi nie cała energia idzie na wysokość."
+ },
+ "M4:zb:50.1": {
+  "wiemy": [
+   "Asteroida ma masę M = 10^{10} kg, statek m = 1000 kg i prędkość v = 10 km/s = 10^4 m/s.",
+   "Statek leci prostopadle do ruchu asteroidy i zostaje na niej po zderzeniu.",
+   "Szukasz dodatkowej prędkości u asteroidy."
+  ],
+  "kroki": [
+   "Patrz tylko na kierunek lotu statku. W tym kierunku asteroida przed zderzeniem nie ma żadnego pędu.",
+   "Pęd przed zderzeniem w tym kierunku: m · v = 10^3 · 10^4 = 10^7 kg·m/s.",
+   "Po zderzeniu asteroida ze statkiem poruszają się razem, więc ten sam pęd to (M + m) · u.",
+   "Stąd u = m · v/(M + m).",
+   "Masa statku jest znikoma wobec 10^{10} kg, więc u ≈ 10^7/10^{10} = 10^{−3} m/s.",
+   "To 1 milimetr na sekundę."
+  ],
+  "wynik": "Asteroida zyska około 10^{−3} m/s, czyli 1 mm/s.",
+  "blad": "Nie podstawiaj 10 jako prędkości statku: 10 km/s to 10 000 m/s."
+ },
+ "M4:own:4.1": {
+  "wiemy": [
+   "Wózek ma masę 2 kg. W ciągu 0,5 s jego prędkość zmienia się z [1; 1] m/s na [4; 5] m/s.",
+   "Pierwsza liczba w nawiasie to składowa pozioma x, druga to składowa y."
+  ],
+  "kroki": [
+   "Policz zmianę prędkości osobno w każdym kierunku: Δv_x = 4 − 1 = 3 m/s, Δv_y = 5 − 1 = 4 m/s.",
+   "Zmiana pędu to masa razy zmiana prędkości: Δp_x = 2 · 3 = 6 kg·m/s, Δp_y = 2 · 4 = 8 kg·m/s.",
+   "Siła wypadkowa to zmiana pędu podzielona przez czas: F_{Wx} = 6/0,5 = 12 N.",
+   "F_{Wy} = 8/0,5 = 16 N.",
+   "Składowe są prostopadłe, więc wartość liczysz z twierdzenia Pitagorasa: F_W = √(12^2 + 16^2) = √400 = 20 N."
+  ],
+  "wynik": "F_{Wx} = 12 N, F_{Wy} = 16 N, F_W = 20 N.",
+  "blad": "Nie dodawaj składowych zwykłym dodawaniem: 12 N i 16 N pod kątem prostym dają 20 N, a nie 28 N."
+ },
+ "M4:own:4.2": {
+  "wiemy": [
+   "Wózek A ma 2 kg i prędkość [5; 0] m/s, wózek B stoi.",
+   "Po zderzeniu: v_A = [1; −2] m/s, v_B = [2; 1] m/s. Szukasz masy B i ilorazu energii."
+  ],
+  "kroki": [
+   "Pęd jest zachowany osobno w kierunku x i w kierunku y.",
+   "Kierunek x: 2 · 5 = 2 · 1 + m_B · 2. Zatem 10 = 2 + 2m_B, więc m_B = 4 kg.",
+   "Sprawdź kierunek y: przed zderzeniem 0, po zderzeniu 2 · (−2) + 4 · 1 = 0. Zgadza się.",
+   "Energia przed: 2 · 5^2/2 = 25 J.",
+   "Dla wózka A po zderzeniu v^2 = 1^2 + (−2)^2 = 5, więc E = 2 · 5/2 = 5 J.",
+   "Dla wózka B v^2 = 2^2 + 1^2 = 5, więc E = 4 · 5/2 = 10 J. Razem 15 J.",
+   "Iloraz: 15/25 = 0,6. Energii kinetycznej ubyło, a wózki jadą osobno."
+  ],
+  "wynik": "m_B = 4 kg, iloraz energii 0,6; zderzenie jest niesprężyste, ale nie doskonale niesprężyste.",
+  "blad": "Nie licz energii z jednej składowej prędkości: potrzebne są kwadraty obu."
+ },
+ "M4:own:4.3": {
+  "wiemy": [
+   "Kulka o masie 0,5 kg leci w dół z wysokości h = 5,095 m z prędkością początkową 0,19 m/s. g = 9,81 m/s^2.",
+   "Odbicie trwa 0,1 s, a energia kinetyczna po nim jest o 36% mniejsza."
+  ],
+  "kroki": [
+   "Droga w rzucie pionowym w dół: h = v_0 · t + g · t^2/2, czyli 5,095 = 0,19t + 4,905t^2.",
+   "Sprawdź t = 1 s: 0,19 + 4,905 = 5,095. To dodatni pierwiastek, więc t = 1 s.",
+   "Prędkość przed uderzeniem: v_1 = v_0 + g · t = 0,19 + 9,81 = 10 m/s.",
+   "Po odbiciu zostaje 64% energii. Energia zależy od v^2, więc v_2 = √0,64 · v_1 = 0,8 · 10 = 8 m/s.",
+   "Przyjmij kierunek w górę za dodatni. Prędkość zmienia się z −10 na +8 m/s, więc Δv = 18 m/s.",
+   "Siła wypadkowa: m · Δv/Δt = 0,5 · 18/0,1 = 90 N.",
+   "Na kulkę działa w górę reakcja podłoża, a w dół ciężar: F_R − mg = 90 N.",
+   "F_R = 90 + 0,5 · 9,81 = 94,905 N ≈ 94,91 N."
+  ],
+  "wynik": "t = 1 s, v_1 = 10 m/s, v_2 = 8 m/s, F_R ≈ 94,91 N.",
+  "blad": "Nie odejmuj szybkości 10 − 8: kulka zmienia zwrot ruchu, więc zmiana prędkości wynosi 18 m/s."
+ }
+}

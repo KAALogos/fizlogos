@@ -1,0 +1,405 @@
+{
+ "M5:grudzien-2024:2.1": {
+  "wiemy": [
+   "Ciała C_1 i C_2 mają takie same objętości i pozostają nieruchome w wodzie.",
+   "Ciało C_1 jest zanurzone w 3/4 swojej objętości, a C_2 jest zanurzone całkowicie.",
+   "Na diagramie siła wyporu F_w1 ma długość 6 kratek. Masz wyznaczyć długości i zwroty pozostałych sił."
+  ],
+  "kroki": [
+   "Nieruchome ciało ma zerową siłę wypadkową. Na C_1 siła grawitacji równoważy siłę wyporu, więc F_g1 = F_w1 = 6 jednostek siły.",
+   "Siła grawitacji jest skierowana pionowo w dół. Narysuj od punktu C_1 wektor F_g1 o długości 6 kratek w dół.",
+   "Siła wyporu w tej samej cieczy jest proporcjonalna do zanurzonej objętości. Ciało C_2 wypiera całą swoją objętość wody, a C_1 tylko 3/4 tej objętości.",
+   "Dlatego F_w2 = F_w1 · 1/(3/4) = 6 · 4/3 = 8 jednostek siły. Narysuj od punktu C_2 wektor F_w2 o długości 8 kratek pionowo w górę.",
+   "Ciało C_2 też jest nieruchome, więc F_g2 = F_w2 = 8 jednostek siły. Narysuj od punktu C_2 wektor F_g2 o długości 8 kratek pionowo w dół."
+  ],
+  "wynik": "Długości wynoszą: F_g1 — 6 kratek w dół, F_w2 — 8 kratek w górę i F_g2 — 8 kratek w dół; dla każdego ciała siły się równoważą.",
+  "blad": "Nie rysuj obu sił wyporu jako jednakowych: całkowicie zanurzone C_2 wypiera więcej wody niż częściowo zanurzone C_1."
+ },
+ "M5:grudzien-2024:2.2": {
+  "wiemy": [
+   "Ciało C_1 pływa nieruchomo w wodzie zanurzone w 3/4 swojej objętości.",
+   "W cieczy X to samo ciało pływa zanurzone w 2/3 swojej objętości.",
+   "Gęstość wody wynosi ρ_w = 1 g/cm^3. Szukasz gęstości ρ_X."
+  ],
+  "kroki": [
+   "W obu cieczach siła wyporu równoważy ciężar tego samego ciała, więc ma tę samą wartość.",
+   "Oznacz objętość ciała przez V. W wodzie siła wyporu wynosi ρ_w · (3/4)V · g, a w cieczy X wynosi ρ_X · (2/3)V · g.",
+   "Porównaj siły: ρ_w · (3/4)V · g = ρ_X · (2/3)V · g.",
+   "Podziel obie strony przez V · g: ρ_w · 3/4 = ρ_X · 2/3.",
+   "Pomnóż obie strony przez 3/2: ρ_X = ρ_w · 3/4 · 3/2 = ρ_w · 9/8.",
+   "Podstaw gęstość wody: ρ_X = 1 g/cm^3 · 9/8 = 1,125 g/cm^3."
+  ],
+  "wynik": "Gęstość cieczy X wynosi 1,125 g/cm^3; jest większa od gęstości wody, dlatego wystarcza mniejsza zanurzona część ciała.",
+  "blad": "Nie odwracaj proporcji zanurzonych objętości: ciecz, w której ciało zanurza się mniej, musi mieć większą gęstość."
+ },
+ "M5:informator-24:24.1": {
+  "wiemy": [
+   "Rtęć paruje do powietrza, a temperatura układu jest stała.",
+   "Nad rtęcią w rurce znajduje się para nasycona, czyli para o maksymalnym ciśnieniu dla tej temperatury.",
+   "Masz ustalić kierunek wymiany ciepła oraz zmianę ciśnienia pary w rurce."
+  ],
+  "kroki": [
+   "Podczas parowania cząsteczki opuszczające ciecz potrzebują energii. Aby temperatura rtęci pozostawała stała, energia ta musi dopływać z otoczenia jako ciepło.",
+   "Dlatego wybierz A: rtęć pobiera ciepło. Odpowiedź B jest błędna, bo oznacza oddawanie ciepła, a C pomija dopływ energii potrzebny do utrzymania stałej temperatury podczas parowania.",
+   "Ciśnienie pary nasyconej w równowadze z ciekłą rtęcią zależy od temperatury. Temperatura jest stała, więc ciśnienie tej pary też jest stałe.",
+   "Dlatego wybierz 3. Odpowiedzi 1 i 2 są błędne, bo oznaczają odpowiednio spadek i wzrost ciśnienia pary nasyconej mimo stałej temperatury."
+  ],
+  "wynik": "Wybierz A i 3: rtęć pobiera ciepło, a ciśnienie pary w rurce pozostaje stałe.",
+  "blad": "Nie utożsamiaj parowania rtęci do otaczającego powietrza ze wzrostem ciśnienia pary nasyconej w zamkniętej przestrzeni rurki."
+ },
+ "M5:informator-24:24.2": {
+  "wiemy": [
+   "Ciśnienie atmosferyczne wynosi p_{at} = 1013 hPa = 101 300 Pa.",
+   "W temperaturze 293 K ciśnienie pary rtęci wynosi p_{pary} = 0,16 Pa.",
+   "Masz sprawdzić, czy uwzględnienie pary zmienia wysokość słupa po zaokrągleniu do czterech cyfr znaczących.",
+   "Do obliczenia wysokości przyjmij ρ = 13 550 kg/m^3 i g = 9,807 m/s^2."
+  ],
+  "kroki": [
+   "Na poziomie powierzchni rtęci w zbiorniku ciśnienia po obu stronach są równe: p_{at} = p_{pary} + ρgh.",
+   "Odejmij ciśnienie pary: ρgh = p_{at} − p_{pary}. Następnie podziel przez ρg: h = (p_{at} − p_{pary})/(ρg).",
+   "Z uwzględnieniem pary otrzymujesz h = (101 300 − 0,16) Pa/(13 550 kg/m^3 · 9,807 m/s^2) ≈ 762,3129 mm.",
+   "Bez ciśnienia pary otrzymujesz h_0 = 101 300 Pa/(13 550 kg/m^3 · 9,807 m/s^2) ≈ 762,3141 mm.",
+   "Zaokrąglij oba wyniki do czterech cyfr znaczących: h = 762,3 mm oraz h_0 = 762,3 mm."
+  ],
+  "wynik": "Uwzględnienie ciśnienia pary nie zmienia wyniku przy czterech cyfrach znaczących: w obu przypadkach wysokość wynosi 762,3 mm.",
+  "blad": "Nie uznawaj, że każda niezerowa poprawka zmienia wynik po zaokrągleniu: trzeba porównać obie zaokrąglone wartości."
+ },
+ "M5:informator-24:24.3": {
+  "wiemy": [
+   "Ciśnienie atmosferyczne wynosi p_{at} = 1013 hPa = 101 300 Pa.",
+   "Gęstość rtęci wynosi ρ = 13,55 · 10^3 kg/m^3 = 13 550 kg/m^3, a g = 9,807 m/s^2.",
+   "Ciśnienie pary rtęci wynosi 0,16 Pa. Szukasz wysokości słupa w milimetrach z dokładnością do czterech cyfr znaczących."
+  ],
+  "kroki": [
+   "Ciśnienia na tym samym poziomie rtęci w rurce i w zbiorniku są równe: p_{at} = p_{pary} + ρgh.",
+   "Odejmij ciśnienie pary: p_{at} − p_{pary} = ρgh.",
+   "Podziel obie strony przez ρg: h = (p_{at} − p_{pary})/(ρg).",
+   "Podstaw dane: h = (101 300 − 0,16) Pa/(13 550 kg/m^3 · 9,807 m/s^2) ≈ 0,7623129 m.",
+   "Ponieważ 1 m = 1000 mm, otrzymujesz h ≈ 762,3129 mm. Po zaokrągleniu do czterech cyfr znaczących h = 762,3 mm."
+  ],
+  "wynik": "Wysokość słupa rtęci wynosi 762,3 mm, czyli około 76 cm.",
+  "blad": "Nie podstawiaj 1013 hPa jako 1013 Pa: jeden hektopaskal to 100 Pa."
+ },
+ "M5:zb:27.3": {
+  "wiemy": [
+   "Masa figurki wynosi około 36 g. Wcześniejszy pomiar jej objętości daje V = 4,1 cm^3.",
+   "Gęstość miedzi wynosi 8900 kg/m^3 = 8,9 g/cm^3, a cynku 7200 kg/m^3 = 7,2 g/cm^3.",
+   "Przyjmij, że figurka składa się tylko z miedzi i cynku oraz że objętości składników się sumują.",
+   "Szukasz części objętości figurki zajmowanej przez miedź."
+  ],
+  "kroki": [
+   "Średnią gęstość figurki obliczysz, dzieląc jej masę przez objętość: ρ = 36 g/4,1 cm^3 ≈ 8,7805 g/cm^3.",
+   "Oznacz przez x część objętości zajmowaną przez miedź. Pozostałą część, czyli 1 − x, zajmuje cynk.",
+   "Masa mieszaniny jest sumą mas składników. Po podzieleniu tej sumy przez całkowitą objętość otrzymujesz ρ = 8,9 g/cm^3 · x + 7,2 g/cm^3 · (1 − x).",
+   "Po wymnożeniu nawiasu: ρ = 8,9 g/cm^3 · x + 7,2 g/cm^3 − 7,2 g/cm^3 · x.",
+   "Zbierz wyrazy z x: ρ = 7,2 g/cm^3 + 1,7 g/cm^3 · x.",
+   "Odejmij 7,2 g/cm^3 i podziel przez 1,7 g/cm^3: x = (ρ − 7,2 g/cm^3)/(1,7 g/cm^3).",
+   "Podstaw gęstość bez zbyt wczesnego zaokrąglania: x = (36/4,1 − 7,2)/1,7 ≈ 0,9297 ≈ 0,93."
+  ],
+  "wynik": "Miedź zajmuje około 0,93 objętości figurki, czyli około 93%.",
+  "blad": "Nie traktuj 93% jako części masy: obliczona wielkość jest stosunkiem objętości miedzi do objętości całej figurki."
+ },
+ "M5:zb:37.2": {
+  "wiemy": [
+   "Kula żyroskopowa jest całkowicie zanurzona w elektrolicie.",
+   "Wzrost temperatury powoduje spadek gęstości elektrolitu. Masa kuli i jej objętość pozostają stałe.",
+   "Masz ustalić, jak zmienią się siła wyporu i ciężar kuli."
+  ],
+  "kroki": [
+   "Siła wyporu jest równa ciężarowi wypartego elektrolitu: F_w = ρ_{elektrolitu} · g · V_{zan}.",
+   "Kula jest całkowicie zanurzona, więc V_{zan} jest jej objętością i pozostaje stałe. Stałe jest też g.",
+   "Gęstość elektrolitu maleje, więc w iloczynie ρ_{elektrolitu} · g · V_{zan} maleje jeden czynnik. Siła wyporu maleje.",
+   "Ciężar kuli wynosi F_g = m · g. Masa kuli i g się nie zmieniają, więc jej ciężar pozostaje taki sam."
+  ],
+  "wynik": "Siła wyporu maleje, a ciężar kuli się nie zmienia; początkowa równowaga tych sił zostaje zaburzona.",
+  "blad": "Nie przypisuj zmiany ciężaru zmianie gęstości elektrolitu: ciężar zależy od masy kuli i g, a nie od gęstości otaczającej cieczy."
+ },
+ "M5:zb:71.1": {
+  "wiemy": [
+   "Dwa otwarte naczynia zawierają jednakowe ilości wody, nalanej po brzegi. Na rysunku słupy wody mają tę samą wysokość h.",
+   "Dno drugiego naczynia ma 2 razy większe pole niż dno pierwszego.",
+   "Porównujesz ciśnienia hydrostatyczne p i parcia F na dna."
+  ],
+  "kroki": [
+   "Ciśnienie hydrostatyczne liczysz ze wzoru p = ρ · g · h. Zależy od gęstości cieczy i głębokości, a nie od kształtu naczynia.",
+   "ρ, g i h są w obu naczyniach takie same, więc p_I = p_{II}.",
+   "Parcie to siła nacisku na dno: F = p · S, gdzie S to pole dna.",
+   "Drugie dno ma pole 2S, więc F_{II} = p · 2S = 2 · F_I.",
+   "Zapisujesz: p_I = p_{II} oraz 2F_I = F_{II}."
+  ],
+  "wynik": "Poprawna odpowiedź: B.",
+  "blad": "Nie myl ciśnienia z parciem: ciśnienie jest to samo, ale większe dno zbiera większą siłę."
+ },
+ "M5:zb:72.1": {
+  "wiemy": [
+   "Słonica ma wszystkie wymiary liniowe 4 razy większe niż słoniątko. Kształt i gęstość są takie same.",
+   "Masz ustalić, które z nich wywiera większe ciśnienie na podłoże."
+  ],
+  "kroki": [
+   "Ciśnienie to siła nacisku podzielona przez pole: p = m · g/S. S to łączne pole stóp.",
+   "Masa zależy od objętości: m = ρ · V. Objętość ma trzy wymiary, więc rośnie 4 · 4 · 4 = 64 razy.",
+   "Pole stóp ma dwa wymiary, więc rośnie 4 · 4 = 16 razy.",
+   "Ciężar rośnie 64 razy, a pole tylko 16 razy.",
+   "Iloraz ciśnień: p_{słonica}/p_{młode} = 64/16 = 4."
+  ],
+  "wynik": "Słonica wywiera 4 razy większe ciśnienie niż słoniątko.",
+  "blad": "Nie zakładaj, że skoro większe zwierzę ma większe stopy, to ciśnienie jest takie samo: ciężar rośnie szybciej niż pole."
+ },
+ "M5:zb:74.2": {
+  "wiemy": [
+   "Para w szybkowarze zaczyna uchodzić przy ciśnieniu 2 barów. Na zewnątrz panuje 1 bar.",
+   "Rurka ma średnicę d = 4 mm = 0,004 m. Szukasz masy ciężarka, który ją zamyka."
+  ],
+  "kroki": [
+   "Od dołu na ciężarek naciska para, a od góry powietrze. Unosi go tylko różnica: Δp = 2 bary − 1 bar = 1 bar = 10^5 Pa.",
+   "Pole otworu to koło: S = π · d^2/4 = π · (0,004)^2/4 ≈ 1,26 · 10^{−5} m^2.",
+   "Siła parcia: F = Δp · S = 10^5 · 1,26 · 10^{−5} ≈ 1,26 N.",
+   "Zawór otwiera się, gdy ta siła zrównuje się z ciężarem: m · g = F.",
+   "m = F/g = 1,26/9,81 kg ≈ 0,13 kg."
+  ],
+  "wynik": "Ciężarek ma masę około 0,13 kg.",
+  "blad": "Nie podstawiaj pełnych 2 barów: ciśnienie atmosferyczne pomaga przytrzymać ciężarek od góry."
+ },
+ "M5:zb:77.3": {
+  "wiemy": [
+   "Cylinder z powietrzem jest zanurzony otwartym końcem tuż pod wodą. Ciśnienie atmosferyczne wynosi 1000 hPa = 100 000 Pa.",
+   "Masz sprawdzić, czy ciśnienie słupa wody o wysokości h = 2 cm = 0,02 m ma znaczenie."
+  ],
+  "kroki": [
+   "Ciśnienie słupa wody: p = ρ · g · h.",
+   "Podstaw: p = 1000 · 10 · 0,02 = 200 Pa (przyjmujesz g ≈ 10 m/s^2).",
+   "Porównaj z atmosferycznym: 200/100 000 = 0,002, czyli 0,2%.",
+   "Ciśnienie powietrza w cylindrze zmienia się więc tylko o 0,2% po uwzględnieniu tej wody.",
+   "Skomentuj: wynik poprzedniego zadania, który zależy od ciśnienia gazu, zmieni się o podobnie mały ułamek."
+  ],
+  "wynik": "Ciśnienie wody to 200 Pa, czyli 0,2% atmosferycznego, więc można je pominąć.",
+  "blad": "Nie zostawiaj centymetrów we wzorze: 2 cm to 0,02 m, inaczej wynik będzie 100 razy za duży."
+ },
+ "M5:zb:78.1": {
+  "wiemy": [
+   "Dwa otwarte naczynia łączy cienka rurka. Woda wlewana do naczynia I przepływa do II.",
+   "Na rysunku górne brzegi są na równi, naczynie I ma wysokość 2 dm, a II 4 dm, więc dno II leży niżej."
+  ],
+  "kroki": [
+   "Zdanie 1. W naczyniach połączonych, otwartych, z jedną cieczą powierzchnie wody stają na tym samym poziomie.",
+   "Dzieje się tak, bo na jednym poziomie ciśnienie w cieczy musi być jednakowe. Objętość naczyń nie gra roli, więc uzasadnienie i zdanie są fałszywe.",
+   "Zauważ też, że objętości to 2 · 2 · 2 = 8 dm^3 i 2 · 1 · 4 = 8 dm^3. Są równe, ale to nie jest przyczyna.",
+   "Zdanie 2. Wyrównanie poziomów nie wymaga, by oba końce rurki były na jednej wysokości. Zdanie jest fałszywe.",
+   "Zdanie 3. Ciśnienie w cieczy przy dnie to ciśnienie atmosferyczne plus ρ · g · h.",
+   "Głębokość w II jest 2 razy większa, więc 2 razy większa jest tylko część ρ · g · h. Atmosferyczna się nie podwaja, zatem całe ciśnienie nie jest 2 razy większe. Zdanie jest fałszywe."
+  ],
+  "wynik": "Odpowiedzi: F, F, F.",
+  "blad": "Nie pomijaj ciśnienia atmosferycznego, gdy pytają o ciśnienie w cieczy, a nie o samo hydrostatyczne."
+ },
+ "M5:zb:79.1": {
+  "wiemy": [
+   "W U-rurce są dwie niemieszające się ciecze. Wzór: ρ_2 = ρ_1 · (h_1 − h_3)/(h_2 − h_3).",
+   "h_3 to poziom granicy cieczy, h_1 i h_2 to poziomy ich powierzchni, wszystkie mierzone od stołu."
+  ],
+  "kroki": [
+   "Zdanie 1. Nad poziomem h_3 ciecz pierwsza ma słup h_1 − h_3, a druga h_2 − h_3.",
+   "Na rysunku słup drugiej cieczy jest wyższy. Oba dają to samo ciśnienie, więc wyższy słup ma mniejszą gęstość: ρ_1 > ρ_2. Prawda.",
+   "Zdanie 2. Ciśnienie ρ · g · h nie zależy od średnicy rurki, więc rurki mogą być różne. Fałsz.",
+   "Zdanie 3. W windzie przyspieszającej w górę zamiast g działa g + a, ale po obu stronach tak samo.",
+   "g + a skraca się w równaniu, więc gęstość nadal można wyznaczyć. Fałsz."
+  ],
+  "wynik": "Odpowiedzi: P, F, F.",
+  "blad": "Nie mierz wysokości słupów od stołu: liczy się wysokość ponad wspólny poziom h_3."
+ },
+ "M5:zb:79.2": {
+  "wiemy": [
+   "Gęstość lewej cieczy to ρ_1, prawej ρ_2. Poziomy od stołu: h_1, h_2 i granica cieczy h_3.",
+   "Masz wyprowadzić wzór na ρ_2."
+  ],
+  "kroki": [
+   "Wybierz poziom h_3, czyli granicę cieczy. Poniżej jest tylko jedna ciecz, więc po obu stronach U-rurki ciśnienie na tym poziomie jest równe.",
+   "Po lewej: ciśnienie atmosferyczne plus słup cieczy pierwszej: p_{atm} + ρ_1 · g · (h_1 − h_3).",
+   "Po prawej: p_{atm} + ρ_2 · g · (h_2 − h_3).",
+   "Porównaj obie strony: p_{atm} + ρ_1 g (h_1 − h_3) = p_{atm} + ρ_2 g (h_2 − h_3).",
+   "Odejmij p_{atm} i podziel przez g: ρ_1 (h_1 − h_3) = ρ_2 (h_2 − h_3).",
+   "Podziel przez (h_2 − h_3) i otrzymujesz wzór."
+  ],
+  "wynik": "ρ_2 = ρ_1 · (h_1 − h_3)/(h_2 − h_3).",
+  "blad": "Nie wstawiaj samych h_1 i h_2: wysokość słupa to różnica poziomów."
+ },
+ "M5:zb:79.3": {
+  "wiemy": [
+   "Z górnej części rurki odpompowano część powietrza, więc jest tam ciśnienie p mniejsze od atmosferycznego.",
+   "Ciecz ρ_1 sięga w rurce do h_2, a w naczyniu do h_1. Ciecz ρ_2 sięga w rurce do h_3, a w naczyniu do h_4."
+  ],
+  "kroki": [
+   "Patrz na lewą stronę, na poziomie powierzchni cieczy w naczyniu (h_1).",
+   "Na zewnątrz rurki działa tam p_{atm}. W rurce na tym poziomie działa p powietrza plus słup cieczy o wysokości h_2 − h_1.",
+   "Równowaga: p + (h_2 − h_1) · ρ_1 · g = p_{atm}.",
+   "Tak samo po prawej, na poziomie h_4: p_{atm} = p + (h_3 − h_4) · ρ_2 · g.",
+   "Połącz oba zapisy w jeden łańcuch równości."
+  ],
+  "wynik": "p + (h_2 − h_1) · ρ_1 · g = p_{atm} = p + (h_3 − h_4) · ρ_2 · g.",
+  "blad": "Nie zapomnij o ciśnieniu p nad cieczą: nie jest tam próżnia."
+ },
+ "M5:zb:80.1": {
+  "wiemy": [
+   "Naczynie ma dno o polu S = 100 cm^2 z zaklejonym otworem o polu 4 cm^2. Jest w nim 1 kg wody i waga pokazuje 1 kg.",
+   "Szukasz wskazania wagi tuż po odpadnięciu zaklejki, zanim woda zacznie wypływać."
+  ],
+  "kroki": [
+   "Naczynie ma kształt walca, więc cały ciężar wody opiera się na dnie: F_0 = p · S.",
+   "Po odpadnięciu zaklejki wysokość wody jest jeszcze taka sama, więc ciśnienie p przy dnie się nie zmienia.",
+   "Zmienia się pole dna, o które woda się opiera: zostaje 100 − 4 = 96 cm^2.",
+   "Siła działająca na naczynie spada w tym samym stosunku: F_1 = F_0 · 96/100.",
+   "Waga pokazuje m_1 = 1 kg · 0,96 = 0,96 kg."
+  ],
+  "wynik": "Waga wskaże 0,96 kg.",
+  "blad": "Nie zakładaj, że waga nadal pokaże 1 kg, bo woda jeszcze nie wypłynęła: woda nad otworem nie ma już o co się oprzeć."
+ },
+ "M5:zb:80.2": {
+  "wiemy": [
+   "Woda wylewa się przez otwór w dnie, więc jej poziom w naczyniu stale się obniża.",
+   "Pytasz, jak zmienia się prędkość wypływu i dlaczego."
+  ],
+  "kroki": [
+   "Wodę przez otwór wypycha ciśnienie słupa wody: p = ρ · g · h.",
+   "Z upływem czasu wysokość h maleje, więc maleje też ciśnienie przy dnie.",
+   "Mniejsze ciśnienie słabiej rozpędza strumień, więc woda wypływa coraz wolniej (3).",
+   "Uzasadnieniem jest spadek ciśnienia na dnie (A).",
+   "Stałe pole otworu (B) i rosnąca masa wody, która wypłynęła (C), nie mówią, co zmienia prędkość."
+  ],
+  "wynik": "Poprawny wybór: 3 A.",
+  "blad": "Nie wybieraj zdania tylko dlatego, że jest prawdziwe: uzasadnienie musi tłumaczyć zmianę prędkości."
+ },
+ "M5:zb:81.1": {
+  "wiemy": [
+   "Dwa naczynia mają wodę do tej samej wysokości h i jednakowe poziome dna o bokach a.",
+   "Drugie naczynie mieści o połowę mniej wody. Porównujesz siły nacisku na dna."
+  ],
+  "kroki": [
+   "Ciśnienie przy dnie zależy od głębokości: p = ρ · g · h. Wysokość h jest ta sama, więc ciśnienia są równe.",
+   "Siła nacisku na dno to F = p · S.",
+   "Oba dna mają pole S = a^2.",
+   "Zatem siły są takie same (2), bo ciśnienie na dnie jest takie samo (B).",
+   "W drugim naczyniu wody jest mniej, ale ukośna ściana też naciska na wodę i ma składową skierowaną w dół. To ona uzupełnia brakującą siłę."
+  ],
+  "wynik": "Poprawny wybór: 2 B.",
+  "blad": "Nie utożsamiaj nacisku na dno z ciężarem wody: jest tak tylko w naczyniu o pionowych ścianach."
+ },
+ "M5:zb:82.1": {
+  "wiemy": [
+   "Stalowy dzwon w kształcie walca jest opuszczany w głąb zbiornika. W środku ma powietrze, które zachowuje się jak gaz doskonały."
+  ],
+  "kroki": [
+   "Zdanie 1. Im głębiej, tym większe ciśnienie wody. Woda ściska powietrze w dzwonie, więc jego ciśnienie rośnie. Prawda.",
+   "Zdanie 2. Siła wyporu to F_w = ρ · g · V, gdzie V to objętość wypartej wody: stali i powietrza w dzwonie.",
+   "Ściskane powietrze zajmuje coraz mniej miejsca, a do dzwonu wchodzi woda. V maleje, więc wypór maleje. Fałsz.",
+   "Zdanie 3. Dzwon tonie sam tylko wtedy, gdy jego ciężar jest większy od wyporu.",
+   "Cienkie ścianki to mało stali i dużo powietrza. Wtedy ciężar może być mniejszy od wyporu i dzwon bez obciążenia się nie zanurzy.",
+   "Istnieje więc graniczna grubość ścianek. Prawda."
+  ],
+  "wynik": "Odpowiedzi: P, F, P.",
+  "blad": "Nie mów, że wypór rośnie z głębokością: woda ma stałą gęstość, a zmienia się tylko wyparta objętość."
+ },
+ "M5:zb:82.2": {
+  "wiemy": [
+   "Dzwon wisi na linie i jest opuszczany bardzo powoli ruchem jednostajnym.",
+   "Masz narysować siły, nazwać je i podać siłę wypadkową."
+  ],
+  "kroki": [
+   "W dół działa siła ciężkości Q. Rysujesz strzałkę ze środka dzwonu w dół.",
+   "W górę działa siła wyporu F_w.",
+   "W górę działa też siła naciągu liny N.",
+   "Ruch jednostajny po linii prostej oznacza zerowe przyspieszenie. Z pierwszej zasady dynamiki siły się równoważą.",
+   "Zatem F_w + N = Q. Strzałka Q musi być tak długa jak obie strzałki górne razem."
+  ],
+  "wynik": "Siły: ciężar Q (w dół), wypór F_w i naciąg liny N (w górę); siła wypadkowa jest równa zeru.",
+  "blad": "Nie rysuj siły w dół „w kierunku ruchu”: ruch jednostajny nie wymaga niezrównoważonej siły."
+ },
+ "M5:zb:82.3": {
+  "wiemy": [
+   "Na powierzchni w dzwonie jest ciśnienie 1000 hPa. Dzwon schodzi aż na dno, czyli około 300 m. Gęstość wody jest stała."
+  ],
+  "kroki": [
+   "Powietrze w dzwonie jest ściskane przez wodę i ma w przybliżeniu takie ciśnienie jak woda na tej głębokości.",
+   "p = p_{atm} + ρ · g · h.",
+   "Pierwszy składnik to punkt startowy wykresu: przy h = 0 zaznaczasz 1000 hPa.",
+   "Drugi rośnie proporcjonalnie do głębokości, więc wykres jest linią prostą wznoszącą się.",
+   "Skala: każde 10 m wody dodaje około 1000 hPa. Na 300 m wychodzi około 30 000 hPa, czyli razem około 30 400 hPa.",
+   "Narysuj oś poziomą h (m), pionową p (hPa) i odcinek prosty od punktu (0; 1000)."
+  ],
+  "wynik": "Wykres to rosnący odcinek prostej, zaczynający się od 1000 hPa przy h = 0.",
+  "blad": "Nie zaczynaj wykresu w zerze: przy powierzchni w dzwonie jest już ciśnienie atmosferyczne."
+ },
+ "M5:zb:98.1": {
+  "wiemy": [
+   "W cieczy termometru Galileusza jest kilka pływaków o różnych gęstościach.",
+   "Gdy ciecz się ogrzewa, rozszerza się i jej gęstość maleje."
+  ],
+  "kroki": [
+   "Pływak pływa całkowicie zanurzony wtedy, gdy jego gęstość równa się gęstości cieczy.",
+   "Zdanie 1. Każdy pływak ma to robić przy innej temperaturze, więc ma inną gęstość. Przy równej objętości oznacza to inne masy. Prawda.",
+   "Zdanie 2. Pływak cięższy od cieczy opada. Pływak nr 1 leży najniżej, więc ma największą gęstość. Prawda.",
+   "Zdanie 3. Żeby wskazanie się zmieniło, ciepło musi przejść przez szkło i ogrzać albo ochłodzić całą ciecz.",
+   "To trwa długo, więc termometr reaguje wolno. Zdanie 3 jest fałszywe."
+  ],
+  "wynik": "Odpowiedzi: P, P, F.",
+  "blad": "Nie porównuj samych mas pływaków o różnej objętości: o tonięciu decyduje gęstość."
+ },
+ "M5:zb:98.3": {
+  "wiemy": [
+   "Pływak nr 3 ma napis 25°C i unosi się swobodnie. Pływak nr 2 leży niżej. Sąsiednie napisy różnią się o 5°C."
+  ],
+  "kroki": [
+   "Pływak nr 2 w tej temperaturze opada, więc ma większą gęstość niż pływak nr 3.",
+   "Żeby się unosił swobodnie, ciecz musi być gęstsza, tak jak on.",
+   "Ciecz staje się gęstsza, gdy się ochładza.",
+   "Pływakowi nr 2 odpowiada więc temperatura niższa od 25°C.",
+   "Różnica sąsiednich napisów to 5°C: 25°C − 5°C = 20°C."
+  ],
+  "wynik": "Na pływaku nr 2 powinno być 20°C, bo ma większą gęstość i pływa w chłodniejszej cieczy.",
+  "blad": "Nie przypisuj niższemu pływakowi wyższej temperatury: cieplejsza ciecz jest rzadsza, więc gęstszy pływak by w niej tonął."
+ },
+ "M5:own:5.1": {
+  "wiemy": [
+   "Pływak ma masę 1,2 kg i objętość 2 dm^3. W wodzie (ρ = 1000 kg/m^3) pływa. W cieczy X wypiera 1,5 dm^3.",
+   "Szukasz objętości zanurzonej w wodzie, gęstości cieczy X i siły wyporu. g = 9,81 m/s^2."
+  ],
+  "kroki": [
+   "Pływak pływa swobodnie, więc siła wyporu równoważy ciężar: F_w = m · g.",
+   "F_w = 1,2 · 9,81 = 11,772 N. Tyle samo w wodzie i w cieczy X.",
+   "Wypór to ciężar wypartej cieczy: F_w = ρ · g · V_{zan}. Po porównaniu z m · g przyspieszenie g się skraca: m = ρ · V_{zan}.",
+   "W wodzie: V_{zan} = m/ρ = 1,2/1000 = 0,0012 m^3 = 1,2 dm^3.",
+   "W cieczy X: ρ_X = m/V_{zan} = 1,2/0,0015 = 800 kg/m^3."
+  ],
+  "wynik": "V_{zan} = 1,2 dm^3, ρ_X = 800 kg/m^3, F_w = 11,772 N.",
+  "blad": "Nie podstawiaj całej objętości 2 dm^3: wypór tworzy tylko część zanurzona."
+ },
+ "M5:own:5.2": {
+  "wiemy": [
+   "Tłoki prasy hydraulicznej mają pola S_1 = 5 cm^2 i S_2 = 30 cm^2 i są na jednym poziomie.",
+   "Na mały tłok działasz dodatkową siłą ΔF_1 = 15 N."
+  ],
+  "kroki": [
+   "Zamień pola na metry kwadratowe: S_1 = 5 · 10^{−4} m^2, S_2 = 30 · 10^{−4} m^2.",
+   "Przyrost ciśnienia to siła przez pole: Δp = ΔF_1/S_1 = 15/(5 · 10^{−4}) = 30 000 Pa.",
+   "Prawo Pascala: ten przyrost ciśnienia rozchodzi się w całej cieczy, więc działa też na duży tłok.",
+   "Przyrost siły: ΔF_2 = Δp · S_2 = 30 000 · 30 · 10^{−4} = 90 N.",
+   "Kontrola: duże pole jest 6 razy większe, więc siła też 6 razy większa: 6 · 15 = 90 N."
+  ],
+  "wynik": "Δp = 30 000 Pa, ΔF_2 = 90 N.",
+  "blad": "Nie przenoś na duży tłok tej samej siły: przenosi się ciśnienie, a nie siła."
+ },
+ "M5:own:5.3": {
+  "wiemy": [
+   "Ciecz barometru ma gęstość 10 000 kg/m^3. Ciśnienie atmosferyczne to 98 150 Pa, a para w rurce nad cieczą ma 50 Pa. g = 9,81 m/s^2.",
+   "Liczysz wysokość słupa z poprawką na parę i bez niej."
+  ],
+  "kroki": [
+   "Na poziomie cieczy w zbiorniku ciśnienie z zewnątrz równa się ciśnieniu w rurce: p_{atm} = p_{pary} + ρ · g · h.",
+   "Z parą: h = (p_{atm} − p_{pary})/(ρ · g) = (98 150 − 50)/(10 000 · 9,81).",
+   "h = 98 100/98 100 = 1 m, czyli 1000 mm (cztery cyfry znaczące: 1,000 · 10^3 mm).",
+   "Bez pary: h_0 = 98 150/98 100 m ≈ 1,0005097 m ≈ 1000,51 mm.",
+   "Do czterech cyfr znaczących to 1001 mm.",
+   "Wyniki różnią się na czwartej cyfrze, więc przy tej dokładności pary nie wolno pominąć."
+  ],
+  "wynik": "h = 1000 mm z poprawką i 1001 mm bez niej; poprawka zmienia wynik.",
+  "blad": "Nie zaokrąglaj przed porównaniem do dwóch czy trzech cyfr, bo różnica zniknie."
+ }
+}
