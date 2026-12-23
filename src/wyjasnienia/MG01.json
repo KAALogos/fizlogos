@@ -1,0 +1,108 @@
+{
+ "MG01:zb:53.1": {
+  "wiemy": [
+   "Pole jednego długiego prostego przewodu z prądem I_1."
+  ],
+  "kroki": [
+   "B = μ_0·I/(2πr).",
+   "Odległość jest w mianowniku: 2 razy dalej, 2 razy słabsze pole.",
+   "To hiperbola: szybko maleje, ale nie dochodzi do zera."
+  ],
+  "wynik": "Poprawny wykres: C.",
+  "blad": "Zależność 1/r to nie prosta."
+ },
+ "MG01:zb:53.2": {
+  "wiemy": [
+   "Prądy 5 A i 10 A w tę samą stronę, wykresy B_1(r) i B_2(r)."
+  ],
+  "kroki": [
+   "Przecięcie wykresów: oba pola mają tę samą wartość.",
+   "Reguła prawej dłoni: między przewodami z prądami w tę samą stronę pola mają przeciwne zwroty.",
+   "Równe i przeciwne wektory dają zero."
+  ],
+  "wynik": "Takie same; przeciwne; równe zeru.",
+  "blad": "Równe wartości to jeszcze nie ten sam wektor."
+ },
+ "MG01:zb:63.3": {
+  "wiemy": [
+   "Czujnik pokazuje 0,03 mT przy wyłączonym zasilaniu."
+  ],
+  "kroki": [
+   "W zwojnicy nie płynie prąd, więc nie ona wytwarza pole.",
+   "Zostaje pole, które jest wszędzie: ziemskie."
+  ],
+  "wynik": "Pole magnetyczne Ziemi.",
+  "blad": "To nie jest uszkodzenie czujnika."
+ },
+ "MG01:zb:63.4": {
+  "wiemy": [
+   "Zwojnica długości 5 cm, tabela B od I."
+  ],
+  "kroki": [
+   "Narysuj punkty i prostą przez zero.",
+   "Nachylenie B/I ≈ 7,1 mT/A.",
+   "B = μ_0·N·I/l, więc N = (B/I)·l/μ_0.",
+   "N = 7,1·10^{−3}·0,05/(4π·10^{−7}) ≈ 281."
+  ],
+  "wynik": "N ≈ 281 zwojów.",
+  "blad": "Zamień mT na T i cm na m."
+ },
+ "MG01:zb:66.1": {
+  "wiemy": [
+   "Lewitron to magnes: S u góry, N na dole."
+  ],
+  "kroki": [
+   "Narysuj zamknięte pętle jak dla magnesu sztabkowego.",
+   "Na zewnątrz magnesu strzałki biegną od N (na dole) do S (na górze)."
+  ],
+  "wynik": "Linie jak dla magnesu sztabkowego, zwrot od N do S na zewnątrz.",
+  "blad": "Linie się nie przecinają."
+ },
+ "MG01:zb:66.4": {
+  "wiemy": [
+   "Bączek unosi się nad magnesem."
+  ],
+  "kroki": [
+   "Energia jest zachowana jak zawsze. Zdanie 1 fałszywe.",
+   "Unosi się, więc coś równoważy ciężar: siła magnetyczna. Zdanie 2 prawdziwe.",
+   "Plastik prawie nie zmienia pola. Zdanie 3 fałszywe."
+  ],
+  "wynik": "Odpowiedzi: F, P, F.",
+  "blad": "Lewitacja nie łamie zasad fizyki."
+ },
+ "MG01:own:1.1": {
+  "wiemy": [
+   "A = 2 A, B = 4 A, odległość 12 cm, punkt w połowie (6 cm)."
+  ],
+  "kroki": [
+   "B = 2·10^{−7}·I/r.",
+   "A: 6,7 μT w górę rysunku, B: 13,3 μT w dół (reguła prawej dłoni).",
+   "Przeciwne, więc odejmij: 6,7 μT."
+  ],
+  "wynik": "B ≈ 6,67 μT, w dół rysunku.",
+  "blad": "r to odległość od każdego przewodu, 6 cm, nie 12."
+ },
+ "MG01:own:1.2": {
+  "wiemy": [
+   "Szukamy punktu x od A, gdzie pola mają równe wartości."
+  ],
+  "kroki": [
+   "2/x = 4/(12 − x).",
+   "2·(12 − x) = 4x, więc 24 = 6x.",
+   "x = 4 cm."
+  ],
+  "wynik": "4 cm od A.",
+  "blad": "Bliżej słabszego prądu."
+ },
+ "MG01:own:1.3": {
+  "wiemy": [
+   "Prąd w B płynie teraz w dół."
+  ],
+  "kroki": [
+   "Zwrot pola B się odwraca: między przewodami oba pola wskazują w tę samą stronę i się dodają.",
+   "Prądy przeciwne się odpychają."
+  ],
+  "wynik": "Pole między nimi rośnie; przewody się odpychają.",
+  "blad": "Zgodne prądy się przyciągają, przeciwne odpychają."
+ }
+}

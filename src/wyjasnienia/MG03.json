@@ -1,0 +1,100 @@
+{
+ "MG03:informator-16:16.1": {
+  "wiemy": [
+   "Magnes oddala się od pierścienia; strumień maleje."
+  ],
+  "kroki": [
+   "Prąd indukowany przeciwdziała zmianie: pierścień „chce zatrzymać” magnes, więc się przyciągają. Zdanie 1 prawdziwe.",
+   "Zbliżanie i oddalanie dają przeciwne zmiany strumienia, więc przeciwne prądy. Zdanie 2 prawdziwe.",
+   "Szybsza zmiana to większa SEM i prąd. Zdanie 3 prawdziwe."
+  ],
+  "wynik": "Odpowiedzi: P, P, P.",
+  "blad": "Reguła Lenza: przeciw zmianie, nie przeciw polu."
+ },
+ "MG03:informator-16:16.3": {
+  "wiemy": [
+   "B_1 w prawo, później B_2 słabsze."
+  ],
+  "kroki": [
+   "B_2 narysuj w prawo, krótszy niż B_1.",
+   "ΔB = B_2 − B_1 wskazuje w lewo.",
+   "Pole indukowane przeciwdziała zmianie: w prawo."
+  ],
+  "wynik": "B_2 w prawo, ΔB w lewo, B_ind w prawo.",
+  "blad": "B_ind jest przeciwne do ΔB, a nie do B."
+ },
+ "MG03:zb:157.2": {
+  "wiemy": [
+   "Wirnik kręci się coraz szybciej, strumień od −1 do 1 Wb."
+  ],
+  "kroki": [
+   "Amplituda SEM rośnie proporcjonalnie do częstotliwości.",
+   "Przy ok. 1 Hz SEM ma ok. 7 V (z wykresu).",
+   "Przy 5 Hz: 5 razy więcej, ok. 35 V.",
+   "Kontrola: 2π·5·1 ≈ 31 V, ten sam rząd."
+  ],
+  "wynik": "ε_max ≈ 35 V (z rachunku 2πfΦ ok. 31 V).",
+  "blad": "To oszacowanie z odczytu, stąd różnica."
+ },
+ "MG03:zb:157.3": {
+  "wiemy": [
+   "Rozruch prądnicy, potem ruch jednostajny."
+  ],
+  "kroki": [
+   "U_max/√2 działa tylko dla sinusoidy o stałej amplitudzie. Zdanie 1 fałszywe.",
+   "SEM rośnie z częstotliwością. Zdanie 2 prawdziwe.",
+   "SEM jest proporcjonalna do liczby zwojów. Zdanie 3 fałszywe."
+  ],
+  "wynik": "Odpowiedzi: F, P, F.",
+  "blad": "Przy rozruchu amplituda się zmienia."
+ },
+ "MG03:zb:166.1": {
+  "wiemy": [
+   "Zmywarka: moc 1900–2200 W, grzałka 1800 W, sieć 220–240 V."
+  ],
+  "kroki": [
+   "1800 W to grzałka, nie silnik. Zdanie 1 fałszywe.",
+   "To prąd przemienny, natężenie się zmienia. Zdanie 2 fałszywe.",
+   "Amplituda: 240·√2 ≈ 339 V. Zdanie 3 prawdziwe."
+  ],
+  "wynik": "Odpowiedzi: F, F, P.",
+  "blad": "Napięcie sieci to wartość skuteczna."
+ },
+ "MG03:own:3.1": {
+  "wiemy": [
+   "N = 200, S = 40 cm^2, B od 0,50 do 0,10 T w 80 ms."
+  ],
+  "kroki": [
+   "S = 0,0040 m^2.",
+   "Φ_0 = B·S = 0,0020 Wb = 2,0 mWb.",
+   "ΔΦ = 0,40·0,0040 = 0,0016 Wb.",
+   "ε = N·ΔΦ/Δt = 200·0,0016/0,08 = 4,0 V."
+  ],
+  "wynik": "Φ_0 = 2,0 mWb, ε = 4,0 V.",
+  "blad": "cm^2 to 10^{−4} m^2."
+ },
+ "MG03:own:3.2": {
+  "wiemy": [
+   "Strumień maleje."
+  ],
+  "kroki": [
+   "Pole indukowane podtrzymuje strumień: ma zwrot zgodny z zewnętrznym.",
+   "Czas 2 razy krótszy: SEM 2 razy większa."
+  ],
+  "wynik": "Zgodne z polem zewnętrznym; SEM podwaja się.",
+  "blad": "Przy malejącym polu indukowane nie jest przeciwne."
+ },
+ "MG03:own:3.3": {
+  "wiemy": [
+   "n_1 = 1200, n_2 = 120, U_1 = 230 V, I_2 = 1,5 A."
+  ],
+  "kroki": [
+   "U_2 = 230·120/1200 = 23 V.",
+   "Amplituda: 23·√2 ≈ 32,5 V.",
+   "I_1 = I_2·n_2/n_1 = 0,15 A.",
+   "P = U_2·I_2 = 34,5 W."
+  ],
+  "wynik": "U_2 = 23 V, U_max ≈ 32,5 V, I_1 = 0,15 A, P = 34,5 W.",
+  "blad": "Napięcie i prąd zmieniają się odwrotnie."
+ }
+}

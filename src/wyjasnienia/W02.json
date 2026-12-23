@@ -1,0 +1,461 @@
+{
+ "W02:zb:166.3": {
+  "wiemy": [
+   "Instrukcja zmywarki z jednostkami ciśnienia."
+  ],
+  "kroki": [
+   "Jednostka to paskal „Pa”: zapis „Mpa” jest błędny.",
+   "Sprawdź przeliczenie: 1 N/cm^2 = 10^4 Pa, więc 3 N/cm^2 = 0,03 MPa, a nie 0,01 MPa."
+  ],
+  "wynik": "Np. „0,03–1,0 MPa” zamiast „0,01–1,0 Mpa”.",
+  "blad": "Przedrostek M wielką literą, symbol jednostki od nazwiska też."
+ },
+ "W02:zb:63.2": {
+  "wiemy": [
+   "b = 0,1 cm, d = 2 μm, I = 2 A, R_H = 7,44·10^{−11}, dokładność 1 mT."
+  ],
+  "kroki": [
+   "U_H = R_H·I·B/d.",
+   "Najmniejsza zmiana B = 0,001 T daje zmianę napięcia:",
+   "U = 7,44·10^{−11}·2·0,001/(2·10^{−6}) ≈ 7,4·10^{−8} V."
+  ],
+  "wynik": "Czułość rzędu 10^{−8} V.",
+  "blad": "d to grubość (wzdłuż pola), nie szerokość."
+ },
+ "W02:zb:64.4": {
+  "wiemy": [
+   "Thomson wyznaczał e/m, a osobno e i m."
+  ],
+  "kroki": [
+   "Porównaj względne różnice jego wyników z tablicowymi e/m ≈ 1,76·10^{11} C/kg, e ≈ 1,6·10^{−19} C, m ≈ 9,11·10^{−31} kg.",
+   "Najmniejsza różnica procentowa jest dla ilorazu e/m."
+  ],
+  "wynik": "Poprawna odpowiedź: B (najdokładniej e/m).",
+  "blad": "Porównuj błędy w procentach, nie w jednostkach."
+ },
+ "W02:zb:122.4": {
+  "wiemy": [
+   "T = 2,00 ± 0,02 s, l = 1,000 ± 0,002 m."
+  ],
+  "kroki": [
+   "g = 4π^2·l/T^2 ≈ 9,87 m/s^2.",
+   "Δg/g = Δl/l + 2ΔT/T = 0,002 + 0,02 = 0,022."
+  ],
+  "wynik": "g ≈ 9,86 m/s^2; Δg/g = 2,2%.",
+  "blad": "Przy kwadracie niepewność okresu liczy się podwójnie."
+ },
+ "W02:zb:122.5": {
+  "wiemy": [
+   "T = 2,79 ± 0,02 s, l = 2,00 ± 0,02 m."
+  ],
+  "kroki": [
+   "Niepewność względna długości: 0,02/2 = 1,0%.",
+   "Okresu (liczona 2 razy): 2·0,02/2,79 ≈ 1,4%."
+  ],
+  "wynik": "Większy wpływ ma pomiar czasu.",
+  "blad": "Sam okres ma małą niepewność, ale w g wchodzi w kwadracie."
+ },
+ "W02:zb:123.3": {
+  "wiemy": [
+   "g = 10,38; g = 4π^2/tg α."
+  ],
+  "kroki": [
+   "Narysuj przez punkty najbardziej stromą i najmniej stromą prostą.",
+   "Stroma (duży tg α) daje małe g, łagodna duże g.",
+   "g_min ≈ 9,86, g_max ≈ 10,85 m/s^2.",
+   "Δg = (g_max − g_min)/2 ≈ 0,5 m/s^2."
+  ],
+  "wynik": "g = (10,4 ± 0,5) m/s^2.",
+  "blad": "Niepewność to połowa rozrzutu."
+ },
+ "W02:zb:123.4": {
+  "wiemy": [
+   "Okres wahadła porównywano „na oko”."
+  ],
+  "kroki": [
+   "Szukasz kroku bez przyrządu: ocena, czy oba wahadła drgają z tym samym okresem.",
+   "Od niej zależy dobrana długość, a więc g."
+  ],
+  "wynik": "Decydowała ocena równości okresów (dobór długości).",
+  "blad": "Wskazania prędkości są dokładniejsze niż obserwacja."
+ },
+ "W02:zb:125.3": {
+  "wiemy": [
+   "Pomiar długości słupa cieczy z okresu drgań."
+  ],
+  "kroki": [
+   "Mierz czas wielu okresów i powtórz pomiar.",
+   "Użyj dokładniejszego pomiaru czasu (fotokomórka) albo szerszego węża o mniejszym tłumieniu."
+  ],
+  "wynik": "Np.: wiele okresów; fotokomórka.",
+  "blad": "Podaj warunki, które naprawdę zmniejszają błąd."
+ },
+ "W02:zb:129.1": {
+  "wiemy": [
+   "Tabela f od długości struny l; niepewności 2 cm i 20 Hz."
+  ],
+  "kroki": [
+   "Oś pozioma l w cm, pionowa f w Hz, skala na całą kartkę.",
+   "Przy każdym punkcie krzyżyk: ±2 cm w poziomie, ±20 Hz w pionie.",
+   "Poprowadź gładką krzywą (f ∼ 1/l), nie łamaną."
+  ],
+  "wynik": "Malejąca krzywa przechodząca przez prostokąty niepewności.",
+  "blad": "To nie jest prosta."
+ },
+ "W02:zb:131.5": {
+  "wiemy": [
+   "n = 1,41, Δn = 0,01."
+  ],
+  "kroki": [
+   "Niepewność względna: Δn/n.",
+   "0,01/1,41 = 0,00709."
+  ],
+  "wynik": "≈ 0,71%.",
+  "blad": "Dzielisz przez n, a nie mnożysz."
+ },
+ "W02:zb:133.4": {
+  "wiemy": [
+   "Ta sama niepewność Δy, trzy pomiary."
+  ],
+  "kroki": [
+   "Niepewność względna: Δy/y.",
+   "Licznik stały, więc im większe y, tym mniejsza.",
+   "Największe y_2 jest w pomiarze 3."
+  ],
+  "wynik": "Poprawna odpowiedź: C.",
+  "blad": "Małe odległości mierzy się względnie gorzej."
+ },
+ "W02:zb:135.5": {
+  "wiemy": [
+   "x = 37,3 cm, l = 80 cm."
+  ],
+  "kroki": [
+   "sin α = x/√(l^2 + x^2) ≈ 0,423.",
+   "tg α = x/l ≈ 0,466.",
+   "Błąd: (0,466 − 0,423)/0,423 ≈ 0,10."
+  ],
+  "wynik": "Δλ/λ ≈ 10%.",
+  "blad": "Przybliżenie działa tylko dla małych kątów."
+ },
+ "W02:zb:185.3": {
+  "wiemy": [
+   "Tekst o neutrinach."
+  ],
+  "kroki": [
+   "Znajdź słowo niepasujące do treści.",
+   "„Astronomia neutronowa” powinna brzmieć „neutrinowa”."
+  ],
+  "wynik": "„…pozagalaktyczna astronomia neutrinowa opierała się wyłącznie na ich pomiarach.”",
+  "blad": "Neutron i neutrino to różne cząstki."
+ },
+ "W02:zb:185.4": {
+  "wiemy": [
+   "Neutrina „przenikają nas i Ziemię jak duchy”."
+  ],
+  "kroki": [
+   "Skoro przenikają, to oddziałują bardzo słabo.",
+   "Więc przechodzą przez atmosferę i skorupę."
+  ],
+  "wynik": "Poprawny wybór: 2 C.",
+  "blad": "Słabo to nie to samo co wcale: czasem się je łapie."
+ },
+ "W02:zb:187.1": {
+  "wiemy": [
+   "Tekst o Fobosie."
+  ],
+  "kroki": [
+   "Fobos jest tak blisko Marsa, że Mars zasłania z niego Słońce. Zdanie 1 prawdziwe.",
+   "Grawitacja jest bardzo słaba: mocne pchnięcie odrzuci sondę. Zdanie 2 prawdziwe.",
+   "Fobos jest bardzo ciemny. Zdanie 3 fałszywe."
+  ],
+  "wynik": "Odpowiedzi: P, P, F.",
+  "blad": "Odpowiadaj z tekstu, nie z domysłów."
+ },
+ "W02:zb:10.2": {
+  "wiemy": [
+   "Masy 0–500 g, wydłużenie 0–1,5 cm (±0,1 cm)."
+  ],
+  "kroki": [
+   "Siła to ciężar: F = m·g (0, 1, 2, …, 5 N).",
+   "Na osi poziomej F, na pionowej x, słupki ±0,1 cm, prosta.",
+   "Nachylenie ≈ 0,3 cm/N.",
+   "x = F/k, więc k = 1/nachylenie = 1/0,003 m/N ≈ 333 N/m."
+  ],
+  "wynik": "k ≈ 333 N/m.",
+  "blad": "Nachylenie tego wykresu to 1/k, nie k."
+ },
+ "W02:zb:24.3": {
+  "wiemy": [
+   "Siła ciągnąca przy ruchu jednostajnym dla różnych nacisków."
+  ],
+  "kroki": [
+   "Ruch jednostajny: siła ciągnąca = tarcie = f·F_N.",
+   "Do punktów dodaj pionowe słupki ±0,1 N.",
+   "Prosta przez zero; nachylenie ≈ 6,0/7 ≈ 0,85."
+  ],
+  "wynik": "f ≈ 0,85.",
+  "blad": "Poziomych słupków nie rysuj: nacisk jest dokładny."
+ },
+ "W02:zb:25.1": {
+  "wiemy": [
+   "Tabela a od sin α. a = g·sin α/(k + 1)."
+  ],
+  "kroki": [
+   "Narysuj a w funkcji sin α: prosta przez zero.",
+   "Nachylenie A ≈ 5,7 m/s^2.",
+   "g/(k + 1) = A, więc k = g/A − 1 ≈ 0,72.",
+   "Pełny walec ma k = 0,5. Mamy więcej."
+  ],
+  "wynik": "k ≈ 0,72: walec wydrążony.",
+  "blad": "Większe k oznacza masę dalej od osi."
+ },
+ "W02:zb:26.3": {
+  "wiemy": [
+   "Czasy dla 5 długości, podpórka 1 cm na 1 m."
+  ],
+  "kroki": [
+   "a = 2s/t^2: ok. 0,098; 0,097; 0,096; 0,095; 0,094 m/s^2.",
+   "Średnia ≈ 0,096.",
+   "sin α = 1 cm/100 cm = 0,01.",
+   "g = a/sin α ≈ 9,6 m/s^2."
+  ],
+  "wynik": "g_śr ≈ 9,6 m/s^2.",
+  "blad": "Bez tarcia a = g·sin α, nie g."
+ },
+ "W02:zb:27.4": {
+  "wiemy": [
+   "Wieszak jako dźwignia, mniejsze odległości w drugim pomiarze."
+  ],
+  "kroki": [
+   "Momenty sił to F·r: mniejsze r daje mniejsze momenty.",
+   "Wieszak słabiej reaguje na drobny błąd położenia, więc trudniej trafić w poziom.",
+   "Poza tym względny błąd odczytu małych odległości jest większy."
+  ],
+  "wynik": "Poprawny wybór: 1 C.",
+  "blad": "Długie ramiona to dokładniejsza waga."
+ },
+ "W02:zb:28.1": {
+  "wiemy": [
+   "Wysokości i czasy spadania kropel; niepewność t^2 = 0,02 s^2."
+  ],
+  "kroki": [
+   "Dla każdej wysokości policz średni czas.",
+   "Podnieś go do kwadratu.",
+   "Poziomo t^2, pionowo h; słupki poziome ±0,02 s^2 i pionowe ±5 mm.",
+   "Poprowadź prostą."
+  ],
+  "wynik": "Prosta h od t^2.",
+  "blad": "Najpierw średnia, potem kwadrat."
+ },
+ "W02:zb:28.2": {
+  "wiemy": [
+   "Prosta h(t^2), h = g·t^2/2."
+  ],
+  "kroki": [
+   "Nachylenie prostej to g/2.",
+   "Odczytaj dwa punkty prostej i policz tg α ≈ 5 m/s^2.",
+   "g = 2·tg α ≈ 10 m/s^2."
+  ],
+  "wynik": "g ≈ 10 m/s^2.",
+  "blad": "Nie zapomnij pomnożyć przez 2."
+ },
+ "W02:zb:28.3": {
+  "wiemy": [
+   "Pytanie o przyczyny niezależne od przyrządów."
+  ],
+  "kroki": [
+   "Opór powietrza działa na krople.",
+   "Obserwator myli się przy zgrywaniu kropli i włączaniu stopera (albo przy rysowaniu prostej)."
+  ],
+  "wynik": "Np.: opór powietrza; błąd obserwatora/dopasowania prostej.",
+  "blad": "Dokładność stopera to przyrząd, więc się nie liczy."
+ },
+ "W02:zb:28.4": {
+  "wiemy": [
+   "Trzeba podać inną metodę."
+  ],
+  "kroki": [
+   "Wahadło matematyczne: T = 2π√(l/g).",
+   "Zmierz l; zmierz czas 10 wahnięć i podziel przez 10.",
+   "Powtórz dla kilku l; tabela: l, 10T, T, T^2.",
+   "g = 4π^2·l/T^2 (albo z nachylenia T^2(l))."
+  ],
+  "wynik": "Doświadczenie z wahadłem i tabelą.",
+  "blad": "Kąt wychylenia ma być mały."
+ },
+ "W02:zb:29.2": {
+  "wiemy": [
+   "Kropla co 2 s, w ruchu jednostajnym ślady co 1 cm."
+  ],
+  "kroki": [
+   "Czasy: 0, 2, 4, … s; drogi: 0, 1, 2, … cm.",
+   "Narysuj punkty i słupki niepewności, potem prostą.",
+   "v = Δs/Δt = 1 cm/2 s."
+  ],
+  "wynik": "v ≈ 0,5 cm/s.",
+  "blad": "Który rząd kropek: ten o równych odstępach."
+ },
+ "W02:zb:30.2": {
+  "wiemy": [
+   "Akcelerometr mierzy przyspieszenie."
+  ],
+  "kroki": [
+   "Czujnik reaguje na siłę bezwładności masy, w każdym otoczeniu w tej samej skali.",
+   "Na Księżycu pokaże po prostu ok. 1,6 m/s^2."
+  ],
+  "wynik": "Poprawna odpowiedź: A.",
+  "blad": "To nie waga wyskalowana w kilogramach."
+ },
+ "W02:zb:91.1": {
+  "wiemy": [
+   "V_1 = 150 cm^3; m_1 = 84 g, m_2 = 327 g, m_3 = 372 g."
+  ],
+  "kroki": [
+   "Masa piasku: 327 − 84 = 243 g.",
+   "Woda: 372 − 327 = 45 g, czyli 45 cm^3 (wypełnia szpary).",
+   "Objętość ziarenek: 150 − 45 = 105 cm^3.",
+   "ρ = 243/105 ≈ 2,31 g/cm^3."
+  ],
+  "wynik": "Poprawny wybór: 3 B.",
+  "blad": "150 cm^3 to piasek razem z powietrzem."
+ },
+ "W02:zb:92.5": {
+  "wiemy": [
+   "Δt = t_koniec − t_początek, każda temperatura z niepewnością u."
+  ],
+  "kroki": [
+   "Najgorszy przypadek: końcową odczytasz o u za dużo, a początkową o u za mało.",
+   "Różnica jest błędna o u + u = 2u."
+  ],
+  "wynik": "Niepewność Δt jest równa 2u.",
+  "blad": "Przy odejmowaniu niepewności się dodają."
+ },
+ "W02:zb:92.6": {
+  "wiemy": [
+   "Jednakowe masy wody i oleju."
+  ],
+  "kroki": [
+   "Masy skracają się we wzorze, ale trzeba je zmierzyć.",
+   "Każde ważenie ma niepewność, więc „jednakowe” są tylko w jej granicach."
+  ],
+  "wynik": "Tak, masy nadal wpływają na niepewność.",
+  "blad": "Skrócenie we wzorze nie usuwa błędu pomiaru."
+ },
+ "W02:zb:93.1": {
+  "wiemy": [
+   "Temperatury wody dla czasów t…5t, start 20°C."
+  ],
+  "kroki": [
+   "Nanieś (t; 20,5), (2t; 21,0), (3t; 21,5), (4t; 22,0), (5t; 22,6).",
+   "Dodaj słupki ±0,1°C.",
+   "Poprowadź prostą od 20°C."
+  ],
+  "wynik": "Prosta, łagodniejsza niż dla gliceryny.",
+  "blad": "Woda grzeje się wolniej, bo ma większe c."
+ },
+ "W02:zb:93.3": {
+  "wiemy": [
+   "c_tabl = 4200, c_dośw = 4500 J/(kg·°C)."
+  ],
+  "kroki": [
+   "Różnica: 300.",
+   "300/4200·100% ≈ 7,1%."
+  ],
+  "wynik": "≈ 7,14%.",
+  "blad": "Procent liczysz od wartości tablicowej."
+ },
+ "W02:zb:93.4": {
+  "wiemy": [
+   "Wyznaczone c jest za duże."
+  ],
+  "kroki": [
+   "Część ciepła ucieka do otoczenia.",
+   "Część pobiera kalorymetr, spirala i mieszadło.",
+   "Poprawa: lepsza izolacja kalorymetru."
+  ],
+  "wynik": "Straty do otoczenia i na naczynie; lepsza izolacja.",
+  "blad": "Nie pisz tylko „błąd pomiaru”."
+ },
+ "W02:zb:94.1": {
+  "wiemy": [
+   "Metoda ostygania, czynności A–E."
+  ],
+  "kroki": [
+   "Najpierw zważ naczynko (C).",
+   "Wlej gorącą wodę i włóż termometr (B).",
+   "Notuj temperaturę (A).",
+   "Zważ z cieczą (E), potem powtórz dla gliceryny (D)."
+  ],
+  "wynik": "Kolejność: C, B, A, E, D.",
+  "blad": "Ważyć trzeba przed i po, by znać masę cieczy."
+ },
+ "W02:zb:94.3": {
+  "wiemy": [
+   "c_dośw = 2275, c_tabl = 2386 J/(kg·K)."
+  ],
+  "kroki": [
+   "Różnica: 111.",
+   "111/2386 ≈ 0,047."
+  ],
+  "wynik": "≈ 4,7%.",
+  "blad": "Dzielisz przez wartość tablicową."
+ },
+ "W02:zb:95.5": {
+  "wiemy": [
+   "Grzałka z kondensatora w butelce."
+  ],
+  "kroki": [
+   "Ciepło ucieka przez ścianki do otoczenia.",
+   "Butelka sama się nagrzewa.",
+   "Przewody i sama spirala pobierają energię."
+  ],
+  "wynik": "Np.: straty do otoczenia; ogrzewanie butelki; ogrzewanie przewodów/spirali.",
+  "blad": "Wymień przyczyny z tego układu."
+ },
+ "W02:zb:96.4": {
+  "wiemy": [
+   "Δσ/σ = Δl/l + Δm/m = 10%, Δl/l = 6%."
+  ],
+  "kroki": [
+   "Δm/m = 10% − 6%.",
+   "= 4%."
+  ],
+  "wynik": "Δm/m = 4%.",
+  "blad": "Względne niepewności się dodają, więc tu odejmujesz."
+ },
+ "W02:own:2.1": {
+  "wiemy": [
+   "Odczyty przy 1 N: 1,9; 2,0; 2,1 cm."
+  ],
+  "kroki": [
+   "Środek: 2,0 cm.",
+   "Połowa rozstępu: (2,1 − 1,9)/2 = 0,1 cm.",
+   "Procentowo: 0,1/2,0 = 5%."
+  ],
+  "wynik": "(2,0 ± 0,1) cm, 5%.",
+  "blad": "Połowa rozstępu, nie cały rozstęp."
+ },
+ "W02:own:2.2": {
+  "wiemy": [
+   "x ∝ F, przy 1 N: od 1,9 do 2,1 cm."
+  ],
+  "kroki": [
+   "2 razy większa siła daje 2 razy większe wydłużenie.",
+   "Od 2·1,9 = 3,8 do 2·2,1 = 4,2 cm."
+  ],
+  "wynik": "Od 3,8 cm do 4,2 cm.",
+  "blad": "Podwajasz obie granice."
+ },
+ "W02:own:2.3": {
+  "wiemy": [
+   "Model: 3,8–4,2 cm, pomiar: 4,3–4,5 cm."
+  ],
+  "kroki": [
+   "Przedziały się nie pokrywają.",
+   "Czyli dane nie zgadzają się z prostą proporcjonalnością.",
+   "Sprawdź zero skali (położenie bez obciążenia)."
+  ],
+  "wynik": "Brak zgodności; sprawdź zero skali.",
+  "blad": "Nie naciągaj wyników do modelu."
+ }
+}

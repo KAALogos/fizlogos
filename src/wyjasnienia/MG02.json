@@ -1,0 +1,170 @@
+{
+ "MG02:zb:57.2": {
+  "wiemy": [
+   "Proton i elektron o tej samej prędkości w tym samym polu."
+  ],
+  "kroki": [
+   "Siła magnetyczna zakrzywia tor: mv^2/r = qvB.",
+   "r = mv/(qB).",
+   "Ładunki co do wartości równe, proton ma większą masę: większy promień."
+  ],
+  "wynik": "Poprawny wybór: 2 B.",
+  "blad": "Większa masa trudniej skręca."
+ },
+ "MG02:zb:59.2": {
+  "wiemy": [
+   "Deuteron, B = 1 T; napięcie między duantami zmienia się sinusoidalnie."
+  ],
+  "kroki": [
+   "Okres obiegu: T = 2πm/(qB).",
+   "m ≈ 3,34·10^{−27} kg, więc T ≈ 1,31·10^{−7} s.",
+   "Napięcie ma ten sam okres.",
+   "Na osi: T/4 ≈ 3,3·10^{−8} s, T/2 ≈ 6,6·10^{−8} s."
+  ],
+  "wynik": "Np. 3,3·10^{−8} s i 6,6·10^{−8} s (T ≈ 13·10^{−8} s).",
+  "blad": "Deuteron ma masę ok. 2 razy większą niż proton."
+ },
+ "MG02:zb:62.1": {
+  "wiemy": [
+   "Jon ujemny leci w górę; F_L w lewo, F_E w prawo."
+  ],
+  "kroki": [
+   "Ujemny jon ciągnie ku płycie dodatniej: prawa płyta +, lewa −.",
+   "Siła magnetyczna ma być w lewo.",
+   "Dla ładunku ujemnego z reguły dłoni wychodzi B przed kartkę (⊙)."
+  ],
+  "wynik": "Lewa płyta −, prawa +, pole ⊙.",
+  "blad": "Dla ładunku ujemnego zwrot siły Lorentza się odwraca."
+ },
+ "MG02:zb:62.2": {
+  "wiemy": [
+   "v_1 jest większa od v = E/B."
+  ],
+  "kroki": [
+   "Siła elektryczna qE nie zależy od prędkości.",
+   "Siła magnetyczna qvB rośnie z prędkością.",
+   "F_L > F_E, więc jon skręca w lewo."
+  ],
+  "wynik": "Tor zakrzywiony w lewo.",
+  "blad": "Tylko siła magnetyczna zależy od v."
+ },
+ "MG02:zb:62.3": {
+  "wiemy": [
+   "Jon o ładunku 2q i tej samej prędkości."
+  ],
+  "kroki": [
+   "Obie siły: 2qE i 2qvB, podwojone tak samo.",
+   "Nadal się równoważą."
+  ],
+  "wynik": "Leci prosto.",
+  "blad": "Selektor wybiera prędkość, nie ładunek."
+ },
+ "MG02:zb:62.4": {
+  "wiemy": [
+   "Prędkość pod kątem ostrym do pola."
+  ],
+  "kroki": [
+   "Rozłóż v na składową wzdłuż pola i prostopadłą.",
+   "Wzdłuż pola nie ma siły: ruch jednostajny.",
+   "Prostopadła daje okrąg.",
+   "Razem: linia śrubowa."
+  ],
+  "wynik": "Poprawna odpowiedź: C.",
+  "blad": "Śrubowa to nie płaska spirala."
+ },
+ "MG02:zb:63.1": {
+  "wiemy": [
+   "Prąd płynie w prawo, pole w dół."
+  ],
+  "kroki": [
+   "Elektrony płyną przeciwnie do prądu: w lewo.",
+   "Siła magnetyczna spycha je ku krawędzi M.",
+   "Tam się gromadzą, więc pole elektryczne działa na elektron w stronę K.",
+   "Obie siły równej długości, przeciwne."
+  ],
+  "wynik": "F_magn ku M, F_el ku K.",
+  "blad": "Elektron ma ładunek ujemny."
+ },
+ "MG02:zb:64.1": {
+  "wiemy": [
+   "Elektron leci w prawo, E w dół, B za kartkę."
+  ],
+  "kroki": [
+   "Siła elektryczna na ładunek ujemny jest przeciwna do E: w górę.",
+   "Skoro leci prosto, siła magnetyczna jest równa i przeciwna: w dół.",
+   "Narysuj dwie strzałki tej samej długości."
+  ],
+  "wynik": "F_el w górę, F_magn w dół, równe.",
+  "blad": "Brak zmiany prędkości oznacza siłę wypadkową zero."
+ },
+ "MG02:zb:108.1": {
+  "wiemy": [
+   "Cewka z prądem w polu magnesu porusza membranę."
+  ],
+  "kroki": [
+   "Działa tu siła elektrodynamiczna, nie indukcja. Zdanie 1 fałszywe.",
+   "Część energii zamienia się w ciepło. Zdanie 2 fałszywe.",
+   "Dźwięk w powietrzu to fala podłużna. Zdanie 3 prawdziwe."
+  ],
+  "wynik": "Odpowiedzi: F, F, P.",
+  "blad": "Głośnik to odwrotność mikrofonu."
+ },
+ "MG02:zb:174.2": {
+  "wiemy": [
+   "Jak uzyskać protony o większej energii."
+  ],
+  "kroki": [
+   "Maksymalny promień to promień duantów: R = mv/(qB).",
+   "E = q^2·B^2·R^2/(2m).",
+   "Energia zależy od B i średnicy, nie od napięcia, prądu i mocy."
+  ],
+  "wynik": "Średnica duantów i indukcja pola.",
+  "blad": "Większe napięcie daje mniej okrążeń, ale tę samą energię końcową."
+ },
+ "MG02:zb:183.1": {
+  "wiemy": [
+   "Jądro trytu (+), v pod kątem ostrym do B."
+  ],
+  "kroki": [
+   "Składowa wzdłuż B: ruch prosto i jednostajnie.",
+   "Składowa prostopadła: okrąg.",
+   "Narysuj linię śrubową nawiniętą wokół kierunku B."
+  ],
+  "wynik": "Tor śrubowy wzdłuż linii pola.",
+  "blad": "Nie rysuj samego okręgu."
+ },
+ "MG02:own:2.1": {
+  "wiemy": [
+   "m = 6,4·10^{−27} kg, q = 3,2·10^{−19} C, v = 2·10^5 m/s, B = 0,2 T."
+  ],
+  "kroki": [
+   "F = qvB = 1,28·10^{−14} N = 12,8 fN.",
+   "r = mv/(qB) = 0,02 m.",
+   "Siła jest prostopadła do ruchu, więc nie wykonuje pracy."
+  ],
+  "wynik": "F = 12,8 fN, r = 2,0 cm, energia kinetyczna stała.",
+  "blad": "1 fN = 10^{−15} N."
+ },
+ "MG02:own:2.2": {
+  "wiemy": [
+   "Kąt 30° między v a B."
+  ],
+  "kroki": [
+   "Zakrzywia tylko składowa prostopadła: v·sin 30° = v/2.",
+   "r jest proporcjonalne do v: 2,0/2 = 1,0 cm."
+  ],
+  "wynik": "r = 1,0 cm.",
+  "blad": "Nie cos 30°."
+ },
+ "MG02:own:2.3": {
+  "wiemy": [
+   "N = 30, S = 0,010 m^2, I = 2,0 A, B = 0,20 T."
+  ],
+  "kroki": [
+   "Maksymalny moment: τ = N·B·I·S.",
+   "30·0,20·2,0·0,010 = 0,12."
+  ],
+  "wynik": "τ = 0,12 N·m.",
+  "blad": "Nie zapomnij o liczbie zwojów."
+ }
+}
