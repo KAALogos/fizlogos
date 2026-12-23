@@ -1,0 +1,147 @@
+{
+ "P4:zb:145.1": {
+  "wiemy": [
+   "Walec plasteliny długości l, płytki o średnicy d, napięcie U, prąd I."
+  ],
+  "kroki": [
+   "Opór: R = U/I.",
+   "R = ρ·l/S, a pole koła S = π·d^2/4.",
+   "ρ = R·S/l = π·d^2·U/(4·I·l)."
+  ],
+  "wynik": "Poprawna odpowiedź: C.",
+  "blad": "d to średnica, stąd 4 w mianowniku."
+ },
+ "P4:zb:145.2": {
+  "wiemy": [
+   "Walec krótszy o połowę, objętość ta sama, płytki te same."
+  ],
+  "kroki": [
+   "Długość maleje 2 razy, więc opór maleje.",
+   "Walec jest szerszy, ale płytki mają nadal średnicę d, więc prąd płynie głównie przez słup między nimi (przekrój jak przedtem).",
+   "R_2 = R_1/2, czyli R_1 = 2R_2."
+  ],
+  "wynik": "Poprawna odpowiedź: B.",
+  "blad": "To przybliżenie: liczy się przekrój, którym płynie prąd, a nie cały szerszy walec."
+ },
+ "P4:zb:148.1": {
+  "wiemy": [
+   "Cały układ 2,25 Ω, R_3 = 3 Ω równolegle do gałęzi R_1 + R_2 + R_4."
+  ],
+  "kroki": [
+   "1/R_gałęzi = 1/2,25 − 1/3 = 1/9, gałąź ma 9 Ω.",
+   "R_1 = 9 − 2 − 3 = 4 Ω.",
+   "S = ρ·l/R = 1,7·10^{−8}·10/4 = 4,25·10^{−8} m^2.",
+   "d = √(4S/π) ≈ 2,33·10^{−4} m."
+  ],
+  "wynik": "d ≈ 0,23 mm.",
+  "blad": "Pole to πd^2/4, nie πd^2."
+ },
+ "P4:zb:155.1": {
+  "wiemy": [
+   "R_T = R_0(1 + α·ΔT)."
+  ],
+  "kroki": [
+   "Przybywa nośników: to półprzewodnik, opór maleje, α ujemny.",
+   "Mocniej drgają jony sieci: to metal, opór rośnie, α dodatni."
+  ],
+  "wynik": "1: półprzewodników, ujemny. 2: metali, dodatni.",
+  "blad": "Znak α mówi, w którą stronę idzie opór przy ogrzewaniu."
+ },
+ "P4:zb:155.3": {
+  "wiemy": [
+   "Liniowa zależność; α_0 dla T_0, szukamy α_1 dla T_1."
+  ],
+  "kroki": [
+   "Przyrost oporu na stopień jest ten sam: R_0·α_0 = R_1·α_1.",
+   "R_1 = R_0(1 + α_0(T_1 − T_0)).",
+   "Więc α_1 = α_0/(1 + α_0(T_1 − T_0))."
+  ],
+  "wynik": "α_1 = α_0/(1 + α_0(T_1 − T_0)).",
+  "blad": "α zależy od wyboru temperatury odniesienia, nachylenie wykresu nie."
+ },
+ "P4:zb:156.1": {
+  "wiemy": [
+   "U = 10 V, prądy dla temperatur od 278 do 343 K."
+  ],
+  "kroki": [
+   "Policz R = U/I: 24,1; 25,0; 25,6; 26,9; 27,8; 29,4 Ω.",
+   "Nanieś R(T) i poprowadź prostą.",
+   "Nachylenie: (29,4 − 24,1)/65 ≈ 0,0815 Ω/K.",
+   "Przedłuż do 273 K: R_0 ≈ 23,7 Ω.",
+   "α = 0,0815/23,7 ≈ 0,0034 1/K."
+  ],
+  "wynik": "α ≈ 0,0034 1/K.",
+  "blad": "α dzielisz przez R_0 (przy 0°C), nie przez dowolny opór."
+ },
+ "P4:zb:160.1": {
+  "wiemy": [
+   "Mierzymy R(t) spirali w wodzie."
+  ],
+  "kroki": [
+   "Prąd grzeje drut.",
+   "Przy dużym prądzie drut byłby cieplejszy niż woda.",
+   "Termometr mierzy wodę, więc wynik byłby błędny."
+  ],
+  "wynik": "Mały prąd nie podgrzewa spirali ponad temperaturę wody.",
+  "blad": "Ważne jest, by drut i woda miały tę samą temperaturę."
+ },
+ "P4:zb:160.2": {
+  "wiemy": [
+   "I = 0,01 A, napięcia w mV."
+  ],
+  "kroki": [
+   "R = U/I: 27 mV / 10 mA = 2,7 Ω.",
+   "Dalej: 2,9; 3,0; 3,27; 3,45 Ω.",
+   "Dla 50°C brak pomiaru, zostaje luka (policzysz ją w następnym zadaniu).",
+   "Nanieś punkty i poprowadź prostą."
+  ],
+  "wynik": "R: 2,7; 2,9; 3,0; –; 3,27; 3,45 Ω.",
+  "blad": "mV dzielone przez mA daje Ω."
+ },
+ "P4:zb:160.3": {
+  "wiemy": [
+   "Wykres R(t) jest prostą."
+  ],
+  "kroki": [
+   "Przedłuż prostą do t = 0°C.",
+   "Odczytaj R na osi pionowej: ok. 2,4 Ω."
+  ],
+  "wynik": "R_0 ≈ 2,4 Ω.",
+  "blad": "To ekstrapolacja: odczyt zależy od narysowanej prostej."
+ },
+ "P4:zb:160.4": {
+  "wiemy": [
+   "R(40°C) = 3,0 Ω, R(60°C) = 3,27 Ω."
+  ],
+  "kroki": [
+   "50°C leży w połowie: R = (3,0 + 3,27)/2 ≈ 3,14 Ω.",
+   "U = I·R = 0,01·3,14 = 0,0314 V."
+  ],
+  "wynik": "U ≈ 31,4 mV.",
+  "blad": "Interpolacja: wartość między dwoma sąsiednimi punktami."
+ },
+ "P4:zb:160.5": {
+  "wiemy": [
+   "R(t) = R_0(1 + α·t), R_0 ≈ 2,4 Ω."
+  ],
+  "kroki": [
+   "Nachylenie: (3,45 − 2,7)/(70 − 20) = 0,015 Ω/°C.",
+   "α = nachylenie/R_0 = 0,015/2,4.",
+   "α ≈ 0,0063 1/K."
+  ],
+  "wynik": "α ≈ 0,00625 1/K.",
+  "blad": "Różnica 1°C to to samo co 1 K."
+ },
+ "P4:zb:161.4": {
+  "wiemy": [
+   "Druty zamiast R_3 i R_4, ten sam materiał i przekrój."
+  ],
+  "kroki": [
+   "R_3 = ρ·l_3/S, R_4 = ρ·l_4/S.",
+   "Iloraz R_3/R_4 = l_3/l_4, bo ρ i S się skracają.",
+   "Więc R_1 = R_2·l_3/l_4."
+  ],
+  "wynik": "Oba wzory są równoważne.",
+  "blad": "Działa tylko dla drutu jednorodnego."
+ }
+}

@@ -1,0 +1,240 @@
+{
+ "P1:informator-18:18.1": {
+  "wiemy": [
+   "Mostek zrównoważony: przez amperomierz (BS) prąd nie płynie."
+  ],
+  "kroki": [
+   "Skoro w gałęzi BS nie ma prądu, to w węźle B nic nie odpływa w bok: prąd z AB idzie dalej w BC, I_AB = I_BC.",
+   "Tak samo w węźle S: I_AS = I_SC.",
+   "Dlatego I_AB + I_AS = I_BC + I_SC."
+  ],
+  "wynik": "Poprawny wybór: C 3.",
+  "blad": "Równe są prądy w tej samej gałęzi, nie w różnych gałęziach."
+ },
+ "P1:informator-18:18.2": {
+  "wiemy": [
+   "U_BS = 0, więc B i S mają ten sam potencjał."
+  ],
+  "kroki": [
+   "Napięcia: U_AB = U_AS oraz U_BC = U_SC.",
+   "Przez R_x i R płynie ten sam prąd I_1, przez drut ten sam prąd I_2.",
+   "Prawo Ohma: R_x·I_1 = R_AS·I_2 oraz R·I_1 = R_SC·I_2.",
+   "Podziel równania stronami: R_x/R = R_AS/R_SC.",
+   "Drut jest jednorodny, więc opór jest proporcjonalny do długości: R_x/R = l_1/l_2.",
+   "Dla R = 30 Ω i l_1 : l_2 = 3 : 2: R_x = 45 Ω."
+  ],
+  "wynik": "R_x/R = l_1/l_2; R_x = 45 Ω.",
+  "blad": "Prądy I_1 i I_2 są różne, ale w każdej gałęzi stałe."
+ },
+ "P1:informator-18:18.3": {
+  "wiemy": [
+   "R = 20 Ω, U = 6 V, l_1 : l_2 = 2."
+  ],
+  "kroki": [
+   "R_x = R·l_1/l_2 = 40 Ω.",
+   "R_x i R są połączone szeregowo pod napięciem 6 V: I = 6/60 = 0,1 A.",
+   "P = I^2·R_x = 0,01 · 40 = 0,4 W."
+  ],
+  "wynik": "P = 0,4 W.",
+  "blad": "Na R_x nie ma całych 6 V, tylko 4 V."
+ },
+ "P1:czerwiec-2026:8": {
+  "wiemy": [
+   "ℰ = 24 V, R_1 = 15 Ω, amperomierz 5 Ω i R_2 = 10 Ω równolegle, I_A = 0,8 A."
+  ],
+  "kroki": [
+   "Napięcie na amperomierzu: 0,8 · 5 = 4 V. Na R_2 takie samo.",
+   "Prąd w R_2: 4/10 = 0,4 A.",
+   "Prąd ze źródła: 0,8 + 0,4 = 1,2 A.",
+   "Napięcie na R_1: 1,2 · 15 = 18 V.",
+   "Na oporze wewnętrznym zostaje 24 − 18 − 4 = 2 V, więc R_w = 2/1,2 ≈ 1,67 Ω."
+  ],
+  "wynik": "R_w ≈ 1,67 Ω.",
+  "blad": "Amperomierz ma tu opór, nie jest idealny."
+ },
+ "P1:zb:144.2": {
+  "wiemy": [
+   "Ostatni pomiar: U_0 = 3,0 V, U_d = 0,773 V, I = 65,4 mA, amperomierz 4 Ω."
+  ],
+  "kroki": [
+   "Opornik, dioda i amperomierz są szeregowo: U_0 = U_d + I·(R + R_A).",
+   "Na opornik i amperomierz zostaje 3 − 0,773 = 2,227 V.",
+   "R + R_A = 2,227/0,0654 ≈ 34 Ω.",
+   "R = 34 − 4 = 30 Ω."
+  ],
+  "wynik": "R ≈ 30 Ω.",
+  "blad": "Nie zapomnij odjąć oporu amperomierza i zamienić mA na A."
+ },
+ "P1:zb:147.1": {
+  "wiemy": [
+   "Cztery oporniki: 3, 6, 9 i 18 Ω. Ma wyjść 8 Ω."
+  ],
+  "kroki": [
+   "Połącz 3 i 6 równolegle: 3·6/9 = 2 Ω.",
+   "Połącz 9 i 18 równolegle: 9·18/27 = 6 Ω.",
+   "Oba zestawy szeregowo: 2 + 6 = 8 Ω."
+  ],
+  "wynik": "Układ: (3 równolegle z 6) szeregowo z (9 równolegle z 18); R = 8 Ω.",
+  "blad": "Równolegle: liczysz odwrotności, wynik jest mniejszy od każdego z oporów."
+ },
+ "P1:zb:148.2": {
+  "wiemy": [
+   "R_1 = 4, R_2 = 2, R_3 = 3, R_4 = 3 Ω. R_1, R_2, R_4 szeregowo, równolegle do R_3."
+  ],
+  "kroki": [
+   "Gałąź górna: 4 + 2 + 3 = 9 Ω. Dolna: 3 Ω. Na obu to samo napięcie U.",
+   "R_1 i R_4 są w jednej gałęzi: ten sam prąd. Zdanie 2 prawdziwe.",
+   "R_3 ma całe U, a R_2 tylko 2/9 U. Zdanie 3 fałszywe.",
+   "Moce: U^2/3 oraz (2/9 U)^2/2, różne. Zdanie 1 fałszywe."
+  ],
+  "wynik": "Odpowiedzi: F, P, F.",
+  "blad": "Równe opory w różnych gałęziach nie muszą mieć równych napięć."
+ },
+ "P1:zb:148.3": {
+  "wiemy": [
+   "Dwa kondensatory: jeden po przekątnej, drugi szeregowo z R_3."
+  ],
+  "kroki": [
+   "Naładowany kondensator nie przepuszcza prądu stałego.",
+   "R_3 leży w jednej gałęzi z kondensatorem.",
+   "W tej gałęzi prąd nie płynie."
+  ],
+  "wynik": "Poprawna odpowiedź: C (R_3).",
+  "blad": "Kondensator na przekątnej niczego nie zwiera, po naładowaniu jest jak przerwa."
+ },
+ "P1:zb:158.5": {
+  "wiemy": [
+   "Żarówki szeregowo. Opory z tabeli: R = U/I."
+  ],
+  "kroki": [
+   "R_1 = 9/0,15 = 60 Ω, R_2 = 9/0,7 ≈ 12,9 Ω, R_3 = 9/0,2 = 45 Ω.",
+   "Szeregowo płynie ten sam prąd.",
+   "P = I^2·R, więc najmniejsza moc jest na najmniejszym oporze."
+  ],
+  "wynik": "Najsłabiej świeci żarówka nr 2.",
+  "blad": "W osobnym podłączeniu świeciła najmocniej, ale szeregowo jest odwrotnie."
+ },
+ "P1:zb:161.1": {
+  "wiemy": [
+   "Mostek w równowadze: woltomierz pokazuje 0."
+  ],
+  "kroki": [
+   "Punkty C i D mają ten sam potencjał.",
+   "Woltomierz nie pobiera prądu: przez R_1 i R_2 płynie I_1, przez R_3 i R_4 płynie I_2.",
+   "I_1·R_1 = I_2·R_3 oraz I_1·R_2 = I_2·R_4.",
+   "Podziel stronami: R_1/R_2 = R_3/R_4."
+  ],
+  "wynik": "R_1 = R_2·R_3/R_4.",
+  "blad": "Napięcie zero między C i D to nie znaczy, że w gałęziach nie płynie prąd."
+ },
+ "P1:zb:161.2": {
+  "wiemy": [
+   "Mostek z woltomierzem między C i D."
+  ],
+  "kroki": [
+   "Prądy w gałęziach zależą od sum oporów, mogą być różne. Zdanie 1 fałszywe.",
+   "Czuły mikroamperomierz też pokaże zero w równowadze. Zdanie 2 prawdziwe.",
+   "Warunek równowagi nie zawiera źródła, więc opór wewnętrzny nie wpływa na wynik. Zdanie 3 fałszywe.",
+   "Mostek zrównoważy się też przy napięciu przemiennym (oporniki), więc zdanie 4 fałszywe."
+  ],
+  "wynik": "Odpowiedzi: F, P, F, F.",
+  "blad": "W równowadze liczą się tylko proporcje oporów."
+ },
+ "P1:zb:161.3": {
+  "wiemy": [
+   "Większy prąd w opornikach."
+  ],
+  "kroki": [
+   "Prąd grzeje oporniki (ciepło ∼ I^2).",
+   "Opór zależy od temperatury i każdy opornik może zmienić się inaczej.",
+   "Proporcje się psują, więc pomiar jest mniej dokładny."
+  ],
+  "wynik": "Poprawny wybór: 2 E.",
+  "blad": "Większa czułość nie pomaga, gdy same opory się zmieniają."
+ },
+ "P1:zb:162.3": {
+  "wiemy": [
+   "Bateria 1,5 V, na diodzie od 0 do 700 mV. Potencjometr: R_1 (z diodą) i R_2."
+  ],
+  "kroki": [
+   "Prąd diody pomijamy, więc to dzielnik napięcia: U/1,5 = R_1/(R_1 + R_2).",
+   "Stąd R_1/R_2 = U/(1,5 − U).",
+   "Dla U = 0 iloraz 0, dla U = 0,7 V: 0,7/0,8 = 0,875."
+  ],
+  "wynik": "R_1/R_2 od 0 do 0,875.",
+  "blad": "Mianownik to napięcie na drugiej części, nie całe 1,5 V."
+ },
+ "P1:zb:163.3": {
+  "wiemy": [
+   "Termistor i opornik równolegle. Odczyt przy −20°C: termistor 28 kΩ, układ ok. 10,8 kΩ."
+  ],
+  "kroki": [
+   "Równolegle: 1/R_z = 1/R_t + 1/R.",
+   "Więc 1/R = 1/10,8 − 1/28.",
+   "R = 10,8·28/(28 − 10,8) ≈ 17,6 kΩ."
+  ],
+  "wynik": "R ≈ 17 kΩ.",
+  "blad": "Weź punkt przy niskiej temperaturze: krzywe są tam daleko od siebie i odczyt jest dokładniejszy."
+ },
+ "P1:zb:166.2": {
+  "wiemy": [
+   "Moc maksymalna 2200 W, czas 10 min."
+  ],
+  "kroki": [
+   "W = P·t, czas w sekundach: 600 s.",
+   "W = 2200 · 600 = 1 320 000 J.",
+   "1 kWh = 3 600 000 J, więc W ≈ 0,37 kWh."
+  ],
+  "wynik": "W ≈ 0,37 kWh.",
+  "blad": "Weź moc maksymalną całej zmywarki, nie samej grzałki."
+ },
+ "P1:zb:92.2": {
+  "wiemy": [
+   "Dwie jednakowe grzałki w dwóch kalorymetrach, połączone szeregowo."
+  ],
+  "kroki": [
+   "Grzałka grzeje niezależnie od kierunku prądu, więc źródło może być stałe albo przemienne.",
+   "Ważne jest tylko, żeby obie dały tyle samo ciepła w tym samym czasie.",
+   "Moc nie musi być stała w czasie."
+  ],
+  "wynik": "Poprawny wybór: 3 A.",
+  "blad": "Ciepło Joule’a nie zależy od zwrotu prądu."
+ },
+ "P1:own:1.1": {
+  "wiemy": [
+   "18 V, 2 Ω szeregowo z parą 6 Ω i 3 Ω równoległych."
+  ],
+  "kroki": [
+   "Para równoległa: 6·3/9 = 2 Ω.",
+   "Całość: 2 + 2 = 4 Ω.",
+   "I = 18/4 = 4,5 A."
+  ],
+  "wynik": "R_z = 4 Ω, I = 4,5 A.",
+  "blad": "Najpierw zwijaj fragment równoległy, potem dodawaj szeregowy."
+ },
+ "P1:own:1.2": {
+  "wiemy": [
+   "Prąd ze źródła 4,5 A."
+  ],
+  "kroki": [
+   "Na oporniku 2 Ω: 4,5 · 2 = 9 V.",
+   "Na parze równoległej zostaje 18 − 9 = 9 V.",
+   "I_6 = 9/6 = 1,5 A, I_3 = 9/3 = 3 A.",
+   "Suma 4,5 A: zgadza się z I prawem Kirchhoffa."
+  ],
+  "wynik": "U = 9 V, I_6 = 1,5 A, I_3 = 3 A.",
+  "blad": "Przez mniejszy opór płynie większy prąd."
+ },
+ "P1:own:1.3": {
+  "wiemy": [
+   "Po odłączeniu 3 Ω zostają 2 Ω i 6 Ω szeregowo."
+  ],
+  "kroki": [
+   "Przed: P = 9^2/6 = 13,5 W.",
+   "Po: I = 18/8 = 2,25 A.",
+   "P = I^2·6 ≈ 30,4 W."
+  ],
+  "wynik": "Moc rośnie z 13,5 W do ok. 30,4 W.",
+  "blad": "Napięcie na oporniku się zmienia, nie zakładaj dalej 9 V."
+ }
+}

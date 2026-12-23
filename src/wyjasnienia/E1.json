@@ -1,0 +1,120 @@
+{
+ "E1:maj-2026:7.1": {
+  "wiemy": [
+   "Q_3 = +Q w prawym górnym rogu. Q_2 = −Q jest po lewej, Q_1 = +Q po przekątnej."
+  ],
+  "kroki": [
+   "Ładunek Q_2 (przeciwny znak) przyciąga Q_3 w lewo z siłą kQ^2/a^2.",
+   "Ładunek Q_1 (ten sam znak) odpycha Q_3 po przekątnej, w górę i w prawo. Jest dalej, więc siła jest 2 razy mniejsza.",
+   "Dodaj strzałki: w poziomie przeważa ruch w lewo, w pionie zostaje trochę w górę.",
+   "Wypadkowa celuje w lewo i lekko w górę: tak jest na rysunku A."
+  ],
+  "wynik": "Poprawny rysunek: A.",
+  "blad": "Przekątna jest dłuższa od boku: odległość a√2, siła 2 razy mniejsza."
+ },
+ "E1:maj-2026:7.2": {
+  "wiemy": [
+   "Punkt P to czwarty róg. Do Q_1 i Q_3 jest a, do Q_2 jest a√2."
+  ],
+  "kroki": [
+   "E = kQ/r^2 dla każdego ładunku.",
+   "Od Q_1 i Q_3: po kQ/a^2, prostopadłe do siebie. Razem √2·kQ/a^2 wzdłuż przekątnej, od Q_2.",
+   "Od Q_2: kQ/(a√2)^2 = kQ/(2a^2), skierowane ku Q_2.",
+   "Te dwa wektory są przeciwne, więc odejmujesz: E_P = (√2 − 1/2)·kQ/a^2.",
+   "√2 − 0,5 ≈ 0,914."
+  ],
+  "wynik": "E_P = (√2 − 1/2)·kQ/a^2 ≈ 0,914 kQ/a^2.",
+  "blad": "Natężenia dodaje się wektorowo, nie jak liczby."
+ },
+ "E1:maj-2024:6": {
+  "wiemy": [
+   "Q_1 = Q_3 = −2q w przeciwległych rogach, Q_2 = −q. S to środek."
+  ],
+  "kroki": [
+   "Q_1 i Q_3 są równe i leżą po przeciwnych stronach S, więc ich pola się znoszą.",
+   "Zostaje pole od Q_2.",
+   "Odległość od rogu do środka to a√2/2, jej kwadrat to a^2/2.",
+   "E = kq/(a^2/2) = 2kq/a^2.",
+   "Ładunek ujemny, więc wektor celuje w stronę Q_2."
+  ],
+  "wynik": "E_S = 2kq/a^2, zwrot ku Q_2.",
+  "blad": "Nie dodawaj pól od Q_1 i Q_3: są przeciwne."
+ },
+ "E1:zb:54.1": {
+  "wiemy": [
+   "q_1 = 2 μC, q_2 = 4 μC, odległość 2 m. Przy x = 0,2 m: F_w = 0,439 N."
+  ],
+  "kroki": [
+   "Obie siły odpychają q_3: od q_1 w stronę q_2, od q_2 w stronę q_1 (narysuj przeciwnie).",
+   "Siła od q_1 jest większa, bo q_3 jest blisko.",
+   "F_w = k·q_3·(q_1/x^2 − q_2/(2 − x)^2).",
+   "q_1/x^2 = 5·10^{−5}, q_2/1,8^2 ≈ 1,23·10^{−6}.",
+   "0,439 = 9·10^9 · q_3 · 4,88·10^{−5}, więc q_3 ≈ 10^{−6} C."
+  ],
+  "wynik": "q_3 = 1 μC.",
+  "blad": "Siły działają przeciwnie, więc się je odejmuje."
+ },
+ "E1:zb:67.2": {
+  "wiemy": [
+   "Kulka naładowana ujemnie."
+  ],
+  "kroki": [
+   "Linie pola wychodzą z ładunków dodatnich i wchodzą w ujemne.",
+   "Wokół pojedynczej kulki są to proste odcinki promieniste.",
+   "Przy ładunku ujemnym strzałki celują do środka."
+  ],
+  "wynik": "Poprawny rysunek: A.",
+  "blad": "Linie pola nie są okręgami."
+ },
+ "E1:zb:67.3": {
+  "wiemy": [
+   "Kula o ładunku Q i promieniu r, pole na powierzchni."
+  ],
+  "kroki": [
+   "Na zewnątrz kuli pole jest takie, jak od ładunku punktowego w środku.",
+   "E = F/q = kQ/r^2."
+  ],
+  "wynik": "Poprawna odpowiedź: A (kQ/r^2).",
+  "blad": "kQ/r to potencjał, a nie natężenie."
+ },
+ "E1:own:1.1": {
+  "wiemy": [
+   "A = +30 nC, B = −40 nC, próbny −20 nC w O, odległości po 0,3 m."
+  ],
+  "kroki": [
+   "Przeciwne znaki się przyciągają: A ciągnie próbny w lewo.",
+   "Te same znaki się odpychają: B (nad O) pcha próbny w dół.",
+   "F_A = k · 30·10^{−9} · 20·10^{−9}/0,09 ≈ 59,9 μN, F_B ≈ 79,9 μN.",
+   "F_x = −59,9 μN, F_y = −79,9 μN.",
+   "F = √(59,9^2 + 79,9^2) ≈ 99,9 μN."
+  ],
+  "wynik": "F_x ≈ −59,9 μN, F_y ≈ −79,9 μN, F ≈ 99,9 μN.",
+  "blad": "Narysuj zwroty, zanim podstawisz liczby: znaki wynikają z rysunku."
+ },
+ "E1:own:1.2": {
+  "wiemy": [
+   "Te same A i B, ładunku próbnego nie ma."
+  ],
+  "kroki": [
+   "Pole to siła na jednostkowy dodatni ładunek.",
+   "Od A (+): od ładunku, czyli w prawo: k · 30·10^{−9}/0,09 ≈ 3,0 kN/C.",
+   "Od B (−): do ładunku, czyli w górę: ≈ 4,0 kN/C.",
+   "E = √(3^2 + 4^2) ≈ 5,0 kN/C."
+  ],
+  "wynik": "E_x ≈ 3,00, E_y ≈ 4,00, E ≈ 4,99 kN/C.",
+  "blad": "Zwroty pola są przeciwne niż siły na ujemny ładunek próbny."
+ },
+ "E1:own:1.3": {
+  "wiemy": [
+   "C = +120 nC jest 0,6 m na prawo od O."
+  ],
+  "kroki": [
+   "Pole od C w O: od ładunku dodatniego, czyli w lewo.",
+   "E_C = k · 120·10^{−9}/0,36 ≈ 3,0 kN/C.",
+   "Znosi składową poziomą od A.",
+   "Zostaje tylko pole od B: 4,0 kN/C w górę."
+  ],
+  "wynik": "E ≈ 4,00 kN/C, pionowo w górę.",
+  "blad": "4 razy większy ładunek, 2 razy dalej, daje to samo pole."
+ }
+}

@@ -1,0 +1,251 @@
+{
+ "P3:informator-20:20.1": {
+  "wiemy": [
+   "Cztery diody w mostku; w każdej połówce okresu przewodzą dwie."
+  ],
+  "kroki": [
+   "Dioda przewodzi od strony grotu trójkąta, od + do −.",
+   "Rysunek 1 (X dodatni): prąd idzie przez diody AB i DC.",
+   "Rysunek 2 (Y dodatni): przez CB i DA.",
+   "W obu przypadkach przez R płynie w tę samą stronę, od W do Z."
+  ],
+  "wynik": "Rys. 1: AB i DC; rys. 2: CB i DA; przez R od W do Z.",
+  "blad": "Zmienia się wejście, a prąd w odbiorniku nie zmienia kierunku."
+ },
+ "P3:informator-20:20.2": {
+  "wiemy": [
+   "Napięcie wejściowe sinusoidalne, U(0) = 0."
+  ],
+  "kroki": [
+   "U_XY to zwykła sinusoida: 2 pełne okresy od 0 do 2T.",
+   "Mostek odwraca ujemne połówki na dodatnie (w tym samym znaku).",
+   "Na wyjściu są 4 jednakowe łuki.",
+   "Diody idealne, więc amplituda zostaje U_max."
+  ],
+  "wynik": "Dwa pełne okresy; cztery łuki o tym samym znaku; amplituda U_max.",
+  "blad": "Prostowanie nie zmienia amplitudy, zmienia kształt."
+ },
+ "P3:informator-19:19": {
+  "wiemy": [
+   "Typowy półprzewodnik."
+  ],
+  "kroki": [
+   "W półprzewodniku ciepło uwalnia więcej nośników prądu.",
+   "Więcej nośników to mniejszy opór.",
+   "Opór maleje z temperaturą, najszybciej na początku: wykres C."
+  ],
+  "wynik": "Poprawny wykres: C.",
+  "blad": "W metalach jest odwrotnie: opór rośnie."
+ },
+ "P3:zb:143.1": {
+  "wiemy": [
+   "Dwie warstwy drutu oddzielone szkłem; po podgrzaniu żarówka świeci."
+  ],
+  "kroki": [
+   "Prąd musiał przejść przez szkło z jednej warstwy drutu do drugiej.",
+   "Zimne szkło nie przewodzi, gorące przewodzi: opór zmalał.",
+   "Spadek oporu z temperaturą to cecha półprzewodnika."
+  ],
+  "wynik": "Poprawny wybór: 3 A.",
+  "blad": "Izolator też ma opór, który zależy od temperatury."
+ },
+ "P3:zb:144.1": {
+  "wiemy": [
+   "Dioda, opornik, amperomierz szeregowo, woltomierz do diody, jedno ogniwo AA."
+  ],
+  "kroki": [
+   "Narysuj jedną pętlę: ogniwo, opornik, dioda, amperomierz.",
+   "Diodę ustaw w kierunku przewodzenia (grot od plusa do minusa).",
+   "Woltomierz dołącz równolegle tylko do diody."
+  ],
+  "wynik": "Schemat: pętla szeregowa i woltomierz równolegle do diody.",
+  "blad": "Woltomierz w szereg zablokowałby prąd."
+ },
+ "P3:zb:144.3": {
+  "wiemy": [
+   "Dane z tabeli, zakres 0,5–0,8 V, pytanie o I = 55 mA."
+  ],
+  "kroki": [
+   "Narysuj osie: U (V), I (mA), zaznacz punkty.",
+   "Poprowadź gładką linię (nie łamaną).",
+   "Dla I = 55 mA odczytaj U ≈ 0,768 V.",
+   "R = U/I = 0,768/0,055 ≈ 14 Ω."
+  ],
+  "wynik": "R ≈ 14 Ω.",
+  "blad": "Opór diody to U/I w tym punkcie, nie nachylenie wykresu."
+ },
+ "P3:zb:152.1": {
+  "wiemy": [
+   "Dwie diody przeciwnie, równolegle; dioda przewodzi przy ok. 0,7 V."
+  ],
+  "kroki": [
+   "W jednej połówce przewodzi jedna dioda, w drugiej druga.",
+   "Przewodząca dioda trzyma napięcie na ok. 0,7 V, reszta spada na R.",
+   "Napięcie X–Y: ok. +0,7 V i −0,7 V z płaskimi odcinkami."
+  ],
+  "wynik": "Poprawny wykres: C.",
+  "blad": "Na diodach nie ma 15 V: nadmiar bierze opornik."
+ },
+ "P3:zb:153.2": {
+  "wiemy": [
+   "Generator daje prąd dodatni i ujemny; dioda i opornik szeregowo."
+  ],
+  "kroki": [
+   "Dioda przepuszcza tylko jeden kierunek.",
+   "Dodatnie fragmenty zostają bez zmian.",
+   "W ujemnych fragmentach prąd wynosi zero."
+  ],
+  "wynik": "Poprawny wykres: B.",
+  "blad": "Prostownik usuwa ujemne części, nie odwraca ich."
+ },
+ "P3:zb:154.1": {
+  "wiemy": [
+   "Napięcie skuteczne 12 V, dioda do 1 A."
+  ],
+  "kroki": [
+   "Pomijamy opór diody, więc prąd ogranicza R.",
+   "R = U/I = 12/1 = 12 Ω (wartości skuteczne)."
+  ],
+  "wynik": "R = 12 Ω (co najmniej).",
+  "blad": "Większy R też jest bezpieczny, mniejszy przeciąży diodę."
+ },
+ "P3:zb:154.2": {
+  "wiemy": [
+   "Chcemy zobaczyć I diody w funkcji U diody."
+  ],
+  "kroki": [
+   "Pozioma oś: napięcie na diodzie, czyli punkty Z i W do płytek x–x.",
+   "Oscyloskop mierzy tylko napięcia. Na R napięcie jest proporcjonalne do prądu (U = IR).",
+   "Więc punkty X i Y (końce R) do płytek y–y."
+  ],
+  "wynik": "Z, W → x–x; X, Y → y–y.",
+  "blad": "Prądu nie podłączysz bezpośrednio: mierzysz napięcie na oporniku."
+ },
+ "P3:zb:160.6": {
+  "wiemy": [
+   "Tabela termistora: im wyższa temperatura, tym mniejszy R."
+  ],
+  "kroki": [
+   "20°C: 13,2 kΩ, 80°C: 2,1 kΩ. Opór maleje.",
+   "Ujemny współczynnik temperaturowy to NTC."
+  ],
+  "wynik": "Poprawny wybór: 1 A.",
+  "blad": "Czytaj tabelę od właściwej strony: temperatury są tu malejące."
+ },
+ "P3:zb:162.1": {
+  "wiemy": [
+   "Tabela U (mV) i I (mA), niepewności 10 mV i 1 mA."
+  ],
+  "kroki": [
+   "Oś pozioma U w mV, pionowa I w mA, skala przez większość kartki.",
+   "Nanieś wszystkie punkty i słupki niepewności ±10 mV i ±1 mA.",
+   "Poprowadź gładką krzywą: prawie zero do 450 mV, potem stromy wzrost."
+  ],
+  "wynik": "Wykres: płasko do ok. 450 mV, potem szybki wzrost do 82 mA przy 700 mV.",
+  "blad": "Nie łącz punktów odcinkami."
+ },
+ "P3:zb:162.4": {
+  "wiemy": [
+   "Napięcie na diodzie co 0,5 s zmienia się między +500 a −500 mV."
+  ],
+  "kroki": [
+   "Dla +500 mV dioda przewodzi: z tabeli I = 1 mA.",
+   "Dla −500 mV jest zaporowo: I = 0.",
+   "Narysuj odcinki na 1 mA i na zerze na przemian, zaczynając od 1 mA."
+  ],
+  "wynik": "Prąd prostokątny: 1 mA, 0, 1 mA, 0 … (co 0,5 s).",
+  "blad": "Dioda nie puszcza prądu „ujemnego”."
+ },
+ "P3:zb:163.1": {
+  "wiemy": [
+   "Trzeba znaleźć odcinek prosty na linii ciągłej (termistor z oporem)."
+  ],
+  "kroki": [
+   "Liniowa oznacza: równe przyrosty temperatury dają równe zmiany oporu.",
+   "Na wykresie linia ciągła jest prosta od −20°C do ok. 0°C."
+  ],
+  "wynik": "Od ok. −20°C do 0°C.",
+  "blad": "Sprawdzaj linię ciągłą, nie przerywaną."
+ },
+ "P3:zb:163.2": {
+  "wiemy": [
+   "Termistor mierzy temperaturę otoczenia."
+  ],
+  "kroki": [
+   "Duży prąd grzeje sam termistor.",
+   "Wtedy pokazuje swoją temperaturę, a nie otoczenia."
+  ],
+  "wynik": "Poprawny wybór: 2 B.",
+  "blad": "Miernik nie może zmieniać tego, co mierzy."
+ },
+ "P3:zb:163.4": {
+  "wiemy": [
+   "Pastylka, prąd płynie między podstawami, kawałek odkruszony."
+  ],
+  "kroki": [
+   "Ubyło materiału, więc prąd ma mniejszy przekrój S.",
+   "R = ρ·l/S: mniejsze S to większy R."
+  ],
+  "wynik": "Opór wzrośnie.",
+  "blad": "Długość i opór właściwy się nie zmieniają."
+ },
+ "P3:zb:165.1": {
+  "wiemy": [
+   "Napięcie na złączu maleje, gdy temperatura rośnie."
+  ],
+  "kroki": [
+   "W wyższej temperaturze ten sam prąd płynie przy mniejszym napięciu: wykres przesunięty w lewo.",
+   "Krzywa I (lewa) to 50°C, krzywa II to −15°C."
+  ],
+  "wynik": "I: 50°C, II: −15°C.",
+  "blad": "Lewo oznacza mniejsze napięcie."
+ },
+ "P3:zb:165.4": {
+  "wiemy": [
+   "Tekst mówi o wpływie temperatury na widmo diody."
+  ],
+  "kroki": [
+   "Kolor przedmiotu widać dzięki światłu, które odbija.",
+   "Jeśli zmienia się widmo światła, zmienia się odbierany kolor."
+  ],
+  "wynik": "Widma światła; mogą.",
+  "blad": "Samo natężenie zmienia jasność, a nie barwę."
+ },
+ "P3:own:3.1": {
+  "wiemy": [
+   "Mostek diod, U_wej szczytowo 8 V, na diodzie 0,75 V, R = 65 Ω."
+  ],
+  "kroki": [
+   "Prąd przechodzi przez dwie diody: tracisz 1,5 V.",
+   "U_max = 8 − 1,5 = 6,5 V.",
+   "I_max = 6,5/65 = 0,1 A."
+  ],
+  "wynik": "U_max = 6,5 V, I_max = 100 mA.",
+  "blad": "Dwie diody w szeregu, więc spadek liczysz podwójnie."
+ },
+ "P3:own:3.2": {
+  "wiemy": [
+   "f = 25 Hz, więc okres wejścia 40 ms."
+  ],
+  "kroki": [
+   "Maksima (co do wartości) wejścia: 10 i 30 ms.",
+   "Mostek robi z obu dodatnie łuki o wysokości 6,5 V.",
+   "Wyjście powtarza się co 20 ms.",
+   "Przy 0, 20 i 40 ms napięcie wejścia jest mniejsze niż 1,5 V i wyjście jest zerowe."
+  ],
+  "wynik": "t_1 = 10 ms, t_2 = 30 ms, T = 20 ms.",
+  "blad": "Częstotliwość wyjścia jest dwa razy większa niż wejścia."
+ },
+ "P3:own:3.3": {
+  "wiemy": [
+   "Diody zaczynają przewodzić, gdy napięcie przekroczy 1,5 V."
+  ],
+  "kroki": [
+   "8·sin(2π·25·t) = 1,5.",
+   "sin(50πt) = 0,1875, więc 50πt ≈ 0,189 rad.",
+   "t ≈ 0,189/157 ≈ 0,0012 s."
+  ],
+  "wynik": "t ≈ 1,2 ms.",
+  "blad": "Kalkulator w radianach."
+ }
+}

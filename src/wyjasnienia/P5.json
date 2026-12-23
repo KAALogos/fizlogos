@@ -1,0 +1,114 @@
+{
+ "P5:zb:158.1": {
+  "wiemy": [
+   "Żarówka 2: U = 9,0 ± 0,5 V, I = 0,70 ± 0,02 A."
+  ],
+  "kroki": [
+   "P = U·I = 6,30 W.",
+   "Największa: 9,5·0,72 = 6,84 W.",
+   "Najmniejsza: 8,5·0,68 = 5,78 W.",
+   "Większa różnica: 6,84 − 6,30 = 0,54 W."
+  ],
+  "wynik": "P = (6,3 ± 0,6) W (ΔP = 0,54 W).",
+  "blad": "Niepewność zaokrągla się w górę."
+ },
+ "P5:zb:158.2": {
+  "wiemy": [
+   "U takie samo, prądy: 0,15; 0,70; 0,20 A; ΔI = 0,02 A."
+  ],
+  "kroki": [
+   "Niepewność względna sumuje ΔU/U i ΔI/I.",
+   "ΔU/U jest równe dla wszystkich.",
+   "ΔI/I jest najmniejsze przy największym prądzie (żarówka 2), największe przy najmniejszym (żarówka 1)."
+  ],
+  "wynik": "Najmniejsza: żarówka 2; największa: żarówka 1.",
+  "blad": "Ta sama niepewność bezwzględna waży więcej przy małym odczycie."
+ },
+ "P5:zb:158.3": {
+  "wiemy": [
+   "Po dwa jednakowe mierniki szeregowo."
+  ],
+  "kroki": [
+   "Woltomierze dzielą napięcie po połowie: zdanie 1 prawdziwe.",
+   "Amperomierze w szereg: przez oba płynie ten sam prąd, nie połowa: zdanie 2 fałszywe.",
+   "Dwa woltomierze mają 2 razy większy opór, więc para żarówka–woltomierze ma nieco większy opór: zdanie 3 prawdziwe."
+  ],
+  "wynik": "Odpowiedzi: P, F, P.",
+  "blad": "Szeregowo dzieli się napięcie, równolegle prąd."
+ },
+ "P5:zb:158.4": {
+  "wiemy": [
+   "Trzy żarówki, 2 amperomierze, 2 woltomierze."
+  ],
+  "kroki": [
+   "Np. żarówka 1 szeregowo z parą równoległych 2 i 3.",
+   "Woltomierz na 1 i woltomierz na parze (napięcie na 2 i 3 jest wspólne).",
+   "Amperomierz przy 1 i przy 2; prąd 3 = różnica.",
+   "Napięcia są teraz mniejsze niż 9 V, więc włókna mają inną temperaturę i inny opór, i inną moc."
+  ],
+  "wynik": "Układ mieszany; moce różnią się, bo żarówki pracują przy innym napięciu i temperaturze.",
+  "blad": "Opór żarówki nie jest stały."
+ },
+ "P5:zb:159.1": {
+  "wiemy": [
+   "Prąd 7,5 mA, napięcia 1,53; 1,50; 0,03 V."
+  ],
+  "kroki": [
+   "Największe napięcie (1,53 V) jest na ogniwie.",
+   "Najmniejsze (0,03 V) na amperomierzu, bo ma mały opór.",
+   "1,50 V to opornik.",
+   "R = 1,50/0,0075 = 200 Ω."
+  ],
+  "wynik": "Ogniwo, opornik, amperomierz; R = 200 Ω.",
+  "blad": "Uwaga: treść mówi o kilku kΩ, ale z danych wychodzi 200 Ω. To sprzeczność w źródle, licz z pomiarów."
+ },
+ "P5:zb:159.2": {
+  "wiemy": [
+   "Idealne mierniki nie zmieniają obwodu."
+  ],
+  "kroki": [
+   "Amperomierz w szereg: opór 0. Prawda.",
+   "Woltomierz równolegle: opór ma być nieskończony, nie zero. Fałsz.",
+   "Sposób włączania jest podany dobrze. Prawda."
+  ],
+  "wynik": "Odpowiedzi: P, F, P.",
+  "blad": "Woltomierz o oporze zero zwarłby element."
+ },
+ "P5:zb:159.3": {
+  "wiemy": [
+   "U = 1,23 V, I = 41 mA."
+  ],
+  "kroki": [
+   "R = U/I = 30 Ω.",
+   "ΔU = 0,5·1,23/100 + 0,02 ≈ 0,03 V.",
+   "ΔI = 1·41/100 + 0,02 ≈ 0,43 mA.",
+   "ΔR/R ≈ 0,024 + 0,010 = 0,034, więc ΔR ≈ 1 Ω; po zaokrągleniu w górę, jak w kluczu CKE, 2 Ω."
+  ],
+  "wynik": "R = (30 ± 2) Ω.",
+  "blad": "Niepewności zaokrągla się w górę."
+ },
+ "P5:zb:159.4": {
+  "wiemy": [
+   "Amperomierz 1 μA, woltomierz 1,53 V, szeregowo."
+  ],
+  "kroki": [
+   "Przez woltomierz płynie ten sam prąd 1 μA.",
+   "R = U/I = 1,53/10^{−6} ≈ 1,5·10^6 Ω."
+  ],
+  "wynik": "R ≈ 1,5 MΩ.",
+  "blad": "1 μA = 10^{−6} A."
+ },
+ "P5:zb:161.5": {
+  "wiemy": [
+   "ΔR_2 = 0; l_3 + l_4 = l; niepewność długości Δl ta sama."
+  ],
+  "kroki": [
+   "ΔR_1/R_1 = Δl/l_3 + Δl/l_4.",
+   "Sprowadź do wspólnego mianownika: Δl·l/(l_3·l_4).",
+   "Iloczyn dwóch liczb o stałej sumie jest największy, gdy są równe.",
+   "Więc dla l_3 = l_4 ułamek jest najmniejszy, a pomiar najdokładniejszy."
+  ],
+  "wynik": "Najmniejsza niepewność przy l_3 = l_4.",
+  "blad": "Duży mianownik to mała niepewność."
+ }
+}

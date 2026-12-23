@@ -1,0 +1,141 @@
+{
+ "E3:czerwiec-2025:9.1": {
+  "wiemy": [
+   "p_A to 8 kratek w prawo i 6 w dół (długość 10). Δp = 6 kratek."
+  ],
+  "kroki": [
+   "Siła na dodatni proton działa zgodnie z polem, czyli w górę.",
+   "Zmiana pędu ma ten sam zwrot: 6 kratek w górę.",
+   "p_B = p_A + Δp: w pionie −6 + 6 = 0, w poziomie 8.",
+   "p_B jest poziomy i ma 8 kratek."
+  ],
+  "wynik": "p_B = 8 ujp, poziomo w prawo.",
+  "blad": "Długości wektorów nieprostopadłych do siebie nie odejmuje się jak liczb."
+ },
+ "E3:czerwiec-2025:9.2": {
+  "wiemy": [
+   "Δp = 0,6 p_A, v_A = 10^4 m/s, Δt = 1 μs, m_p = 1,67·10^{−27} kg."
+  ],
+  "kroki": [
+   "Siła: F = Δp/Δt, a F = eE.",
+   "Δp = 0,6 · m · v_A ≈ 1,00·10^{−23} kg·m/s.",
+   "E = Δp/(e·Δt).",
+   "E = 1,00·10^{−23}/(1,6·10^{−19} · 10^{−6}) ≈ 62,7 N/C."
+  ],
+  "wynik": "E ≈ 63 N/C.",
+  "blad": "1 μs = 10^{−6} s."
+ },
+ "E3:czerwiec-2024:8.1": {
+  "wiemy": [
+   "Kulki o przeciwnych ładunkach zbliżają się."
+  ],
+  "kroki": [
+   "Siła Coulomba rośnie, gdy odległość maleje.",
+   "a = F/m, a masa jest stała.",
+   "Więc przyspieszenie też rośnie."
+  ],
+  "wynik": "Poprawny wybór: A 1.",
+  "blad": "To nie jest ruch jednostajnie przyspieszony."
+ },
+ "E3:czerwiec-2024:8.2": {
+  "wiemy": [
+   "m = 5 g, od r = 0,10 m do 0,05 m. F_A = 0,2 mN, F_B = 0,8 mN."
+  ],
+  "kroki": [
+   "Praca siły elektrycznej to pole pod wykresem, zamienia się w energię kinetyczną.",
+   "Dla siły ∼ 1/r^2: W = F_B·r_B − F_A·r_A.",
+   "W = 8·10^{−4} · 0,05 − 2·10^{−4} · 0,1 = 2·10^{−5} J.",
+   "v = √(2W/m) = √(4·10^{−5}/0,005) ≈ 0,089 m/s."
+  ],
+  "wynik": "v_B ≈ 0,089 m/s.",
+  "blad": "Siła się zmienia, więc nie mnóż średniej siły „na oko” bez sprawdzenia pola."
+ },
+ "E3:zb:57.1": {
+  "wiemy": [
+   "Proton i elektron przyspieszone tym samym napięciem."
+  ],
+  "kroki": [
+   "Energia: qU = mv^2/2. Ładunek ma tę samą wartość, więc energie równe.",
+   "v = √(2qU/m).",
+   "Proton jest dużo cięższy, więc wolniejszy."
+  ],
+  "wynik": "Poprawny wybór: 3 B.",
+  "blad": "Równe energie to nie równe prędkości."
+ },
+ "E3:zb:58.1": {
+  "wiemy": [
+   "Wykres a(E) to prosta: dla E ≈ 1000 N/C a ≈ 10^{11} m/s^2."
+  ],
+  "kroki": [
+   "F = qE i F = ma, więc a = (q/m)·E.",
+   "q/m to nachylenie: 10^{11}/1043 ≈ 9,6·10^7 C/kg.",
+   "Proton: 1,6·10^{−19}/1,67·10^{−27} ≈ 9,6·10^7.",
+   "Elektron ma dużo większe q/m, alfa 2 razy mniejsze, neutron zerowe."
+  ],
+  "wynik": "To proton.",
+  "blad": "Uwaga na mnożnik 10^8 przy osi przyspieszenia."
+ },
+ "E3:zb:64.2": {
+  "wiemy": [
+   "Elektron leci z prędkością v = E/B przez kondensator długości l i odchyla się o d."
+  ],
+  "kroki": [
+   "Czas przelotu: t = l/v = lB/E.",
+   "Przyspieszenie w polu: a = eE/m.",
+   "Odchylenie: d = a·t^2/2 = (eE/m)·l^2B^2/(2E^2).",
+   "Wyznacz: e/m = 2dE/(B^2l^2)."
+  ],
+  "wynik": "e/m = 2dE/(B^2·l^2).",
+  "blad": "Pozioma prędkość się nie zmienia, przyspiesza tylko pionowa."
+ },
+ "E3:zb:95.3": {
+  "wiemy": [
+   "Kondensator rozładowuje się przez grzałkę (opornik)."
+  ],
+  "kroki": [
+   "Na początku napięcie jest największe i płynie największy prąd.",
+   "Ładunek szybko ubywa, więc napięcie szybko spada.",
+   "Im mniej ładunku, tym wolniej spada: krzywa wypukła, dążąca do zera (wykładnicza)."
+  ],
+  "wynik": "Poprawny wykres: B.",
+  "blad": "To nie jest linia prosta, bo prąd się zmienia."
+ },
+ "E3:own:3.1": {
+  "wiemy": [
+   "p_x = 12 nN·s w prawo, pole w dół, ładunek ujemny, |Δp| = 5 nN·s."
+  ],
+  "kroki": [
+   "Ujemny ładunek: siła jest przeciwna do pola, czyli w górę.",
+   "Δp ma zwrot w górę, 5 kratek.",
+   "p_B = (12; 5).",
+   "Wartość: √(12^2 + 5^2) = 13 nN·s."
+  ],
+  "wynik": "p_y = +5 nN·s, p_B = 13 nN·s.",
+  "blad": "Dla ujemnego ładunku siła nie idzie z polem."
+ },
+ "E3:own:3.2": {
+  "wiemy": [
+   "Δp = 5 nN·s, t = 1 ms, q = −4 nC, m = 2 mg."
+  ],
+  "kroki": [
+   "F = Δp/t = 5·10^{−9}/10^{−3} = 5·10^{−6} N.",
+   "E = F/|q| = 5·10^{−6}/(4·10^{−9}) = 1250 N/C.",
+   "a = F/m = 5·10^{−6}/(2·10^{−6}) = 2,5 m/s^2."
+  ],
+  "wynik": "E = 1,25 kN/C, a = 2,5 m/s^2.",
+  "blad": "2 mg to 2·10^{−6} kg."
+ },
+ "E3:own:3.3": {
+  "wiemy": [
+   "F = K/r^2, K = 6·10^{−6}, m = 2 g, od 0,1 do 0,3 m."
+  ],
+  "kroki": [
+   "Siła ∼ 1/r^2: 3 razy dalej, 9 razy mniejsza. a_A/a_B = 9.",
+   "Praca: W = K(1/r_A − 1/r_B).",
+   "W = 6·10^{−6} · (10 − 3,33) = 4·10^{−5} J.",
+   "v = √(2W/m) = √0,04 = 0,2 m/s."
+  ],
+  "wynik": "a_A/a_B = 9, v = 20 cm/s.",
+  "blad": "Przyspieszenie maleje, ale prędkość dalej rośnie."
+ }
+}

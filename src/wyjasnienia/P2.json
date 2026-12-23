@@ -1,0 +1,256 @@
+{
+ "P2:styczen-2026:7.1": {
+  "wiemy": [
+   "Punkt T na wykresie: I = 8 A, U = 1,6 V."
+  ],
+  "kroki": [
+   "Opór opornika to U/I jego punktu.",
+   "R_T = 1,6/8 = 0,2 Ω."
+  ],
+  "wynik": "Poprawna odpowiedź: B.",
+  "blad": "To opór opornika T, nie opór wewnętrzny akumulatora."
+ },
+ "P2:styczen-2026:7.2": {
+  "wiemy": [
+   "X: (2 A; 6,4 V), T: (8 A; 1,6 V)."
+  ],
+  "kroki": [
+   "Napięcie spada o 4,8 V na 6 A, czyli 0,8 V na amper.",
+   "Przy I = 0: 6,4 + 2·0,8 = 8 V. To ℰ.",
+   "Napięcie spada do zera przy I = 8/0,8 = 10 A. To prąd zwarcia."
+  ],
+  "wynik": "ℰ = 8 V, I_z = 10 A.",
+  "blad": "Przedłuż prostą do obu osi."
+ },
+ "P2:styczen-2026:7.3": {
+  "wiemy": [
+   "U = ℰ − I·R_w."
+  ],
+  "kroki": [
+   "R_w to nachylenie prostej bez minusa.",
+   "R_w = (6,4 − 1,6)/(8 − 2) = 0,8 Ω.",
+   "Sprawdzenie: ℰ/I_z = 8/10 = 0,8 Ω."
+  ],
+  "wynik": "R_w = 0,8 Ω.",
+  "blad": "Nie dziel U przez I jednego punktu: to opór zewnętrzny."
+ },
+ "P2:informator-17:17.1": {
+  "wiemy": [
+   "Suwak i amperomierz nie mają oporu."
+  ],
+  "kroki": [
+   "Cały prąd od Y do Z płynie przez suwak (łatwiejsza droga), przez prawą część opornika nic.",
+   "Napięcie Y–Z = I·0 = 0.",
+   "Napięcie od X do Z to suma U_XY + U_YZ = U_XY."
+  ],
+  "wynik": "U_XZ = U_XY.",
+  "blad": "Zerowy opór oznacza zerowy spadek napięcia, a nie brak prądu."
+ },
+ "P2:informator-17:17.2": {
+  "wiemy": [
+   "Model: U = −|a|·I + b."
+  ],
+  "kroki": [
+   "Poprowadź prostą tak, by punkty leżały po obu stronach.",
+   "Wybierz dwa odległe punkty prostej, np. (0,225 A; 4,5 V) i (1,175 A; 3,3 V).",
+   "a = (3,3 − 4,5)/(1,175 − 0,225) ≈ −1,3 Ω.",
+   "b to punkt przecięcia z osią U: ok. 4,8 V."
+  ],
+  "wynik": "a ≈ −1,3 Ω, b ≈ 4,8 V.",
+  "blad": "Nie łącz punktów łamaną i licz z punktów prostej, nie z pojedynczych pomiarów."
+ },
+ "P2:informator-17:17.3": {
+  "wiemy": [
+   "a = −1,3 ± 0,2 Ω, b = 4,8 ± 0,2 V."
+  ],
+  "kroki": [
+   "II prawo Kirchhoffa: ℰ = U + I·R_w.",
+   "Czyli U = −R_w·I + ℰ.",
+   "Porównaj z U = −|a|·I + b: R_w = |a|, ℰ = b."
+  ],
+  "wynik": "R_w = (1,3 ± 0,2) Ω, ℰ = (4,8 ± 0,2) V.",
+  "blad": "Niepewności przenoszą się bez zmian."
+ },
+ "P2:czerwiec-2025:8.1": {
+  "wiemy": [
+   "ℰ = 4,5 V, r_w = 0,5 Ω, żarówka 4,5 V i 3,5 W."
+  ],
+  "kroki": [
+   "Opór żarówki: R = U_z^2/P_z = 20,25/3,5 ≈ 5,79 Ω.",
+   "Prąd: I = 4,5/(5,79 + 0,5) ≈ 0,716 A.",
+   "Moc: P = I^2·R ≈ 2,97 W."
+  ],
+  "wynik": "P ≈ 3,0 W (akceptowane 2,9–3,0 W).",
+  "blad": "Żarówka nie dostaje pełnych 4,5 V, bo część traci się w baterii."
+ },
+ "P2:czerwiec-2025:8.2": {
+  "wiemy": [
+   "Dioda D2 jest dołączona w drugiej gałęzi i ustawiona zaporowo."
+  ],
+  "kroki": [
+   "W kierunku zaporowym dioda ma nieskończony opór: w tej gałęzi prąd nie płynie.",
+   "Opór zastępczy się nie zmienia.",
+   "Prąd i napięcie w gałęzi z D1 zostają takie same."
+  ],
+  "wynik": "Poprawny wybór: B 3.",
+  "blad": "Sprawdź na rysunku kierunek diody, zanim dodasz gałąź do obliczeń."
+ },
+ "P2:zb:146.1": {
+  "wiemy": [
+   "Wszystkie źródła po ℰ, każdy opór r. Ogniwo na dole ma w swojej gałęzi ℰ i opór (wewnętrzny oraz zewnętrzny)."
+  ],
+  "kroki": [
+   "A: jedna dodatkowa gałąź z samym opornikiem: opór obwodu rośnie o r.",
+   "B: drugie ogniwo jest ustawione tak samo, więc w tej pętli siły elektromotoryczne się znoszą: prąd 0.",
+   "C: ogniwo W_2 dodatkowo „przeszkadza”, prąd jest mały.",
+   "D: dwie gałęzie z opornikami równolegle: opór zewnętrzny najmniejszy (r/2), bez przeciwnego ogniwa, więc prąd największy."
+  ],
+  "wynik": "Poprawna odpowiedź: D.",
+  "blad": "Dokładanie oporników równolegle zmniejsza opór i zwiększa prąd."
+ },
+ "P2:zb:149.1": {
+  "wiemy": [
+   "Pilot ma dwa gniazda połączone w środku szeregowo. Obie pary przewodów idą do tej samej baterii."
+  ],
+  "kroki": [
+   "Szeregowe połączenie dodaje napięcia tylko wtedy, gdy są to dwa osobne źródła.",
+   "Tu jedno ogniwo zasila oba gniazda: z punktu widzenia pilota jest to najwyżej 1,5 V.",
+   "Do tego wewnętrzne połączenie gniazd zwiera bieguny tej baterii."
+  ],
+  "wynik": "Nie da się uzyskać 3 V z jednej baterii 1,5 V w ten sposób.",
+  "blad": "Więcej przewodów nie dodaje energii ani napięcia."
+ },
+ "P2:zb:150.3": {
+  "wiemy": [
+   "Woltomierz i dwa znane oporniki."
+  ],
+  "kroki": [
+   "Z pomiaru U i znanego R wynika prąd: I = U/R.",
+   "Dla dwóch oporników masz dwa równania ℰ = U + I·r.",
+   "Dwie niewiadome, dwa równania."
+  ],
+  "wynik": "Amperomierz jest niepotrzebny, bo natężenie można obliczyć.",
+  "blad": "Do tego potrzebne są dwa różne oporniki."
+ },
+ "P2:zb:150.4": {
+  "wiemy": [
+   "r_w = 0,5 Ω, R = 10 Ω."
+  ],
+  "kroki": [
+   "Sprawność = moc na odbiorniku / cała moc.",
+   "Prąd ten sam, więc η = R/(R + r_w).",
+   "η = 10/10,5 ≈ 0,95."
+  ],
+  "wynik": "η ≈ 0,95 (95%).",
+  "blad": "W mianowniku suma oporów, nie sam r_w."
+ },
+ "P2:zb:151.1": {
+  "wiemy": [
+   "ℰ = 1,5 V, woltomierz pokazuje U = 1,2 V."
+  ],
+  "kroki": [
+   "Na oporze wewnętrznym traci się 1,5 − 1,2 = 0,3 V.",
+   "Prąd ten sam w r_w i R, więc opory są jak napięcia.",
+   "r_w/R = 0,3/1,2 = 0,25."
+  ],
+  "wynik": "r_w/R = 0,25.",
+  "blad": "Dziel stratę przez napięcie na oporniku, nie przez ℰ."
+ },
+ "P2:zb:151.2": {
+  "wiemy": [
+   "Dwa jednakowe ogniwa szeregowo, r_w = 0,25 R."
+  ],
+  "kroki": [
+   "Jedno ogniwo: I_1 = ℰ/(1,25 R). Dwa: I_2 = 2ℰ/(1,5 R).",
+   "I_2/I_1 ≈ 1,67, czyli mniej niż 2. Zdanie 2 fałszywe.",
+   "Napięcie: I_2·R = 2,0 V, mniej niż 2,4 V. Zdanie 1 prawdziwe.",
+   "Mając U z woltomierza i I z amperomierza: R = U/I. Zdanie 3 prawdziwe."
+  ],
+  "wynik": "Odpowiedzi: P, F, P.",
+  "blad": "Drugie ogniwo dodaje też swój opór wewnętrzny."
+ },
+ "P2:zb:164.1": {
+  "wiemy": [
+   "Cynk i węgiel w kwasie."
+  ],
+  "kroki": [
+   "Cynk oddaje jony do roztworu, a elektrony zostają na pręcie.",
+   "Nadmiar elektronów to biegun ujemny.",
+   "Drugi pręt, węglowy, jest biegunem dodatnim."
+  ],
+  "wynik": "Cynk (−), węgiel (+).",
+  "blad": "Elektrony płyną od minusa do plusa, umowny prąd odwrotnie."
+ },
+ "P2:zb:164.2": {
+  "wiemy": [
+   "Węgiel nie reaguje, cynk przechodzi do roztworu."
+  ],
+  "kroki": [
+   "Atomy cynku oddają po 2 elektrony i jako jony Zn^{2+} przechodzą do cieczy.",
+   "Pręt węglowy się nie zmienia."
+  ],
+  "wynik": "Poprawna odpowiedź: D.",
+  "blad": "Zużywa się tylko elektroda cynkowa."
+ },
+ "P2:zb:164.3": {
+  "wiemy": [
+   "Cztery baterie 1,5 V, czwarta odwrotnie."
+  ],
+  "kroki": [
+   "Napięcia szeregowe dodaje się ze znakiem.",
+   "1,5 + 1,5 + 1,5 − 1,5 = 3 V."
+  ],
+  "wynik": "Poprawny wybór: 3 C.",
+  "blad": "Odwrócona bateria nie blokuje obwodu, tylko odejmuje napięcie."
+ },
+ "P2:zb:164.4": {
+  "wiemy": [
+   "1,5 V, 2600 mAh, 2 lata."
+  ],
+  "kroki": [
+   "Ładunek: 2,6 A · 3600 s = 9360 C.",
+   "Energia: E = ℰ·q = 1,5 · 9360 ≈ 14 000 J.",
+   "Czas: 2 lata ≈ 6,3·10^7 s.",
+   "P = E/t ≈ 2·10^{−4} W."
+  ],
+  "wynik": "P ≈ 0,2 mW.",
+  "blad": "mAh to ładunek, a nie energia: trzeba pomnożyć przez napięcie."
+ },
+ "P2:own:2.1": {
+  "wiemy": [
+   "Dwa pomiary: (0,25 A; 8,5 V), (0,75 A; 7,5 V)."
+  ],
+  "kroki": [
+   "U = ℰ − I·r_w.",
+   "Napięcie spada o 1 V, gdy prąd rośnie o 0,5 A: r_w = 2 Ω.",
+   "ℰ = 8,5 + 0,25·2 = 9 V."
+  ],
+  "wynik": "ℰ = 9 V, r_w = 2 Ω.",
+  "blad": "Spadek napięcia to strata na oporze wewnętrznym."
+ },
+ "P2:own:2.2": {
+  "wiemy": [
+   "ℰ = 9 V, r_w = 2 Ω, R = 4 Ω."
+  ],
+  "kroki": [
+   "I = 9/6 = 1,5 A.",
+   "Moc odbiornika: 1,5^2·4 = 9 W.",
+   "Straty: 1,5^2·2 = 4,5 W.",
+   "Sprawność: 9/13,5 ≈ 66,7%."
+  ],
+  "wynik": "P_R = 9 W, straty 4,5 W, η ≈ 66,7%.",
+  "blad": "Do sprawności dzielisz przez całą moc źródła."
+ },
+ "P2:own:2.3": {
+  "wiemy": [
+   "Teraz R = 7 Ω."
+  ],
+  "kroki": [
+   "I = 9/9 = 1 A.",
+   "Moc: 1^2·7 = 7 W, mniej niż 9 W.",
+   "Sprawność: 7/9 ≈ 78%, więcej niż 67%."
+  ],
+  "wynik": "Moc maleje, sprawność rośnie.",
+  "blad": "Większa sprawność nie oznacza większej mocy."
+ }
+}

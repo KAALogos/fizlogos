@@ -1,0 +1,126 @@
+{
+ "E2:informator-15:15.1": {
+  "wiemy": [
+   "Klocek obojętny, kulka dodatnia."
+  ],
+  "kroki": [
+   "Dodatnia kulka przyciąga elektrony w metalu na bliższą stronę (prawą).",
+   "Po lewej zostaje nadmiar ładunku dodatniego.",
+   "Przeciwny ładunek jest bliżej niż dodatni, więc przyciąganie przeważa."
+  ],
+  "wynik": "Poprawny wybór: B 2.",
+  "blad": "Obojętny przewodnik nie jest obojętny na zbliżony ładunek."
+ },
+ "E2:informator-15:15.2": {
+  "wiemy": [
+   "Kulka ani nie przyciąga się z klockiem, ani nie odpycha."
+  ],
+  "kroki": [
+   "Sama indukcja zawsze daje przyciąganie.",
+   "Żeby wypadkowa była zerowa, musi być dodatkowe odpychanie.",
+   "Kulka jest dodatnia, więc odpychać ją może dodatni ładunek całkowity klocka."
+  ],
+  "wynik": "Ładunek klocka jest dodatni.",
+  "blad": "Zerowa siła nie oznacza zerowego ładunku."
+ },
+ "E2:zb:56.1": {
+  "wiemy": [
+   "Kula izolowana, pod nią dodatnio naładowana płyta."
+  ],
+  "kroki": [
+   "Całkowity ładunek kuli się nie zmienia (zero).",
+   "Elektrony przechodzą w stronę dodatniej płyty, na dół kuli.",
+   "Na dole powstaje minus, na górze plus.",
+   "To rysunek C."
+  ],
+  "wynik": "Poprawny rysunek: C.",
+  "blad": "Nie mogą powstać same plusy ani same minusy: kula jest izolowana."
+ },
+ "E2:zb:60.1": {
+  "wiemy": [
+   "Kondensator odłączony, między okładki wsunięto metalową płytkę."
+  ],
+  "kroki": [
+   "W metalu ładunki się przesuwają i znoszą pole w środku płytki. Zdanie 2 prawdziwe.",
+   "W szczelinach obok płytki pole zostaje takie samo, więc zdanie 1 fałszywe.",
+   "Ładunek się nie zmienia, a droga z polem jest krótsza o grubość płytki.",
+   "U = E · (d − x), więc napięcie maleje. Zdanie 3 prawdziwe."
+  ],
+  "wynik": "Odpowiedzi: F, P, P.",
+  "blad": "Zerowe pole jest tylko wewnątrz metalu, nie w całym kondensatorze."
+ },
+ "E2:zb:67.1": {
+  "wiemy": [
+   "Wiadro było obojętne, stoi na izolatorze, kulka go nie dotyka."
+  ],
+  "kroki": [
+   "Nic nie może wejść ani wyjść z wiadra: całkowity ładunek pozostaje zerowy.",
+   "Na wewnętrznej ściance pojawia się ładunek przeciwny do kulki, na zewnętrznej taki sam. Razem zero.",
+   "Całkowity ładunek wiadra (zero) jest mniejszy co do wartości od ładunku kulki.",
+   "Powód: układ jest izolowany."
+  ],
+  "wynik": "Poprawny wybór: 1 B. Klucz CKE (3 B) jest błędny.",
+  "blad": "Ładunek na jednej powierzchni to jeszcze nie ładunek całego wiadra."
+ },
+ "E2:zb:67.4": {
+  "wiemy": [
+   "Kulka włożona do wiadra połączonego z elektroskopem."
+  ],
+  "kroki": [
+   "Zdanie 1. Z indukcji wynika znak ładunku na listkach, gdy znamy znak kulki. Prawda.",
+   "Zdanie 2. Elektroskop i wiadro były obojętne, a włożyliśmy naładowaną kulkę. Suma to ładunek kulki, nie zero. Fałsz.",
+   "Zdanie 3. Ładunek nie powstaje ani nie znika, więc zasada zachowania działa. Prawda."
+  ],
+  "wynik": "Odpowiedzi: P, F, P.",
+  "blad": "Indukcja rozsuwa ładunki, ale ładunku kulki nie kasuje."
+ },
+ "E2:zb:67.5": {
+  "wiemy": [
+   "Listki połączone przewodnikiem z obudową."
+  ],
+  "kroki": [
+   "Elektroskop pokazuje napięcie między listkami a obudową.",
+   "Przewodnik wyrównuje ich potencjały, więc napięcie wynosi 0.",
+   "Listki się nie rozchylą, wskazanie się zmienia."
+  ],
+  "wynik": "Poprawny wybór: 1 A.",
+  "blad": "Ładunek może być, a wskazanie i tak zerowe."
+ },
+ "E2:own:2.1": {
+  "wiemy": [
+   "Czasza obojętna, pod nią ujemna kulka."
+  ],
+  "kroki": [
+   "Ujemna kulka odpycha elektrony czaszy dalej od siebie.",
+   "Bliższa strona czaszy traci elektrony, więc jest dodatnia.",
+   "Dodatni ładunek jest bliżej kulki niż ujemny, więc przyciąganie jest silniejsze."
+  ],
+  "wynik": "Bliższa powierzchnia: dodatnia; kulka i czasza się przyciągają.",
+  "blad": "Ładunki czaszy się nie tworzą, tylko rozsuwają."
+ },
+ "E2:own:2.2": {
+  "wiemy": [
+   "Próbny −q: 0,2 m od +8 nC i 0,4 m od −Q."
+  ],
+  "kroki": [
+   "+8 nC przyciąga próbny, −Q odpycha. Kierunki są przeciwne.",
+   "Równowaga: 8/0,2^2 = Q/0,4^2.",
+   "Q = 8 · 4 = 32 nC.",
+   "Suma: 8 − 32 = −24 nC. Ujemna, bo dalszy ładunek musi być większy."
+  ],
+  "wynik": "Q = 32 nC, suma −24 nC.",
+  "blad": "Dwa razy dalej wymaga czterech razy większego ładunku."
+ },
+ "E2:own:2.3": {
+  "wiemy": [
+   "Ta sama czasza i kulka, ale siła wypadkowa równa zero."
+  ],
+  "kroki": [
+   "Indukcja sama daje przyciąganie.",
+   "Żeby je skasować, czasza musi też odpychać kulkę.",
+   "Kulka jest ujemna, więc czasza ma ładunek całkowity ujemny."
+  ],
+  "wynik": "Ładunek całkowity czaszy jest ujemny.",
+  "blad": "Nie da się go policzyć z modelu dwóch punktów: ważny jest tylko znak."
+ }
+}
