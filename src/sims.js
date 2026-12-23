@@ -398,7 +398,7 @@ function mountPistonSim(root) {
   const q = sel => root.querySelector(`[data-el="${sel}"]`);
   const cylC = q("cyl"), pvC = q("pv"), slider = q("slider"), playBtn = q("play");
   const modeBtns = [...root.querySelectorAll("[data-pm]")];
-  let mode = "isoexp", V = 2.0, playing = false, raf = 0;
+  let mode = "isoexp", V = 2.0, playing = true, raf = 0;
 
   const gasParts = Array.from({ length: 18 }, (_, i) => ({
     rx: ((i * 37) % 100) / 100, ry: ((i * 53) % 100) / 100,
@@ -628,7 +628,7 @@ function mountProjectileSim(root) {
   const trajC = q("traj"), vyC = q("vyplot"), slider = q("slider"), angSlider = q("angslider"), playBtn = q("play");
   const angBtns = [...root.querySelectorAll("[data-ang]")];
   const v0 = 20, g = 9.81;
-  let alpha = 45, frac = 0.5, playing = false, raf = 0;
+  let alpha = 45, frac = 0.5, playing = true, raf = 0;
 
   function flight() {
     const rad = (alpha * Math.PI) / 180;
@@ -812,7 +812,7 @@ function mountRollingSim(root) {
   const q = sel => root.querySelector(`[data-el="${sel}"]`);
   const wheelC = q("wheel"), slider = q("slider"), playBtn = q("play");
   const vmBtns = [...root.querySelectorAll("[data-vm]")];
-  let phiDeg = 180, vmode = "total", playing = false, raf = 0;
+  let phiDeg = 180, vmode = "total", playing = true, raf = 0;
 
   function draw() {
     const p = simPalette();

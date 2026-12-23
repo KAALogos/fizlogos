@@ -1735,7 +1735,8 @@
       Scm2: 100,
       U0: 50,
       qLocked: null,
-      clock: 0
+      clock: 0,
+      probe: 0.35
     };
 
     let rafId = 0;
@@ -1875,7 +1876,7 @@
           for (let c = 0; c < cols; c++) {
             const dx = cx - plateW / 2 + 18 + ((plateW - 36) * c) / (cols - 1);
             const dy = yTop + plateH + 16 + ((gap - 32) * r) / Math.max(1, rows - 1);
-            const jitter = (1 - alignStrength) * 0.7 * Math.sin(state.clock * 2.2 + c * 1.7 + r * 2.3);
+            const jitter = Math.max(0.2, 1 - alignStrength) * 0.7 * Math.sin(state.clock * 2.2 + c * 1.7 + r * 2.3);
             ctx.save();
             ctx.translate(dx, dy);
             ctx.rotate(jitter);
@@ -1897,6 +1898,13 @@
           const ex = cx - plateW / 2 + 24 + ((plateW - 48) * i) / 3;
           drawArrow(ctx, ex, yTop + plateH + 4, ex, yBot - 4, th.goldCol, 1.5);
         }
+
+        // Dodatni ładunek próbny: ruch jednostajnie przyspieszony od okładki (+) do (−)
+        const qy = yTop + plateH + 10 + (gap - 20) * state.probe * state.probe;
+        ctx.fillStyle = th.heatCol;
+        ctx.beginPath(); ctx.arc(cx, qy, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#FFFFFF"; ctx.font = "bold 9px monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("+", cx, qy);
       }
 
       // Górna okładka (+) i dolna (−)
@@ -1979,6 +1987,8 @@
       lastTs = ts;
       if (state.viewMode === "anim" && state.playing) {
         state.clock += dt;
+        // czas przelotu ładunku próbnego maleje jak 1/√E
+        state.probe = (state.probe + dt * 0.6 * Math.sqrt(computePhysics().E / 25000)) % 1;
         draw();
       }
       rafId = requestAnimationFrame(step);
