@@ -1,0 +1,176 @@
+{
+ "G3:grudzien-2024:8.1": {
+  "wiemy": [
+   "Z diagramu 1: odległości α i β od O to 6 i 9 kratek. v_α ma 4 kratki."
+  ],
+  "kroki": [
+   "Prawo Hubble'a: v = H·d, więc prędkości są proporcjonalne do odległości.",
+   "v_β/v_α = 9/6 = 1,5.",
+   "v_β = 4 · 1,5 = 6 kratek.",
+   "Zaczep strzałkę w β i skieruj od O, na przedłużeniu odcinka Oβ (w prawo)."
+  ],
+  "wynik": "v_β ma długość 6 kratek, zwrot od obserwatora.",
+  "blad": "Galaktyka się oddala, więc strzałka nie może celować w O."
+ },
+ "G3:grudzien-2024:8.2": {
+  "wiemy": [
+   "Dawniej α była 4 kratki od O. Stosunek odległości się nie zmienia."
+  ],
+  "kroki": [
+   "Rozszerzanie jest jednakowe: cały obraz tylko się skaluje.",
+   "d_β/d_α = 9/6 = 1,5.",
+   "d_β = 1,5 · 4 = 6 kratek, w tym samym kierunku co dziś (w prawo)."
+  ],
+  "wynik": "β(t_p) leży 6 kratek na prawo od O.",
+  "blad": "Kierunki zostają te same, zmieniają się tylko odległości."
+ },
+ "G3:informator-8:8.1": {
+  "wiemy": [
+   "Z siatki: d_{αβ} = 4 jednostki, d_{βγ} = 3 jednostki."
+  ],
+  "kroki": [
+   "Prawo Hubble'a działa dla każdej pary galaktyk: v = H·d.",
+   "v_{αβ}/v_{βγ} = d_{αβ}/d_{βγ}.",
+   "= 4/3 ≈ 1,33."
+  ],
+  "wynik": "Iloraz 4/3.",
+  "blad": "H się skraca, nie musisz go znać."
+ },
+ "G3:informator-8:8.2": {
+  "wiemy": [
+   "Po długim czasie Wszechświat się rozszerzy jednakowo we wszystkich kierunkach."
+  ],
+  "kroki": [
+   "Trójkąt galaktyk musi mieć ten sam kształt, tylko większy.",
+   "Czyli wszystkie boki rosną w tym samym stosunku, a kąty zostają.",
+   "Sprawdź każdy rysunek: tylko na B trójkąt jest powiększoną kopią."
+  ],
+  "wynik": "Poprawny rysunek: B.",
+  "blad": "Nie wystarczy, że galaktyki są dalej: proporcje muszą zostać."
+ },
+ "G3:informator-9:9.1": {
+  "wiemy": [
+   "Na rysunku 1 linie mają większe długości fal niż linie wodoru w spoczynku."
+  ],
+  "kroki": [
+   "Porównaj odpowiadające sobie linie, np. 530 nm z 486 nm.",
+   "Zarejestrowane fale są dłuższe (przesunięcie ku czerwieni).",
+   "Zjawisko Dopplera: fala się wydłuża, gdy źródło się oddala."
+  ],
+  "wynik": "Poprawny wybór: A 1.",
+  "blad": "Przesunięcie ku fioletowi oznaczałoby zbliżanie."
+ },
+ "G3:informator-9:9.2": {
+  "wiemy": [
+   "λ_Z = 486 nm (w spoczynku), λ = 530 nm (zmierzona)."
+  ],
+  "kroki": [
+   "Wzór Dopplera dla światła: λ = λ_Z·√((1 + v/c)/(1 − v/c)).",
+   "Podnieś do kwadratu i wyznacz v: v = c·(λ^2 − λ_Z^2)/(λ^2 + λ_Z^2).",
+   "λ^2 = 280 900, λ_Z^2 = 236 196.",
+   "v = 3·10^8 · 44 704/517 096 ≈ 2,59·10^7 m/s."
+  ],
+  "wynik": "v ≈ 2,6·10^7 m/s.",
+  "blad": "Długości w nanometrach się skracają, nie trzeba ich przeliczać."
+ },
+ "G3:informator-9:9.3": {
+  "wiemy": [
+   "v ≈ 26 000 km/s, H = 70 km/(s·Mpc)."
+  ],
+  "kroki": [
+   "Prawo Hubble'a: v = H·d.",
+   "d = v/H.",
+   "d = 26 000/70 ≈ 370 Mpc."
+  ],
+  "wynik": "d ≈ 370 Mpc.",
+  "blad": "Wynik jest od razu w megaparsekach."
+ },
+ "G3:zb:190.1": {
+  "wiemy": [
+   "δ to kąt, pod którym z gwiazdy widać promień orbity Ziemi."
+  ],
+  "kroki": [
+   "W odstępie pół roku Ziemia jest po przeciwnych stronach Słońca.",
+   "Przesunęła się o średnicę orbity, czyli 2 promienie.",
+   "Kąt jest więc 2 razy większy: 2δ."
+  ],
+  "wynik": "Poprawna odpowiedź: C (2δ).",
+  "blad": "Paralaksa to kąt dla promienia, nie dla średnicy."
+ },
+ "G3:zb:190.2": {
+  "wiemy": [
+   "W 1838 r. zmierzono, że paralaksa najbliższej gwiazdy jest mniejsza od 1″."
+  ],
+  "kroki": [
+   "Zdanie 1. Atmosfera lekko ugina światło i psuje pomiar, w kosmosie jej nie ma. Prawda.",
+   "Zdanie 2. Paralaksa 1″ to 1 pc ≈ 3,26 roku świetlnego. Mniejsza paralaksa to dalej. Prawda.",
+   "Zdanie 3. Po roku Ziemia wraca w to samo miejsce i przesunięcia nie ma. Fałsz."
+  ],
+  "wynik": "Odpowiedzi: P, P, F.",
+  "blad": "Największą różnicę daje odstęp pół roku."
+ },
+ "G3:zb:190.3": {
+  "wiemy": [
+   "1 pc to odległość, z której promień orbity Ziemi (1,5·10^{11} m) widać pod kątem 1″."
+  ],
+  "kroki": [
+   "Dla małych kątów: kąt w radianach = łuk/promień.",
+   "1″ = (1/3600)° = π/648 000 rad ≈ 4,85·10^{−6} rad.",
+   "r = 1,5·10^{11}/4,85·10^{−6}.",
+   "r ≈ 3,1·10^{16} m."
+  ],
+  "wynik": "1 pc ≈ 3·10^{16} m.",
+  "blad": "Kąt trzeba zamienić na radiany."
+ },
+ "G3:zb:191.1": {
+  "wiemy": [
+   "Perygeum: 356 tys. km i 0,56°. Apogeum: 0,49°."
+  ],
+  "kroki": [
+   "Ta sama tarcza widziana z dalszej odległości ma mniejszy kąt.",
+   "Dla małych kątów kąt·odległość = średnica, czyli jest stały.",
+   "356 · 0,56 = r · 0,49.",
+   "r ≈ 407 tys. km."
+  ],
+  "wynik": "r ≈ 407 000 km.",
+  "blad": "Mniejszy kąt to większa odległość."
+ },
+ "G3:own:3.1": {
+  "wiemy": [
+   "K (0, 0), L (30, 40), M (90, 40) w Mpc. L oddala się od K z prędkością 3000 km/s."
+  ],
+  "kroki": [
+   "KL z Pitagorasa: √(30^2 + 40^2) = 50 Mpc.",
+   "H = v/d = 3000/50 = 60 km/(s·Mpc).",
+   "LM: te same y, więc 90 − 30 = 60 Mpc.",
+   "v = 60 · 60 = 3600 km/s."
+  ],
+  "wynik": "H = 60 km/(s·Mpc), v_{LM} = 3600 km/s.",
+  "blad": "Prawo Hubble'a stosujesz do odległości między tą parą, nie od K."
+ },
+ "G3:own:3.2": {
+  "wiemy": [
+   "Teraz KL = 50 Mpc, LM = 60 Mpc. Skala rośnie 1,2 raza."
+  ],
+  "kroki": [
+   "Rozszerzanie mnoży każdą odległość przez tę samą liczbę.",
+   "KL = 1,2 · 50 = 60 Mpc.",
+   "LM = 1,2 · 60 = 72 Mpc."
+  ],
+  "wynik": "d_{KL} = 60 Mpc, d_{LM} = 72 Mpc.",
+  "blad": "Nie dodawaj 0,2 Mpc: to mnożnik."
+ },
+ "G3:own:3.3": {
+  "wiemy": [
+   "λ_{emit} = 500 nm, λ_{obs} = 505 nm, c = 300 000 km/s."
+  ],
+  "kroki": [
+   "z = (505 − 500)/500 = 0,01.",
+   "Ze wzoru Dopplera: β = (λ_{obs}^2 − λ_{emit}^2)/(λ_{obs}^2 + λ_{emit}^2).",
+   "β = (255 025 − 250 000)/505 025 ≈ 0,00995.",
+   "v = β·c ≈ 2985 km/s."
+  ],
+  "wynik": "z = 0,01, v ≈ 2985 km/s.",
+  "blad": "Przybliżenie v = zc daje 3000 km/s, a polecenie chce wartości dokładnej."
+ }
+}

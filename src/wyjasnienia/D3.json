@@ -1,0 +1,126 @@
+{
+ "D3:czerwiec-2026:3.1": {
+  "wiemy": [
+   "Klocki w chwili największego ściśnięcia mają tę samą prędkość v_2."
+  ],
+  "kroki": [
+   "Lekka sprężyna działa na oba końce siłami o równej wartości. Zdanie 1 prawdziwe.",
+   "Równe prędkości oznaczają, że względem siebie klocki stoją. Zdanie 2 prawdziwe."
+  ],
+  "wynik": "Odpowiedzi: P, P.",
+  "blad": "Prędkość względna zero nie oznacza, że klocki stoją względem stołu."
+ },
+ "D3:czerwiec-2026:3.2": {
+  "wiemy": [
+   "Równe masy m, B stoi, A ma v_1."
+  ],
+  "kroki": [
+   "Pęd: m·v_1 = 2m·v_2, więc v_2 = v_1/2.",
+   "Energia: mv_1^2/2 = 2m·v_2^2/2 + kΔx^2/2.",
+   "Po wstawieniu v_2: kΔx^2 = mv_1^2/2.",
+   "Δx = v_1·√(m/(2k)).",
+   "Dla 0,5 kg, 100 N/m, 2 m/s: 2 · √0,0025 = 0,1 m."
+  ],
+  "wynik": "Δx_{max} = v_1√(m/(2k)) = 10 cm.",
+  "blad": "Nie cała energia idzie w sprężynę: klocki dalej się poruszają."
+ },
+ "D3:zb:104.3": {
+  "wiemy": [
+   "Całkowita energia drgań ciężarka."
+  ],
+  "kroki": [
+   "E = kA^2/2.",
+   "Układ sprężyn (k) jest dany, więc zostaje amplituda."
+  ],
+  "wynik": "Poprawna odpowiedź: B.",
+  "blad": "Częstotliwość i okres wynikają z k i m, nie z tego, jak mocno rozhuśtasz."
+ },
+ "D3:zb:9.1": {
+  "wiemy": [
+   "k = 200 N/m, x = 4 cm = 0,04 m, m = 10 g = 0,01 kg."
+  ],
+  "kroki": [
+   "Energia sprężyny zamienia się w kinetyczną: kx^2/2 = mv^2/2.",
+   "v = x·√(k/m).",
+   "v = 0,04 · √20 000 ≈ 5,66 m/s."
+  ],
+  "wynik": "v_0 ≈ 5,66 m/s.",
+  "blad": "Gramy i centymetry zamień na kg i metry."
+ },
+ "D3:zb:10.3": {
+  "wiemy": [
+   "m = 0,1 kg, v = 10 m/s, guma 300 N/m w każdej z dwóch gałęzi."
+  ],
+  "kroki": [
+   "Dwie gałęzie działają razem jak k = 600 N/m.",
+   "Energia: 600 · x^2/2 = 0,1 · 10^2/2.",
+   "x^2 = 10/600.",
+   "x ≈ 0,129 m."
+  ],
+  "wynik": "d ≈ 12,9 cm.",
+  "blad": "Policz obie gałęzie gumy, nie jedną."
+ },
+ "D3:zb:49.1": {
+  "wiemy": [
+   "k = 25 N/m, tarcie 1 N. Klocek jedzie od x = 10 cm do zera."
+  ],
+  "kroki": [
+   "Energia kinetyczna rośnie, póki siła sprężyny jest większa od tarcia.",
+   "Maksimum, gdy siły się równoważą: kx = T.",
+   "x = 1/25 = 0,04 m = 4 cm."
+  ],
+  "wynik": "x = 4 cm.",
+  "blad": "Przy tarciu największa prędkość nie jest w x = 0."
+ },
+ "D3:zb:49.3": {
+  "wiemy": [
+   "Start x = 10 cm, tarcie 1 N, k = 25 N/m."
+  ],
+  "kroki": [
+   "Koniec ruchu: energia sprężyny na starcie minus energia na końcu = praca tarcia.",
+   "Po przebyciu 12 cm klocek jest w x = 10 − 12 = −2 cm.",
+   "Sprawdź: 12,5·(0,1^2 − 0,02^2) = 0,12 J, a tarcie 1 · 0,12 = 0,12 J. Zgadza się.",
+   "Siła sprężyny w tym miejscu: 25 · 0,02 = 0,5 N, mniej niż tarcie statyczne (ponad 1 N)."
+  ],
+  "wynik": "Po 12 cm klocek staje i pozostaje w spoczynku.",
+  "blad": "Nie zakładaj, że klocek zatrzyma się w x = 0."
+ },
+ "D3:own:3.1": {
+  "wiemy": [
+   "m_A = 40 kg, m_B = 60 kg, v_A = −3 m/s, na początku spoczynek."
+  ],
+  "kroki": [
+   "Pęd przed: 0, więc po też 0.",
+   "40 · (−3) + 60 · v_B = 0.",
+   "v_B = 2 m/s.",
+   "v_{B/A} = v_B − v_A = 2 − (−3) = 5 m/s."
+  ],
+  "wynik": "v_B = 2 m/s, v_{B/A} = 5 m/s.",
+  "blad": "Przy odejmowaniu ujemnej prędkości pojawia się plus."
+ },
+ "D3:own:3.2": {
+  "wiemy": [
+   "v_A = 3 m/s, v_B = 2 m/s, k = 15 000 N/m."
+  ],
+  "kroki": [
+   "Energia sprężyny zamienia się w kinetyczną obu platform.",
+   "E = 40·9/2 + 60·4/2 = 180 + 120 = 300 J.",
+   "kx^2/2 = 300, więc x = √(600/15 000) = 0,2 m."
+  ],
+  "wynik": "E_s = 300 J, Δl = 20 cm.",
+  "blad": "Licz energię obu platform, nie jednej."
+ },
+ "D3:own:3.3": {
+  "wiemy": [
+   "Ściśnięcie 0,10 m, k = 15 000 N/m, m_B = 60 kg."
+  ],
+  "kroki": [
+   "F = kx = 1500 N.",
+   "A jest pchana w lewo: F_{sA} = −1500 N.",
+   "B w prawo: a_B = 1500/60 = 25 m/s^2.",
+   "Lekka sprężyna pcha oba końce tak samo mocno. Przyspieszenia różnią się, bo masy są różne."
+  ],
+  "wynik": "F_{sA} = −1500 N, a_B = 25 m/s^2.",
+  "blad": "Równe siły nie oznaczają równych przyspieszeń."
+ }
+}

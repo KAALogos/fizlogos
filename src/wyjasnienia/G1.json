@@ -1,0 +1,299 @@
+{
+ "G1:czerwiec-2026:6.1": {
+  "wiemy": [
+   "Promień planety 1000 km, promień orbity 2000 km, liczony od środka planety."
+  ],
+  "kroki": [
+   "Siła grawitacji maleje z kwadratem odległości od środka.",
+   "Na orbicie jesteś 2 razy dalej niż na powierzchni, więc siła jest 4 razy mniejsza. Zdanie 1 prawdziwe.",
+   "Na ciała w satelicie grawitacja działa nadal. Spadają razem z satelitą, więc nie naciskają na podłogę. Zdanie 2 fałszywe."
+  ],
+  "wynik": "Odpowiedzi: P, F.",
+  "blad": "Nieważkość to nie brak grawitacji, tylko brak nacisku."
+ },
+ "G1:czerwiec-2026:6.2": {
+  "wiemy": [
+   "M = 4·10^{22} kg, r = 2·10^6 m, G = 6,674·10^{−11}."
+  ],
+  "kroki": [
+   "Grawitacja pełni rolę siły dośrodkowej: GMm/r^2 = mω^2r.",
+   "ω = 2π/T, więc po przekształceniu T = 2π·√(r^3/(GM)).",
+   "r^3 = 8·10^{18}, GM ≈ 2,67·10^{12}.",
+   "√(r^3/(GM)) ≈ 1731 s.",
+   "T = 2π · 1731 ≈ 10 880 s."
+  ],
+  "wynik": "T ≈ 10 880 s (około 3 godziny).",
+  "blad": "Do wzoru idzie promień orbity, nie promień planety."
+ },
+ "G1:czerwiec-2026:6.3": {
+  "wiemy": [
+   "M = 4·10^{22} kg, R = 1000 km = 10^6 m."
+  ],
+  "kroki": [
+   "Na powierzchni mg = GMm/R^2.",
+   "m się skraca: g = GM/R^2.",
+   "g = 6,674·10^{−11} · 4·10^{22}/10^{12}.",
+   "g ≈ 2,7 m/s^2."
+  ],
+  "wynik": "g_P ≈ 2,7 m/s^2.",
+  "blad": "Zamień kilometry na metry przed podniesieniem do kwadratu."
+ },
+ "G1:informator-5:5.1": {
+  "wiemy": [
+   "Średnice orbit z wydruku: Wenus 8,7 cm, Ziemia 12,0 cm. T_Z = 1 rok."
+  ],
+  "kroki": [
+   "Skala rysunku się skraca, więc r_W/r_Z = 8,7/12,0 = 0,725.",
+   "III prawo Keplera: (T_W/T_Z)^2 = (r_W/r_Z)^3.",
+   "T_W = 0,725^{3/2} roku.",
+   "0,725^3 ≈ 0,381, a pierwiastek z tego ≈ 0,62."
+  ],
+  "wynik": "T_W ≈ 0,62 roku.",
+  "blad": "Nie zakładaj, że okres rośnie tak samo jak promień: rośnie szybciej."
+ },
+ "G1:informator-5:5.2": {
+  "wiemy": [
+   "v_Z ≈ 30 km/s, r_Z/r_W = 12,0/8,7."
+  ],
+  "kroki": [
+   "Grawitacja jako siła dośrodkowa daje v = √(GM/r).",
+   "Dzieląc dla obu planet: v_W/v_Z = √(r_Z/r_W).",
+   "√(12,0/8,7) ≈ 1,17.",
+   "v_W = 30 · 1,17 ≈ 35 km/s."
+  ],
+  "wynik": "v_W ≈ 35 km/s.",
+  "blad": "Bliżej Słońca planeta porusza się szybciej, nie wolniej."
+ },
+ "G1:grudzien-2024:4.1": {
+  "wiemy": [
+   "Z rysunku r_B = 3 r_A. Masy satelitów równe."
+  ],
+  "kroki": [
+   "III prawo Keplera: T_B/T_A = 3^{3/2} = √27. Zdanie 1 prawdziwe.",
+   "Na orbicie kołowej jedyna siła (grawitacja) skierowana jest do środka, więc przyspieszenie jest dośrodkowe. Zdanie 2 prawdziwe.",
+   "v = √(GM/r): masa satelity się skraca. Zdanie 3 fałszywe."
+  ],
+  "wynik": "Odpowiedzi: P, P, F.",
+  "blad": "Ciężki i lekki satelita na tej samej orbicie lecą tak samo."
+ },
+ "G1:grudzien-2024:4.2": {
+  "wiemy": [
+   "r_B = 3 r_A, masy satelitów równe."
+  ],
+  "kroki": [
+   "F = GMm/r^2.",
+   "Satelita B jest 3 razy dalej, więc jego siła jest 3^2 = 9 razy mniejsza.",
+   "Czyli F_A = 9 F_B."
+  ],
+  "wynik": "Poprawna odpowiedź: D.",
+  "blad": "Odległość wchodzi w kwadracie, nie w pierwszej potędze."
+ },
+ "G1:grudzien-2024:4.3": {
+  "wiemy": [
+   "r_B = 3 r_A. Praca silników to zmiana energii całkowitej."
+  ],
+  "kroki": [
+   "Na orbicie kołowej E_k = GMm/(2r).",
+   "E_p = −GMm/r, więc razem E = −GMm/(2r).",
+   "E_A = −GMm/(2r_A), E_B = −GMm/(6r_A).",
+   "W = E_B − E_A = GMm/r_A · (1/2 − 1/6).",
+   "1/2 − 1/6 = 1/3."
+  ],
+  "wynik": "W_{AB} = GM_Zm/(3r_A), iloraz 1/3 ≈ 0,333.",
+  "blad": "Sama zmiana energii potencjalnej to za mało: zmienia się też kinetyczna."
+ },
+ "G1:styczen-2026:5": {
+  "wiemy": [
+   "Na orbicie prędkość v_{or}, po ucieczce w nieskończoności v_∞."
+  ],
+  "kroki": [
+   "Na orbicie kołowej GM/r = v_{or}^2.",
+   "Po wyłączeniu silników energia jest stała: v_A^2/2 − GM/r = v_∞^2/2.",
+   "v_A^2 = v_∞^2 + 2v_{or}^2.",
+   "Δv = v_A − v_{or} = √(v_∞^2 + 2v_{or}^2) − v_{or}.",
+   "Dla 8 i 14 km/s: √(196 + 128) − 8 = 18 − 8 = 10 km/s."
+  ],
+  "wynik": "Δv_A = √(2v_{or}^2 + v_∞^2) − v_{or}; liczbowo 10 km/s.",
+  "blad": "Nie odejmuj v_{or} pod pierwiastkiem: odejmujesz dopiero od v_A."
+ },
+ "G1:zb:65.2": {
+  "wiemy": [
+   "Masa magnetara od 1,18 do 2 mas Słońca, promień 10–15 km. Masa Słońca ≈ 2·10^{30} kg (tablice)."
+  ],
+  "kroki": [
+   "Natężenie pola na powierzchni: g = GM/R^2.",
+   "Największe, gdy masa największa (4·10^{30} kg), a promień najmniejszy (10^4 m).",
+   "g = 6,67·10^{−11} · 4·10^{30}/10^8.",
+   "g ≈ 2,7·10^{12} N/kg."
+  ],
+  "wynik": "g_{max} ≈ 2,7·10^{12} N/kg.",
+  "blad": "Zamień 10 km na 10 000 m."
+ },
+ "G1:zb:187.3": {
+  "wiemy": [
+   "Fobos: r = 9400 km, T = 7 h 39 min. Deimos: r = 23 500 km, T = 30 h 17 min."
+  ],
+  "kroki": [
+   "Grawitacja jako siła dośrodkowa: v = √(GM/r).",
+   "Ta sama planeta, więc im większy promień, tym mniejsza prędkość.",
+   "Fobos jest bliżej, więc jest szybszy.",
+   "Kontrola: 2πr/T daje około 2,1 km/s (Fobos) i 1,4 km/s (Deimos)."
+  ],
+  "wynik": "Większą prędkość liniową ma Fobos.",
+  "blad": "Dłuższa orbita nie oznacza większej prędkości."
+ },
+ "G1:zb:187.4": {
+  "wiemy": [
+   "r = 9400 km = 9,4·10^6 m (promień Marsa 3400 km + 6000 km), T = 7 h 39 min = 27 540 s."
+  ],
+  "kroki": [
+   "GMm/r^2 = mv^2/r, a v = 2πr/T.",
+   "Po przekształceniu: M = 4π^2r^3/(GT^2).",
+   "r^3 ≈ 8,31·10^{20}, T^2 ≈ 7,58·10^8.",
+   "M ≈ 6,48·10^{23} kg."
+  ],
+  "wynik": "M ≈ 6,48·10^{23} kg.",
+  "blad": "Odległość 6000 km jest od powierzchni: dodaj promień Marsa."
+ },
+ "G1:zb:189.1": {
+  "wiemy": [
+   "Człowiek na biegunie. Słońce i Księżyc przyciągają go każde w swoją stronę."
+  ],
+  "kroki": [
+   "Siła wypadkowa jest najmniejsza, gdy oba ciała ciągną w przeciwne strony.",
+   "Tak jest, gdy Księżyc leży po przeciwnej stronie Ziemi niż Słońce.",
+   "To pełnia."
+  ],
+  "wynik": "Poprawna odpowiedź: D (pełnia).",
+  "blad": "W nowiu Księżyc jest po stronie Słońca i siły się dodają."
+ },
+ "G1:zb:191.2": {
+  "wiemy": [
+   "Superksiężyc: Księżyc w perygeum i w pełni."
+  ],
+  "kroki": [
+   "Pełnia oznacza, że Ziemia jest między Słońcem a Księżycem.",
+   "Na rysunku światło biegnie z lewej, więc Księżyc zaznacz na orbicie po prawej stronie Ziemi.",
+   "Gdy wpadnie w cień Ziemi, jest zaćmienie Księżyca.",
+   "Całkowite wymaga, by Słońce, Ziemia i Księżyc leżały na jednej prostej."
+  ],
+  "wynik": "Zaćmienia Księżyca, jeżeli Słońce, Ziemia i Księżyc będą na jednej linii.",
+  "blad": "Zaćmienie Słońca zdarza się w nowiu, nie w pełni."
+ },
+ "G1:zb:192.1": {
+  "wiemy": [
+   "M = 6,4·10^{23} kg, doba marsjańska 24 h 37 min ≈ 8,86·10^4 s."
+  ],
+  "kroki": [
+   "Satelita „stoi” nad jednym miejscem, gdy obiega w czasie równym obrotowi Marsa.",
+   "GMm/r^2 = mω^2r, więc r^3 = GMT^2/(4π^2).",
+   "Podstaw liczby: r^3 ≈ 8,5·10^{21} m^3.",
+   "r ≈ 2,04·10^7 m = 20 400 km."
+  ],
+  "wynik": "r ≈ 20 400 km.",
+  "blad": "To odległość od środka Marsa, a nie wysokość nad powierzchnią."
+ },
+ "G1:zb:193.3": {
+  "wiemy": [
+   "Sonda krąży wokół komety na pewnej wysokości. Kometa ma nieregularny kształt."
+  ],
+  "kroki": [
+   "Zdanie 1. Pierwsza prędkość kosmiczna dotyczy orbity przy samej powierzchni. Wyżej prędkość jest mniejsza. Fałsz.",
+   "Zdanie 2. Masa sondy skraca się we wzorze v = √(GM/r). Fałsz.",
+   "Zdanie 3. Nieregularne ciało przyciąga niejednakowo z różnych stron, więc prędkość się waha. Prawda."
+  ],
+  "wynik": "Odpowiedzi: F, F, P.",
+  "blad": "Większa masa sondy nie przyspiesza jej lotu."
+ },
+ "G1:zb:193.4": {
+  "wiemy": [
+   "Masa komety 10 mld t = 10^{13} kg, „średnica” około 4 km."
+  ],
+  "kroki": [
+   "Założenie: kometa jest kulą o promieniu 2 km.",
+   "g = GM/R^2.",
+   "g = 6,67·10^{−11} · 10^{13}/(2000^2).",
+   "g ≈ 1,7·10^{−4} m/s^2, czyli rząd 10^{−4}."
+  ],
+  "wynik": "g rzędu 10^{−4} m/s^2.",
+  "blad": "Tona to 1000 kg, a do promienia bierzesz połowę średnicy."
+ },
+ "G1:zb:193.5": {
+  "wiemy": [
+   "v_I komety ≈ 0,6 m/s. Na Ziemi podskok na 20 cm."
+  ],
+  "kroki": [
+   "Prędkość wybicia na Ziemi: v = √(2gh) = √(2·9,81·0,2) ≈ 2 m/s.",
+   "Taki sam wysiłek daje na komecie taką samą prędkość.",
+   "Prędkość ucieczki: v_{II} = v_I·√2 ≈ 0,85 m/s.",
+   "2 m/s to więcej niż 0,85 m/s, więc uciekasz."
+  ],
+  "wynik": "Nie wrócilibyśmy na powierzchnię: v > v_{II}.",
+  "blad": "Porównuj z drugą prędkością kosmiczną, nie z pierwszą."
+ },
+ "G1:zb:32.2": {
+  "wiemy": [
+   "Silniki sondy Dawn dają łącznie około 11 N, masa sondy 1217,7 kg."
+  ],
+  "kroki": [
+   "Zdanie 1. Ciężar na Ziemi to około 12 000 N, więc 11 N nie wystarczy do startu. Fałsz.",
+   "Zdanie 2. Dalej od Słońca na baterie pada mniej światła. Prawda.",
+   "Zdanie 3. W polu grawitacyjnym Słońca sonda leci po łuku, a cel też się porusza. Fałsz."
+  ],
+  "wynik": "Odpowiedzi: F, P, F.",
+  "blad": "W kosmosie nie leci się po prostej „na celownik”."
+ },
+ "G1:zb:32.4": {
+  "wiemy": [
+   "Średnica Ceres 950 km, więc R = 475 km. Gęstość 2700 kg/m^3."
+  ],
+  "kroki": [
+   "v_I = √(GM/R).",
+   "Masa: M = ρ · 4πR^3/3.",
+   "Po podstawieniu: v_I = R·√(4πGρ/3).",
+   "√(4π·6,67·10^{−11}·2700/3) ≈ 8,69·10^{−4}.",
+   "v_I = 475 000 · 8,69·10^{−4} ≈ 413 m/s."
+  ],
+  "wynik": "v_I ≈ 413 m/s.",
+  "blad": "Do wzoru bierzesz promień, nie średnicę."
+ },
+ "G1:own:1.1": {
+  "wiemy": [
+   "r_A = 4000 km, v_A = 4 km/s, R = 2000 km."
+  ],
+  "kroki": [
+   "Na orbicie kołowej przyspieszenie grawitacyjne równa się dośrodkowemu: g_A = v^2/r.",
+   "g_A = 4000^2/(4·10^6) = 4 m/s^2.",
+   "g maleje z kwadratem odległości. Powierzchnia jest 2 razy bliżej środka.",
+   "g(R) = 4 · 2^2 = 16 m/s^2."
+  ],
+  "wynik": "g_A = 4 m/s^2, g(R) = 16 m/s^2.",
+  "blad": "Dwa razy bliżej to cztery razy mocniej."
+ },
+ "G1:own:1.2": {
+  "wiemy": [
+   "r_A = 4000 km, v_A = 4 km/s."
+  ],
+  "kroki": [
+   "Okres to obwód orbity podzielony przez prędkość.",
+   "T = 2π·r/v.",
+   "T = 2π · 4000/4 = 2000π s.",
+   "T ≈ 6283 s."
+  ],
+  "wynik": "T_A ≈ 6283 s.",
+  "blad": "r i v podstaw w zgodnych jednostkach (km i km/s też są zgodne)."
+ },
+ "G1:own:1.3": {
+  "wiemy": [
+   "Masa 50 kg, r_A = 4000 km, v_A = 4 km/s, r_B = 8000 km."
+  ],
+  "kroki": [
+   "GM = v_A^2 · r_A = 6,4·10^{13}.",
+   "Energia na orbicie: E = −GMm/(2r).",
+   "E_A = −400 MJ, E_B = −200 MJ, więc W = 200 MJ.",
+   "Ucieczka z B: v = √(2GM/r_B) = √(1,6·10^7) = 4000 m/s."
+  ],
+  "wynik": "W = 200 MJ, v_{esc} = 4 km/s.",
+  "blad": "Praca silników to różnica energii całkowitych, nie samych potencjalnych."
+ }
+}

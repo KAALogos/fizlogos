@@ -1,0 +1,329 @@
+{
+ "D2:czerwiec-2025:5.1": {
+  "wiemy": [
+   "Ciężar 1 N, równowaga w x_0 = 5 cm, w x = 10 cm sprężyna nierozciągnięta."
+  ],
+  "kroki": [
+   "W równowadze F_s = 1 N przy wydłużeniu 5 cm, więc k = 20 N/m.",
+   "Siła sprężystości: od 2 N (x = 0) do 0 (x = 10 cm), linia prosta.",
+   "Ciężar: stale −1 N (pozioma linia).",
+   "Wypadkowa to suma: od +1 N przez 0 (x = 5 cm) do −1 N."
+  ],
+  "wynik": "F_{s x}(0) = 2 N, F_{c x} = −1 N, F_{w x}(0) = 1 N, F_{w x}(10 cm) = −1 N.",
+  "blad": "Ciężar nie zmienia się z położeniem."
+ },
+ "D2:czerwiec-2025:5.2": {
+  "wiemy": [
+   "W równowadze wydłużenie Δx_0 = 5 cm = 0,05 m."
+  ],
+  "kroki": [
+   "mg = kΔx_0, więc m/k = Δx_0/g.",
+   "T = 2π√(m/k) = 2π√(Δx_0/g).",
+   "T = 2π√(0,05/9,81) ≈ 0,45 s."
+  ],
+  "wynik": "T ≈ 0,449 s.",
+  "blad": "Nie musisz znać masy ani k osobno."
+ },
+ "D2:czerwiec-2023:4.1": {
+  "wiemy": [
+   "t_n = 11,2 s, T = 0,56 s."
+  ],
+  "kroki": [
+   "Okres to czas jednego drgania: T = t_n/n.",
+   "n = t_n/T.",
+   "n = 11,2/0,56 = 20."
+  ],
+  "wynik": "n = 20.",
+  "blad": "Liczba drgań nie ma jednostki."
+ },
+ "D2:czerwiec-2023:4.2": {
+  "wiemy": [
+   "x = 7,8 cm = 0,078 m, T = 0,56 s."
+  ],
+  "kroki": [
+   "W spoczynku: mg = kx, czyli k/m = g/x.",
+   "Z drgań: T = 2π√(m/k), czyli k/m = 4π^2/T^2.",
+   "Porównaj: g = 4π^2x/T^2.",
+   "g = 39,48 · 0,078/0,3136 ≈ 9,82 m/s^2."
+  ],
+  "wynik": "g ≈ 9,82 m/s^2.",
+  "blad": "Wydłużenie zamień na metry."
+ },
+ "D2:zb:101.1": {
+  "wiemy": [
+   "Długość od belki do kulki 100 cm. W kierunku y drga cały układ, w kierunku x tylko krótka dolna nitka."
+  ],
+  "kroki": [
+   "W kierunku y osią obrotu jest prosta przez punkty zawieszenia, więc l_Y = 100 cm.",
+   "W kierunku x punktem zawieszenia jest węzeł. Zmierz linijką: dolna nitka to około 1/4 całości.",
+   "T jest proporcjonalny do √l.",
+   "T_X/T_Y = √(1/4) = 1/2."
+  ],
+  "wynik": "T_X/T_Y ≈ 1/2.",
+  "blad": "Cztery razy krótsze wahadło ma dwa razy, a nie cztery razy krótszy okres."
+ },
+ "D2:zb:103.2": {
+  "wiemy": [
+   "Dwie jednakowe sprężyny połączone szeregowo z tą samą masą."
+  ],
+  "kroki": [
+   "Ta sama siła rozciąga każdą z nich o x, razem o 2x.",
+   "Zestaw jest więc dwa razy miększy: mniejsze k.",
+   "T = 2π√(m/k), mniejsze k daje dłuższy okres."
+  ],
+  "wynik": "Poprawny wybór: 1 C.",
+  "blad": "Szeregowo sprężyny stają się miększe, nie sztywniejsze."
+ },
+ "D2:zb:103.3": {
+  "wiemy": [
+   "Klocek między dwiema sprężynami, zamiast dwóch szeregowo."
+  ],
+  "kroki": [
+   "Po wychyleniu o x jedna sprężyna ciągnie, druga pcha, obie w stronę równowagi.",
+   "Siła to 2kx, więc k_{zast} = 2k.",
+   "W poprzednim układzie było k/2.",
+   "Sztywniejszy układ ma większą częstotliwość, bo siła jest inna."
+  ],
+  "wynik": "Poprawny wybór: 3 B.",
+  "blad": "Te same sprężyny nie dają tej samej częstotliwości: liczy się sposób połączenia."
+ },
+ "D2:zb:104.1": {
+  "wiemy": [
+   "k = 1,8 N/m, dwie sprężyny szeregowo."
+  ],
+  "kroki": [
+   "Siła F wydłuża każdą o x = F/k.",
+   "Razem 2x, więc k_2 = F/(2x) = k/2 = 0,9 N/m.",
+   "T = 2π√(m/k_2).",
+   "T = 2π√(2m/k)."
+  ],
+  "wynik": "k_2 = 0,9 N/m, T = 2π√(2m/k).",
+  "blad": "Nie dodawaj współczynników: to byłoby połączenie równoległe."
+ },
+ "D2:zb:106.1": {
+  "wiemy": [
+   "Pół czasu winda ma przyspieszenie w górę a, pół czasu opóźnienie a."
+  ],
+  "kroki": [
+   "W windzie działa g + a w pierwszej połowie i g − a w drugiej.",
+   "Liczba wahnięć jest proporcjonalna do częstotliwości, a ta do √(g_{ef}).",
+   "Porównaj: (√(g + a) + √(g − a))/2 z √g.",
+   "Weź a = 0,5g: (1,225 + 0,707)/2 = 0,966 < 1.",
+   "Zegar zrobił mniej wahnięć niż powinien."
+  ],
+  "wynik": "Zegar się spóźnił.",
+  "blad": "Zyski i straty się nie znoszą, bo pierwiastek nie jest funkcją liniową."
+ },
+ "D2:zb:108.3": {
+  "wiemy": [
+   "Ciśnienie akustyczne ma maksimum przy 100 Hz."
+  ],
+  "kroki": [
+   "Membrana na sprężystym zawieszeniu ma własną częstotliwość drgań.",
+   "Gdy prąd wymusza drgania o tej częstotliwości, amplituda rośnie.",
+   "To rezonans."
+  ],
+  "wynik": "Rezonans.",
+  "blad": "To nie tłumienie ani interferencja."
+ },
+ "D2:zb:122.2": {
+  "wiemy": [
+   "Uczniowie używają wzoru T = 2π√(l/g)."
+  ],
+  "kroki": [
+   "Ten wzór wynika z przybliżenia sin α ≈ α.",
+   "Przybliżenie działa tylko dla małych kątów."
+  ],
+  "wynik": "Poprawny wybór: 1 C.",
+  "blad": "Stwierdzenie A jest prawdziwe, ale nie wyjaśnia, czemu kąt ma być mały."
+ },
+ "D2:zb:123.1": {
+  "wiemy": [
+   "Wstrząsy od złączy szyn pobudzają ciężarek na sprężynie."
+  ],
+  "kroki": [
+   "Siła wymuszająca powtarza się okresowo.",
+   "Gdy jej częstotliwość zgadza się z częstotliwością własną, amplituda jest duża.",
+   "To rezonans mechaniczny."
+  ],
+  "wynik": "Rezonans mechaniczny.",
+  "blad": "Nie pomyl z interferencją."
+ },
+ "D2:zb:123.5": {
+  "wiemy": [
+   "Okres wymuszenia ten sam, ale na Księżycu g jest mniejsze."
+  ],
+  "kroki": [
+   "T = 2π√(l/g), więc l = gT^2/(4π^2).",
+   "Przy tym samym T długość jest proporcjonalna do g.",
+   "Na Księżycu g jest mniejsze, więc l też."
+  ],
+  "wynik": "Długości byłyby inne (mniejsze).",
+  "blad": "Okres ciężarka na sprężynie nie zależy od g, ale długość wahadła tak."
+ },
+ "D2:zb:124.1": {
+  "wiemy": [
+   "Potrzebne jest wahadło zbliżone do matematycznego i przyrządy do pomiaru l oraz T."
+  ],
+  "kroki": [
+   "Nić ma się nie rozciągać: bawełniana, nie gumka.",
+   "Kulka mała i niezbyt lekka: koralik z naturalnego korala.",
+   "Punkt zawieszenia: statyw. Czas: stoper. Długość: długa linijka."
+  ],
+  "wynik": "Bawełniana nitka, koralik z korala, statyw, stoper, długa linijka.",
+  "blad": "Duża kula psuje model punktu materialnego, a bardzo lekka łatwo hamuje w powietrzu."
+ },
+ "D2:zb:124.4": {
+  "wiemy": [
+   "Krążek zawieszony na brzegu: T = 2π√(3R/(2g))."
+  ],
+  "kroki": [
+   "Zdanie 1. 22° to nie jest mały kąt. Fałsz.",
+   "Zdanie 2. Krążek o średnicy 25 cm działa jak wahadło o długości 3R/2 = 18,75 cm, nie 25 cm. Fałsz.",
+   "Zdanie 3. Inna oś to inny moment bezwładności i inny wzór. Fałsz."
+  ],
+  "wynik": "Odpowiedzi: F, F, F.",
+  "blad": "Wahadło fizyczne nie ma długości równej średnicy."
+ },
+ "D2:zb:125.1": {
+  "wiemy": [
+   "Masz wąż z wodą i stoper."
+  ],
+  "kroki": [
+   "Unieś lub dmuchnij w jeden koniec, aby wytrącić wodę z równowagi, i puść.",
+   "Obserwuj poziom wody w jednym ramieniu.",
+   "Zmierz czas kilku pełnych drgań (np. 3).",
+   "Podziel czas przez liczbę drgań. Pomiar powtórz i uśrednij."
+  ],
+  "wynik": "Wprawić wodę w małe drgania, zmierzyć czas kilku okresów i podzielić przez ich liczbę.",
+  "blad": "Nie mierz jednego okresu: błąd reakcji jest wtedy za duży."
+ },
+ "D2:zb:125.2": {
+  "wiemy": [
+   "Słup wody o długości l i przekroju S. Wypchnięcie o y w jednym ramieniu."
+  ],
+  "kroki": [
+   "W jednym ramieniu poziom rośnie o y, w drugim spada o y, więc różnica poziomów to 2y.",
+   "Siła cofająca: ρgS · 2y, więc k = 2ρgS.",
+   "Masa drgająca: ρSl.",
+   "T = 2π√(m/k) = 2π√(l/(2g)).",
+   "Stąd l = gT^2/(2π^2)."
+  ],
+  "wynik": "l = gT^2/(2π^2). Zbiór CKE podaje gT^2/(4π^2), bo pomija, że różnica poziomów to dwa razy wychylenie.",
+  "blad": "Nie utożsamiaj różnicy poziomów z wychyleniem słupa wody."
+ },
+ "D2:zb:127.4": {
+  "wiemy": [
+   "Dwa identyczne kamertony obok siebie, jeden pobudzony."
+  ],
+  "kroki": [
+   "Mają tę samą częstotliwość własną, więc drugi zacznie drgać. Zdanie 1 prawdziwe.",
+   "Beton zmienia masę i sztywność, więc zmienia częstotliwość. Zdanie 2 fałszywe.",
+   "To pobudzanie przy zgodnej częstotliwości: rezonans. Zdanie 3 prawdziwe."
+  ],
+  "wynik": "Odpowiedzi: P, F, P.",
+  "blad": "Rezonans wymaga zgodnych częstotliwości, nie dotykania."
+ },
+ "D2:zb:23.1": {
+  "wiemy": [
+   "Wahadło matematyczne: punktowa masa m na nici długości l."
+  ],
+  "kroki": [
+   "Moment bezwładności punktu: I = ml^2.",
+   "Odległość środka ciężkości od osi: d = l.",
+   "Podstaw: T = 2π√(ml^2/(mgl)).",
+   "Skróć m i l: T = 2π√(l/g)."
+  ],
+  "wynik": "T = 2π√(l/g).",
+  "blad": "d to odległość środka masy od osi, tu cała długość nici."
+ },
+ "D2:zb:23.3": {
+  "wiemy": [
+   "Pręt zawieszony na końcu, T = 1 s, I = ml^2/3."
+  ],
+  "kroki": [
+   "Środek ciężkości pręta jest w połowie: d = l/2.",
+   "T = 2π√((ml^2/3)/(mgl/2)) = 2π√(2l/(3g)).",
+   "Przekształć: l = 3gT^2/(8π^2).",
+   "l = 3 · 9,81/(8 · 9,87) ≈ 0,373 m."
+  ],
+  "wynik": "l ≈ 0,373 m.",
+  "blad": "d to l/2, nie cała długość."
+ },
+ "D2:zb:36.2": {
+  "wiemy": [
+   "Analogia: siła ↔ moment siły, x ↔ α, m ↔ I, k ↔ D."
+  ],
+  "kroki": [
+   "Przyczyna ruchu sprężynowego: F = −kx.",
+   "Wychylenie torsyjne: α = α_{max}·sin(2πt/T + φ).",
+   "Okres sprężynowy: T = 2π√(m/k).",
+   "Energia torsyjna: E_p = 0,5Dα^2."
+  ],
+  "wynik": "F = −kx; α = α_{max} sin(2πt/T + φ); T = 2π√(m/k); E_p = 0,5Dα^2.",
+  "blad": "W sprężynie masa jest nad kreską: √(m/k), nie √(k/m)."
+ },
+ "D2:zb:36.3": {
+  "wiemy": [
+   "T = 2π√(I/D). Na Księżycu g jest 6 razy mniejsze."
+  ],
+  "kroki": [
+   "We wzorze nie ma g.",
+   "I zależy od masy i jej rozkładu, D od pręta.",
+   "Jedno i drugie się nie zmienia, więc okres też."
+  ],
+  "wynik": "Poprawny wybór: 2 D.",
+  "blad": "Masa się nie zmienia, zmienia się tylko ciężar."
+ },
+ "D2:zb:36.4": {
+  "wiemy": [
+   "M = −Dα, T = 2π√(I/D)."
+  ],
+  "kroki": [
+   "Zdanie 1. Moment proporcjonalny do kąta daje drgania harmoniczne. Prawda.",
+   "Zdanie 2. Dłuższy pręt łatwiej skręcić (mniejsze D), więc okres się zmienia. Prawda.",
+   "Zdanie 3. Masa kuli zmienia I, więc i T. Fałsz.",
+   "Zdanie 4. Ruch napędza sprężystość, nie grawitacja. Fałsz."
+  ],
+  "wynik": "Odpowiedzi: P, P, F, F.",
+  "blad": "Nie przenoś na to wahadło własności wahadła matematycznego."
+ },
+ "D2:own:2.1": {
+  "wiemy": [
+   "m = 0,5 kg, k = 50 N/m, oś z w dół, g = 9,81."
+  ],
+  "kroki": [
+   "Ciężar: +4,905 N (w dół). Sprężystość: −50z.",
+   "Równowaga: mg = kz_0, więc z_0 = 0,0981 m = 9,81 cm.",
+   "Dla z = 0,04: 4,905 − 2 = 2,905 N. Dla z = 0,12: 4,905 − 6 = −1,095 N.",
+   "Wykresy: ciężar poziomo, sprężystość od 0 do −6 N, wypadkowa to ich suma."
+  ],
+  "wynik": "z_0 = 9,81 cm; F_{w z} = 2,905 N i −1,095 N.",
+  "blad": "Znaki zależą od zwrotu osi: tu dodatni jest w dół."
+ },
+ "D2:own:2.2": {
+  "wiemy": [
+   "m = 0,5 kg, k = 50 N/m."
+  ],
+  "kroki": [
+   "T = 2π√(0,5/50) = 2π · 0,1 ≈ 0,628 s.",
+   "Czterokrotnie większe k: √4 = 2.",
+   "Okres skraca się 2 razy: 0,314 s."
+  ],
+  "wynik": "T ≈ 0,628 s, nowy 0,314 s.",
+  "blad": "Okres nie maleje 4 razy, bo k jest pod pierwiastkiem."
+ },
+ "D2:own:2.3": {
+  "wiemy": [
+   "Trzy serie po 20 drgań: 39,8; 40,0; 40,2 s. l = 1 m."
+  ],
+  "kroki": [
+   "Średni czas: 40,0 s.",
+   "T = 40,0/20 = 2,00 s.",
+   "g = 4π^2l/T^2 = 4π^2/4 = π^2.",
+   "g ≈ 9,87 m/s^2."
+  ],
+  "wynik": "T = 2 s, g ≈ 9,87 m/s^2.",
+  "blad": "Dziel przez 20 drgań, nie przez 3 serie."
+ }
+}

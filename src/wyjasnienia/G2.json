@@ -1,0 +1,326 @@
+{
+ "G2:informator-6:6": {
+  "wiemy": [
+   "Kropki to położenia w równych odstępach czasu. Ciało M leży w lewym ognisku."
+  ],
+  "kroki": [
+   "II prawo Keplera: blisko M ciało pędzi, daleko od M wlecze się.",
+   "Duża prędkość to duże odstępy między kropkami.",
+   "Przy M kropki mają być rzadko, po drugiej stronie gęsto.",
+   "Tak jest tylko na rysunku 1."
+  ],
+  "wynik": "Poprawny jest rysunek 1.",
+  "blad": "Gęste kropki to mała prędkość, nie duża."
+ },
+ "G2:maj-2025:5.1": {
+  "wiemy": [
+   "r_P = 8,5 au, r_A = 18,9 au, Ziemia 1 au."
+  ],
+  "kroki": [
+   "Jedyna siła to grawitacja Słońca, więc przyspieszenie jest zwrócone do Słońca. Zdanie 1 prawdziwe.",
+   "Chiron nigdy nie zbliża się bardziej niż 8,5 au, a Ziemia jest na 1 au. Zdanie 2 fałszywe.",
+   "Większa orbita oznacza dłuższy okres. Zdanie 3 fałszywe."
+  ],
+  "wynik": "Odpowiedzi: P, F, F.",
+  "blad": "Na elipsie przyspieszenie celuje w Słońce, nie w środek elipsy."
+ },
+ "G2:maj-2025:5.2": {
+  "wiemy": [
+   "W peryhelium i aphelium prędkość jest prostopadła do promienia."
+  ],
+  "kroki": [
+   "Siła grawitacji nie ma momentu względem Słońca, więc moment pędu jest stały.",
+   "m·v_P·r_P = m·v_A·r_A.",
+   "v_P = (r_A/r_P)·v_A = (18,9/8,5)·v_A."
+  ],
+  "wynik": "Poprawny wybór: A 2.",
+  "blad": "Pęd i energia kinetyczna zmieniają się po drodze."
+ },
+ "G2:maj-2025:5.3": {
+  "wiemy": [
+   "r_P = 8,5 au, r_A = 18,9 au."
+  ],
+  "kroki": [
+   "Półoś wielka: a = (8,5 + 18,9)/2 = 13,7 au.",
+   "III prawo Keplera w jednostkach au i lata: T^2 = a^3.",
+   "T = 13,7^{3/2} ≈ 50,7 roku."
+  ],
+  "wynik": "T_C ≈ 51 lat.",
+  "blad": "Do prawa Keplera bierz półoś wielką, nie największą odległość."
+ },
+ "G2:maj-2026:5.1": {
+  "wiemy": [
+   "Planetoida w punkcie R, Słońce w ognisku S."
+  ],
+  "kroki": [
+   "Grawitacja działa wzdłuż prostej łączącej oba ciała.",
+   "Zacznij strzałkę w punkcie R.",
+   "Poprowadź ją w stronę S (nie w stronę środka elipsy O).",
+   "Opisz: F — siła grawitacji Słońca działająca na planetoidę."
+  ],
+  "wynik": "Wektor z punktu R skierowany do Słońca S.",
+  "blad": "Środek elipsy to puste miejsce: nic tam nie przyciąga."
+ },
+ "G2:maj-2026:5.2": {
+  "wiemy": [
+   "|PA| = 5,62 au."
+  ],
+  "kroki": [
+   "Półoś wielka to połowa osi: a = 2,81 au.",
+   "T^2 = a^3 (lata i au).",
+   "T = 2,81^{3/2} ≈ 4,71 roku."
+  ],
+  "wynik": "T_R ≈ 4,71 roku.",
+  "blad": "Nie wstawiaj całej osi 5,62."
+ },
+ "G2:maj-2026:5.3": {
+  "wiemy": [
+   "Przyspieszenie pochodzi tylko od grawitacji Słońca."
+  ],
+  "kroki": [
+   "a = GM/r^2.",
+   "a_P/a_A = (1/|SP|^2)/(1/|SA|^2).",
+   "To daje (|SA|/|SP|)^2."
+  ],
+  "wynik": "Poprawna odpowiedź: C.",
+  "blad": "Bliżej Słońca przyspieszenie jest większe, więc iloraz musi być większy od 1."
+ },
+ "G2:maj-2026:5.4": {
+  "wiemy": [
+   "r_P = 0,81 au, |PA| = 5,62 au, v_P = 43,29 km/s."
+  ],
+  "kroki": [
+   "r_A = 5,62 − 0,81 = 4,81 au.",
+   "Zachowanie momentu pędu: v_A·r_A = v_P·r_P.",
+   "v_A = 43,29 · 0,81/4,81 ≈ 7,29 km/s."
+  ],
+  "wynik": "v_A ≈ 7,29 km/s.",
+  "blad": "Dalej od Słońca prędkość jest mniejsza."
+ },
+ "G2:czerwiec-2025:4.1": {
+  "wiemy": [
+   "Satelita na orbicie kołowej, E_p liczona od nieskończoności."
+  ],
+  "kroki": [
+   "Grawitacja jako siła dośrodkowa: mv^2/r = GMm/r^2.",
+   "Stąd E_k = GMm/(2r).",
+   "E_p = −GMm/r.",
+   "E_p/E_k = −2."
+  ],
+  "wynik": "Poprawna odpowiedź: A (−2).",
+  "blad": "Znak minus jest ważny: energia potencjalna jest ujemna."
+ },
+ "G2:czerwiec-2025:4.2": {
+  "wiemy": [
+   "r_P = 15 000 km, r_A = 3r_P, M = 5,97·10^{24} kg."
+  ],
+  "kroki": [
+   "S1 na kole: v = √(GM/r_P) ≈ 5,15 km/s. To nie 6,3.",
+   "S2 w punkcie najbliższym musi lecieć szybciej niż po kole, bo potem się oddala.",
+   "Z energii i momentu pędu: v_{2P} = √(2GM·r_A/((r_A + r_P)·r_P)).",
+   "Dla r_A = 3r_P to √(1,5) · 5,15 ≈ 6,31 km/s."
+  ],
+  "wynik": "Prędkość 6,3 km/s ma S2 (S1 ma 5,15 km/s).",
+  "blad": "Ten sam punkt P nie oznacza tej samej prędkości."
+ },
+ "G2:czerwiec-2025:4.3": {
+  "wiemy": [
+   "S1: koło o promieniu r_P. S2: elipsa od r_P do 3r_P."
+  ],
+  "kroki": [
+   "Półoś elipsy: (r_P + 3r_P)/2 = 2r_P.",
+   "T_1/T_2 = (r_P/2r_P)^{3/2}.",
+   "(1/2)^{3/2} ≈ 0,354."
+  ],
+  "wynik": "T_1/T_2 ≈ 0,354.",
+  "blad": "Dla elipsy bierzesz półoś wielką, nie r_A."
+ },
+ "G2:informator-7:7.1": {
+  "wiemy": [
+   "v_P = 5,81 km/s, v_A = 2,25 km/s, r_A + r_P = 2a, r_A − r_P = 2c."
+  ],
+  "kroki": [
+   "Moment pędu: v_P·r_P = v_A·r_A, więc r_P/r_A = 2,25/5,81 ≈ 0,387.",
+   "e = c/a = (r_A − r_P)/(r_A + r_P).",
+   "Podziel licznik i mianownik przez r_A: (1 − 0,387)/(1 + 0,387).",
+   "e ≈ 0,44."
+  ],
+  "wynik": "e ≈ 0,44.",
+  "blad": "Iloraz odległości jest odwrotny do ilorazu prędkości."
+ },
+ "G2:informator-7:7.2": {
+  "wiemy": [
+   "T = 557 lat, Ziemia: 1 rok i 1 au."
+  ],
+  "kroki": [
+   "III prawo Keplera w tych jednostkach: a^3 = T^2.",
+   "a = 557^{2/3}.",
+   "a ≈ 67,7 au."
+  ],
+  "wynik": "a ≈ 67,7 au.",
+  "blad": "Nie pomyl potęg: tu jest 2/3, nie 3/2."
+ },
+ "G2:informator-7:7.3": {
+  "wiemy": [
+   "Masz moment pędu i energię w punktach P i A oraz r_A + r_P = 2a."
+  ],
+  "kroki": [
+   "Moment pędu: v_P = v_A·r_A/r_P.",
+   "Energia: v_P^2/2 − GM/r_P = v_A^2/2 − GM/r_A.",
+   "Wstaw v_P: v_A^2·(r_A^2 − r_P^2)/(2r_P^2) = GM·(r_A − r_P)/(r_A·r_P).",
+   "Skróć (r_A − r_P) i użyj r_A + r_P = 2a: v_A^2 = GM·r_P/(a·r_A).",
+   "Z momentu pędu: v_P^2 = GM·r_A/(a·r_P)."
+  ],
+  "wynik": "v_P = √(GM·r_A/(a·r_P)), v_A = √(GM·r_P/(a·r_A)).",
+  "blad": "Nie używaj wzoru √(GM/r): jest tylko dla orbity kołowej."
+ },
+ "G2:zb:193.1": {
+  "wiemy": [
+   "Półoś wielka orbity komety 3,46 au."
+  ],
+  "kroki": [
+   "Okres i rozmiar orbity łączy III prawo Keplera.",
+   "T^2 = a^3 (lata i au).",
+   "T = 3,46^{3/2} ≈ 6,4 roku."
+  ],
+  "wynik": "Poprawny wybór: 3 B.",
+  "blad": "Bierz większą półoś (3,46), nie mniejszą."
+ },
+ "G2:zb:193.2": {
+  "wiemy": [
+   "a = 3,46 au, b = 2,66 au."
+  ],
+  "kroki": [
+   "Półosie i odległość ogniska tworzą trójkąt prostokątny: a^2 = b^2 + c^2.",
+   "c = √(3,46^2 − 2,66^2) ≈ 2,21 au.",
+   "e = c/a = 2,21/3,46 ≈ 0,64.",
+   "Słońce zaznacz na długiej osi, w ognisku: około 64% drogi od środka do końca.",
+   "0,64 to daleko od zera (koła), więc orbita jest wydłużona."
+  ],
+  "wynik": "e ≈ 0,64; orbita jest wyraźnie wydłużona.",
+  "blad": "Słońce nie leży w środku elipsy."
+ },
+ "G2:zb:195.1": {
+  "wiemy": [
+   "Orbita planety ma średnicę 3 razy mniejszą niż orbita Ziemi, masa gwiazdy jak Słońca."
+  ],
+  "kroki": [
+   "a = 1/3 au.",
+   "T^2 = a^3 = 1/27.",
+   "T = √(1/27) ≈ 0,19 roku."
+  ],
+  "wynik": "T ≈ 0,19 roku ziemskiego.",
+  "blad": "Rozmiar planety nie ma znaczenia dla okresu."
+ },
+ "G2:zb:32.1": {
+  "wiemy": [
+   "Według treści zadania promień orbity Ceres to 2,27 au."
+  ],
+  "kroki": [
+   "Ceres i Ziemia krążą wokół Słońca, więc działa III prawo Keplera.",
+   "T^2 = r^3 (lata i au).",
+   "T = 2,27^{3/2} ≈ 3,4 roku."
+  ],
+  "wynik": "T ≈ 3,4 roku.",
+  "blad": "9 godzin 4 minuty to obrót Ceres wokół własnej osi, nie obieg."
+ },
+ "G2:zb:45.1": {
+  "wiemy": [
+   "r_2 = 5r_1, satelity jednakowe."
+  ],
+  "kroki": [
+   "W punktach 1 i 2 prędkość jest prostopadła do promienia.",
+   "Moment pędu: v_1·r_1 = v_2·r_2, więc v_1/v_2 = 5.",
+   "E_k zależy od kwadratu prędkości.",
+   "E_{k1}/E_{k2} = 25."
+  ],
+  "wynik": "Stosunek energii kinetycznych: 25.",
+  "blad": "Nie zapomnij podnieść ilorazu prędkości do kwadratu."
+ },
+ "G2:zb:45.2": {
+  "wiemy": [
+   "Dwa identyczne satelity na tej samej elipsie, w punktach 1 i 2."
+  ],
+  "kroki": [
+   "Zdanie 1. Po pół okresu każdy przebywa połowę orbity i trafia w miejsce drugiego. Prawda.",
+   "Zdanie 2. Masa satelity nie wpływa na tor. Fałsz.",
+   "Zdanie 3. Satelita związany z Ziemią ma energię całkowitą ujemną. Prawda.",
+   "Zdanie 4. Najszybciej leci się najbliżej Ziemi, czyli w punkcie 1. Fałsz."
+  ],
+  "wynik": "Odpowiedzi: P, F, P, F.",
+  "blad": "Punkt 2 jest najdalej, więc tam jest najwolniej."
+ },
+ "G2:zb:51.1": {
+  "wiemy": [
+   "Na planetę działa tylko grawitacja gwiazdy."
+  ],
+  "kroki": [
+   "Moment pędu zmienia się tylko pod działaniem momentu siły: ΔL/Δt = M.",
+   "Siła grawitacji jest skierowana wprost do gwiazdy.",
+   "Jej prosta działania przechodzi przez oś, więc ramię i moment są zerowe.",
+   "M = 0, zatem ΔL = 0."
+  ],
+  "wynik": "Moment pędu planety jest zachowany.",
+  "blad": "Siła nie jest zerowa: zerowy jest tylko jej moment."
+ },
+ "G2:zb:51.2": {
+  "wiemy": [
+   "r_p = 0,507 au, v_p = 59,02 km/s, r_a = 114,86 au."
+  ],
+  "kroki": [
+   "W peryhelium i aphelium prędkość jest prostopadła do promienia.",
+   "v_p·r_p = v_a·r_a.",
+   "v_a = 59,02 · 0,507/114,86 ≈ 0,26 km/s."
+  ],
+  "wynik": "v_a ≈ 0,26 km/s.",
+  "blad": "Jednostki au się skracają, nie trzeba ich przeliczać."
+ },
+ "G2:zb:51.3": {
+  "wiemy": [
+   "Łuki DAB i BCD mają równe długości. Gwiazda (Słońce) jest bliżej punktu A."
+  ],
+  "kroki": [
+   "Łuk DAB leży bliżej Słońca.",
+   "Bliżej Słońca planeta porusza się szybciej (II prawo Keplera).",
+   "Ta sama droga z większą prędkością zajmuje mniej czasu."
+  ],
+  "wynik": "Na łuku DAB Ziemia jest bliżej Słońca, więc leci szybciej i krócej.",
+  "blad": "Równe długości łuków nie oznaczają równych czasów."
+ },
+ "G2:own:2.1": {
+  "wiemy": [
+   "a = 10 000 km, e = 0,60."
+  ],
+  "kroki": [
+   "c = a·e = 6000 km.",
+   "Najbliższy punkt: r_P = a − c = 4000 km.",
+   "Najdalszy: r_A = a + c = 16 000 km."
+  ],
+  "wynik": "r_P = 4000 km, r_A = 16 000 km.",
+  "blad": "Odległości liczy się od planety w ognisku, nie od środka elipsy."
+ },
+ "G2:own:2.2": {
+  "wiemy": [
+   "v_P = 4 km/s, r_P = 4000 km, r_A = 16 000 km."
+  ],
+  "kroki": [
+   "Moment pędu jest stały, a w P i A prędkość jest prostopadła do promienia.",
+   "v_P·r_P = v_A·r_A.",
+   "v_A = 4 · 4000/16 000 = 1 km/s."
+  ],
+  "wynik": "v_A = 1 km/s.",
+  "blad": "4 razy dalej to 4 razy wolniej."
+ },
+ "G2:own:2.3": {
+  "wiemy": [
+   "Elipsa: a = 10 000 km. Koło: r = 2500 km."
+  ],
+  "kroki": [
+   "III prawo Keplera: T jest proporcjonalny do a^{3/2}.",
+   "10 000/2500 = 4.",
+   "4^{3/2} = 8."
+  ],
+  "wynik": "Okres na elipsie jest 8 razy większy.",
+  "blad": "Nie bierz r_A zamiast półosi wielkiej."
+ }
+}

@@ -1,0 +1,216 @@
+{
+ "D1:maj-2024:3.1": {
+  "wiemy": [
+   "Wykres v_y(t): okres 0,4 s, v_{max} = 0,6 m/s. Przy v = 0 ciężarek jest w skrajnym położeniu."
+  ],
+  "kroki": [
+   "Zdanie 1. W t = 0,2 s prędkość jest zerowa, czyli to skrajne położenie. Przyspieszenie jest tam największe, więc siły się nie równoważą. Fałsz.",
+   "Zdanie 2. W t = 0,1 s i 0,3 s wartość prędkości to 0,6 m/s (różne zwroty). E_k zależy od kwadratu, więc jest równa. Prawda.",
+   "Zdanie 3. Przyspieszenie to nachylenie wykresu. W 0,4 s wykres jest najbardziej stromy, w 0,5 s płaski. Prawda."
+  ],
+  "wynik": "Odpowiedzi: F, P, P.",
+  "blad": "Zerowa prędkość nie oznacza równowagi sił."
+ },
+ "D1:maj-2024:3.2": {
+  "wiemy": [
+   "y = 0 to położenie równowagi. P leży poniżej, między 0 a −A."
+  ],
+  "kroki": [
+   "W położeniu równowagi siła sprężystości równa się ciężarowi.",
+   "Niżej sprężyna jest bardziej rozciągnięta, więc ciągnie mocniej. Ciężar się nie zmienia.",
+   "Narysuj F_g w dół i dłuższą strzałkę F_s w górę."
+  ],
+  "wynik": "F_s > F_g.",
+  "blad": "Obie strzałki muszą mieć różną długość: równe oznaczałyby równowagę."
+ },
+ "D1:maj-2024:3.3": {
+  "wiemy": [
+   "m = 0,1 kg, v_{max} = 0,6 m/s, T = 0,4 s (z wykresu)."
+  ],
+  "kroki": [
+   "ω = 2π/T ≈ 15,7 rad/s.",
+   "Największe przyspieszenie: a = ω·v_{max} ≈ 9,42 m/s^2.",
+   "W najniższym punkcie a jest skierowane w górę: F_s − mg = ma.",
+   "F_s = 0,1 · (9,81 + 9,42) ≈ 1,92 N.",
+   "Druga metoda, prawo Hooke'a: k = mω^2 ≈ 24,7 N/m, w równowadze sprężyna jest wydłużona o mg/k ≈ 4,0 cm.",
+   "Amplituda: A = v_{max}/ω ≈ 3,8 cm. W najniższym punkcie F_s = k · (4,0 + 3,8) cm ≈ 1,92 N."
+  ],
+  "wynik": "F_s ≈ 1,92 N.",
+  "blad": "Nie wstawiaj samego ma: sprężyna musi jeszcze utrzymać ciężar."
+ },
+ "D1:czerwiec-2024:3.1": {
+  "wiemy": [
+   "Wykres a_x(t): od 2,4 do 3,2 s przyspieszenie rośnie od 0 do 0,25 m/s^2."
+  ],
+  "kroki": [
+   "W ruchu harmonicznym a = −ω^2x, więc |a| rośnie, gdy ciało oddala się od równowagi.",
+   "Od 2,4 do 3,2 s ciało idzie ku skrajnemu położeniu: prędkość maleje. Zdanie 1 fałszywe.",
+   "Odległość od równowagi rośnie. Zdanie 2 fałszywe.",
+   "Siła F = ma rośnie co do wartości. Zdanie 3 prawdziwe."
+  ],
+  "wynik": "Odpowiedzi: F, F, P.",
+  "blad": "Rosnące przyspieszenie nie oznacza tu rosnącej prędkości."
+ },
+ "D1:czerwiec-2024:3.2": {
+  "wiemy": [
+   "m = 0,10 kg, a_{max} = 0,25 m/s^2, kolejne maksima w t = 0 i 3,2 s."
+  ],
+  "kroki": [
+   "F_{max} = m·a_{max} = 0,10 · 0,25 = 0,025 N.",
+   "Okres to czas między maksimami: T = 3,2 s.",
+   "f = 1/T = 1/3,2 = 0,3125 Hz."
+  ],
+  "wynik": "F_{max} = 0,025 N, f = 0,3125 Hz.",
+  "blad": "Połowa okresu to czas od maksimum do minimum, nie cały okres."
+ },
+ "D1:czerwiec-2024:3.3": {
+  "wiemy": [
+   "W t = 0,8 s przyspieszenie jest zerowe. T = 3,2 s, a_{max} = 0,25."
+  ],
+  "kroki": [
+   "Zerowe przyspieszenie to położenie równowagi, a tam prędkość jest największa.",
+   "v_{max} = ωA, a_{max} = ω^2A, więc v_{max} = a_{max}/ω.",
+   "1/ω = T/(2π).",
+   "v = 0,25 · 3,2/(2π) ≈ 0,127 m/s."
+  ],
+  "wynik": "v ≈ 0,127 m/s.",
+  "blad": "Zerowe przyspieszenie nie oznacza zerowej prędkości."
+ },
+ "D1:zb:103.1": {
+  "wiemy": [
+   "Krążek z lekkiego tworzywa zwiększa opór powietrza."
+  ],
+  "kroki": [
+   "Większy opór odbiera układowi energię.",
+   "Mniej energii to mniejsza amplituda: drgania tłumione.",
+   "Szukasz wykresu, na którym wychylenia maleją: to numer 3."
+  ],
+  "wynik": "Poprawny wybór: 3, A, III.",
+  "blad": "Krążek jest lekki, więc nie chodzi o masę, tylko o opór."
+ },
+ "D1:zb:104.2": {
+  "wiemy": [
+   "Dwie sprężyny szeregowo, bez oporów ruchu."
+  ],
+  "kroki": [
+   "Ruch jest harmoniczny, gdy siła jest proporcjonalna do wychylenia i przeciwna do niego.",
+   "Dwie sprężyny zachowują się jak jedna o mniejszym k, więc F = −k_2x.",
+   "Drgania powtarzają się w czasie."
+  ],
+  "wynik": "Poprawny wybór: 1 A.",
+  "blad": "Więcej sprężyn nie psuje harmoniczności."
+ },
+ "D1:zb:105.1": {
+  "wiemy": [
+   "ω_1 = ω_2 = ω, amplitudy równe A, przesunięcie fazy 90°."
+  ],
+  "kroki": [
+   "x = A·sin(ωt).",
+   "y = A·sin(ωt + 90°) = A·cos(ωt).",
+   "Podziel przez A i podnieś do kwadratu: (x/A)^2 = sin^2, (y/A)^2 = cos^2.",
+   "Jedynka trygonometryczna: sin^2 + cos^2 = 1.",
+   "Stąd x^2 + y^2 = A^2."
+  ],
+  "wynik": "x^2 + y^2 = A^2, czyli okrąg o promieniu A.",
+  "blad": "Przy przesunięciu zerowym wyszedłby odcinek, nie okrąg."
+ },
+ "D1:zb:122.1": {
+  "wiemy": [
+   "Wahadło wychylone, bez oporów. Masa kulki m."
+  ],
+  "kroki": [
+   "Narysuj dwie siły: ciężar mg pionowo w dół i naciąg nici wzdłuż nici ku zawieszeniu.",
+   "Ruch napędza składowa ciężaru styczna do łuku: mg·sin α.",
+   "Z II zasady: a = F/m = mg·sin α/m.",
+   "Masa się skraca: a = g·sin α.",
+   "Przyspieszenie nie zależy od masy, więc okres też nie."
+  ],
+  "wynik": "Cięższą kulkę ciągnie większa siła, ale tyle samo trudniej ją rozpędzić; efekty się znoszą.",
+  "blad": "Nie rysuj „siły odśrodkowej” ani „siły ruchu”."
+ },
+ "D1:zb:124.3": {
+  "wiemy": [
+   "Wahadło matematyczne l = 50 cm, wychylenie początkowe 5°."
+  ],
+  "kroki": [
+   "Okres: T = 2π√(l/g) = 2π√(0,5/9,81) ≈ 1,4 s.",
+   "Amplituda: A = l·sin 5° ≈ 4,4 cm.",
+   "Start jest z wychylenia maksymalnego, więc wykres to cosinus.",
+   "Zaznacz na osi: 4,4 cm, −4,4 cm, a w czasie 0,35; 0,7; 1,05; 1,4 s."
+  ],
+  "wynik": "Cosinusoida o amplitudzie ok. 4,4 cm i okresie ok. 1,4 s.",
+  "blad": "Wykres nie zaczyna się w zerze: wahadło startuje wychylone."
+ },
+ "D1:zb:125.4": {
+  "wiemy": [
+   "Słup wody w wężu drga harmonicznie."
+  ],
+  "kroki": [
+   "Harmoniczny ruch ma siłę F = −kx.",
+   "Wartość siły rośnie proporcjonalnie do wychylenia."
+  ],
+  "wynik": "Poprawna odpowiedź: B.",
+  "blad": "Siła stała dawałaby ruch jednostajnie zmienny, nie drgania harmoniczne."
+ },
+ "D1:zb:23.2": {
+  "wiemy": [
+   "Okres drgań 1 s."
+  ],
+  "kroki": [
+   "W jednym okresie wahadło przechodzi przez środek dwa razy: w jedną i w drugą stronę.",
+   "Odstęp to połowa okresu: 0,5 s."
+  ],
+  "wynik": "Poprawna odpowiedź: B (0,5 s).",
+  "blad": "Okres to powrót do tego samego stanu, a nie samo przejście przez środek."
+ },
+ "D1:zb:49.2": {
+  "wiemy": [
+   "k = 25 N/m, tarcie 1 N, klocek rusza z x = 10 cm w stronę zera."
+  ],
+  "kroki": [
+   "Sprężyna ciągnie w lewo: −kx. Tarcie działa w prawo (przeciwnie do ruchu): +1 N.",
+   "F_x = −25x + 1 (x w metrach).",
+   "Dla x = 0: +1 N. Dla x = 0,10 m: −2,5 + 1 = −1,5 N.",
+   "To funkcja liniowa: połącz oba punkty prostą."
+  ],
+  "wynik": "Odcinek od (0 cm; 1 N) do (10 cm; −1,5 N).",
+  "blad": "Tarcie ma stałą wartość i nie przechodzi przez zero razem ze sprężyną."
+ },
+ "D1:own:1.1": {
+  "wiemy": [
+   "Wykres x(t): jeden pełny cykl trwa π/2 s."
+  ],
+  "kroki": [
+   "T = π/2 ≈ 1,571 s.",
+   "ω = 2π/T.",
+   "ω = 2π/(π/2) = 4 rad/s."
+  ],
+  "wynik": "T ≈ 1,571 s, ω = 4 rad/s.",
+  "blad": "Okres mierz od szczytu do szczytu."
+ },
+ "D1:own:1.2": {
+  "wiemy": [
+   "A = 12,5 cm = 0,125 m, ω = 4 rad/s."
+  ],
+  "kroki": [
+   "v_{max} = ωA = 4 · 0,125 = 0,5 m/s.",
+   "a_{max} = ω^2A = 16 · 0,125 = 2 m/s^2."
+  ],
+  "wynik": "v_{max} = 0,5 m/s, a_{max} = 2 m/s^2.",
+  "blad": "Amplitudę z wykresu w cm zamień na metry."
+ },
+ "D1:own:1.3": {
+  "wiemy": [
+   "x(t) = 0,125·cos(4t), m = 0,30 kg, t = π/12 s."
+  ],
+  "kroki": [
+   "4t = π/3, a cos(π/3) = 1/2, więc x = 0,0625 m.",
+   "a_x = −ω^2x = −16 · 0,0625 = −1 m/s^2.",
+   "F = ma = 0,30 · (−1) = −0,30 N.",
+   "Wykres w tej chwili opada, więc prędkość też jest ujemna.",
+   "Siła i prędkość mają ten sam zwrot, więc ciało przyspiesza."
+  ],
+  "wynik": "a_x = −1 m/s^2, F = −0,30 N; wartość prędkości rośnie.",
+  "blad": "Ujemne przyspieszenie nie musi oznaczać hamowania."
+ }
+}
