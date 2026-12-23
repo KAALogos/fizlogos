@@ -1,0 +1,334 @@
+{
+ "01:informator-21:21.1": {
+  "wiemy": [
+   "Masa lodu: 50,0 g = 0,0500 kg. Próbka dostaje 1050 J w każdej minucie.",
+   "Na wykresie temperatura najpierw rośnie, potem przez pewien czas stoi na 273 K, a potem znów rośnie."
+  ],
+  "kroki": [
+   "Płaski odcinek wykresu to topnienie: energia dopływa, a temperatura się nie zmienia, bo idzie na rozrywanie struktury lodu.",
+   "Odczytaj początek i koniec płaskiego odcinka: 2 min i 18 min. Topnienie trwa 16 min.",
+   "Ciepło dostarczone w tym czasie: Q = 1050 J/min · 16 min = 16 800 J.",
+   "Ciepło topnienia to energia potrzebna na 1 kg: L = Q/m = 16 800 J/0,0500 kg = 336 000 J/kg = 336 kJ/kg."
+  ],
+  "wynik": "Ciepło topnienia lodu wynosi 336 kJ/kg.",
+  "blad": "Nie bierz czasu 18 min od początku ogrzewania: przez pierwsze 2 min lód się tylko ogrzewał."
+ },
+ "01:informator-21:21.2": {
+  "wiemy": [
+   "Ta sama próbka o masie m dostaje ciepło w stałym tempie.",
+   "Lód ogrzewa się od 253 K do 273 K, a potem woda od 273 K wzwyż."
+  ],
+  "kroki": [
+   "Ciepło przy ogrzewaniu: Q = c · m · ΔT.",
+   "Lód: przyrost o 20 K trwa 2 min (od 0 do 2 min).",
+   "Woda: taki sam przyrost o 20 K, od 273 K do 293 K, trwa 4 min (od 18 do 22 min).",
+   "Ta sama moc i dwa razy dłuższy czas oznaczają dwa razy więcej ciepła.",
+   "Masa i ΔT są te same, więc dwa razy większe musi być c: c_{wody}/c_{lodu} = 4/2 = 2."
+  ],
+  "wynik": "Ciepło właściwe wody jest około 2 razy większe niż lodu.",
+  "blad": "Nie dziel temperatur ani całych czasów ogrzewania: porównuj czasy potrzebne na ten sam przyrost temperatury."
+ },
+ "01:informator-21:21.3": {
+  "wiemy": [
+   "Masa lodu jest 2 razy mniejsza (25 g). Temperatura początkowa i moc są takie same.",
+   "Masz wybrać wykres, który pokazuje nowy przebieg."
+  ],
+  "kroki": [
+   "Każda potrzebna porcja ciepła (ogrzanie lodu, topnienie, ogrzanie wody) jest proporcjonalna do masy.",
+   "Przy tej samej mocy każdy etap trwa więc 2 razy krócej.",
+   "Ogrzewanie lodu: 1 min zamiast 2. Topnienie: 8 min zamiast 16. Ogrzanie wody o 20 K: 2 min zamiast 4.",
+   "Temperatura topnienia się nie zmienia: płaski odcinek nadal leży na 273 K, od 1 min do 9 min.",
+   "Po 9 min temperatura rośnie i osiąga 293 K w 11. minucie. Taki przebieg ma wykres D."
+  ],
+  "wynik": "Poprawny wykres: D.",
+  "blad": "Nie przesuwaj płaskiego odcinka niżej: temperatura topnienia nie zależy od masy lodu."
+ },
+ "01:czerwiec-2025:6": {
+  "wiemy": [
+   "Woda o masie M ma 40 °C, lód o masie m ma −10 °C. Na końcu jest sama woda o 0 °C.",
+   "c_l = 2050 J/(kg·K), L = 334 000 J/kg, c_w = 4200 J/(kg·K). Szukasz m/M."
+  ],
+  "kroki": [
+   "Zasada bilansu: ciepło oddane przez wodę równa się ciepłu pobranemu przez lód.",
+   "Woda stygnie o 40 K i oddaje Q_1 = M · 4200 · 40 = 168 000 · M.",
+   "Lód najpierw ogrzewa się od −10 °C do 0 °C: m · 2050 · 10 = 20 500 · m.",
+   "Potem cały się topi: m · 334 000.",
+   "Lód pobiera razem m · 354 500.",
+   "Porównaj: 168 000 · M = 354 500 · m, więc m/M = 168 000/354 500 ≈ 0,474."
+  ],
+  "wynik": "m/M ≈ 0,474.",
+  "blad": "Nie pomijaj ogrzania lodu od −10 °C do 0 °C: zanim lód zacznie się topić, musi mieć 0 °C."
+ },
+ "01:zb:155.2": {
+  "wiemy": [
+   "Długość pręta zależy od temperatury według wzoru l_T = l_0(1 + λ · ΔT), a opór według R_T = R_0(1 + α · ΔT)."
+  ],
+  "kroki": [
+   "Zdanie 1. W nawiasie dodajesz liczbę 1, więc iloczyny λ · ΔT i α · ΔT nie mają jednostki.",
+   "ΔT jest w kelwinach, więc λ i α mają tę samą jednostkę 1/K. Prawda.",
+   "Zdanie 2. Po ogrzaniu jony drgają gwałtowniej i średnio odsuwają się od siebie, więc cały przedmiot się wydłuża. Prawda.",
+   "Zdanie 3. Temperatura jest miarą średniej energii kinetycznej drgań. Wyższa temperatura to większa energia. Prawda."
+  ],
+  "wynik": "Odpowiedzi: P, P, P.",
+  "blad": "Nie myśl, że po ogrzaniu powiększają się same jony: rosną odległości między nimi."
+ },
+ "01:zb:37.4": {
+  "wiemy": [
+   "Elektrolit ma masę 8 kg i ciepło właściwe 4000 J/(kg·K).",
+   "Ochładza się z 58 °C do 52 °C w ciągu 5 minut. Szukasz, ile ciepła odpływa w każdej sekundzie."
+  ],
+  "kroki": [
+   "Zmiana temperatury: ΔT = 58 − 52 = 6 K.",
+   "Oddane ciepło: Q = c · m · ΔT = 4000 · 8 · 6 = 192 000 J.",
+   "Czas zamień na sekundy: 5 min = 300 s.",
+   "Szybkość przepływu ciepła: Q/t = 192 000 J/300 s = 640 J/s, czyli 640 W."
+  ],
+  "wynik": "Ciepło odpływa z szybkością 640 J/s.",
+  "blad": "Nie dziel przez 5: wynik ma być w jednostkach SI, więc czas musi być w sekundach."
+ },
+ "01:zb:69.1": {
+  "wiemy": [
+   "Ogrzewasz 2 kg wody od 34,5 °C do 35,5 °C. Ciepło właściwe zależy od temperatury i odczytujesz je z wykresu. 1 cal = 4,1868 J."
+  ],
+  "kroki": [
+   "W okolicy 35 °C wykres daje c ≈ 4178 J/(kg·K).",
+   "Przyrost temperatury wynosi 1 K.",
+   "Q = m · c · ΔT = 2 · 4178 · 1 = 8356 J.",
+   "Zamień na kalorie: 8356/4,1868 ≈ 1995,8 cal.",
+   "Z wartością tablicową: Q' = 2 · 4190 · 1 = 8380 J.",
+   "Błąd względny to różnica podzielona przez wartość dokładniejszą: (8380 − 8356)/8356 = 24/8356 ≈ 0,003."
+  ],
+  "wynik": "Q ≈ 1995,8 cal; błąd względny ≈ 0,003, czyli 0,3%.",
+  "blad": "Nie mnóż dżuli przez 4,1868: kaloria jest większa od dżula, więc liczba kalorii musi być mniejsza."
+ },
+ "01:zb:74.1": {
+  "wiemy": [
+   "Automatyczny zawór utrzymuje w szybkowarze ciśnienie 2 bary. Wykres pokazuje temperaturę wrzenia wody przy różnych ciśnieniach."
+  ],
+  "kroki": [
+   "Znajdź na osi poziomej ciśnienie 2 bary.",
+   "Idź pionowo w górę do krzywej.",
+   "Z punktu na krzywej idź poziomo do osi temperatury.",
+   "Odczytujesz 120 °C. Większe ciśnienie utrudnia tworzenie pęcherzyków pary, dlatego woda wrze dopiero w wyższej temperaturze."
+  ],
+  "wynik": "Woda w szybkowarze wrze w temperaturze około 120 °C.",
+  "blad": "Nie podawaj 100 °C: tyle wynosi temperatura wrzenia przy ciśnieniu około 1 bara."
+ },
+ "01:zb:92.1": {
+  "wiemy": [
+   "Pojemność cieplna dotyczy całego ciała, na przykład kalorymetru. Masz ją zdefiniować i wyrazić jednostkę przez kg, m, s i K."
+  ],
+  "kroki": [
+   "Definicja: pojemność cieplna to ilość ciepła potrzebna do ogrzania ciała o 1 K, czyli C = Q/ΔT = m · c.",
+   "Jednostką jest więc J/K.",
+   "Rozpisz dżul: 1 J = 1 N · m, czyli praca to siła razy droga.",
+   "Niuton to kg · m/s^2, więc 1 J = kg · m^2/s^2.",
+   "Podziel przez kelwin: J/K = kg · m^2/(s^2 · K)."
+  ],
+  "wynik": "Jednostka pojemności cieplnej to kg · m^2/(s^2 · K).",
+  "blad": "Nie myl pojemności cieplnej z ciepłem właściwym: ciepło właściwe jest dodatkowo przeliczone na 1 kg."
+ },
+ "01:zb:92.3": {
+  "wiemy": [
+   "W dwóch jednakowych kalorymetrach (pojemność cieplna każdego: m_k · c_k) są woda i olej.",
+   "Jednakowe grzałki są połączone szeregowo. Przyrosty temperatur to Δt_w i Δt_o. Szukasz c_o."
+  ],
+  "kroki": [
+   "Przez połączone szeregowo grzałki płynie ten sam prąd, a opory są równe, więc w tym samym czasie oddają tyle samo ciepła.",
+   "Po stronie wody ogrzewają się woda i kalorymetr: Q = (m_w · c_w + m_k · c_k) · Δt_w.",
+   "Po stronie oleju: Q = (m_o · c_o + m_k · c_k) · Δt_o.",
+   "Porównaj: (m_w c_w + m_k c_k) · Δt_w = (m_o c_o + m_k c_k) · Δt_o.",
+   "Od obu stron odejmij m_k c_k Δt_o i podziel przez m_o Δt_o."
+  ],
+  "wynik": "c_o = [(m_w c_w + m_k c_k) · Δt_w − m_k c_k · Δt_o]/(m_o · Δt_o).",
+  "blad": "Nie pomijaj kalorymetru: on też się ogrzewa i zabiera część ciepła."
+ },
+ "01:zb:92.4": {
+  "wiemy": [
+   "Jedna grzałka ogrzewa kalorymetr z wodą, druga taki sam kalorymetr z olejem. Grzałki są identyczne."
+  ],
+  "kroki": [
+   "Obie grzałki oddają w tym samym czasie tyle samo ciepła do całego zestawu: cieczy i kalorymetru.",
+   "Zdanie 1. To ciepło dzieli się między ciecz i kalorymetr. Przy różnych cieczach i masach podział jest różny, więc ciecze nie muszą dostać po równo. Fałsz.",
+   "Zdanie 2. Kalorymetr pobiera C · Δt. Olej i woda ogrzewają się o różne wartości, więc kalorymetry dostają różne ilości ciepła. Fałsz.",
+   "Zdanie 3. Przy połączeniu równoległym obie identyczne grzałki mają to samo napięcie, więc nadal oddają równe ilości ciepła.",
+   "Równanie bilansu się nie zmienia, więc wyznaczone c_o też nie. Prawda."
+  ],
+  "wynik": "Odpowiedzi: F, F, P.",
+  "blad": "Nie mylij ciepła oddanego przez grzałkę z ciepłem pobranym przez samą ciecz."
+ },
+ "01:zb:93.2": {
+  "wiemy": [
+   "Ta sama masa gliceryny i wody jest ogrzewana tą samą spiralą, od 20 °C.",
+   "c_g = 2400 J/(kg·°C). Przyrosty temperatur odczytujesz z tabeli lub wykresu."
+  ],
+  "kroki": [
+   "Po tym samym czasie obie ciecze dostały tyle samo ciepła: m · c_g · Δt_g = m · c_w · Δt_w.",
+   "Masa się skraca: c_w = c_g · Δt_g/Δt_w.",
+   "Po czasie t gliceryna ma 21,5 °C, a woda 20,8 °C.",
+   "Przyrosty: Δt_g = 1,5 °C, Δt_w = 0,8 °C.",
+   "c_w = 2400 · 1,5/0,8 = 4500 J/(kg·°C)."
+  ],
+  "wynik": "c_w = 4500 J/(kg·°C).",
+  "blad": "Nie wstawiaj temperatur końcowych: we wzorze są przyrosty od 20 °C."
+ },
+ "01:zb:93.5": {
+  "wiemy": [
+   "Woda i gliceryna mają tę samą masę i dostają ciepło w tym samym tempie. Masz porównać ich ciepła właściwe bez liczenia."
+  ],
+  "kroki": [
+   "Ze wzoru Q = m · c · Δt wynika c = Q/(m · Δt).",
+   "Po tym samym czasie Q i m są dla obu cieczy jednakowe.",
+   "Na wykresie prosta dla wody leży niżej, więc woda ogrzewa się o mniej.",
+   "Mniejszy Δt w mianowniku oznacza większe c."
+  ],
+  "wynik": "Tak: woda przy tej samej porcji ciepła ogrzewa się mniej, więc ma większe ciepło właściwe.",
+  "blad": "Nie pisz, że ciecz, która szybciej się ogrzewa, ma większe ciepło właściwe: jest odwrotnie."
+ },
+ "01:zb:94.2": {
+  "wiemy": [
+   "Stygnie 15 cm^3 wody i 15 cm^3 gliceryny, od 75 °C do 30 °C.",
+   "ρ_w = 1 g/cm^3, ρ_g = 1,3 g/cm^3, c_w = 4190 J/(kg·K)."
+  ],
+  "kroki": [
+   "Masy: m_w = 1 · 15 = 15 g, m_g = 1,3 · 15 = 19,5 g.",
+   "Z wykresu: od 75 °C do 30 °C gliceryna stygnie około 6 min, woda około 8 min.",
+   "Zgodnie z metodą ostygania w tych samych warunkach oddawane ciepło jest proporcjonalne do czasu stygnięcia: m_g c_g/(m_w c_w) = t_g/t_w.",
+   "Stąd c_g = c_w · m_w · t_g/(m_g · t_w).",
+   "c_g = 4190 · 15 · 6/(19,5 · 8) ≈ 2417 J/(kg·K).",
+   "W Zbiorze CKE podano 2275 J/(kg·K), bo odwrócono tam stosunek czasów."
+  ],
+  "wynik": "c_g ≈ 2417 J/(kg·K).",
+  "blad": "Nie odwracaj czasów: ciecz, która stygnie krócej, ma mniejszą pojemność cieplną."
+ },
+ "01:zb:94.4": {
+  "wiemy": [
+   "Ciecze stygną w tych samych warunkach."
+  ],
+  "kroki": [
+   "Zdanie 1. Żeby się ochłodzić, ciecz musi oddać Q = m · c · ΔT. Im większe m i c, tym dłużej to trwa. Prawda.",
+   "Zdanie 2. Wzorcem może być każda ciecz o znanym cieple właściwym, nie tylko woda. Fałsz.",
+   "Zdanie 3. Przy tej samej objętości ciecz o większym cieple właściwym ma do oddania więcej energii i stygnie wolniej. Fałsz."
+  ],
+  "wynik": "Odpowiedzi: P, F, F.",
+  "blad": "Nie utożsamiaj dużego ciepła właściwego z szybkim stygnięciem."
+ },
+ "01:zb:98.2": {
+  "wiemy": [
+   "Wykres pokazuje, ile razy zmienia się objętość 1 g wody i 1 g metanolu w porównaniu z objętością w 4 °C."
+  ],
+  "kroki": [
+   "Termometr działa dzięki temu, że gęstość cieczy zmienia się z temperaturą.",
+   "Linia metanolu wznosi się na wykresie dużo stromiej niż linia wody.",
+   "Ogrzanie o 1 °C zmienia więc objętość metanolu bardziej, a razem z nią gęstość.",
+   "Przy wyraźniejszej zmianie gęstości łatwiej odróżnić bliskie temperatury, więc lepszy jest metanol (2), bo zmiany są większe (A)."
+  ],
+  "wynik": "Poprawny wybór: 2 A.",
+  "blad": "Nie wybieraj cieczy, która zmienia się mało: pływaki prawie nie zauważyłyby różnicy temperatur."
+ },
+ "01:zb:98.4": {
+  "wiemy": [
+   "W 4 °C gęstość wody to 1000 kg/m^3. Szukasz gęstości w 45 °C z wykresu V/V_0."
+  ],
+  "kroki": [
+   "Na krzywej dla wody w 45 °C odczytujesz V/V_0 ≈ 1,01.",
+   "Ta sama porcja wody zajmuje więc 1,01 razy większą objętość.",
+   "Masa się nie zmieniła, a gęstość to m/V, więc gęstość maleje 1,01 razy.",
+   "d = 1000/1,01 ≈ 990 kg/m^3."
+  ],
+  "wynik": "d ≈ 990 kg/m^3.",
+  "blad": "Nie mnóż przez 1,01: większa objętość tej samej masy oznacza mniejszą gęstość."
+ },
+ "01:zb:100.1": {
+  "wiemy": [
+   "Tekst opisuje dwa nietypowe zachowania wody. Masz je wypisać."
+  ],
+  "kroki": [
+   "Anomalia to zachowanie inne niż u większości cieczy.",
+   "Pierwsze: większość cieczy przy ochładzaniu staje się coraz gęstsza, a woda poniżej 4 °C przestaje gęstnieć i rzednie.",
+   "Drugie: woda o wyższej temperaturze może zamarznąć szybciej niż chłodniejsza. To efekt Mpemby."
+  ],
+  "wynik": "1) Gęstość wody jest największa w 4 °C i przy dalszym chłodzeniu maleje. 2) Ciepła woda potrafi zamarzać szybciej niż zimna.",
+  "blad": "Nie pisz, że woda ma największą gęstość w 0 °C: jest to 4 °C."
+ },
+ "01:zb:100.2": {
+  "wiemy": [
+   "Masz ocenić trzy zdania o gęstości i zamarzaniu wody."
+  ],
+  "kroki": [
+   "Zdanie 1. Góra lodowa pływa, bo lód ma gęstość mniejszą od wody, a nie większą. Fałsz.",
+   "Zdanie 2. Zbiornik zaczyna zamarzać od powierzchni, a przy dnie długo zostaje woda o temperaturze 4 °C, najgęstsza. W niej ryby przeżywają zimę. Zdanie uznaje się za prawdziwe.",
+   "Zdanie 3. Tekst podaje pomiary tylko dla 25, 60 i 90 °C i nie mówi nic o 72 i 95 °C.",
+   "Efekt Mpemby nie występuje zawsze, więc z tych danych tego zdania nie da się rozstrzygnąć. W odpowiedziach CKE jest ono oznaczone jako fałszywe."
+  ],
+  "wynik": "Według CKE: F, P, F.",
+  "blad": "Nie uogólniaj efektu Mpemby na każdą parę temperatur."
+ },
+ "01:zb:100.3": {
+  "wiemy": [
+   "Ciepła woda w zamrażarce mocno paruje. Szukasz sposobu, który to zatrzyma."
+  ],
+  "kroki": [
+   "Woda paruje z powierzchni, czyli od góry naczynia.",
+   "Trzeba więc zamknąć drogę parze właśnie tam: robi to szczelna przykrywka (A).",
+   "Styropian pod spodem (B) i po bokach (C) oraz folia aluminiowa pod naczyniem (D) zmieniają przepływ ciepła, ale powierzchnia wody zostaje otwarta."
+  ],
+  "wynik": "Poprawna odpowiedź: A.",
+  "blad": "Nie myl ograniczania parowania z izolacją cieplną."
+ },
+ "01:zb:100.4": {
+  "wiemy": [
+   "W naczyniu jest 200 g wody o 10 °C. Dolewasz wodę o 1 °C. Mieszanina ma mieć 4 °C, bo wtedy woda jest najgęstsza."
+  ],
+  "kroki": [
+   "Cieplejsza woda oddaje ciepło: stygnie z 10 °C do 4 °C, czyli o 6 K.",
+   "Zimniejsza pobiera ciepło: ogrzewa się z 1 °C do 4 °C, czyli o 3 K.",
+   "Bilans: 200 · c_w · 6 = m_2 · c_w · 3.",
+   "c_w się skraca: m_2 = 200 · 6/3 = 400 g."
+  ],
+  "wynik": "Trzeba dolać 400 g wody.",
+  "blad": "Nie przyjmuj 0 °C jako temperatury końcowej: największą gęstość woda ma w 4 °C."
+ },
+ "01:own:1.1": {
+  "wiemy": [
+   "Próbkę ogrzewa grzałka. Na wykresie temperatury od czasu są odcinki pochyłe i płaski."
+  ],
+  "kroki": [
+   "Podczas topnienia temperatura się nie zmienia, choć energia nadal dopływa.",
+   "Na wykresie odpowiada temu płaski odcinek BC.",
+   "Zaczyna się w 60 s, a kończy w 260 s.",
+   "Czas topnienia: 260 − 60 = 200 s."
+  ],
+  "wynik": "Topnienie to odcinek BC i trwa 200 s.",
+  "blad": "Nie podawaj chwili 260 s jako czasu trwania: trzeba odjąć początek."
+ },
+ "01:own:1.2": {
+  "wiemy": [
+   "Grzałka ma moc 48,0 W, ale 8,0 J w każdej sekundzie ucieka do otoczenia. Masa próbki to 80,0 g, topnienie trwa 200 s."
+  ],
+  "kroki": [
+   "Do próbki dociera w każdej sekundzie 48 − 8 = 40 J, czyli moc 40 W.",
+   "W czasie topnienia próbka pobiera Q = 40 W · 200 s = 8000 J.",
+   "Masę zamień na kilogramy: 0,0800 kg.",
+   "Ciepło topnienia: L = Q/m = 8000/0,0800 = 100 000 J/kg = 100 kJ/kg.",
+   "Bilans: energia z grzałki (48 · 200 = 9600 J) = energia na topnienie (8000 J) + straty (8 · 200 = 1600 J)."
+  ],
+  "wynik": "L = 100 kJ/kg.",
+  "blad": "Nie licz z pełnych 48 W: część energii nie trafia do próbki."
+ },
+ "01:own:1.3": {
+  "wiemy": [
+   "Ta sama próbka dostaje w obu stanach po 40 J na sekundę.",
+   "Ogrzanie o 10 °C trwa 60 s w stanie stałym i 80 s w ciekłym."
+  ],
+  "kroki": [
+   "Ciepło: Q = c · m · ΔT = P · t.",
+   "Stan stały: c_s · m · 10 = 40 · 60.",
+   "Ciecz: c_c · m · 10 = 40 · 80.",
+   "Podziel drugie równanie przez pierwsze: m, 10 i 40 się skracają.",
+   "c_c/c_s = 80/60 = 4/3 ≈ 1,33."
+  ],
+  "wynik": "c_c/c_s = 4/3 ≈ 1,33.",
+  "blad": "Nie odwracaj ilorazu: dłuższe ogrzewanie o tyle samo oznacza większe ciepło właściwe."
+ }
+}

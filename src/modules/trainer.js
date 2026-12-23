@@ -861,7 +861,7 @@ var refreshTrainerBadge = (() => {
         const sec = jumpSecBtn.dataset.trJumpSec;
         dlg.close();
         const t = topicsIn(sec)[0];
-        if (t !== undefined) goTo(t, partOf(t));
+        if (t !== undefined) goTo(t, entryPart(t));
         return;
       }
       const openTaskBtn = event.target.closest("[data-tr-open-task]");

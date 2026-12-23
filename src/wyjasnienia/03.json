@@ -1,0 +1,385 @@
+{
+ "03:maj-2025:6.1": {
+  "wiemy": [
+   "Wykres pokazuje ciśnienie w zależności od temperatury: A (T_1; p_1), B (3T_1; 3p_1), C (3T_1; p_1)."
+  ],
+  "kroki": [
+   "A→B: temperatura rośnie, a energia wewnętrzna gazu doskonałego zależy tylko od temperatury. Zdanie 1 jest prawdziwe.",
+   "C→A: ciśnienie jest stałe, a temperatura spada. Gaz się ochładza i kurczy, więc oddaje ciepło. Zdanie 2 jest fałszywe.",
+   "B→C: temperatura jest stała, więc ΔU = 0.",
+   "Z pierwszej zasady Q = ΔU + W = W. Zdanie 3 jest prawdziwe."
+  ],
+  "wynik": "Odpowiedzi: P, F, P.",
+  "blad": "Nie czytaj tego wykresu jak p(V): na osi poziomej jest temperatura."
+ },
+ "03:maj-2025:6.2": {
+  "wiemy": [
+   "A (T_1; p_1; V_1), B (3T_1; 3p_1), C (3T_1; p_1), X (3T_1; 2p_1) na odcinku BC."
+  ],
+  "kroki": [
+   "Z równania gazu V = nRT/p, czyli V zależy od ilorazu T/p.",
+   "B: T i p są 3 razy większe niż w A, więc iloraz się nie zmienia: V_B = V_1.",
+   "C: T 3 razy większa, p bez zmian: V_C = 3V_1.",
+   "X: T 3 razy większa, p 2 razy większe: V_X = 3/2 V_1 = 1,5 V_1.",
+   "Na wykresie p(V) zaznacz A(V_1; p_1), B(V_1; 3p_1), C(3V_1; p_1), X(1,5V_1; 2p_1).",
+   "A→B to pionowy odcinek w górę, B→C to opadająca hiperbola (izoterma) przez X, C→A to poziomy odcinek w lewo."
+  ],
+  "wynik": "V_B/V_1 = 1, V_C/V_1 = 3, V_X/V_1 = 1,5.",
+  "blad": "Nie łącz B i C prostą: przy stałej temperaturze p(V) jest krzywą."
+ },
+ "03:maj-2025:6.3": {
+  "wiemy": [
+   "C_v = 3R/2. Ciepło jest oddawane tylko na odcinku C→A: ciśnienie stałe, temperatura od 3T_1 do T_1."
+  ],
+  "kroki": [
+   "A→B to ogrzewanie (ciepło pobrane), B→C to rozprężanie izotermiczne (też pobrane).",
+   "C→A to ochładzanie przy stałym ciśnieniu.",
+   "Ciepło molowe przy stałym ciśnieniu: C_p = C_v + R = 5R/2.",
+   "Zmiana temperatury ma wartość 3T_1 − T_1 = 2T_1.",
+   "Q_{odd} = n · C_p · 2T_1 = n · 5R/2 · 2T_1 = 5nRT_1."
+  ],
+  "wynik": "Q_{odd}/(nRT_1) = 5.",
+  "blad": "Nie bierz C_v dla przemiany przy stałym ciśnieniu: pominąłbyś pracę."
+ },
+ "03:czerwiec-2026:7.1": {
+  "wiemy": [
+   "Cykl na wykresie p(V): A→B poziomo w prawo, B→C pionowo w dół, C→A po izotermie w lewo."
+  ],
+  "kroki": [
+   "C→A: gaz jest sprężany przy stałej temperaturze. ΔU = 0, a pracę wykonują siły zewnętrzne, więc tyle samo energii gaz oddaje jako ciepło. Zdanie 1 jest prawdziwe.",
+   "Po całym cyklu gaz wraca do stanu A, więc ΔU = 0.",
+   "Zatem Q_{pobrane} − Q_{oddane} = W_{całkowita}.",
+   "Cykl biegnie zgodnie z ruchem wskazówek zegara, więc praca jest dodatnia: pobrane ciepło jest większe od oddanego. Zdanie 2 jest prawdziwe."
+  ],
+  "wynik": "Odpowiedzi: P, P.",
+  "blad": "Nie zakładaj, że przy stałej temperaturze nie ma wymiany ciepła: tak jest w adiabacie, nie w izotermie."
+ },
+ "03:czerwiec-2026:7.2": {
+  "wiemy": [
+   "Z wykresu w A: p = 4 · 10^6 Pa, V = 5 · 10^{−3} m^3. n = 2 mole, R = 8,31 J/(mol·K)."
+  ],
+  "kroki": [
+   "Równanie gazu: pV = nRT.",
+   "Przekształć: T_A = p_A V_A/(nR).",
+   "p_A V_A = 4 · 10^6 · 5 · 10^{−3} = 20 000 J.",
+   "T_A = 20 000/(2 · 8,31) ≈ 1203 K, czyli około 1200 K."
+  ],
+  "wynik": "T_A ≈ 1200 K.",
+  "blad": "Nie pomiń potęg dziesięciu z opisów osi: 10^6 Pa i 10^{−3} m^3."
+ },
+ "03:czerwiec-2026:7.3": {
+  "wiemy": [
+   "A→B: p = 4 · 10^6 Pa, V od 5 do 20 · 10^{−3} m^3. B→C: stała objętość. C→A: izoterma z pV = 20 kJ."
+  ],
+  "kroki": [
+   "A→B: praca gazu to prostokąt: 4 · 10^6 · 15 · 10^{−3} = 60 000 J.",
+   "B→C: objętość się nie zmienia, praca wynosi 0.",
+   "C→A: gaz jest sprężany, pracę wykonuje się nad nim. To pole pod izotermą.",
+   "Możesz je policzyć z kratek albo ze wzoru: 20 kJ · ln(20/5) ≈ 27,7 kJ.",
+   "W_c = 60 − 27,7 ≈ 32 kJ."
+  ],
+  "wynik": "Poprawna odpowiedź: C (około 32 · 10^3 J).",
+  "blad": "Nie zostawiaj samych 60 kJ: trzeba odjąć pracę włożoną w sprężanie."
+ },
+ "03:zb:68.1": {
+  "wiemy": [
+   "Na wykresie p(V): 1→2 przy stałym ciśnieniu objętość maleje; 2→3 przy stałej objętości ciśnienie rośnie. Punkty 1 i 3 leżą na jednej izotermie."
+  ],
+  "kroki": [
+   "1→2 (stałe p): V jest proporcjonalne do T, więc na wykresie V(T) to odcinek na prostej przez początek układu, biegnący w dół i w lewo.",
+   "2→3 (stałe V): na wykresie V(T) to odcinek poziomy. Ciśnienie rośnie, więc rośnie też T: idziesz w prawo.",
+   "Punkty 1 i 3 mają tę samą temperaturę, więc leżą na jednej pionowej linii.",
+   "Te trzy warunki spełnia wykres A."
+  ],
+  "wynik": "Poprawny wykres: A.",
+  "blad": "Nie przenoś kształtu z wykresu p(V): na osiach są inne wielkości."
+ },
+ "03:zb:73.1": {
+  "wiemy": [
+   "Butla ma 40 l = 0,04 m^3. Gaz po rozprężeniu izotermicznym ma 6,3 m^3 przy 1013 hPa."
+  ],
+  "kroki": [
+   "Temperatura się nie zmienia, więc pV = const.",
+   "p · 0,04 = 1013 · 6,3 (ciśnienie w hPa, objętości w m^3).",
+   "p = 1013 · 6,3/0,04 ≈ 159 500 hPa.",
+   "1 hPa = 100 Pa, więc p ≈ 1,595 · 10^7 Pa = 15,95 MPa."
+  ],
+  "wynik": "p ≈ 15,95 MPa.",
+  "blad": "Nie mieszaj litrów z metrami sześciennymi: obie objętości muszą być w tej samej jednostce."
+ },
+ "03:zb:75.1": {
+  "wiemy": [
+   "Tłok z obciążnikiem: 8 kg, pole 7 cm^2 = 7 · 10^{−4} m^2. Ciśnienie atmosferyczne 1000 hPa. Gaz: 0,8 dm^3, 15 °C = 288 K, M = 28 g/mol."
+  ],
+  "kroki": [
+   "Gaz musi utrzymać powietrze z zewnątrz i ciężar tłoka: p = p_{atm} + m g/S.",
+   "m g/S = 8 · 9,81/(7 · 10^{−4}) ≈ 1,12 · 10^5 Pa, więc p ≈ 2,12 · 10^5 Pa.",
+   "Liczba moli: n = pV/(RT) = 2,12 · 10^5 · 0,8 · 10^{−3}/(8,31 · 288) ≈ 0,071 mola.",
+   "Masa: m = n · M = 0,071 · 28 ≈ 2 g."
+  ],
+  "wynik": "W cylindrze jest około 2 g azotu.",
+  "blad": "Nie pomijaj ciśnienia atmosferycznego: działa na tłok z góry razem z ciężarem."
+ },
+ "03:zb:76.1": {
+  "wiemy": [
+   "Oba naczynia są ogrzewane. W I tłok porusza się swobodnie, w II jest nieruchomy."
+  ],
+  "kroki": [
+   "W naczyniu II tłok stoi, więc objętość się nie zmienia: przemiana izochoryczna.",
+   "W naczyniu I tłok porusza się bez tarcia, więc ciśnienie gazu stale równoważy te same siły z zewnątrz.",
+   "Ciśnienie jest tam stałe: przemiana izobaryczna.",
+   "Parę „izobaryczna, izochoryczna” ma wiersz B."
+  ],
+  "wynik": "Poprawna odpowiedź: B.",
+  "blad": "Nie nazywaj ogrzewania izotermicznym: temperatura gazu rośnie."
+ },
+ "03:zb:77.1": {
+  "wiemy": [
+   "Cylinder z powietrzem jest ogrzewany, a po pewnym czasie wychodzą z niego bąbelki."
+  ],
+  "kroki": [
+   "Zależność V/T = const dotyczy przemiany stałej ilości gazu przy stałym ciśnieniu.",
+   "Bąbelki to powietrze, które uciekło z cylindra.",
+   "Masa gazu w środku się zmieniła, więc ta zależność nie obowiązuje (2), bo zmieniła się masa powietrza (B)."
+  ],
+  "wynik": "Poprawny wybór: 2 B.",
+  "blad": "Nie wystarczy sprawdzić, że ciśnienie jest stałe: gazu musi być tyle samo."
+ },
+ "03:zb:77.2": {
+  "wiemy": [
+   "Po ogrzaniu w cylindrze zostało mniej powietrza. Po ostygnięciu do 20 °C = 293 K weszły 2 cm wody, więc powietrze zajmuje 13 z 15 cm."
+  ],
+  "kroki": [
+   "Bierzesz tylko powietrze, które zostało w cylindrze: jego ilość już się nie zmienia.",
+   "Na gorąco zajmowało cały cylinder (15 cm) w szukanej temperaturze T.",
+   "Po ostygnięciu zajmuje 13 cm w 293 K. Ciśnienie jest w przybliżeniu to samo.",
+   "V/T = const, a objętość jest proporcjonalna do długości słupa: 15/T = 13/293.",
+   "T = 293 · 15/13 ≈ 338 K, czyli około 65 °C."
+  ],
+  "wynik": "Powietrze ogrzano do około 338 K.",
+  "blad": "Nie licz proporcji w stopniach Celsjusza: trzeba użyć kelwinów."
+ },
+ "03:zb:82.4": {
+  "wiemy": [
+   "Na powierzchni dzwon zawiera słup powietrza h = 2,5 m przy p_0 = 10^5 Pa i T_1 = 293 K.",
+   "Na 300 m temperatura to 4 °C = 277 K. Przyjmij g = 10 m/s^2."
+  ],
+  "kroki": [
+   "Ciśnienie na głębokości: p_2 = p_0 + ρ g H = 10^5 + 1000 · 10 · 300 = 3,1 · 10^6 Pa.",
+   "Ta sama porcja powietrza: p_0 V_1/T_1 = p_2 V_2/T_2.",
+   "Przekrój jest stały, więc V = S · wysokość i S się skraca.",
+   "x = h · p_0 · T_2/(p_2 · T_1).",
+   "x = 2,5 · 10^5 · 277/(3,1 · 10^6 · 293) ≈ 0,076 m."
+  ],
+  "wynik": "x ≈ 0,076 m, czyli około 7,6 cm.",
+  "blad": "Nie zapomnij o temperaturze: gaz jest i ściśnięty, i ochłodzony."
+ },
+ "03:zb:83.1": {
+  "wiemy": [
+   "Dwa zbiorniki z różnymi gazami łączy otwarty zawór. Temperatura jest stała."
+  ],
+  "kroki": [
+   "Cząsteczki gazów są w ciągłym, chaotycznym ruchu.",
+   "Dzięki temu jedne wnikają między drugie: to dyfuzja.",
+   "Temperatura jest wszędzie jednakowa, więc nie ma konwekcji cieplnej.",
+   "Trzeba jednak wiedzieć, że różnica ciśnień wywołuje na początku także zwykły przepływ gazu. W odpowiedziach CKE przyjęto D."
+  ],
+  "wynik": "Według CKE: D (dyfuzja).",
+  "blad": "Nie nazywaj mieszania gazów zderzeniami niesprężystymi: cząsteczki gazu doskonałego zderzają się sprężyście."
+ },
+ "03:zb:83.2": {
+  "wiemy": [
+   "Te same gazy mieszają się w wyższej temperaturze."
+  ],
+  "kroki": [
+   "Temperatura to miara średniej energii kinetycznej cząsteczek.",
+   "Wyższa temperatura to większa energia (A), a więc większe prędkości.",
+   "Szybsze cząsteczki prędzej przenikają do drugiego zbiornika, więc mieszanie jest szybsze (1)."
+  ],
+  "wynik": "Poprawny wybór: 1 A.",
+  "blad": "Nie wybieraj C: przy tej samej temperaturze różne gazy mają różne średnie prędkości."
+ },
+ "03:zb:83.3": {
+  "wiemy": [
+   "Gazy w osobnych zbiornikach mają (p_1, V_1) i (p_2, V_2), tę samą temperaturę T i nie reagują."
+  ],
+  "kroki": [
+   "Dla pierwszego zbiornika: p_1 V_1 = n_1 R T, więc n_1 = p_1 V_1/(RT).",
+   "Dla drugiego: n_2 = p_2 V_2/(RT).",
+   "Gazy nie reagują i nie uciekają, więc liczby moli się dodają: n = n_1 + n_2.",
+   "Po dodaniu ułamków o wspólnym mianowniku: n = (p_1 V_1 + p_2 V_2)/(RT)."
+  ],
+  "wynik": "n = (p_1 V_1 + p_2 V_2)/(RT).",
+  "blad": "Nie dodawaj ciśnień ani objętości osobno: dodają się liczby moli."
+ },
+ "03:zb:83.4": {
+  "wiemy": [
+   "p_1 = 2,5 · 10^5 Pa, V_1 = 0,5 m^3; p_2 = 4 · 10^5 Pa, V_2 = 0,2 m^3."
+  ],
+  "kroki": [
+   "Po otwarciu zaworu gaz zajmuje razem V = 0,5 + 0,2 = 0,7 m^3.",
+   "Dla mieszaniny: p_k · V = n R T, a nRT = p_1 V_1 + p_2 V_2.",
+   "p_1 V_1 = 125 000 J, p_2 V_2 = 80 000 J, razem 205 000 J.",
+   "p_k = 205 000/0,7 ≈ 293 000 Pa = 0,293 MPa."
+  ],
+  "wynik": "p_k ≈ 0,293 MPa.",
+  "blad": "Nie bierz średniej z 2,5 i 4: zbiorniki mają różne objętości."
+ },
+ "03:zb:85.2": {
+  "wiemy": [
+   "1 mol gazu. A→B: pionowo w górę (1000 → 2000 hPa, V = 0,02 m^3). B→C: izoterma. C→A: poziomo w lewo przy 1000 hPa."
+  ],
+  "kroki": [
+   "A→B: stała objętość i 2 razy większe ciśnienie, więc 2 razy większa temperatura w kelwinach.",
+   "W stopniach Celsjusza to nie jest podwojenie, bo zero skali jest przesunięte. Zdanie 1 jest fałszywe.",
+   "B→C: temperatura stała, ale gaz wykonuje 2773 J pracy. Musi więc pobrać tyle samo ciepła. Zdanie 2 jest fałszywe.",
+   "C→A: przy stałym ciśnieniu objętość maleje, więc temperatura i energia wewnętrzna maleją. Zdanie 3 jest prawdziwe."
+  ],
+  "wynik": "Odpowiedzi: F, F, P.",
+  "blad": "Nie mnóż temperatur w °C tak jak w kelwinach."
+ },
+ "03:zb:86.1": {
+  "wiemy": [
+   "Gaz to CO_2, M = 44 g/mol. Stan A: p = 0,3 MPa, V = 0,1 m^3, t = 20 °C = 293 K."
+  ],
+  "kroki": [
+   "Równanie gazu z masą: pV = (m/M) R T.",
+   "Przekształć: m = M p V/(R T).",
+   "p V = 3 · 10^5 · 0,1 = 30 000 J.",
+   "m = 44 · 30 000/(8,31 · 293) ≈ 542 g = 0,542 kg."
+  ],
+  "wynik": "m ≈ 0,542 kg.",
+  "blad": "Nie wstawiaj 20 zamiast 293: temperatura musi być w kelwinach."
+ },
+ "03:zb:88.1": {
+  "wiemy": [
+   "A→B: pionowo w górę, B→C: izoterma z rosnącą objętością, C→A: poziomo w lewo."
+  ],
+  "kroki": [
+   "A→B: objętość stała, ciśnienie i temperatura rosną, pracy brak. Gaz pobiera ciepło.",
+   "B→C: temperatura stała, gaz się rozpręża i wykonuje pracę. Energię na nią pobiera jako ciepło.",
+   "C→A: ciśnienie stałe, objętość maleje, więc temperatura spada. Gaz oddaje ciepło."
+  ],
+  "wynik": "Pobiera ciepło w A→B i B→C, oddaje w C→A.",
+  "blad": "Nie pomijaj izotermy: stała temperatura nie oznacza braku wymiany ciepła."
+ },
+ "03:zb:88.2": {
+  "wiemy": [
+   "2 mole gazu jednoatomowego, T_A = 300 K, ciśnienie w B jest 5 razy większe niż w A. Objętość stała."
+  ],
+  "kroki": [
+   "Przy stałej objętości p/T = const, więc T_B = 5 · 300 = 1500 K.",
+   "Przyrost temperatury: ΔT = 1500 − 300 = 1200 K.",
+   "Ciepło: Q = n C_v ΔT, gdzie C_v = 3/2 · 8,31 J/(mol·K).",
+   "Q = 2 · 1,5 · 8,31 · 1200 ≈ 29 900 J = 29,9 kJ."
+  ],
+  "wynik": "Gaz pobrał około 29,9 kJ.",
+  "blad": "Nie wstawiaj 1500 K jako ΔT: liczy się różnica temperatur."
+ },
+ "03:zb:89.1": {
+  "wiemy": [
+   "Stan 1: p = 10 · 10^6 Pa, V = 1 · 10^{−3} m^3, T = 280 K. Stan 2: (10; 3), stan 4: (30; 1) w tych samych jednostkach."
+  ],
+  "kroki": [
+   "Temperatura gazu jest proporcjonalna do iloczynu pV.",
+   "Stan 2: pV = 10 · 3 = 30 jednostek. Stan 4: pV = 30 · 1 = 30 jednostek.",
+   "Iloczyny są równe, więc T_2 = T_4.",
+   "Stan 1 ma pV = 10, czyli 3 razy mniej, więc T_2 = T_4 = 3 · 280 = 840 K."
+  ],
+  "wynik": "T_2 = T_4 = 840 K.",
+  "blad": "Nie porównuj samych ciśnień: temperatura zależy od p i V razem."
+ },
+ "03:zb:89.3": {
+  "wiemy": [
+   "Drogi: 1→2→3 (poziomo, potem pionowo), 1→3 (po skosie), 1→4→3 (pionowo, potem poziomo)."
+  ],
+  "kroki": [
+   "Zdanie 1. Na odcinku 2→3 objętość jest stała, więc gaz nie wykonuje tam pracy. Fałsz.",
+   "Zdanie 2. Na 1→3 iloczyn pV rośnie, więc to nie izoterma; na 1→4 objętość stoi, więc to nie rozprężanie. Fałsz.",
+   "Zdanie 3. Praca to pole pod drogą: W_{123} = 20 kJ, W_{13} = 40 kJ, W_{143} = 60 kJ.",
+   "Zatem W_{123} < W_{13} < W_{143}. Prawda."
+  ],
+  "wynik": "Odpowiedzi: F, F, P.",
+  "blad": "Nie przenoś na pracę tego, co dotyczy energii wewnętrznej: praca zależy od drogi."
+ },
+ "03:zb:95.1": {
+  "wiemy": [
+   "Powietrze w sztywnej butelce: 1000 hPa i 20 °C = 293 K, po ogrzaniu 25 °C = 298 K."
+  ],
+  "kroki": [
+   "Butelka nie zmienia objętości, więc przemiana jest izochoryczna.",
+   "Wtedy p/T = const: p_0/T_0 = p_k/T_k.",
+   "p_k = p_0 · T_k/T_0 = 1000 · 298/293.",
+   "p_k ≈ 1017 hPa."
+  ],
+  "wynik": "p_k ≈ 1017 hPa.",
+  "blad": "Nie licz 1000 · 25/20: temperatury muszą być w kelwinach."
+ },
+ "03:zb:99.1": {
+  "wiemy": [
+   "Model van der Waalsa uwzględnia przyciąganie cząsteczek i ich własną objętość."
+  ],
+  "kroki": [
+   "Ta sama ilość gazu w mniejszej objętości oznacza cząsteczki bliżej siebie.",
+   "Zdanie 1. Z bliska silniej na siebie działają. Prawda.",
+   "Zdanie 2. Im więcej moli w jednostce objętości, tym większą jej część zajmują same cząsteczki. Prawda.",
+   "Zdanie 3. Mniejsza objętość dla tej samej liczby moli to właśnie większe zagęszczenie, więc objętość cząsteczek waży więcej. Prawda."
+  ],
+  "wynik": "Odpowiedzi: P, P, P.",
+  "blad": "Nie myśl, że gaz doskonały dobrze opisuje gaz mocno ściśnięty: jest odwrotnie."
+ },
+ "03:zb:99.3": {
+  "wiemy": [
+   "n = 1 mol, V = 0,0224 m^3, p = 101 325 Pa, a = 0,365 Pa·m^6/mol^2, b = 0,0000428 m^3/mol, R = 8,31."
+  ],
+  "kroki": [
+   "Równanie van der Waalsa: (p + n^2 a/V^2)(V − n b) = n R T.",
+   "Poprawka na przyciąganie: a/V^2 = 0,365/0,0224^2 ≈ 727 Pa, razem 102 052 Pa.",
+   "Poprawka na objętość: V − b = 0,0224 − 0,0000428 = 0,0223572 m^3.",
+   "T_w = 102 052 · 0,0223572/8,31 ≈ 274,6 K.",
+   "Gaz doskonały: T_c = pV/(nR) = 101 325 · 0,0224/8,31 ≈ 273,1 K.",
+   "Błąd względny: |T_c − T_w|/T_w = 1,5/274,6 ≈ 0,0055, czyli 0,55%."
+  ],
+  "wynik": "T_w ≈ 274,6 K, T_c ≈ 273,1 K, błąd około 0,55%.",
+  "blad": "Nie zaokrąglaj V − b do 0,0224: poprawka wtedy zniknie."
+ },
+ "03:own:3.1": {
+  "wiemy": [
+   "Wykres p(T): A (300 K; 100 kPa), B (450 K; 150 kPa), C (450 K; 225 kPa), D (300 K; 225 kPa)."
+  ],
+  "kroki": [
+   "A→B: p/T = 1/3 w obu punktach, więc objętość jest stała. Temperatura rośnie, pracy brak: gaz pobiera ciepło. Prawda.",
+   "B→C: temperatura stała, ciśnienie rośnie, więc gaz jest sprężany.",
+   "Praca jest wykonywana nad gazem, a energia wewnętrzna się nie zmienia, więc gaz oddaje ciepło. Zdanie 2 jest fałszywe.",
+   "C→D: temperatura spada z 450 do 300 K, więc energia wewnętrzna maleje. Zdanie 3 jest fałszywe."
+  ],
+  "wynik": "Odpowiedzi: P, F, F.",
+  "blad": "Nie czytaj wykresu p(T) jak p(V): odcinek pionowy to tutaj stała temperatura."
+ },
+ "03:own:3.2": {
+  "wiemy": [
+   "A i D mają temperaturę 300 K. p_A = 100 kPa, p_D = 225 kPa."
+  ],
+  "kroki": [
+   "Przy tej samej temperaturze i ilości gazu pV = const.",
+   "p_A V_A = p_D V_D.",
+   "V_D/V_A = p_A/p_D = 100/225.",
+   "Skróć przez 25: 4/9 ≈ 0,444."
+  ],
+  "wynik": "V_D/V_A = 4/9 ≈ 0,444.",
+  "blad": "Nie odwracaj ilorazu: większe ciśnienie to mniejsza objętość."
+ },
+ "03:own:3.3": {
+  "wiemy": [
+   "A→B: objętość stała (prosta przez początek układu na p(T)). B→C: stała temperatura i rosnące ciśnienie."
+  ],
+  "kroki": [
+   "Praca gazu zależy od zmiany objętości.",
+   "A→B: objętość się nie zmienia, więc W = 0.",
+   "B→C: z pV = const większe ciśnienie oznacza mniejszą objętość.",
+   "Gaz jest ściskany, więc praca wykonana przez gaz jest ujemna."
+  ],
+  "wynik": "A→B: praca równa 0; B→C: praca ujemna.",
+  "blad": "Nie uznawaj, że rosnące ciśnienie oznacza dodatnią pracę: liczy się zmiana objętości."
+ }
+}

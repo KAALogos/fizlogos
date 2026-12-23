@@ -1,0 +1,290 @@
+{
+ "02:maj-2026:6.1": {
+  "wiemy": [
+   "Gaz doskonały przechodzi od A do B po odcinku prostym na wykresie p(V).",
+   "Z wykresu: A to V = 10 · 10^{−3} m^3 i p = 2 · 10^4 Pa, B to V = 25 · 10^{−3} m^3 i p = 5 · 10^4 Pa."
+  ],
+  "kroki": [
+   "Sprawdź kształt prostej: w A p/V = 2/10 = 0,2, a w B 5/25 = 0,2. Zatem p jest proporcjonalne do V.",
+   "Równanie gazu: pV = nRT. Skoro p = a · V, to a · V^2 = nRT.",
+   "T jest więc proporcjonalna do V^2. Pierwsze zdanie jest prawdziwe.",
+   "Od A do B objętość rośnie, więc rośnie też temperatura.",
+   "Wyższa temperatura oznacza większą średnią energię ruchu cząsteczek, a więc większą ich średnią prędkość. Drugie zdanie jest prawdziwe."
+  ],
+  "wynik": "Odpowiedzi: P, P.",
+  "blad": "Nie zakładaj, że przy wzroście objętości gaz musi się ochładzać: tu rośnie też ciśnienie."
+ },
+ "02:maj-2026:6.2": {
+  "wiemy": [
+   "Te same punkty: A (2 · 10^4 Pa; 10 · 10^{−3} m^3), B (5 · 10^4 Pa; 25 · 10^{−3} m^3). Ilość gazu się nie zmienia."
+  ],
+  "kroki": [
+   "Z równania pV = nRT: T = pV/(nR).",
+   "Liczby n i R są w A i B takie same, więc T_B/T_A = p_B V_B/(p_A V_A).",
+   "Podstaw: (5 · 25)/(2 · 10) = 125/20.",
+   "T_B/T_A = 6,25. Potęgi dziesiątki się skracają."
+  ],
+  "wynik": "T_B/T_A = 6,25.",
+  "blad": "Nie dziel samych ciśnień ani samych objętości: temperatura zależy od ich iloczynu."
+ },
+ "02:maj-2026:6.3": {
+  "wiemy": [
+   "Jednoatomowy gaz: C_v = 3R/2. A: p = 20 000 Pa, V = 0,010 m^3. B: p = 50 000 Pa, V = 0,025 m^3."
+  ],
+  "kroki": [
+   "Pierwsza zasada termodynamiki: ciepło pobrane Q = ΔU + W, gdzie W to praca wykonana przez gaz.",
+   "p_A V_A = 20 000 · 0,010 = 200 J, p_B V_B = 50 000 · 0,025 = 1250 J.",
+   "ΔU = n C_v ΔT = 3/2 · (p_B V_B − p_A V_A) = 3/2 · 1050 = 1575 J.",
+   "Praca to pole pod odcinkiem AB, czyli trapez: W = (p_A + p_B)/2 · (V_B − V_A).",
+   "W = (20 000 + 50 000)/2 · 0,015 = 525 J.",
+   "Q = 1575 + 525 = 2100 J."
+  ],
+  "wynik": "Gaz pobrał 2100 J ciepła.",
+  "blad": "Nie licz pracy jak prostokąta p_B · ΔV: ciśnienie po drodze się zmienia."
+ },
+ "02:czerwiec-2025:7.1": {
+  "wiemy": [
+   "Gaz rozpręża się adiabatycznie, czyli bez wymiany ciepła, od A do B. Objętość rośnie."
+  ],
+  "kroki": [
+   "Rozprężając się, gaz wykonuje pracę.",
+   "Ciepła z zewnątrz nie dostaje, więc na tę pracę zużywa własną energię wewnętrzną. Zdanie 1 jest prawdziwe.",
+   "Energia wewnętrzna gazu doskonałego zależy od temperatury. Skoro maleje, to T_A > T_B. Zdanie 2 jest fałszywe.",
+   "Zdanie 3 to sama definicja przemiany adiabatycznej: Q = 0. Prawda."
+  ],
+  "wynik": "Odpowiedzi: P, F, P.",
+  "blad": "Nie myl adiabaty z izotermą: w adiabacie temperatura się zmienia, choć nie ma wymiany ciepła."
+ },
+ "02:czerwiec-2025:7.2": {
+  "wiemy": [
+   "W adiabacie pV^k = const. Z wykresu: A to 2900 hPa i 11,5 dm^3, B to 1150 hPa i 20 dm^3."
+  ],
+  "kroki": [
+   "Zapisz, że wyrażenie ma w A i B tę samą wartość: 2900 · 11,5^k = 1150 · 20^k.",
+   "Zbierz objętości po jednej stronie: (11,5/20)^k = 1150/2900.",
+   "Liczby: 0,575^k ≈ 0,3966.",
+   "Wykładnik to logarytm: k = log 0,3966 / log 0,575.",
+   "k ≈ (−0,4017)/(−0,2403) ≈ 1,67."
+  ],
+  "wynik": "k ≈ 1,67.",
+  "blad": "Nie odwracaj ilorazu logarytmów: wtedy wychodzi około 0,6, a k musi być większe od 1."
+ },
+ "02:czerwiec-2025:7.3": {
+  "wiemy": [
+   "n = 1 mol, |W| = 1542 J, C_v = 3R/2, R = 8,31 J/(mol·K). Przemiana jest adiabatyczna."
+  ],
+  "kroki": [
+   "Q = 0, więc z pierwszej zasady cała praca idzie z energii wewnętrznej: |ΔU| = |W| = 1542 J.",
+   "Dla gazu doskonałego |ΔU| = n · C_v · |ΔT|.",
+   "n C_v = 1 · 1,5 · 8,31 ≈ 12,47 J/K.",
+   "|ΔT| = 1542/12,47 ≈ 124 K."
+  ],
+  "wynik": "Temperatura zmienia się o około 124 K (maleje).",
+  "blad": "Nie bierz C_p = 5R/2: energię wewnętrzną liczy się zawsze przez C_v."
+ },
+ "02:zb:142.1": {
+  "wiemy": [
+   "Magnetron w kuchence mikrofalowej zamienia energię prądu na mikrofale. Trzeba go chłodzić wodą."
+  ],
+  "kroki": [
+   "Chłodzenie jest potrzebne tam, gdzie powstaje dużo niechcianego ciepła.",
+   "Magnetron tylko część energii elektrycznej zamienia w mikrofale.",
+   "Reszta staje się ciepłem, czyli jego sprawność jest mała (A).",
+   "Woda nie służy tu do ekranowania ani do magazynowania ciepła na później: ma je stale odbierać."
+  ],
+  "wynik": "Poprawna odpowiedź: A.",
+  "blad": "Nie myl chłodzenia z ochroną przed mikrofalami: od tego jest metalowa obudowa."
+ },
+ "02:zb:68.2": {
+  "wiemy": [
+   "Na wykresie p(V): 1→2 to pozioma strzałka w lewo, 2→3 pionowa w górę."
+  ],
+  "kroki": [
+   "W przemianie 2→3 objętość się nie zmienia (pionowy odcinek).",
+   "Praca gazu wymaga przesunięcia ścianki, czyli zmiany objętości. Przy ΔV = 0 praca jest równa zeru.",
+   "W przemianie 1→2 ciśnienie jest stałe, a objętość maleje.",
+   "Z pV = nRT: przy stałym p mniejsze V oznacza mniejszą T.",
+   "Energia wewnętrzna gazu doskonałego zależy tylko od temperatury, więc też maleje."
+  ],
+  "wynik": "I: ponieważ objętość gazu się nie zmieniła. II: ponieważ zmalała temperatura gazu.",
+  "blad": "Nie uzasadniaj II samym spadkiem objętości: trzeba dojść do spadku temperatury."
+ },
+ "02:zb:73.2": {
+  "wiemy": [
+   "Azot po rozprężeniu ma objętość 6,3 m^3 w warunkach normalnych (273 K). Objętość 1 mola to wtedy 0,0224 m^3.",
+   "Średnia energia cząsteczki to 5/2 · k_B · T. Samochód ma 10 000 kg."
+  ],
+  "kroki": [
+   "Liczba moli: n = 6,3/0,0224 ≈ 281.",
+   "Energia wewnętrzna to liczba cząsteczek razy średnia energia; dla n moli daje to U = 5/2 · n · R · T.",
+   "U = 2,5 · 281 · 8,31 · 273 ≈ 1,59 · 10^6 J.",
+   "Cała energia idzie na podniesienie samochodu: U = m g h.",
+   "h = 1,59 · 10^6/(10 000 · 9,81) ≈ 16 m."
+  ],
+  "wynik": "h ≈ 16 m.",
+  "blad": "Nie pisz 3/2 nRT: azot jest dwuatomowy, więc ma 5/2."
+ },
+ "02:zb:75.2": {
+  "wiemy": [
+   "2 g azotu (M = 28 g/mol), czyli n = 1/14 mola, ma na początku 15 °C = 288 K i 0,8 dm^3. Ogrzewasz go do 100 °C = 373 K.",
+   "Tłok porusza się swobodnie, więc ciśnienie jest stałe."
+  ],
+  "kroki": [
+   "Przy stałym ciśnieniu V/T = const: V_2 = 0,8 · 373/288 ≈ 1,04 dm^3.",
+   "Ciepło: Q = n C_p ΔT, gdzie C_p = 7R/2. Q = 1/14 · 3,5 · 8,31 · 85 ≈ 177 J.",
+   "Ciepło i objętość rosną proporcjonalnie do ΔT, więc wykres V(Q) to odcinek prosty od (0; 0,8 dm^3) do (177 J; 1,04 dm^3).",
+   "Praca przy stałym ciśnieniu: W = p ΔV = n R ΔT.",
+   "W = 1/14 · 8,31 · 85 ≈ 50,5 J. W Zbiorze CKE jest 51,4 J, bo objętość zaokrąglono przed odejmowaniem."
+  ],
+  "wynik": "W ≈ 50,5 J (w Zbiorze 51,4 J); wykres V(Q) to rosnący odcinek prostej.",
+  "blad": "Nie wstawiaj temperatur w °C do V/T: muszą być w kelwinach."
+ },
+ "02:zb:76.2": {
+  "wiemy": [
+   "Dwa naczynia z tym samym gazem, o tej samej temperaturze początkowej, dostają to samo ciepło Q.",
+   "W naczyniu I tłok się porusza, w II stoi."
+  ],
+  "kroki": [
+   "W naczyniu I gaz się rozpręża i wykonuje pracę, więc na energię wewnętrzną zostaje ΔU = Q − W.",
+   "W naczyniu II praca wynosi zero, więc ΔU = Q.",
+   "Zdanie 1: przyrosty energii są różne. Fałsz.",
+   "Zdanie 2: praca w I jest dodatnia, a w II zerowa. Fałsz.",
+   "Zdanie 3: na początku temperatura i gaz są te same, więc atomy mają te same średnie prędkości. Prawda."
+  ],
+  "wynik": "Odpowiedzi: F, F, P.",
+  "blad": "Nie zakładaj, że to samo ciepło daje ten sam przyrost energii: liczy się jeszcze praca."
+ },
+ "02:zb:76.3": {
+  "wiemy": [
+   "Ta sama liczba moli gazu jednoatomowego dostaje to samo ciepło Q: raz przy stałym ciśnieniu (ΔT_1), raz przy stałej objętości (ΔT_2)."
+  ],
+  "kroki": [
+   "Przy stałej objętości: Q = n C_v ΔT_2, gdzie C_v = 3R/2.",
+   "Przy stałym ciśnieniu: Q = n C_p ΔT_1, gdzie C_p = C_v + R = 5R/2.",
+   "Ciepła są równe: n · 5R/2 · ΔT_1 = n · 3R/2 · ΔT_2.",
+   "Skróć n i R/2: 5 ΔT_1 = 3 ΔT_2.",
+   "Stąd ΔT_1/ΔT_2 = 3/5."
+  ],
+  "wynik": "ΔT_1/ΔT_2 = 3/5.",
+  "blad": "Nie zamień miejscami C_v i C_p: przy stałym ciśnieniu temperatura rośnie mniej, bo część ciepła idzie na pracę."
+ },
+ "02:zb:76.4": {
+  "wiemy": [
+   "Gaz jednoatomowy rozpręża się przy stałym ciśnieniu i pobiera Q = 2000 J. Masz wykazać, że W = 800 J."
+  ],
+  "kroki": [
+   "Praca przy stałym ciśnieniu: W = p ΔV, a z równania gazu p ΔV = n R ΔT.",
+   "Ciepło przy stałym ciśnieniu: Q = n C_p ΔT = n · 5R/2 · ΔT.",
+   "Podziel pracę przez ciepło: W/Q = nRΔT/(5/2 · nRΔT) = 2/5.",
+   "W = 2/5 · 2000 J = 800 J."
+  ],
+  "wynik": "W = 800 J.",
+  "blad": "Nie przyjmuj, że całe ciepło zamienia się w pracę: 1200 J zwiększa energię wewnętrzną."
+ },
+ "02:zb:86.2": {
+  "wiemy": [
+   "Porównujesz pracę w przemianie izotermicznej (krzywa przerywana) i w przemianie AC (prosta)."
+  ],
+  "kroki": [
+   "Praca gazu to pole pod linią przemiany na wykresie p(V).",
+   "Izoterma biegnie pod odcinkiem AC, więc pole pod nią jest mniejsze: praca jest mniejsza (1).",
+   "W przemianie izotermicznej temperatura i energia wewnętrzna się nie zmieniają, więc gaz pobiera tyle ciepła, ile wykonuje pracy (B).",
+   "Sam fakt pobierania ciepła nie tłumaczy jednak, dlaczego praca jest mniejsza: tłumaczy to położenie linii na wykresie. W odpowiedziach CKE przyjęto 1 B."
+  ],
+  "wynik": "Według CKE: 1 B.",
+  "blad": "Nie porównuj tylko punktów końcowych: praca zależy od całej drogi."
+ },
+ "02:zb:86.3": {
+  "wiemy": [
+   "Izoterma biegnie od A (0,1 m^3; 0,3 MPa) do C (0,3 m^3; 0,1 MPa). Szukasz pracy, czyli pola pod krzywą."
+  ],
+  "kroki": [
+   "Jedna kratka 0,1 m^3 × 0,1 MPa to 10 kJ.",
+   "Pod krzywą mieszczą się 2 pełne kratki pod poziomem 0,1 MPa (od 0,1 do 0,3 m^3): 20 kJ.",
+   "Resztę, nad poziomem 0,1 MPa, dzielisz na proste figury i dodajesz; razem z dolnymi kratkami wychodzi około 33 kJ.",
+   "Sprawdzenie ze wzoru dla izotermy: W = p_A V_A · ln(V_C/V_A) = 30 kJ · ln 3 ≈ 33 kJ."
+  ],
+  "wynik": "W ≈ 33 kJ (w Zbiorze 33,75 kJ).",
+  "blad": "Nie licz pola pod prostą AC: byłoby 40 kJ, a izoterma leży niżej."
+ },
+ "02:zb:89.2": {
+  "wiemy": [
+   "Gaz przechodzi ze stanu 1 do stanu 3 trzema drogami."
+  ],
+  "kroki": [
+   "Energia wewnętrzna gazu doskonałego zależy tylko od temperatury, a ta od iloczynu pV w danym stanie.",
+   "Stan 1 i stan 3 są w każdej drodze te same.",
+   "Zmiana energii wewnętrznej U_3 − U_1 jest więc taka sama (3).",
+   "Uzasadnienie: zależy tylko od stanu początkowego i końcowego (A)."
+  ],
+  "wynik": "Poprawny wybór: 3 A.",
+  "blad": "Nie przenoś tego na pracę i ciepło: one zależą od drogi."
+ },
+ "02:zb:90.1": {
+  "wiemy": [
+   "Ścianka 1 m^2: miedź 5 cm = 0,05 m (k_1 = 46 J/(s·K·m)) i stal 2 cm = 0,02 m (k_2 = 41). Zewnętrzne temperatury: 40 °C i 5 °C."
+  ],
+  "kroki": [
+   "W stanie ustalonym ciepło nie gromadzi się na styku, więc przez obie warstwy płynie z tą samą szybkością.",
+   "Oznacz temperaturę styku T: 46 · (40 − T)/0,05 = 41 · (T − 5)/0,02.",
+   "Po obliczeniu współczynników: 920 (40 − T) = 2050 (T − 5).",
+   "36 800 + 10 250 = 2970 T, więc T ≈ 15,8 °C.",
+   "Szybkość przepływu: 920 · (40 − 15,84) ≈ 22 200 W. W Zbiorze CKE jest 22 140 W, bo temperaturę styku zaokrąglono do 15,8 °C."
+  ],
+  "wynik": "ΔQ/Δt ≈ 22 200 W (w Zbiorze 22 140 W).",
+  "blad": "Nie bierz różnicy 35 K dla każdej warstwy osobno: dzieli się ona między miedź i stal."
+ },
+ "02:zb:90.2": {
+  "wiemy": [
+   "Z tabeli: słoma k = 0,080 J/(s·K·m), korek k = 0,170 J/(s·K·m)."
+  ],
+  "kroki": [
+   "Ściana ma zimą zatrzymywać ciepło, więc potrzebny jest izolator.",
+   "Im mniejsze k, tym mniej ciepła przepływa przez warstwę o tej samej grubości i powierzchni.",
+   "Słoma ma k = 0,080, a korek 0,170, czyli ponad 2 razy więcej.",
+   "Przez słomę ucieka więc ponad 2 razy mniej ciepła."
+  ],
+  "wynik": "Słoma jest lepsza, bo ma ponad 2 razy mniejszą przewodność cieplną niż korek.",
+  "blad": "Nie pisz, że większe k oznacza lepszą izolację: jest odwrotnie."
+ },
+ "02:own:2.1": {
+  "wiemy": [
+   "Z wykresu: A (100 kPa; 2 dm^3), B (200 kPa; 5 dm^3)."
+  ],
+  "kroki": [
+   "Z równania gazu T = pV/(nR), przy stałej ilości gazu.",
+   "T_B/T_A = p_B V_B/(p_A V_A) = (200 · 5)/(100 · 2) = 5.",
+   "We wzorze są tylko wartości z punktów A i B.",
+   "Temperatura jest funkcją stanu, więc droga z A do B nie ma znaczenia."
+  ],
+  "wynik": "T_B/T_A = 5, niezależnie od drogi.",
+  "blad": "Nie licz temperatury z samego ciśnienia: zmienia się także objętość."
+ },
+ "02:own:2.2": {
+  "wiemy": [
+   "Droga AB to odcinek od (2; 100) do (5; 200). Droga ACB: pionowo do (2; 200), potem poziomo do B. Objętość w dm^3, ciśnienie w kPa."
+  ],
+  "kroki": [
+   "Praca to pole pod linią na wykresie, a 1 kPa · 1 dm^3 = 1 J.",
+   "AB: pod odcinkiem jest trapez: (100 + 200)/2 · (5 − 2) = 450 J.",
+   "AC: objętość się nie zmienia, więc praca wynosi 0.",
+   "CB: prostokąt 200 · (5 − 2) = 600 J."
+  ],
+  "wynik": "Praca na AB: 450 J, na ACB: 600 J.",
+  "blad": "Nie dodawaj pracy na odcinku pionowym: bez zmiany objętości jej nie ma."
+ },
+ "02:own:2.3": {
+  "wiemy": [
+   "C_v = 3R/2. A (100 kPa; 2 dm^3), B (200 kPa; 5 dm^3). Prace: 450 J i 600 J."
+  ],
+  "kroki": [
+   "ΔU = 3/2 · (p_B V_B − p_A V_A) = 3/2 · (1000 − 200) = 1200 J. Jest taka sama na obu drogach.",
+   "Pierwsza zasada: Q = ΔU + W.",
+   "AB: Q = 1200 + 450 = 1650 J.",
+   "ACB: Q = 1200 + 600 = 1800 J.",
+   "Różnica 150 J to dodatkowa praca gazu na drodze ACB."
+  ],
+  "wynik": "Q_{AB} = 1650 J, Q_{ACB} = 1800 J; różnią się, bo różna jest wykonana praca.",
+  "blad": "Nie zakładaj, że ciepło zależy tylko od stanów A i B."
+ }
+}

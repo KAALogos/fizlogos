@@ -274,13 +274,17 @@ const partOf = topic => {
   if(steps.includes(saved))return saved;
   return steps.find(step=>!stepDone(topic,step))??steps[0];
 };
+/* Wejście w dział lub temat bez wskazanej sekcji zawsze otwiera teorię (bez teorii i w trybie egzaminu – pierwszą sekcję). */
+const entryPart = topic => stepsOf(topic)[0];
+/* Odświeżenie strony zostaje w miejscu; adres prowadzący do innego działu lub tematu to nowe wejście. */
+if(state.topic!==cache.topic)state.parts[state.topic]=entryPart(state.topic);
 const nextStep = () => {
   const steps=stepsOf(state.topic), i=steps.indexOf(partOf(state.topic));
   if(i<steps.length-1)return {topic:state.topic,part:steps[i+1],label:stepName(state.topic,steps[i+1])};
   const k=ORDER.indexOf(state.topic), t=ORDER[k+1];
   if(t!==undefined){
     const other=sectionOf(t)!==sectionOf(state.topic);
-    return {topic:t,part:stepsOf(t)[0],label:`${other?`${sectionOf(t)} · `:""}Temat ${numOf(t)}: ${bundles[t].title}`};
+    return {topic:t,part:entryPart(t),label:`${other?`${sectionOf(t)} · `:""}Temat ${numOf(t)}: ${bundles[t].title}`};
   }
   return null;
 };
@@ -660,7 +664,7 @@ $("toc").addEventListener("click",event=>{
   const sum=event.target.closest("summary[data-topic-sum]");
   if(sum){
     const t=Number(sum.dataset.topicSum);
-    if(t!==state.topic){event.preventDefault();clearTocQuery();goTo(t,partOf(t));setToc(false);}
+    if(t!==state.topic){event.preventDefault();clearTocQuery();goTo(t,entryPart(t));setToc(false);}
     else if(tocQuery){clearTocQuery();renderToc();}
     return;
   }
@@ -680,7 +684,8 @@ function goSection(name){
   if(name===sectionOf(state.topic))return;
   const saved=state.lastTopic[name], vis=visibleTopicsIn(name);
   const t=validTopic(saved)&&sectionOf(saved)===name&&isTopicVisibleInLevel(saved)?saved:(vis[0]??topicsIn(name)[0]);
-  goTo(t,partOf(t),{scroll:false});
+  goTo(t,entryPart(t),{scroll:false});
+  window.scrollTo({top:0});
 }
 $("sections").addEventListener("click",event=>{if(event.target.closest("[data-open-sections]")){setToc(true);$("toc").scrollTop=0;}});
 const FIG_STYLE_KEY="fizlogos.figstyle.v1";
@@ -1339,19 +1344,19 @@ $("level-switch")?.addEventListener("click",event=>{
   state.level=next;
   if(state.view==="course"&&!isTopicVisibleInLevel(state.topic)){
     const fallback=ORDER.find(t=>isTopicVisibleInLevel(t));
-    if(fallback!==undefined)state.topic=fallback;
+    if(fallback!==undefined){state.topic=fallback;state.parts[fallback]=entryPart(fallback);}
   }
   update();
 });
 $("home-view")?.addEventListener("click",event=>{
   const cont=event.target.closest("[data-home-continue]");
-  if(cont){const t=Number(cont.dataset.homeContinue);openCourse(t,partOf(t),{scroll:false});return;}
+  if(cont){const t=Number(cont.dataset.homeContinue);openCourse(t,entryPart(t),{scroll:false});return;}
   const sec=event.target.closest("[data-home-section]");
   if(sec){
     const name=sec.dataset.homeSection;
     const vis=visibleTopicsIn(name);
     const saved=state.lastTopic[name], t=validTopic(saved)&&sectionOf(saved)===name&&isTopicVisibleInLevel(saved)?saved:(vis[0]??topicsIn(name)[0]);
-    openCourse(t,partOf(t),{scroll:false});return;
+    openCourse(t,entryPart(t),{scroll:false});return;
   }
   const sim=event.target.closest("[data-home-sim]");
   if(sim){openCourse(Number(sim.dataset.homeSim),"theory",{scroll:true});return;}
@@ -1372,7 +1377,8 @@ window.addEventListener("hashchange",()=>{
   if(parsed.kind==="course"){
     if(parsed.topic!==null&&validTopic(parsed.topic)){
       if(!isTopicVisibleInLevel(parsed.topic))state.level="pr";
-      openCourse(parsed.topic,partOf(parsed.topic),{scroll:false,push:false});
+      openCourse(parsed.topic,entryPart(parsed.topic),{scroll:false,push:false});
+      window.scrollTo({top:0});
       return;
     }
     if(parsed.section){
@@ -1380,7 +1386,8 @@ window.addEventListener("hashchange",()=>{
       const vis=visibleTopicsIn(sec.name);
       const saved=state.lastTopic[sec.name], t=validTopic(saved)&&sectionOf(saved)===sec.name&&isTopicVisibleInLevel(saved)?saved:(vis[0]??topicsIn(sec.name)[0]);
       if(!isTopicVisibleInLevel(t))state.level="pr";
-      openCourse(t,partOf(t),{scroll:false,push:false});
+      openCourse(t,entryPart(t),{scroll:false,push:false});
+      window.scrollTo({top:0});
     }
   }
 });
