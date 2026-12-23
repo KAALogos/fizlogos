@@ -59,6 +59,42 @@ with sync_playwright() as pw:
     page.locator("#home-view").wait_for(state="visible")
     assert page.locator("#course-view").is_hidden()
 
+    # Kliknięcie kafla podglądu teorii otwiera teorię + pasek wyróżniający + symulację
+    assert page.locator(".home-theory-card").count() == 4
+    assert page.locator(".home-theory-card .home-theory-thumb img").count() == 4
+    if shots:
+        page.locator("#home-theory-showcase").screenshot(path=f"{shots}/start-theory.png")
+    page.locator(".home-theory-card").first.click()
+    page.locator("#topic-intro .theory-spotlight-bar").wait_for(state="visible")
+    page.locator("#sim-lab").wait_for(state="visible")
+    assert page.locator("#part-tabs button.is-theory-tab").is_visible()
+    if shots:
+        page.screenshot(path=f"{shots}/course-theory-study.png")
+
+    # Wyraźne odróżnienie trybu nauki i trybu egzaminu (#mode dwusegmentowy + sticky .exam-banner + #exam-exit)
+    assert page.locator("body").get_attribute("data-mode") == "study"
+    assert page.locator("#mode .mode-seg-study").is_visible() and page.locator("#mode .mode-seg-exam").is_visible()
+    page.locator("#mode").click()
+    assert page.locator("body").get_attribute("data-mode") == "exam"
+    page.locator(".exam-banner").wait_for(state="visible")
+    assert page.locator("#exam-exit").is_visible()
+    if shots:
+        page.screenshot(path=f"{shots}/course-exam-mode.png")
+        page.locator('[data-theme-pick="antracyt"]').click()
+        page.screenshot(path=f"{shots}/course-exam-antracyt.png")
+        page.locator('[data-theme-pick="monografia"]').click()
+    page.locator("#exam-exit").click()
+    assert page.locator("body").get_attribute("data-mode") == "study"
+    assert page.locator(".exam-banner").is_hidden()
+
+    # Warstwa poziomów podstawy programowej (Fizyka podstawowa / rozszerzona)
+    lvl_summary = page.evaluate("FizLevels.getLevelSummary(bundles)")
+    assert lvl_summary["totalTopics"] == 42 and not lvl_summary["unmapped"], lvl_summary
+    assert lvl_summary["ppTopics"] + lvl_summary["prOnlyTopics"] == 42, lvl_summary
+
+    page.locator("#home-open").click()
+    page.locator("#home-view").wait_for(state="visible")
+
     # Kliknięcie kafla symulacji otwiera temat z symulacją
     page.locator('.home-sim-card').first.click()
     page.locator("#sim-lab").wait_for(state="visible")

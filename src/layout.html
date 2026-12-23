@@ -23,6 +23,7 @@
         <button type="button" data-theme-pick="antracyt" aria-pressed="false">Antracyt</button>
       </div>
       <span class="exam-tag">Fizyka rozszerzona</span>
+      <span class="mode-pill" id="mode-pill" aria-live="polite">Tryb nauki</span>
       <span class="progress-wrap">
         <span class="progress-label" id="progress"></span>
         <span class="progress-track" aria-hidden="true"><span class="progress-fill" id="progress-fill"></span></span>
@@ -32,7 +33,11 @@
 </header>
 <div class="exam-banner" role="status">
   <div class="wrap exam-banner-inner">
-    <span><strong>Tryb egzaminu</strong> — ukryto teorię, podpowiedzi, kroki pośrednie i rozwiązania.</span>
+    <div class="exam-banner-copy">
+      <span class="exam-banner-badge">TRYB EGZAMINU</span>
+      <span>Ukryto teorię, symulacje, podpowiedzi, kroki pośrednie i rozwiązania.</span>
+    </div>
+    <button type="button" id="exam-exit" class="exam-exit-btn">Wróć do trybu nauki</button>
   </div>
 </div>
 <main>
@@ -59,7 +64,7 @@
           <button type="button" id="compare" class="mode" aria-pressed="false">Obie wiązki obok siebie</button>
           <button type="button" id="formulas-open" class="mode" aria-haspopup="dialog" aria-controls="formulas">Karta wzorów</button>
           <button type="button" id="trainer-open" class="mode" aria-haspopup="dialog" aria-controls="trainer">Trening i matura</button>
-          <button type="button" id="mode" class="mode" aria-pressed="false" title="Tryb egzaminu ukrywa wskazówki i klucz">Tryb nauki</button>
+          <button type="button" id="mode" class="mode mode-toggle" aria-pressed="false" aria-label="Tryb nauki — kliknij, aby włączyć tryb egzaminu" title="Przełącz między trybem nauki a trybem egzaminu"><span class="mode-seg mode-seg-study"><span class="mode-dot" aria-hidden="true"></span>Nauka</span><span class="mode-seg mode-seg-exam"><span class="mode-dot" aria-hidden="true"></span>Egzamin</span></button>
         </div>
       </div>
       <nav id="part-tabs" class="part-tabs" aria-label="Części tematu"></nav>

@@ -328,19 +328,84 @@ sup { top: -0.45em; }
   transition: width 0.25s ease;
 }
 
+.mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: var(--accent-own-soft);
+  color: var(--accent-own);
+  border: 1px solid var(--accent-own);
+  white-space: nowrap;
+}
+body[data-view="home"] .mode-pill {
+  display: none;
+}
+body[data-mode="exam"] .mode-pill {
+  background: var(--accent-err);
+  color: #fff;
+  border-color: var(--accent-err);
+}
+
 /* =====================================================================
-   EXAM MODE BANNER
+   EXAM MODE BANNER (sticky, high-contrast)
    ===================================================================== */
 .exam-banner {
   display: none;
-  background: var(--accent-work-soft);
-  border-bottom: 1px solid var(--accent-work);
-  padding: 7px 0;
-  font-size: 13px;
-  color: var(--ink);
+  position: sticky;
+  top: 0;
+  z-index: 35;
+  background: var(--accent-err);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.2);
+  padding: 8px 0;
+  font-size: 13.5px;
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
 }
 body[data-mode="exam"] .exam-banner {
   display: block;
+}
+.exam-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.exam-banner-copy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.exam-banner-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.exam-exit-btn {
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.exam-exit-btn:hover {
+  background: #fff;
+  color: var(--accent-err);
 }
 
 /* =====================================================================
@@ -757,10 +822,61 @@ body[data-mode="exam"] .exam-banner {
   color: var(--bg);
   border-color: var(--ink);
 }
-#mode[aria-pressed="true"] {
-  background: var(--accent-work);
-  border-color: var(--accent-work);
+#mode.mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--plate);
+}
+#mode.mode-toggle:hover {
+  background: var(--plate-hover);
+}
+.mode-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.mode-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.45;
+}
+#mode.mode-toggle[aria-pressed="false"] .mode-seg-study {
+  background: var(--accent-own);
   color: #fff;
+}
+#mode.mode-toggle[aria-pressed="false"] .mode-seg-study .mode-dot,
+#mode.mode-toggle[aria-pressed="true"] .mode-seg-exam .mode-dot {
+  opacity: 1;
+}
+#mode.mode-toggle[aria-pressed="true"] {
+  border-color: var(--accent-err);
+}
+#mode.mode-toggle[aria-pressed="true"] .mode-seg-exam {
+  background: var(--accent-err);
+  color: #fff;
+}
+
+body[data-mode="study"] .workspace {
+  border-top: 3px solid var(--accent-own);
+  padding-top: 14px;
+}
+body[data-mode="exam"] .workspace {
+  border-top: 4px solid var(--accent-err);
+  padding-top: 14px;
+}
+body[data-mode="exam"] .part-tabs {
+  top: 42px;
 }
 
 /* =====================================================================
@@ -3056,3 +3172,183 @@ details[open] > summary.f-row .f-name::before { content: "▾ "; }
 /* wektor zapisany jako →{F_{c}}: strzałka nad symbolem */
 .vec { position: relative; display: inline-block; font-style: italic; }
 .vec::before { content: "→"; position: absolute; left: 0; right: 0; top: -0.5em; font-size: 0.72em; line-height: 1; text-align: center; font-style: normal; }
+
+/* =====================================================================
+   EKSPOZYCJA TEORII: STRONA STARTOWA + WIDOK KURSU
+   ===================================================================== */
+.home-tool-card.is-featured-tool {
+  border-color: var(--accent-heat);
+  border-top-width: 3px;
+}
+
+.home-theory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.home-theory-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.home-theory-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-heat);
+  box-shadow: 0 6px 18px rgba(23, 22, 20, 0.08);
+}
+.home-theory-thumb {
+  height: 148px;
+  padding: 8px;
+  background: var(--paper-figure);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.home-theory-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.home-theory-body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.home-theory-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-heat);
+  letter-spacing: 0.03em;
+}
+.home-theory-body h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.home-theory-body p {
+  margin: 2px 0 8px;
+  font-size: 13px;
+  line-height: 1.42;
+  color: var(--muted);
+  flex: 1;
+}
+.home-theory-cta {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent-cke);
+}
+.home-theory-card:hover .home-theory-cta {
+  color: var(--accent-heat);
+}
+
+/* Zakładka Teoria i pasek wyróżniający nad teorią w temacie */
+.part-tabs button.is-theory-tab {
+  background: var(--accent-heat-soft);
+}
+.part-tabs button.is-theory-tab[aria-pressed="true"] {
+  background: var(--surface);
+  border-bottom-width: 3px;
+  border-bottom-color: var(--accent-heat);
+}
+.part-tabs button.is-theory-tab .part-no {
+  border-color: var(--accent-heat);
+  color: var(--accent-heat);
+}
+
+.theory-spotlight-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-heat);
+  border-radius: var(--radius);
+  background: var(--plate);
+}
+.theory-spotlight-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.theory-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-heat);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.theory-meta-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.theory-spotlight-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.theory-jump-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.theory-jump-btn:hover {
+  border-color: var(--accent-heat);
+  color: var(--accent-heat);
+}
+
+.intro-figure {
+  padding: 12px 14px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 980px) {
+  .home-theory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .home-theory-grid {
+    grid-template-columns: 1fr;
+  }
+  .mode-pill {
+    display: none;
+  }
+  .exam-banner {
+    font-size: 12.5px;
+    padding: 7px 0;
+  }
+  body[data-mode="exam"] .part-tabs {
+    top: 56px;
+  }
+}

@@ -107,7 +107,7 @@ function toDisk(s){
     ver:3,
     topic:bundles[s.topic]?.code,
     lastTopic:Object.fromEntries(Object.entries(s.lastTopic).map(([name,t])=>[name,bundles[t]?.code]).filter(([,code])=>code)),
-    compare:s.compare, exam:s.exam, phase:s.phase, workPhase:s.workPhase,
+    compare:s.compare, exam:s.exam, level:s.level||"pr", phase:s.phase, workPhase:s.workPhase,
     seen:keep("seen",mapKeys(s.seen,t=>bundles[t]?.code)),
     parts:keep("parts",parts),
     tabs:keep("tabs",mapKeys(s.tabs,key=>{const [t,side]=key.split("-");return bundles[t]?.[side]?packUid(Number(t),side):null;})),
@@ -129,7 +129,7 @@ function fromDisk(data){
     order:2,
     topic:topicOf(data.topic),
     lastTopic:Object.fromEntries(Object.entries(isObj(data.lastTopic)?data.lastTopic:{}).map(([name,code])=>[name,topicOf(code)]).filter(([,t])=>t!==undefined)),
-    compare:data.compare, exam:data.exam, phase:data.phase, workPhase:data.workPhase,
+    compare:data.compare, exam:data.exam, level:typeof FizLevels!=="undefined"?FizLevels.normalizeLevel(data.level):"pr", phase:data.phase, workPhase:data.workPhase,
     seen:keep("seen",topicOf),
     tabs:keep("tabs",pack=>SIDE_OF_PACK.get(pack)),
     answers:keep("answers",keyOfUid),
@@ -166,6 +166,7 @@ const state = {
   compare:cache.compare===true,
   seen:cache.seen&&typeof cache.seen==="object"?cache.seen:{},
   exam:cache.exam===true,
+  level:typeof FizLevels!=="undefined"?FizLevels.normalizeLevel(cache.level):"pr",
   phase:Number.isInteger(cache.phase)&&meltingPhases[cache.phase]?cache.phase:1,
   workPhase:Number.isInteger(cache.workPhase)&&workPhases[cache.workPhase]?cache.workPhase:0,
   tabs:cache.tabs&&typeof cache.tabs==="object"?cache.tabs:{},
@@ -176,6 +177,8 @@ const state = {
 };
 for(const [key,answer] of Object.entries(state.answers))if(answer?.checked)state.attempted[key]=true;
 const attemptsIn = topic => allKeys.filter(key=>key.startsWith(`${topic}-`)&&state.attempted[key]).length;
+const activeLevel = () => typeof FizLevels!=="undefined"?FizLevels.normalizeLevel(state.level):"pr";
+const isTopicVisibleInLevel = t => typeof FizLevels==="undefined"||FizLevels.isTopicInLevel(bundles[t]?.code,activeLevel());
 const topicSize = topic => allKeys.filter(key=>key.startsWith(`${topic}-`)).length;
 const stepName = (topic,step,short=false) => {
   if(step==="theory")return "Teoria";
@@ -431,6 +434,7 @@ function drawHero(name="Termodynamika"){
 function renderChrome(){
   if(state.view==="home"){
     document.body.dataset.view="home";
+    document.body.dataset.mode=state.exam?"exam":"study";
     document.title="fizLOGOS · Strona startowa";
     $("home-view").hidden=false;
     $("course-view").hidden=true;
@@ -463,8 +467,11 @@ function renderChrome(){
   const part=partOf(state.topic), theory=part==="theory";
   $("part-tabs").innerHTML=stepsOf(state.topic).map((step,i)=>{
     const bad=stepBad(state.topic,step), done=stepDone(state.topic,step)?(bad?"bad":"true"):"false";
-    const info=step==="theory"?`${intros[state.topic].html.match(/<h4>/g).length} sekcji`:`${sideAttempts(state.topic,step)}/${bundles[state.topic][step].tasks.length} sprawdzone${bad?` · ${sideBad(state.topic,step)} do poprawy`:""}`;
-    return `${i?'<span class="part-arrow" aria-hidden="true">→</span>':""}<button type="button" data-part="${step}" aria-pressed="${step===part}" data-done="${done}">
+    const isTheory=step==="theory";
+    const secCnt=isTheory?(intros[state.topic].html.match(/<h4>/g)||[]).length:0;
+    const hasSim=isTheory&&typeof SIMS!=="undefined"&&Boolean(SIMS[bundles[state.topic].code]);
+    const info=isTheory?`${secCnt} sekcji · plansze${hasSim?" + symulacja":""}`:`${sideAttempts(state.topic,step)}/${bundles[state.topic][step].tasks.length} sprawdzone${bad?` · ${sideBad(state.topic,step)} do poprawy`:""}`;
+    return `${i?'<span class="part-arrow" aria-hidden="true">→</span>':""}<button type="button" class="${isTheory?"is-theory-tab":""}" data-part="${step}" aria-pressed="${step===part}" data-done="${done}">
       <span class="part-no">${done==="true"?"✓":done==="bad"?"✗":i+1}</span><span><strong><span class="wide-label">${stepName(state.topic,step)}</span><span class="narrow-label">${stepName(state.topic,step,true)}</span></strong><small>${info}</small></span></button>`;
   }).join("");
   $("compare").hidden=theory||!canCompare()||!["cke","own"].includes(part);
@@ -483,8 +490,10 @@ function renderChrome(){
   renderToc();
   document.body.dataset.mode=state.exam?"exam":"study";
   document.body.dataset.section=sec.slug;
-  $("mode").textContent=state.exam?"Tryb egzaminu":"Tryb nauki";
-  $("mode").setAttribute("aria-pressed",state.exam);
+  $("mode").setAttribute("aria-pressed",String(state.exam));
+  $("mode").setAttribute("aria-label",state.exam?"Tryb egzaminu — kliknij, aby wrócić do trybu nauki":"Tryb nauki — kliknij, aby włączyć tryb egzaminu");
+  const pill=$("mode-pill");
+  if(pill)pill.textContent=state.exam?"Tryb egzaminu":"Tryb nauki";
   updateProgress();
 }
 
@@ -558,6 +567,15 @@ function goSection(name){
 $("sections").addEventListener("click",event=>{if(event.target.closest("[data-open-sections]")){setToc(true);$("toc").scrollTop=0;}});
 const FIG_STYLE_KEY="fizlogos.figstyle.v1";
 function readFigStyle(){try{const v=localStorage.getItem(FIG_STYLE_KEY);return v==="feynman"?"feynman":"quanta";}catch{return"quanta";}}
+function applyFigStyle(box,next){
+  const val=next==="feynman"?"feynman":"quanta";
+  try{localStorage.setItem(FIG_STYLE_KEY,val);}catch{/* plik lokalny */}
+  box.querySelectorAll("figure[data-fig-style]").forEach(f=>{
+    f.dataset.figStyle=val;
+    f.querySelectorAll("[data-fig-style-pick]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.figStylePick===val)));
+  });
+  box.querySelectorAll("[data-global-fig-style]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.globalFigStyle===val)));
+}
 function bindDualFigures(box){
   const active=readFigStyle();
   box.querySelectorAll("svg[data-dual-style]").forEach(svg=>{
@@ -570,15 +588,17 @@ function bindDualFigures(box){
     bar.innerHTML=`<span class="fig-style-label">Styl planszy</span><div class="fig-style-switch" role="group" aria-label="Styl planszy"><button type="button" data-fig-style-pick="quanta" aria-pressed="${active==="quanta"}">Quanta</button><button type="button" data-fig-style-pick="feynman" aria-pressed="${active==="feynman"}">Feynman</button></div>`;
     bar.addEventListener("click",e=>{
       const btn=e.target.closest("[data-fig-style-pick]");
-      if(!btn)return;
-      const next=btn.dataset.figStylePick;
-      try{localStorage.setItem(FIG_STYLE_KEY,next);}catch{/* plik lokalny */}
-      box.querySelectorAll("figure[data-fig-style]").forEach(f=>{
-        f.dataset.figStyle=next;
-        f.querySelectorAll("[data-fig-style-pick]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.figStylePick===next)));
-      });
+      if(btn)applyFigStyle(box,btn.dataset.figStylePick);
     });
     fig.insertBefore(bar,svg);
+  });
+  box.querySelector(".theory-spotlight-bar")?.addEventListener("click",e=>{
+    const btn=e.target.closest("[data-global-fig-style]");
+    if(btn){applyFigStyle(box,btn.dataset.globalFigStyle);return;}
+    if(e.target.closest("[data-scroll-sim]")){
+      const sim=$("sim-lab");
+      if(sim&&!sim.hidden)sim.scrollIntoView({behavior:"smooth",block:"start"});
+    }
   });
 }
 
@@ -588,7 +608,21 @@ function renderIntro(){
   if(box.hidden){box.replaceChildren();return;}
   const firstSide=sidesOf(bundles[state.topic])[0];
   const label=firstSide==="own"?"Zadania fizLOGOS":bundles[state.topic][firstSide].book?"Zbiór CKE 2015":"Zadania CKE";
-  box.innerHTML=`<div class="intro-box"><div class="intro-body">${intro.html}</div>
+  const figCnt=(intro.html.match(/<svg\b/g)||[]).length;
+  const figWord=figCnt===1?"plansza":figCnt<5?"plansze":"plansz";
+  const hasSim=typeof SIMS!=="undefined"&&Boolean(SIMS[bundles[state.topic].code]);
+  const activeStyle=readFigStyle();
+  const spotlight=`<div class="theory-spotlight-bar">
+    <div class="theory-spotlight-meta">
+      <span class="theory-badge">Ilustrowana teoria</span>
+      <span class="theory-meta-text">${figCnt?`${figCnt} ${figWord} Quanta / Feynman`:""}${figCnt&&hasSim?" · ":""}${hasSim?"interaktywna symulacja powyżej":""}</span>
+    </div>
+    <div class="theory-spotlight-actions">
+      ${hasSim?'<button type="button" class="theory-jump-btn" data-scroll-sim>↑ Symulacja</button>':""}
+      ${figCnt?`<div class="fig-style-switch" role="group" aria-label="Styl wszystkich plansz w temacie"><button type="button" data-global-fig-style="quanta" aria-pressed="${activeStyle==="quanta"}">Quanta</button><button type="button" data-global-fig-style="feynman" aria-pressed="${activeStyle==="feynman"}">Feynman</button></div>`:""}
+    </div>
+  </div>`;
+  box.innerHTML=`<div class="intro-box">${spotlight}<div class="intro-body">${intro.html}</div>
     <div class="intro-next"><button type="button" class="check" data-go="${state.topic}:${firstSide}">Dalej: ${label} <span aria-hidden="true">→</span></button></div></div>`;
   bindDualFigures(box);
 }
@@ -913,16 +947,40 @@ function renderHome(){
     </button>`;
   }).join("");
 
+  const totalFigs=Object.values(intros).reduce((acc,it)=>acc+((it?.html?.match(/<svg\b/g)||[]).length),0);
+  const featuredTheory=[
+    {code:"FJ01",pitch:"Dylatacja czasu na zegarze świetlnym + bilans E₀ = mc²"},
+    {code:"FO04",pitch:"Konstrukcja obrazu rzeczywistego i pozornego w jednej skali"},
+    {code:"MG02",pitch:"Siła Lorentza, tor ładunków w polu B i ramka silnika"},
+    {code:"D2",pitch:"Wahadło matematyczne, sprężyna i pomiar okresu drgań"},
+  ].map(item=>{
+    const t=topicOf(item.code);
+    if(t===undefined||!intros[t]?.html)return "";
+    const b=bundles[t], sec=sectionInfo(sectionOf(t));
+    const m=intros[t].html.match(/<svg\b[\s\S]*?<\/svg>/i);
+    const thumb=m?`<img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(m[0])}" alt="" loading="lazy">`:"";
+    return `<button type="button" class="home-theory-card" data-home-theory="${t}">
+      <div class="home-theory-thumb" aria-hidden="true">${thumb}</div>
+      <div class="home-theory-body">
+        <span class="home-theory-code">Dział ${sec.dzial} · ${esc(b.code)}</span>
+        <h3>${esc(b.title)}</h3>
+        <p>${esc(item.pitch)}</p>
+        <span class="home-theory-cta">Otwórz teorię i symulację →</span>
+      </div>
+    </button>`;
+  }).join("");
+
   box.innerHTML=`
     <div class="wrap home-wrap">
       <section class="home-hero">
         <div class="home-hero-copy">
           <p class="eyebrow"><span></span> Matura z fizyki · Poziom rozszerzony · Formuła 2023</p>
           <h1>fizLOGOS</h1>
-          <p class="home-lead">Kurs dział po dziale z teorią, planszami, ${simTopics.length} interaktywnymi symulacjami, zadaniami CKE i pełną kartą wzorów — także offline.</p>
+          <p class="home-lead">Ilustrowana teoria z ${totalFigs} planszami Quanta / Feynman, ${simTopics.length} interaktywnymi symulacjami, arkuszami CKE i pełną kartą wzorów — także offline.</p>
           <div class="home-hero-actions">
             <button type="button" class="home-btn-primary" data-home-continue="${contTopic}">${rich(contLabel)} →</button>
-            <button type="button" class="home-btn-secondary" data-start-tour>Uruchom przewodnik (60 s)</button>
+            <button type="button" class="home-btn-secondary" data-home-scroll="home-theory-showcase">Zobacz ilustrowaną teorię</button>
+            <button type="button" class="home-btn-secondary" data-start-tour>Przewodnik (60 s)</button>
           </div>
         </div>
         <div class="home-progress-card">
@@ -930,17 +988,17 @@ function renderHome(){
           <strong class="home-prog-num">${doneTasks} / ${totalTasks}</strong>
           <small class="home-prog-sub">oddanych podzadań (${totalPct}%)${reviewCnt?` · ${reviewCnt} do poprawy`:""}</small>
           <div class="home-prog-track" aria-hidden="true"><span style="width:${totalPct}%"></span></div>
-          <p class="home-prog-note">Postęp zapisuje się lokalnie w Twojej przeglądarce.</p>
+          <p class="home-prog-note">${bundles.length} tematów · ${totalFigs} plansz SVG · ${simTopics.length} symulacji.</p>
         </div>
       </section>
 
       <section class="home-block" aria-labelledby="home-tools-title">
         <h2 id="home-tools-title" class="home-block-title">Co chcesz zrobić?</h2>
         <div class="home-tools-grid">
-          <button type="button" class="home-tool-card" data-home-scroll="home-sections">
+          <button type="button" class="home-tool-card is-featured-tool" data-home-scroll="home-theory-showcase">
             <span class="home-tool-icon" aria-hidden="true">I–XII</span>
-            <strong>Kurs dział po dziale</strong>
-            <p>Teoria, plansze Quanta / Feynman, arkusze CKE, Zbiór 2015 i zadania autorskie (${availableSections.length} działów, ${bundles.length} tematów).</p>
+            <strong>Ilustrowana teoria i kurs</strong>
+            <p>${bundles.length} tematów z ${totalFigs} planszami Quanta / Feynman, arkuszami CKE, Zbiorem 2015 i zadaniami fizLOGOS.</p>
           </button>
           <button type="button" class="home-tool-card" data-home-scroll="home-sims">
             <span class="home-tool-icon" aria-hidden="true">▶</span>
@@ -958,6 +1016,14 @@ function renderHome(){
             <p>Przeszukuj 121 wzorów i 30 stałych fizycznych z opisami symboli oraz warunkami stosowania.</p>
           </button>
         </div>
+      </section>
+
+      <section class="home-block home-theory-showcase" id="home-theory-showcase" aria-labelledby="home-theory-title">
+        <div class="home-block-head">
+          <h2 id="home-theory-title" class="home-block-title">Ilustrowana teoria w praktyce (${totalFigs} plansz · ${simTopics.length} symulacji)</h2>
+          <span class="home-block-sub">Każdy temat łączy plansze w stylach Quanta i Feynman z interaktywną symulacją</span>
+        </div>
+        <div class="home-theory-grid">${featuredTheory}</div>
       </section>
 
       <section class="home-block" id="home-sections" aria-labelledby="home-sections-title">
@@ -1045,6 +1111,7 @@ $("science-lesson").addEventListener("click",event=>{
   $("science-lesson").querySelector(`[data-phase="${i}"]`)?.focus({preventScroll:true});
 });
 $("mode").addEventListener("click",()=>{state.exam=!state.exam;update();});
+$("exam-exit")?.addEventListener("click",()=>{state.exam=false;update({focusSelector:"#mode"});});
 $("panels").addEventListener("input",event=>{
   const node=event.target, panel=node.closest("[data-side]");if(!panel)return;
   const answer=answerFor(panel.dataset.side);
@@ -1147,6 +1214,8 @@ $("home-view")?.addEventListener("click",event=>{
     const saved=state.lastTopic[name], t=validTopic(saved)&&sectionOf(saved)===name?saved:topicsIn(name)[0];
     openCourse(t,partOf(t),{scroll:false});return;
   }
+  const th=event.target.closest("[data-home-theory]");
+  if(th){openCourse(Number(th.dataset.homeTheory),"theory",{scroll:false});return;}
   const sim=event.target.closest("[data-home-sim]");
   if(sim){openCourse(Number(sim.dataset.homeSim),"theory",{scroll:true});return;}
   const open=event.target.closest("[data-home-open]");
