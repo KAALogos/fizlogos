@@ -3309,7 +3309,7 @@ F_{w x} = −kx
 k > 0 oznacza współczynnik proporcjonalności o jednostce N/m. Dla poziomego układu z idealną sprężyną jest to jej współczynnik sprężystości. Znak minus wskazuje, że siła ma zwrot przeciwny do wychylenia. Siła sprężystości sprężyny ma wartość F_s = k|Δl|, gdzie Δl jest zmianą jej długości względem długości swobodnej. Prawo obowiązuje w zakresie liniowej sprężystości.
 
 :::rysunek d-membrana
-Trzy położenia membrany zamocowanej na sprężystym zawieszeniu między dwiema ramami: x = −4 cm, siła wypadkowa skierowana w prawo; x = 0, siła wypadkowa równa zeru; x = +2 cm, siła wypadkowa skierowana w lewo, przedstawiona strzałką o połowę krótszą niż przy x = −4 cm.
+Trzy położenia membrany zamocowanej na sprężystym zawieszeniu między dwiema ramami: x = −4 cm, siła wypadkowa skierowana w prawo; x = 0, siła wypadkowa równa zeru; x = +2 cm, siła wypadkowa skierowana w lewo, przedstawiona strzałką o połowę krótszą niż przy x = −4 cm. W czwartym wierszu membrana drga, a siła jest zawsze zwrócona ku x = 0.
 :::
 
 **Przykład rozwiązany**

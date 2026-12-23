@@ -808,6 +808,229 @@ def d03():
     return svg(920, 470, "".join(b))
 
 
+# ---------- Ruch na planszach (SMIL) ----------
+
+TAU = 2 * math.pi
+
+
+def _anim(attr, f, dur, n=48, extra=""):
+    """Animacja atrybutu: f(faza 0…1) próbkowana w n + 1 punktach."""
+    values = ";".join(f(i / n) for i in range(n + 1))
+    return f'<animate class="fig-motion" attributeName="{attr}" values="{values}" dur="{dur:.3f}s" repeatCount="indefinite" {extra}/>'
+
+
+def _turn(kind, f, dur, n=48):
+    values = ";".join(f(i / n) for i in range(n + 1))
+    return f'<animateTransform class="fig-motion" attributeName="transform" type="{kind}" values="{values}" dur="{dur:.3f}s" repeatCount="indefinite"/>'
+
+
+def _dot(xf, yf, dur, c, r=6.0, n=48):
+    return (f'<circle class="fig-motion" cx="{xf(0):.1f}" cy="{yf(0):.1f}" r="{r}" fill="{c}" stroke="#FFFFFF" stroke-width="1.6">'
+            + _anim("cx", lambda s: f"{xf(s):.1f}", dur, n) + _anim("cy", lambda s: f"{yf(s):.1f}", dur, n) + "</circle>")
+
+
+def _cursor(xf, y0, y1f, dur, n=1):
+    """Pionowy kursor: położenie xf(faza), dolny koniec y0, górny y1f(faza)."""
+    return (f'<line class="fig-motion" x1="{xf(0):.1f}" y1="{y0:.1f}" x2="{xf(0):.1f}" y2="{y1f(0):.1f}" stroke="{MUTED}" stroke-width="1.3" stroke-dasharray="3 3">'
+            + _anim("x1", lambda s: f"{xf(s):.1f}", dur, n) + _anim("x2", lambda s: f"{xf(s):.1f}", dur, n)
+            + _anim("y2", lambda s: f"{y1f(s):.1f}", dur, n) + "</line>")
+
+
+def _animate_inside(element, children):
+    """Dokłada animacje do samozamykającego się elementu SVG."""
+    tag = element[1:].split(" ", 1)[0]
+    return element[:-2] + ">" + children + f"</{tag}>"
+
+
+def _close(src, extra):
+    head, tail = src.rsplit("</svg>", 1)
+    return head + extra + "</svg>" + tail
+
+
+def _swap(src, old, new):
+    assert src.count(old) == 1, old
+    return src.replace(old, new)
+
+
+def m_membrana(src):
+    """Czwarty wiersz: membrana drga z amplitudą 4 cm, F_w = −kx."""
+    px = lambda x: 166 + (x + 6) / 12.0 * 366  # noqa: E731
+    y, dur, p = 434, 3.0, "dmem"
+    x = lambda s: -4 * math.cos(TAU * s)  # noqa: E731
+    mx = lambda s: px(x(s))  # noqa: E731
+    xl, xr = px(-6.4), px(6.4)
+    for old, new in (('viewBox="0 0 610 406"', 'viewBox="0 0 610 508"'),
+                     ('<rect width="610" height="406"', '<rect width="610" height="508"'),
+                     ('<rect x="10" y="10" width="590" height="386"', '<rect x="10" y="10" width="590" height="488"')):
+        src = _swap(src, old, new)
+
+    def spr(a, b):
+        return _qspring(a, y, b, y, 8, 6.2, _Q_INK, 1.5, 6)
+
+    def pts(a, b):
+        return spr(a, b).split('points="')[1].split('"')[0]
+
+    out = [f'<rect x="22" y="{y - 42}" width="566" height="98" rx="4" fill="{_Q_PAPER}" stroke="{_Q_CARD_BORDER}" stroke-width="0.9"/>',
+           _qtxt(32, y - 5, "(d)  drgania", "start", 11.2, _Q_INK, "bold"),
+           _qtxt(32, y + 13, "siła zawsze ku x = 0", "start", 8.6, _Q_MUTED),
+           _qwall(xl, y - 22, y + 22, -1, 8), _qwall(xr, y - 22, y + 22, 1, 8),
+           _qln(px(0), 392, px(0), 480, _Q_MUTED, 1.2, dash="5 4"),
+           _animate_inside(spr(xl, mx(0) - 6), _anim("points", lambda s: pts(xl, mx(s) - 6), dur)),
+           _animate_inside(spr(mx(0) + 6, xr), _anim("points", lambda s: pts(mx(s) + 6, xr), dur))]
+    body = (f'<rect class="q-fill" x="{px(0) - 5.5:.1f}" y="{y - 23}" width="11" height="46" rx="2.5" fill="{_QF}" stroke="none"/>'
+            f'<rect class="q-ghost" x="{px(0) - 5.5:.1f}" y="{y - 23}" width="11" height="46" rx="2.5" fill="none" stroke="{_QB}" stroke-width="2"/>'
+            f'<circle class="q-solid" cx="{px(0):.1f}" cy="{y}" r="2.8" fill="{_QB}"/>')
+    out.append(f'<g transform="translate({mx(0) - px(0):.1f} 0)">' + body
+               + _turn("translate", lambda s: f"{mx(s) - px(0):.1f} 0", dur) + "</g>")
+    force = _qln(mx(0), y - 28, px(0), y - 28, _QO, 2.5, cls="q-accent", arrow="end", prefix=p)
+    out.append(_animate_inside(force, _anim("x1", lambda s: f"{mx(s):.1f}", dur)
+                               + _anim("opacity", lambda s: "1" if abs(x(s)) > 0.6 else "0", dur)))
+    head, tail = _qtxt(mx(0), y - 35, "F_w", "middle", 11.2, _QO, "bold", "q-accent-text", italic=True).split(">", 1)
+    out.append(head + ">" + _anim("x", lambda s: f"{mx(s):.1f}", dur)
+               + _anim("opacity", lambda s: "1" if abs(x(s)) > 0.6 else "0", dur) + tail)
+    ay = y + 36
+    out.append(_qln(px(-6), ay, px(6) + 14, ay, _Q_INK, 1.2, arrow="end", prefix=p))
+    out.append(_qtxt(px(6) + 18, ay + 4, "x [cm]", "start", 9.0, _Q_INK, "bold"))
+    for t in range(-6, 7, 2):
+        out.append(_qln(px(t), ay - 3, px(t), ay + 3, _Q_INK, 1.0))
+        out.append(_qtxt(px(t), ay + 14, fmt(t) if t <= 0 else "+" + fmt(t), "middle", 8.9, _Q_MUTED))
+    return _close(src, "".join(out))
+
+
+def m_fazy(src):
+    a = Axes(70, 260, 620, 220, (0, 0.4), (-7, 8.6))
+    dur, n = 8.0, 96
+    xa = lambda s: 6 * math.cos(10 * math.pi * 0.4 * s)  # noqa: E731
+    xb = lambda s: 6 * math.cos(10 * math.pi * 0.4 * s - math.pi / 2)  # noqa: E731
+    tx = lambda s: a.p(0.4 * s, 0)[0]  # noqa: E731
+    out = [_cursor(tx, a.p(0, -7)[1], lambda s: a.p(0, 7)[1], dur)]
+    side = ['<g class="fig-motion">']
+    for x, f, c, name in ((722, xa, ACC, "A"), (746, xb, RED, "B")):
+        cy = lambda s, f=f: a.p(0, f(s))[1]  # noqa: E731
+        out.append(_dot(tx, cy, dur, c, 6.0, n))
+        side += [line(x, a.p(0, 6)[1], x, a.p(0, -6)[1], GRID, 2),
+                 _dot(lambda s, x=x: x, cy, dur, c, 8.0, n),
+                 text(x, a.p(0, -7)[1] + 14, name, size=12, c=c, weight="bold")]
+    return _close(src, "".join(out) + "".join(side) + "</g>")
+
+
+def m_wykresy_faza(src):
+    axes = [Axes(90, 150 + k * 180, 600, 110, (0, 1.25), (-1.15, 1.15)) for k in range(3)]
+    funcs = [(lambda u: math.cos(TAU * u), ACC), (lambda u: -math.sin(TAU * u), GREEN), (lambda u: -math.cos(TAU * u), RED)]
+    dur, n = 7.5, 100
+    tx = lambda s: axes[0].p(1.25 * s, 0)[0]  # noqa: E731
+    out = [_cursor(tx, axes[2].p(0, -1.15)[1], lambda s: axes[0].p(0, 1.15)[1], dur)]
+    for a, (f, c) in zip(axes, funcs):
+        out.append(_dot(tx, lambda s, a=a, f=f: a.p(0, f(1.25 * s))[1], dur, c, 6.5, n))
+    return _close(src, "".join(out))
+
+
+def m_sprezyna(src):
+    """Cień lampy drga wokół równowagi; okres 2π√(Δl₀/g) = 0,63 s."""
+    dur = TAU * math.sqrt(0.10 / 9.81)
+    cy = lambda s: 288 - 3 * 7.4 * math.cos(TAU * s)  # noqa: E731
+    ghost = (f'<circle class="fig-motion" cx="258" cy="{cy(0):.1f}" r="15.5" fill="{_QB}" fill-opacity="0.14" stroke="{_QB}" '
+             f'stroke-width="1.5" stroke-dasharray="4 3">' + _anim("cy", lambda s: f"{cy(s):.1f}", dur, 24) + "</circle>")
+    return _close(src, ghost + _dot(lambda s: 376, cy, dur, _QB, 5.0, 24))
+
+
+def m_wahadlo(src):
+    """Cień wahadła: kąt ±8,2° (jak na rysunku), okres 2,0 s dla l = 100 cm."""
+    ghost = (f'<g class="fig-motion" opacity="0.45" transform="rotate(-8.2 188 68)">'
+             f'<line x1="188" y1="68" x2="188" y2="307" stroke="{_QB}" stroke-width="1.6"/>'
+             f'<circle cx="188" cy="307" r="11" fill="{_QB}"/>'
+             + _turn("rotate", lambda s: f"{-8.2 * math.cos(TAU * s):.2f} 188 68", 2.0) + "</g>")
+    return _close(src, ghost)
+
+
+def m_pomiar(src):
+    """Cztery wahadła o długościach z tabeli, w czasie rzeczywistym."""
+    out = ['<g class="fig-motion">', line(74, 86, 196, 86, _Q_INK, 2)]
+    for k, x in enumerate((84, 114, 146, 182), start=1):
+        length, period = 22 * k, math.sqrt(k)  # T² = 1, 2, 3, 4 s²
+        out.append(_qtxt(x, 80, f"{period:.2f} s".replace(".", ","), "middle", 8.6, _Q_INK, "bold"))
+        out.append(f'<g transform="rotate(-12 {x} 86)"><line x1="{x}" y1="86" x2="{x}" y2="{86 + length}" stroke="{_Q_INK}" stroke-width="1.2"/>'
+                   f'<circle cx="{x}" cy="{86 + length}" r="5" fill="{_QO}"/>'
+                   + _turn("rotate", lambda s, x=x: f"{-12 * math.cos(TAU * s):.2f} {x} 86", period) + "</g>")
+    return _close(src, "".join(out) + "</g>")
+
+
+def m_sprezyna_energia(src):
+    """Rozciąganie od 0 do 6 cm: sprężyna, siła, punkt na prostej i pole pod wykresem."""
+    a = Axes(60, 274, 300, 198, (0, 10.5), (0, 12.8))
+    dur, n, p = 5.0, 50, "dene"
+
+    def u(s):  # najpierw stan z rysunku (6 cm), powrót do 0 i ponowne rozciąganie
+        if s <= 0.3:
+            return 6.0
+        if s <= 0.4:
+            return 6.0 * (0.4 - s) / 0.1
+        return 6.0 * (s - 0.4) / 0.6
+
+    end = lambda s: 514 + 34 * u(s) / 6  # noqa: E731
+
+    def spr(x1):
+        return _qspring(428, 96, x1, 96, 7, 5.2, _Q_INK, 1.5, 6)
+
+    src = _swap(src, spr(548), _animate_inside(spr(548), _anim("points", lambda s: spr(end(s)).split('points="')[1].split('"')[0], dur, n)))
+    force = _qln(548, 96, 576, 96, _QO, 2.0, cls="q-accent", arrow="end", prefix=p)
+    src = _swap(src, force, _animate_inside(force, _anim("x1", lambda s: f"{end(s):.1f}", dur, n)
+                                            + _anim("x2", lambda s: f"{end(s) + 28 * u(s) / 6:.1f}", dur, n)
+                                            + _anim("opacity", lambda s: "1" if u(s) > 0.4 else "0", dur, n)))
+
+    label = _qtxt(563, 89, "F", "middle", 9.8, _QO, "bold", "q-accent-text", italic=True)
+    head, tail = label.split(">", 1)
+    moving = head + ">" + _anim("x", lambda s: f"{end(s) + 15:.1f}", dur, n) + _anim("opacity", lambda s: "1" if u(s) > 0.4 else "0", dur, n) + tail
+    src = _swap(src, label, moving)
+
+    def area(s):
+        return " ".join("%.1f,%.1f" % a.p(x, y) for x, y in ((0, 0), (u(s), 0), (u(s), 1.2 * u(s))))
+
+    out = (f'<polygon class="fig-motion" points="{area(0)}" fill="{_QB}" fill-opacity="0.2">' + _anim("points", area, dur, n) + "</polygon>"
+           + _dot(lambda s: a.p(u(s), 0)[0], lambda s: a.p(0, 1.2 * u(s))[1], dur, _QB, 6.0, n))
+    return _close(src, out)
+
+
+def m_energia_drgan(src):
+    """x = A·cos ωt: punkt na osi, punkty na obu krzywych i słupki energii."""
+    a = Axes(80, 320, 580, 270, (-1, 1), (0, 1.12))
+    dur = 4.0
+    u = lambda s: math.cos(TAU * s)  # noqa: E731
+    xf = lambda s: a.p(u(s), 0)[0]  # noqa: E731
+    base, full = a.p(0, 0)[1], a.p(0, 0)[1] - a.p(0, 1)[1]
+    src = _swap(src, 'viewBox="0 0 720 350"', 'viewBox="0 0 752 350"')
+    out = [_cursor(xf, base, lambda s: a.p(0, 1)[1], dur, 48),
+           _dot(xf, lambda s: a.p(0, u(s) ** 2)[1], dur, RED),
+           _dot(xf, lambda s: a.p(0, 1 - u(s) ** 2)[1], dur, GREEN),
+           _dot(xf, lambda s: base, dur, INK, 8.0),
+           '<g class="fig-motion">']
+    for x, part, c, name in ((704, lambda s: u(s) ** 2, RED, "E_p"), (728, lambda s: 1 - u(s) ** 2, GREEN, "E_k")):
+        h = lambda s, part=part: full * part(s)  # noqa: E731
+        out.append(f'<rect x="{x}" y="{base - h(0):.1f}" width="16" height="{h(0):.1f}" fill="{c}" fill-opacity="0.8">'
+                   + _anim("y", lambda s, h=h: f"{base - h(s):.1f}", dur) + _anim("height", lambda s, h=h: f"{h(s):.1f}", dur) + "</rect>")
+        out.append(f'<rect x="{x}" y="{base - full:.1f}" width="16" height="{full:.1f}" fill="none" stroke="{MUTED}" stroke-width="1"/>')
+        out.append(text(x + 8, base + 17, name, size=12, c=c, italic=True))
+    return _close(src, "".join(out) + "</g>")
+
+
+def m_bilans(src):
+    """Podświetla kolejno: przed kontaktem, podczas kontaktu, po rozłączeniu."""
+    mark = (f'<rect class="fig-motion" x="90" y="62" width="180" height="278" rx="6" fill="{ACC}" fill-opacity="0.09">'
+            '<animate class="fig-motion" attributeName="x" values="90;315;540" dur="4.5s" calcMode="discrete" repeatCount="indefinite"/></rect>')
+    return _swap(src, "</defs>", "</defs>" + mark)
+
+
+MOTION = {
+    "d-membrana": m_membrana, "d-fazy": m_fazy, "d-wykresy-faza": m_wykresy_faza,
+    "d-sprezyna-pionowa": m_sprezyna, "d-wahadlo": m_wahadlo, "d-pomiar-wahadla": m_pomiar,
+    "d-energia-sprezyny": m_sprezyna_energia, "d-energia-drgan": m_energia_drgan, "d-bilans-zderzenia": m_bilans,
+}
+
+
+def animated(key, src):
+    return MOTION[key](src) if key in MOTION else src
+
+
 FIGURES = {
     "d-membrana": f_membrana, "d-fazy": f_fazy, "d-wykresy-faza": f_wykresy_faza,
     "d-sprezyna-pionowa": f_sprezyna_pionowa, "d-wahadlo": f_wahadlo, "d-pomiar-wahadla": f_pomiar_wahadla,
@@ -817,7 +1040,7 @@ ASSETS = {"d01": d01, "d02": d02, "d03": d03}
 
 if __name__ == "__main__":
     for key, fn in FIGURES.items():
-        (ROOT / "src" / "figures" / f"{key}.svg").write_text(fn(), encoding="utf8")
+        (ROOT / "src" / "figures" / f"{key}.svg").write_text(animated(key, fn()), encoding="utf8")
     for key, fn in ASSETS.items():
         (ROOT / "src" / "assets" / f"{key}.svg").write_text(fn(), encoding="utf8")
     print(len(FIGURES), "rysunków,", len(ASSETS), "ilustracji wiązek")
