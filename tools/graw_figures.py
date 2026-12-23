@@ -5,7 +5,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from intro_figures import ACC, FILL, GREEN, GRID, INK, Axes, line, rect, svg, text  # noqa: E402
-from mech_figures import RED, arc, arrow, dot, panel_title, poly, polygon  # noqa: E402
+from mech_figures import (  # noqa: E402
+    RED, _QB, _QF, _QG, _QGF, _QO, _QSTONE, _QW,
+    _Q_FRAME, _Q_GRID, _Q_INK, _Q_MUTED, _Q_PAPER,
+    _QPlotBox, _qarc, _qbadge, _qcard, _qdim_h, _qln, _qpanel,
+    _qright_angle, _qsvg, _qtxt,
+    arc, arrow, dot, panel_title, poly, polygon,
+)
 from bryla_figures import circle, hdim  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -109,14 +115,95 @@ def qspectrum_bar(x0, y0, w, h, lo, hi, lines_nm, step):
 
 # ---------- Temat 1 ----------
 
+def _qstar_svg(cx, cy, r=10.0):
+    pts = [
+        (
+            cx + (r if k % 2 == 0 else r * 0.44) * math.cos(math.pi / 2 + k * math.pi / 5),
+            cy - (r if k % 2 == 0 else r * 0.44) * math.sin(math.pi / 2 + k * math.pi / 5),
+        )
+        for k in range(10)
+    ]
+    pts_s = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    return (
+        f'<circle class="q-soft-glow" cx="{cx:.1f}" cy="{cy:.1f}" r="{r * 1.55:.1f}" fill="#F6E6BA" opacity="0.55"/>'
+        f'<polygon class="q-star-fill" points="{pts_s}" fill="{STAR}" stroke="{_Q_INK}" stroke-width="1.1" stroke-linejoin="round"/>'
+    )
+
+
+def _qplanet(cx, cy, r, prefix, tilt_arcs=True):
+    """Stylizowana planeta (Quanta: cieniowana sfera z równoleżnikami; Feynman: biała z czarnym obrysem i kreskami)."""
+    out = [
+        f'<circle class="q-star-fill" cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="url(#{prefix}-sphere)" stroke="{_Q_INK}" stroke-width="1.6"/>'
+    ]
+    if tilt_arcs:
+        out += [
+            f'<ellipse class="q-ghost-faint" cx="{cx:.1f}" cy="{cy:.1f}" rx="{r:.1f}" ry="{r * 0.34:.1f}" fill="none" stroke="{_Q_MUTED}" stroke-width="0.9" stroke-dasharray="3 2"/>',
+            f'<ellipse class="q-ghost-faint" cx="{cx:.1f}" cy="{cy:.1f}" rx="{r * 0.46:.1f}" ry="{r:.1f}" fill="none" stroke="{_Q_MUTED}" stroke-width="0.9"/>',
+        ]
+    return "".join(out)
+
+
+def _qsat(cx, cy, angle_deg=0.0):
+    """Mały satelita z dwoma panelami słonecznymi (obrócony względem środka)."""
+    return (
+        f'<g transform="translate({cx:.1f},{cy:.1f}) rotate({angle_deg:.1f})">'
+        f'<rect class="q-fill" x="-16" y="-4" width="11" height="8" rx="1" fill="{_QF}" stroke="none"/>'
+        f'<rect class="q-ghost" x="-16" y="-4" width="11" height="8" rx="1" fill="none" stroke="{_QB}" stroke-width="1.2"/>'
+        f'<rect class="q-fill" x="5" y="-4" width="11" height="8" rx="1" fill="{_QF}" stroke="none"/>'
+        f'<rect class="q-ghost" x="5" y="-4" width="11" height="8" rx="1" fill="none" stroke="{_QB}" stroke-width="1.2"/>'
+        f'<rect class="q-star-fill" x="-5" y="-5" width="10" height="10" rx="2" fill="{_QSTONE}" stroke="{_Q_INK}" stroke-width="1.3"/>'
+        f'</g>'
+    )
+
+
 def f_sila_centralna():
-    a = Axes(40, 150, 540, 130, (-1, 8), (-1.1, 1.1))
-    b = [qbody(a, 0, 0, 0.7), qbody(a, 6, 0, 0.3), lab(a, 0, 0, "M", size=15, weight="bold", dy=30), lab(a, 6, 0.55, "m", size=15, weight="bold"),
-         qvec(a, (0, 0), (1.5, 0), ACC, 2.6, cls="q-accent"), qlab(a, 1.0, 0.12, "F_m", "start", 14, ACC, True, dy=-14, cls="q-accent-text"),
-         qvec(a, (6, 0), (4.5, 0), ACC, 2.6, cls="q-accent"), qlab(a, 4.6, 0.12, "F_M", "start", 14, ACC, True, dy=-14, cls="q-accent-text")]
-    (x0, y0), (x1, _) = a.p(0, -0.95), a.p(6, -0.95)
-    b += [hdim(x0, x1, y0, "r = 6 m")]
-    return dual(svg(600, 170, "".join(b)))
+    p = "gsc"
+    cy = 122.0
+    xM, xm = 92.0, 324.0  # odległość między środkami = 232 px (reprezentuje r = 6 m)
+    rM, rm = 28.0, 15.0
+    alen = 78.0  # identyczna długość obu strzałek!
+
+    b = [
+        _qpanel(10, 10, 392, 218, "(a) Wzajemne przyciąganie ciał M i m"),
+        _qpanel(416, 10, 214, 218, "(b) III zasada dynamiki"),
+
+        # Linia łącząca środki mas
+        _qln(xM, cy, xm, cy, _Q_GRID, 1.4, dash="5 4"),
+
+        # Planeta/ciało M oraz mniejsze ciało m
+        _qplanet(xM, cy, rM, p, tilt_arcs=False),
+        _qplanet(xm, cy, rm, p, tilt_arcs=False),
+        f'<circle class="q-solid" cx="{xM:.1f}" cy="{cy:.1f}" r="3.0" fill="{_Q_INK}"/>',
+        f'<circle class="q-solid" cx="{xm:.1f}" cy="{cy:.1f}" r="2.8" fill="{_Q_INK}"/>',
+        _qtxt(xM, cy - rM - 10, "M", "middle", 12.6, _Q_INK, "bold", italic=True),
+        _qtxt(xm, cy - rm - 10, "m", "middle", 12.6, _Q_INK, "bold", italic=True),
+
+        # Dwie równe siły wzajemnego oddziaływania skierowane ku sobie (start od środków!)
+        _qln(xM, cy, xM + alen, cy, _QO, 2.8, cls="q-accent", arrow="end", prefix=p),
+        _qtxt(xM + alen * 0.68, cy - 12, "F_m", "middle", 11.2, _QO, "bold", "q-accent-text", italic=True),
+
+        _qln(xm, cy, xm - alen, cy, _QO, 2.8, cls="q-accent", arrow="end", prefix=p),
+        _qtxt(xm - alen * 0.68, cy - 12, "F_M", "middle", 11.2, _QO, "bold", "q-accent-text", italic=True),
+
+        # Linie pomocnicze i wymiar r = 6 m między środkami
+        _qln(xM, cy + 5, xM, 196, _Q_MUTED, 0.9, dash="3 3"),
+        _qln(xm, cy + 5, xm, 196, _Q_MUTED, 0.9, dash="3 3"),
+        _qdim_h(xM, xm, 188, "r = 6 m", p, _Q_INK, "", "", -7, 10.2),
+        _qtxt((xM + xm) / 2, 209, "odległość między środkami mas", "middle", 8.8, _Q_MUTED),
+
+        # --- Panel (b): podsumowanie ---
+        _qtxt(432, 56, "Wartość każdej z sił:", "start", 9.2, _Q_MUTED, "bold"),
+        _qbadge(430, 66, 186, 32, "|F_m| = |F_M| = G·M·m / r²", _QW, _QO, _QO, "q-accent-text", 10.2),
+
+        _qtxt(432, 122, "Równe długości, przeciwne zwroty,", "start", 9.2, _Q_INK, "bold"),
+        _qtxt(432, 138, "ale działają na różne ciała!", "start", 9.2, _Q_INK, "bold"),
+
+        _qln(432, 154, 614, 154, _Q_FRAME, 1.0),
+        _qtxt(432, 174, "Przyspieszenia mogą się różnić:", "start", 8.8, _Q_MUTED, "bold"),
+        _qtxt(432, 194, "a_M = F/M   ·   a_m = F/m", "start", 9.8, _QB, "bold", "q-construct-text"),
+        _qtxt(432, 211, "siły się wzajemnie nie równoważą", "start", 8.6, _Q_MUTED),
+    ]
+    return _qsvg(p, 640, 238, "Dwa ciała M i m oddalone o 6 m przyciągające się równymi siłami Fm i FM", b)
 
 
 def f_pole():
@@ -136,35 +223,138 @@ def f_pole():
 
 
 def f_orbita_kolowa():
-    a = Axes(30, 310, 300, 300, (-3.6, 3.6), (-3.6, 3.6))
-    b = [ell(a, 0, 0, 3, 3, GRID, 1.6, dash="6 4"), qbody(a, 0, 0, 1), dot(*a.p(0, 0), 3.5), lab(a, 0, 0, "O", "end", 13, weight="bold", dx=-6, dy=16),
-         seg(a, (0, 0), (3, 0), INK, 1.2), lab(a, 1.25, 0, "r", size=14, italic=True, dy=18), seg(a, (0, 0), (0, 1), INK, 1.2),
-         lab(a, 0, 0.5, "R", "start", 13, italic=True, dx=5),
-         dot(*a.p(3, 0), 6, INK), lab(a, 3, 0, "S", "start", 14, weight="bold", dx=8, dy=20),
-         qvec(a, (3, 0), (3, 2), ACC, 2.6, cls="q-accent"), qlab(a, 3, 2, "v", "start", 15, ACC, True, dx=6, cls="q-accent-text"),
-         qvec(a, (3, 0.35), (1.4, 0.35), RED, 2.4, cls="q-accent"), qlab(a, 1.4, 0.35, "F_g", "end", 13, RED, True, dx=-4, dy=5, cls="q-accent-text"),
-         qvec(a, (3, -0.35), (1.9, -0.35), GREEN, 2.4, cls="q-dash"), qlab(a, 1.9, -0.35, "a_d", "end", 13, GREEN, True, dx=-4, dy=8, cls="q-construct-text")]
-    cx, cy = a.p(0, 0)
-    b += [qarc(cx, cy, 3 * a.w / 7.2 + 14, 20, 70, ACC, 1.6, True, cls="q-construct")]
-    return dual(svg(360, 330, "".join(b)))
+    p = "gok"
+    ox, oy = 172.0, 184.0
+    R = 38.0
+    r = 128.0
+    S = (ox + r, oy)
+    vlen = 72.0
+
+    b = [
+        _qpanel(10, 10, 376, 336, "(a) Satelita S na orbicie kołowej"),
+        _qpanel(400, 10, 220, 336, "(b) Siła dośrodkowa i prędkość"),
+
+        # Orbita kołowa
+        f'<circle cx="{ox:.1f}" cy="{oy:.1f}" r="{r:.1f}" fill="none" stroke="{_Q_MUTED}" stroke-width="1.5" stroke-dasharray="6 4"/>',
+        # Strzałka kierunku obiegu przeciwnie do wskazówek zegara
+        _qarc(ox, oy, r + 13, 22, 68, _QB, 2.0, cls="q-construct", arrow_end=True, prefix=p),
+        _qtxt(ox + (r + 22) * math.cos(math.radians(48)), oy - (r + 22) * math.sin(math.radians(48)), "obieg", "start", 8.8, _QB, "bold", "q-construct-text"),
+
+        # Promień orbity r (od O do S) i promień planety R
+        _qln(ox, oy, S[0], S[1], _Q_MUTED, 1.3, dash="4 3"),
+        _qtxt(ox + r * 0.56, oy + 46, "r", "middle", 11.4, _Q_INK, "bold", italic=True),
+        _qln(ox + r * 0.56, oy + 32, ox + r * 0.56, oy + 2, _Q_MUTED, 0.8),
+
+        # Planeta
+        _qplanet(ox, oy, R, p, tilt_arcs=True),
+        _qln(ox, oy, ox, oy - R, _Q_INK, 1.5),
+        _qtxt(ox - 8, oy - R * 0.52, "R", "end", 10.6, _Q_INK, "bold", italic=True),
+        f'<circle class="q-solid" cx="{ox:.1f}" cy="{oy:.1f}" r="3.4" fill="{_Q_INK}"/>',
+        _qtxt(ox - 8, oy + 15, "O", "end", 11.4, _Q_INK, "bold"),
+
+        # Kąt prosty v ⊥ r w S
+        _qright_angle(S[0], S[1], (-1, 0), (0, -1), 10, _Q_MUTED, 1.1),
+
+        # Wektory w punkcie S: v (styczny w górę), F_g (do środka O, wyżej), a_d (do środka O, niżej)
+        _qln(S[0], S[1] - 6, S[0], S[1] - vlen, _QB, 2.7, cls="q-construct", arrow="end", prefix=p),
+        _qtxt(S[0] + 10, S[1] - vlen + 10, "v", "start", 12.6, _QB, "bold", "q-construct-text", italic=True),
+
+        _qln(S[0] - 8, S[1] - 14, S[0] - 68, S[1] - 14, _QO, 2.6, cls="q-accent", arrow="end", prefix=p),
+        _qtxt(S[0] - 38, S[1] - 23, "F_g", "middle", 11.2, _QO, "bold", "q-accent-text", italic=True),
+
+        _qln(S[0] - 8, S[1] + 14, S[0] - 54, S[1] + 14, _QG, 2.4, dash="5 3", cls="q-construct q-dash", arrow="end", prefix=p),
+        _qtxt(S[0] - 31, S[1] + 29, "a_d", "middle", 11.2, _QG, "bold", "q-construct-text", italic=True),
+
+        # Satelita S
+        _qsat(S[0], S[1], 90),
+        _qtxt(S[0] + 14, S[1] + 20, "S", "start", 11.6, _Q_INK, "bold"),
+
+        # --- Panel (b): wzory ---
+        _qtxt(416, 58, "Rola siły grawitacji:", "start", 9.2, _Q_MUTED, "bold"),
+        _qcard(414, 68, 192, 34, _QW, _QO, 1.0),
+        _qtxt(510, 89, "GMm / r² = mv² / r", "middle", 10.6, _QO, "bold", "q-accent-text"),
+
+        _qtxt(416, 128, "Prędkość orbitalna (v ⊥ r):", "start", 9.2, _Q_MUTED, "bold"),
+        _qbadge(414, 138, 192, 32, "v = √(GM / r)", _QF, _QB, _QB, "q-construct-text", 11.0),
+        _qtxt(510, 187, "|v| = const, ale kierunek się zmienia", "middle", 8.6, _Q_MUTED),
+
+        _qln(416, 204, 604, 204, _Q_FRAME, 1.0),
+        _qtxt(416, 226, "Przyspieszenie dośrodkowe:", "start", 9.2, _Q_MUTED, "bold"),
+        _qtxt(416, 246, "a_d = v² / r = GM / r²", "start", 10.4, _QG, "bold", "q-construct-text"),
+        _qtxt(416, 263, "skierowane zawsze od S ku O", "start", 8.6, _Q_MUTED),
+
+        _qln(416, 278, 604, 278, _Q_FRAME, 1.0),
+        _qtxt(416, 300, "Okres obiegu:", "start", 9.2, _Q_MUTED, "bold"),
+        _qtxt(416, 321, "T = 2π·√(r³ / (GM))", "start", 10.4, _Q_INK, "bold"),
+    ]
+    return _qsvg(p, 630, 356, "Planeta o promieniu R i satelita S na orbicie kołowej o promieniu r z wektorami v, Fg i ad", b)
 
 
 def f_geostacjonarna():
-    b = []
-    for i, (P, S) in enumerate((((1, 0), (5, 0)), ((0, 1), (0, 5)))):
-        a = Axes(30 + i * 330, 310, 280, 280, (-6.2, 6.2), (-6.2, 6.2))
-        px_p, py_p = a.p(*P)
-        b += [panel_title(20 + i * 330, 24, "A · t = 0" if i == 0 else "B · t = T/4"), ell(a, 0, 0, 5, 5, GRID, 1.4, dash="6 4"), qbody(a, 0, 0, 1),
-              seg(a, (0, 0), S, INK, 1.2, dash="5 4"),
-              f'<circle class="q-star-fill" cx="{px_p:.1f}" cy="{py_p:.1f}" r="4.5" fill="{RED}" stroke="{INK}" stroke-width="1.2"/>',
-              dot(*a.p(*S), 6),
-              qlab(a, *P, "P'" if i else "P", "start", 13, RED, weight="bold", dx=6, dy=-6, cls="q-accent-text"),
-              lab(a, *S, "S'" if i else "S", "start", 14, weight="bold", dx=8, dy=-6)]
-        cx, cy = a.p(0, 0)
-        k = a.w / 12.4
-        b += [qarc(cx, cy, 1.45 * k, 200, 260, RED, 1.4, True, cls="q-accent"),
-              qarc(cx, cy, 5 * k + 12, 100, 150, ACC, 1.6, True, cls="q-construct")]
-    return dual(svg(660, 320, "".join(b)))
+    p = "gge"
+    b = [
+        _qpanel(10, 10, 298, 286, "(a) Chwila t = 0"),
+        _qpanel(322, 10, 298, 286, "(b) Chwila t = T/4  (+90°)"),
+    ]
+    R = 34.0
+    r_orb = 104.0
+
+    for i, (cx, cy) in enumerate(((159.0, 162.0), (471.0, 162.0))):
+        if i == 0:
+            P = (cx + R, cy)
+            S = (cx + r_orb, cy)
+            p_lbl, s_lbl = "P", "S"
+            p_dx, p_dy, p_anc = 7, -9, "start"
+            s_dx, s_dy, s_anc = 13, 4, "start"
+            sat_ang = 90
+        else:
+            P = (cx, cy - R)
+            S = (cx, cy - r_orb)
+            p_lbl, s_lbl = "P'", "S'"
+            p_dx, p_dy, p_anc = 9, -7, "start"
+            s_dx, s_dy, s_anc = 18, 4, "start"
+            sat_ang = 0
+
+        # Widok z góry nad biegunem planety: okrągłe równoleżniki i promienie południków
+        b += [
+            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r_orb:.1f}" fill="none" stroke="{_Q_MUTED}" stroke-width="1.4" stroke-dasharray="6 4"/>',
+        ]
+        if i == 1:
+            # Ślad przesunięcia o 90° względem położenia z t = 0
+            b += [
+                _qln(cx, cy, cx + r_orb, cy, _Q_GRID, 1.1, dash="3 3"),
+                _qarc(cx, cy, 58, 0, 90, _Q_MUTED, 1.1, dash="3 2"),
+                _qtxt(cx + 46, cy - 42, "90°", "start", 9.6, _Q_MUTED, "bold"),
+            ]
+
+        # Planeta widziana z bieguna
+        b += [
+            f'<circle class="q-star-fill" cx="{cx:.1f}" cy="{cy:.1f}" r="{R:.1f}" fill="url(#{p}-sphere)" stroke="{_Q_INK}" stroke-width="1.6"/>',
+            f'<circle class="q-ghost-faint" cx="{cx:.1f}" cy="{cy:.1f}" r="{R * 0.56:.1f}" fill="none" stroke="{_Q_MUTED}" stroke-width="0.9"/>',
+            _qln(cx - R, cy, cx + R, cy, _Q_GRID, 0.9),
+            _qln(cx, cy - R, cx, cy + R, _Q_GRID, 0.9),
+            # Linia promienia łącząca środek O, punkt P i satelitę S
+            _qln(cx, cy, S[0], S[1], _QB, 1.6, dash="5 3", cls="q-construct q-dash"),
+            f'<circle class="q-solid" cx="{cx:.1f}" cy="{cy:.1f}" r="3.0" fill="{_Q_INK}"/>',
+            _qtxt(cx - 8, cy + 15, "O", "end", 10.2, _Q_INK, "bold"),
+
+            # Strzałka obrotu planety i obiegu satelity (ten sam zwrot: CCW!)
+            _qarc(cx, cy, R + 12, 198, 266, _QO, 2.0, cls="q-accent", arrow_end=True, prefix=p),
+            _qarc(cx, cy, r_orb + 11, 108, 160, _QB, 2.0, cls="q-construct", arrow_end=True, prefix=p),
+
+            # Punkt P na powierzchni (nadajnik/antena) i satelita S
+            f'<circle class="q-solid" cx="{P[0]:.1f}" cy="{P[1]:.1f}" r="4.6" fill="{_QO}" stroke="{_Q_PAPER}" stroke-width="1.2"/>',
+            _qtxt(P[0] + p_dx, P[1] + p_dy, p_lbl, p_anc, 11.4, _QO, "bold", "q-accent-text"),
+            _qsat(S[0], S[1], sat_ang),
+            _qtxt(S[0] + s_dx, S[1] + s_dy, s_lbl, s_anc, 11.8, _Q_INK, "bold"),
+        ]
+
+    b += [
+        _qcard(10, 308, 610, 40, _QF, _Q_FRAME, 1.0),
+        _qtxt(315, 326, "Orbita geostacjonarna:  T = T_planety   ·   orbita kołowa nad równikiem   ·   ten sam zwrot obiegu", "middle", 9.6, _QB, "bold", "q-construct-text"),
+        _qtxt(315, 341, "P i S stale leżą na jednym promieniu (widok w płaszczyźnie równika, bez zachowania skali).", "middle", 8.6, _Q_MUTED),
+    ]
+    return _qsvg(p, 630, 358, "Orbita geostacjonarna: położenie P i S w chwili t = 0 oraz P' i S' po czasie T/4", b)
 
 
 def f_energia():
@@ -194,18 +384,88 @@ def ellipse_axes(x0=30, y0=300, w=520, h=260):
 
 
 def f_elipsa():
-    a = Axes(30, 392, 440, 372, (-6.5, 6.5), (-5.8, 5.2))
-    b = [ell(a, 0, 0, 5, 4, INK, 2), seg(a, (-5, 0), (5, 0), GRID, 1.2), seg(a, (0, -4), (0, 4), GRID, 1.2), qstar(a, -3, 0), dot(*a.p(3, 0), 3.5),
-         dot(*a.p(0, 0), 3.5), lab(a, 0, 0, "O", "start", 13, dx=5, dy=-6), lab(a, -3, 0, "F", "middle", 13, weight="bold", dy=-14),
-         lab(a, 3, 0, "F'", "middle", 13, dy=-10), dot(*a.p(-5, 0), 4.5), dot(*a.p(5, 0), 4.5), dot(*a.p(0, 4), 4.5),
-         lab(a, -5, 0, "P", "end", 14, weight="bold", dx=-8, dy=5), lab(a, 5, 0, "A", "start", 14, weight="bold", dx=8, dy=5),
-         lab(a, 0, 4, "B", "start", 14, weight="bold", dx=6, dy=-6), qseg(a, (0, 0), (0, 4), ACC, 1.8, cls="q-accent"),
-         qlab(a, 0, 2, "b = 4", "start", 12, ACC, dx=6, cls="q-accent-text")]
-    def dim(x0, x1, y, s):
-        (p0, q), (p1, _) = a.p(x0, y), a.p(x1, y)
-        return hdim(p0, p1, q, s, size=12)
-    b += [dim(-5, 0, -4.4, "a = 5"), dim(0, 5, -4.4, "a = 5"), dim(-3, 0, -5.3, "c = 3"), dim(-5, -3, -0.8, "r_P = 2"), dim(-3, 5, -1.7, "r_A = 8")]
-    return dual(svg(500, 410, "".join(b)))
+    p = "gel"
+    # Elipsa: a = 5, b = 4, c = 3 (skala jednakowa w obu osiach: 29 px/jedn.)
+    cx, cy = 208.0, 168.0
+    unit = 29.0
+    rx, ry = 5 * unit, 4 * unit
+    P = (cx - 5 * unit, cy)
+    A = (cx + 5 * unit, cy)
+    B = (cx, cy - 4 * unit)
+    F = (cx - 3 * unit, cy)
+    F2 = (cx + 3 * unit, cy)
+    y_rp = cy + 36.0
+    y_ra = cy + 62.0
+    y_a = cy + ry + 26.0
+    y_c = cy + ry + 52.0
+
+    b = [
+        _qpanel(10, 10, 396, 356, "(a) Elipsa orbity: półosie a = 5, b = 4, ogniska F i F'"),
+        _qpanel(420, 10, 200, 356, "(b) Parametry Keplera"),
+
+        # Osie wielka i mała
+        _qln(P[0] - 18, cy, A[0] + 18, cy, _Q_GRID, 1.1),
+        _qln(cx, cy - ry - 14, cx, cy + ry + 14, _Q_GRID, 1.1),
+
+        # Elipsa
+        f'<ellipse class="q-fill" cx="{cx:.1f}" cy="{cy:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="{_QF}" opacity="0.32" stroke="none"/>',
+        f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="none" stroke="{_Q_INK}" stroke-width="2.1"/>',
+
+        # Półoś mała b = 4
+        _qln(cx, cy, B[0], B[1], _QB, 2.2, cls="q-construct"),
+        _qtxt(cx + 8, cy - ry * 0.50, "b = 4", "start", 10.2, _QB, "bold", "q-construct-text"),
+        _qright_angle(cx, cy, (1, 0), (0, -1), 8, _Q_MUTED, 1.0),
+
+        # Gwiazda w ognisku F, puste ognisko F', środek O
+        _qstar_svg(F[0], F[1], 11.5),
+        _qtxt(F[0], F[1] - 18, "F", "middle", 11.8, _Q_INK, "bold"),
+        f'<circle class="q-star-fill" cx="{F2[0]:.1f}" cy="{F2[1]:.1f}" r="4.5" fill="{_Q_PAPER}" stroke="{_Q_INK}" stroke-width="1.4"/>',
+        _qtxt(F2[0], F2[1] - 12, "F' (puste)", "middle", 9.0, _Q_MUTED),
+        f'<circle class="q-solid" cx="{cx:.1f}" cy="{cy:.1f}" r="3.4" fill="{_Q_INK}"/>',
+        _qtxt(cx + 8, cy + 14, "O", "start", 10.8, _Q_INK, "bold"),
+
+        # Punkty P (perycentrum), A (apocentrum), B
+        f'<circle class="q-solid" cx="{P[0]:.1f}" cy="{P[1]:.1f}" r="5.0" fill="{_QO}" stroke="{_Q_PAPER}" stroke-width="1.2"/>',
+        _qtxt(P[0] - 8, P[1] - 10, "P", "end", 12.0, _QO, "bold", "q-accent-text"),
+        f'<circle class="q-solid" cx="{A[0]:.1f}" cy="{A[1]:.1f}" r="5.0" fill="{_QB}" stroke="{_Q_PAPER}" stroke-width="1.2"/>',
+        _qtxt(A[0] + 8, A[1] - 10, "A", "start", 12.0, _QB, "bold", "q-construct-text"),
+        f'<circle class="q-solid" cx="{B[0]:.1f}" cy="{B[1]:.1f}" r="4.2" fill="{_Q_INK}"/>',
+        _qtxt(B[0] + 8, B[1] - 4, "B", "start", 11.0, _Q_INK, "bold"),
+
+        # Wymiary wewnątrz elipsy: r_P = 2 i r_A = 8
+        _qln(P[0], cy + 6, P[0], y_rp + 6, _Q_MUTED, 0.8, dash="2 2"),
+        _qln(F[0], cy + 12, F[0], y_ra + 6, _Q_MUTED, 0.8, dash="2 2"),
+        _qln(A[0], cy + 6, A[0], y_ra + 6, _Q_MUTED, 0.8, dash="2 2"),
+        _qdim_h(P[0], F[0], y_rp, "r_P = 2", p, _QO, "q-accent", "q-accent-text", -6, 9.0),
+        _qdim_h(F[0], A[0], y_ra, "r_A = 8", p, _QB, "q-construct", "q-construct-text", -6, 9.6),
+
+        # Wymiary pod elipsą: a = 5, a = 5 oraz c = 3
+        _qln(P[0], cy + 6, P[0], y_a + 6, _Q_MUTED, 0.7, dash="2 2"),
+        _qln(cx, cy + ry + 6, cx, y_c + 6, _Q_MUTED, 0.7, dash="2 2"),
+        _qln(F[0], y_ra + 6, F[0], y_c + 6, _Q_MUTED, 0.7, dash="2 2"),
+        _qln(A[0], y_ra + 6, A[0], y_a + 6, _Q_MUTED, 0.7, dash="2 2"),
+        _qdim_h(P[0], cx, y_a, "a = 5", p, _Q_INK, "", "", -6, 9.6),
+        _qdim_h(cx, A[0], y_a, "a = 5", p, _Q_INK, "", "", -6, 9.6),
+        _qdim_h(F[0], cx, y_c, "c = 3", p, _QG, "q-construct", "q-construct-text", 14, 9.6),
+
+        # --- Panel (b): wzory ---
+        _qtxt(436, 58, "Półosie i ognisko:", "start", 9.2, _Q_MUTED, "bold"),
+        _qtxt(436, 78, "a = 5   ·   b = 4", "start", 10.2, _Q_INK, "bold"),
+        _qtxt(436, 99, "c = √(a² − b²) = 3", "start", 10.2, _QG, "bold", "q-construct-text"),
+        _qbadge(434, 112, 172, 28, "e = c / a = 0,6", _QF, _QB, _QB, "q-construct-text", 10.4),
+
+        _qln(436, 158, 604, 158, _Q_FRAME, 1.0),
+        _qtxt(436, 180, "Odległości od ogniska F:", "start", 9.2, _Q_MUTED, "bold"),
+        _qcard(434, 190, 172, 54, _QW, _QO, 1.0),
+        _qtxt(446, 212, "r_P = a − c = 2  (najbliżej)", "start", 9.6, _QO, "bold", "q-accent-text"),
+        _qtxt(446, 232, "r_A = a + c = 8  (najdalej)", "start", 9.6, _QB, "bold", "q-construct-text"),
+
+        _qtxt(436, 272, "Suma (długość osi wielkiej):", "start", 9.0, _Q_MUTED, "bold"),
+        _qbadge(434, 282, 172, 30, "r_P + r_A = 2a = 10", _QGF, _QG, _QG, "q-construct-text", 10.4),
+
+        _qtxt(520, 336, "Gwiazda leży w F, nie w środku O.", "middle", 8.6, _Q_MUTED),
+    ]
+    return _qsvg(p, 630, 376, "Elipsa o półosiach a = 5, b = 4, ogniskach F i F' (c = 3) oraz rP = 2 i rA = 8", b)
 
 
 def kepler_point(E):
@@ -220,26 +480,95 @@ def solve_E(M, e=0.6):
 
 
 def f_moment_pedu():
-    a = Axes(20, 330, 330, 298, (-6.2, 6.2), (-5, 6.2))
+    p = "gmp"
+    # Dwa identyczne pola widoku elipsy (a = 5, b = 4, F = (-3, 0))
+    # Panel (a): Q = (0, 4), r = Q - F = (3, 4), v poziomo w lewo
+    a1 = _QPlotBox(28, 286, 276, 236, (-6.2, 6.2), (-4.6, 6.0))
     Q, F = (0, 4), (-3, 0)
-    k = 1.6
-    tip_p = (Q[0] - 1.28 * k, Q[1] + 0.96 * k)
-    b = [panel_title(20, 24, "A"), ell(a, 0, 0, 5, 4, INK, 1.8), qstar(a, *F), seg(a, F, Q, INK, 1.2, dash="5 4"), lab(a, -1.6, 2.2, "r", "end", 14, italic=True, dx=-4),
-         dot(*a.p(*Q), 5), lab(a, *Q, "Q", "start", 14, weight="bold", dx=6, dy=-8),
-         qvec(a, Q, (-2 * k, 4), ACC, 2.6, cls="q-accent"), qlab(a, -2 * k, 4, "v", "end", 14, ACC, True, dx=-6, dy=5, cls="q-accent-text"),
-         qvec(a, Q, tip_p, GREEN, 1.8, dash="5 3", cls="q-construct"), qvec(a, tip_p, (-2 * k, 4), GREEN, 1.8, dash="5 3", cls="q-construct"),
-         qlab(a, *tip_p, "v_{⊥}", "start", 12, GREEN, dx=6, dy=-2, cls="q-construct-text"),
-         qlab(a, -1.9 * k, 4.6, "v_r", "end", 12, GREEN, dx=-8, cls="q-construct-text"),
-         qvec(a, Q, (-0.75, 3.0), RED, 2.2, cls="q-accent"), qlab(a, -0.75, 3.0, "F", "start", 13, RED, True, dx=6, dy=10, cls="q-accent-text")]
-    # Panel B: równe pola
-    a2 = Axes(380, 330, 330, 298, (-6.2, 6.2), (-5, 6.2))
-    b += [panel_title(380, 24, "B"), ell(a2, 0, 0, 5, 4, INK, 1.8), qstar(a2, *F)]
-    for M0, M1 in ((-0.1, 0.1), (math.pi - 0.1, math.pi + 0.1)):
-        pts = [a2.p(*F)] + [a2.p(*kepler_point(solve_E(M0 + (M1 - M0) * k / 30))) for k in range(31)]
-        b += [qpolygon(pts, "#DCE8F0", ACC, 1.2, cls="q-drg-hatch")]
-    b += [lab(a2, -5, 0, "P", "end", 13, weight="bold", dx=-8, dy=5), lab(a2, 5, 0, "A", "start", 13, weight="bold", dx=8, dy=5),
-          lab(a2, 0, -4.6, "jednakowe pola w jednakowych czasach", size=11, dy=6)]
-    return dual(with_hatches(svg(730, 345, "".join(b))))
+    k = 1.65
+    v_end = (Q[0] - 2.0 * k, Q[1])
+    tip_perp = (Q[0] - 1.28 * k, Q[1] + 0.96 * k)  # składowa prostopadła do r (u_⊥ = (-0.8, 0.6))
+    f_end = (-0.96, 2.72)  # długość ~1.6 w stronę F
+    qp, fp = a1.p(*Q), a1.p(*F)
+    vp, tp, fep = a1.p(*v_end), a1.p(*tip_perp), a1.p(*f_end)
+
+    # Kąt prosty między (tip_perp -> Q) oraz (tip_perp -> v_end) w ekranie
+    dx1, dy1 = qp[0] - tp[0], qp[1] - tp[1]
+    l1 = math.hypot(dx1, dy1)
+    dx2, dy2 = vp[0] - tp[0], vp[1] - tp[1]
+    l2 = math.hypot(dx2, dy2)
+
+    rx1 = 5 * (a1.w / 12.4)
+    ry1 = 4 * (a1.h / 10.6)
+    cx1, cy1 = a1.p(0, 0)
+
+    # Panel (b): II prawo Keplera — dokładnie równe pola w równych czasach (ΔM = 0,28 rad)
+    a2 = _QPlotBox(332, 286, 276, 236, (-6.2, 6.2), (-4.6, 6.0))
+    rx2 = 5 * (a2.w / 12.4)
+    ry2 = 4 * (a2.h / 10.6)
+    cx2, cy2 = a2.p(0, 0)
+    fp2 = a2.p(*F)
+    Pp2, Ap2 = a2.p(-5, 0), a2.p(5, 0)
+
+    sectors = []
+    for M0, M1 in ((-0.14, 0.14), (math.pi - 0.14, math.pi + 0.14)):
+        pts = [fp2] + [a2.p(*kepler_point(solve_E(M0 + (M1 - M0) * j / 32))) for j in range(33)]
+        pts_s = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+        sectors.append(
+            f'<polygon class="q-drg-hatch" points="{pts_s}" fill="#DCE8F0" stroke="{_QB}" stroke-width="1.35" stroke-linejoin="round"/>'
+        )
+
+    b = [
+        _qpanel(10, 10, 306, 300, "(a) Rozkład prędkości w punkcie Q"),
+        _qpanel(324, 10, 306, 300, "(b) II prawo Keplera — równe pola"),
+
+        # --- Panel (a) ---
+        f'<ellipse cx="{cx1:.1f}" cy="{cy1:.1f}" rx="{rx1:.1f}" ry="{ry1:.1f}" fill="none" stroke="{_Q_INK}" stroke-width="1.9"/>',
+        _qln(fp[0], fp[1], qp[0], qp[1], _Q_MUTED, 1.35, dash="5 3"),
+        _qtxt((fp[0] + qp[0]) / 2 - 12, (fp[1] + qp[1]) / 2 + 2, "r", "end", 11.4, _Q_INK, "bold", italic=True),
+
+        # Siła F skierowana ku gwieździe
+        _qln(qp[0], qp[1], fep[0], fep[1], _QO, 2.5, cls="q-accent", arrow="end", prefix=p),
+        _qtxt(fep[0] + 8, fep[1] + 6, "F", "start", 11.4, _QO, "bold", "q-accent-text", italic=True),
+
+        # Składowe prędkości: v_⊥ (od Q do tp) i v_r (od tp do vp, czyli wzdłuż -r)
+        _qright_angle(tp[0], tp[1], (dx1 / l1, dy1 / l1), (dx2 / l2, dy2 / l2), 7.5, _QG, 1.15),
+        _qln(qp[0], qp[1], tp[0], tp[1], _QG, 2.0, dash="4 3", cls="q-construct q-dash", arrow="end", prefix=p),
+        _qln(tp[0], tp[1], vp[0], vp[1], _QG, 2.0, dash="4 3", cls="q-construct q-dash", arrow="end", prefix=p),
+        _qtxt((qp[0] + tp[0]) / 2 + 7, (qp[1] + tp[1]) / 2 - 12, "v_{⊥}", "start", 10.6, _QG, "bold", "q-construct-text", italic=True),
+        _qtxt((tp[0] + vp[0]) / 2 - 11, (tp[1] + vp[1]) / 2 - 4, "v_r", "end", 10.6, _QG, "bold", "q-construct-text", italic=True),
+
+        # Wektor prędkości całkowitej v (poziomy w lewo)
+        _qln(qp[0], qp[1], vp[0], vp[1], _QB, 2.8, cls="q-construct", arrow="end", prefix=p),
+        _qtxt(vp[0] - 8, vp[1] + 4, "v", "end", 12.2, _QB, "bold", "q-construct-text", italic=True),
+
+        # Gwiazda F i ciało Q
+        _qstar_svg(fp[0], fp[1], 10.5),
+        _qtxt(fp[0], fp[1] + 22, "F", "middle", 10.8, _Q_INK, "bold"),
+        f'<circle class="q-solid" cx="{qp[0]:.1f}" cy="{qp[1]:.1f}" r="4.8" fill="{_Q_INK}"/>',
+        _qtxt(qp[0] + 10, qp[1] - 8, "Q", "start", 11.4, _Q_INK, "bold"),
+
+        _qtxt(163, 294, "v_r zmienia |v|  ·  v_{⊥} daje moment pędu L = m·r·v_{⊥}", "middle", 8.6, _Q_MUTED),
+
+        # --- Panel (b) ---
+        f'<ellipse cx="{cx2:.1f}" cy="{cy2:.1f}" rx="{rx2:.1f}" ry="{ry2:.1f}" fill="none" stroke="{_Q_INK}" stroke-width="1.9"/>',
+        *sectors,
+        _qstar_svg(fp2[0], fp2[1], 10.5),
+        _qtxt(fp2[0], fp2[1] + 22, "F", "middle", 10.8, _Q_INK, "bold"),
+        f'<circle class="q-solid" cx="{Pp2[0]:.1f}" cy="{Pp2[1]:.1f}" r="4.2" fill="{_QO}"/>',
+        _qtxt(Pp2[0] - 8, Pp2[1] + 4, "P", "end", 11.0, _QO, "bold", "q-accent-text"),
+        f'<circle class="q-solid" cx="{Ap2[0]:.1f}" cy="{Ap2[1]:.1f}" r="4.2" fill="{_QB}"/>',
+        _qtxt(Ap2[0] + 8, Ap2[1] + 4, "A", "start", 11.0, _QB, "bold", "q-construct-text"),
+        _qtxt(a2.p(-3.2, 2.0)[0], a2.p(-3.2, 2.0)[1], "ΔA_P", "start", 9.6, _QB, "bold", "q-construct-text"),
+        _qln(a2.p(-3.25, 1.7)[0], a2.p(-3.25, 1.7)[1], a2.p(-4.0, 0.45)[0], a2.p(-4.0, 0.45)[1], _Q_MUTED, 0.9, dash="2 2"),
+        _qtxt((fp2[0] + Ap2[0]) / 2 + 12, fp2[1] - 26, "ΔA_A", "middle", 9.6, _QB, "bold", "q-construct-text"),
+        _qtxt(477, 294, "ΔA_P = ΔA_A  w jednakowych czasach Δt", "middle", 9.0, _QB, "bold", "q-construct-text"),
+
+        # Wspólny pasek podsumowania na dole
+        _qcard(10, 320, 620, 36, _QF, _Q_FRAME, 1.0),
+        _qtxt(320, 342, "L = m·r·v·sin φ = m·r·v_{⊥} = const   ·   ΔA / Δt = L / (2m) = const   ·   v_P > v_A", "middle", 9.8, _Q_INK, "bold"),
+    ]
+    return _qsvg(p, 640, 366, "Moment pędu na elipsie: rozkład prędkości w punkcie Q i równe pola Keplera", b)
 
 
 def f_energia_elipsy():
