@@ -47,14 +47,14 @@ def build(output, tier="full"):
         task_files.extend(NONCOMMERCIAL_TASKS)
     app_files = [
         "modules/license-tiers.js", "modules/curriculum-levels.js", "app.js",
-        "modules/graph-lab.js", "modules/problem-gen.js", "modules/trainer.js", "modules/tour.js",
+        "modules/graph-lab.js", "modules/problem-gen.js", "modules/challenges.js", "modules/trainer.js", "modules/tour.js",
     ]
     if tier == "commercial":
         _audit_commercial_sources(task_files + app_files)
 
     replacements = {
         "__STYLE__": "\n".join((SOURCE / name).read_text("utf8") for name in (
-            "style.css", "modules/mg-sims.css", "modules/trainer.css", "modules/graph-lab.css", "modules/problem-gen.css", "modules/tour.css",
+            "style.css", "modules/mg-sims.css", "modules/trainer.css", "modules/graph-lab.css", "modules/problem-gen.css", "modules/challenges.css", "modules/tour.css",
         )),
         "__TASKS__": "\n".join((SOURCE / name).read_text("utf8") for name in task_files),
         "__COACHING__": (SOURCE / "coaching.js").read_text("utf8"),
