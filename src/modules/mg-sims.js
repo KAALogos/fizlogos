@@ -90,6 +90,12 @@ function common(root, html, { draw, step, reset, change }) {
     else pause();
   }
 
+  function start() {
+    running = true;
+    play.textContent = 'Pauza';
+    raf = requestAnimationFrame(frame);
+  }
+
   viewBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const next = btn.dataset.view;
@@ -107,9 +113,7 @@ function common(root, html, { draw, step, reset, change }) {
       return;
     }
     if (stopped) return;
-    running = true;
-    play.textContent = 'Pauza';
-    raf = requestAnimationFrame(frame);
+    start();
   });
   find('[data-action="reset"]').addEventListener('click', () => {
     pause();
@@ -125,6 +129,7 @@ function common(root, html, { draw, step, reset, change }) {
     });
   });
   redraw();
+  start();
   return {
     stop() {
       pause();

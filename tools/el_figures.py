@@ -1,5 +1,6 @@
 """Rysuje schematy SVG działu Elektrostatyka: wstępy (src/figures/e-*.svg) i wiązki fizLOGOS (src/assets/e0N.svg)."""
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -567,7 +568,11 @@ def f_dielektryk():
                 if k == 0:
                     b += [dot(cx, cy, 3, INK), qsign(cx - 10, cy - 1, "+", 13), qsign(cx + 10, cy - 1, "−", 13)]
                 else:
-                    b += [qsign(cx - 0.2 * s, cy, "−", 15), qsign(cx + 0.2 * s, cy, "+", 15)]
+                    turn = 75 if (i + j) % 2 else -60
+                    spin = ";".join(f"{a} {cx:.1f} {cy:.1f}" for a in (turn, 0, 0, turn))
+                    b += ["<g>", qsign(cx - 0.2 * s, cy, "−", 15), qsign(cx + 0.2 * s, cy, "+", 15),
+                          f'<animateTransform class="fig-motion" attributeName="transform" type="rotate" values="{spin}" '
+                          'keyTimes="0;0.35;0.85;1" dur="5s" repeatCount="indefinite"/></g>']
         if k:
             for j in range(4):
                 y = 0.4 + j * 0.75
@@ -812,6 +817,147 @@ def e03():
     return svg(1000, 680, "".join(b))
 
 
+# ---------- Ruch na planszach (SMIL) ----------
+
+ACCEL = 'keyPoints="0;0.0625;0.25;0.5625;1" keyTimes="0;0.25;0.5;0.75;1" calcMode="linear"'
+
+
+def mover(path, dur, sg="+", r=7, begin=0.0, extra=""):
+    """Ładunek (+ lub −) poruszający się po ścieżce; bez znaku, gdy r < 6."""
+    c = RED if sg == "+" else ACC
+    label = ""
+    if r >= 6:
+        label = f'<text y="{r * 0.55:.1f}" text-anchor="middle" font-size="{r * 1.7:.0f}" font-weight="bold" fill="#FFFFFF" stroke="none">{"+" if sg == "+" else "−"}</text>'
+    return (f'<g class="fig-motion"><circle r="{r}" fill="{c}" stroke="none"/>{label}'
+            f'<animateMotion path="{path}" dur="{dur}s" begin="-{begin:.2f}s" repeatCount="indefinite" {extra}/></g>')
+
+
+def seg(x0, y0, x1, y1):
+    return f"M{x0:.1f} {y0:.1f}L{x1:.1f} {y1:.1f}"
+
+
+def by_time(pts):
+    """Ścieżka przez punkty osiągane w równych odstępach czasu."""
+    d = [0.0]
+    for a, b in zip(pts, pts[1:]):
+        d.append(d[-1] + math.dist(a, b))
+    path = "M" + "L".join("%.1f %.1f" % q for q in pts)
+    kp = ";".join(f"{v / d[-1]:.4f}" for v in d)
+    kt = ";".join(f"{i / (len(pts) - 1):.4f}" for i in range(len(pts)))
+    return path, f'keyPoints="{kp}" keyTimes="{kt}" calcMode="linear"'
+
+
+def along_arrows(src, color, dur, r=3.5):
+    """Kropka biegnąca wzdłuż każdej strzałki w podanym kolorze."""
+    out = []
+    for tag in re.findall(r"<line [^>]*>", src):
+        if "marker-end" not in tag or f'stroke="{color}"' not in tag:
+            continue
+        v = {k: float(x) for k, x in re.findall(r' (x1|y1|x2|y2)="([-0-9.]+)"', tag)}
+        out.append(mover(seg(v["x1"], v["y1"], v["x2"], v["y2"]), dur, r=r))
+    return "".join(out)
+
+
+def m_zachowanie(src):
+    return mover(seg(620, 64, 730, 64), 2.4, "−", 8)
+
+
+def m_coulomb(src):
+    out = []
+    for y, a, b in ((86, (172, 98), (438, 512)), (244, (212, 286), (398, 324))):
+        for x0, x1 in (a, b):
+            out.append(f'<line class="fig-motion" x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke="{_QO}" stroke-width="9" stroke-linecap="round" opacity="0.1">'
+                       '<animate attributeName="opacity" values="0;0.38;0" dur="1.8s" repeatCount="indefinite"/></line>')
+    return "".join(out)
+
+
+def m_skladowe(src):
+    return (f'<g class="fig-motion" opacity="0.6">{arrow(260, 340, 140, 280, ACC, 4)}'
+            '<animateTransform attributeName="transform" type="translate" values="0 0;0 0;240 -180;240 -180" '
+            'keyTimes="0;0.15;0.65;1" dur="4.5s" repeatCount="indefinite"/></g>')
+
+
+def m_linie(src):
+    out = []
+    for cx, d in ((150, 1), (450, -1)):
+        for i in range(8):
+            c, s_ = math.cos(math.radians(45 * i)), math.sin(math.radians(45 * i))
+            a, b = (cx + 18 * c, 190 - 18 * s_), (cx + 117 * c, 190 - 117 * s_)
+            if d < 0:
+                a, b = b, a
+            out.append(mover(seg(*a, *b), 2.4, r=3.5))
+    for i in range(5):
+        y = 305 - 45 * (0.5 + i)
+        out.append(mover(seg(650, y, 875, y), 2.6, r=4, begin=0.3 * i))
+    return "".join(out)
+
+
+def m_sfera(src):
+    return along_arrows(src, _Q_MUTED, 1.6)
+
+
+def m_indukcja(src):
+    return "".join(mover(seg(258, 106, 326, 106), 1.8, "−", 6, begin=0.6 * i) for i in range(3))
+
+
+def m_klatka(src):
+    out = []
+    for i, y in enumerate((0.5, 1.25, 2, 2.75, 3.5)):
+        py = 270 - 42 * y
+        out.append(mover(seg(66, py, 148, py), 1.8, r=3.5, begin=0.25 * i))
+        out.append(mover(seg(404, py, 461, py), 1.3, r=3.5, begin=0.25 * i))
+    return "".join(out)
+
+
+def m_ostrze(src):
+    return along_arrows(src, _QB, 1.5)
+
+
+def m_odchylenie(src):
+    P = S(90, 220, 60)
+    out = []
+    for sg, k in (("+", -1), ("−", 1)):
+        path, timing = by_time([P(i / 2, k * (i / 2) ** 2 / 12) for i in range(13)])
+        out.append(mover(path, 3.2, sg, 8, extra=timing))
+    return "".join(out)
+
+
+def m_ekwipotencjalne(src):
+    return mover(seg(90, 262, 474, 262), 3.2, "+", 8, extra=ACCEL)
+
+
+def m_praca(src):
+    a = Axes(80, 320, 480, 260, (0, 6), (0, 5.4))
+    force = lambda x: 1 if x <= 2 else (1 + 2 * (x - 2) if x <= 4 else 5 - (x - 4))
+    path, timing = by_time([a.p(i / 2, force(i / 2)) for i in range(13)])
+    x0, y0 = a.p(0, 0)
+    x1, _ = a.p(6, 0)
+    _, top = a.p(0, 5.4)
+    cursor = (f'<line class="fig-motion" x1="{x0:.1f}" y1="{y0:.1f}" x2="{x0:.1f}" y2="{top:.1f}" stroke="{MUTED}" stroke-width="1.4" stroke-dasharray="3 3">'
+              + "".join(f'<animate attributeName="{n}" values="{x0:.1f};{x1:.1f}" dur="5s" repeatCount="indefinite"/>' for n in ("x1", "x2"))
+              + "</line>")
+    return cursor + mover(path, 5, "+", 5, extra=timing)
+
+
+def m_kondensator(src):
+    return mover(seg(140, 167, 266, 167), 2.4, "+", 8, extra=ACCEL)
+
+
+MOTION = {
+    "e-zachowanie-ladunku": m_zachowanie, "e-coulomb": m_coulomb, "e-skladowe-sily": m_skladowe,
+    "e-linie-pola": m_linie, "e-sfera": m_sfera, "e-indukcja-rozdzielenie": m_indukcja,
+    "e-klatka-faradaya": m_klatka, "e-ostrze": m_ostrze, "e-odchylenie": m_odchylenie,
+    "e-ekwipotencjalne": m_ekwipotencjalne, "e-praca-wykres": m_praca, "e-kondensator": m_kondensator,
+}
+
+
+def animated(key, src):
+    if key not in MOTION:
+        return src
+    head, tail = src.rsplit("</svg>", 1)
+    return head + MOTION[key](src) + "</svg>" + tail
+
+
 FIGURES = {
     "e-zachowanie-ladunku": f_zachowanie, "e-coulomb": f_coulomb, "e-skladowe-sily": f_skladowe,
     "e-linie-pola": f_linie_pola, "e-sfera": f_sfera, "e-indukcja-rozdzielenie": f_indukcja,
@@ -823,7 +969,7 @@ ASSETS = {"e01": e01, "e02": e02, "e03": e03}
 
 if __name__ == "__main__":
     for key, fn in FIGURES.items():
-        (ROOT / "src" / "figures" / f"{key}.svg").write_text(fn(), encoding="utf8")
+        (ROOT / "src" / "figures" / f"{key}.svg").write_text(animated(key, fn()), encoding="utf8")
     for key, fn in ASSETS.items():
         (ROOT / "src" / "assets" / f"{key}.svg").write_text(fn(), encoding="utf8")
     print(len(FIGURES), "rysunków,", len(ASSETS), "ilustracji wiązek")

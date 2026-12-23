@@ -99,6 +99,7 @@ def verify_magnetism(page):
         assert page.locator("html").get_attribute("data-theme") == theme
         assert lab.locator("svg").is_visible()
 
+    lab.get_by_role("button", name="Od początku").click()  # symulacja rusza sama
     assert "Fᵧ = 2,000 mN" in lab.locator(".mg-summary").inner_text()
     lab.get_by_role("combobox", name="Znak ładunku").select_option("-1")
     assert "Fᵧ = −2,000 mN" in lab.locator(".mg-summary").inner_text()
@@ -114,6 +115,7 @@ def verify_magnetism(page):
     page.clock.install()
     position = lab.get_by_role("slider", name="Położenie magnesu x")
     speed = lab.get_by_role("slider", name="Prędkość ruchu u")
+    lab.get_by_role("button", name="Od początku").click()
     speed.press("Home")
     assert "SEM dodatnia" in lab.locator(".mg-summary").inner_text()
     speed.press("End")
@@ -147,7 +149,7 @@ def verify_magnetism(page):
     page.clock.run_for(100)
     page.locator("#mode").click()
     show_topic("MG03")
-    assert lab.get_by_role("button", name="Odtwórz").is_visible()
+    assert lab.get_by_role("button", name="Pauza").is_visible()
     lab.get_by_role("button", name="Odtwórz").click()
     show_topic("MG01")
     page.clock.run_for(100)
@@ -392,6 +394,7 @@ with sync_playwright() as pw:
     for selector in (".mg-visual", "#topic-intro .intro-figure-wide"):
         assert mobile.locator(selector).evaluate("area => area.scrollWidth > area.clientWidth")
     assert mobile.evaluate("document.documentElement.scrollWidth === window.innerWidth")
+    mobile.get_by_role("button", name="Pauza").tap()  # symulacja rusza sama
     mobile.get_by_role("button", name="Odtwórz").tap()
     assert mobile.get_by_role("button", name="Pauza").is_visible()
     mobile.get_by_role("button", name="Pauza").tap()

@@ -3456,3 +3456,5 @@ details[open] > summary.f-row .f-name::before { content: "▾ "; }
     top: 56px;
   }
 }
+.fig-style-bar .fig-play { margin-right: auto; padding: 3px 12px; min-height: 0; font-size: 12px; }
+@media print { .fig-motion { display: none; } }

@@ -161,7 +161,7 @@ function mountMeltingSim(root) {
         </div>
       </div>
       <div class="sim-controls">
-        <button type="button" class="quiet sim-play" data-el="play">Odtwórz</button>
+        <button type="button" class="quiet sim-play" data-el="play">Pauza</button>
         <label class="sim-range-wrap">
           <span class="mono" data-el="tread">t = 160 s</span>
           <input type="range" min="0" max="340" value="160" step="1" data-el="slider">
@@ -180,7 +180,7 @@ function mountMeltingSim(root) {
   const q = sel => root.querySelector(`[data-el="${sel}"]`);
   const plotC = q("plot"), chC = q("chamber"), slider = q("slider"), playBtn = q("play");
   const stBtns = [...root.querySelectorAll("[data-st]")];
-  let t = 160, playing = false, clock = 0, raf = 0;
+  let t = 160, playing = true, clock = 0, raf = 0;
 
   const cols = 6, rows = 4;
   const parts = Array.from({ length: cols * rows }, (_, idx) => {
@@ -1538,12 +1538,40 @@ function mountTorqueSim(root) {
     }
   }
 
-  angS.addEventListener("input", () => { alpha = Number(angS.value); draw(); });
+  const head = root.querySelector(".sim-head");
+  const playBtn = document.createElement("button");
+  playBtn.type = "button"; playBtn.className = "quiet sim-play"; playBtn.dataset.el = "play"; playBtn.textContent = "Pauza";
+  let playing = true, dir = 1, elapsed = 0, lastTs = null, raf = 0;
+  const modeSwitch = attachViewModeSwitch(root, {
+    playBtn,
+    onMode: (modeName) => {
+      playing = modeName !== "static"; playBtn.textContent = playing ? "Pauza" : "Odtwórz";
+      draw();
+    }
+  });
+  head.querySelector(".sim-head-actions").appendChild(playBtn);
+  playBtn.addEventListener("click", () => { playing = !playing; playBtn.textContent = playing ? "Pauza" : "Odtwórz"; });
+
+  function loop(ts) {
+    elapsed += lastTs === null ? 0 : Math.min(0.1, (ts - lastTs) / 1000);
+    lastTs = ts;
+    if (!modeSwitch.isStatic() && playing && elapsed >= 0.12) {
+      elapsed = 0;
+      if (alpha >= 180) dir = -1; else if (alpha <= 0) dir = 1;
+      alpha += 5 * dir;
+      angS.value = String(alpha);
+      draw();
+    }
+    raf = requestAnimationFrame(loop);
+  }
+
+  angS.addEventListener("input", () => { playing = false; playBtn.textContent = "Odtwórz"; alpha = Number(angS.value); draw(); });
   radS.addEventListener("input", () => { r = Number(radS.value); draw(); });
   tmBtns.forEach(b => b.addEventListener("click", () => { view = b.dataset.tm; draw(); }));
 
   draw();
-  return { stop: () => {}, redraw: draw };
+  raf = requestAnimationFrame(loop);
+  return { stop: () => cancelAnimationFrame(raf), redraw: draw };
 }
 
 function mountInterferenceSim(root) {

@@ -14,9 +14,9 @@ from build import build
 EDGE = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
 BROWSER = os.getenv("FIZLOGOS_BROWSER") or (str(EDGE) if EDGE.exists() else None)
 NONFINITE = re.compile(r"\b(?:NaN|Infinity)\b")
-STATIC_LABS = {"B1": "[data-tm]", "W02": "[data-res]"}
+STATIC_LABS = {}
 BUTTON_LABS = {"FA01": "[data-preset]", "FJ02": "[data-decay]", "FJ04": "[data-rxn]"}
-MODEL_CHOICES = {"D2": "[data-model]", "P3": "[data-pmode]", "MG01": "[data-src]"}
+MODEL_CHOICES = {"B1": "[data-tm]", "W02": "[data-res]", "D2": "[data-model]", "P3": "[data-pmode]", "MG01": "[data-src]"}
 CHECK_CANVAS = """
 for (const name of ['arc', 'ellipse', 'moveTo', 'lineTo', 'fillRect', 'fillText',
                     'bezierCurveTo', 'quadraticCurveTo', 'translate', 'rotate', 'scale']) {

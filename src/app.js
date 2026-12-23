@@ -694,6 +694,22 @@ function applyFigStyle(box,next){
   });
   box.querySelectorAll("[data-global-fig-style]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.globalFigStyle===val)));
 }
+function addFigPlayButton(bar,svg){
+  const btn=document.createElement("button");
+  btn.type="button";btn.className="quiet fig-play";
+  let paused=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sync=()=>{
+    if(paused){svg.pauseAnimations();svg.setCurrentTime(1.2);}else svg.unpauseAnimations();
+    btn.textContent=paused?"Odtwórz":"Pauza";
+  };
+  btn.addEventListener("click",()=>{
+    paused=!paused;
+    if(paused)svg.pauseAnimations();else svg.unpauseAnimations();
+    btn.textContent=paused?"Odtwórz":"Pauza";
+  });
+  bar.prepend(btn);
+  sync();
+}
 function bindDualFigures(box){
   const active=readFigStyle();
   box.querySelectorAll("svg[data-dual-style]").forEach(svg=>{
@@ -709,6 +725,7 @@ function bindDualFigures(box){
       if(btn)applyFigStyle(box,btn.dataset.figStylePick);
     });
     fig.insertBefore(bar,svg);
+    if(svg.querySelector(".fig-motion"))addFigPlayButton(bar,svg);
   });
   box.querySelector(".theory-spotlight-bar")?.addEventListener("click",e=>{
     const btn=e.target.closest("[data-global-fig-style]");

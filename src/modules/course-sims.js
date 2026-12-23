@@ -2226,6 +2226,11 @@
             <h3 class="sim-title">Niepewność pomiaru i model sprężyny</h3>
           </div>
           <div class="sim-head-actions">
+            <div class="sim-mode-switch" role="group" aria-label="Tryb wizualizacji">
+              <button type="button" data-view="anim" aria-pressed="true">Animacja</button>
+              <button type="button" data-view="static" aria-pressed="false">Statyczna</button>
+            </div>
+            <button type="button" class="quiet sim-play" data-action="play">Pauza</button>
             <button type="button" class="quiet sim-play" data-resample>Nowa seria</button>
             <button type="button" class="quiet sim-play" data-reset>Od początku</button>
           </div>
@@ -2507,7 +2512,24 @@
       });
     });
 
-    nInput.addEventListener("input", draw);
+    // Animacja: kolejne odczyty dochodzą do serii (n = 1…12, potem od nowa)
+    const playBtn = root.querySelector('[data-action="play"]');
+    const viewBtns = [...root.querySelectorAll("[data-view]")];
+    let playing = true, isStatic = false;
+    const setPlaying = (on) => { playing = on; playBtn.textContent = on ? "Pauza" : "Odtwórz"; };
+    const timer = setInterval(() => {
+      if (stopped || isStatic || !playing) return;
+      nInput.value = String((Number(nInput.value) % 12) + 1);
+      draw();
+    }, 600);
+    playBtn.addEventListener("click", () => setPlaying(!playing));
+    viewBtns.forEach((b) => b.addEventListener("click", () => {
+      isStatic = b.dataset.view === "static";
+      viewBtns.forEach((v) => v.setAttribute("aria-pressed", String(v === b)));
+      playBtn.disabled = isStatic;
+      setPlaying(!isStatic);
+    }));
+    nInput.addEventListener("input", () => { setPlaying(false); draw(); });
 
     root.querySelector("[data-resample]").addEventListener("click", () => {
       rawNoise = Array.from({ length: 12 }, () => (Math.random() - 0.5) * 0.14);
@@ -2530,6 +2552,7 @@
     return {
       stop: () => {
         stopped = true;
+        clearInterval(timer);
         observer.disconnect();
       },
       redraw: draw
