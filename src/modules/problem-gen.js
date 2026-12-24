@@ -1179,8 +1179,12 @@ window.FizProblemGen = (() => {
   }
 
   function evaluate(tpl, params, rawStr) {
-    const val = parseUserNumber(rawStr);
+    const read = readAnswer(rawStr, { unit: tpl.unit });
+    const val = read.number;
     const expected = tpl.answer(params);
+    if (read.unit === "other") {
+      return { status: "bad", expected, userValue: val, message: unitMessage(tpl, read.typed) };
+    }
     if (!Number.isFinite(val)) {
       return {
         status: "empty",

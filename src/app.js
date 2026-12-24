@@ -302,8 +302,13 @@ const taskFor = side => bundles[state.topic][side].tasks[selected(side)];
 const canCompare = () => Boolean(bundles[state.topic].cke&&bundles[state.topic].own);
 const coachingFor = side => state.exam?null:({"01":meltingCoaching,"02":workCoaching})[bundles[state.topic].code]?.[side]?.[selected(side)]??extraCoaching[uidOf(idOf(side))];
 
+const SUPERSCRIPTS={"⁻":"-","⁺":"+","⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9"};
+const plainPowers = value => String(value??"")
+  .replace(/[⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,run=>"^"+[...run].map(c=>SUPERSCRIPTS[c]).join(""))
+  .replace(/[{}]/g,"").replace(/[−–]/g,"-").replace(/\u00B5/g,"\u03BC").replace(/\u2126/g,"\u03A9").replace(/℃/g,"°C");
+
 function parseNumber(raw,acceptPercent=false) {
-  const cleaned=String(raw).trim().replace(/\s/g,"").replaceAll(",",".").replaceAll("−","-").replaceAll("×","*").replaceAll("·","*");
+  const cleaned=plainPowers(raw).trim().replace(/\s/g,"").replaceAll(",",".").replaceAll("−","-").replaceAll("×","*").replaceAll("·","*");
   if(acceptPercent&&cleaned.endsWith("%"))return parseNumber(cleaned.slice(0,-1))/100;
   const literal="[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?";
   const fraction=new RegExp(`^(${literal})/(${literal})$`);
@@ -314,6 +319,59 @@ function parseNumber(raw,acceptPercent=false) {
   return new RegExp(`^${literal}$`).test(cleaned)?Number(cleaned):NaN;
 }
 
+// Jednostka wpisana po liczbie: porównujemy wymiary i przedrostki, nie zapis (m/s^2 = m/s² = m·s⁻²).
+const UNIT_WORDS={lat:"rok",lata:"rok",roku:"rok",kratek:"kratka",kratki:"kratka",stopni:"°",stopnie:"°",deg:"°",sek:"s",ohm:"Ω",oC:"°C"};
+const KNOWN_UNIT=/^(?:[pnμmcdhkMGT]?(?:m|g|s|A|K|N|J|W|V|C|Ω|F|H|T|Wb|Pa|Hz|eV|Sv|Bq|Gy|mol|rad|Wh|l)|min|h|au|pc|Mpc|ly|dpt|%|°|°C|u|rok|kratka|cząsteczek|zliczeń|razy|jedn|ujp)$/;
+
+function unitParts(text){
+  const powers={};
+  const source=plainPowers(text).replace(/\^/g,"").replace(/Nm(?![a-z])/g,"N·m").replace(/ ziemski(?:ego|e)?/g,"");
+  source.split("/").forEach((part,index)=>part.split(/[\s·⋅∙*.()]+/).forEach(token=>{
+    if(!token||token==="1")return;
+    const [,name,power="1"]=token.match(/^(.*?)(-?\d+)?$/);
+    const symbol=UNIT_WORDS[name]??name;
+    powers[symbol]=(powers[symbol]??0)+(index?-1:1)*Number(power);
+  }));
+  return powers;
+}
+const unitKey = text => Object.entries(unitParts(text)).filter(([,p])=>p).map(([s,p])=>`${s}^${p}`).sort().join(" ");
+const looksLikeUnit = text => {
+  const symbols=Object.keys(unitParts(text));
+  return symbols.length>0&&symbols.every(symbol=>KNOWN_UNIT.test(symbol));
+};
+
+// Zwraca liczbę i ocenę dopisanej jednostki: "" (brak), "ok" albo "other" (inna niż w polu).
+function readAnswer(raw,field={}){
+  const text=plainPowers(raw).trim();
+  const unit=plainPowers(field.unit).trim();
+  const scaled=unit.match(/^10\^(-?\d+)\s*(.*)$/);
+  const base=scaled?scaled[2]:unit;
+  const hasPower=head=>/10\^|\d[eE]/.test(head);
+  // Pole typu „10⁻²⁷ kg”: pełny zapis potęgowy przeliczamy na liczbę w jednostce pola.
+  const inFieldScale=(n,head)=>scaled&&hasPower(head)?Number((n/10**Number(scaled[1])).toPrecision(12)):n;
+  const direct=parseNumber(text,field.acceptPercent);
+  if(Number.isFinite(direct))return {number:inFieldScale(direct,text),unit:""};
+  for(let end=text.length-1;end>0;end--){
+    let tail=text.slice(end).trim();
+    if(!/^(?:[\p{L}°%]|1\/|[·×*]?\s*10\^)/u.test(tail))continue;
+    const head=text.slice(0,end), number=parseNumber(head,field.acceptPercent);
+    if(!Number.isFinite(number))continue;
+    const squash=value=>value.replace(/[\s·×*]/g,"");
+    if(scaled&&squash(tail)===squash(unit))return {number,unit:"ok"};
+    if(unit.includes("μ"))tail=tail.replace(/(^|[\s·/(])u(?=[CmTNVsAF])/g,"$1μ");
+    const key=unitKey(tail);
+    if(key&&key===unitKey(base)&&(!scaled||hasPower(head)))return {number:inFieldScale(number,head),unit:"ok"};
+    // Sam „%” w polu bez procentów zostaje błędem zapisu, jak dotąd.
+    return tail!=="%"&&looksLikeUnit(tail)?{number,unit:"other",typed:String(raw).trim().slice(end).trim()}:{number:NaN,unit:""};
+  }
+  return {number:NaN,unit:""};
+}
+const answerValue = (raw,field) => {
+  const read=readAnswer(raw,field);
+  return read.unit==="other"?NaN:read.number;
+};
+const unitMessage = (field,typed) => `Sprawdź jednostkę: wpisano „${typed}”, a pole wymaga ${field.unit?`„${field.unit}”`:"liczby bez jednostki"}.`;
+
 function evaluate(task,answer){
   if(task.correct){
     const matches=task.correct.map((x,i)=>x===answer.values[i]);
@@ -322,7 +380,7 @@ function evaluate(task,answer){
     return {matches,count,score};
   }
   const matches=task.fields.map((field,i)=>task.anyField&&!String(answer.values[i]??"").trim()
-    ?null:matchesExpected(field,parseNumber(answer.values[i],field.acceptPercent)));
+    ?null:matchesExpected(field,answerValue(answer.values[i],field)));
   return {matches,count:matches.filter(Boolean).length,score:null};
 }
 
@@ -900,10 +958,10 @@ function feedbackMarkup(task,answer,coaching){
     if(ok===null)return "";
     const field=task.fields[i];
     const raw=answer.values[i];
-    const n=parseNumber(raw,field.acceptPercent);
+    const read=readAnswer(raw,field), n=read.number;
     const scale=field.acceptPercent&&String(raw).trimEnd().endsWith("%")
       ?undefined:field.scales?.find(item=>matchesExpected(field,n/item.factor));
-    const message=ok?"Wynik jest poprawny.":carried[i]?"Twój wynik zgadza się z bilansem, jeśli użyjesz pracy wpisanej w zadaniu 2.2.":!coaching?.probes?.length||scale?diagnose(field,n,scale):
+    const message=ok?"Wynik jest poprawny.":carried[i]?"Twój wynik zgadza się z bilansem, jeśli użyjesz pracy wpisanej w zadaniu 2.2.":read.unit==="other"&&!scale?unitMessage(field,read.typed):!coaching?.probes?.length||scale?diagnose(field,n,scale):
       "Sprawdź jeden krok poniżej. Zacznij od tego, który budzi Twoje wątpliwości.";
     return `<li><strong>${rich(field.label)}</strong> · ${rich(message)}</li>`;
   }).join("");
@@ -920,7 +978,7 @@ function carriedWork(task,answer){
   const fmt=new Intl.NumberFormat("pl-PL",{maximumFractionDigits:4});
   const workFields=bundles[T_WORK].own.tasks[workIndex].fields;
   return task.fields.map((field,i)=>{
-    const heat=parseNumber(answer.values[i]), work=parseNumber(workAnswer.values[i]);
+    const heat=answerValue(answer.values[i],field), work=answerValue(workAnswer.values[i],workFields[i]);
     if(!Number.isFinite(work)||near(workFields[i],work,workFields[i].expected)||
       !near(field,heat,1200+work)||near(field,heat,field.expected))return null;
     const path=i===0?"AB":"ACB";
@@ -937,7 +995,8 @@ function hintMarkup(task,answer,coach){
 
 function probeResult(step,answer,i){
   if(!answer.probeChecks?.[i])return "";
-  const n=parseNumber(answer.probeValues?.[i]);
+  const read=readAnswer(answer.probeValues?.[i],step), n=read.number;
+  if(read.unit==="other")return `<p class="probe-result" data-ok="false" role="status">${rich(unitMessage(step,read.typed))}</p>`;
   if(!Number.isFinite(n))return '<p class="probe-result" data-ok="false" role="status">Wpisz liczbę lub ułamek i sprawdź ten krok.</p>';
   const ok=Math.abs(n-step.expected)<0.00001;
   const alternative=step.alternatives[String(n)];
@@ -1327,8 +1386,8 @@ $("panels").addEventListener("click",event=>{
       const instruction=task.anyField?"Uzupełnij co najmniej jedno pole odpowiedzi.":"Uzupełnij wszystkie pola odpowiedzi.";
       btn.closest(".panel").querySelector("[data-message]").innerHTML=`<div class="response error">${instruction}</div>`;return;
     }
-    if(task.fields&&entries.some((value,i)=>value&&!Number.isFinite(parseNumber(value,task.fields[i].acceptPercent)))){
-      btn.closest(".panel").querySelector("[data-message]").innerHTML='<div class="response error">Wpisz liczbę, ułamek lub zapis w postaci 3,36e2. Jednostka jest podana przy polu.</div>';return;
+    if(task.fields&&entries.some((value,i)=>value&&!Number.isFinite(readAnswer(value,task.fields[i]).number))){
+      btn.closest(".panel").querySelector("[data-message]").innerHTML='<div class="response error">Wpisz liczbę, ułamek lub zapis w postaci 3,36e2. Jednostkę możesz dopisać, jak podaną przy polu.</div>';return;
     }
     answer.checked=true;state.attempted[idOf(side)]=true;update({focusSelector:`${prefix}[data-action="check"]`});
   }

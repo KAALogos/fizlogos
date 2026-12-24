@@ -104,11 +104,11 @@ with sync_playwright() as pw:
         (4, "cke4", 1, 0, 1, [("1,46", True), ("1,5", True), ("1,6", False)]),
         (7, "cke2", 1, 0, 1, [("6,75", True), ("6,7", True), ("6,6", False)]),
         (8, "cke2", 2, 0, 1, [("762,3", True), ("7,623·10^2", True), ("762,2", False),
-                              ("762,4", False), ("762,314", False)]),
+                              ("762,4", False), ("762,314", True)]),  # niezaokrąglony wynik też jest poprawny
         (4, "own", 2, 1, 2, [("6,130", False), ("6,132", False), ("6,131", True)]),
         (5, "own", 2, 0, 3, [("15,69", False), ("15,71", False), ("15,70", True)]),
         (6, "own", 0, 2, 3, [("0,78", False), ("0,80", False), ("0,79", True)]),
-        (7, "own", 2, 3, 4, [("94,90", False), ("94,905", False), ("94,91", True)]),
+        (7, "own", 2, 3, 4, [("94,90", False), ("94,905", True), ("94,91", True)]),
         (8, "own", 2, 1, 2, [("1000,51", False), ("1001,04", False), ("1001", True)]),
     ):
         page.evaluate(f"goTo({t},'{side}',{{scroll:false}});state.tabs['{t}-{side}']={j};update()")

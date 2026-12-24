@@ -573,9 +573,9 @@ var refreshTrainerBadge = (() => {
         const list = ev.matches.map((ok, idx) => {
           if (ok === null) return "";
           const field = task.fields[idx];
-          const n = parseNumber(ans.values[idx], field.acceptPercent);
+          const read = readAnswer(ans.values[idx], field), n = read.number;
           const scale = field.scales?.find(s => matchesExpected(field, n / s.factor));
-          return `<li><strong>${rich(field.label)}</strong> · ${ok ? "Wynik jest poprawny." : rich(diagnose(field, n, scale))}</li>`;
+          return `<li><strong>${rich(field.label)}</strong> · ${ok ? "Wynik jest poprawny." : rich(read.unit === "other" && !scale ? unitMessage(field, read.typed) : diagnose(field, n, scale))}</li>`;
         }).join("");
         diagHtml = `<div class="response"><strong>${ev.count}/${ev.matches.filter(m => m !== null).length} poprawnych wyników</strong><ul>${list}</ul></div>`;
       }
@@ -667,7 +667,7 @@ var refreshTrainerBadge = (() => {
       render();
       return;
     }
-    if (task.fields?.length && entries.some((val, i) => val && !Number.isFinite(parseNumber(val, task.fields[i].acceptPercent)))) {
+    if (task.fields?.length && entries.some((val, i) => val && !Number.isFinite(readAnswer(val, task.fields[i]).number))) {
       tr.reviewChecked[key] = "__INVALID__";
       render();
       return;

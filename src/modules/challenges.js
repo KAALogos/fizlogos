@@ -608,17 +608,6 @@ window.FizChallenges = (() => {
     }
   }
 
-  function parseDecimal(raw) {
-    const cleaned = String(raw ?? "")
-      .trim()
-      .replace(/\s+/g, "")
-      .replace(",", ".")
-      .replace("−", "-");
-    if (!cleaned) return NaN;
-    if (!/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(cleaned)) return NaN;
-    return Number(cleaned);
-  }
-
   function fmtPl(n) {
     return String(n).replace(".", ",").replace("-", "−");
   }
@@ -672,7 +661,7 @@ window.FizChallenges = (() => {
     const draft = ui.drafts[item.id] || { pred: "", calc: "" };
     const predVal = String(draft.pred || "").trim();
     const calcRaw = String(draft.calc || "").trim();
-    const parsedVal = parseDecimal(calcRaw);
+    const parsedVal = answerValue(calcRaw, { unit: item.calc.unit });
 
     const emptyPred = !predVal;
     const emptyCalc = !calcRaw;
@@ -777,7 +766,7 @@ window.FizChallenges = (() => {
             const msgs = [];
             if (res.emptyPred) msgs.push("wybierz odpowiedź w Kroku A (Przewidywanie)");
             if (res.emptyCalc) msgs.push("wpisz wartość liczbową w Kroku B (Rachunek)");
-            if (res.invalidCalc) msgs.push("wpisz poprawną liczbę w Kroku B (np. 3,4)");
+            if (res.invalidCalc) msgs.push("wpisz poprawną liczbę w Kroku B (np. 3,4)" + (item.calc.unit ? `, w jednostce ${item.calc.unit}` : ""));
             feedbackHtml = `<div class="ch-feedback is-warn">
               <div class="ch-feedback-head"><strong>Uzupełnij oba kroki:</strong> ${escHtml(msgs.join(" oraz "))}.</div>
             </div>`;
