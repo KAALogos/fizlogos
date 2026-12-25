@@ -49,6 +49,88 @@ with sync_playwright() as pw:
     page.goto((root / "index.html").as_uri())
     page.wait_for_function("typeof readAnswer === 'function'")
 
+    # uid, indeks pola od zera, wpis ucznia, oczekiwany werdykt
+    cases = [
+        ("01:own:1.1", 0, "200", True),
+        ("01:own:1.1", 0, "+ 200 s", True),
+        ("01:own:1.1", 0, "≈ 200 s", True),
+        ("01:own:1.1", 0, "2,00e2 s", True),
+        ("01:own:1.1", 0, "2.00E+2 s", True),
+        ("01:own:1.1", 0, "2 ⋅ 10² s", True),
+        ("01:own:1.1", 0, "2 × 10^+2 s", True),
+        ("01:own:1.1", 0, "2 x 10^2 s", True),
+        ("01:own:1.1", 0, "2e5 ms", True),
+        ("01:own:1.1", 0, "2 0 0 s", False),
+        ("01:own:1.1", 0, "200 s/", False),
+        ("01:own:1.1", 0, "200 s^", False),
+        ("01:own:1.1", 0, "200 s²/s²·s/", False),
+        ("01:own:1.1", 0, "200 ms", False),
+        ("01:informator-21:21.1", 0, "336 kJ/kg", True),
+        ("01:informator-21:21.1", 0, "336000 J/kg", True),
+        ("01:informator-21:21.1", 0, "336 kJ kg⁻¹", True),
+        ("01:informator-21:21.1", 0, "336 kJ/kg²", False),
+        ("01:informator-21:21.1", 0, "336 kJ/(kg/s·s⁻¹)", False),
+        ("M1:czerwiec-2025:1.3", 2, "−8 m/s", True),
+        ("M1:czerwiec-2025:1.3", 2, "− 8 m·s⁻¹", True),
+        ("M1:czerwiec-2025:1.3", 2, "–8 m/s", True),
+        ("M1:czerwiec-2025:1.3", 2, "-8 m⋅s^−1", True),
+        ("M1:czerwiec-2025:1.3", 2, "+8 m/s", False),
+        ("M1:czerwiec-2025:1.3", 2, "−8 m/s²", False),
+        ("01:zb:93.2", 0, "4500 J/(kg·K)", True),
+        ("01:zb:93.2", 0, "4500 J kg⁻¹ °C⁻¹", True),
+        ("01:zb:93.2", 0, "4500 J/kg·°C", False),
+        ("FJ04:own:4.2", 0, "224 MW", True),
+        ("FJ04:own:4.2", 0, "224 mW", False),
+        ("FA01:own:1.2", 0, "1,36·10⁻²⁷ kg·m/s", True),
+        ("FA01:own:1.2", 0, "1.36e-27 kg m/s", True),
+        ("FA01:own:1.2", 0, "1,36 ⋅ 10^{−27} kg·m/s", True),
+        ("FA01:own:1.2", 0, "1,36·10⁻²⁶ kg·m/s", False),
+        ("FA01:own:1.2", 0, "1,36e-27 10⁻²⁷ kg·m/s", False),
+        ("FA01:zb:167.2", 0, "1,545·10⁻¹⁰ m", True),
+        ("FA01:zb:167.2", 0, "1.545e-10 m", True),
+        ("FA01:zb:167.2", 0, "0,1545 nm", True),
+        ("FA01:zb:167.2", 0, "0 m", False),
+        ("FA01:zb:167.2", 0, "−1,545e-10 m", False),
+        ("FA01:zb:167.2", 0, "1,545e-11 m", False),
+        ("FA01:zb:167.2", 0, "1e-9 m", False),
+        ("FA01:zb:167.2", 0, "1,6e-10 m", False),
+        ("W02:zb:131.5", 0, "0,71%", True),
+        ("W02:zb:131.5", 0, "0,70%", False),
+        ("W02:zb:131.5", 0, "0,72%", False),
+        ("FO02:zb:138.2", 0, "1,52", True),
+        ("FO02:zb:138.2", 0, "1.53", True),
+        ("FO02:zb:138.2", 0, "1,51", False),
+        ("FO02:zb:138.2", 0, "1,55", False),
+        ("M5:own:5.3", 0, "1000", True),
+        ("M5:own:5.3", 0, "1001", False),
+        ("M5:own:5.3", 1, "1001", True),
+        ("M5:own:5.3", 1, "1000,509684", False),
+        ("G1:czerwiec-2026:6.3", 0, "2,7", True),
+        ("G1:czerwiec-2026:6.3", 0, "2,6696", False),
+        ("G2:informator-7:7.1", 0, "0,44", True),
+        ("G2:informator-7:7.1", 0, "0,442", False),
+        ("G2:informator-7:7.2", 0, "67,7", True),
+        ("G2:informator-7:7.2", 0, "67,697", False),
+        ("G3:informator-9:9.3", 0, "370", True),
+        ("G3:informator-9:9.3", 0, "371,4", False),
+        ("04:styczen-2026:6.4", 0, "14,8%", True),
+        ("04:styczen-2026:6.4", 0, "1480%%", False),
+        ("FA01:zb:167.2", 0, "1,49865e-10 m", True),
+        ("FA01:zb:167.2", 0, "1,59135e-10 m", True),
+        ("FA01:zb:167.2", 0, "1,59136e-10 m", False),
+        ("G1:czerwiec-2026:6.3", 0, "2,7000000009", False),
+        ("MG01:zb:63.4", 0, "281 1", True),
+    ]
+    check_uid = """([uid, i, raw]) => {
+        const [topic, side, index] = KEY_OF_UID.get(uid).split("-");
+        const task = bundles[topic][side].tasks[index];
+        const values = task.fields.map(() => "");
+        values[i] = raw;
+        return evaluate(task, {values}).matches[i];
+    }"""
+    for uid, index, raw, expected in cases:
+        assert page.evaluate(check_uid, [uid, index, raw]) is expected, (uid, index, raw, expected)
+
     for unit, raw, expected in UNITS:
         got = page.evaluate("([u,r])=>{const v=answerValue(r,{unit:u});return Number.isFinite(v)?v:null}", [unit, raw])
         if expected is None:

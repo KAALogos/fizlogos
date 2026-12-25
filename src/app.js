@@ -308,7 +308,11 @@ const plainPowers = value => String(value??"")
   .replace(/[{}]/g,"").replace(/[−–]/g,"-").replace(/\u00B5/g,"\u03BC").replace(/\u2126/g,"\u03A9").replace(/℃/g,"°C");
 
 function parseNumber(raw,acceptPercent=false) {
-  const cleaned=plainPowers(raw).trim().replace(/\s/g,"").replaceAll(",",".").replaceAll("−","-").replaceAll("×","*").replaceAll("·","*");
+  const text=plainPowers(raw).trim().replace(/^≈\s*/,"");
+  // Spacje wewnątrz liczby mogą rozdzielać grupy tysięcy.
+  const grouped=text.replace(/\b\d{1,3}(?:\s+\d{3})+\b/g,part=>part.replace(/\s/g,""));
+  if(/\d\s+\d/.test(grouped))return NaN;
+  const cleaned=grouped.replace(/\s/g,"").replaceAll(",",".").replace(/[×·⋅∙]/g,"*").replace(/[xX](?=10\^)/g,"*");
   if(acceptPercent&&cleaned.endsWith("%"))return parseNumber(cleaned.slice(0,-1))/100;
   const literal="[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?";
   const fraction=new RegExp(`^(${literal})/(${literal})$`);
@@ -324,25 +328,41 @@ const UNIT_WORDS={lat:"rok",lata:"rok",roku:"rok",kratek:"kratka",kratki:"kratka
 const KNOWN_UNIT=/^(?:[pnμmcdhkMGT]?(?:m|g|s|A|K|N|J|W|V|C|Ω|F|H|T|Wb|Pa|Hz|eV|Sv|Bq|Gy|mol|rad|Wh|l)|min|h|au|pc|Mpc|ly|dpt|%|°|°C|u|rok|kratka|cząsteczek|zliczeń|razy|jedn|ujp)$/;
 
 function unitParts(text){
-  const powers={};
-  const source=plainPowers(text).replace(/\^/g,"").replace(/Nm(?![a-z])/g,"N·m").replace(/ ziemski(?:ego|e)?/g,"");
-  source.split("/").forEach((part,index)=>part.split(/[\s·⋅∙*.()]+/).forEach(token=>{
-    if(!token||token==="1")return;
-    const [,name,power="1"]=token.match(/^(.*?)(-?\d+)?$/);
-    const symbol=UNIT_WORDS[name]??name;
-    powers[symbol]=(powers[symbol]??0)+(index?-1:1)*Number(power);
-  }));
-  return powers;
+  const powers=Object.create(null);
+  const source=plainPowers(text).trim().replace(/^jedn\.$/,"jedn").replace(/Nm(?![a-z])/g,"N·m").replace(/ ziemski(?:ego|e)?/g,"");
+  const parts=source.replace(/\s*([/·⋅∙*.()])\s*/g,"$1").replace(/\s+/g,"·");
+  let sign=1, grouped=false, needSymbol=true;
+  for(const token of parts.split(/([/·⋅∙*.()])/).filter(Boolean)){
+    if(token==="("){
+      if(grouped||!needSymbol)return null;
+      grouped=true;
+    }else if(token===")"){
+      if(!grouped||needSymbol)return null;
+      grouped=false;
+    }else if(/^[\/·⋅∙*.]$/.test(token)){
+      if(needSymbol||grouped&&token==="/")return null;
+      if(!grouped)sign=token==="/"?-1:1;
+      needSymbol=true;
+    }else{
+      const match=token.match(/^([\p{L}°%]+|1)(?:\^?([+-]?\d+))?$/u);
+      if(!needSymbol||!match)return null;
+      const [,name,power="1"]=match;
+      const symbol=UNIT_WORDS[name]??name;
+      if(symbol!=="1")powers[symbol]=(powers[symbol]??0)+sign*Number(power);
+      needSymbol=false;
+    }
+  }
+  return grouped||needSymbol?null:powers;
 }
-const unitKey = text => Object.entries(unitParts(text)).filter(([,p])=>p).map(([s,p])=>`${s}^${p}`).sort().join(" ");
+const unitKey = text => Object.entries(unitParts(text)??{}).filter(([,p])=>p).map(([s,p])=>`${s}^${p}`).sort().join(" ");
 const looksLikeUnit = text => {
-  const symbols=Object.keys(unitParts(text));
+  const symbols=Object.keys(unitParts(text)??{});
   return symbols.length>0&&symbols.every(symbol=>KNOWN_UNIT.test(symbol));
 };
 
 // Zwraca liczbę i ocenę dopisanej jednostki: "" (brak), "ok" albo "other" (inna niż w polu).
 function readAnswer(raw,field={}){
-  const text=plainPowers(raw).trim();
+  const text=plainPowers(raw).trim().replace(/^≈\s*/,"").replace(/[⋅∙]/g,"·");
   const unit=plainPowers(field.unit).trim();
   const scaled=unit.match(/^10\^(-?\d+)\s*(.*)$/);
   const base=scaled?scaled[2]:unit;
@@ -353,13 +373,21 @@ function readAnswer(raw,field={}){
   if(Number.isFinite(direct))return {number:inFieldScale(direct,text),unit:""};
   for(let end=text.length-1;end>0;end--){
     let tail=text.slice(end).trim();
-    if(!/^(?:[\p{L}°%]|1\/|[·×*]?\s*10\^)/u.test(tail))continue;
+    if(!/^(?:[\p{L}°%]|1$|1\/|[·×*]?\s*10\^)/u.test(tail))continue;
     const head=text.slice(0,end), number=parseNumber(head,field.acceptPercent);
-    if(!Number.isFinite(number))continue;
+    if(head.includes("%")||!Number.isFinite(number))continue;
     const squash=value=>value.replace(/[\s·×*]/g,"");
-    if(scaled&&squash(tail)===squash(unit))return {number,unit:"ok"};
+    if(scaled&&squash(tail)===squash(unit)){
+      if(hasPower(head))return {number:NaN,unit:""};
+      return {number,unit:"ok"};
+    }
     if(unit.includes("μ"))tail=tail.replace(/(^|[\s·/(])u(?=[CmTNVsAF])/g,"$1μ");
+    if(tail==="1"&&unit==="1"&&/\s$/.test(head))return {number,unit:"ok"};
     const key=unitKey(tail);
+    if(key&&!scaled){
+      const conversion=field.scales?.find(item=>item.convert&&unitKey(item.unit)===key);
+      if(conversion)return {number:number/conversion.factor,unit:"ok"};
+    }
     if(key&&key===unitKey(base)&&(!scaled||hasPower(head)))return {number:inFieldScale(number,head),unit:"ok"};
     // Sam „%” w polu bez procentów zostaje błędem zapisu, jak dotąd.
     return tail!=="%"&&looksLikeUnit(tail)?{number,unit:"other",typed:String(raw).trim().slice(end).trim()}:{number:NaN,unit:""};
@@ -384,7 +412,12 @@ function evaluate(task,answer){
   return {matches,count:matches.filter(Boolean).length,score:null};
 }
 
-const near=(field,observed,target)=>Number.isFinite(observed)&&Math.abs(observed-target)<=field.tol+1e-9;
+const near=(field,observed,target)=>{
+  if(!Number.isFinite(observed)||!Number.isFinite(target))return false;
+  if(field.tol===0)return observed===target;
+  const rounding=4*Number.EPSILON*Math.max(Math.abs(observed),Math.abs(target));
+  return Math.abs(observed-target)<=field.tol+rounding;
+};
 const matchesExpected=(field,observed)=>field.openRange
   ?observed>field.openRange[0]&&observed<field.openRange[1]
   :near(field,observed,field.expected)||field.acceptedValues?.includes(observed)===true;

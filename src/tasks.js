@@ -15,7 +15,7 @@ const bundles = [
       paper:"https://bip.cke.gov.pl/attachments/download/10000#page=87",
       key:"https://bip.cke.gov.pl/attachments/download/10000#page=88",
       tasks:[
-        openTask("21.1","Ciepło topnienia lodu","Oblicz ciepło topnienia lodu, korzystając z wykresu i podanego tempa ogrzewania.",[num("Ciepło topnienia",336,"kJ/kg",{"378":"Użyłeś 18 min, czyli chwili końcowej. Odejmij chwilę początku topnienia od chwili końca."},0.005,[{factor:1000,unit:"J/kg"}])],2,
+        openTask("21.1","Ciepło topnienia lodu","Oblicz ciepło topnienia lodu, korzystając z wykresu i podanego tempa ogrzewania.",[num("Ciepło topnienia",336,"kJ/kg",{"378":"Użyłeś 18 min, czyli chwili końcowej. Odejmij chwilę początku topnienia od chwili końca."},0.005,[{factor:1000,unit:"J/kg",convert:true}])],2,
           "Topnienie trwa 18 − 2 = 16 min. Q = 1050 J/min × 16 min = 16 800 J. Dzieląc przez 0,0500 kg, uzyskujemy 336 kJ/kg.",
           ["Wybrałem poziomy odcinek wykresu.","Połączyłem Q = uΔt oraz Q = mL."],
           "Odczytaj oba końce poziomego odcinka. Temperatura jest w nim stała, ale energia nadal dopływa.","I.7, VI.3, VI.5–VI.6"),
@@ -44,7 +44,7 @@ const bundles = [
       alt:"Wykres zależności temperatury próbki w stopniach Celsjusza od czasu w sekundach. Odcinki łączą A: 0 s, 20 °C; B: 60 s, 30 °C; C: 260 s, 30 °C; D: 340 s, 40 °C.",
       intro:"Próbkę czystej substancji o masie 80,0 g ogrzewano grzałką o mocy 48,0 W. W każdej sekundzie 8,0 J energii trafiało do otoczenia, a resztę otrzymywała próbka.",
       tasks:[
-        openTask("1.1","Czas topnienia","Wskaż odcinek topnienia i wyznacz jego czas trwania.",[num("Czas topnienia",200,"s",{"260":"Odczytałeś chwilę zakończenia topnienia. Zacznij liczyć od początku odcinka BC."})],1,
+        openTask("1.1","Czas topnienia","Wskaż odcinek topnienia i wyznacz jego czas trwania.",[num("Czas topnienia",200,"s",{"260":"Odczytałeś chwilę zakończenia topnienia. Zacznij liczyć od początku odcinka BC."},0.005,[{factor:1000,unit:"ms",convert:true}])],1,
           "Próbka topi się na odcinku BC. Δt = 260 − 60 = 200 s.",["Wskazałem odcinek BC i od chwili zakończenia topnienia odjąłem chwilę jego rozpoczęcia."],
           "W czasie topnienia temperatura pozostaje stała.","I.7, VI.5–VI.6"),
         openTask("1.2","Ciepło topnienia z uwzględnieniem strat","Oblicz ciepło topnienia substancji i zapisz bilans energii.",[num("Ciepło topnienia",100,"kJ/kg",{"120":"Użyłeś mocy całej grzałki. Odejmij moc odpowiadającą stratom energii, zanim obliczysz Q."},0.005,[{factor:1000,unit:"J/kg"}])],3,
