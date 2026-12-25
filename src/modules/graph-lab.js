@@ -387,6 +387,8 @@ var mountGraphLab = (() => {
       showEnvelopes: false,
       checked: false,
       grade: null,
+      gaveUp: false,
+      needInput: false,
     };
   }
 
@@ -714,7 +716,12 @@ var mountGraphLab = (() => {
       </label>
     `).join("");
 
-    let resultHtml = "";
+    const solutionBlock = `<details class="solution" style="margin-top:10px"${st.gaveUp && !st.checked ? " open" : ""}>
+          <summary>Rozwiązanie wzorcowe dla tej serii danych</summary>
+          <p>${sc.solutionHtml(st.data, st.data.env)}</p>
+        </details>`;
+    let resultHtml = st.gaveUp ? solutionBlock : "";
+    if (st.needInput) resultHtml = `<div class="response error">Wpisz wynik w co najmniej jednym polu.</div>` + resultHtml;
     if (st.checked && st.grade) {
       const g = st.grade;
       const items = [
@@ -729,10 +736,7 @@ var mountGraphLab = (() => {
           <ul>${items.map(([ok, msg]) => `<li>${ok ? "✓" : "✗"} ${msg}</li>`).join("")}</ul>
           ${g.traps.map(t => `<p class="gl-trap">${rich(t)}</p>`).join("")}
         </div>
-        <details class="solution" style="margin-top:10px">
-          <summary>Rozwiązanie wzorcowe dla tej serii danych</summary>
-          <p>${sc.solutionHtml(st.data, st.data.env)}</p>
-        </details>
+        ${solutionBlock}
       `;
     }
 
@@ -805,6 +809,7 @@ var mountGraphLab = (() => {
               ${inputsHtml}
               <div class="actions" style="margin-top:12px">
                 <button type="button" class="check" data-gl-check>Sprawdź analizę CKE</button>
+                ${st.checked || st.gaveUp ? "" : '<button type="button" class="tr-btn-quiet" data-gl-giveup>Nie wiem, pokaż rozwiązanie</button>'}
               </div>
               ${resultHtml}
             </div>
@@ -891,7 +896,15 @@ var mountGraphLab = (() => {
         updatePlotDom(container, currentState);
         return;
       }
+      if (e.target.closest("[data-gl-giveup]")) {
+        currentState.gaveUp = true;
+        currentState.needInput = false;
+        renderLab(container);
+        return;
+      }
       if (e.target.closest("[data-gl-check]")) {
+        currentState.needInput = !Object.values(currentState.inputs).some(v => String(v).trim());
+        if (currentState.needInput) { renderLab(container); return; }
         currentState.checked = true;
         currentState.grade = evaluateAttempt(currentState);
         renderLab(container);

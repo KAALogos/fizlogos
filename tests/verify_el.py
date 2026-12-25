@@ -64,9 +64,13 @@ with sync_playwright() as pw:
                 if case in {("E1", "cke2", "6"), ("E3", "cke", "9.1"), ("E1", "own", "1.1"),
                             ("E1", "own", "1.3"), ("E3", "own", "3.1")}:
                     assert panel.locator(".sketch canvas").count() == 1
-                    if panel.locator("[data-method]").count() == 0:
-                        regressions.append(f"Brak kryteriów szkicu w {case}")
+                    sketched = True
+                else:
+                    sketched = False
                 panel.locator('[data-action="check"]').click()
+                # kryteria stoją w rozwiązaniu, które pojawia się po próbie
+                if sketched and panel.locator("[data-method]").count() == 0:
+                    regressions.append(f"Brak kryteriów szkicu w {case}")
                 msg = panel.locator("[data-message]").inner_text()
                 criteria = METHOD_TASKS.get(case)
                 if criteria:

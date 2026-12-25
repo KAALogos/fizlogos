@@ -42,6 +42,9 @@ def verify_panel(page, side, expected):
     panel = page.locator(f'.panel[data-side="{side}"]')
     if side == "cke":
         links = panel.locator(".meta-links a")
+        # przed próbą bez klucza i rozwiązania
+        assert links.count() == 1 and panel.locator(".solution").count() == 0
+        panel.locator('[data-action="give-up"]').click()
         assert links.count() == 2
         assert all(
             "bip.cke.gov.pl/attachments/download/10000#page=" in href

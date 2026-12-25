@@ -646,6 +646,8 @@ function renderChrome(){
     return `${i?'<span class="part-arrow" aria-hidden="true">→</span>':""}<button type="button" class="${isTheory?"is-theory-tab":""}" data-part="${step}" aria-pressed="${step===part}" data-done="${done}">
       <span class="part-no">${done==="true"?"✓":done==="bad"?"✗":i+1}</span><span><strong><span class="wide-label">${stepName(state.topic,step)}</span><span class="narrow-label">${stepName(state.topic,step,true)}</span></strong><small>${info}</small></span></button>`;
   }).join("");
+  const strip=$("part-tabs"), current=strip.querySelector('[aria-pressed="true"]');
+  if(current&&strip.scrollWidth>strip.clientWidth)strip.scrollLeft+=current.getBoundingClientRect().left-strip.getBoundingClientRect().left-24;
   $("compare").hidden=theory||!canCompare()||!["cke","own"].includes(part);
   $("compare").setAttribute("aria-pressed",state.compare);
   $("panels").hidden=theory;
@@ -1074,12 +1076,14 @@ function renderPanel(side){
   const official=side!=="own";
   const solution=task.key||task.explanations.map((s,i)=>`${task.single?"":i+1+". "}${task.correct[i]} — ${s}`).join(" ");
   const full=WYJASNIENIA[uidOf(idOf(side,selected(side)))];
+  // rozwiązanie i klucz dopiero po próbie (także błędnej) albo po „Nie wiem”; starszy postęp je otwiera
+  const unlocked=Boolean(state.attempted[idOf(side)]||ans.gaveUp||Object.keys(ans.probeChecks??{}).length);
   return `<article class="panel ${official?"cke":"own"}" data-side="${side}">
     <div class="panel-inner">
       <header class="panel-header"><span class="badge">${official?"Zadanie CKE":"Zadanie fizLOGOS"}</span><span class="source-label">${b.source}</span></header>
       <h3>${rich(b.name)}</h3>${task.zbior?blocksHtml(task.lead,"intro"):`<p class="intro">${rich(b.intro)}</p>`}
       ${task.zbior?figList(task.leadFigs):b.img?diagram(b.img,b.alt):""}
-      <div class="meta-links">${official?(b.book?`<span>${rich(b.book)}</span>`:b.paper?`<a href="${b.paper}" target="_blank" rel="noopener">Oryginał CKE ↗</a>${state.exam?"":`<a href="${b.key}" target="_blank" rel="noopener">Klucz CKE ↗</a>`}`:`<span>Arkusz ${rich(b.sheet)}</span>`):"<span>Zadania fizLOGOS</span>"}</div>
+      <div class="meta-links">${official?(b.book?`<span>${rich(b.book)}</span>`:b.paper?`<a href="${b.paper}" target="_blank" rel="noopener">Oryginał CKE ↗</a>${state.exam||!unlocked?"":`<a href="${b.key}" target="_blank" rel="noopener">Klucz CKE ↗</a>`}`:`<span>Arkusz ${rich(b.sheet)}</span>`):"<span>Zadania fizLOGOS</span>"}</div>
       <div class="task-nav" aria-label="Podzadania ${official?"CKE":"fizLOGOS"}">${b.tasks.map((t,i)=>`<button type="button" data-task="${i}" aria-current="${i===selected(side)?"step":"false"}">${t.id}
        ${state.answers[idOf(side,i)]?.checked?markOf(taskStatus(idOf(side,i))??"manual","done"):""}</button>`).join("")}</div>
       <div class="task-head"><h4>${rich(task.title||`Zadanie ${task.id}`)}</h4>${task.noPoints?"":`<span class="points">0–${task.max} pkt</span>`}</div>
@@ -1095,12 +1099,13 @@ function renderPanel(side){
         <button type="button" class="check" data-action="check">${state.exam?"Zapisz odpowiedź":"Sprawdź odpowiedź"}</button>
         ${state.exam?"":coach?`<button type="button" class="quiet" data-action="hint" ${(ans.hintLevel??0)>=coach.hints.length?'disabled':""}>${(ans.hintLevel??0)>=coach.hints.length?"Odsłonięto wszystkie wskazówki":`Wskazówka ${(ans.hintLevel??0)+1} z ${coach.hints.length}`}</button>
         ${ans.probeOpen||ans.checked||!coach.probes?.length?"":'<button type="button" class="quiet" data-action="probe">Sprawdź swój tok</button>'}`:'<button type="button" class="quiet" data-action="hint">Wskazówka</button>'}
+        ${state.exam||unlocked?"":'<button type="button" class="quiet" data-action="give-up">Nie wiem, pokaż rozwiązanie</button>'}
         ${selected(side)<b.tasks.length-1?'<button type="button" class="quiet" data-action="next">Następne podzadanie →</button>':""}
       </div>
       <div data-message role="status">${feedbackMarkup(task,ans,coach)}${hintMarkup(task,ans,coach)}</div>
       ${coach?probesMarkup(coach,ans):""}
       ${reasonMarkup(coach,ans,task,side)}
-       ${state.exam?'':`<details class="solution"><summary>Rozwiązanie${task.checks?.length?" i kryteria metody":""}</summary>
+       ${state.exam||!unlocked?'':`<details class="solution"><summary>Rozwiązanie${task.checks?.length?" i kryteria metody":""}</summary>
        ${full?solutionHtml(full):`<p>${rich(solution)}</p>`}${task.zbior?figList(task.keyFigs):""}${task.uwaga?`<p class="uwaga-fiz"><strong>Uwaga fizLOGOS.</strong> ${rich(task.uwaga)}</p>`:""}${task.checks?.length?`<p><strong>Samoocena toku rozumowania</strong></p>${task.checks.map((line,i)=>`<label><input type="checkbox" data-method="${i}" ${ans.method[i]?"checked":""}>${rich(line)}</label>`).join("")}`:""}
        <p class="task-standard">${rich(task.note||(!task.correct?"Sprawdzanie automatyczne dotyczy wpisanych wyników. Oceń swoją metodę rozwiązania na podstawie kryteriów.":""))}</p></details>`}
       ${coach?`<div class="skill-note"><strong>Ćwiczysz tę umiejętność</strong><p>${rich(coach.skill)}</p>
@@ -1378,6 +1383,11 @@ $("panels").addEventListener("click",event=>{
     const last=coach&&answer.hintLevel===coach.hints.length;
     update({focusSelector:`${prefix}[data-action="${last?"check":"hint"}"]`});return;
   }
+  if(btn.dataset.action==="give-up"){
+    answer.gaveUp=true;update();
+    const box=document.querySelector(`${prefix}details.solution`);
+    box.open=true;box.querySelector("summary").focus({preventScroll:true});box.scrollIntoView({block:"nearest"});return;
+  }
   if(coach&&btn.dataset.action==="theory"){answer.theory=!answer.theory;update({focusSelector:`${prefix}[data-action="theory"]`});return;}
   if(coach&&btn.dataset.action==="probe"){
     answer.probeOpen=true;update({focusSelector:`${prefix}[data-probe="0"]`});
@@ -1389,6 +1399,9 @@ $("panels").addEventListener("click",event=>{
     const row=btn.closest(".probe-step");
     row.querySelector(".probe-result")?.remove();
     row.insertAdjacentHTML("beforeend",probeResult(coach.probes[i],answer,i));
+    if(!btn.closest(".panel").querySelector("details.solution")){
+      update({focusSelector:`${prefix}[data-probe-check="${i}"]`});
+    }
     return;
   }
   if(coach&&btn.dataset.action==="retry"){
@@ -1410,7 +1423,7 @@ $("panels").addEventListener("click",event=>{
   }
   if(btn.dataset.action==="clear-sketch"){answer.strokes=[];update({focusSelector:`${prefix}[data-action="clear-sketch"]`});return;}
   if(btn.dataset.action==="check"){
-    if(!task.correct&&!task.fields.length&&!String(answer.note??"").trim()){
+    if(!task.correct&&!task.fields.length&&!String(answer.note??"").trim()&&!answer.strokes.length){
       btn.closest(".panel").querySelector("[data-message]").innerHTML='<div class="response error">Zapisz uzasadnienie w polu „Tok rozumowania”.</div>';return;
     }
     const size=task.correct?.length??task.fields.length;

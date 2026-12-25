@@ -1252,6 +1252,7 @@ window.FizProblemGen = (() => {
     state.answerInput = "";
     state.result = null;
     state.showHint = false;
+    state.gaveUp = false;
     state.scoredCurrent = false;
   }
 
@@ -1261,6 +1262,7 @@ window.FizProblemGen = (() => {
     state.answerInput = "";
     state.result = null;
     state.showHint = false;
+    state.gaveUp = false;
     state.scoredCurrent = false;
   }
 
@@ -1344,15 +1346,16 @@ window.FizProblemGen = (() => {
             <button type="button" class="tr-btn-primary" data-pg-check>Sprawdź odpowiedź</button>
             <button type="button" class="tr-btn-quiet" data-pg-hint>${state.showHint ? "Ukryj wskazówkę" : "Wskazówka"}</button>
             <button type="button" class="tr-btn-quiet" data-pg-reroll>Nowe dane →</button>
+            ${state.gaveUp || (state.result && state.result.status !== "empty") ? "" : '<button type="button" class="tr-btn-quiet" data-pg-giveup>Nie wiem, pokaż rozwiązanie</button>'}
           </div>
 
           ${feedbackHtml}
           ${state.showHint ? `<div class="hint pg-hint" data-pg-hint-box><strong>Wskazówka.</strong> ${rich(tpl.hint(p))}</div>` : ""}
 
-          <details class="solution pg-solution" data-pg-solution>
+          ${state.gaveUp || (state.result && state.result.status !== "empty") ? `<details class="solution pg-solution" data-pg-solution${state.gaveUp && !state.result ? " open" : ""}>
             <summary>Rozwiązanie krok po kroku (dla bieżących danych)</summary>
             <p>${tpl.solution(p)}</p>
-          </details>
+          </details>` : ""}
 
           <footer class="pg-footer">
             <span class="pg-license-badge" data-pg-license>${esc(licenseBadge)}</span>
@@ -1419,6 +1422,11 @@ window.FizProblemGen = (() => {
       }
       if (e.target.closest("[data-pg-hint]")) {
         state.showHint = !state.showHint;
+        renderGen(container);
+        return;
+      }
+      if (e.target.closest("[data-pg-giveup]")) {
+        state.gaveUp = true;
         renderGen(container);
         return;
       }

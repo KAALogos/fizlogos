@@ -3143,20 +3143,16 @@ body[data-mode="exam"] .sim-lab {
 }
 
 /* Telefon: wszystkie kroki widoczne, bez przewijania w bok */
+/* Telefon: przyklejone kroki w jednym rzędzie, przewijane w bok */
 @media (max-width: 710px) {
-  .part-tabs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    overflow-x: visible;
-  }
   .part-tabs button {
     min-width: 0;
-    border-left: 0;
-    border-top: 1px solid var(--border);
+    max-width: 62vw;
+    min-height: 44px;
+    align-items: center;
+    padding-block: 6px;
   }
-  .part-tabs button:nth-of-type(even) { border-left: 1px solid var(--border); }
-  .part-tabs button:nth-of-type(-n+2) { border-top: 0; }
-  .part-tabs button:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
+  .part-tabs small { display: none; }
 }
 
 /* Karta wzorów CKE – panel boczny */
@@ -27854,6 +27850,8 @@ function renderChrome(){
     return `${i?'<span class="part-arrow" aria-hidden="true">→</span>':""}<button type="button" class="${isTheory?"is-theory-tab":""}" data-part="${step}" aria-pressed="${step===part}" data-done="${done}">
       <span class="part-no">${done==="true"?"✓":done==="bad"?"✗":i+1}</span><span><strong><span class="wide-label">${stepName(state.topic,step)}</span><span class="narrow-label">${stepName(state.topic,step,true)}</span></strong><small>${info}</small></span></button>`;
   }).join("");
+  const strip=$("part-tabs"), current=strip.querySelector('[aria-pressed="true"]');
+  if(current&&strip.scrollWidth>strip.clientWidth)strip.scrollLeft+=current.getBoundingClientRect().left-strip.getBoundingClientRect().left-24;
   $("compare").hidden=theory||!canCompare()||!["cke","own"].includes(part);
   $("compare").setAttribute("aria-pressed",state.compare);
   $("panels").hidden=theory;
@@ -28282,12 +28280,14 @@ function renderPanel(side){
   const official=side!=="own";
   const solution=task.key||task.explanations.map((s,i)=>`${task.single?"":i+1+". "}${task.correct[i]} — ${s}`).join(" ");
   const full=WYJASNIENIA[uidOf(idOf(side,selected(side)))];
+  // rozwiązanie i klucz dopiero po próbie (także błędnej) albo po „Nie wiem”; starszy postęp je otwiera
+  const unlocked=Boolean(state.attempted[idOf(side)]||ans.gaveUp||Object.keys(ans.probeChecks??{}).length);
   return `<article class="panel ${official?"cke":"own"}" data-side="${side}">
     <div class="panel-inner">
       <header class="panel-header"><span class="badge">${official?"Zadanie CKE":"Zadanie fizLOGOS"}</span><span class="source-label">${b.source}</span></header>
       <h3>${rich(b.name)}</h3>${task.zbior?blocksHtml(task.lead,"intro"):`<p class="intro">${rich(b.intro)}</p>`}
       ${task.zbior?figList(task.leadFigs):b.img?diagram(b.img,b.alt):""}
-      <div class="meta-links">${official?(b.book?`<span>${rich(b.book)}</span>`:b.paper?`<a href="${b.paper}" target="_blank" rel="noopener">Oryginał CKE ↗</a>${state.exam?"":`<a href="${b.key}" target="_blank" rel="noopener">Klucz CKE ↗</a>`}`:`<span>Arkusz ${rich(b.sheet)}</span>`):"<span>Zadania fizLOGOS</span>"}</div>
+      <div class="meta-links">${official?(b.book?`<span>${rich(b.book)}</span>`:b.paper?`<a href="${b.paper}" target="_blank" rel="noopener">Oryginał CKE ↗</a>${state.exam||!unlocked?"":`<a href="${b.key}" target="_blank" rel="noopener">Klucz CKE ↗</a>`}`:`<span>Arkusz ${rich(b.sheet)}</span>`):"<span>Zadania fizLOGOS</span>"}</div>
       <div class="task-nav" aria-label="Podzadania ${official?"CKE":"fizLOGOS"}">${b.tasks.map((t,i)=>`<button type="button" data-task="${i}" aria-current="${i===selected(side)?"step":"false"}">${t.id}
        ${state.answers[idOf(side,i)]?.checked?markOf(taskStatus(idOf(side,i))??"manual","done"):""}</button>`).join("")}</div>
       <div class="task-head"><h4>${rich(task.title||`Zadanie ${task.id}`)}</h4>${task.noPoints?"":`<span class="points">0–${task.max} pkt</span>`}</div>
@@ -28303,12 +28303,13 @@ function renderPanel(side){
         <button type="button" class="check" data-action="check">${state.exam?"Zapisz odpowiedź":"Sprawdź odpowiedź"}</button>
         ${state.exam?"":coach?`<button type="button" class="quiet" data-action="hint" ${(ans.hintLevel??0)>=coach.hints.length?'disabled':""}>${(ans.hintLevel??0)>=coach.hints.length?"Odsłonięto wszystkie wskazówki":`Wskazówka ${(ans.hintLevel??0)+1} z ${coach.hints.length}`}</button>
         ${ans.probeOpen||ans.checked||!coach.probes?.length?"":'<button type="button" class="quiet" data-action="probe">Sprawdź swój tok</button>'}`:'<button type="button" class="quiet" data-action="hint">Wskazówka</button>'}
+        ${state.exam||unlocked?"":'<button type="button" class="quiet" data-action="give-up">Nie wiem, pokaż rozwiązanie</button>'}
         ${selected(side)<b.tasks.length-1?'<button type="button" class="quiet" data-action="next">Następne podzadanie →</button>':""}
       </div>
       <div data-message role="status">${feedbackMarkup(task,ans,coach)}${hintMarkup(task,ans,coach)}</div>
       ${coach?probesMarkup(coach,ans):""}
       ${reasonMarkup(coach,ans,task,side)}
-       ${state.exam?'':`<details class="solution"><summary>Rozwiązanie${task.checks?.length?" i kryteria metody":""}</summary>
+       ${state.exam||!unlocked?'':`<details class="solution"><summary>Rozwiązanie${task.checks?.length?" i kryteria metody":""}</summary>
        ${full?solutionHtml(full):`<p>${rich(solution)}</p>`}${task.zbior?figList(task.keyFigs):""}${task.uwaga?`<p class="uwaga-fiz"><strong>Uwaga fizLOGOS.</strong> ${rich(task.uwaga)}</p>`:""}${task.checks?.length?`<p><strong>Samoocena toku rozumowania</strong></p>${task.checks.map((line,i)=>`<label><input type="checkbox" data-method="${i}" ${ans.method[i]?"checked":""}>${rich(line)}</label>`).join("")}`:""}
        <p class="task-standard">${rich(task.note||(!task.correct?"Sprawdzanie automatyczne dotyczy wpisanych wyników. Oceń swoją metodę rozwiązania na podstawie kryteriów.":""))}</p></details>`}
       ${coach?`<div class="skill-note"><strong>Ćwiczysz tę umiejętność</strong><p>${rich(coach.skill)}</p>
@@ -28586,6 +28587,11 @@ $("panels").addEventListener("click",event=>{
     const last=coach&&answer.hintLevel===coach.hints.length;
     update({focusSelector:`${prefix}[data-action="${last?"check":"hint"}"]`});return;
   }
+  if(btn.dataset.action==="give-up"){
+    answer.gaveUp=true;update();
+    const box=document.querySelector(`${prefix}details.solution`);
+    box.open=true;box.querySelector("summary").focus({preventScroll:true});box.scrollIntoView({block:"nearest"});return;
+  }
   if(coach&&btn.dataset.action==="theory"){answer.theory=!answer.theory;update({focusSelector:`${prefix}[data-action="theory"]`});return;}
   if(coach&&btn.dataset.action==="probe"){
     answer.probeOpen=true;update({focusSelector:`${prefix}[data-probe="0"]`});
@@ -28597,6 +28603,9 @@ $("panels").addEventListener("click",event=>{
     const row=btn.closest(".probe-step");
     row.querySelector(".probe-result")?.remove();
     row.insertAdjacentHTML("beforeend",probeResult(coach.probes[i],answer,i));
+    if(!btn.closest(".panel").querySelector("details.solution")){
+      update({focusSelector:`${prefix}[data-probe-check="${i}"]`});
+    }
     return;
   }
   if(coach&&btn.dataset.action==="retry"){
@@ -28618,7 +28627,7 @@ $("panels").addEventListener("click",event=>{
   }
   if(btn.dataset.action==="clear-sketch"){answer.strokes=[];update({focusSelector:`${prefix}[data-action="clear-sketch"]`});return;}
   if(btn.dataset.action==="check"){
-    if(!task.correct&&!task.fields.length&&!String(answer.note??"").trim()){
+    if(!task.correct&&!task.fields.length&&!String(answer.note??"").trim()&&!answer.strokes.length){
       btn.closest(".panel").querySelector("[data-message]").innerHTML='<div class="response error">Zapisz uzasadnienie w polu „Tok rozumowania”.</div>';return;
     }
     const size=task.correct?.length??task.fields.length;
@@ -29203,6 +29212,8 @@ var mountGraphLab = (() => {
       showEnvelopes: false,
       checked: false,
       grade: null,
+      gaveUp: false,
+      needInput: false,
     };
   }
 
@@ -29530,7 +29541,12 @@ var mountGraphLab = (() => {
       </label>
     `).join("");
 
-    let resultHtml = "";
+    const solutionBlock = `<details class="solution" style="margin-top:10px"${st.gaveUp && !st.checked ? " open" : ""}>
+          <summary>Rozwiązanie wzorcowe dla tej serii danych</summary>
+          <p>${sc.solutionHtml(st.data, st.data.env)}</p>
+        </details>`;
+    let resultHtml = st.gaveUp ? solutionBlock : "";
+    if (st.needInput) resultHtml = `<div class="response error">Wpisz wynik w co najmniej jednym polu.</div>` + resultHtml;
     if (st.checked && st.grade) {
       const g = st.grade;
       const items = [
@@ -29545,10 +29561,7 @@ var mountGraphLab = (() => {
           <ul>${items.map(([ok, msg]) => `<li>${ok ? "✓" : "✗"} ${msg}</li>`).join("")}</ul>
           ${g.traps.map(t => `<p class="gl-trap">${rich(t)}</p>`).join("")}
         </div>
-        <details class="solution" style="margin-top:10px">
-          <summary>Rozwiązanie wzorcowe dla tej serii danych</summary>
-          <p>${sc.solutionHtml(st.data, st.data.env)}</p>
-        </details>
+        ${solutionBlock}
       `;
     }
 
@@ -29621,6 +29634,7 @@ var mountGraphLab = (() => {
               ${inputsHtml}
               <div class="actions" style="margin-top:12px">
                 <button type="button" class="check" data-gl-check>Sprawdź analizę CKE</button>
+                ${st.checked || st.gaveUp ? "" : '<button type="button" class="tr-btn-quiet" data-gl-giveup>Nie wiem, pokaż rozwiązanie</button>'}
               </div>
               ${resultHtml}
             </div>
@@ -29707,7 +29721,15 @@ var mountGraphLab = (() => {
         updatePlotDom(container, currentState);
         return;
       }
+      if (e.target.closest("[data-gl-giveup]")) {
+        currentState.gaveUp = true;
+        currentState.needInput = false;
+        renderLab(container);
+        return;
+      }
       if (e.target.closest("[data-gl-check]")) {
+        currentState.needInput = !Object.values(currentState.inputs).some(v => String(v).trim());
+        if (currentState.needInput) { renderLab(container); return; }
         currentState.checked = true;
         currentState.grade = evaluateAttempt(currentState);
         renderLab(container);
@@ -30976,6 +30998,7 @@ window.FizProblemGen = (() => {
     state.answerInput = "";
     state.result = null;
     state.showHint = false;
+    state.gaveUp = false;
     state.scoredCurrent = false;
   }
 
@@ -30985,6 +31008,7 @@ window.FizProblemGen = (() => {
     state.answerInput = "";
     state.result = null;
     state.showHint = false;
+    state.gaveUp = false;
     state.scoredCurrent = false;
   }
 
@@ -31068,15 +31092,16 @@ window.FizProblemGen = (() => {
             <button type="button" class="tr-btn-primary" data-pg-check>Sprawdź odpowiedź</button>
             <button type="button" class="tr-btn-quiet" data-pg-hint>${state.showHint ? "Ukryj wskazówkę" : "Wskazówka"}</button>
             <button type="button" class="tr-btn-quiet" data-pg-reroll>Nowe dane →</button>
+            ${state.gaveUp || (state.result && state.result.status !== "empty") ? "" : '<button type="button" class="tr-btn-quiet" data-pg-giveup>Nie wiem, pokaż rozwiązanie</button>'}
           </div>
 
           ${feedbackHtml}
           ${state.showHint ? `<div class="hint pg-hint" data-pg-hint-box><strong>Wskazówka.</strong> ${rich(tpl.hint(p))}</div>` : ""}
 
-          <details class="solution pg-solution" data-pg-solution>
+          ${state.gaveUp || (state.result && state.result.status !== "empty") ? `<details class="solution pg-solution" data-pg-solution${state.gaveUp && !state.result ? " open" : ""}>
             <summary>Rozwiązanie krok po kroku (dla bieżących danych)</summary>
             <p>${tpl.solution(p)}</p>
-          </details>
+          </details>` : ""}
 
           <footer class="pg-footer">
             <span class="pg-license-badge" data-pg-license>${esc(licenseBadge)}</span>
@@ -31143,6 +31168,11 @@ window.FizProblemGen = (() => {
       }
       if (e.target.closest("[data-pg-hint]")) {
         state.showHint = !state.showHint;
+        renderGen(container);
+        return;
+      }
+      if (e.target.closest("[data-pg-giveup]")) {
+        state.gaveUp = true;
         renderGen(container);
         return;
       }

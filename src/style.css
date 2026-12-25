@@ -3136,20 +3136,16 @@ body[data-mode="exam"] .sim-lab {
 }
 
 /* Telefon: wszystkie kroki widoczne, bez przewijania w bok */
+/* Telefon: przyklejone kroki w jednym rzędzie, przewijane w bok */
 @media (max-width: 710px) {
-  .part-tabs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    overflow-x: visible;
-  }
   .part-tabs button {
     min-width: 0;
-    border-left: 0;
-    border-top: 1px solid var(--border);
+    max-width: 62vw;
+    min-height: 44px;
+    align-items: center;
+    padding-block: 6px;
   }
-  .part-tabs button:nth-of-type(even) { border-left: 1px solid var(--border); }
-  .part-tabs button:nth-of-type(-n+2) { border-top: 0; }
-  .part-tabs button:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
+  .part-tabs small { display: none; }
 }
 
 /* Karta wzorów CKE – panel boczny */
