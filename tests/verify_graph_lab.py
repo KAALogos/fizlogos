@@ -48,6 +48,9 @@ with sync_playwright() as pw:
 
     # 3. Pułapka jednostek cm -> m w sprężynie
     gl.locator('[data-gl-sc="spring"]').click()
+    # przed próbą nie ma podglądu dopasowania
+    assert gl.locator("[data-gl-autofit]").count() == 0
+    gl.locator("[data-gl-giveup]").click()
     gl.locator("[data-gl-autofit]").click()
     assert gl.locator("[data-gl-hit-count]").inner_text().strip() == "6 / 6"
     tri_txt = gl.locator("[data-gl-tri-readout]").inner_text()
@@ -64,6 +67,9 @@ with sync_playwright() as pw:
 
     # 4. Pełne 4/4 pkt na charakterystyce ogniwa U(I) wyłącznie z odczytu na wykresie
     gl.locator('[data-gl-sc="cell"]').click()
+    # przed próbą nie ma podglądu dopasowania
+    assert gl.locator("[data-gl-autofit]").count() == 0
+    gl.locator("[data-gl-giveup]").click()
     gl.locator("[data-gl-autofit]").click()
     assert gl.locator("[data-gl-hit-count]").inner_text().strip() == "6 / 6"
     assert gl.locator("[data-gl-hit-count]").get_attribute("data-ok") == "true"
@@ -114,6 +120,9 @@ with sync_playwright() as pw:
     assert mdlg.locator(".tr-body").evaluate("e => e.scrollWidth <= e.clientWidth + 1")
     assert mdlg.locator("#graph-lab-root").evaluate("e => e.scrollWidth <= e.clientWidth + 1")
     mdlg.locator('[data-gl-sc="photo"]').click()
+    # przed próbą nie ma podglądu dopasowania
+    assert mdlg.locator("[data-gl-autofit]").count() == 0
+    mdlg.locator("[data-gl-giveup]").click()
     mdlg.locator("[data-gl-autofit]").click()
     assert mdlg.locator("[data-gl-hit-count]").inner_text().strip() == "6 / 6"
     if shots:

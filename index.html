@@ -29576,7 +29576,7 @@ var mountGraphLab = (() => {
           </div>
           <div class="gl-head-btns">
             <button type="button" class="tr-btn-quiet" data-gl-new>Wylosuj nową serię danych</button>
-            <button type="button" class="tr-btn-quiet" data-gl-autofit>Dopasuj prostą (podgląd MNK)</button>
+            ${st.checked || st.gaveUp ? '<button type="button" class="tr-btn-quiet" data-gl-autofit>Dopasuj prostą (podgląd MNK)</button>' : ""}
           </div>
         </div>
 
